@@ -97,7 +97,8 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0-B static direct archive inspection probe](../proofs/m0/database_archive_probe.py) (owner run reconciled; no restore).
 - [P0-B archive inspection report](engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md) (7/7 direct archives; historical next authority proposal).
-- [P0-B restore-only handoff](engineering/m0/P0_B_RESTORE_ONLY_PLAN.md) and [probe](../proofs/m0/database_restore_probe.py) (approved, owner execution requested; no build).
+- [P0-B restore-only handoff](engineering/m0/P0_B_RESTORE_ONLY_PLAN.md) and [probe](../proofs/m0/database_restore_probe.py) (approved, first attempt stopped at administrator guard; no build).
+- [P0-B restore administrator guard failure receipt](engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) (no provider restore attempted; controlled recovery in restore-only plan).
 
 ## Migration and continuity
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).

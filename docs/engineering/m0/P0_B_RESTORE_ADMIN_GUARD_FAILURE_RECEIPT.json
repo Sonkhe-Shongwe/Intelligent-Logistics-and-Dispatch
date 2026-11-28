@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "provenance": "Original owner-uploaded JSON parsed; original bytes retained in conversation and by owner; no direct assistant device access.",
+  "original_bytes": 826,
+  "original_sha256": "684579e2f6a0c3e38d102b133caeb6a0f20e1c22f0f0b680c31ca9869b68de70",
+  "expected_revision": "65a533c855d6582081996218d5341aafb593b832",
+  "owner_synced_head": null,
+  "outer_exit_code": null,
+  "expected_source_exit_code": 1,
+  "source_blob": "e0fdc297f4c09b37b5cf98392f98574c9350e3e7",
+  "hash_verification": "All three CRLF SHA256 hashes independently recomputed from GitHub files at expected revision, match receipt. Exact executed local HEAD and outer exit not supplied; source identity reconciled, not actual sync confirmation.",
+  "owner_receipt": {
+    "scope": "P0-B B1 isolated NuGet restore-only, audit and static graph inspection; no build/runtime",
+    "started_utc": "2026-11-28T21:35:30.379671+00:00",
+    "status": "FAIL",
+    "source_sha256": "8a8965cefbdb3811a08a3f6b442a5bd2f331153ad6274df80f12989fe3a65ca4",
+    "pins_sha256": "e782281b5d17555775c7144cb191e193dcadff93c48b6a5eb5db3841a623cc2e",
+    "inspector_sha256": "83bc49a286286029951f9e98e843ded3cbe818f70cd2f524c9c49f2ab8072dda",
+    "profiles": [],
+    "limits": {
+      "per_profile_seconds": 600,
+      "observed_temp_bytes": 536870912,
+      "observed_archive_bytes": 134217728,
+      "packages_per_profile": 80,
+      "hard_network_byte_cap": false
+    },
+    "error_type": "RuntimeError",
+    "error": "Use normal non-administrator Windows PowerShell",
+    "finished_utc": "2026-11-28T21:35:30.384197+00:00"
+  }
+}

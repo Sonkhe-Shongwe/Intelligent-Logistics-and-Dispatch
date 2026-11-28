@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-RESTORE-ONLY-PREPARED-20261128",
-    "parent_sha": "9d85e8708d7431af519394ff5b3d930415c9522a",
+    "id": "LAP-P0-B-RESTORE-ADMIN-GUARD-20261128",
+    "parent_sha": "65a533c855d6582081996218d5341aafb593b832",
     "date": "2026-11-28",
-    "scope": "Record owner restore-only approval and direct MIT disposition; prepare isolated graph/audit probe and owner handoff; no acceptance delta",
+    "scope": "Reconcile failed owner restore precondition before any provider acquisition; retain receipt; reissue unchanged proof with explicit non-elevated preflight; no acceptance or authority delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 approved isolated restore-only graph/audit proof prepared; owner-local execution requested; outcome unconfirmed.",
-    "next_action": "Owner runs reviewed database_restore_probe.py once after clean sync and offline self-test, normal non-admin Windows PowerShell; returns original LaPioche-Restore-*.json, synced HEAD, self-test output and outer exit. If already run recover existing receipt before retry/sync; review exact lock/audit/source/signature/licences and partial failures. No build/runtime, PostgreSQL acquisition/installation, hosting, production or M1.",
+    "scope": "P0-B B1 restore-only attempt failed at non-administrator guard before any provider restore; original source and pins hashes reconciled; retry only from normal non-elevated terminal.",
+    "next_action": "Owner opens standard Windows PowerShell, checks WindowsPrincipal administrator role false, then follows restore-only plan recovery command once. Sync clean main, report exact HEAD/self-test/outer exit and attach new original LaPioche-Restore-*.json. Prior attempt reconciled, profiles empty, no acquisition. No blind retries, no build/runtime, PostgreSQL engine acquisition/installation, hosting or M1. If new attempt outcome unknown recover receipt first.",
     "read": [
+      "docs/engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json",
       "docs/engineering/m0/P0_B_RESTORE_ONLY_PLAN.md",
       "proofs/m0/database_restore_probe.py",
       "docs/engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md",

@@ -33,3 +33,31 @@ if ($LASTEXITCODE -eq 0) {
 ```
 
 No rerun of completed metadata or direct archive probe. P0 5/20, P0-B 0/4, R0 additional spend target. Owner-local execution is REQUESTED, outcome unconfirmed. Global operation NONE per protocol for normal owner-executed disposable proofs; no automatic retries. On receipt verify exact tested revision, source/inspector/pins SHA256 including CRLF, actual lock and audit evidence, package terms, signature and source records; preserve partial failures. Stop before build, actual provider execution, PostgreSQL native archive acquisition, service installation, deployment, M1.
+
+## Failed precondition and controlled recovery, 28 November 2026
+
+[Owner-uploaded failure receipt](P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) reconciled. FAIL, error "Use normal non-administrator Windows PowerShell", profiles empty, 0.004526 s elapsed. All three CRLF SHA256 values match pinned GitHub source, pins and inspector. Exact owner-local HEAD and outer exit not supplied; expected script exit 1, not independently observed. The source guard precedes SDK lookup, profile directory creation and restore; no provider acquisition, audit, lockfile, or runtime attempted. No acceptance delta. The previous run is resolved, not an unknown operation. No need to change or bypass safeguard. Approval remains applicable for one properly non-elevated run. Keep failed receipt; use new GUID for next receipt. Open PowerShell through Start without Run as administrator, or from normal Explorer; confirm role false before sync. If elevated again, stop, do not disable UAC or change policies.
+
+```powershell
+$isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+Write-Host "Administrator: $isAdmin"
+if (-not $isAdmin) {
+    py -3 scripts/repo_flow.py sync
+    if ($LASTEXITCODE -eq 0) {
+        git rev-parse HEAD
+        py -3 -B proofs/m0/database_restore_probe.py --self-test
+        if ($LASTEXITCODE -eq 0) {
+            $receipt = Join-Path $env:TEMP ("LaPioche-Restore-" + [guid]::NewGuid().ToString() + ".json")
+            py -3 -B proofs/m0/database_restore_probe.py | Set-Content -Path $receipt -Encoding UTF8
+            $code = $LASTEXITCODE
+            Write-Host "Exit code: $code"
+            Write-Host "Receipt: $receipt"
+            Set-Clipboard -Value $receipt
+        }
+    }
+} else {
+    Write-Host "STOP: open non-administrator PowerShell."
+}
+```
+
+No repeat of completed metadata or direct archive probe. Return full new JSON and terminal evidence; no automatic retry for new failure. Restore source and input blobs unchanged. P0 25%, P0-B 0%, R0 additional spend target.
