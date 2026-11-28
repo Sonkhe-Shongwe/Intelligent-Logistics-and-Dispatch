@@ -1,0 +1,10 @@
+{
+  "operation": "LAP-P0-06-PG-STATIC-ONCE-20261129",
+  "authority": "Owner: next you have full approval (reply to exact PostgreSQL 18.7-2 P0.06 acquisition, static inspection and conditional runtime plan).",
+  "source_sha": "0fa1257b1ac3f93d7846f07fc5b425f099c8e6c5",
+  "source_tree": "5921b8ddfe6c3f08e4bc449de7fe5fec18268b8a",
+  "pin": {
+    "proofs/m0/postgresql_native_static_ci.py": "c2b2872cd629a7aa11aafc51836a0db6fdaf35bc"
+  },
+  "scope": "Static only: official sidecar and archive, safe bounded extraction, PE/signature/licence inventory, no engine execution. Standard public Windows x64, 15 minutes, logs only, no paid services, no artifact/cache. Runtime separately gated on receipt review within same owner approval."
+}
