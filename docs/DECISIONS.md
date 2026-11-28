@@ -67,5 +67,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-061 | 2026-11-28 | PROPOSED | Gazette-reconciled toll import, class/directional crossing and unknown-cost policy | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
 | D-062 | 2026-11-28 | PROPOSED | Optional weather/traffic feeds only after terms/coverage proof; synthetic default | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
 | D-063 | 2026-11-28 | PROPOSED | Local reviewed geography/POIs and synthetic telemetry, source manifest and 15 proof gates | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
+| D-064 | 2026-11-28 | PROPOSED | Versioned operational rulebook; hard invariants vs soft objectives, legal regime review and no unsafe override | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
+| D-065 | 2026-11-28 | PROPOSED | Duty/credential, resource and loading capacity, vehicle eligibility and maintenance policy | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
+| D-066 | 2026-11-28 | PROPOSED | FEFO and custody/fulfilment separation, guarded lifecycle and immutable delivery/recovery | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
+| D-067 | 2026-11-28 | PROPOSED | Separate fuel/cost bases, cost reconciliation and 18 defined KPI measures | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
+| D-068 | 2026-11-28 | PROPOSED | 18 operational proof gates and logical model gaps reconciled before schema/master specification | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

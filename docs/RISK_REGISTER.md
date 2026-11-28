@@ -99,6 +99,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-93 | Actual vs synthetic source or clock conflation | High | 12,13,14 |
 | R-94 | External fetch, credential/privacy exposure or unbounded polling | High | 12,16,17 |
 | R-95 | Unpinned external source breaks replay or offline claim | High | 12,15,17 |
+| R-96 | Incorrect statutory regime or outdated legal wording hard-coded as current law | Critical | 13,16 |
+| R-97 | Driving time confused with duty/rest and unsafe employee scheduling | Critical | 13,16 |
+| R-98 | Payload capacity mistaken for legal axle/load placement or volumetric feasibility | Critical | 13,16 |
+| R-99 | Lot expiry, contamination, recall or return disposition undermines custody and safety | Critical | 13,15,16 |
+| R-100 | Invalid lifecycle transition, geofence-only delivery or premature trip closure | Critical | 13,15 |
+| R-101 | Fuel, labour, maintenance and cash cost bases conflated or double counted | High | 13,15 |
+| R-102 | KPI denominators, cancellation or incomplete cohorts bias reported performance | High | 13,14,15 |
+| R-103 | Rule breadth, ambiguous policy versions or simulated operator bypass exceed feasibility | High | 13,15,17,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -127,3 +135,5 @@ D-053 mitigation: initial local-only loopback profile, synthetic data and explic
 Batch 11 mitigations and gates: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). All prospective, open, unmeasured.
 
 Batch 12 mitigations and gates: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md). All prospective, open and unmeasured.
+
+Batch 13 mitigations and gates: [operational rules](research/13_OPERATIONAL_BUSINESS_RULES.md). All prospective, open and unmeasured.

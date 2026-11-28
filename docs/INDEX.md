@@ -29,5 +29,6 @@
 - [Batch 10: Logical data model and ERDs](research/10_LOGICAL_DATA_MODEL.md) (proposed, not executable schema).
 - [Batch 11: APIs, background operations and real-time communication](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) (live state governs status).
 - [Batch 12: South African external data and integrations](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) (live state governs status).
+- [Batch 13: Operational business rules, lifecycle and KPIs](research/13_OPERATIONAL_BUSINESS_RULES.md) (live state governs status).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

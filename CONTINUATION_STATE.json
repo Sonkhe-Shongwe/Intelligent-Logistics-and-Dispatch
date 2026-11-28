@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-12-REVIEW-20261128",
-    "parent_sha": "8756709f923c9e3e8d04a28c7687da8ec16180b5",
+    "id": "LAP-RESEARCH-13-REVIEW-20261128",
+    "parent_sha": "be68c1428ae271ea1c99f16d58bbbfbf9042595a",
     "date": "2026-11-28",
-    "scope": "Batch 12 South African data/provider feasibility and source-conflict research, 15 proof gates; Batch 11 accepted for progression only",
+    "scope": "Batch 13 operational rulebook, lifecycle, KPI dictionary and 18 proof gates; Batch 12 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 11,
+    "closed": 12,
     "batches": [
       {
         "id": "01",
@@ -90,12 +90,14 @@
       },
       {
         "id": "12",
-        "status": "REVIEW",
-        "report": "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md"
+        "status": "CLOSED",
+        "report": "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
+        "acceptance": "Owner 'next' after Batch 12 review and Batch 13 preview; bounded research accepted for progression only, not provider approval."
       },
       {
         "id": "13",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/13_OPERATIONAL_BUSINESS_RULES.md"
       },
       {
         "id": "14",
@@ -120,16 +122,15 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-12-OWNER-REVIEW",
+    "id": "RESEARCH-13-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review South African source/provider feasibility, fuel/toll data conflicts, synthetic/offline fallback and proof gates",
-    "next_action": "On owner direction close bounded Batch 12 research and begin Batch 13 operational business rules; no provider, source acquisition, implementation or legal compliance implicitly approved.",
+    "scope": "Review proposed operational rules, state transitions, legal applicability gaps and KPI definitions",
+    "next_action": "On owner direction close bounded Batch 13 research and begin Batch 14 UI/UX and dark Ace of Spades design; no policy, implementation or legal compliance implicitly approved.",
     "read": [
-      "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
+      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/10_LOGICAL_DATA_MODEL.md",
-      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
-      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -138,8 +139,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 13 operational rules when authorised",
-      "Batch 14 UX and dark Ace of Spades design"
+      "Batch 14 UI/UX and design system when authorised",
+      "Batch 15 engineering quality and testing"
     ]
   },
   "operation": {
@@ -147,7 +148,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 12 public research and progression from Batch 11 only; D-053 no-login and D-054 branding apply. No accounts, downloads, provider integration, paid service, implementation or deployment approved.",
+    "approved": "Owner 'next' authorises Batch 13 public research and progression from Batch 12 only; D-053 and D-054 apply. No binding policy, legal conclusion, code, installation or deployment approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }
