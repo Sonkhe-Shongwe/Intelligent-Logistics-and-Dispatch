@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "provenance": "Owner-pasted Windows output; no direct machine access",
+  "sync": {
+    "head": "3f9cb8b07dca14b308072261008a88ed42b1457f",
+    "files": 69,
+    "internal_links": 543,
+    "requirements": 106,
+    "status": "PASS (structural only)"
+  },
+  "source": {
+    "path": "proofs/m0/react_metadata_probe.py",
+    "blob": "85354382a3e32cff0908669b40efbf882c54ba03",
+    "sha256_windows_crlf": "826b03080209ccc03e525fb05b0394134667dd972e8831990bf20d693dff4ac6",
+    "verification": "Computed from GitHub source with CRLF; matches reported hash."
+  },
+  "owner_receipt": {
+    "scope": "P0.05 stage 2 metadata only; no install or package execution",
+    "started_utc": "2026-11-28T20:16:06.030472+00:00",
+    "source_sha256": "826b03080209ccc03e525fb05b0394134667dd972e8831990bf20d693dff4ac6",
+    "packages": [],
+    "status": "FAIL",
+    "node": "v24.22.0",
+    "error_type": "RuntimeError",
+    "error": "Metadata command failed (exit 1); review npm connectivity locally.",
+    "finished_utc": "2026-11-28T20:16:06.554464+00:00"
+  },
+  "outer_exit_code": 1,
+  "diagnosis": {
+    "inference": "Failed at npm version check before registry requests, given execution sequence and absent npm field.",
+    "reproduction": {
+      "environment": "Linux sandbox npm 10.9.2",
+      "same_config": "Exit prior to config file resolving; double-loading config as global, previously loaded as user",
+      "same_exit": 1,
+      "separate_config_output": "10.9.2",
+      "separate_exit": 0
+    },
+    "limit": "Target stderr suppressed by original probe; exact Windows error text unobserved. Strongly supported root cause, target fix not yet tested."
+  }
+}

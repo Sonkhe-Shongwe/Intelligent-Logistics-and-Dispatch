@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-REACT-METADATA-20261128",
-    "parent_sha": "672d40830cda50cef4e933c74432cea676c9dca3",
+    "id": "LAP-P0-A-REACT-METADATA-REPAIR-20261128",
+    "parent_sha": "3f9cb8b07dca14b308072261008a88ed42b1457f",
     "date": "2026-11-28",
-    "scope": "Record explicit stage 2 authorisation, preliminary public review, sandbox DNS limitation and metadata-only owner handoff; no install or acceptance delta",
+    "scope": "Reconcile failed owner metadata probe and reproduce/fix duplicate npm config; no package execution or acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,10 +149,11 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 2 bounded acquisition and proof authorised; stage 1 accepted. Exact metadata and graph review before installing or executing packages. Sandbox registry DNS unavailable.",
-    "next_action": "Owner syncs clean checkout and runs metadata-only react_metadata_probe.py, returns synced HEAD, JSON and exit. Review exact registry metadata and pin direct dependencies; generate/review lockfile and security/licence graph before any package installation or code execution. No repeat stage 1, no global install, production implementation or paid services.",
+    "scope": "P0.05 stage 2 authorised. Original metadata probe failed before registry; sandbox reproduced duplicate config defect, corrected script prepared; exact dependency review pending.",
+    "next_action": "Owner syncs clean checkout and runs corrected react_metadata_probe.py once; return synced HEAD, JSON and exit code. Do not repeat original failed revision. Review exact metadata and pin dependencies/lockfile before installation; no global install, production implementation or paid services.",
     "read": [
       "docs/engineering/m0/P0_A_REACT_METADATA_REVIEW.md",
+      "docs/engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json",
       "proofs/m0/react_metadata_probe.py",
       "docs/engineering/m0/P0_A_REACT_PROOF_PLAN.md",
       "docs/engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json",

@@ -80,3 +80,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-A React proof proposal](engineering/m0/P0_A_REACT_PROOF_PLAN.md) (dependency approval pending).
 
 - [P0-A React dependency metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md) (bounded acquisition authorised, owner metadata handoff pending).
+
+- [P0-A metadata failure receipt](engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json) (original failure preserved; targeted config repair documented).

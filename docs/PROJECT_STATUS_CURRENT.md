@@ -50,7 +50,7 @@ These are projections of the same acceptance rows, not additional credits or sou
 
 | Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 4/5 | ACTIVE | Framework-only proof passed; React scope authorised, metadata pending |
+| P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 4/5 | ACTIVE | Framework-only proof passed; metadata probe failed, corrected config prepared |
 | P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | PARTIAL | SQLite sandbox only |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
@@ -60,7 +60,7 @@ Historical M0 work-package inventory: 1/9 complete (M0.1), M0.2 active, M0.3 and
 
 ## Current work
 
-P0-A / M0.2: owner post-installation SDK/runtime diagnostic verified. P0 acceptance 15% -> 20% (+5 points), P0-A 60% -> 80%. P0.05 stage 1 actual Windows framework-only build/publish/HTTP passed (11/11, exact CRLF source hash); React stage 2 remains required; owner authorised bounded acquisition/proof, metadata access blocked in sandbox. [Metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md). Provider comparison and dependent runtime checks remain unexecuted. This checkpoint 20% -> 20%, P0-A 80% -> 80%; no new points. SDK first-run development certificate side effect recorded; no trust/removal authorised. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. Owner-installed SDK is recorded; no further installation, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
+P0-A / M0.2: owner post-installation SDK/runtime diagnostic verified. P0 acceptance 15% -> 20% (+5 points), P0-A 60% -> 80%. P0.05 stage 1 actual Windows framework-only build/publish/HTTP passed (11/11, exact CRLF source hash); React stage 2 remains required; owner authorised bounded acquisition/proof, metadata access blocked in sandbox; owner probe failed before registry access and config defect reproduced locally; corrected probe awaiting target receipt. [Metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md). Provider comparison and dependent runtime checks remain unexecuted. This checkpoint 20% -> 20%, P0-A 80% -> 80%; no new points. SDK first-run development certificate side effect recorded; no trust/removal authorised. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. Owner-installed SDK is recorded; no further installation, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
 
 ## Required reporting at every substantive checkpoint
 

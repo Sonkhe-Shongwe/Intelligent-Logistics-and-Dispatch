@@ -33,26 +33,39 @@ def main():
             raise RuntimeError("Cannot locate npm CLI at reviewed standard install path.")
         with tempfile.TemporaryDirectory(prefix="lapioche-react-metadata-") as tmp:
             root = Path(tmp)
-            config = root / "npmrc"
+            config = root / "user.npmrc"
+            global_config = root / "global.npmrc"
+            global_config.write_text("", encoding="utf-8")
             config.write_text("registry=" + REGISTRY + "\nstrict-ssl=true\nignore-scripts=true\n", encoding="utf-8")
             env = {k: v for k, v in os.environ.items()
                    if not k.lower().startswith(("npm_config_", "npm_token", "node_auth_token", "node_options"))}
-            env.update(NPM_CONFIG_USERCONFIG=str(config), NPM_CONFIG_GLOBALCONFIG=str(config),
+            env.update(NPM_CONFIG_USERCONFIG=str(config), NPM_CONFIG_GLOBALCONFIG=str(global_config),
                        NPM_CONFIG_CACHE=str(root / "cache"), NPM_CONFIG_REGISTRY=REGISTRY,
                        NPM_CONFIG_IGNORE_SCRIPTS="true", NPM_CONFIG_STRICT_SSL="true",
                        NPM_CONFIG_FETCH_RETRIES="0", NPM_CONFIG_FETCH_TIMEOUT="20000",
                        NPM_CONFIG_UPDATE_NOTIFIER="false", NPM_CONFIG_PROGRESS="false",
                        NPM_CONFIG_LOGLEVEL="error")
-            def run(args):
+            def run(args, stage):
                 p = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True,
                                    encoding="utf-8", errors="replace", timeout=35)
                 if p.returncode:
-                    raise RuntimeError("Metadata command failed (exit " + str(p.returncode) + "); review npm connectivity locally.")
+                    # Emit only allowlisted diagnostic categories, never raw npm stderr.
+                    combined = p.stderr + "\n" + p.stdout
+                    known = ("ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT",
+                             "E404", "E401", "E403", "EACCES", "EPERM", "EINVALIDPROXY",
+                             "CERT_HAS_EXPIRED", "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+                             "SELF_SIGNED_CERT_IN_CHAIN", "UNABLE_TO_GET_ISSUER_CERT_LOCALLY")
+                    codes = [code for code in known if re.search(r"\b" + code + r"\b", combined)]
+                    if "double-loading config" in combined:
+                        codes.append("DOUBLE_LOADING_CONFIG")
+                    receipt["failure"] = {"stage": stage, "exit_code": p.returncode,
+                                          "categories": codes or ["UNCLASSIFIED"]}
+                    raise RuntimeError("Command failed at " + stage + " (exit " + str(p.returncode) + ").")
                 return p.stdout.strip()
             def view(spec, fields):
-                return json.loads(run([node, str(cli), "view", spec, *fields, "--json"]))
-            receipt["node"] = run([node, "--version"])
-            receipt["npm"] = run([node, str(cli), "--version"])
+                return json.loads(run([node, str(cli), "view", spec, *fields, "--json"], "npm view " + spec))
+            receipt["node"] = run([node, "--version"], "node version")
+            receipt["npm"] = run([node, str(cli), "--version"], "npm version")
             for name in PACKAGES:
                 version = view(name + "@latest", ["version"])
                 if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
