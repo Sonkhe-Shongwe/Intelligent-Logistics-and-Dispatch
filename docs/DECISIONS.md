@@ -17,5 +17,8 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-011 | 2026-11-28 | PROPOSED | TMS control tower with fleet, logistics roster, minimal stock/traceability and costs; defer full ERP/WMS/HR | Batch 01, owner review pending |
 | D-012 | 2026-11-28 | PROPOSED | Batch/expiry, partial deliveries, return logistics, trailer and driver handover concepts; depth pending | Batch 01, owner review pending |
 | D-013 | 2026-11-28 | PROPOSED | Labelled simulation for demo, genuine geography subject to coverage/licensing | Batch 01, owner review pending |
+| D-014 | 2026-11-28 | PROPOSED | Independent domain/application/UI; evaluate commodity map/routing/solver components behind boundaries, no platform fork | [Batch 02](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md) |
+| D-015 | 2026-11-28 | PROPOSED | Map/list linked selection and saved views; draft/publish/execute separation, exception workflow, evidence and cost provenance | Batch 02 |
+| D-016 | 2026-11-28 | PROPOSED | Provider-neutral canonical telemetry and independent plan validation; technology and interfaces pending research | Batch 02 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

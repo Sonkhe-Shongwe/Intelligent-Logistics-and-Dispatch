@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-01-REVIEW-20261128",
-    "parent_sha": "bf6683f2bcb7dc460955d88af4261e6b290257b2",
+    "id": "LAP-RESEARCH-02-REVIEW-20261128",
+    "parent_sha": "2e45c391399e3f02db11da30ecb519e6f066ce9e",
     "date": "2026-11-28",
-    "scope": "Batch 01 domain evidence package for owner review; registry formatting and status-pointer consistency corrected; no implementation or decisions promoted",
+    "scope": "Batch 02 public documentation and licence comparison; Batch 01 bounded research accepted for progression by owner next; proposals remain unapproved",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,16 +18,18 @@
   },
   "research": {
     "total": 18,
-    "closed": 0,
+    "closed": 1,
     "batches": [
       {
         "id": "01",
-        "status": "REVIEW",
-        "report": "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md"
+        "status": "CLOSED",
+        "report": "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md",
+        "acceptance": "Owner 'next' after Batch 01 review and preview of Batch 02; interpreted as acceptance of bounded research for progression only, not approval of proposed decisions."
       },
       {
         "id": "02",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md"
       },
       {
         "id": "03",
@@ -96,20 +98,23 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-01-OWNER-REVIEW",
+    "id": "RESEARCH-02-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Batch 01 report prepared; owner acceptance and company/scope decisions pending",
-    "next_action": "Review Batch 01 recommendations and unresolved decisions with owner; on acceptance close Batch 01 and begin Batch 02 only when authorised.",
+    "scope": "Batch 02 evidence package and product recommendations for owner review",
+    "next_action": "Review Batch 02; on owner direction close bounded research and begin Batch 03 functional discovery. Preserve unapproved choices for explicit review.",
     "read": [
+      "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md",
       "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md",
+      "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
       "docs/SOURCE_REGISTER.md",
-      "docs/research/MASTER_RESEARCH_PLAN.md"
+      "docs/research/MASTER_RESEARCH_PLAN.md",
+      "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Record actual owner decisions without assuming approval",
-      "Research Batch 02 when authorised"
+      "Research Batch 03 when authorised",
+      "Record explicit company and scope decisions separately"
     ]
   },
   "operation": {
@@ -117,7 +122,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner authorised Batch 01 public research and documentation by requesting continuation; no implementation or other batch authorised.",
+    "approved": "Owner 'next' on 2026-11-28 after Batch 01 review and Batch 02 preview authorises Batch 02 public research and documentation; interpreted as acceptance of Batch 01 package for progression, not technical or product approvals.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

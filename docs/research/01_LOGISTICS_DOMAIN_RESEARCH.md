@@ -1,6 +1,6 @@
 # Batch 01 | Logistics industry and domain research
 
-Date: 2026-11-28. Status: REVIEW, pending owner acceptance. Authorised by owner request "okay lets continue with the research" following checkpoint 79a9fb9. Scope: business operating model, not code, architecture selection or legal certification.
+Date: 2026-11-28. Status: bounded research package accepted for progression on 2026-11-28 (owner 'next' following review and Batch 02 preview); live state governs status. No proposed product decisions approved. Authorised by owner request "okay lets continue with the research" following checkpoint 79a9fb9. Scope: business operating model, not code, architecture selection or legal certification.
 
 ## 1. Questions and evidence boundaries
 
@@ -96,3 +96,8 @@ E. Use labelled simulated operating events for portfolio demo, with real geograp
 ## 12. Exit review and continuation
 
 Domain research evidence package prepared: primary corporate references, SAP domain stages, GS1 traceability, government fuel/permit/food hygiene/toll sources and CSIR metric context inspected; comparisons, operating model, risks, proposed invariants and open choices recorded. Limitations above remain. No implementation, technology selection or measurable validation performed. Batch 01 is REVIEW, not CLOSED until owner accepts. Next: review owner decisions and authorise Batch 02 commercial/open-source comparison; do not auto-start. See [source register](../SOURCE_REGISTER.md), [decision register](../DECISIONS.md), [risk register](../RISK_REGISTER.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 13. Progression receipt
+
+2026-11-28: owner said "next" following Batch 01 review and explicit Batch 02 preview. Interpreted as acceptance of bounded research for progression and instruction to research Batch 02. This does not approve company assumptions, architecture, scope, external integrations or implementation. D-010 through D-013 remain PROPOSED. See [Batch 02](02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md).

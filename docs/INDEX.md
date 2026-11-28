@@ -15,6 +15,7 @@
 
 ## Research reports
 
-- [Batch 01: Logistics industry and domain research](research/01_LOGISTICS_DOMAIN_RESEARCH.md) (owner review pending; live state governs status).
+- [Batch 01: Logistics industry and domain research](research/01_LOGISTICS_DOMAIN_RESEARCH.md) (live state governs status).
+- [Batch 02: Competitor and similar project research](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md) (live state governs status).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.
