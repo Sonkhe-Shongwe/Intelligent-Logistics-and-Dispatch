@@ -9,3 +9,5 @@ A planned internal logistics and distribution platform for a fictional South Afr
 No working application, live fleet, benchmark, deployment or completed research batch is claimed. The fictional operation must be clearly labelled wherever demonstrated.
 
 Working display branding: LaPioché Logistique, subject to final accent/descriptor review under D-054. No mandatory login (D-053).
+
+Visual direction: professional and spacious; no mandatory dark theme (D-069). Exact light/dark palette and branding remain reviewable.

@@ -107,6 +107,13 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-101 | Fuel, labour, maintenance and cash cost bases conflated or double counted | High | 13,15 |
 | R-102 | KPI denominators, cancellation or incomplete cohorts bias reported performance | High | 13,14,15 |
 | R-103 | Rule breadth, ambiguous policy versions or simulated operator bypass exceed feasibility | High | 13,15,17,18 |
+| R-104 | Excessive branding, whitespace or density obscures operational hierarchy | High | 14,15,17 |
+| R-105 | Low contrast, map-only or drag-only interaction blocks accessible tasks | High | 14,15 |
+| R-106 | Map/list/filter/viewport or workspace selection diverges | High | 14,15 |
+| R-107 | Live interface misrepresents stale, paused, estimated or simulated state | High | 14,15 |
+| R-108 | Ambiguous confirmation or invalid/destructive command path corrupts state | Critical | 14,15,16 |
+| R-109 | Theme variants, screen count or premium UI features exceed feasibility | High | 14,17,18 |
+| R-110 | Unverified font, icon, map style or component asset licence | High | 14,16,17 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -137,3 +144,5 @@ Batch 11 mitigations and gates: [communication report](research/11_APIS_BACKGROU
 Batch 12 mitigations and gates: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md). All prospective, open and unmeasured.
 
 Batch 13 mitigations and gates: [operational rules](research/13_OPERATIONAL_BUSINESS_RULES.md). All prospective, open and unmeasured.
+
+Batch 14 mitigations and gates: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md). All prospective and open; token contrast arithmetic is not rendered accessibility proof.

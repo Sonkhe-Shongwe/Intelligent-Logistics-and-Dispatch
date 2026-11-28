@@ -249,6 +249,18 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-243 | [Road Traffic Regulations amendment 2014 Gazette 38142](https://www.gov.za/sites/default/files/gcis_document/201411/38142rg10303gon846.pdf) | 2026-11-28 | Text of 330B/330C mass and declaration inspected; screenshot cache miss; applicability and amended text unverified, no legal limit table. |
 | S-244 | [GS1 traceability standard explanation](https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-) | 2026-11-28 | Critical tracking events and key data elements; design inspiration, no GS1 certification. |
 | S-245 | [SCOR perfect customer order fulfilment](https://scor.ascm.org/performance/reliability/RL.1.1) | 2026-11-28 | Indexed-only lead; open returned one line. No claim of exact SCOR metric compliance. |
+| S-246 | [Carbon spacing](https://carbondesignsystem.com/elements/spacing/overview/) | 2026-11-28 | Tokenised component/layout spacing and density; not a requirement to adopt Carbon. |
+| S-247 | [Carbon data table guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) | 2026-11-28 | Original usage URL redirected here; table density, aligned toolbar and room for data, no library selected. |
+| S-248 | [Fluent 2 layout](https://fluent2.microsoft.design/layout) | 2026-11-28 | Space, hierarchy and responsive relationships; reference only. |
+| S-249 | [NN/g progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) | 2026-11-28 | Prioritise essential actions and defer secondary detail; practitioner guidance, no user test. |
+| S-250 | [MapLibre style expressions](https://maplibre.org/maplibre-style-spec/expressions/) | 2026-11-28 | Feature-based and zoom-based styles; feature-state on paint properties, version compatibility pending. |
+| S-251 | [ECharts accessibility](https://echarts.apache.org/handbook/en/best-practices/aria/) | 2026-11-28 | ARIA description and decals; not a substitute for accessible data and manual testing. |
+| S-252 | [MUI X licensing](https://mui.com/x/introduction/licensing/) | 2026-11-28 | Open-core MIT community and paid advanced features; exact feature/version/licence needs audit. |
+| S-253 | [WAI APG modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | 2026-11-28 | Focus management, keyboard and accessible labelling; implementation proof pending. |
+| S-254 | [WAI APG table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/) | 2026-11-28 | Static table semantics and distinction from interactive grid. |
+| S-255 | [Carbon typography](https://carbondesignsystem.com/elements/typography/overview/) | 2026-11-28 | Typography hierarchy and tokens; not selection of Carbon typeface. |
+| S-256 | [WAI APG grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | 2026-11-28 | Interactive grid keyboard/focus contract; prefer native table when adequate. |
+| S-257 | [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) | 2026-11-28 | Visibility, recognition, error prevention and recovery; design review checklist not measured UX. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -275,3 +287,5 @@ Batch 11 evidence: [communication report](research/11_APIS_BACKGROUND_OPERATIONS
 Batch 12 evidence: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md). 19 retrieved sources, two indexed-only leads, PDF visual limitation and tariff contradiction recorded. No acquisition or API execution.
 
 Batch 13 evidence: [operational rulebook](research/13_OPERATIONAL_BUSINESS_RULES.md). 13 retrieved references and one indexed-only lead; legal applicability unresolved, no implementation or tests.
+
+Batch 14 evidence: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md), 12 new opened references, S-037/042/166 revisited, calculated token contrast only; no implementation or usability tests.

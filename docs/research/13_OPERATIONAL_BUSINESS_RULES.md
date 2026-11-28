@@ -1,6 +1,6 @@
 # Batch 13 | Operational business rules, lifecycle and KPI definitions
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" after Batch 12 review and Batch 13 preview authorises Batch 13 and bounded acceptance of Batch 12 for progression only. D-053 no mandatory login and D-054 working LaPioché Logistique branding remain. No new company policy, legal certification, real operation, implementation or payroll system approved.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 13 review and revised theme direction; live state governs status; no proposed policy approved. Owner "next" after Batch 12 review and Batch 13 preview authorises Batch 13 and bounded acceptance of Batch 12 for progression only. D-053 no mandatory login and D-054 working LaPioché Logistique branding remain. No new company policy, legal certification, real operation, implementation or payroll system approved.
 
 ## 1. Basis and boundaries
 
@@ -155,3 +155,8 @@ B10 candidate catalogue is not final. Add explicit actual duty/activity ledger a
 D-064 propose versioned company rulebook with hard/soft separation, no unsafe override, legal regime review B16; D-065 propose roster duty/credential, resource/warehouse capacity and maintenance rules; D-066 propose FEFO, custody, state machines and immutable delivery/recovery evidence; D-067 propose fuel/financial basis, cost reconciliation and 18 KPI definitions; D-068 propose 18 gates and logical model gap reconciliation in B18. R-96 wrong legal regime/historical wording; R-97 duty/drive/rest misclassification; R-98 payload vs axle/volume/placement confusion; R-99 contamination/lot expiry/recall and returns misclassification; R-100 lifecycle loophole or unsafe closure; R-101 misleading cost basis/maintenance duplicate; R-102 biased KPI cohorts/denominators; R-103 rule breadth/ambiguous policy or UI bypass. All open, proposed domain/QA and legal review owners, no measured residual risk.
 
 Limitations: 13 retrieved references, one indexed-only SCOR lead. BCEA historical versions not full current consolidation; NBCRFLI scope and extension source retrieved but full amendment/Gazette and other regimes not audited. PDF screenshot attempts for circular, 2014 road amendment and municipal R638 copy failed; official R638 reg13 visual succeeded; BCEA original and amended scope/ordinary hours and NBCRFLI scope visual checked. No real company stakeholder validation, statutory certification, wage/axle limit calibration, operating data, executable rules or tests. B13 ready for review. Next B14 UI/UX and dark Ace of Spades visual design: navigation, map-first workflows, responsive density, design tokens, accessibility and screen catalogue under D-053/054. See [decisions](../DECISIONS.md), [risks](../RISK_REGISTER.md), [sources](../SOURCE_REGISTER.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 12. Progression receipt
+
+Owner 'next' and explicit theme correction authorise Batch 14 only. D-064–068 remain PROPOSED. D-069 supersedes mandatory dark theme. See [Batch 14](14_UI_UX_AND_DESIGN_SYSTEM.md).

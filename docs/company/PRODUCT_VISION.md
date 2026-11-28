@@ -7,7 +7,7 @@
 - Company brand direction: LaPioche with French-style final e (D-054). Owner corrected name to LaPioche and requested French-style final e. Working display proposal: LaPioché Logistique (acute accent, French descriptor); exact accent/descriptor interpreted by assistant and remain reviewable. ASCII LaPioche for code/paths; existing GitHub slug unchanged. Not a registered company or trademark clearance.
 - A specific company distributing its own products across South Africa using trucks and other vehicles.
 - Employee roster, dynamic petrol/diesel cost calculation and a rich, filterable, interactive live South African map with clickable routes.
-- Corporate theme: dark Ace of Spades. Exact logo, colours, wordmark and tagline remain open.
+- Visual direction (D-069, supersedes D-004 mandatory dark): professional, spacious interface; explore light, dark and other suitable treatments without a dark-only constraint. Optional restrained Ace of Spades brand influence remains reviewable. Light-first and optional dark are proposals; exact logo, colours, wordmark and tagline remain open.
 
 - Initial release must not require login/authentication setup (D-053). No registration, passwords, OAuth, external identity provider or identity-based RBAC prerequisite. Proposed local-only profile opens directly into operations, with synthetic operator attribution; optional simulated department switching is not security. Hosted/public writable access is not authorised under this scope. Preserve workspace isolation, audit, database integrity and secrets protection.
 

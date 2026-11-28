@@ -7,7 +7,7 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-001 | 2026-11-28 | SUPERSEDED | Original company name Lapioche; spelling updated by D-054 | Owner: "Lapioche is the name" |
 | D-002 | 2026-11-28 | APPROVED | Internal distribution of company's own products nationwide | Owner: "its own"; earlier national dispatch description |
 | D-003 | 2026-11-28 | APPROVED | Trucks/vehicles, employee roster, dynamic fuel calculation, rich filterable live SA map and clickable routes are desired capabilities | Owner's product description; exact behaviour pending research |
-| D-004 | 2026-11-28 | APPROVED | Dark Ace of Spades theme | Owner: "a dark ace of spade theme" |
+| D-004 | 2026-11-28 | SUPERSEDED | Original mandatory dark Ace of Spades theme; D-069 removes theme restriction | Owner: "a dark ace of spade theme" |
 | D-005 | 2026-11-28 | APPROVED | Research in batches; establish PilotODIN-style GitHub continuation first | Owner's research and continuation requests |
 | D-006 | 2026-11-28 | PROPOSED | Beverage manufacturing, company scale and national facility network | Assistant's working company proposal; see [vision](company/PRODUCT_VISION.md) |
 | D-007 | 2026-11-28 | PROPOSED | 18 batches in six phases, research gate before implementation | [Research plan](research/MASTER_RESEARCH_PLAN.md); exact plan and advancement remain subject to owner direction |
@@ -72,5 +72,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-066 | 2026-11-28 | PROPOSED | FEFO and custody/fulfilment separation, guarded lifecycle and immutable delivery/recovery | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
 | D-067 | 2026-11-28 | PROPOSED | Separate fuel/cost bases, cost reconciliation and 18 defined KPI measures | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
 | D-068 | 2026-11-28 | PROPOSED | 18 operational proof gates and logical model gaps reconciled before schema/master specification | [Batch 13](research/13_OPERATIONAL_BUSINESS_RULES.md) |
+| D-069 | 2026-11-28 | APPROVED | Owner withdraws mandatory dark theme; explore professional whitespace-oriented UI without restricting palette. D-004 superseded as mandatory theme; optional spade influence remains reviewable. | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
+| D-070 | 2026-11-28 | PROPOSED | Light-first neutral premium interface, restrained brand, optional dark through semantic tokens; exact palette/font not approved | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
+| D-071 | 2026-11-28 | PROPOSED | Map-first shell, 19 candidate views and eight task flows, progressive disclosure and responsive density | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
+| D-072 | 2026-11-28 | PROPOSED | Accessible interaction and state semantics, contrast tokens and common component contracts | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
+| D-073 | 2026-11-28 | PROPOSED | 15 UX proof gates and feasibility-gated UI library, optional dark and advanced features | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

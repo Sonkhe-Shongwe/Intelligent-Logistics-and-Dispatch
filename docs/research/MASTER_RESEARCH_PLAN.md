@@ -17,7 +17,7 @@ Proposed sequence as of 28 November 2026. Owner requested comprehensive research
 | 11 | APIs, real-time communication, async jobs, ordering, retries, idempotency | Interface and communication contracts |
 | 12 | South African external data: fuel, tolls, traffic, weather, road network, geocoding, GPS | Provider feasibility and data register |
 | 13 | Operational rules: roster, driver qualifications, cargo, stock, fuel, maintenance, finance | Invariants and state machines |
-| 14 | UX, map-first navigation, dark Ace of Spades brand, accessible interface, states | Experience architecture and design system |
+| 14 | UX, map-first navigation, professional whitespace-oriented visual exploration (D-069), accessible interface, states | Experience architecture and design system |
 | 15 | Engineering best practices, testing, CI/CD, code review, dependencies, observability | Engineering standards and QA framework |
 | 16 | Security, POPIA, relevant transport/employment rules, privacy, recovery, licences | Threat model and compliance/reliability plan |
 | 17 | Technical, financial and delivery feasibility, hardware, hosting, benchmark prototypes | Feasibility report and measured proof plan |

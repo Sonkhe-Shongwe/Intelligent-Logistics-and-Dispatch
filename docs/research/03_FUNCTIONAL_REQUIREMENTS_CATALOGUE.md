@@ -235,3 +235,8 @@ Record parent decision, rationale, impact, dependency and acceptance evidence wh
 ## Owner scope amendment: D-053 (2026-11-28)
 
 Owner explicitly rejects authentication/login setup for Lapioche initial release, citing House Price Intelligence setup friction. D-053 approves no mandatory login/authentication feature for initial local portfolio release. Local-only loopback, synthetic default operator, optional simulated departmental role selection (not access control), no public writable unauthenticated deployment are proposed safeguards. Keep workspace isolation, operational audit, data integrity, secrets protection and safe reset. Real multi-user authentication/authorisation deferred until separately authorised. Historical research remains evidence, not binding scope. FR-16-01/06 and NFR-06 are revised in place, retaining IDs; prior wording remains in Git history. Any older references to mandatory authentication/role login in discovery, architecture, technology, data design and verification gates are superseded for initial local scope. Security review and negative isolation tests remain mandatory before claims; no authentication implementation authorised.
+
+
+## Owner scope amendment: D-069 (2026-11-28)
+
+Mandatory dark theme D-004 superseded. Professional whitespace-oriented visual exploration permitted; exact palette, theme count and motif remain proposals. NFR-07 accessibility and FR-02 map usability remain unchanged in behaviour; their D-004 historical trace should now be read with D-069. No new mandatory UI library, theme, or screen implementation scope. See [Batch 14](14_UI_UX_AND_DESIGN_SYSTEM.md) and [screen catalogue](14_SCREEN_AND_INTERACTION_CATALOGUE.md).
