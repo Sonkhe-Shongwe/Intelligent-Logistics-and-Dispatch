@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-16-REVIEW-20261128",
-    "parent_sha": "7760a480858702d6ab35a9599eeadc404c3f5a1f",
+    "id": "LAP-RESEARCH-16A-REVIEW-20261128",
+    "parent_sha": "7a3a28cb1ca2fe636399e66db4c9bc0f82af7984",
     "date": "2026-11-28",
-    "scope": "Batch 16 local security, privacy, legal applicability, licensing and recovery research; 16 threats, 12 applicability entries and 16 gates; Batch 15 accepted for progression only",
+    "scope": "Graduate portfolio scope consolidation; Batch 16 accepted for progression only; D-084–086 owner direction, D-087–089 proposals",
     "state": "RECONCILED"
   },
   "phase": {
@@ -17,8 +17,8 @@
     "release_certified": false
   },
   "research": {
-    "total": 18,
-    "closed": 15,
+    "total": 19,
+    "closed": 16,
     "batches": [
       {
         "id": "01",
@@ -116,9 +116,15 @@
       },
       {
         "id": "16",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
-        "catalogue": "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md"
+        "catalogue": "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
+        "acceptance": "Owner 'okay i agree with you next' following scope and simple-login/cloud-ready discussion; bounded research acceptance for progression only, all security/legal gates remain open."
+      },
+      {
+        "id": "16A",
+        "status": "REVIEW",
+        "report": "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md"
       },
       {
         "id": "17",
@@ -131,29 +137,30 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-16-OWNER-REVIEW",
+    "id": "RESEARCH-16A-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review local no-login security, synthetic privacy, legal applicability, rights and recovery gaps",
-    "next_action": "On owner direction close bounded Batch 16 research and begin Batch 17 technical, financial and delivery feasibility; no implementation, installations, purchases, prototypes or compliance implicitly approved.",
+    "scope": "Review graduate demonstration scope, actors/use cases, simplified local login and database, one deployable application, optional hosted readiness and B17 proof plan",
+    "next_action": "On owner acceptance of bounded 16A consolidation, begin Batch 17 technical, financial and delivery feasibility research; no implementation, installation, prototype, spending or deployment implicitly approved.",
     "read": [
-      "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
-      "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
+      "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md",
+      "docs/DECISIONS.md",
+      "docs/company/PRODUCT_VISION.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
       "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
       "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
       "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
       "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
+      "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
       "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
-      "docs/company/PRODUCT_VISION.md",
-      "docs/DECISIONS.md",
-      "docs/RISK_REGISTER.md",
-      "docs/SOURCE_REGISTER.md",
+      "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
       "docs/research/MASTER_RESEARCH_PLAN.md",
-      "docs/research/RESEARCH_METHOD.md"
+      "docs/research/RESEARCH_METHOD.md",
+      "docs/RISK_REGISTER.md",
+      "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "Batch 17 technical and delivery feasibility when authorised",
+      "Batch 17 feasibility research when authorised",
       "Batch 18 master reconstruction blueprint"
     ]
   },
@@ -162,7 +169,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 16 public research and progression from Batch 15 only; D-053, D-054, D-069 apply. No actual tests, personal data, notifications, licence selection, implementation, deployment or spending approved.",
+    "approved": "Owner 'okay i agree with you next' approves graduate demo, simple genuine local login, locally controlled database and single-deployable cloud-ready direction D-084–086; bounded 16A consolidation and progression from 16. Exact stack/database/host and tiers remain proposals. No implementation, prototype, deployment, actual accounts, installation, purchases or spending approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

@@ -166,3 +166,5 @@ Batch 14 mitigations and gates: [UX research](research/14_UI_UX_AND_DESIGN_SYSTE
 Batch 15 mitigations and gates: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md). All prospective/open, no test or release evidence.
 
 Batch 16 mitigations and gates: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) and [threat catalogue](research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md). All open and unmeasured.
+
+Batch 16A scope amendment: D-085 replaces no-login assumption; D-086 adds optional hosted readiness. R-119/R-125 retain loopback/local trust risk but require actual login/session and hosted isolation checks if applicable. R-124 recovery must follow selected database provider. Additional prospective risks: SQLite write contention or incompatible spatial/constraint semantics (F17-02); hosted ephemeral data or lost authentication keys, shared visitor state or public admin exposure (F17-06); graph/assets exceed laptop/hosting resource budget (F17-03/07); excessive graduate scope or unreliable demo (F17-08). All open; see [consolidation](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md).

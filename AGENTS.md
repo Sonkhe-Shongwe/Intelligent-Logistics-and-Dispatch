@@ -14,6 +14,6 @@ Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Active branch: ma
 
 [Full continuation protocol](docs/continuation/PROTOCOL.md) | [Research method](docs/research/RESEARCH_METHOD.md) | [Decision register](docs/DECISIONS.md).
 
-Branding: D-054 governs current spelling; working display LaPioché Logistique. D-053 excludes mandatory login in initial local release. Historical research may retain earlier spelling and superseded auth proposals.
+Branding: D-054 governs current spelling; working display LaPioché Logistique. D-084–086 govern graduate demo, simple genuine local login and locally controllable, single-deployable/cloud-ready direction. D-085 supersedes D-053 authentication direction; no mandatory external identity or registration and no unauthenticated public writes. D-087 stack/database/host remain feasibility candidates; no deployment or spending authority. Historical research may retain earlier spelling and superseded auth/database proposals.
 
 Visual direction: D-069 supersedes mandatory dark D-004; do not constrain UI design to dark mode. Light-first and any specific palette or motif remain proposals pending review.

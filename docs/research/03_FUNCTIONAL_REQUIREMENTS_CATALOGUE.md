@@ -199,12 +199,12 @@ Basis: D-004; B01 §4; B02 §6; S-038. Dependencies: All.
 
 | ID | Tier | Proposed behaviour | Acceptance evidence |
 | --- | --- | --- | --- |
-| FR-16-01 | C | Open directly into the local control tower without login, registration or external identity provider. Maintain workspace-scoped operational commands and explicit simulated operator attribution. Actual user authentication, identity-based RBAC and depot-specific access control deferred under D-053. | Local startup opens dashboard without account setup; cross-workspace mutations rejected, no public writable unauthenticated API. |
+| FR-16-01 | C | Simple genuine local username/password sign-in using seeded fictional accounts; no mandatory external account, registration, email verification or OTP (D-085). Maintain workspace-scoped commands and attributable audit; exact role matrix proposed. | Local sign-in works without external identity setup; invalid login and unauthorised commands rejected; no public writable unauthenticated API. |
 | FR-16-02 | C | Maintain authorised configuration versions for units, operational rules, source freshness and price assumptions. | Historical trip calculation uses original version; changes audit actor/reason. |
 | FR-16-03 | C | Keep append-only audit events for consequential actions and corrections; retain links to affected records. | Attempted deletion of approved plan history blocked; corrections append new evidence. |
 | FR-16-04 | C | Show source health, connection status, errors and safe recovery; do not expose secrets. | Provider failure no credentials in UI/logs; status remains truthful. |
 | FR-16-05 | C | Support controlled backup, restoration and demo reset with explicit scope. | Restore fixture recovers expected records; reset cannot cross scenario boundaries. |
-| FR-16-06 | A | Saved views, optional simulated departmental role views, scoped data export and configurable notifications. Actual user role management and permission revocation deferred under D-053. | Views and exports respect selected workspace; simulated roles are not represented as security controls. |
+| FR-16-06 | A | Saved views, role-appropriate departmental views, scoped data export and configurable notifications; exact role matrix and account administration scope pending. | Views and exports respect workspace and applicable server permissions; cosmetic roles are not represented as security controls. |
 
 ## Non-functional requirements
 
@@ -217,7 +217,7 @@ Targets explicitly marked provisional are engineering hypotheses for measurement
 | NFR-03 | Live update latency | Provisional p95 accepted event-to-visible latest state <=2 s under declared fixture, excluding labelled external network delay; test burst, disconnect and ordering; freshness thresholds TBD. | D-003,R-04,R-09; 07,11,17 |
 | NFR-04 | Optimisation runtime | Provisional small fixture 25 orders/12 vehicles <=10 s for usable candidate; national fixture budget and quality threshold TBD in 06/17. Timeout explicit, no invalid plan. | D-003,R-14; 06,17 |
 | NFR-05 | Durability | Committed plan, stock and delivery outcomes survive restart; duplicate and concurrent commands tested; transaction failure leaves no partial allocations. | R-02,R-03,R-09; 10,11,15 |
-| NFR-06 | Security | Initial no-login local profile: restrict network exposure, preserve workspace/entity scoping, least-privilege service/database access, safe command boundaries and secrets protection. Identity-based access control and public multi-user deployment require separate approval and applicable security review. | D-053,S-038,R-05,R-81; 11,16 |
+| NFR-06 | Security | Local-first authenticated profile: restrict network exposure, preserve workspace/entity scoping, least privilege, safe commands, established password/session security and secrets protection. Optional hosted profile requires HTTPS, protected admin, isolation, persistent keys and separate security review/deployment approval. | D-085/086,S-038,R-05,R-81; 11,16,16A,17 |
 | NFR-07 | Accessibility | Propose WCAG 2.2 AA target for applicable web UI; keyboard, contrast, labels, non-colour cues, motion control, accessible status and linked table; evaluate applicability if desktop. | S-037,D-004,R-15; 14,15 |
 | NFR-08 | Reproducibility | Record seed, time, input/config and version hashes, environment and external-data snapshots when permitted; repeat fixed scenario and compare meaningful outputs. | R-13; 07,15,17 |
 | NFR-09 | Degraded operation | Map/provider/solver outage does not destroy committed state; explicit unavailable status, recover snapshot/delta; no silent straight-line route fallback. | R-06,R-07,R-09; 04,05,11,12 |
@@ -240,3 +240,6 @@ Owner explicitly rejects authentication/login setup for Lapioche initial release
 ## Owner scope amendment: D-069 (2026-11-28)
 
 Mandatory dark theme D-004 superseded. Professional whitespace-oriented visual exploration permitted; exact palette, theme count and motif remain proposals. NFR-07 accessibility and FR-02 map usability remain unchanged in behaviour; their D-004 historical trace should now be read with D-069. No new mandatory UI library, theme, or screen implementation scope. See [Batch 14](14_UI_UX_AND_DESIGN_SYSTEM.md) and [screen catalogue](14_SCREEN_AND_INTERACTION_CATALOGUE.md).
+
+## Owner scope amendment: D-084–086 (2026-11-28)
+Graduate portfolio scope, simple genuine local login, local data control and cloud readiness supersede conflicting D-053 authentication wording. Earlier D-053 amendment is historical. FR-16-01/06 and NFR-06 revised with IDs and tiers preserved. Full role matrix, database, host and security gates remain proposals. See [Batch 16A](16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md). No implementation or deployment approved.

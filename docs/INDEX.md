@@ -37,4 +37,6 @@
 - [Batch 16: Security, privacy, legal and licensing](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) (live state governs status).
 - [Batch 16: Threat and compliance catalogue](research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md) (proposed).
 
+- [Batch 16A: Graduate portfolio scope consolidation](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md) (owner direction and proposed scope; live state governs review).
+
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

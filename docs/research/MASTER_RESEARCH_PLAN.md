@@ -20,10 +20,11 @@ Proposed sequence as of 28 November 2026. Owner requested comprehensive research
 | 14 | UX, map-first navigation, professional whitespace-oriented visual exploration (D-069), accessible interface, states | Experience architecture and design system |
 | 15 | Engineering best practices, testing, CI/CD, code review, dependencies, observability | Engineering standards and QA framework |
 | 16 | Security, POPIA, relevant transport/employment rules, privacy, recovery, licences | Threat model and compliance/reliability plan |
-| 17 | Technical, financial and delivery feasibility, hardware, hosting, benchmark prototypes | Feasibility report and measured proof plan |
+| 16A | Graduate portfolio scope consolidation, actors, use cases, simple local authentication and controllable/cloud-ready architecture | Scope and decision reconciliation |
+| 17 | Technical, financial and delivery feasibility for graduate demo, hardware, SQLite vs PostgreSQL, local startup, optional hosting, benchmark proof plan | Feasibility report and measured proof plan |
 | 18 | Consolidation, approved requirements, decisions, roadmap, acceptance criteria | Master reconstruction blueprint and implementation roadmap |
 
-Phases: I 01-03; II 04-07; III 08-11; IV 12-14; V 15-17; VI 18. Investigate high-risk dependencies early across batches where necessary; do not defer a known feasibility blocker until 17. Any prototype or external acquisition requires separate scope and approval. No architecture is locked by the order of research.
+Phases: I 01-03; II 04-07; III 08-11; IV 12-14; V 15-16, 16A, 17; VI 18. Investigate high-risk dependencies early across batches where necessary; do not defer a known feasibility blocker until 17. Any prototype or external acquisition requires separate scope and approval. No architecture is locked by the order of research.
 
 Candidate starting points only: commercial fleet tools Samsara, Geotab, Onfleet, Cartrack; open source Traccar; maps MapLibre/Mapbox/Google Maps/Leaflet/deck.gl; OSM/Geofabrik; Valhalla/OSRM/GraphHopper; OR-Tools/VROOM/Timefold; PostgreSQL/PostGIS; South African DMPR and SANRAL. Verify current documentation and suitability when researching each batch. These names are not recommendations or verified integration choices.
 
