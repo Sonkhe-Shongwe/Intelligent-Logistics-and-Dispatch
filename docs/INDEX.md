@@ -108,4 +108,4 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0-B combined restore reconciliation](engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md), [SQLite observed lock](../proofs/m0/sqlite_restore_observed_lock.json) and [static recovery probe](../proofs/m0/database_sqlite_recovery_probe.py) (both restores succeeded; selected static inspections complete; remaining terms accepted).
 
-- [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (verified feed and build-asset review; no runtime yet).
+- [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (stage A reconciled; [stage B runner](../proofs/m0/sqlite_runtime_stage_b.py), [disposable harness](../proofs/m0/sqlite_p07_harness.cs) prepared; privilege disposition pending).
