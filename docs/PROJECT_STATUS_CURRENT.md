@@ -60,7 +60,7 @@ Historical M0 work-package inventory: 1/9 complete (M0.1), M0.2 active, M0.3 and
 
 ## Current work
 
-P0-A / M0.2: owner post-installation SDK/runtime diagnostic verified. P0 acceptance 15% -> 20% (+5 points), P0-A 60% -> 80%. Next P0.05 stage 1 disposable native web proof; React stage 2 remains required. Actual local Windows build, provider comparison and all dependent runtime checks remain unexecuted. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. No installs, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
+P0-A / M0.2: owner post-installation SDK/runtime diagnostic verified. P0 acceptance 15% -> 20% (+5 points), P0-A 60% -> 80%. Next P0.05 stage 1 disposable native web proof; React stage 2 remains required. Actual local Windows build, provider comparison and all dependent runtime checks remain unexecuted. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. Owner-installed SDK is recorded; no further installation, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
 
 ## Required reporting at every substantive checkpoint
 

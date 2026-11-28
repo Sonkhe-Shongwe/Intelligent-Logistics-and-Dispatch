@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-SDK-VERIFIED-20261128",
-    "parent_sha": "43f587757afcfb1bab7794677309b8e144efd261",
+    "id": "LAP-CONTINUATION-READINESS-20261128",
+    "parent_sha": "c57d3ad70ded36e79544e47cfd1d0a8ac3790544",
     "date": "2026-11-28",
-    "scope": "Owner target SDK and Node/npm diagnostic accepted; P0.04 PASS; stage 1 native web probe prepared, not run",
+    "scope": "Validate and strengthen master continuation documentation; P0.05 owner handoff pending, score unchanged",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,31 +148,21 @@
   },
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
-    "status": "IN_PROGRESS",
-    "scope": "P0.05 disposable native C#/React build and same-origin published startup proof; stage 1 framework-only prepared, stage 2 React dependencies separately reviewed. No M1.",
-    "next_action": "Owner syncs clean checkout and explicitly runs framework-only native_web_probe.py; reports receipt. Stage 1 alone earns no P0.05 credit. Review separate bounded React dependency acquisition before stage 2; no hosted account, database installation, spending or M1.",
+    "status": "BLOCKED",
+    "scope": "P0.05 stage 1 disposable native web proof prepared and requested; await actual owner-local result. Stage 2 React dependencies separately reviewed. No M1.",
+    "next_action": "Owner supplies existing P0.05 stage 1 receipt if already run; if not run, owner syncs clean checkout and explicitly executes the reviewed framework-only native_web_probe.py, returns synced HEAD, JSON receipt and exit code. Reconcile any uncertain outcome before repeating. Stage 1 alone earns no P0.05 credit; separate bounded React dependency review follows. No hosted account, database installation, spending or M1.",
     "read": [
       "docs/engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md",
       "proofs/m0/native_web_probe.py",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/PHASE_WORKFLOW.md",
       "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md",
       "docs/continuation/LOCAL_WORKFLOW.md",
       "scripts/repo_flow.py",
-      "docs/engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md",
       "docs/specification/README.md",
-      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/specification/SYSTEM_DESIGN.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
-      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
-      "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "docs/DECISIONS.md",
-      "proofs/m0/Inspect-LaPioche.ps1",
-      "docs/engineering/m0/design_exploration.html",
-      "docs/engineering/m0/PROOF_RECEIPT_TEMPLATE.json",
-      "proofs/m0/sqlite_probe.py",
-      "docs/engineering/m0/sqlite_probe_receipt.json"
+      "docs/engineering/m0/CONTINUATION_READINESS_2026-11-28.md"
     ],
     "after": [
       "Actual M0 provider/Identity/native solver/map tests",

@@ -6,6 +6,7 @@
 | [Agent instructions](../AGENTS.md) | Standing operating rules |
 | [Live state](../CONTINUATION_STATE.json) | Sole current task, batch progress and operation status |
 | [Continuation protocol](continuation/PROTOCOL.md) | Recovery and publication contract |
+| [Continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) | Dated verification evidence, not a live status ledger |
 | [Company/product vision](company/PRODUCT_VISION.md) | Owner direction and working assumptions |
 | [Decision register](DECISIONS.md) | Approved vs proposed choices |
 | [Master research plan](research/MASTER_RESEARCH_PLAN.md) | Proposed batch scope and deliverables |

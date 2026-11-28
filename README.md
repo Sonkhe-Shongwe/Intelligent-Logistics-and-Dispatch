@@ -2,7 +2,7 @@
 
 A planned internal logistics and distribution platform for a fictional South African company. The project is a flagship software engineering portfolio initiative for graduate applications in 2027 for 2028 intakes.
 
-**Start here:** [START_HERE.md](START_HERE.md). Research is complete; M0 technical feasibility and design exploration is authorised. Production implementation is not authorised. See [live state](CONTINUATION_STATE.json) for the current batch. Company operating assumptions, technical choices and detailed scope remain open unless explicitly approved.
+**Start here:** [START_HERE.md](START_HERE.md). Research is complete; M0 technical feasibility and design exploration is authorised. Production implementation is not authorised. See [live state](CONTINUATION_STATE.json) for the current authorised task. Company operating assumptions, technical choices and detailed scope remain open unless explicitly approved.
 
 [Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
 
@@ -18,6 +18,6 @@ Delivery direction: desktop-first web application with optional PWA and local of
 
 [M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Limited disposable database proof only; target environment and stack selection remain open.
 
-[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Local Windows setup remains to be verified.
+[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Owner-reported Windows checkout, sync and toolchain discovery are verified; native build and local push remain unverified.
 
 [Current project status and P-style scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md). Percentages reflect explicit evidence rather than estimated project completion.
