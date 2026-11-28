@@ -52,3 +52,5 @@ Further research results, specifications, architecture decisions, design and val
 
 ## Engineering evidence
 - [M0 initial feasibility receipt](engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md) (partial, sandbox-only; live state governs).
+
+- [Documentation audit, 28 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md) (audit of pre-audit HEAD; findings pending remediation).

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-INITIAL-PROOF-20261128",
-    "parent_sha": "00bb5508318adb871d1037abf4099a38eb61bf2a",
+    "id": "LAP-M0-DOC-AUDIT-20261128",
+    "parent_sha": "e39bbf4e1c2c57ba781f6cf192a5663d45f14895",
     "date": "2026-11-28",
-    "scope": "Bounded zero-cost M0 authorised; sandbox inventory, six SQLite assertions, initial design exploration, target inventory pending",
+    "scope": "Documentation audit of all tracked files; findings only; M0 target inventory blocker retained",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
     "status": "BLOCKED",
     "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
-    "next_action": "Owner runs read-only Windows inventory or supplies equivalent OS/CPU/RAM/GPU/disk/tool versions; review initial visual directions. Use verified target environment and actual free toolchain before provider/solver tests. No external account or paid use; no M1.",
+    "next_action": "Review documentation audit and authorise targeted remediation before M1; retain M0 target inventory blocker. Owner runs read-only Windows inventory or supplies equivalent specs/tool versions; review design directions. No external account or paid use; no M1.",
     "read": [
+      "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md",
       "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
       "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
       "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
