@@ -96,7 +96,8 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B metadata receipt](engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json), [exact candidate pins](../proofs/m0/database_candidate_pins.json) and [next acquisition boundary](engineering/m0/P0_B_ACQUISITION_SCOPE.md).
 
 - [P0-B static direct archive inspection probe](../proofs/m0/database_archive_probe.py) (owner run reconciled; no restore).
-- [P0-B archive inspection report](engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md) (7/7 direct archives, next restore-only authority pending).
+- [P0-B archive inspection report](engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md) (7/7 direct archives; historical next authority proposal).
+- [P0-B restore-only handoff](engineering/m0/P0_B_RESTORE_ONLY_PLAN.md) and [probe](../proofs/m0/database_restore_probe.py) (approved, owner execution requested; no build).
 
 ## Migration and continuity
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).

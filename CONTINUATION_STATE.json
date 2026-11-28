@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-STATIC-RECEIPT-20261128",
-    "parent_sha": "8980caed78158b04f8b192cb7722626402e7fd15",
+    "id": "LAP-P0-B-RESTORE-ONLY-PREPARED-20261128",
+    "parent_sha": "9d85e8708d7431af519394ff5b3d930415c9522a",
     "date": "2026-11-28",
-    "scope": "Reconcile owner static archive inspection receipt and licence/native evidence; next restore-only authority pending; no acceptance or authority delta",
+    "scope": "Record owner restore-only approval and direct MIT disposition; prepare isolated graph/audit probe and owner handoff; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 seven direct archives inspected and receipt reconciled; direct licence identification complete; four licence acceptance flags and isolated transitive restore/audit authority pending.",
-    "next_action": "Obtain explicit owner approval for bounded isolated per-provider NuGet restore-only graph resolution/audit and direct MIT licence disposition as proposed in archive inspection report. On approval prepare reviewed script/limits and owner-local handoff. Do not repeat metadata or static archive proof. No build/package runtime, PostgreSQL acquisition/installation, production, hosting or M1.",
+    "scope": "P0-B B1 approved isolated restore-only graph/audit proof prepared; owner-local execution requested; outcome unconfirmed.",
+    "next_action": "Owner runs reviewed database_restore_probe.py once after clean sync and offline self-test, normal non-admin Windows PowerShell; returns original LaPioche-Restore-*.json, synced HEAD, self-test output and outer exit. If already run recover existing receipt before retry/sync; review exact lock/audit/source/signature/licences and partial failures. No build/runtime, PostgreSQL acquisition/installation, hosting, production or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_RESTORE_ONLY_PLAN.md",
+      "proofs/m0/database_restore_probe.py",
       "docs/engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md",
       "docs/continuation/MIGRATION_HANDOFF_2026-11-28.md",
       "proofs/m0/database_archive_probe.py",
@@ -183,7 +185,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }
