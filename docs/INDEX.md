@@ -114,3 +114,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Full documentation audit, 29 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md) (repository-wide structural scan and live governance remediation; historical evidence preserved).
 
 - [P0.07 first actual SQLite CI proof and reconciliation](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md), [exact logged receipt](engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json), [CI harness](../proofs/m0/sqlite_p07_ci_harness.cs), [CI wrapper](../proofs/m0/sqlite_runtime_ci.py), [CI stage B](../proofs/m0/sqlite_runtime_ci_stage_b.py) (DB01–09 PASS, first one-use run disarmed).
+
+- [P0.06 PostgreSQL native candidate review and bounded CI plan](engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md) (18.7-2 packaging candidate, provisional corroborated hash, direct publisher sidecar and bundle inspection pending; no acquisition/runtime yet).

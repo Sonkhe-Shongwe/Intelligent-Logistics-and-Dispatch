@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-07-CI-PASS-20261129",
-    "parent_sha": "e55e8cabb830875696d0d8ba49c4518f58f3cd11",
+    "id": "LAP-P0-06-POSTGRESQL-NATIVE-REVIEW-20261129",
+    "parent_sha": "b5e9b0b4f3b4647e9ad593fd209d5e1bab163b26",
     "date": "2026-11-29",
-    "scope": "Reconcile first successful one-use CI run, preserve exact receipt and proof source, disarm activation and award P0.07 only",
+    "scope": "Read-only exact PostgreSQL candidate packaging/provenance review and bounded CI acquisition/runtime plan; no execution or acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
-    "status": "READY",
-    "scope": "P0.07 actual SQLite candidate proof passed on equivalent hosted Windows x64; both graphs/static/licences reconciled; P0.06 PostgreSQL native engine proof preparation next.",
-    "next_action": "Perform bounded read-only PostgreSQL native engine candidate metadata/rights/checksum/version/prerequisite verification, then present exact R0 isolated P0.06 CI acquisition/runtime scope for applicable explicit authority. Preserve common fixture and measured equivalent runner conditions; no SQLite repeat, no owner-local commands, no new native engine acquisition or Identity execution without authority. P0.08 comparison after P0.06; no provider selection, production, hosting or M1.",
+    "status": "BLOCKED",
+    "scope": "P0.07 accepted, P0.06 native PostgreSQL 18.7-2 candidate read-only review complete at available scope; publisher sidecar and actual bundle signatures/licences unresolved; bounded static then conditional runtime CI authority pending.",
+    "next_action": "Obtain explicit owner approval for exact PostgreSQL 18.7-2 R0 standard public Windows CI native archive metadata/acquisition/static inspection and conditional subsequent P0.06 runtime within reviewed plan. Retrieve official sidecar before download, match corroborated SHA256, verify native signatures and actual bundled terms; independently reconcile static receipt before runtime. Stop on unresolved terms or changed inputs. No PostgreSQL engine acquisition/CI execution until approval; no SQLite repeat, Identity, production, hosting or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json",
       "proofs/m0/sqlite_p07_ci_harness.cs",

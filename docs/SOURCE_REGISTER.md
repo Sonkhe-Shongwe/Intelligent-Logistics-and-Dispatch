@@ -339,6 +339,14 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-333 | [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) | 2026-11-29 | Retrieved current documentation: standard public-repository hosted runner compute free; private plans metered allowances. No account-specific billing inspected. |
 | S-334 | [GitHub Actions runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing) | 2026-11-29 | Retrieved current documentation: larger runners not free for public repositories. No paid runner authorised. |
 | S-335 | [GitHub workflow triggering](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) | 2026-11-29 | Retrieved documentation: event/token-dependent triggers; GITHUB_TOKEN push recursion restriction. Actual LaPioché activation not tested. |
+| S-336 | [PostgreSQL 18.7 release notes](https://www.postgresql.org/docs/release/18.7/) | 2026-11-29 | Current maintenance release indexed, 12 November 2026. |
+| S-337 | [PostgreSQL version policy](https://www.postgresql.org/support/versioning/?force_isolation=true) | 2026-11-29 | Supported 18.7 branch through 14 November 2030; 19.0 also available. |
+| S-338 | [EDB 18.7-2 release](https://github.com/EnterpriseDB/edb-installers/releases/tag/REL_18_7-2) | 2026-11-29 | GitHub API inspected exact release tag, 19 November, Windows patch packaging; no attached binary. |
+| S-339 | [EDB issue 820](https://github.com/EnterpriseDB/edb-installers/issues/820) | 2026-11-29 | GitHub API retrieved author hash and contributor sidecar/signature clarification; actual unsigned sidecar unavailable, no binary verification. |
+| S-340 | [Independent Chocolatey client test](https://gist.github.com/choco-bot/75cdcc3fb8f58b674a2d830dc95794db) | 2026-11-29 | Indexed exact ZIP URL, 371.47 MB and matching provisional hash; not publisher evidence or licence/security clearance. |
+| S-341 | [EDB Windows requirements](https://www.enterprisedb.com/docs/supported-open-source/postgresql/installing/requirements/) | 2026-11-29 | Indexed installer prerequisites; standalone native dependency load not tested. |
+| S-342 | [PostgreSQL 18 cluster creation](https://www.postgresql.org/docs/18/creating-cluster.html) | 2026-11-29 | Indexed owned cluster directory and SCRAM recommendation; no cluster started. |
+| S-343 | [PostgreSQL 18 pg_restore](https://www.postgresql.org/docs/18/app-pgrestore.html) | 2026-11-29 | Indexed restore into separately owned database using native tools; actual restore not run. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
