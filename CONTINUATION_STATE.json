@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-REACT-PINS-20261128",
-    "parent_sha": "0adaee90f5a6c91166a6452afd1a34b7cf0440c2",
+    "id": "LAP-P0-A-REACT-LOCK-REVIEW-20261128",
+    "parent_sha": "ebd4b8dd183e09c9692c879d5a3a9ca2dee1907e",
     "date": "2026-11-28",
-    "scope": "Reconcile successful six-package metadata receipt, freeze direct proof pins, prepare lockfile-only resolution/audit; no install or score delta",
+    "scope": "Preserve exact owner lock/audit receipt, frozen lockfile, bounded MPL review and prepare locked React browser proof; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,13 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 2 authorised; stage 1 accepted, corrected metadata 6/6 passed, direct pins frozen for fixture. Complete transitive graph/lock/audit review before install.",
-    "next_action": "Owner syncs clean checkout and runs react_lockfile_probe.py once; return complete JSON receipt (including exact lockfile base64/parsed graph and audit) and exit, preferably attach saved output file. Review all transitive versions, sources, integrity, licences, advisories, native/script entries before npm ci. No repeat metadata or stage 1, no global install, production implementation or paid services.",
+    "scope": "P0.05 stage 2 authorised; exact lockfile and advisory review received; MPL flags resolved for private disposable proof only. Await owner execution of reviewed frozen React/ASP.NET browser probe.",
+    "next_action": "Owner syncs clean checkout and runs react_web_probe.py once; existing browser opens synthetic loopback fixture, leave open until terminal completes; return complete JSON/exit and screenshot if available. Reconcile build, browser and cleanup evidence before P0.05 credit. No repeat lock/metadata/stage 1, no global install, product implementation or paid services.",
     "read": [
+      "docs/engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md",
+      "docs/engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json",
+      "proofs/m0/react_fixture/package-lock.json",
+      "proofs/m0/react_web_probe.py",
       "docs/engineering/m0/P0_A_REACT_METADATA_SUCCESS_RECEIPT.json",
       "proofs/m0/react_fixture/package.json",
       "proofs/m0/react_lockfile_probe.py",

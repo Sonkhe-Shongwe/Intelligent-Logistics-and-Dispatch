@@ -26,3 +26,7 @@ Owner explicitly authorised bounded zero-cost acquisition and P0.05 stage 2 proo
 ## Metadata and pinned graph handoff
 
 Corrected metadata probe 6/6 PASS; exact direct pins frozen for disposable fixture only. See [metadata receipt](P0_A_REACT_METADATA_SUCCESS_RECEIPT.json) and [review](P0_A_REACT_METADATA_REVIEW.md). Next resolve and audit the lockfile without installing or executing dependencies; inspect complete returned graph and exact bytes before package acquisition. Original authorisation remains sufficient, no new approval requested. Stage 2 remains unexecuted.
+
+## Locked graph and build handoff
+
+[Graph review](P0_A_REACT_LOCKFILE_REVIEW.md) completed for disposable local use only; exact [lockfile](../../../proofs/m0/react_fixture/package-lock.json) preserved. Owner runs [React web probe](../../../proofs/m0/react_web_probe.py) from synced clean checkout. Existing browser opens the local fixture; leave it open until the terminal returns, then close tab and supply JSON receipt/exit code. No repeat resolution, stage 1 or metadata. Probe prepared but not target-tested. P0.05 not yet passed.
