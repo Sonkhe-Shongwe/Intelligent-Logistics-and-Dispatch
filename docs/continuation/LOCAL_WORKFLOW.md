@@ -36,3 +36,7 @@ Before editing, sync and read START_HERE, live state and scoped references. Revi
 Exact helper Git blob da8dfb5a5bb50a13ed95e5994273f37c2ed7b4cc, SHA256 05c0de8d883b209b36fe36e1388f9be9915382e7117212b362e8c1a5d03078e9. Executed Python 3.13.5, Git 2.47.3 in disposable Linux Git fixture; Python compile succeeded; clean index and HEAD validation passed; broken link, dirty working tree, sensitive .env filename, pending UNKNOWN operation and wrong remote rejected. All fixture-only; actual full repository checkout and Windows execution not tested. Direct sandbox git ls-remote failed DNS, GitHub connector used for publication. No real push attempted by helper, no local owner access. No cost incurred. 
 
 Next: owner clones actual repository and runs status/check, then Windows inventory from [proofs](../../proofs/m0/Inspect-LaPioche.ps1). Return output; actual owner-side clone and sync verified only then. M0 still active, M1 not authorised. 
+
+## Owner checkout verification
+
+Owner reported clean main at 915c287c355e70b04c77b54fe3125a34c6535185 and successful structural check of 59 tracked files, 488 links and 106 requirements on Windows/Python 3.12.3. See [target inventory receipt](../engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md). Actual sync/push still untested. Sync before further work after remote checkpoints.

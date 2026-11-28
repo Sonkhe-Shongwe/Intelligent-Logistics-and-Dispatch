@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-LOCAL-WORKFLOW-20261128",
-    "parent_sha": "aa5e25436ef56daae50432ec0b35eb0c434c1345",
+    "id": "LAP-M0-TARGET-INVENTORY-20261128",
+    "parent_sha": "915c287c355e70b04c77b54fe3125a34c6535185",
     "date": "2026-11-28",
-    "scope": "Local-to-GitHub helper and workflow; disposable Git fixture validation, owner clone pending",
+    "scope": "Owner-supplied Windows inventory and local structural validation receipt; M0.2 toolchain diagnostics",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,11 +147,12 @@
     ]
   },
   "task": {
-    "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
-    "status": "BLOCKED",
-    "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
-    "next_action": "Owner clones existing repository to unused local Windows path, checks status and structural validation, runs read-only inventory; share results. Local clone/sync/push not verified. M0 proof remains blocked on target inventory, no M1.",
+    "id": "M0-02-TOOLCHAIN-VERIFICATION",
+    "status": "IN_PROGRESS",
+    "scope": "Verify target .NET SDK/runtimes and available development tools; propose bounded native zero-cost setup and actual comparative proof sequence. Target inventory received, no full gate PASS.",
+    "next_action": "Owner syncs local clean checkout to latest checkpoint and reports read-only dotnet SDK/runtime version diagnostics; establish explicit permitted native setup before installations. Actual provider/Identity/solver/map proofs remain open; no M1, cloud accounts or spending.",
     "read": [
+      "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md",
       "docs/continuation/LOCAL_WORKFLOW.md",
       "scripts/repo_flow.py",
       "docs/engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md",

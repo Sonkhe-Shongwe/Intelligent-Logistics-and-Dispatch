@@ -65,3 +65,5 @@ Further research results, specifications, architecture decisions, design and val
 
 ## Local development
 - [Local-to-GitHub workflow](continuation/LOCAL_WORKFLOW.md) (safe synchronisation and structural validation).
+
+- [Target Windows inventory and local checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) (owner-provided output; runtime proofs pending).
