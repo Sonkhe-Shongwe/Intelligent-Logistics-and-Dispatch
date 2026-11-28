@@ -70,7 +70,7 @@ Further research results, specifications, architecture decisions, design and val
 - [Future proof receipt template](engineering/m0/PROOF_RECEIPT_TEMPLATE.json) (not executed evidence).
 
 ## Local development
-- [Cloud-first engineering and R0 execution](continuation/CLOUD_ENGINEERING_WORKFLOW.md) (current engineering direction, cost gate and CI evidence routing).
+- [Cloud-first engineering and R0 execution](continuation/CLOUD_ENGINEERING_WORKFLOW.md) (current PilotODIN-style execution, public standard-runner R0 eligibility and CI evidence routing).
 - [Local-to-GitHub workflow](continuation/LOCAL_WORKFLOW.md) (local fallback, safe synchronisation and structural validation).
 
 - [Target Windows inventory and local checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) (historical inventory, checkout and SDK/sync evidence; subsequent P0-A runtime receipts below).
@@ -110,3 +110,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B combined restore reconciliation](engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md), [SQLite observed lock](../proofs/m0/sqlite_restore_observed_lock.json) and [static recovery probe](../proofs/m0/database_sqlite_recovery_probe.py) (both restores succeeded; selected static inspections complete; remaining terms accepted).
 
 - [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (stage A reconciled; [stage B runner](../proofs/m0/sqlite_runtime_stage_b.py), [disposable harness](../proofs/m0/sqlite_p07_harness.cs) prepared; cloud routing and cost gate pending, local privilege guard retained).
+
+- [Full documentation audit, 29 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md) (repository-wide structural scan and live governance remediation; historical evidence preserved).

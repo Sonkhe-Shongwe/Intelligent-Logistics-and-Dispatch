@@ -18,8 +18,8 @@ Delivery direction (D-101): desktop-first full-stack web application, not an inf
 
 [M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Historical limited Python SQLite proof only. P0-A target environment and native integration accepted; P0-B actual provider comparison and final stack selection remain open.
 
-[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Owner-reported Windows checkout, sync, toolchain and native web integration are verified at recorded scope; actual local push remains untested.
+[Cloud-first engineering and R0 workflow](docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md): PilotODIN-style isolated, bounded free standard public-repository CI; activation pending. [Local fallback](docs/continuation/LOCAL_WORKFLOW.md) retains safe clone, validation and device-specific evidence. Owner Windows checkout, sync, toolchain and native web integration verified at recorded scope; actual local push untested.
 
 [Current project status and P-style scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md). Percentages reflect explicit evidence rather than estimated project completion.
 
-[Migration handoff and documentation audit](docs/continuation/MIGRATION_HANDOFF_2026-11-28.md): dated recovery instructions for the outstanding P0-B archive inspection. The live state remains authoritative; do not repeat verified work.
+[Migration handoff and documentation audit](docs/continuation/MIGRATION_HANDOFF_2026-11-28.md): historical recovery instructions; the archive inspection has since been reconciled. The live state remains authoritative; do not repeat verified work.

@@ -1,6 +1,6 @@
 # LaPioché Logistique | Start or resume
 
-Use this repository as the authoritative continuity source. Active branch: `main`. Do not resume from remembered chat summaries alone.
+Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
 1. Resolve the actual main branch HEAD. Read this file, [AGENTS.md](AGENTS.md), [CONTINUATION_STATE.json](CONTINUATION_STATE.json) and the [continuation protocol](docs/continuation/PROTOCOL.md) at that exact commit.
 2. Validate repository identity, checkpoint ancestry, task and batch references, scorecard arithmetic, operation status and current authority. Reconcile any unresolved operation, concurrent change or missing evidence before execution.
@@ -25,7 +25,7 @@ Retrieve relevant specifications, decisions, dated migration handoff and histori
 
 Preserve all governing policies, approval boundaries, acceptance criteria, original data, credentials and unpublished work.
 
-Exercise engineering autonomy within established authority. Enforce R0 additional expenditure and use cloud-first engineering with local compatibility under D-106/107. Read docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md for CI authority, cost controls and evidence routing. Prefer verified free automation; use owner-local execution only where meaningful or necessary.
+Exercise engineering autonomy within established authority. Enforce R0 additional expenditure and use cloud-first engineering with local compatibility and PilotODIN-style bounded CI under D-106/107/108. Read docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md for CI authority, cost controls and evidence routing. Prefer verified free automation; use owner-local execution only where meaningful or necessary.
 
 Report P-series phase and package progress using earned acceptance checks, separately from source progress. Record exact evidence, failures, limitations and blockers. Never award unverified credit.
 
