@@ -90,3 +90,5 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md).
 - [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (proposed, owner package review pending).
+
+- [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (owner preparation authorised; acquisition pending).

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-ACCEPTANCE-20261128",
-    "parent_sha": "9571a35d97f28523a90e70c923af4dd361fe6b96",
+    "id": "LAP-P0-B-PREPARATION-20261128",
+    "parent_sha": "1b5cc5a07f58d0d1b3b41ae2c93abe13e28d4efe",
     "date": "2026-11-28",
-    "scope": "Reconcile full React receipt, P0.05 PASS and P0-A 5/5 engineering acceptance; prepare P0-B review, no new execution authority",
+    "scope": "Owner P0-A accepted; P0-B candidate dependency review, proposed shared fixture and read-only metadata handoff",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,17 @@
     ]
   },
   "task": {
-    "id": "M0-02-NATIVE-WEB-PROOF",
-    "status": "REVIEW",
-    "scope": "P0-A engineering acceptance complete 5/5, P0.05 two stages passed; await owner package signoff and bounded P0-B preparation direction.",
-    "next_action": "Owner reviews P0-A acceptance and approves progression to P0-B bounded read-only preparation. Then review actual provider/version metadata and common fixture; obtain specific installation/acquisition authority when required. Do not repeat P0-A tests. No binding engine choice, global installation, hosting or M1.",
+    "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
+    "status": "BLOCKED",
+    "scope": "P0-B B1/B2 bounded preparation: candidate metadata and common fixture prepared; read-only owner inventory/metadata receipt pending before exact graph review and specific acquisition authority.",
+    "next_action": "Owner syncs clean checkout and explicitly runs database_metadata_probe.py once; returns JSON/exit and synced revision. Review actual inventory and seven exact registry metadata records; refine fixture and request specific acquisition authority if required. No restore, nupkg or DB binary acquisition, database connection, service changes, production implementation, hosting or M1.",
     "read": [
-      "docs/engineering/m0/P0_A_ACCEPTANCE_REPORT.md",
-      "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+      "docs/engineering/m0/P0_B_PROVIDER_REVIEW.md",
+      "proofs/m0/database_fixture.json",
+      "proofs/m0/database_metadata_probe.py",
       "docs/engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json",
-      "docs/engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md",
-      "proofs/m0/react_web_probe.py",
-      "proofs/m0/react_fixture/package-lock.json",
+      "docs/engineering/m0/P0_A_ACCEPTANCE_REPORT.md",
       "docs/specification/SYSTEM_DESIGN.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
@@ -179,7 +177,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

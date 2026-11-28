@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scope": "P0-B proposed common synthetic fixture; no product schema or execution claim",
+  "workspaces": [
+    "W-A",
+    "W-B"
+  ],
+  "stock": [
+    {
+      "workspace": "W-A",
+      "sku": "SKU-01",
+      "initial_units": 100
+    },
+    {
+      "workspace": "W-B",
+      "sku": "SKU-01",
+      "initial_units": 100
+    }
+  ],
+  "resources": [
+    {
+      "workspace": "W-A",
+      "id": "VEH-01"
+    },
+    {
+      "workspace": "W-B",
+      "id": "VEH-01"
+    }
+  ],
+  "money": {
+    "unit_cents": 12345,
+    "quantity": 3,
+    "expected_total_cents": 37035
+  },
+  "audit_time_utc": "2026-01-01T00:00:00Z",
+  "virtual_tick": 3600,
+  "scenarios": [
+    {
+      "id": "DB01",
+      "name": "Scoped keys",
+      "action": "Insert cross-workspace reference using a parent exclusive to W-B; use additional W-B-only parent seed",
+      "expected": "FK rejects; W-A and W-B same local IDs allowed; no partial write"
+    },
+    {
+      "id": "DB02",
+      "name": "Concurrent stock",
+      "action": "Two independent connections each request 70 units from W-A SKU-01 starting at 100, barrier before transactional operation",
+      "expected": "Exactly one committed; other explicit shortage or bounded retry then shortage; final W-A 30, W-B 100; ledger sum -70"
+    },
+    {
+      "id": "DB03",
+      "name": "Concurrent overlap",
+      "action": "Two independent connections attempt VEH-01 reservations [8,14) and [13,15) in W-A on same empty resource",
+      "expected": "Exactly one commits; other explicit conflict or bounded retry then conflict; W-B unaffected"
+    },
+    {
+      "id": "DB04",
+      "name": "Half-open boundary",
+      "action": "Reset fixture; commit [8,14) then [14,16); reject [13,15) and zero/negative duration",
+      "expected": "Two adjacent commitments, no overlapping or invalid intervals"
+    },
+    {
+      "id": "DB05",
+      "name": "Idempotency",
+      "action": "Canonical payload quantity 10 with same workspace command ID, same payload twice, then different quantity 11; also race same ID in separate fresh fixture",
+      "expected": "One committed effect per command; identical replay returns original receipt; changed payload conflicts; no extra ledger effects"
+    },
+    {
+      "id": "DB06",
+      "name": "Atomic failure",
+      "action": "Inject failure after ledger/commitment update before receipt and outbox; rollback; also deliberate migration failure",
+      "expected": "No partial effects, original schema/state retained or explicit tested recovery"
+    },
+    {
+      "id": "DB07",
+      "name": "Exact arithmetic/time",
+      "action": "Persist money fixture and UTC plus distinct virtual tick",
+      "expected": "37035 integer cents, same UTC instant and virtual tick on roundtrip"
+    },
+    {
+      "id": "DB08",
+      "name": "Isolated backup and restore",
+      "action": "Restore provider-consistent backup into distinct owned disposable database/path; compare canonical row digest, FK, ledger, commitments, receipts and outbox cursor",
+      "expected": "Equivalent canonical state, independent restored copy, no live database overwrite"
+    },
+    {
+      "id": "DB09",
+      "name": "Restart and contention",
+      "action": "Close/reopen, repeat race cases at least five fresh repetitions; bounded lock timeout/retry, record durations",
+      "expected": "No correctness violation, no unbounded hangs; report busy/conflict/timeout and limitations"
+    }
+  ],
+  "identity_cases": [
+    {
+      "id": "AUTH01",
+      "expected": "Valid fictional account login, bad password denied, unauthenticated and wrong role mutations denied"
+    },
+    {
+      "id": "AUTH02",
+      "expected": "Missing/invalid CSRF rejected with no mutation; valid authorized request accepted"
+    },
+    {
+      "id": "AUTH03",
+      "expected": "Logout and expiry deny subsequent protected access; explicit session revocation policy tested, including applicable hub"
+    },
+    {
+      "id": "AUTH04",
+      "expected": "Cross-workspace direct API, job, export and reset denied with zero partial effects"
+    },
+    {
+      "id": "AUTH05",
+      "expected": "No secret in repo/log/browser; password hash via Identity, isolated key ring; throttling/lockout observed and recovery tested"
+    }
+  ],
+  "metrics": [
+    "exact engine/provider/native versions",
+    "per-case outcomes and elapsed time",
+    "concurrent worker counts and bounded timeouts",
+    "available and peak process memory if measurable",
+    "disk footprint",
+    "backup and restore time",
+    "canonical state digest",
+    "failure receipts"
+  ],
+  "limits": "Fixture proposal only; exact DDL, concurrency harness, backup implementation, role grants, audit and security thresholds reviewed before execution. Reset independent disposable fixtures between cases. No full G17/G18 gate acceptance from this fixture alone."
+}

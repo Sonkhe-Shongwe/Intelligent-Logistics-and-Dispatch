@@ -13,3 +13,7 @@
 - Next: review and accept P0-A and authorise P0-B bounded preparation per [plan](P0_B_DATABASE_IDENTITY_PROOF_PLAN.md). No automatic engine installation or package acquisition, no production work.
 
 Original failed metadata run and lock REVIEW_REQUIRED retained. No repeat of successful proofs. 
+
+## Owner package signoff
+
+28 November 2026: owner explicitly accepts P0-A and directs bounded P0-B database/authentication preparation, R0, dependency review and pinning first, existing authority preserved. Engineering acceptance unchanged (5/5); package accepted, no P1 authority.
