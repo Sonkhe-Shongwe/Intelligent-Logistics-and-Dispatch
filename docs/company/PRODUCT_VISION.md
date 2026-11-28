@@ -9,6 +9,8 @@
 - Employee roster, dynamic petrol/diesel cost calculation and a rich, filterable, interactive live South African map with clickable routes.
 - Visual direction (D-069, supersedes D-004 mandatory dark): professional, spacious interface; explore light, dark and other suitable treatments without a dark-only constraint. Optional restrained Ace of Spades brand influence remains reviewable. Light-first and optional dark are proposals; exact logo, colours, wordmark and tagline remain open.
 
+- Visual quality (D-096): distinctive professional, workflow-specific frontend; avoid clichéd template styling; use suitable mature libraries/packages where they improve visual and interaction quality. No mandatory paid package, external service, palette or library selected. See [B14 design amendment](../research/14_UI_UX_AND_DESIGN_SYSTEM.md#11-owner-design-direction-amendment-d-096-2026-11-28).
+
 - Graduate CV and interview demonstration is the primary objective (D-084). Simple genuine local username/password with seeded fictional accounts, no mandatory registration, email verification, OTP or external identity provider (D-085 supersedes D-053 authentication direction). Locally controllable database, single deployable local-first application, optional hosted readiness (D-086). No unauthenticated public writable deployment, actual hosting or spending authorised. Preserve workspace isolation, audit, database integrity and secrets protection. Exact roles, stack, database and provider subject to feasibility and approval. See [scope consolidation](../research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md).
 
 ## Working company hypothesis (proposed)

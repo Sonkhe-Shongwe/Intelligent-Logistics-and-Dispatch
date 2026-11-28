@@ -181,3 +181,5 @@ Batch 16A scope amendment: D-085 replaces no-login assumption; D-086 adds option
 | R-132 | Solo scope, learning and demo reliability exceed available time | High | G17-12 |
 
 Mitigations and proof plan: [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No observed defects, residual likelihood unmeasured.
+
+D-096 aesthetic amendment: R-104/109/110 remain open; additional R-133 (generic library skins or disconnected screen design undermine portfolio demonstration) and R-134 (overlapping libraries, excessive motion or unverified premium packages increase bundle/maintenance/cost and impair accessibility). Mitigate via one coherent token system, task-specific visual directions, owner review, rendered responsive/keyboard and map performance tests, exact dependency/asset rights checks. [B14 amendment](research/14_UI_UX_AND_DESIGN_SYSTEM.md#11-owner-design-direction-amendment-d-096-2026-11-28). Prospective, unmeasured.

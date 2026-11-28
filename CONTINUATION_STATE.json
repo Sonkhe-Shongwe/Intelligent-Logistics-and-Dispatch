@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-17-REVIEW-20261128",
-    "parent_sha": "42f567d04b7342c85ef3f8b91705290fd82b46c3",
+    "id": "LAP-RESEARCH-17-UX-DIRECTION-20261128",
+    "parent_sha": "e2266db07e83ae73b882a8794f4ce669a3751627",
     "date": "2026-11-28",
-    "scope": "Batch 17 feasibility research, 20 opened sources, 12 unexecuted gates, conditional stack and cost/delivery model; 16A accepted for progression only",
+    "scope": "Owner D-096 visual quality direction; D-097 candidate frontend composition and design evidence gates; Batch 17 remains REVIEW",
     "state": "RECONCILED"
   },
   "phase": {
@@ -142,7 +142,7 @@
   "task": {
     "id": "RESEARCH-17-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review candidate local-first stack, SQLite vs PostgreSQL, geographic/hardware proof, hosting cost scenarios and delivery feasibility; all runtime gates remain open",
+    "scope": "Review candidate local-first stack, SQLite vs PostgreSQL, geographic/hardware proof, hosting cost scenarios and delivery feasibility; all runtime gates remain open; incorporate D-096 distinctive professional frontend and D-097 library/design candidates in B18",
     "next_action": "On owner direction close bounded Batch 17 research and begin Batch 18 master reconstruction blueprint; no actual implementation, prototype, installs, acquisitions, spending or deployment implicitly authorised.",
     "read": [
       "docs/research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md",
@@ -151,6 +151,7 @@
       "docs/company/PRODUCT_VISION.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/research/10_LOGICAL_DATA_MODEL.md",
+      "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
       "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md",
       "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
       "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
@@ -170,7 +171,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' after 16A review authorises Batch 17 public research and bounded progression from 16A only; D-084–086 binding, D-087–095 proposals. No actual tests, installations, external acquisition, implementation, new accounts, deployment or spending approved.",
+    "approved": "Owner 'next' after 16A review authorises Batch 17 public research and bounded progression from 16A only; D-084–086 binding, D-087–095 proposals. No actual tests, installations, external acquisition, implementation, new accounts, deployment or spending approved. Owner subsequent aesthetic instruction approves D-096 visual direction; D-097 remains proposed. No change to implementation or phase authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

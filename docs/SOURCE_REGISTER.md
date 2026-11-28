@@ -322,6 +322,15 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-316 | [Protomaps PMTiles CLI](https://docs.protomaps.com/pmtiles/cli) | 2026-11-28 | Regional/zoom extraction from clustered archives and local serving; actual rights, tile sizes and style compatibility open. |
 | S-317 | [OR-Tools install](https://developers.google.com/optimization/install/) | 2026-11-28 | C# bindings supported, exact native runtime compatibility untested. |
 | S-318 | [OR-Tools routing options](https://developers.google.com/optimization/routing/routing_options) | 2026-11-28 | Time/solution limits and distinguish success, partial search, failure and timeout; no performance promise. |
+| S-319 | [shadcn/ui introduction](https://ui.shadcn.com/docs) | 2026-11-28 | Open component code supports adaptation; default skin not distinctive by itself. |
+| S-320 | [Radix Primitives introduction](https://www.radix-ui.com/primitives/docs/overview/introduction) | 2026-11-28 | Unstyled React primitives; app styling and accessibility verification remain necessary. |
+| S-321 | [TanStack Table introduction](https://tanstack.com/table/v8/docs/introduction) | 2026-11-28 | Headless table logic without imposed markup or styles; own semantics required. |
+| S-322 | [TanStack Virtual introduction](https://tanstack.com/virtual/latest/docs/introduction) | 2026-11-28 | Headless list/grid virtualisation; use only after measured need and accessibility check. |
+| S-323 | [Motion React accessibility](https://motion.dev/docs/react-accessibility) | 2026-11-28 | Reduced motion support; no rendered performance or accessibility proof. |
+| S-324 | [Tailwind theme variables](https://tailwindcss.com/docs/theme) | 2026-11-28 | Custom theme variables and generated utilities; exact visual system pending. |
+| S-325 | [Apache ECharts ARIA](https://echarts.apache.org/handbook/en/best-practices/aria/) | 2026-11-28 | ARIA descriptions and decal patterns; requires explicit configuration and accessible alternatives. |
+| S-326 | [Lucide guide](https://lucide.dev/guide/) | 2026-11-28 | Open-source SVG icon library; exact packaged asset licence review pending. |
+| S-327 | [FullCalendar scheduler licence key](https://fullcalendar.io/docs/schedulerLicenseKey) | 2026-11-28 | Premium scheduler features require licence key; no free-use assumption or purchase approval. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -356,3 +365,5 @@ Batch 15 evidence: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_Q
 Batch 16 evidence: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md), 23 retrieved new sources, legal/rights gaps explicitly open; no implementation or tests.
 
 Batch 17 evidence: [feasibility report](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md), 20 opened references, cached snapshots and unavailable pages disclosed; scenario arithmetic only, no benchmark or spend.
+
+Owner UX amendment evidence: [B14 amendment](research/14_UI_UX_AND_DESIGN_SYSTEM.md#11-owner-design-direction-amendment-d-096-2026-11-28), nine opened primary vendor documentation pages, capability claims only; exact package licences, runtime and visuals not verified.

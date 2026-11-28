@@ -102,4 +102,7 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-094 | 2026-11-28 | PROPOSED | Local no hosting subscription baseline, Railway/Render cost comparison, actual resource/quote/FX and owner spending cap before hosting | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
 | D-095 | 2026-11-28 | PROPOSED | Seven risk-first milestones, provisional 260–465 focused-hour range before contingency; no delivery commitment or implementation authority | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
 
+| D-096 | 2026-11-28 | APPROVED | Distinctive polished professional workflow-specific frontend, not generic/clichéd templates; use suitable mature libraries/packages to optimise visual and interaction quality, with local-first, rights and performance constraints retained | Owner aesthetic direction, [B14 amendment](research/14_UI_UX_AND_DESIGN_SYSTEM.md#11-owner-design-direction-amendment-d-096-2026-11-28) |
+| D-097 | 2026-11-28 | PROPOSED | Custom semantic design system with headless/adapted primitives, task-specific layouts, tables/charts/motion/icon candidates, visual direction review and rendered evidence; exact packages/theme subject to proof and approval | [B14 amendment](research/14_UI_UX_AND_DESIGN_SYSTEM.md#11-owner-design-direction-amendment-d-096-2026-11-28) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
