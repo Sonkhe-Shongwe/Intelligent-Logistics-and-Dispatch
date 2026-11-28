@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-DOC-REMEDIATION-20261128",
-    "parent_sha": "47ec51db22f06beac5dad05904707f9a3fcc9aaf",
+    "id": "LAP-M0-LOCAL-WORKFLOW-20261128",
+    "parent_sha": "aa5e25436ef56daae50432ec0b35eb0c434c1345",
     "date": "2026-11-28",
-    "scope": "DR-01–04 consolidated current specification, historical reconciliation, risk/evidence/inventory cleanup and exact design artifact; M0 proof blockers preserved",
+    "scope": "Local-to-GitHub helper and workflow; disposable Git fixture validation, owner clone pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,10 @@
     "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
     "status": "BLOCKED",
     "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
-    "next_action": "Review current consolidated specification; owner runs updated read-only Windows inventory or supplies exact equivalent hardware/tool versions. Continue actual bounded M0 provider, Identity, solver/map and visual proof; confirm source/rights/quotas before selection; no M1 or provider provisioning.",
+    "next_action": "Owner clones existing repository to unused local Windows path, checks status and structural validation, runs read-only inventory; share results. Local clone/sync/push not verified. M0 proof remains blocked on target inventory, no M1.",
     "read": [
+      "docs/continuation/LOCAL_WORKFLOW.md",
+      "scripts/repo_flow.py",
       "docs/engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md",
       "docs/specification/README.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
@@ -178,7 +180,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

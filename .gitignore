@@ -1,0 +1,38 @@
+# Local runtime and secrets (never commit real credentials or live databases)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+.secrets/
+.runtime/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+# Development and generated output
+node_modules/
+bin/
+obj/
+dist/
+build/
+coverage/
+TestResults/
+__pycache__/
+*.pyc
+.venv/
+.vs/
+*.user
+*.suo
+*.log
+*.pbf
+*.pmtiles
+*.mbtiles
+# Retain source, synthetic fixtures, reviewed proofs and lockfiles.

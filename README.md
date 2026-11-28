@@ -17,3 +17,5 @@ Visual direction: professional and spacious; no mandatory dark theme (D-069). Di
 Delivery direction: desktop-first web application with optional PWA and local offline demo; R0 subscription target and realistic synthetic visual population. See [delivery and asset addendum](docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No deployment, generated population or application claimed.
 
 [M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Limited disposable database proof only; target environment and stack selection remain open.
+
+[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Local Windows setup remains to be verified.

@@ -62,3 +62,6 @@ Further research results, specifications, architecture decisions, design and val
 - [Documentation remediation](engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md) (findings disposition and residual dependencies).
 - [Recovered M0 design preview](engineering/m0/design_exploration.html) (static concept, not rendered/approved).
 - [Future proof receipt template](engineering/m0/PROOF_RECEIPT_TEMPLATE.json) (not executed evidence).
+
+## Local development
+- [Local-to-GitHub workflow](continuation/LOCAL_WORKFLOW.md) (safe synchronisation and structural validation).

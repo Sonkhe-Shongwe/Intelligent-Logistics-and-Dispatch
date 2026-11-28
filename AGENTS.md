@@ -23,3 +23,5 @@ Frontend quality: D-096 requires distinctive professional workflow-specific UI, 
 D-101–103: desktop-first web, optional PWA, R0 additional subscription target, realistic synthetic population imagery. D-104/105 proposals in B18 addendum; no provider, generation method, exact asset quantity, provisioning or spending approved. M0 is explicitly authorised within recorded scope; M1 remains unauthorised.
 
 Current engineering entry: [docs/specification/README.md](docs/specification/README.md). Use consolidated specifications and approved decisions, not historical no-login or SQLite-first language as live implementation authority. Documentation remediation does not approve candidate designs.
+
+Local workflow: [LOCAL_WORKFLOW.md](docs/continuation/LOCAL_WORKFLOW.md) and scripts/repo_flow.py. Local work must be reviewed and explicitly staged/committed/published; no background push, force or automatic merge. GitHub remains authoritative for shared checkpoints. Helper validation does not change owner authority.

@@ -1,0 +1,38 @@
+# Local-to-GitHub workflow | v1
+
+Owner requested a local-to-GitHub repository flow and automation. Use the existing repository, not a new remote. GitHub remains authoritative for shared checkpoints; local checkout is the working copy. R0 additional subscription target. GitHub Desktop optional visual client; Git CLI and Python 3.9+ standard library required for the helper (no pip dependencies). Verify actual Windows tools before installing anything. No automatic background pushes, no scheduled work, no CI workflow enabled, no deployment.
+
+## 1. First clone on Windows
+
+Use GitHub Desktop File > Clone repository > URL, paste https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch.git, choose an unused local path such as C:\Projects\LaPioche, then clone. Or in PowerShell with Git already installed:
+
+    git clone https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch.git C:\Projects\LaPioche
+    Set-Location C:\Projects\LaPioche
+    git status --short --branch
+    git rev-parse HEAD
+    py -3 --version
+    py -3 scripts/repo_flow.py check
+
+Do not clone into an existing populated folder, initialise a second repository, overwrite owner work or share credentials. If py is unavailable, use python with a verified compatible version. Do not change execution policy or install tools automatically. If clone fails, stop and inspect actual path/credentials locally.
+
+## 2. Daily workflow
+
+| Operation | Command | Behaviour |
+| --- | --- | --- |
+| Inspect | py -3 scripts/repo_flow.py status | Local branch and HEAD only, no fetch |
+| Synchronise | py -3 scripts/repo_flow.py sync | Requires clean main, correct origin; fetch and fast-forward only; stops on dirty/ahead/diverged state |
+| Validate | py -3 scripts/repo_flow.py check | Checks Git index (not unstaged edits); review and stage intended files first |
+| Commit | git commit -m "Describe reviewed change" | Explicit user action only |
+| Publish | py -3 scripts/repo_flow.py push | Requires clean main and remote ancestor, validates HEAD, non-force push and verifies remote SHA |
+
+Before editing, sync and read START_HERE, live state and scoped references. Review git diff and git status. Stage specific reviewed files using git add <file> or GitHub Desktop selected files, not blindly git add .; run check, review git diff --cached, commit, push. For state checkpoints set checkpoint.parent_sha to pre-commit HEAD; authority, task status and evidence remain accurate. A pure helper status run requires no checkpoint. Commit identity and GitHub credentials managed by Git/credential manager or GitHub Desktop, never stored in repo or supplied to assistant. Avoid overlapping direct GitHub edits from chat and local edits; sync before each unit. If remote moves, preserve local commits, inspect diff and resolve deliberately; never reset --hard, force push or auto-stash. Unknown push outcome: inspect actual remote SHA, do not retry blindly. Do not bypass a pending operation via helper; reconcile under protocol first.
+
+## 3. Automation boundaries and verification
+
+[scripts/repo_flow.py](../../scripts/repo_flow.py) provides structural checks of tracked Markdown relative file targets (not fragments/external URLs), JSON parsing, state references/counts, pending operation and staged parent, requirement IDs/acceptance/tier/scope, sequential register IDs and sensitive filename guards. It is not a complete secret scanner, does not inspect commit history for sensitive content, and cannot authorise phase changes or prove product/security behaviour. Review every staged file, including hidden credentials in otherwise permitted files. .gitignore only prevents ordinary accidental staging; already tracked data still needs explicit remediation. No remote CI, hook auto-installation, cloud resources or dependency installation. GitHub Desktop optional UI may bypass checks; run the helper before publishing. Local sync/push on owner Windows not yet tested. 
+
+## 4. Initial helper evidence
+
+Exact helper Git blob da8dfb5a5bb50a13ed95e5994273f37c2ed7b4cc, SHA256 05c0de8d883b209b36fe36e1388f9be9915382e7117212b362e8c1a5d03078e9. Executed Python 3.13.5, Git 2.47.3 in disposable Linux Git fixture; Python compile succeeded; clean index and HEAD validation passed; broken link, dirty working tree, sensitive .env filename, pending UNKNOWN operation and wrong remote rejected. All fixture-only; actual full repository checkout and Windows execution not tested. Direct sandbox git ls-remote failed DNS, GitHub connector used for publication. No real push attempted by helper, no local owner access. No cost incurred. 
+
+Next: owner clones actual repository and runs status/check, then Windows inventory from [proofs](../../proofs/m0/Inspect-LaPioche.ps1). Return output; actual owner-side clone and sync verified only then. M0 still active, M1 not authorised. 
