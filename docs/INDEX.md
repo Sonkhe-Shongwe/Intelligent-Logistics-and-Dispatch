@@ -20,5 +20,6 @@
 - [Batch 03: Functional discovery](research/03_FUNCTIONAL_DISCOVERY.md) (live state governs status).
 - [Batch 03: Functional requirements catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) (proposed requirements, not approved specification).
 - [Batch 04: Map technologies and geospatial engineering](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md) (live state governs status).
+- [Batch 05: Routing engines and road networks](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md) (live state governs status).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

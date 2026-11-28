@@ -1,6 +1,6 @@
 # Batch 04 | Map technologies and geospatial engineering
 
-Date: 2026-11-28. Status: REVIEW. Owner "nex" after Batch 03 review and Batch 04 preview interpreted as acceptance of bounded Batch 03 package for progression and authorisation of Batch 04 only. No product/stack/provider approval implied. Scope: geospatial documentation research, recommendation and future proof plan, not implementation, download, API use or measured benchmark.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 04 review and Batch 05 preview; live state governs status; no proposed decisions approved. Owner "nex" after Batch 03 review and Batch 04 preview interpreted as acceptance of bounded Batch 03 package for progression and authorisation of Batch 04 only. No product/stack/provider approval implied. Scope: geospatial documentation research, recommendation and future proof plan, not implementation, download, API use or measured benchmark.
 
 ## 1. Research questions and constraints
 
@@ -96,3 +96,8 @@ Blockers: exact SA tile archive size and zoom extent unknown; target GPU/OS/brow
 D-021 propose MapLibre GL JS first renderer, deck.gl only if measurable benefit; Leaflet fallback evaluation and commercial alternatives reserved. D-022 propose OSM-derived map data with OpenFreeMap online exploratory candidate (no SLA) and regional versioned PMTiles for independent demo; full licence and hosting feasibility before acquisition. D-023 propose provider-neutral basemap, road route, telemetry, geocoding and spatial storage boundaries; stable IDs, map/list scope, provenance, independent business state. D-024 propose map proof gates and provisional benchmark targets, no performance or offline claim until measured. PostGIS candidate only, not selection. No data/provider/stack committed, no implementation authorised.
 
 Batch 04 evidence package ready for review; next Batch 05 road routing and truck constraints (Valhalla, OSRM, GraphHopper, OpenRouteService, HERE, Google where relevant; national coverage, tolls, truck restrictions and matrices), only upon owner direction. Preserve all proposed decisions. See [functional catalogue](03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md), [source register](../SOURCE_REGISTER.md), [risk register](../RISK_REGISTER.md), [decision register](../DECISIONS.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 11. Progression receipt
+
+Owner 'next' after Batch 04 review and Batch 05 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 05 only. D-021–024 remain PROPOSED. See [Batch 05](05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md).

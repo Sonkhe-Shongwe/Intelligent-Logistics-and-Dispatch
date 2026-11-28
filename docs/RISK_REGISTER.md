@@ -39,6 +39,12 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-33 | Swapped coordinates/CRS, display animation or geodesic distance mistaken for actual routed travel | Critical | 04,05,07,10,13 |
 | R-34 | Regional archive, range/CORS or remote style assets prevent offline demonstration | High | 04,09,17 |
 | R-35 | Third-party map/geocoder requests expose sensitive location data or unauthorised overlay | Critical | 04,11,12,16 |
+| R-36 | Generic truck dimensions or soft restriction penalties allow unsuitable route | Critical | 05,06,13,16 |
+| R-37 | Missing road restrictions or returned violation notes mistaken for legal route | Critical | 05,16,17 |
+| R-38 | Directional matrix and actual route differ in profile, graph, time or constraint assumptions | Critical | 05,06,10,13 |
+| R-39 | Routing graph build, storage or runtime exceeds target hardware | High | 05,09,17 |
+| R-40 | Wrong toll class, plaza crossing or tariff version corrupts estimate | High | 05,12,13 |
+| R-41 | Map matching, border policy or closure handling masks route deviation or unsafe plan | Critical | 05,07,11,16 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -49,3 +55,5 @@ Batch 02 preliminary mitigations: [competitor report](research/02_COMPETITOR_AND
 Batch 03 preliminary mitigations: [functional discovery](research/03_FUNCTIONAL_DISCOVERY.md) and [requirements catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md). Proposed accountable roles: product owner for scope/requirements; domain engineer for state ownership and provenance; security/simulation engineer for isolation. Likelihood and residual risk not measured. All open.
 
 Batch 04 proposed mitigations and acceptance gates: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md). Proposed accountable roles: geospatial engineering for data/rendering/offline, security for scope/privacy, product owner for provider choice and budget. Likelihood and residual risk unmeasured; all open.
+
+Batch 05 proposed mitigations and proof gates: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md). Routing engineer for profile/data/graph; dispatch domain owner for safety and plan validation; finance/domain owner for tariffs; security owner for external data. Likelihood and residual risk unmeasured, all open.

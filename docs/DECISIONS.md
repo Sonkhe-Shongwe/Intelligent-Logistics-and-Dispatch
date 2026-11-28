@@ -28,5 +28,9 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-022 | 2026-11-28 | PROPOSED | OSM-derived geography, OpenFreeMap online exploratory candidate, regional versioned PMTiles for independent demo subject to proof/licence | Batch 04 |
 | D-023 | 2026-11-28 | PROPOSED | Separate basemap, routing, telemetry, geocoding and spatial storage; stable IDs, provenance and linked map/list scope | Batch 04 |
 | D-024 | 2026-11-28 | PROPOSED | Ten map acceptance gates, inherited provisional latency/scale targets; no offline or measured performance claim until tested | Batch 04 |
+| D-025 | 2026-11-28 | PROPOSED | Evaluate Valhalla first, HERE commercial comparator, ORS/GraphHopper alternatives, OSRM car baseline unless verified truck graph | [Batch 05](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md) |
+| D-026 | 2026-11-28 | PROPOSED | Explicit vehicle combination profile, hard restriction and unknown/violation gate, SA coverage validation | Batch 05 |
+| D-027 | 2026-11-28 | PROPOSED | Provider-neutral versioned directional matrix and final-leg revalidation; no car/straight-line fallback for truck | Batch 05 |
+| D-028 | 2026-11-28 | PROPOSED | Versioned toll and fuel inputs; measured graph build/runtime and licence gates before selection | Batch 05 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

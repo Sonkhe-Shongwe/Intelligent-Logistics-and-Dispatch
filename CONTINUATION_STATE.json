@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-04-REVIEW-20261128",
-    "parent_sha": "feb4b28d0fb45a14ba32359c4cb2967ab83faeef",
+    "id": "LAP-RESEARCH-05-REVIEW-20261128",
+    "parent_sha": "c97446dfb8e5ea35678170092f14fe42ab0bdfca",
     "date": "2026-11-28",
-    "scope": "Batch 04 renderer/data/tiles/licence/cost comparison, proposed map architecture and proof plan; Batch 03 accepted for progression only",
+    "scope": "Batch 05 routing comparison, truck restriction and matrix contracts, SA coverage/cost gaps and 12 proof gates; Batch 04 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 3,
+    "closed": 4,
     "batches": [
       {
         "id": "01",
@@ -41,12 +41,14 @@
       },
       {
         "id": "04",
-        "status": "REVIEW",
-        "report": "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md"
+        "status": "CLOSED",
+        "report": "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
+        "acceptance": "Owner 'next' after Batch 04 review and Batch 05 preview; bounded research accepted for progression only, not technology approval."
       },
       {
         "id": "05",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md"
       },
       {
         "id": "06",
@@ -103,13 +105,14 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-04-OWNER-REVIEW",
+    "id": "RESEARCH-05-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review map candidates, licensing, hosting, interaction and benchmark plan",
-    "next_action": "On owner direction accept bounded Batch 04 research for progression and begin Batch 05 road routing and truck restriction feasibility; do not select stack or execute proofs implicitly.",
+    "scope": "Review routing engine candidates, truck restrictions, matrices, SA evidence gaps and proof gates",
+    "next_action": "On owner direction close bounded Batch 05 research and start Batch 06 algorithms and intelligent dispatch; no engine or prototype implicitly approved.",
     "read": [
-      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
+      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
+      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -118,8 +121,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Investigate Batch 05 routing engines, SA road coverage and truck constraints when authorised",
-      "Batch 06 dispatch optimisation, travel matrices and constraints"
+      "Batch 06 optimisation algorithms, constraints, baseline and benchmarking",
+      "Batch 07 digital twin and simulation"
     ]
   },
   "operation": {
@@ -127,7 +130,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'nex' after Batch 03 review and Batch 04 preview authorises Batch 04 public research/documentation and progression only; no renderer, provider, acquisition, prototype or implementation approved.",
+    "approved": "Owner 'next' authorises Batch 05 public research/documentation and progression from Batch 04 only; no engine, account, download, prototype or implementation authorised.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }
