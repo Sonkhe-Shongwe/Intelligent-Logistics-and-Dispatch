@@ -1,6 +1,6 @@
 # Batch 15 | Engineering best practices and quality assurance
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" after Batch 14 review and preview authorises Batch 15 and bounded acceptance of Batch 14 for progression only. D-053 no mandatory login, D-054 brand direction and D-069 broad professional visual direction apply. No architecture/stack approval, implementation, CI activation, repository settings changes, package installation, spending or deployment authorised.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 15 review and preview; live state governs status; no proposed decision approved. Owner "next" after Batch 14 review and preview authorises Batch 15 and bounded acceptance of Batch 14 for progression only. D-053 no mandatory login, D-054 brand direction and D-069 broad professional visual direction apply. No architecture/stack approval, implementation, CI activation, repository settings changes, package installation, spending or deployment authorised.
 
 ## 1. Scope and evidence
 
@@ -89,3 +89,8 @@ No gate executed. 26 proposed acceptance cases are not 26 passed tests. Actual t
 
 R-111 test doubles or superficial coverage hide real invariant failure; R-112 nondeterministic/flaky tests or weak oracle yield false green; R-113 dependency/CI drift, untrusted action or secret exposure; R-114 uncontrolled CI costs and overcomplex QA; R-115 biased benchmark or incomparable service claims; R-116 migration/cleanup hits actual workspace or unverified backup; R-117 AI-generated code not independently understood; R-118 release status or skipped checks misrepresented. All open, prospective, no measured residual risk. D-074 propose lean standards and pattern/ADR review, D-075 risk-driven multi-layer tests and 26-case evidence catalogue, D-076 short branches/local-first staged CI with pinned dependency and spend controls, D-077 fair benchmark and evidence/definition-of-done gates, D-078 18 quality gates and technical defence. All proposals.
 18 retrieved references, generic npm ci page empty but versioned v11 retrieved; documentation and practitioner guidance not implementation proof. Actual CI entitlement, test counts, tool compatibility, system measurements and security/licence audit unresolved. No source code, test suite, workflow, settings, packages, benchmark, release or deployment created. Batch 15 ready for owner review. Next Batch 16 security/privacy, POPIA, relevant road/employment/food rules, threat model, dependency and asset licensing, backup and recovery, under no-login local profile. See [decisions](../DECISIONS.md), [risks](../RISK_REGISTER.md), [sources](../SOURCE_REGISTER.md), [state](../../CONTINUATION_STATE.json).
+
+
+## 11. Progression receipt
+
+Owner 'next' authorises Batch 16 only and accepts bounded Batch 15 package for progression. D-074–078 remain PROPOSED. See [Batch 16](16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md).

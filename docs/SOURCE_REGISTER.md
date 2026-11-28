@@ -279,6 +279,29 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-273 | [FakeTimeProvider testing](https://learn.microsoft.com/en-us/dotnet/core/extensions/timeprovider-testing) | 2026-11-28 | Deterministic controllable time; simulation clock remains separate. |
 | S-274 | [.NET global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) | 2026-11-28 | SDK selection and roll-forward distinct from target runtime; choose pinned compatible policy. |
 | S-275 | [Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates) | 2026-11-28 | Configuration and dependency update PRs; no automatic approval or enabling. |
+| S-276 | [DOJ POPIA Act 4 of 2013 consolidated text](https://www.justice.gov.za/legislation/acts/2013-004.pdf) | 2026-11-28 | May 2025 consolidation, ss4,13–14,19–24,26–32,71–72 inspected; visual pages 10–13 zero-based; not complete current regulations audit. |
+| S-277 | [Information Regulator security compromise fact sheet](https://inforegulator.org.za/2025/08/19/fact-sheet-handling-of-security-compromises/) | 2026-11-28 | Reasonable grounds, notification promptly, operator escalation and update as facts emerge; actual reporting only if applicable. |
+| S-278 | [POPIA health information regulations Gazette 54268](https://www.gov.za/sites/default/files/gcis_document/202603/54268gon7198.pdf) | 2026-11-28 | 6 March 2026, GO 7198, scope includes employers, appropriate safeguards; pages 2/4/5 visual verified; full commencement and legal applicability not audited. |
+| S-279 | [National Road Traffic Act government index](https://www.gov.za/documents/national-road-traffic-act) | 2026-11-28 | Act and amendment index; 2024 amendment commencement noted to be proclaimed, cached page not definitive current legal status. |
+| S-280 | [National Road Traffic Amendment Act 8 of 2024](https://www.gov.za/documents/acts/national-road-traffic-amendment-act-8-2024-english-afrikaans-10-dec-2024) | 2026-11-28 | Government summary and commencement to be proclaimed in retrieved page; subsequent proclamations not fully audited. |
+| S-281 | [Occupational Health and Safety Act 85 of 1993](https://www.labour.gov.za/DocumentCenter/Acts/Occupational%20Health%20and%20Safety/Occupational%20Health%20and%20Safety%20Act%2C%201993.pdf) | 2026-11-28 | Original text s8/9 duties inspected; screenshot failed, amended current consolidation not verified. |
+| S-282 | [Employment and Labour OHS explanation](https://www.labour.gov.za/Media-Desk/Media-Statements/Pages/Occupational-Health-Safety-is-both-the-responsibility-of-employers-and-employees-%E2%80%93-Employment-and-Labour.aspx) | 2026-11-28 | Government explanation of employer/employee safety obligations, not substitute for legislation. |
+| S-283 | [Docker port publishing](https://docs.docker.com/engine/network/port-publishing) | 2026-11-28 | Explicit loopback binding, older than 28.0.0 same-L2 warning, direct routing caveats; actual installed version/exposure untested. |
+| S-284 | [OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) | 2026-11-28 | Origin validation, custom headers and defence in depth; local no-login design adaptation, no certification. |
+| S-285 | [OWASP file upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) | 2026-11-28 | Allowlisted formats, size and storage restrictions, defence in depth. |
+| S-286 | [OWASP SSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) | 2026-11-28 | Restrict destinations and redirect handling, validate parsing, network boundary. |
+| S-287 | [OWASP logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | 2026-11-28 | Structured logs, sensitive data exclusions, log injection and access protections. |
+| S-288 | [OSMF attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) | 2026-11-28 | Map/routing attribution; guidelines not replacement for ODbL. |
+| S-289 | [OSMF collective database guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Collective_Database_Guideline_Guideline) | 2026-11-28 | Independent non-OSM data vs derivative database conditions; separation alone not blanket exemption. |
+| S-290 | [OSMF licence and legal FAQ](https://osmfoundation.org/wiki/Licence_and_Legal_FAQ) | 2026-11-28 | ODbL share-alike, produced work and provision of underlying database/means; release-specific review required. |
+| S-291 | [PostGIS GPL FAQ](https://postgis.net/documentation/faq/gpl-license/) | 2026-11-28 | GPLv2, ordinary querying does not subject client app to GPL by itself; redistributing extension/container separate. |
+| S-292 | [PostgreSQL licence](https://www.postgresql.org/about/licence/) | 2026-11-28 | Permissive PostgreSQL licence and notices. |
+| S-293 | [SPDX overview](https://spdx.dev/about/overview/) | 2026-11-28 | Machine-readable software bill of materials standard; no generated SBOM. |
+| S-294 | [ASP.NET Core upstream licence](https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt) | 2026-11-28 | MIT text inspected, mutable branch; pin exact version and third-party notices. |
+| S-295 | [React upstream licence](https://github.com/react/react/blob/main/LICENSE) | 2026-11-28 | MIT text inspected, mutable branch; transitive dependencies separate. |
+| S-296 | [PostgreSQL pg_dump 18](https://www.postgresql.org/docs/18/app-pgdump.html) | 2026-11-28 | Consistent per-database logical export; not full production backup strategy or global roles. |
+| S-297 | [PostgreSQL pg_restore 18](https://www.postgresql.org/docs/18/app-pgrestore.html) | 2026-11-28 | Archive restoration; trusted source, isolated verification required. |
+| S-298 | [PostgreSQL continuous archiving 18](https://www.postgresql.org/docs/18/continuous-archiving.html) | 2026-11-28 | Base backup plus WAL for PITR; extra complexity, retention and restore tests pending. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -309,3 +332,5 @@ Batch 13 evidence: [operational rulebook](research/13_OPERATIONAL_BUSINESS_RULES
 Batch 14 evidence: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md), 12 new opened references, S-037/042/166 revisited, calculated token contrast only; no implementation or usability tests.
 
 Batch 15 evidence: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md), 18 retrieved sources; no build or tests executed.
+
+Batch 16 evidence: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md), 23 retrieved new sources, legal/rights gaps explicitly open; no implementation or tests.

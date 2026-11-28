@@ -82,5 +82,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-076 | 2026-11-28 | PROPOSED | Short-lived implementation branches, local-first staged CI and pinned dependencies, cost controls | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
 | D-077 | 2026-11-28 | PROPOSED | Fair benchmark methodology, traceable run receipts and definition of done | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
 | D-078 | 2026-11-28 | PROPOSED | 18 quality verification gates and independent technical defence before release claims | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
+| D-079 | 2026-11-28 | PROPOSED | Local trusted-machine no-login security boundary with actual network, origin and private service proof; public writable mode excluded | [Batch 16](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) |
+| D-080 | 2026-11-28 | PROPOSED | Synthetic-only privacy and minimisation, scoped retention and actual incident handling boundary | [Batch 16](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) |
+| D-081 | 2026-11-28 | PROPOSED | Legal applicability matrix, versioned synthetic rules and no statutory compliance claim | [Batch 16](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) |
+| D-082 | 2026-11-28 | PROPOSED | Exact-version software/data/asset licensing, notices, SBOM and distribution rights review | [Batch 16](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) |
+| D-083 | 2026-11-28 | PROPOSED | Verified backup and recovery manifests, restore isolation and 16 security/legal/rights gates | [Batch 16](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

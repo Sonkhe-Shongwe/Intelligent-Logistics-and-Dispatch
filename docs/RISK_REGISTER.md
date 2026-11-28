@@ -122,6 +122,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-116 | Migration or test cleanup targets actual workspace or unverified restore | Critical | 15,16 |
 | R-117 | Generated code not independently understood or defensible | High | 15,18 |
 | R-118 | Skipped, failed or unexecuted checks misrepresented as release readiness | Critical | 15,17,18 |
+| R-119 | Loopback, container or browser cross-origin exposure enables unintended mutation | Critical | 16,17 |
+| R-120 | Untrusted import/export or external provider access compromises local integrity | High | 16,17 |
+| R-121 | Real personal/special data leaks or automated worker profiling enters synthetic scope | Critical | 16,18 |
+| R-122 | Incorrect statutory applicability, amendment or commencement represented as law | Critical | 16,18 |
+| R-123 | Dependency, map/database or asset redistribution violates rights | High | 16,17,18 |
+| R-124 | Corrupt or mismatched backup, wrong restore target or missing assets | Critical | 16,17 |
+| R-125 | Trusted local machine and simulated actor misrepresented as authenticated security | High | 16,18 |
+| R-126 | Unexecuted security checks or unresolved legal gaps misrepresented as compliance | Critical | 16,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -156,3 +164,5 @@ Batch 13 mitigations and gates: [operational rules](research/13_OPERATIONAL_BUSI
 Batch 14 mitigations and gates: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md). All prospective and open; token contrast arithmetic is not rendered accessibility proof.
 
 Batch 15 mitigations and gates: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md). All prospective/open, no test or release evidence.
+
+Batch 16 mitigations and gates: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) and [threat catalogue](research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md). All open and unmeasured.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-15-REVIEW-20261128",
-    "parent_sha": "6c795aebe71ade8aa542887556a0c3e71aaf6ee6",
+    "id": "LAP-RESEARCH-16-REVIEW-20261128",
+    "parent_sha": "7760a480858702d6ab35a9599eeadc404c3f5a1f",
     "date": "2026-11-28",
-    "scope": "Batch 15 engineering standards, 26 proposed acceptance cases, benchmark and evidence framework, 18 quality gates; Batch 14 accepted for progression only",
+    "scope": "Batch 16 local security, privacy, legal applicability, licensing and recovery research; 16 threats, 12 applicability entries and 16 gates; Batch 15 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 14,
+    "closed": 15,
     "batches": [
       {
         "id": "01",
@@ -109,13 +109,16 @@
       },
       {
         "id": "15",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
-        "catalogue": "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md"
+        "catalogue": "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
+        "acceptance": "Owner 'next' after Batch 15 review and Batch 16 preview; bounded research accepted for progression only, not CI or test tooling approval."
       },
       {
         "id": "16",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
+        "catalogue": "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md"
       },
       {
         "id": "17",
@@ -128,19 +131,20 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-15-OWNER-REVIEW",
+    "id": "RESEARCH-16-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review engineering standards, test and evidence catalogue, benchmark and CI proposal",
-    "next_action": "On owner direction close bounded Batch 15 research and begin Batch 16 security, privacy, legal and licensing; no implementation, CI activation, deployment or certification implicitly approved.",
+    "scope": "Review local no-login security, synthetic privacy, legal applicability, rights and recovery gaps",
+    "next_action": "On owner direction close bounded Batch 16 research and begin Batch 17 technical, financial and delivery feasibility; no implementation, installations, purchases, prototypes or compliance implicitly approved.",
     "read": [
-      "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
-      "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
+      "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
+      "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
-      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
-      "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
-      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
-      "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
+      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
+      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
+      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
+      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
+      "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -149,8 +153,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 16 security/privacy/legal/licensing when authorised",
-      "Batch 17 technical and delivery feasibility"
+      "Batch 17 technical and delivery feasibility when authorised",
+      "Batch 18 master reconstruction blueprint"
     ]
   },
   "operation": {
@@ -158,7 +162,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 15 research and progression from Batch 14 only; D-053, D-054 and D-069 apply. No code, test execution, CI activation, settings, paid services or deployment approved.",
+    "approved": "Owner 'next' authorises Batch 16 public research and progression from Batch 15 only; D-053, D-054, D-069 apply. No actual tests, personal data, notifications, licence selection, implementation, deployment or spending approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

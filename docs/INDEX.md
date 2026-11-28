@@ -34,5 +34,7 @@
 - [Batch 14: Screen and interaction catalogue](research/14_SCREEN_AND_INTERACTION_CATALOGUE.md) (proposed).
 - [Batch 15: Engineering best practices and quality assurance](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) (live state governs status).
 - [Batch 15: Verification and evidence catalogue](research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) (planned, not executed).
+- [Batch 16: Security, privacy, legal and licensing](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) (live state governs status).
+- [Batch 16: Threat and compliance catalogue](research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md) (proposed).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.
