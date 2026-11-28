@@ -1,70 +1,12 @@
-name: P0.06 PostgreSQL corrected native static proof (one use)
+# Consumed corrected static review; no engine executed.
+name: P0.06 PostgreSQL static review (consumed)
 on:
-  push:
-    branches: [qa/p0-06-pg-native-static-corrected-20261129]
-    paths:
-      - 'qa/p0-06/APPROVAL_PG_STATIC_CORRECTED_20261129.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  pg-static-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-06-pg-native-static-corrected-20261129' && github.run_attempt == 1 && github.event.repository.private == false }}
+  consumed:
+    if: ${{ false }}
     runs-on: windows-2025
-    timeout-minutes: 15
-    env:
-      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
-      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
-      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
-      DOTNET_NOLOGO: '1'
     steps:
-      - name: Require standard hosted Windows x64
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
-          git config --global core.autocrlf false
-          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
-      - name: Checkout exact activation for marker only
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          path: activation
-          persist-credentials: false
-          fetch-depth: 2
-      - name: Verify exact one-use activation
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
-          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
-          RequireEqual (git -C activation rev-parse 'HEAD^') '3fdc7887660c50ab7ae63759b3bc5b124bb4c84b'
-          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-06/APPROVAL_PG_STATIC_CORRECTED_20261129.json') '5c4dff45c064517f8c43799d1496fd8324de5353'
-          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
-          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
-          $expected = @('.github/workflows/p0-06-pg-static-corrected-once.yml', 'qa/p0-06/APPROVAL_PG_STATIC_CORRECTED_20261129.json') | Sort-Object
-          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
-          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
-      - name: Checkout exact detached proof source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: '3fdc7887660c50ab7ae63759b3bc5b124bb4c84b'
-          path: source
-          persist-credentials: false
-          fetch-depth: 1
-      - name: Verify immutable source and input pins
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
-          RequireEqual (git -C source rev-parse HEAD) '3fdc7887660c50ab7ae63759b3bc5b124bb4c84b'
-          RequireEqual (git -C source rev-parse 'HEAD^{tree}') 'bc8ffe1a6e90a13aca52f0616677d7fdb22b6a7e'
-          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/postgresql_native_static_ci.py') '3d14a261eec79e39b17d6bfae6acc50b55a35e1b'
-          Write-Host 'Exact static source pin verified.'
-      - name: Publisher archive static inspection only
-        shell: pwsh
-        working-directory: source
-        run: |
-          $ErrorActionPreference = 'Stop'
-          py -3 -B proofs/m0/postgresql_native_static_ci.py
-          exit $LASTEXITCODE
+      - run: exit 1
