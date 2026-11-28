@@ -20,5 +20,9 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-014 | 2026-11-28 | PROPOSED | Independent domain/application/UI; evaluate commodity map/routing/solver components behind boundaries, no platform fork | [Batch 02](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md) |
 | D-015 | 2026-11-28 | PROPOSED | Map/list linked selection and saved views; draft/publish/execute separation, exception workflow, evidence and cost provenance | Batch 02 |
 | D-016 | 2026-11-28 | PROPOSED | Provider-neutral canonical telemetry and independent plan validation; technology and interfaces pending research | Batch 02 |
+| D-017 | 2026-11-28 | PROPOSED | Sixteen logical business modules, stable requirement IDs and traceable acceptance criteria | [Batch 03](research/03_FUNCTIONAL_DISCOVERY.md) |
+| D-018 | 2026-11-28 | PROPOSED | Core vertical workflow first, advanced/pinnacle gated by feasibility; no full ERP/WMS/HR | Batch 03 |
+| D-019 | 2026-11-28 | PROPOSED | Distinct order/shipment/trip/stop state, stock custody, versioned approval, isolated simulation/provenance | Batch 03 |
+| D-020 | 2026-11-28 | PROPOSED | Non-functional targets provisional until target machine, data and measured feasibility established | [Catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

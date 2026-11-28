@@ -39,7 +39,12 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-033 | [VROOM API](https://github.com/VROOM-Project/vroom/blob/master/docs/API.md) | 2026-11-28 | Profiles, multidimensional capacity, skills, time windows, breaks, custom matrices, costs and unassigned tasks; no performance claim. |
 | S-034 | [VROOM licence](https://github.com/VROOM-Project/vroom/blob/master/LICENSE) | 2026-11-28 | BSD-2-Clause-style redistribution conditions at inspected branch; pin revision and check dependencies before use. |
 | S-035 | [FleetFlow public repository](https://github.com/wellnaxx/FleetFlow) | 2026-11-28 | README/about: FastAPI/PostgreSQL, domain/service/repository separation, simulation and CLI; MIT label, licence file and runtime not audited; peer reference only. |
+| S-036 | [NASA Systems Engineering Handbook Appendix C](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) | 2026-11-28 | Methodology: uniquely identified, traceable, verifiable requirements; not a Lapioche certification. |
+| S-037 | [W3C WCAG 2.2](https://www.w3.org/TR/wcag/) | 2026-11-28 | Web accessibility standard; keyboard, motion/update control and status cues; applicability and compliance untested. |
+| S-038 | [OWASP ASVS overview](https://asvs.owasp.org/) | 2026-11-28 | Security verification framework, version 5.0.0 identified on inspected page; exact controls to assess in Batch 16, no compliance claim. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
+
+Batch 03 synthesises earlier domain and competitor evidence plus three methodology references; no external asset or service acquisition. See [functional discovery](research/03_FUNCTIONAL_DISCOVERY.md).

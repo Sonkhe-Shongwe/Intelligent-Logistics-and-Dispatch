@@ -28,9 +28,16 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-22 | Commercial vendor feature claims or subscription/region restrictions mistaken for available integration | High | 02, 04, 05, 12, 17 |
 | R-23 | Overlapping routes, stale positions or inconsistent map/list filters mislead dispatcher | High | 02, 04, 11, 14 |
 | R-24 | Optimisation proposal published without independent constraint or state-version validation | Critical | 02, 06, 10, 13 |
+| R-25 | Core feature breadth exceeds solo development feasibility | High | 03,08,17 |
+| R-26 | Confused state ownership across order/shipment/trip/stop and stock custody | Critical | 03,10,13 |
+| R-27 | Unknown/stale/estimated data presented as measured zero or current | High | 03,04,07,11,12,13 |
+| R-28 | Simulation reset, replay or event contamination crosses run/environment boundaries | Critical | 03,07,10,16 |
+| R-29 | Untraceable or unverifiable requirements lead to false acceptance claims | High | 03,15,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
 For each later update include likelihood, consequence, mitigation owner, evidence and residual risk. Do not close because an approach is merely proposed.
 
 Batch 02 preliminary mitigations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). Proposed responsible roles: engineering lead for licences/integration/consistency, dispatch domain owner for plan validation; likelihood and residual risk unmeasured. All remain open.
+
+Batch 03 preliminary mitigations: [functional discovery](research/03_FUNCTIONAL_DISCOVERY.md) and [requirements catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md). Proposed accountable roles: product owner for scope/requirements; domain engineer for state ownership and provenance; security/simulation engineer for isolation. Likelihood and residual risk not measured. All open.

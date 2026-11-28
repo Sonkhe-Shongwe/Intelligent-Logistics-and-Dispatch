@@ -1,6 +1,6 @@
 # Batch 02 | Competitor and similar project research
 
-Date: 2026-11-28. Status: REVIEW pending owner acceptance. Owner said "next" after Batch 01 review and explicit Batch 02 preview. This is interpreted as acceptance of the bounded Batch 01 research package for progression and authorisation of Batch 02 only; D-006 and D-010 through D-013 remain PROPOSED. No implied approval of company assumptions, technology, providers, spending or implementation.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 02 review and Batch 03 preview; live state governs status; no proposed decisions approved. Owner said "next" after Batch 01 review and explicit Batch 02 preview. This is interpreted as acceptance of the bounded Batch 01 research package for progression and authorisation of Batch 02 only; D-006 and D-010 through D-013 remain PROPOSED. No implied approval of company assumptions, technology, providers, spending or implementation.
 
 ## 1. Scope and evidence method
 
@@ -98,3 +98,8 @@ See [risk register](../RISK_REGISTER.md). No authenticated trial, hands-on UI co
 ## 10. Owner review and next action
 
 Recommend D-014 independent domain and interface with carefully evaluated commodity components; D-015 map-first linked views, draft-to-publish dispatch, exception centre, distinct outcome and cost provenance; D-016 evidence model separating source capability from measured results, and no external service assumed. D-010 through D-013 remain open proposals from Batch 01. Report ready for review. Batch 03 should establish complete functional requirements, actors, workflows, scope tiers, data contracts, state machines and acceptance criteria. Do not lock implementation/architecture before 04-17 investigation or start Batch 03 without instruction.
+
+
+## 11. Progression receipt
+
+Owner said "next" after Batch 02 review and explicit Batch 03 preview. Interpreted as acceptance of bounded research for progression and authorisation of Batch 03 only. All proposed choices D-014–016 remain PROPOSED. See [Batch 03](03_FUNCTIONAL_DISCOVERY.md).

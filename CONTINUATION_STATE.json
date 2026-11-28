@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-02-REVIEW-20261128",
-    "parent_sha": "2e45c391399e3f02db11da30ecb519e6f066ce9e",
+    "id": "LAP-RESEARCH-03-REVIEW-20261128",
+    "parent_sha": "f7e387b798e722879110dfd403f630aa9446b07e",
     "date": "2026-11-28",
-    "scope": "Batch 02 public documentation and licence comparison; Batch 01 bounded research accepted for progression by owner next; proposals remain unapproved",
+    "scope": "Batch 03 functional discovery and tiered requirements; Batch 02 accepted for progression only; proposals remain unapproved",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 1,
+    "closed": 2,
     "batches": [
       {
         "id": "01",
@@ -28,12 +28,15 @@
       },
       {
         "id": "02",
-        "status": "REVIEW",
-        "report": "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md"
+        "status": "CLOSED",
+        "report": "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md",
+        "acceptance": "Owner 'next' after Batch 02 review and Batch 03 preview; interpreted as acceptance of bounded research for progression only."
       },
       {
         "id": "03",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/03_FUNCTIONAL_DISCOVERY.md",
+        "catalogue": "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md"
       },
       {
         "id": "04",
@@ -98,13 +101,13 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-02-OWNER-REVIEW",
+    "id": "RESEARCH-03-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Batch 02 evidence package and product recommendations for owner review",
-    "next_action": "Review Batch 02; on owner direction close bounded research and begin Batch 03 functional discovery. Preserve unapproved choices for explicit review.",
+    "scope": "Review proposed functional requirements, role boundaries, tiers and acceptance ideas",
+    "next_action": "On owner direction accept bounded Batch 03 research for progression and begin Batch 04 mapping technology and geospatial feasibility; do not approve proposed requirements or stack implicitly.",
     "read": [
-      "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md",
-      "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md",
+      "docs/research/03_FUNCTIONAL_DISCOVERY.md",
+      "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -113,8 +116,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Research Batch 03 when authorised",
-      "Record explicit company and scope decisions separately"
+      "Investigate Batch 04 map rendering, data/tiles/licences and interactive behaviours when authorised",
+      "Batch 05 truck routing and national road-network evidence"
     ]
   },
   "operation": {
@@ -122,7 +125,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' on 2026-11-28 after Batch 01 review and Batch 02 preview authorises Batch 02 public research and documentation; interpreted as acceptance of Batch 01 package for progression, not technical or product approvals.",
+    "approved": "Owner 'next' after Batch 02 review and Batch 03 preview authorises Batch 03 public research/documentation and progression from Batch 02 only; no product or implementation approvals.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }
