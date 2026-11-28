@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-SYNC-SDK-DIAGNOSTIC-20261128",
-    "parent_sha": "9a4e1b229ff15921073fa8ad11e8a167ba1e9d37",
+    "id": "LAP-P0-A-SDK-VERIFIED-20261128",
+    "parent_sha": "43f587757afcfb1bab7794677309b8e144efd261",
     "date": "2026-11-28",
-    "scope": "Owner Windows sync passed; .NET runtime diagnostic, SDK absent; P0.03 earned, P0.04 partial",
+    "scope": "Owner target SDK and Node/npm diagnostic accepted; P0.04 PASS; stage 1 native web probe prepared, not run",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,11 +147,13 @@
     ]
   },
   "task": {
-    "id": "M0-02-TOOLCHAIN-VERIFICATION",
+    "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "IN_PROGRESS",
-    "scope": "Verify target .NET SDK/runtimes and available development tools; propose bounded native zero-cost setup and actual comparative proof sequence. Target inventory received, no full gate PASS.",
-    "next_action": "Owner reviews and explicitly chooses zero-cost .NET 10 SDK installation only, then supplies dotnet --info / --list-sdks / --list-runtimes and Node/npm version outputs; sync before editing. No other installs, M1, hosted accounts or spending. P0.05 native proof pending.",
+    "scope": "P0.05 disposable native C#/React build and same-origin published startup proof; stage 1 framework-only prepared, stage 2 React dependencies separately reviewed. No M1.",
+    "next_action": "Owner syncs clean checkout and explicitly runs framework-only native_web_probe.py; reports receipt. Stage 1 alone earns no P0.05 credit. Review separate bounded React dependency acquisition before stage 2; no hosted account, database installation, spending or M1.",
     "read": [
+      "docs/engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md",
+      "proofs/m0/native_web_probe.py",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md",
