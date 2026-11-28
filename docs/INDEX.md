@@ -39,4 +39,7 @@
 
 - [Batch 16A: Graduate portfolio scope consolidation](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md) (owner direction and proposed scope; live state governs review).
 
+- [Batch 17: Technical, financial and delivery feasibility](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) (live state governs review).
+- [Batch 17: Feasibility proof catalogue](research/17_FEASIBILITY_PROOF_CATALOGUE.md) (all NOT_RUN).
+
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

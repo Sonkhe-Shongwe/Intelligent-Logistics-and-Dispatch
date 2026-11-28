@@ -1,6 +1,6 @@
 # Batch 16A | Graduate portfolio scope consolidation
 
-Date: 2026-11-28. REVIEW. Internal synthesis of Batches 01–16, not a new external research survey or implementation. Owner clarified this is a graduate CV project to demonstrate in interviews, requested uncomplicated login and a controllable database, asked about easy deployment, and replied "okay i agree with you next" to the local-first, simple username/password, single deployable application and cloud-ready recommendation. Interpret this as approval of direction, acceptance of Batch 16 for progression only and authority for this consolidation. No provider selection, expenditure, deployment, prototype, installation or implementation approved.
+Date: 2026-11-28. Bounded package accepted for progression only after owner 'next'; live state governs. Internal synthesis of Batches 01–16, not a new external research survey or implementation. Owner clarified this is a graduate CV project to demonstrate in interviews, requested uncomplicated login and a controllable database, asked about easy deployment, and replied "okay i agree with you next" to the local-first, simple username/password, single deployable application and cloud-ready recommendation. Interpret this as approval of direction, acceptance of Batch 16 for progression only and authority for this consolidation. No provider selection, expenditure, deployment, prototype, installation or implementation approved.
 
 ## 1. Product objective and boundaries
 
@@ -80,3 +80,6 @@ All NOT_RUN. B17 research may document official sources and a measured proof pla
 B01–16 evidence retained; B03, B09, B10, B11, B14, B15, B16 require future design reconciliation under the new scope. This consolidation is based on repository evidence and explicit owner direction, not a fresh external source audit. B16 closed for progression only; its unexecuted gates remain. Proposed feature tiers, actor/account mapping, stack choices and exact proof criteria await review. No existing FR IDs deleted. Next: owner accepts this bounded consolidation and authorises B17 research. B18 remains the master specification; implementation not authorised.
 
 See [decisions](../DECISIONS.md), [risk register](../RISK_REGISTER.md), [master plan](MASTER_RESEARCH_PLAN.md), [live state](../../CONTINUATION_STATE.json).
+
+## Progression receipt
+Owner 'next' after B16A review authorises Batch 17 public research and accepts this bounded consolidation only. D-087–089 and exact actor/feature priorities remain PROPOSED; D-084–086 remain APPROVED. See [B17](17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No implementation, installation, prototype, deployment or expenditure approved.

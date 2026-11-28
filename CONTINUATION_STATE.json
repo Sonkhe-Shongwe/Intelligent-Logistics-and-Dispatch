@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-16A-REVIEW-20261128",
-    "parent_sha": "7a3a28cb1ca2fe636399e66db4c9bc0f82af7984",
+    "id": "LAP-RESEARCH-17-REVIEW-20261128",
+    "parent_sha": "42f567d04b7342c85ef3f8b91705290fd82b46c3",
     "date": "2026-11-28",
-    "scope": "Graduate portfolio scope consolidation; Batch 16 accepted for progression only; D-084–086 owner direction, D-087–089 proposals",
+    "scope": "Batch 17 feasibility research, 20 opened sources, 12 unexecuted gates, conditional stack and cost/delivery model; 16A accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 19,
-    "closed": 16,
+    "closed": 17,
     "batches": [
       {
         "id": "01",
@@ -123,12 +123,15 @@
       },
       {
         "id": "16A",
-        "status": "REVIEW",
-        "report": "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md"
+        "status": "CLOSED",
+        "report": "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md",
+        "acceptance": "Owner 'next' after B16A review authorises B17 and accepts bounded consolidation only; D-087–089 remain proposed."
       },
       {
         "id": "17",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md",
+        "catalogue": "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md"
       },
       {
         "id": "18",
@@ -137,31 +140,29 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-16A-OWNER-REVIEW",
+    "id": "RESEARCH-17-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review graduate demonstration scope, actors/use cases, simplified local login and database, one deployable application, optional hosted readiness and B17 proof plan",
-    "next_action": "On owner acceptance of bounded 16A consolidation, begin Batch 17 technical, financial and delivery feasibility research; no implementation, installation, prototype, spending or deployment implicitly approved.",
+    "scope": "Review candidate local-first stack, SQLite vs PostgreSQL, geographic/hardware proof, hosting cost scenarios and delivery feasibility; all runtime gates remain open",
+    "next_action": "On owner direction close bounded Batch 17 research and begin Batch 18 master reconstruction blueprint; no actual implementation, prototype, installs, acquisitions, spending or deployment implicitly authorised.",
     "read": [
+      "docs/research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md",
+      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md",
-      "docs/DECISIONS.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
-      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
-      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
-      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
-      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
-      "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
-      "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
-      "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
-      "docs/research/MASTER_RESEARCH_PLAN.md",
-      "docs/research/RESEARCH_METHOD.md",
+      "docs/research/10_LOGICAL_DATA_MODEL.md",
+      "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md",
+      "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
+      "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
+      "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
-      "docs/SOURCE_REGISTER.md"
+      "docs/SOURCE_REGISTER.md",
+      "docs/research/MASTER_RESEARCH_PLAN.md",
+      "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 17 feasibility research when authorised",
-      "Batch 18 master reconstruction blueprint"
+      "Batch 18 master reconstruction blueprint when authorised",
+      "Owner review and explicit implementation authority required"
     ]
   },
   "operation": {
@@ -169,7 +170,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'okay i agree with you next' approves graduate demo, simple genuine local login, locally controlled database and single-deployable cloud-ready direction D-084–086; bounded 16A consolidation and progression from 16. Exact stack/database/host and tiers remain proposals. No implementation, prototype, deployment, actual accounts, installation, purchases or spending approved.",
+    "approved": "Owner 'next' after 16A review authorises Batch 17 public research and bounded progression from 16A only; D-084–086 binding, D-087–095 proposals. No actual tests, installations, external acquisition, implementation, new accounts, deployment or spending approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

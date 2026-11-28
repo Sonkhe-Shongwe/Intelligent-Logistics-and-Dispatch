@@ -302,6 +302,26 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-296 | [PostgreSQL pg_dump 18](https://www.postgresql.org/docs/18/app-pgdump.html) | 2026-11-28 | Consistent per-database logical export; not full production backup strategy or global roles. |
 | S-297 | [PostgreSQL pg_restore 18](https://www.postgresql.org/docs/18/app-pgrestore.html) | 2026-11-28 | Archive restoration; trusted source, isolated verification required. |
 | S-298 | [PostgreSQL continuous archiving 18](https://www.postgresql.org/docs/18/continuous-archiving.html) | 2026-11-28 | Base backup plus WAL for PITR; extra complexity, retention and restore tests pending. |
+| S-299 | [.NET lifecycle](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support) | 2026-11-28 | .NET 10 LTS through November 2028; exact patched SDK/runtime compatibility remains open. |
+| S-300 | [Node.js release schedule](https://nodejs.org/en/about/previous-releases) | 2026-11-28 | Node 24 LTS in retrieved August snapshot; verify current security patch at setup. |
+| S-301 | [.NET publishing](https://learn.microsoft.com/en-us/dotnet/core/deploying/) | 2026-11-28 | Framework-dependent and self-contained publishing alternatives; platform-specific native assets require proof. |
+| S-302 | [Docker Desktop Windows requirements](https://docs.docker.com/desktop/setup/install/windows-install/) | 2026-11-28 | WSL2/virtualisation and 8 GB system RAM prerequisites; not evidence of application performance. |
+| S-303 | [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-10.0) | 2026-11-28 | Framework user authentication and account services; local seeded account workflow still untested. |
+| S-304 | [ASP.NET Core Data Protection](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-10.0) | 2026-11-28 | Persist keys across container lifetime and protect key directory. |
+| S-305 | [ASP.NET Core antiforgery](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0) | 2026-11-28 | Cookie-authenticated browser mutation requires CSRF defence; exact API design pending. |
+| S-306 | [EF Core SQLite limitations](https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations) | 2026-11-28 | No schemas/database-generated concurrency tokens, limitations for decimal/time types and rebuild migrations; provider-specific tests. |
+| S-307 | [SQLite WAL](https://sqlite.org/wal.html) | 2026-11-28 | Single writer, reader concurrency, same-host filesystem, checkpoint caveats; WAL-reset corruption fix 3.51.3 or documented backports 3.44.6/3.50.7. |
+| S-308 | [SQLite foreign keys](https://sqlite.org/foreignkeys.html) | 2026-11-28 | Foreign key enforcement per connection, composite key rules. |
+| S-309 | [SQLite online backup](https://sqlite.org/backup.html) | 2026-11-28 | Online snapshot backup API and VACUUM INTO; coordinated assets and restore still require tests. |
+| S-310 | [Railway pricing](https://docs.railway.com/pricing) | 2026-11-28 | Hobby $5 minimum credited toward usage, RAM $10/GB-month CPU $20/vCPU-month volume $0.15/GB-month egress $0.05/GB; retrieved snapshot, not quote. |
+| S-311 | [Railway volumes](https://docs.railway.com/volumes/reference) | 2026-11-28 | Default Hobby volume 5 GB, Pro 50 GB, usage billing, single instance and redeploy downtime; confirm current plan limits before purchase. |
+| S-312 | [Render persistent disks](https://render.com/docs/disks) | 2026-11-28 | Paid service, mount persistence, one instance, runtime only, redeploy downtime. |
+| S-313 | [Render provider comparison article](https://render.com/articles/top-heroku-alternatives-agencies) | 2026-11-28 | Vendor cites Starter 512 MB/0.5 CPU $7, Standard 2 GB/1 CPU $25 compute; not full current price card, marketing comparison not independent. |
+| S-314 | [Geofabrik Africa archive index](https://download.geofabrik.de/africa/) | 2026-11-28 | Cached dated 2026-08-06 SA PBF 398M, 2026-08-09 SA+Lesotho Shortbread MBTiles 734M; no file acquired, not current graph footprint. |
+| S-315 | [Valhalla installation](https://valhalla.github.io/valhalla/start/installation/) | 2026-11-28 | Installation options include native executables from wheels; exact Windows/Linux architecture, licence and runtime dependencies unproven. |
+| S-316 | [Protomaps PMTiles CLI](https://docs.protomaps.com/pmtiles/cli) | 2026-11-28 | Regional/zoom extraction from clustered archives and local serving; actual rights, tile sizes and style compatibility open. |
+| S-317 | [OR-Tools install](https://developers.google.com/optimization/install/) | 2026-11-28 | C# bindings supported, exact native runtime compatibility untested. |
+| S-318 | [OR-Tools routing options](https://developers.google.com/optimization/routing/routing_options) | 2026-11-28 | Time/solution limits and distinguish success, partial search, failure and timeout; no performance promise. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -334,3 +354,5 @@ Batch 14 evidence: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md), 12 new
 Batch 15 evidence: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md), 18 retrieved sources; no build or tests executed.
 
 Batch 16 evidence: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md), 23 retrieved new sources, legal/rights gaps explicitly open; no implementation or tests.
+
+Batch 17 evidence: [feasibility report](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md), 20 opened references, cached snapshots and unavailable pages disclosed; scenario arithmetic only, no benchmark or spend.

@@ -168,3 +168,16 @@ Batch 15 mitigations and gates: [quality report](research/15_ENGINEERING_BEST_PR
 Batch 16 mitigations and gates: [security report](research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md) and [threat catalogue](research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md). All open and unmeasured.
 
 Batch 16A scope amendment: D-085 replaces no-login assumption; D-086 adds optional hosted readiness. R-119/R-125 retain loopback/local trust risk but require actual login/session and hosted isolation checks if applicable. R-124 recovery must follow selected database provider. Additional prospective risks: SQLite write contention or incompatible spatial/constraint semantics (F17-02); hosted ephemeral data or lost authentication keys, shared visitor state or public admin exposure (F17-06); graph/assets exceed laptop/hosting resource budget (F17-03/07); excessive graduate scope or unreliable demo (F17-08). All open; see [consolidation](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md).
+
+## Batch 17 feasibility risks (all OPEN)
+
+| ID | Risk | Impact | Gate |
+| --- | --- | --- | --- |
+| R-127 | Native SQLite WAL corruption bug or unpatched transitive binary | Critical | G17-03 |
+| R-128 | SQLite write contention, incompatible types/constraints or unbounded WAL | Critical | G17-03/04 |
+| R-129 | Local graph/tiles or native runtime exceeds laptop/disk/compatibility limits | High | G17-01/05/06/09 |
+| R-130 | Hosted persistent volume/keys lost, visitor/admin isolation or proxy failure | Critical | G17-10 |
+| R-131 | Metered compute/egress/volume costs exceed owner cap | High | G17-11 |
+| R-132 | Solo scope, learning and demo reliability exceed available time | High | G17-12 |
+
+Mitigations and proof plan: [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No observed defects, residual likelihood unmeasured.

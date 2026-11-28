@@ -95,4 +95,11 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-088 | 2026-11-28 | PROPOSED | Showcase/support/defer priorities, actor shortlist, demo golden path and graduate evaluation rubric | [Batch 16A](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md) |
 | D-089 | 2026-11-28 | PROPOSED | Hosted demo gated by authenticated/isolated or read-only access, persistent keys/data, HTTPS, resource limits, rights and budget; no public writable anonymous mode | [Batch 16A](research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md) |
 
+| D-090 | 2026-11-28 | PROPOSED | Native Windows published demo first; optional container for hosting or private routing only when needed; .NET 10 LTS and Node 24 build-time candidates | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+| D-091 | 2026-11-28 | PROPOSED | Patched SQLite first with actual native version, scoped transactions, one writer and backup/restore proof; PostgreSQL/PostGIS fallback if invariants or load fail | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+| D-092 | 2026-11-28 | PROPOSED | Regional map/route proof before national graph; explicit fixed-fixture offline fallback, no silent reduction of nationwide scope | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+| D-093 | 2026-11-28 | PROPOSED | Provisional workload envelopes and 12 feasibility gates with independent correctness, runtime and hardware evidence | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+| D-094 | 2026-11-28 | PROPOSED | Local no hosting subscription baseline, Railway/Render cost comparison, actual resource/quote/FX and owner spending cap before hosting | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+| D-095 | 2026-11-28 | PROPOSED | Seven risk-first milestones, provisional 260–465 focused-hour range before contingency; no delivery commitment or implementation authority | [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
