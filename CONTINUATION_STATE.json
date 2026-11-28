@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-06-PG-STATIC-ISSUED-20261129",
-    "parent_sha": "7273521dc66609f2ce6deee113ea7946e7a524e9",
+    "id": "LAP-P0-06-PG-STATIC-PARTIAL-20261129",
+    "parent_sha": "b1c39429cfbaea79090390923a393b19a66b7205",
     "date": "2026-11-29",
-    "scope": "Record actual static CI run identity before terminal reconciliation",
+    "scope": "Reconcile actual official checksum and archive; preserve failed notice gate and disarm; prepare targeted correction without loosening limits",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "P0.06 approved; native static review source/activation prepared, conditional runtime only after actual review.",
-    "next_action": "Inspect exact PostgreSQL static run 46199980909, job 141149769327, attempt 1; reconcile terminal receipt, notices and signatures, then disarm. Conditional runtime already approved if all gates pass; no replay or runtime before review.",
+    "status": "READY",
+    "scope": "P0.06 publisher checksum and archive hash/size verified, first static run stopped at notice cap before native signature review; targeted correction within same scope pending.",
+    "next_action": "Prepare corrected bounded notice inventory static operation, no increased text cap, no optional execution, same exact archive and signatures; reconcile missing evidence before runtime. Prior operation consumed, no replay. Stop if actual required rights exceed cap or other gate fails.",
     "read": [
+      "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_FIRST_RECEIPT.json",
       "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json",
@@ -177,30 +178,8 @@
     ]
   },
   "operation": {
-    "state": "ISSUED",
-    "id": "LAP-P0-06-PG-STATIC-ONCE-20261129",
-    "authority": "Owner next you have full approval, exact preceding P0.06 plan",
-    "branch": "qa/p0-06-pg-native-static-20261129",
-    "source_sha": "0fa1257b1ac3f93d7846f07fc5b425f099c8e6c5",
-    "source_tree": "5921b8ddfe6c3f08e4bc449de7fe5fec18268b8a",
-    "expected_parent_sha": "0fa1257b1ac3f93d7846f07fc5b425f099c8e6c5",
-    "activation_sha": "ed3b2f718af5360e6298118356601cac30747fff",
-    "activation_tree": "91af7fbfd335a10f45f3df78fc2f7bf8970e5b6c",
-    "marker_path": "qa/p0-06/APPROVAL_PG_STATIC_20261129.json",
-    "marker_blob": "69b8d9d91fa5cc5a1c24bbcbc0e38d2cd66592e4",
-    "workflow_path": ".github/workflows/p0-06-pg-static-once.yml",
-    "workflow_blob": "fa1d973c29ddfca1b60d246295f1ea93cac616a2",
-    "source_pins": {
-      "proofs/m0/postgresql_native_static_ci.py": "c2b2872cd629a7aa11aafc51836a0db6fdaf35bc"
-    },
-    "scope": "One native archive static verification only, exact official sidecar and SHA256, bounded safe extraction, PE x64, all relevant Authenticode, licence/notice evidence, no acquired binary execution. Standard public Windows x64, 15 min, logs-only.",
-    "expected_evidence": "Unique run/job attempt, exact source and activation, publisher checksum, archive bytes/hash, safe inventory, signature identities/status/timestamps, notices and existing VC prerequisite presence, cleanup.",
-    "recovery": "Inspect exact QA ref/run history before retry; reconcile terminal receipt and disarm consumed workflow; do not repeat consumed operation.",
-    "run_id": 46199980909,
-    "job_id": 141149769327,
-    "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46199980909"
+    "state": "NONE",
+    "id": null
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1.",
