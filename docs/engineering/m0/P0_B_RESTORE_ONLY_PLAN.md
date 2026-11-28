@@ -89,3 +89,25 @@ Expected REVIEW_REQUIRED, outer exit 0, two profiles REVIEW_REQUIRED and tempora
 ## Current recovery after PostgreSQL partial success
 
 [Partial receipt reconciliation](P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) supersedes the previous both-profile restore handoff. PostgreSQL restore/audit succeeded; subsequent assistant hash check failed. Retain observed lock, recover only three unresolved transitive static inspections, reuse four matching prior direct static results, then first SQLite restore. No repeat of PostgreSQL restore. Updated probe executes this recovery automatically using the same latest sync/self-test/receipt command above. Expected two REVIEW_REQUIRED profiles, first mode RECOVER_STATIC_ONLY_NO_RESTORE, second FRESH_RESTORE. If receipt already exists recover before rerun; if any new failure stop. Do not execute historical variants. No authority or acceptance delta.
+
+## Current recovery: both restores succeeded
+
+[Combined reconciliation](P0_B_PROVIDER_RESTORE_RECONCILIATION.md) supersedes all earlier command blocks. Do not rerun either restore. [SQLite static recovery probe](../../../proofs/m0/database_sqlite_recovery_probe.py) acquires only the five missing selected dependencies. Prior PostgreSQL and eight reusable SQLite inspection slices retained; extra unselected 2.1.13 accounted for separately. Run once, same approved Windows environment, with the current command below; preserve all earlier receipts. Expected self-test selected 13/reuse 8/missing 5/unselected 1/restore_commands 0, then REVIEW_REQUIRED and exit 0, cleanup true; five new verifier passes. No new acceptance credit. Stop on failure; no blind retry.
+
+```powershell
+py -3 scripts/repo_flow.py sync
+if ($LASTEXITCODE -eq 0) {
+    git rev-parse HEAD
+    py -3 -B proofs/m0/database_sqlite_recovery_probe.py --self-test
+    if ($LASTEXITCODE -eq 0) {
+        $receipt = Join-Path $env:TEMP ("LaPioche-Sqlite-Recovery-" + [guid]::NewGuid().ToString() + ".json")
+        py -3 -B proofs/m0/database_sqlite_recovery_probe.py | Set-Content -Path $receipt -Encoding UTF8
+        $code = $LASTEXITCODE
+        Write-Host "Exit code: $code"
+        Write-Host "Receipt: $receipt"
+        Set-Clipboard -Value $receipt
+    }
+}
+```
+
+Original restore source unchanged. Source review only; new Python self-test and Windows recovery not yet executed by assistant. R0 additional-cost target, no application build, provider runtime or PostgreSQL engine acquisition.

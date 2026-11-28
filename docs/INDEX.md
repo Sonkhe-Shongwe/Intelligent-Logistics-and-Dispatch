@@ -104,4 +104,6 @@ Further research results, specifications, architecture decisions, design and val
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).
 - [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).
 
-- [P0-B PostgreSQL partial restore report](engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) and [observed lock](../proofs/m0/postgresql_restore_observed_lock.json) (restore succeeded, static recovery pending; no engine proof).
+- [P0-B PostgreSQL partial restore report](engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) and [observed lock](../proofs/m0/postgresql_restore_observed_lock.json) (restore succeeded, historical partial result; see combined reconciliation; no engine proof).
+
+- [P0-B combined restore reconciliation](engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md), [SQLite observed lock](../proofs/m0/sqlite_restore_observed_lock.json) and [static recovery probe](../proofs/m0/database_sqlite_recovery_probe.py) (both restores succeeded; five selected static inspections pending).
