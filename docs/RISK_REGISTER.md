@@ -67,6 +67,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-61 | Startup, schema migration, persistent volume or graph version mismatch prevents safe recovery | High | 08,10,15,16,17 |
 | R-62 | Local or hosted demo exposes privileged interfaces, secrets or unrelated scenario data | Critical | 08,11,16 |
 | R-63 | Premature microservices, brokers or excessive abstractions exceed development capacity | High | 08,09,15,17 |
+| R-64 | Native solver runtime, OS or architecture mismatch prevents execution | High | 09,15,17 |
+| R-65 | Unsupported runtime or incompatible ORM, database or extension versions | High | 09,10,15,17 |
+| R-66 | Excessive language, framework and tooling learning burden | High | 09,17,18 |
+| R-67 | ORM hides spatial units, transactional locking or inefficient queries | Critical | 09,10,13,15 |
+| R-68 | Client cache, realtime state or map lifecycle diverges from authoritative records | High | 09,11,14,15 |
+| R-69 | Dependency vulnerability, licence tier or tooling/hosting terms undermine distribution | High | 09,15,16,17 |
+| R-70 | Historical developer usage survey mistaken for job demand or hiring guarantee | High | 09,18 |
+| R-71 | Subjective weighted matrix treated as measured proof despite unknown proficiency and hardware | High | 09,17,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -85,3 +93,5 @@ Batch 06 proposed mitigations and gates: [algorithms report](research/06_ALGORIT
 Batch 07 mitigations and proof gates: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). Proposed simulation/domain, data/QA and security owners; likelihood and residual risk unmeasured, all open.
 
 Batch 08 mitigations and gates: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). Proposed architecture/domain, platform/security and QA owners; likelihood and residual risk unmeasured, all open.
+
+Batch 09 mitigations and proof gates: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STACK.md). Proposed architecture/domain, QA/security and product owner responsibilities; likelihood and residual risk unmeasured, all open.

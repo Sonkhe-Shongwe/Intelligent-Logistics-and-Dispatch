@@ -46,5 +46,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-040 | 2026-11-28 | PROPOSED | Atomic hard-invariant transactions, durable jobs/journal/outbox and selective async projections | Batch 08 |
 | D-041 | 2026-11-28 | PROPOSED | Browser-first common core, local and optional hosted profiles; desktop wrapper deferred pending evidence | Batch 08 |
 | D-042 | 2026-11-28 | PROPOSED | Coordinated monorepo release, Compose/native alternatives and 13 architecture proof gates | Batch 08 |
+| D-043 | 2026-11-28 | PROPOSED | First proof C#/.NET 10 ASP.NET Core, Java primary alternative and FastAPI fallback; advisory weighted comparison | [Batch 09](research/09_OPTIMAL_TECHNOLOGY_STACK.md) |
+| D-044 | 2026-11-28 | PROPOSED | React/TypeScript/Vite and MapLibre; minimal UI, cache and chart dependencies subject to UX and licence proof | Batch 09 |
+| D-045 | 2026-11-28 | PROPOSED | PostgreSQL 18 and compatible PostGIS, EF Core/Npgsql 10/NTS, explicit SQL where justified | Batch 09 |
+| D-046 | 2026-11-28 | PROPOSED | OR-Tools .NET, durable worker/scheduler and SignalR candidate; avoid unnecessary additional languages and broker | Batch 09 |
+| D-047 | 2026-11-28 | PROPOSED | Compatibility/licence and 12 verification gates, reproducible local setup, evidence-based career claims | Batch 09 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

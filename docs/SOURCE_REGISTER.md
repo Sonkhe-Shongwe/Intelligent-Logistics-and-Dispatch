@@ -142,6 +142,44 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-136 | [Michael Nygard, Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | 2026-11-28 | Concise architecture decision context, status and consequences; existing decision register retained. |
 | S-137 | [OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) | 2026-11-28 | Traces, metrics and logs; instrumentation guidance, no backend selected. |
 | S-138 | [MDN PWA offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation) | 2026-11-28 | Caching and browser-controlled service-worker lifetime; not a reliable continuous scheduler. |
+| S-139 | [Microsoft .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) | 2026-11-28 | Opened Nov 10 2026 update: .NET 10 LTS supported to Nov 14 2028, .NET 8/9 ended Nov 10 2026; recheck latest patch at build. |
+| S-140 | [OR-Tools installation](https://developers.google.com/optimization/install/) | 2026-11-28 | Official C++, Python, Java and .NET support; no direct official JavaScript/Go binding listed. |
+| S-141 | [OR-Tools NuGet package](https://www.nuget.org/packages/Google.OrTools) | 2026-11-28 | Opened cached 9.15.6755, targets .NET 8+ compatibility; not latest-version proof or execution. |
+| S-142 | [OR-Tools Windows .NET installation](https://developers.google.com/optimization/install/dotnet/pkg_windows) | 2026-11-28 | Native C++ wrapper and x64 VC++ redistributable; older SDK instructions, no .NET 10 runtime proof. |
+| S-143 | [ASP.NET Core hosted services](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-10.0) | 2026-11-28 | Hosted worker lifecycle/cancellation; unexpected shutdown may skip StopAsync; no durable queue guarantee. |
+| S-144 | [ASP.NET Core SignalR](https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction?view=aspnetcore-10.0) | 2026-11-28 | Hubs, WebSocket/SSE/long-polling negotiation, not durable delivery or authorisation proof. |
+| S-145 | [Npgsql spatial mapping](https://www.npgsql.org/efcore/mapping/nts.html) | 2026-11-28 | NetTopologySuite and PostGIS mapping; CRS and server-side geography semantics require tests. |
+| S-146 | [Npgsql EF Core 10 release notes](https://www.npgsql.org/efcore/release-notes/10.0.html) | 2026-11-28 | 10.x provider documented, matching major version candidate; exact dependency compatibility pending. |
+| S-147 | [EF Core transactions](https://learn.microsoft.com/en-us/ef/core/saving/transactions) | 2026-11-28 | Explicit transactions, savepoints and retry-strategy caveats; concurrency tests pending. |
+| S-148 | [ASP.NET Core OpenAPI](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-10.0) | 2026-11-28 | Built-in document generation; API contract and security design not implemented. |
+| S-149 | [Spring Boot 4.0 requirements](https://docs.spring.io/spring-boot/4.0/system-requirements.html) | 2026-11-28 | Opened 4.0.10 snapshot, Java 17 minimum, Maven/Gradle support; not version selection. |
+| S-150 | [Spring Modulith](https://spring.io/projects/spring-modulith/) | 2026-11-28 | Domain-driven modular application support, verification/documentation; exact Boot compatibility pending. |
+| S-151 | [Oracle Java support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) | 2026-11-28 | LTS families and Oracle-specific support/licence context; evaluate appropriate OpenJDK distribution, not assume Oracle terms apply universally. |
+| S-152 | [FastAPI background tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/) | 2026-11-28 | Heavy computation may need separate worker tooling; in-process task not durable. |
+| S-153 | [SQLAlchemy transactions](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html) | 2026-11-28 | 2.0 transaction handling; Python alternative. |
+| S-154 | [Django database transactions](https://docs.djangoproject.com/en/5.2/topics/db/transactions/) | 2026-11-28 | Atomic blocks and transaction management, Django alternative. |
+| S-155 | [NestJS modules](https://docs.nestjs.com/modules) | 2026-11-28 | Module encapsulation/exports and dependency injection; queue page failed. |
+| S-156 | [Node worker threads](https://nodejs.org/api/worker_threads.html) | 2026-11-28 | CPU-bound work can use workers, opened v26 snapshot; durability separate. |
+| S-157 | [Node release schedule](https://nodejs.org/en/about/previous-releases) | 2026-11-28 | 24 and 26 listed LTS on inspected 2026 page; choose tested version, not alpha. |
+| S-158 | [Go release history](https://go.dev/doc/devel/release) | 2026-11-28 | Version and release policy reference; no solver binding or benchmark established. |
+| S-159 | [Python release downloads](https://www.python.org/downloads/) | 2026-11-28 | Runtime release inventory; solver wheel and security support need separate exact compatibility verification. |
+| S-160 | [React quick start](https://react.dev/learn) | 2026-11-28 | Component composition/state; opened v19.3 docs, no exact version selection. |
+| S-161 | [Angular releases](https://angular.dev/reference/releases) | 2026-11-28 | Release/support cadence; candidate frontend. |
+| S-162 | [Vue introduction](https://vuejs.org/guide/introduction.html) | 2026-11-28 | Component/reactivity ecosystem, alternative frontend. |
+| S-163 | [Vite guide](https://vite.dev/guide/) | 2026-11-28 | Build tooling and static assets/backend integration; pin compatible Node. |
+| S-164 | [TypeScript strict option](https://www.typescriptlang.org/tsconfig/strict.html) | 2026-11-28 | Strict type checking; no runtime payload validation guarantee. |
+| S-165 | [TanStack Query overview](https://tanstack.com/query/latest/docs/framework/react/overview) | 2026-11-28 | Server-state cache and synchronisation; authoritative data remains server-owned. |
+| S-166 | [Material UI dark mode](https://mui.com/material-ui/customization/dark-mode/) | 2026-11-28 | Theme and dark-mode support; accessibility and premium component licensing separate. |
+| S-167 | [Apache ECharts features](https://echarts.apache.org/en/feature.html) | 2026-11-28 | Interactive charting reference; no tested chart accessibility or dependency audit. |
+| S-168 | [PostgreSQL version policy](https://www.postgresql.org/support/versioning/) | 2026-11-28 | 18 supported to Nov 2030 on inspected 2026 table, 19 recently released; choose supported compatible major. |
+| S-169 | [PostGIS manual](https://postgis.net/docs/manual-3.6/) | 2026-11-28 | Opened 3.6.5dev snapshot documents spatial indexing/functions; not stable binary/version proof. |
+| S-170 | [PostgreSQL 18 data types](https://www.postgresql.org/docs/18/datatype.html) | 2026-11-28 | Native types including exact numeric and timestamps; schema details Batch 10. |
+| S-171 | [.NET testing documentation](https://learn.microsoft.com/en-us/dotnet/core/testing/) | 2026-11-28 | Unit/integration testing ecosystem; runner selection pending. |
+| S-172 | [Testcontainers .NET](https://dotnet.testcontainers.org/) | 2026-11-28 | Disposable container-backed test dependencies, runtime and resource constraints pending. |
+| S-173 | [Playwright introduction](https://playwright.dev/docs/intro) | 2026-11-28 | Browser testing and CI tooling; no actual tests. |
+| S-174 | [Docker Desktop licence](https://docs.docker.com/subscription-billing/desktop-license/) | 2026-11-28 | Personal, educational, noncommercial open source and qualifying small business free; actual organisation terms apply, not fictional headcount. |
+| S-175 | [BBD graduate programme](https://bbdsoftware.com/grad-programme/) | 2026-11-28 | Employer explicitly discusses C#, Java, JavaScript, databases and frontend/full-stack exposure; not a hiring guarantee or 2028 requirements. |
+| S-176 | [OfferZen 2025 SA developer report](https://www.offerzen.com/reports/software-developer-south-africa) | 2026-11-28 | 2025 respondent framework usage: ASP.NET leads narrowly, React/Node close, Spring Boot interest rising; self-selected survey, not vacancies or 2026 census. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -158,3 +196,5 @@ Batch 06 evidence: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DI
 Batch 07 evidence: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). 19 opened documentation/project references; no software, data or service acquired. Limitations in report.
 
 Batch 08 evidence: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). 21 opened references, conceptual diagrams and proof plan; no infrastructure acquired or activated.
+
+Batch 09 evidence: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STACK.md). 38 opened references; compatibility and career-source limitations explicitly documented. No acquisition or execution.

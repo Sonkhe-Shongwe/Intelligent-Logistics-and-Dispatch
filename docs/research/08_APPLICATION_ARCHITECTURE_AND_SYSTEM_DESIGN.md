@@ -1,6 +1,6 @@
 # Batch 08 | Application architecture and system design
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" after Batch 07 review and Batch 08 preview interpreted as acceptance of bounded Batch 07 research for progression and authorisation of Batch 08 only. No architecture, stack, deployment, provider, prototype or spending approved.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 08 review and Batch 09 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 07 review and Batch 08 preview interpreted as acceptance of bounded Batch 07 research for progression and authorisation of Batch 08 only. No architecture, stack, deployment, provider, prototype or spending approved.
 
 ## 1. Scope and drivers
 
@@ -193,3 +193,8 @@ D-038 propose modular monolith business core with bounded compute workers and pr
 ## 12. Evidence limits and continuation
 
 21 new opened references; initial bulkhead fetch failed then alternate en-us URL succeeded. Microsoft and Docker guidance are architectural references, not endorsements of those platforms. PostgreSQL current docs resolve to version 19, not chosen. Electron/Tauri latest/v2 pages mutable; exact versions and licences pending. No native packaging, webview/GPU, database isolation, provider, cost, real traffic, measured performance, runtime tests, stakeholder interviews or deployment proof. No code, data acquisition, services activated or purchases. Diagrams are proposed and must be reconciled with approved requirements/architecture after feasibility. Batch 08 ready for owner review. Next Batch 09 technology stack comparison: Java/Spring Boot, C#/.NET, Python/FastAPI or Django, TypeScript/Node, frontend options, database, native solver integration, development/testing tooling, career alignment, support/licensing, hardware and deployment. No stack selection until evidence and owner decision. See [decisions](../DECISIONS.md), [risks](../RISK_REGISTER.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 13. Progression receipt
+
+Owner 'next' after Batch 08 review and Batch 09 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 09 only. D-038–042 remain PROPOSED. See [Batch 09](09_OPTIMAL_TECHNOLOGY_STACK.md).
