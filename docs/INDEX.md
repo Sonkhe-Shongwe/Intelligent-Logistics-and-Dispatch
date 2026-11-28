@@ -112,3 +112,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (stage A reconciled; [stage B runner](../proofs/m0/sqlite_runtime_stage_b.py), [disposable harness](../proofs/m0/sqlite_p07_harness.cs) prepared; cloud routing and cost gate pending, local privilege guard retained).
 
 - [Full documentation audit, 29 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md) (repository-wide structural scan and live governance remediation; historical evidence preserved).
+
+- [P0.07 first actual SQLite CI proof and reconciliation](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md), [exact logged receipt](engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json), [CI harness](../proofs/m0/sqlite_p07_ci_harness.cs), [CI wrapper](../proofs/m0/sqlite_runtime_ci.py), [CI stage B](../proofs/m0/sqlite_runtime_ci_stage_b.py) (DB01–09 PASS, first one-use run disarmed).

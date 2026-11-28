@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-07-CI-ISSUED-20261129",
-    "parent_sha": "280633b7f75cf1cfa0845462de0c9ef40f707990",
+    "id": "LAP-P0-07-CI-PASS-20261129",
+    "parent_sha": "e55e8cabb830875696d0d8ba49c4518f58f3cd11",
     "date": "2026-11-29",
-    "scope": "First one-use SQLite GitHub Actions execution identity observed; runtime result not yet terminal",
+    "scope": "Reconcile first successful one-use CI run, preserve exact receipt and proof source, disarm activation and award P0.07 only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,27 +148,26 @@
   },
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "P0.07 one-use standard hosted Windows CI run issued, exact source binding and SDK availability verified by workflow step statuses; actual proof result pending.",
-    "next_action": "Inspect exact run 46197840903, attempt 1, job 141143007067 and terminal logs/receipt before awarding acceptance or corrective activation. No replay. After terminal reconciliation disarm exact QA workflow and record evidence; no owner-local rerun or other proof authority.",
+    "status": "READY",
+    "scope": "P0.07 actual SQLite candidate proof passed on equivalent hosted Windows x64; both graphs/static/licences reconciled; P0.06 PostgreSQL native engine proof preparation next.",
+    "next_action": "Perform bounded read-only PostgreSQL native engine candidate metadata/rights/checksum/version/prerequisite verification, then present exact R0 isolated P0.06 CI acquisition/runtime scope for applicable explicit authority. Preserve common fixture and measured equivalent runner conditions; no SQLite repeat, no owner-local commands, no new native engine acquisition or Identity execution without authority. P0.08 comparison after P0.06; no provider selection, production, hosting or M1.",
     "read": [
-      "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
-      "proofs/m0/sqlite_runtime_stage_b.py",
-      "proofs/m0/sqlite_p07_harness.cs",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
-      "proofs/m0/sqlite_runtime_stage_a.py",
+      "docs/engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json",
+      "proofs/m0/sqlite_p07_ci_harness.cs",
+      "proofs/m0/sqlite_runtime_ci.py",
+      "proofs/m0/sqlite_runtime_ci_stage_b.py",
       "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
-      "proofs/m0/sqlite_restore_observed_lock.json",
-      "proofs/m0/database_sqlite_recovery_probe.py",
-      "proofs/m0/database_restore_probe.py",
-      "proofs/m0/database_archive_probe.py",
-      "proofs/m0/database_candidate_pins.json",
       "proofs/m0/database_fixture.json",
+      "proofs/m0/postgresql_restore_observed_lock.json",
+      "proofs/m0/database_candidate_pins.json",
       "docs/engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md",
+      "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",
+      "docs/engineering/m0/P0_B_PROVIDER_REVIEW.md",
+      "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
-      "docs/DECISIONS.md",
-      "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md"
+      "docs/DECISIONS.md"
     ],
     "after": [
       "Actual M0 provider/Identity/native solver/map tests",
@@ -177,39 +176,8 @@
     ]
   },
   "operation": {
-    "state": "ISSUED",
-    "id": "LAP-P0-07-SQLITE-CI-ONCE-20261129",
-    "authority": "Owner explicit P0.07 CI pilot approval 29 November 2026",
-    "branch": "qa/p0-07-sqlite-ci-20261129",
-    "source_sha": "144211c2b0bc9a3eb79ee588a24c0d59c67f9755",
-    "source_tree": "49c656f89e766ece38a9f02a5ab9bbfb358425ec",
-    "expected_parent_sha": "144211c2b0bc9a3eb79ee588a24c0d59c67f9755",
-    "activation_sha": "9f9cf3e63c443bb7f7e06bfbe968b080614e1f08",
-    "activation_tree": "778578b4dfc776965e4b55e4f282170e210b3517",
-    "marker_path": "qa/p0-07/APPROVAL_SQLITE_P07_CI_20261129.json",
-    "marker_blob": "049e9b75ce27d083262673da24f3070942354176",
-    "workflow_path": ".github/workflows/p0-07-sqlite-ci-once.yml",
-    "workflow_blob": "cf44da3e060364bc6e9cccf9506b04c8ae549545",
-    "source_pins": {
-      "proofs/m0/database_archive_probe.py": "4b2b8caffe3f5d2ac6c06f5d18dde007e3800c2c",
-      "proofs/m0/database_candidate_pins.json": "28ce057057845257e3c6a8ee2114ab1786e3c0b5",
-      "proofs/m0/database_fixture.json": "0ef491236fef19b7b110284ff7edccf22821900b",
-      "proofs/m0/database_restore_probe.py": "1e8aa1d75caf7d7f1af7b078a4527ec1adacbf3e",
-      "proofs/m0/database_sqlite_recovery_probe.py": "e7d4225780c9a003d13456c6d28647ca8db286c8",
-      "proofs/m0/sqlite_p07_ci_harness.cs": "de76fdd964266be7771da9dcec43ef41ccab2d94",
-      "proofs/m0/sqlite_restore_observed_lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369",
-      "proofs/m0/sqlite_runtime_ci.py": "5dd1786d1435d355e97d8dfe673173da2d1e8f16",
-      "proofs/m0/sqlite_runtime_ci_stage_b.py": "81a0795f78fde9867096209f796e0fa68b10476c",
-      "proofs/m0/sqlite_runtime_stage_a.py": "e531f369864d2d94c9305a9a0555ed70e621a791"
-    },
-    "scope": "One first-attempt push-triggered standard public windows-2025 x64 job, 15 minute timeout, logs-only; reviewed exact SDK and frozen 13 selected package inputs, fresh audit, build and DB01–09. No paid resources, cache, artifacts or deployment.",
-    "expected_evidence": "Actual run/job IDs, exact activation/source binding, per-stage exits, receipt with verified package hashes, audit evidence, compile, native SQLite loaded SHA/version, DB01–09 and cleanup.",
-    "recovery": "If publication unknown inspect exact QA ref and run list; never replay a consumed marker. If run queued/in progress retain operation; reconcile terminal outcome and disarm exact workflow.",
-    "run_id": 46197840903,
-    "job_id": 141143007067,
-    "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46197840903"
+    "state": "NONE",
+    "id": null
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority.",
