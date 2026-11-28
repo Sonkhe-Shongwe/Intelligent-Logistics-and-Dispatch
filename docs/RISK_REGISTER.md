@@ -21,4 +21,11 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-15 | Dark interface uses colour alone for operational status or map unreadable | High | 04, 14 |
 | R-16 | Branding conflicts or unlicensed assets | Medium | 14, 16 |
 
+| R-17 | Batch/expiry or physical custody lost across delivery, partial acceptance, transfer or return | Critical | 01, 03, 10, 13 |
+| R-18 | Trailer, loading dock, shift and multi-day resource assumptions create impossible dispatch plans | High | 01, 06, 10, 13 |
+| R-19 | Food hygiene/handling and driver credential policies not validated | Critical | 01, 13, 16 |
+| R-20 | Fuel purchases, consumption, estimated costs and actual cost recognition conflated | High | 01, 12, 13 |
+
+Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
+
 For each later update include likelihood, consequence, mitigation owner, evidence and residual risk. Do not close because an approach is merely proposed.

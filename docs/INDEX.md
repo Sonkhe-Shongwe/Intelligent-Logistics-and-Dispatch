@@ -13,4 +13,8 @@
 | [Source register](SOURCE_REGISTER.md) | Inspected source index |
 | [Risk register](RISK_REGISTER.md) | Prospective and observed risks |
 
-Research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.
+## Research reports
+
+- [Batch 01: Logistics industry and domain research](research/01_LOGISTICS_DOMAIN_RESEARCH.md) (owner review pending; live state governs status).
+
+Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

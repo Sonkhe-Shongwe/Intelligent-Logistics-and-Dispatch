@@ -5,14 +5,14 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-CONTINUATION-BOOTSTRAP-20261128",
-    "parent_sha": "84274d47df3312e6470f53598dfb9536342b70a7",
+    "id": "LAP-RESEARCH-01-REVIEW-20261128",
+    "parent_sha": "79a9fb96798956308255a9cc06f5563ed1465b2f",
     "date": "2026-11-28",
-    "scope": "Documentation-only continuation foundation; publication verified externally by reading actual Git HEAD and files",
+    "scope": "Batch 01 domain evidence package for owner review; no implementation or decisions promoted",
     "state": "RECONCILED"
   },
   "phase": {
-    "active": "RESEARCH_PREPARATION",
+    "active": "RESEARCH",
     "implementation_authorised": false,
     "release_certified": false
   },
@@ -22,7 +22,8 @@
     "batches": [
       {
         "id": "01",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md"
       },
       {
         "id": "02",
@@ -95,21 +96,20 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-01-START",
-    "status": "READY",
-    "scope": "Await owner direction to begin Batch 01 domain research; no research started",
-    "next_action": "On explicit instruction, investigate beverage distribution and South African logistics domain, validate the working company assumptions, and produce the first bounded research report for review.",
+    "id": "RESEARCH-01-OWNER-REVIEW",
+    "status": "REVIEW",
+    "scope": "Batch 01 report prepared; owner acceptance and company/scope decisions pending",
+    "next_action": "Review Batch 01 recommendations and unresolved decisions with owner; on acceptance close Batch 01 and begin Batch 02 only when authorised.",
     "read": [
-      "docs/company/PRODUCT_VISION.md",
-      "docs/research/MASTER_RESEARCH_PLAN.md",
-      "docs/research/RESEARCH_METHOD.md",
+      "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
-      "docs/SOURCE_REGISTER.md"
+      "docs/SOURCE_REGISTER.md",
+      "docs/research/MASTER_RESEARCH_PLAN.md"
     ],
     "after": [
-      "Review Batch 01 findings and obtain required decisions",
-      "Advance to Batch 02 only within owner-authorised scope"
+      "Record actual owner decisions without assuming approval",
+      "Research Batch 02 when authorised"
     ]
   },
   "operation": {
@@ -117,7 +117,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner requested establishing GitHub continuation before research; documentation bootstrap only.",
+    "approved": "Owner authorised Batch 01 public research and documentation by requesting continuation; no implementation or other batch authorised.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }
