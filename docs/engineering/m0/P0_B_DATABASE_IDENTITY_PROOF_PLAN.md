@@ -16,3 +16,7 @@ Measure actual duration, available/peak memory where feasible, paging and disk; 
 ## Owner signoff and B1/B2 preparation
 
 Owner accepts P0-A and approves bounded P0-B preparation on 28 November 2026. [Provider review](P0_B_PROVIDER_REVIEW.md) documents exact candidate metadata requests and acquisition holds. [Shared fixture](../../../proofs/m0/database_fixture.json) proposes common synthetic inputs and expected results, no product schema. [Read-only metadata probe](../../../proofs/m0/database_metadata_probe.py) prepared; actual local evidence pending. No database installed, started or contacted; no NuGet restore or package acquisition. P0-B 0/4. Specific acquisition approval remains required.
+
+## Metadata reconciliation and next boundary
+
+B1 owner inventory and seven exact NuGet metadata records passed. See [metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) and [acquisition scope](P0_B_ACQUISITION_SCOPE.md). B1 not yet closed: static package licences and transitive graph unresolved. B2 proposed common fixture unchanged; no runtime tests or engine installation authorised. Next owner approval for seven exact direct package archives, static inspection only.

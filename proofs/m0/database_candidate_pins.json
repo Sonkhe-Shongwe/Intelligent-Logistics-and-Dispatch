@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "scope": "Frozen direct candidate metadata for static acquisition review only, not approved restore or product stack",
+  "source_receipt": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+  "packages": [
+    {
+      "id": "Microsoft.EntityFrameworkCore",
+      "version": "10.0.15",
+      "metadata_package_sha512": "Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/10.0.15/microsoft.entityframeworkcore.10.0.15.nupkg",
+      "declared_license": "MIT",
+      "requires_license_acceptance": true
+    },
+    {
+      "id": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "10.0.15",
+      "metadata_package_sha512": "ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.relational/10.0.15/microsoft.entityframeworkcore.relational.10.0.15.nupkg",
+      "declared_license": "MIT",
+      "requires_license_acceptance": true
+    },
+    {
+      "id": "Npgsql.EntityFrameworkCore.PostgreSQL",
+      "version": "10.0.4",
+      "metadata_package_sha512": "rx01+RDGDH9Pr51PoAYx95xZlWPcQvgQYRuKKtOKBjZPhl+9Ey5+irHyh8FCoXOQ4rCP9zB5bqA6ecrHMDqEXw==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/npgsql.entityframeworkcore.postgresql/10.0.4/npgsql.entityframeworkcore.postgresql.10.0.4.nupkg",
+      "declared_license": "PostgreSQL",
+      "requires_license_acceptance": null
+    },
+    {
+      "id": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "version": "10.0.15",
+      "metadata_package_sha512": "3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.sqlite.core/10.0.15/microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg",
+      "declared_license": "MIT",
+      "requires_license_acceptance": true
+    },
+    {
+      "id": "SQLitePCLRaw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "metadata_package_sha512": "EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_e_sqlite3/3.0.5/sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg",
+      "declared_license": "Apache-2.0",
+      "requires_license_acceptance": false
+    },
+    {
+      "id": "SQLite",
+      "version": "3.54.1",
+      "metadata_package_sha512": "rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/sqlite/3.54.1/sqlite.3.54.1.nupkg",
+      "declared_license": null,
+      "requires_license_acceptance": null
+    },
+    {
+      "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "version": "10.0.15",
+      "metadata_package_sha512": "1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==",
+      "official_content_url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.identity.entityframeworkcore/10.0.15/microsoft.aspnetcore.identity.entityframeworkcore.10.0.15.nupkg",
+      "declared_license": "MIT",
+      "requires_license_acceptance": true
+    }
+  ],
+  "proposed_profiles": {
+    "postgresql": [
+      "Microsoft.EntityFrameworkCore",
+      "Microsoft.EntityFrameworkCore.Relational",
+      "Npgsql.EntityFrameworkCore.PostgreSQL",
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+    ],
+    "sqlite": [
+      "Microsoft.EntityFrameworkCore",
+      "Microsoft.EntityFrameworkCore.Relational",
+      "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "SQLitePCLRaw.bundle_e_sqlite3",
+      "SQLite",
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+    ]
+  },
+  "hold": "Exact direct package metadata verified only. No transitive graph, package bytes, licence acceptance, native runtime, advisory or signature clearance. No restore/build until review and applicable owner authority."
+}

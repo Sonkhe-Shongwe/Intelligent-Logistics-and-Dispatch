@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-PREPARATION-20261128",
-    "parent_sha": "1b5cc5a07f58d0d1b3b41ae2c93abe13e28d4efe",
+    "id": "LAP-P0-B-METADATA-20261128",
+    "parent_sha": "56b905fd5f9d5dc242265f2a484271f4cdfb62d4",
     "date": "2026-11-28",
-    "scope": "Owner P0-A accepted; P0-B candidate dependency review, proposed shared fixture and read-only metadata handoff",
+    "scope": "Reconcile owner seven-package metadata and inventory; freeze direct candidate metadata, propose static acquisition only; no new authority or acceptance points",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,12 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1/B2 bounded preparation: candidate metadata and common fixture prepared; read-only owner inventory/metadata receipt pending before exact graph review and specific acquisition authority.",
-    "next_action": "Owner syncs clean checkout and explicitly runs database_metadata_probe.py once; returns JSON/exit and synced revision. Review actual inventory and seven exact registry metadata records; refine fixture and request specific acquisition authority if required. No restore, nupkg or DB binary acquisition, database connection, service changes, production implementation, hosting or M1.",
+    "scope": "P0-B B1 metadata accepted 7/7, direct candidate pins reconciled; static archive/actual licence review and later dependency graph unresolved. Await specific acquisition approval; B2 fixture remains proposed.",
+    "next_action": "Owner reviews and authorises zero-cost temporary acquisition of seven exact direct NuGet package archives for static hash/signature/licence/native-asset inspection only. No restore/build, package execution, PostgreSQL archive acquisition, global install, service changes, accounts, hosting or M1. Do not rerun metadata. Prepare bounded acquisition probe after approval.",
     "read": [
+      "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",
+      "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+      "proofs/m0/database_candidate_pins.json",
       "docs/engineering/m0/P0_B_PROVIDER_REVIEW.md",
       "proofs/m0/database_fixture.json",
       "proofs/m0/database_metadata_probe.py",

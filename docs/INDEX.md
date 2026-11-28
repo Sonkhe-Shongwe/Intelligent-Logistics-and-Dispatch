@@ -92,3 +92,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (proposed, owner package review pending).
 
 - [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (owner preparation authorised; acquisition pending).
+
+- [P0-B metadata receipt](engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json), [exact candidate pins](../proofs/m0/database_candidate_pins.json) and [next acquisition boundary](engineering/m0/P0_B_ACQUISITION_SCOPE.md).

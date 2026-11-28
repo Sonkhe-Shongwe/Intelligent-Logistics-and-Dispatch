@@ -25,3 +25,7 @@ No security audit, licence clearance of full graph, NuGet content hash, archive 
 ## Owner read-only handoff
 
 [database_metadata_probe.py](../../../proofs/m0/database_metadata_probe.py) enumerates PATH presence, conventional PostgreSQL version-directory presence and service statuses (no service names, credentials, full local paths or database connections); reports Python's SQLite runtime only as historical comparison, not intended .NET native proof. Queries seven exact public NuGet registration/catalog metadata records using HTTPS, no nupkg download, restore, or package execution. Source prepared, not yet run on Windows. Metadata may omit advisory, licence or package hash fields; absence is not clearance. Registration endpoint or cache/network failure recorded per package. No install if output partial. Owner syncs and runs once, returns JSON and exit. Then reconcile metadata and obtain specific bounded acquisition authority if required. 
+
+## B1 metadata result received
+
+[Full metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) reconciled: 7/7, exact script CRLF hash, sync and exit verified at owner-reported scope. Direct dependency ranges compatible, SQLite package licence unresolved, no transitive audit/restore or native runtime. [Acquisition boundary](P0_B_ACQUISITION_SCOPE.md) records next proposed static package inspection only, requiring specific owner approval. Do not repeat the inventory. No acceptance delta.
