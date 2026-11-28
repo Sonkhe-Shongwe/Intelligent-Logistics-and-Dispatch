@@ -63,7 +63,7 @@ Further research results, specifications, architecture decisions, design and val
 ## Engineering evidence
 - [M0 initial feasibility receipt](engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md) (partial, sandbox-only; live state governs).
 
-- [Documentation audit, 28 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md) (audit of pre-audit HEAD; findings pending remediation).
+- [Documentation audit, 28 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md) (historical pre-remediation findings; see remediation and latest migration audit).
 
 - [Documentation remediation](engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md) (findings disposition and residual dependencies).
 - [Recovered M0 design preview](engineering/m0/design_exploration.html) (static concept, not rendered/approved).
@@ -72,27 +72,31 @@ Further research results, specifications, architecture decisions, design and val
 ## Local development
 - [Local-to-GitHub workflow](continuation/LOCAL_WORKFLOW.md) (safe synchronisation and structural validation).
 
-- [Target Windows inventory and local checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) (owner-provided output; runtime proofs pending).
+- [Target Windows inventory and local checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) (historical inventory, checkout and SDK/sync evidence; subsequent P0-A runtime receipts below).
 
-- [P0-A native web proof plan](engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md) (stage 1, not run).
+- [P0-A native web proof plan](engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md) (historical plan; stage 1 passed and stage 2 subsequently accepted).
 
 - [P0-A stage 1 native web receipt](engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json) (11/11 scoped checks passed).
-- [P0-A React proof proposal](engineering/m0/P0_A_REACT_PROOF_PLAN.md) (dependency approval pending).
+- [P0-A React proof plan](engineering/m0/P0_A_REACT_PROOF_PLAN.md) (completed; both stages accepted, see receipt and report below).
 
-- [P0-A React dependency metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md) (bounded acquisition authorised, owner metadata handoff pending).
+- [P0-A React dependency metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md) (historical failed and repaired metadata steps; 6/6 metadata received).
 
 - [P0-A metadata failure receipt](engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json) (original failure preserved; targeted config repair documented).
 
 - [P0-A successful React metadata receipt](engineering/m0/P0_A_REACT_METADATA_SUCCESS_RECEIPT.json) (six direct packages, no install).
-- [Pinned disposable React manifest](../proofs/m0/react_fixture/package.json) and [lockfile probe](../proofs/m0/react_lockfile_probe.py) (resolution/audit only; pending target result).
+- [Pinned disposable React manifest](../proofs/m0/react_fixture/package.json) and [lockfile probe](../proofs/m0/react_lockfile_probe.py) (resolution/audit completed; exact lockfile and review below).
 
-- [P0-A exact lockfile receipt](engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json), [scoped review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md), [frozen lockfile](../proofs/m0/react_fixture/package-lock.json) and [React web proof](../proofs/m0/react_web_probe.py) (prepared, not run).
+- [P0-A exact lockfile receipt](engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json), [scoped review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md), [frozen lockfile](../proofs/m0/react_fixture/package-lock.json) and [React web proof](../proofs/m0/react_web_probe.py) (completed on target; 19/19 stage 2 checks).
 
-- [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md).
-- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (proposed, owner package review pending).
+- [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md) (5/5, owner accepted).
+- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (bounded preparation authorised; no database engine or restore approved).
 
-- [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (owner preparation authorised; acquisition pending).
+- [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (7/7 metadata received; shared fixture proposed, not executed).
 
 - [P0-B metadata receipt](engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json), [exact candidate pins](../proofs/m0/database_candidate_pins.json) and [next acquisition boundary](engineering/m0/P0_B_ACQUISITION_SCOPE.md).
 
-- [P0-B static direct archive inspection probe](../proofs/m0/database_archive_probe.py) (authorised, owner execution pending; no restore).
+- [P0-B static direct archive inspection probe](../proofs/m0/database_archive_probe.py) (authorised, command issued; outcome unconfirmed until receipt or confirmation not run; no restore).
+
+## Migration and continuity
+- [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).
+- [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).

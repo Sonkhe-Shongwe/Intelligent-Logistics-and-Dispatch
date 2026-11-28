@@ -1,6 +1,6 @@
 # P0-B | Provider review and B1 handoff
 
-28 November 2026. Owner accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review and pin first. No new acquisition, installation, service changes, database connection, hosted accounts, production code or M1. P0-A 5/5 owner accepted, P0 5/20, P0-B 0/4. Existing partial Python SQLite receipt remains separate.
+28 November 2026. Historical initial B1 boundary: owner accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review and pin first. Subsequently seven direct archives authorised for static inspection only (see final checkpoint below). No restore, package execution, PostgreSQL acquisition/installation, service changes, database connection, hosted accounts, production code or M1. P0-A 5/5 owner accepted, P0 5/20, P0-B 0/4. Existing partial Python SQLite receipt remains separate.
 
 ## Exact candidate review
 
@@ -28,6 +28,6 @@ No security audit, licence clearance of full graph, NuGet content hash, archive 
 
 ## B1 metadata result received
 
-[Full metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) reconciled: 7/7, exact script CRLF hash, sync and exit verified at owner-reported scope. Direct dependency ranges compatible, SQLite package licence unresolved, no transitive audit/restore or native runtime. [Acquisition boundary](P0_B_ACQUISITION_SCOPE.md) records next proposed static package inspection only, requiring specific owner approval. Do not repeat the inventory. No acceptance delta.
+[Full metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) reconciled: 7/7, exact script CRLF hash, sync and exit verified at owner-reported scope. Direct dependency ranges compatible, SQLite package licence unresolved, no transitive audit/restore or native runtime. [Acquisition boundary](P0_B_ACQUISITION_SCOPE.md) records the static package inspection, subsequently explicitly authorised. Do not repeat the inventory. No acceptance delta.
 
-Static direct archive inspection explicitly authorised and prepared; see [acquisition scope](P0_B_ACQUISITION_SCOPE.md). Sandbox DNS unavailable; owner run pending. No restore or transitive acquisition authorised.
+Static direct archive inspection explicitly authorised and prepared; see [acquisition scope](P0_B_ACQUISITION_SCOPE.md). Sandbox DNS unavailable; command issued to owner, outcome unconfirmed. No restore or transitive acquisition authorised.

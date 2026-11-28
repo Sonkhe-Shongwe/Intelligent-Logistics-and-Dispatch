@@ -6,7 +6,7 @@ A planned internal logistics and distribution platform for a fictional South Afr
 
 [Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
 
-No working application, live fleet, benchmark or deployment is claimed. Research packages are documented and their review status is tracked in live state. The fictional operation must be clearly labelled wherever demonstrated.
+No production application, live fleet or deployment is claimed. A disposable native web feasibility fixture has been built, published and rendered in the owner's Windows browser; see the [P0-A acceptance report](docs/engineering/m0/P0_A_ACCEPTANCE_REPORT.md). Research packages are documented and their review status is tracked in live state. The fictional operation must be clearly labelled wherever demonstrated.
 
 Working display branding: LaPioché Logistique, subject to final accent/descriptor review under D-054. Simple genuine local username/password with fictional accounts, no mandatory external authentication or registration (D-085 supersedes D-053). Local-first controlled database and optional hosted readiness (D-086).
 
@@ -14,10 +14,12 @@ Visual direction: professional and spacious; no mandatory dark theme (D-069). Di
 
 [Current engineering specification](docs/specification/README.md) | [Master reconstruction blueprint](docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md) | [Requirements and acceptance matrix](docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Implementation and demo roadmap](docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md). Current consolidated proposals supersede conflicting research assumptions; implementation requires explicit authority.
 
-Delivery direction: desktop-first web application with optional PWA and local offline demo; R0 subscription target and realistic synthetic visual population. See [delivery and asset addendum](docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No deployment, generated population or application claimed.
+Delivery direction (D-101): desktop-first full-stack web application, not an informational website, with optional installable PWA interface (desktop/Start menu launch and standalone window where supported). The local offline experience additionally requires the packaged backend, selected database, local assets and launcher/startup/recovery; PWA installation alone does not start the backend. Local offline operation is a target, not verified. Hosted URL remains optional under the R0 constraint. No separate native Windows UI or mobile app is planned. Realistic synthetic visual population (D-103) remains an approved objective. See [delivery and asset addendum](docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No deployment, generated population or application claimed.
 
-[M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Limited disposable database proof only; target environment and stack selection remain open.
+[M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Historical limited Python SQLite proof only. P0-A target environment and native integration accepted; P0-B actual provider comparison and final stack selection remain open.
 
-[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Owner-reported Windows checkout, sync and toolchain discovery are verified; native build and local push remain unverified.
+[Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Owner-reported Windows checkout, sync, toolchain and native web integration are verified at recorded scope; actual local push remains untested.
 
 [Current project status and P-style scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md). Percentages reflect explicit evidence rather than estimated project completion.
+
+[Migration handoff and documentation audit](docs/continuation/MIGRATION_HANDOFF_2026-11-28.md): dated recovery instructions for the outstanding P0-B archive inspection. The live state remains authoritative; do not repeat verified work.

@@ -4,7 +4,7 @@ Use this repository as the authoritative continuity source. Active branch: `main
 
 1. Resolve the actual main branch HEAD. Read this file, [AGENTS.md](AGENTS.md), [CONTINUATION_STATE.json](CONTINUATION_STATE.json) and the [continuation protocol](docs/continuation/PROTOCOL.md) at that exact commit.
 2. Validate repository identity, checkpoint ancestry, task and batch references, scorecard arithmetic, operation status and current authority. Reconcile any unresolved operation, concurrent change or missing evidence before execution.
-3. Read the live task's scoped references at that commit and consult the [current engineering specification](docs/specification/README.md), [decision register](docs/DECISIONS.md) and [index](docs/INDEX.md) as needed. Do not reread unrelated research.
+3. Read the live task's scoped references at that commit and consult the [current engineering specification](docs/specification/README.md), [decision register](docs/DECISIONS.md) and [index](docs/INDEX.md) as needed. Do not reread unrelated research. For a conversation migration, use the dated handoff referenced by live state; recover any already-run owner-local result before issuing a command.
 4. Continue the highest-priority authorised task immediately; do not ask for permission for routine work already covered by explicit authority. When owner-local execution or restricted action is required, provide the precise dependency and stop. Never infer execution from a prepared command or a historical receipt.
 5. After substantive authorised work, publish a coherent non-force checkpoint, verify actual HEAD, changed content and evidence, and report [P-series acceptance](docs/PROJECT_STATUS_CURRENT.md), source progress, blockers, cost and next action. Do not commit solely to say a blocked task is still blocked.
 
@@ -17,11 +17,11 @@ Repository: `Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch`
 
 Branch: `main`
 
-Read `START_HERE.md`, `AGENTS.md` and `CONTINUATION_STATE.json` at the verified live branch HEAD.
+Read `START_HERE.md`, `AGENTS.md`, `CONTINUATION_STATE.json` and `docs/continuation/PROTOCOL.md` at the verified live branch HEAD.
 
 Validate and reconcile the current state, recover unfinished operations and immediately continue the highest-priority authorised task.
 
-Retrieve relevant specifications, decisions and historical evidence using the state's context references.
+Retrieve relevant specifications, decisions, dated migration handoff and historical evidence using the state's context references. Recover any already-executed owner-local receipt before repeating a command.
 
 Preserve all governing policies, approval boundaries, acceptance criteria, original data, credentials and unpublished work.
 
@@ -30,6 +30,8 @@ Exercise engineering autonomy within established authority. Maintain the R0 addi
 Report P-series phase and package progress using earned acceptance checks, separately from source progress. Record exact evidence, failures, limitations and blockers. Never award unverified credit.
 
 Verify completed work and publish an interruption-safe checkpoint to GitHub. If owner-local execution or explicit approval is required, provide the precise next action and stop at that boundary. Do not repeat an unresolved or already verified operation.
+
+Use British/South African English, no em dashes. If repository access fails, disclose it and do not invent current state or execution evidence.
 
 Proceed immediately.
 ```

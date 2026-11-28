@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-STATIC-ACQUISITION-20261128",
-    "parent_sha": "8491b98141afb198bfc27cebed278f395aa4802c",
+    "id": "LAP-MIGRATION-AUDIT-P0-B-20261128",
+    "parent_sha": "59373441676522a0ecd7653072a5bcf2cb7008d2",
     "date": "2026-11-28",
-    "scope": "Record narrow owner archive inspection authority; sandbox DNS blocker and prepared owner-local static probe; no acceptance delta",
+    "scope": "Document audit, current entry/status reconciliation, D-101 terminology clarification and exact pending owner receipt recovery; no acceptance or authority delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 direct archive inspection authorised; exact seven package pins frozen; sandbox DNS unavailable, owner-local static inspection receipt pending. No restore or execution.",
-    "next_action": "Owner syncs clean checkout and runs database_archive_probe.py once, returns synced HEAD, complete JSON receipt and outer exit code (attach file). Review signature/hash, actual licence/notice and native assets. Stop on failure or unresolved terms. Do not rerun metadata. No restore, package execution, PostgreSQL acquisition/installation, global install, production work or paid services.",
+    "scope": "P0-B B1 static seven-archive inspection authorised and command issued; owner-local outcome unconfirmed. Migration handoff preserves recovery; no restore or package execution.",
+    "next_action": "Read dated migration handoff. First establish whether owner ran previously issued database_archive_probe.py; if yes recover complete existing JSON, original synced revision and outer exit, before sync or rerun. If confirmed not run, verify unchanged probe/pins blobs then provide original command. Reconcile actual evidence and review licences/signatures/hash/native assets. No repeat metadata/P0-A; no restore, package execution, PostgreSQL acquisition/installation, global install, hosting or production work.",
     "read": [
+      "docs/continuation/MIGRATION_HANDOFF_2026-11-28.md",
       "proofs/m0/database_archive_probe.py",
       "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",
       "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
