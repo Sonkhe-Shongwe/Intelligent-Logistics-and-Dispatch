@@ -75,3 +75,6 @@ Further research results, specifications, architecture decisions, design and val
 - [Target Windows inventory and local checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) (owner-provided output; runtime proofs pending).
 
 - [P0-A native web proof plan](engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md) (stage 1, not run).
+
+- [P0-A stage 1 native web receipt](engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json) (11/11 scoped checks passed).
+- [P0-A React proof proposal](engineering/m0/P0_A_REACT_PROOF_PLAN.md) (dependency approval pending).

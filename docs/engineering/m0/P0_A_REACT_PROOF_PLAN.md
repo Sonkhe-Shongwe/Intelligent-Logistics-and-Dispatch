@@ -1,0 +1,20 @@
+# P0.05 stage 2 | React / TypeScript integration proof proposal
+
+28 November 2026. Stage 1 owner-local framework-only build passed at b7a3a7ba198e47fb904ef025421369b1477453f5. See [receipt](P0_A_NATIVE_WEB_STAGE1_RECEIPT.json). Do not rerun unchanged stage 1. P0.05 remains PARTIAL, 0/5, P0 20%, P0-A 80%. This is preparation, not approval or execution.
+
+## Candidate dependency and acquisition scope
+
+Use existing Node 24.22.0/npm 11.19.1 and .NET SDK 10.0.404 x64. Minimal react, react-dom, typescript, vite, @types/react, @types/react-dom; optional Vite React plugin only if justified, no router/UI library/other packages needed for this fixture. React DOM must match React. Vite official [guide](https://vite.dev/guide/) confirms Node minimum 20.19+/22.12+; actual engine ranges and package compatibility require exact metadata. [npm ci v11 docs](https://docs.npmjs.com/cli/v11/commands/npm-ci/) explain frozen lockfile and script controls; no package identity or security guarantee from documentation alone. Sources inspected 28 November 2026.
+
+Read-only official public registry metadata review first: exact current compatible non-prerelease versions, licence, engine/peer requirements, tarball integrity, current advisories; no global install, no npx create/latest execution, no account/token, no credentials in output. Owner explicitly authorises bounded disposable npm dependency acquisition before resolving/installing package files. Freeze direct versions and generated lockfile; inspect registry hosts, integrity, transitives and install scripts; review audit results and rights before execution. npm ci --ignore-scripts as first attempt, no automatic lifecycle script enablement. If native bundler requires an install-time script or package fails, stop and review exact need; no broad override. Use isolated npm cache/config and temporary project, only official public registry; no paid service, no system installs or production changes. Actual versions/lockfile/advisories not yet retrieved or approved; no final library selection. Do not promise network isolation during acquisition.
+
+## Proof sequence and acceptance
+
+1. Confirm clean synced Git HEAD and exact reviewed proof source, capture versions and memory baseline. Generate a disposable minimal React/TS fixture with explicit relative /api/health request and accessible loading, success and error text. Pin SDK, isolate caches, explicitly suppress repeat development certificate creation with DOTNET_GENERATE_ASPNET_CERTIFICATE=false (actual effect to verify; existing certificate left alone).
+2. Acquire reviewed dependencies in owned temporary folder, preserve lockfile and SHA256 (no credentials or private paths); typecheck with tsc --noEmit; Vite production build; verify generated index and hashed assets. No development server.
+3. Place compiled assets into disposable ASP.NET Core wwwroot before clean framework-only publish. Launch published DLL on 127.0.0.1 dynamic port; verify HTTP 200 index and referenced JS/CSS with expected content types, exact JSON API and 404 for absent endpoint. Confirm browser actually renders React result from backend, not static text; use existing browser/manual evidence or reviewed automation separately authorised. Record browser version, console/network errors and scope. Verify no separate Node dev server, stop only owned process and clean owned temporary files; no graceful shutdown claim absent actual proof.
+4. Record exact source SHA/lockfile, UTC run times, invocation and exit, per-case outcomes, raw/selected output and limitations, browser receipt and cleanup. Fail closed on missing required observations; preserve failures. No production code, real data, external identity, database, hosting or new phase. Stage 2 only after scoped acquisition and execution approval; award P0.05 once both stages meet criterion. Full G17-01 and P0.19 still separate.
+
+## Next dependency
+
+Owner approval for the bounded zero-cost temporary React/TypeScript/Vite proof acquisition and execution only, followed by pinned dependency review and exact proof script preparation. No install performed by assistant. 

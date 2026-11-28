@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-CONTINUATION-READINESS-20261128",
-    "parent_sha": "c57d3ad70ded36e79544e47cfd1d0a8ac3790544",
+    "id": "LAP-P0-A-NATIVE-STAGE1-20261128",
+    "parent_sha": "b7a3a7ba198e47fb904ef025421369b1477453f5",
     "date": "2026-11-28",
-    "scope": "Validate and strengthen master continuation documentation; P0.05 owner handoff pending, score unchanged",
+    "scope": "Owner stage 1 native web proof received, source reconciled, 11/11 scoped PASS; stage 2 acquisition proposal, no score change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 1 disposable native web proof prepared and requested; await actual owner-local result. Stage 2 React dependencies separately reviewed. No M1.",
-    "next_action": "Owner supplies existing P0.05 stage 1 receipt if already run; if not run, owner syncs clean checkout and explicitly executes the reviewed framework-only native_web_probe.py, returns synced HEAD, JSON receipt and exit code. Reconcile any uncertain outcome before repeating. Stage 1 alone earns no P0.05 credit; separate bounded React dependency review follows. No hosted account, database installation, spending or M1.",
+    "scope": "P0.05 stage 1 accepted at framework-only scope. Stage 2 disposable React/TS/Vite build and published same-origin actual browser/API proof requires separate bounded dependency acquisition approval. No M1.",
+    "next_action": "Owner authorises bounded zero-cost temporary React/TypeScript/Vite proof acquisition and execution; then review exact compatible package metadata/lockfile, security/rights and prepare pinned proof. Do not rerun stage 1 or modify trust store. No global installs, production changes, hosted accounts, database installation or spending.",
     "read": [
+      "docs/engineering/m0/P0_A_REACT_PROOF_PLAN.md",
+      "docs/engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json",
       "docs/engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md",
       "proofs/m0/native_web_probe.py",
       "docs/PROJECT_STATUS_CURRENT.md",

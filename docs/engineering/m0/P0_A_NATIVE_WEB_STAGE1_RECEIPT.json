@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "provenance": "Owner-pasted Windows output, not direct assistant execution",
+  "sync": {
+    "head": "b7a3a7ba198e47fb904ef025421369b1477453f5",
+    "files": 65,
+    "internal_links": 532,
+    "requirements": 106,
+    "status": "PASS (structural only)"
+  },
+  "source": {
+    "path": "proofs/m0/native_web_probe.py",
+    "blob": "1c5b8c7fd7a572672598a712690f01a6f85b59e5",
+    "sha256_git_lf": "d700289490dce17120eb06759d0ae41f3670958e38fee40b0aaa2b2dcdcada14",
+    "sha256_windows_crlf": "2b46cfd57e7ef58c81486af39f737b10b9b2617d376ca20fcae74f8a5d9f91ae",
+    "verification": "Computed from exact GitHub source at synced revision; reported SHA256 matches CRLF bytes."
+  },
+  "command": "py -3 proofs/m0/native_web_probe.py",
+  "outer_exit_code": 0,
+  "owner_receipt": {
+    "scope": "P0.05 stage 1: framework-only static and API proof; NOT React or full gate",
+    "started_utc": "2026-11-28T20:10:18.493313+00:00",
+    "source_sha256": "2b46cfd57e7ef58c81486af39f737b10b9b2617d376ca20fcae74f8a5d9f91ae",
+    "results": [
+      {
+        "name": "sdk_version",
+        "exit_code": 0,
+        "status": "PASS",
+        "output_tail": "10.0.404\n\n"
+      },
+      {
+        "name": "restore_no_sources",
+        "exit_code": 0,
+        "status": "PASS",
+        "output_tail": "  Determining projects to restore...\n  Restored <temporary>\\Probe.csproj (in 104 ms).\n\n\nWelcome to .NET 10.0!\n---------------------\nSDK Version: 10.0.404\n\n----------------\nInstalled an ASP.NET Core HTTPS development certificate.\nTo trust the certificate, run 'dotnet dev-certs https --trust'\nLearn about HTTPS: https://aka.ms/dotnet-https\n\n----------------\nWrite your first app: https://aka.ms/dotnet-hello-world\nFind out what's new: https://aka.ms/dotnet-whats-new\nExplore documentation: https://aka.ms/dotnet-docs\nReport issues and find source on GitHub: https://github.com/dotnet/core\nUse 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli\n--------------------------------------------------------------------------------------\n"
+      },
+      {
+        "name": "build",
+        "exit_code": 0,
+        "status": "PASS",
+        "output_tail": "  Probe -> <temporary>\\bin\\Release\\net10.0\\Probe.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.29\n\n"
+      },
+      {
+        "name": "publish",
+        "exit_code": 0,
+        "status": "PASS",
+        "output_tail": "  Probe -> <temporary>\\bin\\Release\\net10.0\\Probe.dll\n  Probe -> <temporary>\\published\\\n\n"
+      },
+      {
+        "name": "published_files",
+        "status": "PASS",
+        "observed": "Probe.dll and static index present"
+      },
+      {
+        "name": "api_health",
+        "status": "PASS",
+        "observed": "HTTP 200, exact synthetic JSON"
+      },
+      {
+        "name": "same_origin_static",
+        "status": "PASS",
+        "observed": "HTTP 200, expected HTML"
+      },
+      {
+        "name": "missing_api",
+        "status": "PASS",
+        "observed": "HTTP 404"
+      },
+      {
+        "name": "startup",
+        "status": "PASS",
+        "observed": {
+          "loopback": true,
+          "elapsed_seconds": 0.69
+        }
+      },
+      {
+        "name": "owned_process_stopped",
+        "status": "PASS",
+        "observed": {
+          "exit_code": 1,
+          "note": "Termination, not graceful shutdown proof"
+        }
+      },
+      {
+        "name": "temporary_cleanup",
+        "status": "PASS",
+        "observed": "Owned temporary directory removed"
+      }
+    ],
+    "status": "PASS",
+    "finished_utc": "2026-11-28T20:10:28.320524+00:00"
+  },
+  "limits": [
+    "Framework-only; React/TypeScript/browser render, authentication, database and full G17-01 not tested.",
+    "Startup measurement includes HTTP checks, not pure readiness latency.",
+    "SDK first run reported installation of HTTPS development certificate. Trust, certificate-store state and other side effects not inspected. Do not trust or remove certificates automatically.",
+    "No network isolation or graceful shutdown proof. No separate raw stdout/stderr artifact beyond supplied output.",
+    "Stage 1 alone earns no P0.05 points."
+  ]
+}
