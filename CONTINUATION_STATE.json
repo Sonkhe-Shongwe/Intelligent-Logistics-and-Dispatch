@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-SQLITE-STATIC-RECOVERY-20261128",
-    "parent_sha": "30dc408d6dc601aaf7c081f40165335ec6c54de2",
+    "id": "LAP-P0-B-SELECTED-GRAPH-STATIC-COMPLETE-20261128",
+    "parent_sha": "7c4479c6492358d40c6b7971bd731b189e90e84c",
     "date": "2026-11-28",
-    "scope": "Preserve both successful restores, PostgreSQL static recovery and SQLite cache mismatch; prepare only five missing selected SQLite inspections",
+    "scope": "Reconcile successful SQLite static recovery, all selected graphs inspected; licence disposition and next proof authority pending; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 both restores/audits succeeded at observed scope; PostgreSQL seven static slices complete, SQLite 8/13 reusable, five selected static inspections pending; unselected cache version recorded.",
-    "next_action": "Owner syncs clean main, executes database_sqlite_recovery_probe.py offline self-test and static-only recovery once; no provider restore or repeat of PostgreSQL/previous direct inspections. Return original new JSON, actual HEAD/self-test/outer exit. Recover existing receipt before retry; new failure stop. Review licences/notices/build assets before further authority; no build/runtime, native engine acquisition, hosting or M1.",
+    "scope": "P0-B B1 both restores and all selected static inspection slices reconciled (PostgreSQL 7/7, SQLite 13/13, 15 unique); licence disposition and build-asset review remain; runtime not authorised.",
+    "next_action": "Obtain explicit owner disposition of remaining selected package terms and bounded R0 B2/SQLite P0.07 proof authority as proposed in combined reconciliation (locked replay, audit and build asset review before build, normal non-elevated execution, disposable synthetic fixture only). On approval prepare exact proof source/commands; separately verify PostgreSQL native archive metadata before requesting acquisition authority. No repeat of completed restore/static operations, no production, hosting or M1.",
     "read": [
       "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
       "proofs/m0/sqlite_restore_observed_lock.json",

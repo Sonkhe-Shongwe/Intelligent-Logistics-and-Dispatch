@@ -26,3 +26,7 @@ Current handoff: [migration audit and receipt recovery](../../continuation/MIGRA
 ## Current B1 disposition
 
 [Static archive inspection report](P0_B_ARCHIVE_INSPECTION_REPORT.md): owner receipt reconciled, seven direct archives inspected, no runtime proof. B1 awaits explicit isolated restore-only authority and licence disposition; B2 fixture remains proposed. P0-B 0/4. Do not rerun prior probes.
+
+## Selected dependency graphs reconciled
+
+[Combined restore and static recovery reconciliation](P0_B_PROVIDER_RESTORE_RECONCILIATION.md): both restores passed, PostgreSQL 7/7 and SQLite 13/13 static evidence. B1 licence and build-asset review pending, proposed B2/SQLite proof authority pending. No local runtime proof or PostgreSQL native acquisition. Do not rerun prior probes.

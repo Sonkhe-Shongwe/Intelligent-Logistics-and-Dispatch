@@ -111,3 +111,7 @@ if ($LASTEXITCODE -eq 0) {
 ```
 
 Original restore source unchanged. Source review only; new Python self-test and Windows recovery not yet executed by assistant. R0 additional-cost target, no application build, provider runtime or PostgreSQL engine acquisition.
+
+## Final static recovery disposition
+
+[Combined reconciliation](P0_B_PROVIDER_RESTORE_RECONCILIATION.md) records successful owner SQLite recovery: five new inspections, eight reused, 13/13; PostgreSQL 7/7 retained. All earlier run commands historical; no repeat. Await owner licence disposition and next bounded proof authority. No acceptance delta.
