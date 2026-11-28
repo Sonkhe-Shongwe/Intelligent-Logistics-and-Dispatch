@@ -1,6 +1,6 @@
 # Batch 09 | Optimal technology stack
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" following Batch 08 review and Batch 09 preview authorises this research and acceptance of Batch 08 bounded package for progression only. No stack, package, purchase, prototype, deployment or implementation approved.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 09 review and Batch 10 preview; live state governs status; no proposed decisions approved. Owner "next" following Batch 08 review and Batch 09 preview authorises this research and acceptance of Batch 08 bounded package for progression only. No stack, package, purchase, prototype, deployment or implementation approved.
 
 ## 1. Scope and criteria
 
@@ -111,3 +111,8 @@ D-043 propose first proof of C#/.NET 10 ASP.NET Core, Java primary alternative a
 ## 11. Limitations and next task
 
 38 opened sources, no full-page access to Electrum/Entelect, NestJS queue page and attempted stable PostGIS release page unavailable. OfferZen 2025 is historical respondent evidence, not present hiring demand; 2026 framework statistics not obtained. OR-Tools NuGet cache and older installation docs require exact runtime verification; PostGIS manual development snapshot, framework docs mutable. No measured hardware, user proficiency assessment, actual hiring outcomes, dependency-level licence audit, price quote, installation, prototype or implementation. Candidate stack subject to approval and later proof. Batch 09 ready for review; next Batch 10 database engineering and domain modelling: entity ownership, ERD, relational schema, spatial types/indexes, stock custody and concurrent reservations, transactions, job/event persistence, migrations, retention, backup and acceptance tests. See [decision register](../DECISIONS.md), [risk register](../RISK_REGISTER.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 12. Progression receipt
+
+Owner 'next' after Batch 09 review and Batch 10 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 10 only. D-043–047 remain PROPOSED. See [Batch 10](10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md).

@@ -75,6 +75,15 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-69 | Dependency vulnerability, licence tier or tooling/hosting terms undermine distribution | High | 09,15,16,17 |
 | R-70 | Historical developer usage survey mistaken for job demand or hiring guarantee | High | 09,18 |
 | R-71 | Subjective weighted matrix treated as measured proof despite unknown proficiency and hardware | High | 09,17,18 |
+| R-72 | Cross-workspace foreign keys or unscoped writes leak operational records | Critical | 10,11,16 |
+| R-73 | Concurrent cross-row stock or resource checks permit overselling or write skew | Critical | 10,13,15 |
+| R-74 | Custody and fulfilment confusion or destructive corrections lose cargo accountability | Critical | 10,13,15 |
+| R-75 | Plan revision pointer or historical execution inconsistency | Critical | 10,11,13 |
+| R-76 | Partitioned uniqueness, delayed telemetry or retention corrupts deduplication/replay | High | 10,11,17 |
+| R-77 | Numeric, temporal or spatial units and price versions drift | Critical | 10,12,13 |
+| R-78 | Migration, backup or runtime checkpoint mismatch prevents reliable recovery | High | 10,15,16 |
+| R-79 | RLS owner bypass or pooled context leakage creates false security | Critical | 10,11,16 |
+| R-80 | Schema breadth and index overhead exceed solo/hardware feasibility | High | 10,17,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -95,3 +104,5 @@ Batch 07 mitigations and proof gates: [simulation report](research/07_REAL_TIME_
 Batch 08 mitigations and gates: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). Proposed architecture/domain, platform/security and QA owners; likelihood and residual risk unmeasured, all open.
 
 Batch 09 mitigations and proof gates: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STACK.md). Proposed architecture/domain, QA/security and product owner responsibilities; likelihood and residual risk unmeasured, all open.
+
+Batch 10 mitigations and gates: [database report](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md). Proposed data/domain, QA and security roles; likelihood/residual risk unmeasured, all open.

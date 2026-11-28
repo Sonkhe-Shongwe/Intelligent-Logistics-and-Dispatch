@@ -25,5 +25,7 @@
 - [Batch 07: Real-time simulation and digital twin](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md) (live state governs status).
 - [Batch 08: Application architecture and system design](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md) (live state governs status).
 - [Batch 09: Optimal technology stack](research/09_OPTIMAL_TECHNOLOGY_STACK.md) (live state governs status).
+- [Batch 10: Database engineering and domain modelling](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) (live state governs status).
+- [Batch 10: Logical data model and ERDs](research/10_LOGICAL_DATA_MODEL.md) (proposed, not executable schema).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

@@ -180,6 +180,26 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-174 | [Docker Desktop licence](https://docs.docker.com/subscription-billing/desktop-license/) | 2026-11-28 | Personal, educational, noncommercial open source and qualifying small business free; actual organisation terms apply, not fictional headcount. |
 | S-175 | [BBD graduate programme](https://bbdsoftware.com/grad-programme/) | 2026-11-28 | Employer explicitly discusses C#, Java, JavaScript, databases and frontend/full-stack exposure; not a hiring guarantee or 2028 requirements. |
 | S-176 | [OfferZen 2025 SA developer report](https://www.offerzen.com/reports/software-developer-south-africa) | 2026-11-28 | 2025 respondent framework usage: ASP.NET leads narrowly, React/Node close, Spring Boot interest rising; self-selected survey, not vacancies or 2026 census. |
+| S-177 | [PostgreSQL 18 constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) | 2026-11-28 | PK/FK/unique/check/exclusion; CHECK cannot safely enforce arbitrary other rows; actual DDL not tested. |
+| S-178 | [PostgreSQL range types](https://www.postgresql.org/docs/18/rangetypes.html) | 2026-11-28 | Timestamp ranges, overlap, GiST and exclusion; explicit interval bounds. |
+| S-179 | [PostgreSQL btree_gist](https://www.postgresql.org/docs/18/btree-gist.html) | 2026-11-28 | GiST equality support including UUID; extension availability needs proof. |
+| S-180 | [PostgreSQL transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html) | 2026-11-28 | Read Committed snapshots, Repeatable Read and Serializable retries; exact workflow tests pending. |
+| S-181 | [PostgreSQL explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html) | 2026-11-28 | Row locks and deadlocks; consistent lock order and bounded retry. |
+| S-182 | [PostgreSQL partitioning](https://www.postgresql.org/docs/18/ddl-partitioning.html) | 2026-11-28 | Pruning, maintenance and partitioned uniqueness requiring partition keys; design trade-offs. |
+| S-183 | [PostgreSQL index types](https://www.postgresql.org/docs/18/indexes-types.html) | 2026-11-28 | B-tree, GiST, GIN and BRIN capabilities; no performance benchmark. |
+| S-184 | [PostgreSQL row security](https://www.postgresql.org/docs/18/ddl-rowsecurity.html) | 2026-11-28 | Policy scope, default deny, owner/superuser exceptions; not complete application authorisation. |
+| S-185 | [PostgreSQL SELECT](https://www.postgresql.org/docs/18/sql-select.html) | 2026-11-28 | Locking clauses including SKIP LOCKED for queue-like access, inconsistent general-purpose reads. |
+| S-186 | [PostgreSQL date/time types](https://www.postgresql.org/docs/18/datatype-datetime.html) | 2026-11-28 | Timestamp with time zone semantics; original zone not retained. |
+| S-187 | [PostgreSQL numeric types](https://www.postgresql.org/docs/18/datatype-numeric.html) | 2026-11-28 | Exact numeric vs floating point; precision/rounding must be designed. |
+| S-188 | [PostgreSQL backup and restore](https://www.postgresql.org/docs/18/backup.html) | 2026-11-28 | Logical dumps, filesystem backup, continuous archiving; recovery not demonstrated. |
+| S-189 | [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html) | 2026-11-28 | Query planning and actual execution with ANALYZE; mutations must be tested safely. |
+| S-190 | [PostgreSQL schemas](https://www.postgresql.org/docs/18/ddl-schemas.html) | 2026-11-28 | Namespaces, privileges and search_path trust; schema alone not security boundary. |
+| S-191 | [PostgreSQL INSERT](https://www.postgresql.org/docs/18/sql-insert.html) | 2026-11-28 | ON CONFLICT and unique arbiter; deduplication needs payload identity and transaction scope. |
+| S-192 | [PostgreSQL JSON types](https://www.postgresql.org/docs/18/datatype-json.html) | 2026-11-28 | JSONB validation/storage/indexing; no replacement for typed relational invariants. |
+| S-193 | [PostGIS ST_Intersects](https://postgis.net/docs/ST_Intersects.html) | 2026-11-28 | Spatial intersection and index-aware predicate; not legal route or arrival proof. |
+| S-194 | [PostGIS ST_IsValid](https://postgis.net/docs/ST_IsValid.html) | 2026-11-28 | 2D geometry validity, not geographic or road safety validation. |
+| S-195 | [EF Core concurrency](https://learn.microsoft.com/en-us/ef/core/saving/concurrency) | 2026-11-28 | Optimistic concurrency token and conflict handling; token does not alone prevent cross-row conflicts. |
+| S-196 | [EF Core applying migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) | 2026-11-28 | Reviewed scripts/bundles and migration cautions; actual PostgreSQL-specific migration tests pending. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -198,3 +218,5 @@ Batch 07 evidence: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGI
 Batch 08 evidence: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). 21 opened references, conceptual diagrams and proof plan; no infrastructure acquired or activated.
 
 Batch 09 evidence: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STACK.md). 38 opened references; compatibility and career-source limitations explicitly documented. No acquisition or execution.
+
+Batch 10 evidence: [database research](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) and [logical model](research/10_LOGICAL_DATA_MODEL.md). 20 new opened references, prior spatial reference revisited; no database or DDL executed.

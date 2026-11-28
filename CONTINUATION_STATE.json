@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-09-REVIEW-20261128",
-    "parent_sha": "fbf680390e384ae2d741b0faba586e09a44a84e7",
+    "id": "LAP-RESEARCH-10-REVIEW-20261128",
+    "parent_sha": "f197dd0e5039cf247b2979fa1600177f670ef4e0",
     "date": "2026-11-28",
-    "scope": "Batch 09 complete stack comparison, advisory weighted matrix, career evidence, compatibility and proof gates; Batch 08 accepted for progression only",
+    "scope": "Batch 10 database research, proposed logical model, integrity/concurrency and persistence proof gates; Batch 09 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 8,
+    "closed": 9,
     "batches": [
       {
         "id": "01",
@@ -71,12 +71,15 @@
       },
       {
         "id": "09",
-        "status": "REVIEW",
-        "report": "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md"
+        "status": "CLOSED",
+        "report": "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
+        "acceptance": "Owner 'next' following Batch 09 review and Batch 10 preview; bounded package accepted for progression only, not stack approval."
       },
       {
         "id": "10",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
+        "model": "docs/research/10_LOGICAL_DATA_MODEL.md"
       },
       {
         "id": "11",
@@ -113,16 +116,17 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-09-OWNER-REVIEW",
+    "id": "RESEARCH-10-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review provisional stack, matrix, compatibility and career evidence, proof gates",
-    "next_action": "On owner direction close bounded Batch 09 research and start Batch 10 database engineering and domain modelling; no stack or implementation implicitly approved.",
+    "scope": "Review proposed logical data model, integrity constraints, transaction/telemetry and recovery design",
+    "next_action": "On owner direction close bounded Batch 10 research and begin Batch 11 APIs, background operations and real-time communication; no schema, stack or implementation implicitly approved.",
     "read": [
-      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
-      "docs/research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md",
+      "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
+      "docs/research/10_LOGICAL_DATA_MODEL.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
-      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
+      "docs/research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md",
+      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -131,8 +135,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 10 database and domain models when authorised",
-      "Batch 11 API, background operations and realtime communication"
+      "Batch 11 interface and communication contracts when authorised",
+      "Batch 12 South African data integrations"
     ]
   },
   "operation": {
@@ -140,7 +144,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 09 public research/documentation and progression from Batch 08 only; no language, package, stack, service, prototype or implementation approved.",
+    "approved": "Owner 'next' authorises Batch 10 public research/documentation and progression from Batch 09 only; no schema, migration, installation, prototype or implementation approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

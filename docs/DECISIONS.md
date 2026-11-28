@@ -51,5 +51,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-045 | 2026-11-28 | PROPOSED | PostgreSQL 18 and compatible PostGIS, EF Core/Npgsql 10/NTS, explicit SQL where justified | Batch 09 |
 | D-046 | 2026-11-28 | PROPOSED | OR-Tools .NET, durable worker/scheduler and SignalR candidate; avoid unnecessary additional languages and broker | Batch 09 |
 | D-047 | 2026-11-28 | PROPOSED | Compatibility/licence and 12 verification gates, reproducible local setup, evidence-based career claims | Batch 09 |
+| D-048 | 2026-11-28 | PROPOSED | Relational ownership, workspace composite keys and provisional logical catalogue | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
+| D-049 | 2026-11-28 | PROPOSED | Quantity custody ledger, reservations, immutable plan/execution and financial provenance | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
+| D-050 | 2026-11-28 | PROPOSED | Shared resource commitment exclusion and atomic lock/version/retry policy | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
+| D-051 | 2026-11-28 | PROPOSED | Spatial index and telemetry retention/deduplication strategy subject to proof | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
+| D-052 | 2026-11-28 | PROPOSED | Durable database jobs/events/checkpoints, scoped permissions, migrations/restore and 16 proof gates | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
