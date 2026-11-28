@@ -91,6 +91,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-85 | Cross-origin or externally exposed mutation in no-login local profile | Critical | 11,16,17 |
 | R-86 | DTO/event version or numeric precision incompatibility | High | 11,15 |
 | R-87 | Misleading success/readiness or secret leakage in diagnostics | High | 11,15,16 |
+| R-88 | Fuel grade, zone, wholesale/retail basis or units corrupt cost | Critical | 12,13,15 |
+| R-89 | Conflicting toll sources or incorrect class/crossing/discount | Critical | 12,13,15 |
+| R-90 | Optional provider account, quota, licence or cost becomes mandatory | High | 12,16,17 |
+| R-91 | Stale or unmatched traffic/weather treated as reliable safety signal | Critical | 12,13,16 |
+| R-92 | Geocoding, POI or boundary completeness/licence misrepresented | High | 12,14,16 |
+| R-93 | Actual vs synthetic source or clock conflation | High | 12,13,14 |
+| R-94 | External fetch, credential/privacy exposure or unbounded polling | High | 12,16,17 |
+| R-95 | Unpinned external source breaks replay or offline claim | High | 12,15,17 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -117,3 +125,5 @@ Batch 10 mitigations and gates: [database report](research/10_DATABASE_ENGINEERI
 D-053 mitigation: initial local-only loopback profile, synthetic data and explicit actor attribution, enforce workspace scoping and protect secrets. No public writable deployment without separate authorisation and security assessment; read-only hosted demo is a potential later option, not approved. Risk open, not an observed defect.
 
 Batch 11 mitigations and gates: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). All prospective, open, unmeasured.
+
+Batch 12 mitigations and gates: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md). All prospective, open and unmeasured.

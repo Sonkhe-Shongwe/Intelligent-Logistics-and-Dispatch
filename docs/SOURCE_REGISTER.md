@@ -214,6 +214,27 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-208 | [SignalR security](https://learn.microsoft.com/en-us/aspnet/core/signalr/security?view=aspnetcore-10.0) | 2026-11-28 | WebSocket origin restrictions separate from CORS; diagnostics/limits; no auth requirement adopted. |
 | S-209 | [Asynchronous request-reply pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) | 2026-11-28 | 202, Location and Retry-After pattern; no Azure dependency. |
 | S-210 | [ASP.NET Core rate limiting](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-10.0) | 2026-11-28 | Concurrency and rate limit middleware; first URL failed, corrected path retrieved; limits not measured. |
+| S-211 | [DMPR fuel prices portal](https://www.dmpr.gov.za/Services/Petroleum-Resources/Fuel-Prices) | 2026-11-28 | Opened cached August 2026 page, monthly schedules and archives; newer Branches URL failed; not current full schedule. |
+| S-212 | [DMPR fuel price structure](https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Price-Structure) | 2026-11-28 | Regulated petrol retail, unregulated diesel retail and wholesale list, monthly adjustments and zonal transport costs. |
+| S-213 | [CEF 30 October 2026 fuel statement](https://cefgroup.co.za/wp-content/uploads/2026/11/Press-Release-30-October-2026-Change-04-November-2026.pdf) | 2026-11-28 | PDF text retrieved; effective 4 Nov, price changes and temporary levy relief period; screenshot attempts failed, no production table imported. |
+| S-214 | [SANRAL 2026 conventional toll poster hosted by N3TC](https://www.n3tc.co.za/wp-content/uploads/2026/02/SANRAL-Toll-Tariff-A3-Poster-2026.pdf) | 2026-11-28 | PDF text and page 1 visual inspected; 1 March 2026 VAT inclusive, explanatory not Gazette; sample N3 differences from S-215. |
+| S-215 | [N3TC toll tariffs](https://www.n3tc.co.za/toll-tariffs/) | 2026-11-28 | 2026 heading but older 2024 Gazette footnote and inconsistent De Hoek values; do not import as verified current. |
+| S-216 | [Bakwena toll tariffs](https://www.bakwena.co.za/tolls-and-tariffs/) | 2026-11-28 | 1 Mar 2026–28 Feb 2027 VAT-inclusive table; sample Carousel matches S-214, not full audit. |
+| S-217 | [TRAC N4 plazas and fees](https://tracn4.co.za/toll-plazas-toll-fees/) | 2026-11-28 | SA and Mozambique separate currency, mainline/ramp, 2026 date; sample Diamond Hill matches poster; national-only scope. |
+| S-218 | [i-TRAFFIC developer documentation](https://www.i-traffic.co.za/developers/help) | 2026-11-28 | Key required, ten calls per 60 seconds, event/roadwork/camera/alert endpoints; eligibility, terms, road completeness and uptime not verified. |
+| S-219 | [TomTom Orbis traffic coverage](https://docs.tomtom.com/traffic-api/documentation/tomtom-orbis-maps/v2/product-information/market-coverage) | 2026-11-28 | SA flow and incident listed; opened May 2026 snapshot differs from indexed September revision; not road-level coverage or tested. |
+| S-220 | [TomTom pricing](https://docs.tomtom.com/pricing) | 2026-11-28 | Free evaluation/account and usage tiers; exact traffic endpoint quotas, rights and overage terms not established; no sign-up. |
+| S-221 | [Open-Meteo terms](https://open-meteo.com/en/terms) | 2026-11-28 | Free service non-commercial, less than 10000/day, 5000/hour, 600/min; CC BY 4.0 data separate from service restrictions; promotional use ambiguity. |
+| S-222 | [Open-Meteo forecast API](https://open-meteo.com/en/docs) | 2026-11-28 | Coordinate weather forecasts, model fields; no actual SA API request, no road safety or official warning claim. |
+| S-223 | [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api) | 2026-11-28 | Historical model/reanalysis candidate, not on-road measurements; vintage and scenario time must match. |
+| S-224 | [Open-Meteo pricing](https://open-meteo.com/en/pricing) | 2026-11-28 | Free non-commercial no uptime guarantee; paid commercial endpoint with key; no subscription. |
+| S-225 | [Geofabrik South Africa extract](https://download.geofabrik.de/africa/south-africa.html) | 2026-11-28 | Regional extracts, polygon, diff and archives; cache not current file size; no download. |
+| S-226 | [OSM copyright and licence](https://www.openstreetmap.org/copyright) | 2026-11-28 | ODbL and attribution, separate tile service terms; exact derived database redistribution review pending. |
+| S-227 | [OSMF Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) | 2026-11-28 | Public service maximum 1/s, identification and caching, no autocomplete/systematic queries, bulk restrictions; not default dependency. |
+| S-228 | [OSM fuel key](https://wiki.openstreetmap.org/wiki/Key:fuel) | 2026-11-28 | Community tag reference for fuel attributes; station tag completeness and truck access not verified. |
+| S-229 | [Traccar API overview](https://www.traccar.org/traccar-api/) | 2026-11-28 | Tracking protocol ingestion and authenticated API options; no real hardware, account or integration needed initially. |
+| S-230 | [Government toll notices index](https://www.gov.za/documents/notices?body=https%3A%2F%2Fwww.gov.za%2Fdocuments%2Fnotices&page=54) | 2026-11-28 | Indexed-only lead; full page cache miss; Gazette 54087/54088 cited on poster, exact legal text not inspected. |
+| S-231 | [Municipal Demarcation Board spatial hub](https://www.demarcation.org.za/) | 2026-11-28 | Indexed-only lead; homepage and municipal boundary page timed out; dataset date/rights/format not verified. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -236,3 +257,5 @@ Batch 09 evidence: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STAC
 Batch 10 evidence: [database research](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) and [logical model](research/10_LOGICAL_DATA_MODEL.md). 20 new opened references, prior spatial reference revisited; no database or DDL executed.
 
 Batch 11 evidence: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). 14 opened new references; no execution or installation.
+
+Batch 12 evidence: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md). 19 retrieved sources, two indexed-only leads, PDF visual limitation and tariff contradiction recorded. No acquisition or API execution.

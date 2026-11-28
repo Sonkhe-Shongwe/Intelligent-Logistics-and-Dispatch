@@ -62,5 +62,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-056 | 2026-11-28 | PROPOSED | SignalR-first evaluation, SSE alternative, explicit snapshot/delta replay and bounded telemetry | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
 | D-057 | 2026-11-28 | PROPOSED | Durable jobs, idempotent receipts, leases/fencing and transactional outbox; bounded retries | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
 | D-058 | 2026-11-28 | PROPOSED | No-login local loopback and same-origin safeguards, no public writable mode, 14 proof gates | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
+| D-059 | 2026-11-28 | PROPOSED | Local-first reference data and synthetic operations, optional network providers; no mandatory third-party account or paid API | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
+| D-060 | 2026-11-28 | PROPOSED | DMPR/CEF reviewed fuel imports, grade/zone/basis and immutable effective price versions | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
+| D-061 | 2026-11-28 | PROPOSED | Gazette-reconciled toll import, class/directional crossing and unknown-cost policy | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
+| D-062 | 2026-11-28 | PROPOSED | Optional weather/traffic feeds only after terms/coverage proof; synthetic default | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
+| D-063 | 2026-11-28 | PROPOSED | Local reviewed geography/POIs and synthetic telemetry, source manifest and 15 proof gates | [Batch 12](research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
