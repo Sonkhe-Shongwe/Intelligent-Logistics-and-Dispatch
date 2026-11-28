@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "name": "Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch",
+    "branch": "main"
+  },
+  "checkpoint": {
+    "id": "LAP-CONTINUATION-BOOTSTRAP-20261128",
+    "parent_sha": "84274d47df3312e6470f53598dfb9536342b70a7",
+    "date": "2026-11-28",
+    "scope": "Documentation-only continuation foundation; publication verified externally by reading actual Git HEAD and files",
+    "state": "RECONCILED"
+  },
+  "phase": {
+    "active": "RESEARCH_PREPARATION",
+    "implementation_authorised": false,
+    "release_certified": false
+  },
+  "research": {
+    "total": 18,
+    "closed": 0,
+    "batches": [
+      {
+        "id": "01",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "02",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "03",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "04",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "05",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "06",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "07",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "08",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "09",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "10",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "11",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "12",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "13",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "14",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "15",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "16",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "17",
+        "status": "NOT_STARTED"
+      },
+      {
+        "id": "18",
+        "status": "NOT_STARTED"
+      }
+    ]
+  },
+  "task": {
+    "id": "RESEARCH-01-START",
+    "status": "READY",
+    "scope": "Await owner direction to begin Batch 01 domain research; no research started",
+    "next_action": "On explicit instruction, investigate beverage distribution and South African logistics domain, validate the working company assumptions, and produce the first bounded research report for review.",
+    "read": [
+      "docs/company/PRODUCT_VISION.md",
+      "docs/research/MASTER_RESEARCH_PLAN.md",
+      "docs/research/RESEARCH_METHOD.md",
+      "docs/DECISIONS.md",
+      "docs/RISK_REGISTER.md",
+      "docs/SOURCE_REGISTER.md"
+    ],
+    "after": [
+      "Review Batch 01 findings and obtain required decisions",
+      "Advance to Batch 02 only within owner-authorised scope"
+    ]
+  },
+  "operation": {
+    "state": "NONE",
+    "id": null
+  },
+  "authority": {
+    "approved": "Owner requested establishing GitHub continuation before research; documentation bootstrap only.",
+    "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
+    "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
+  }
+}

@@ -1,0 +1,16 @@
+# Documentation index
+
+| Document | Ownership |
+| --- | --- |
+| [Start here](../START_HERE.md) | Human entry point and portable prompt |
+| [Agent instructions](../AGENTS.md) | Standing operating rules |
+| [Live state](../CONTINUATION_STATE.json) | Sole current task, batch progress and operation status |
+| [Continuation protocol](continuation/PROTOCOL.md) | Recovery and publication contract |
+| [Company/product vision](company/PRODUCT_VISION.md) | Owner direction and working assumptions |
+| [Decision register](DECISIONS.md) | Approved vs proposed choices |
+| [Master research plan](research/MASTER_RESEARCH_PLAN.md) | Proposed batch scope and deliverables |
+| [Research method](research/RESEARCH_METHOD.md) | Evidence standards and closure |
+| [Source register](SOURCE_REGISTER.md) | Inspected source index |
+| [Risk register](RISK_REGISTER.md) | Prospective and observed risks |
+
+Research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

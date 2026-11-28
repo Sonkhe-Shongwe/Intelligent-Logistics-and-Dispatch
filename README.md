@@ -1,5 +1,9 @@
 # Intelligent Logistics and Dispatch | Lapioche
 
-Research and product discovery repository for a fictional South African company's internal logistics platform.
+A planned internal logistics and distribution platform for a fictional South African company. The project is a flagship software engineering portfolio initiative for graduate applications in 2027 for 2028 intakes.
 
-Continuation foundation bootstrap in progress. Do not start research or implementation until the continuation entry point and live state are published and verified.
+**Start here:** [START_HERE.md](START_HERE.md). The project is at research preparation, not implementation. Company operating assumptions, technical choices and detailed scope remain open unless explicitly approved.
+
+[Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
+
+No working application, live fleet, benchmark, deployment or completed research batch is claimed. The fictional operation must be clearly labelled wherever demonstrated.
