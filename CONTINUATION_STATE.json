@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-10-REVIEW-20261128",
-    "parent_sha": "b0b6366162e1f9a3792f9ccad28446833ed1b310",
+    "id": "LAP-RESEARCH-10-D053-SCOPE-20261128",
+    "parent_sha": "c45ee66eecdaad395373f98d9233303754b925f1",
     "date": "2026-11-28",
-    "scope": "Batch 10 database research, proposed logical model, integrity/concurrency and persistence proof gates; Batch 09 accepted for progression only; corrected group-count typo after read-back verification",
+    "scope": "Recorded owner D-053 no mandatory authentication in initial release; revised requirements, product vision, model caveats and risk; Batch 10 remains REVIEW",
     "state": "RECONCILED"
   },
   "phase": {
@@ -118,8 +118,8 @@
   "task": {
     "id": "RESEARCH-10-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review proposed logical data model, integrity constraints, transaction/telemetry and recovery design",
-    "next_action": "On owner direction close bounded Batch 10 research and begin Batch 11 APIs, background operations and real-time communication; no schema, stack or implementation implicitly approved.",
+    "scope": "Review Batch 10 design and D-053 no-login scope amendment; preserve workspace isolation and operational audit",
+    "next_action": "On owner direction close bounded Batch 10 research and begin Batch 11 APIs, background operations and real-time communication under D-053 no-login initial local scope. No public writable deployment, authentication implementation, schema or stack approved.",
     "read": [
       "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
       "docs/research/10_LOGICAL_DATA_MODEL.md",
@@ -144,7 +144,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 10 public research/documentation and progression from Batch 09 only; no schema, migration, installation, prototype or implementation approved.",
+    "approved": "Owner explicitly rejects login/authentication setup in initial release (D-053); document scope only. Batch 10 remains REVIEW; Batch 11 not authorised yet.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

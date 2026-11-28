@@ -199,12 +199,12 @@ Basis: D-004; B01 §4; B02 §6; S-038. Dependencies: All.
 
 | ID | Tier | Proposed behaviour | Acceptance evidence |
 | --- | --- | --- | --- |
-| FR-16-01 | C | Authenticate users and enforce role plus depot/entity scope on read, write, export and live subscriptions. | Direct request for another depot and unauthorized command denied server-side. |
+| FR-16-01 | C | Open directly into the local control tower without login, registration or external identity provider. Maintain workspace-scoped operational commands and explicit simulated operator attribution. Actual user authentication, identity-based RBAC and depot-specific access control deferred under D-053. | Local startup opens dashboard without account setup; cross-workspace mutations rejected, no public writable unauthenticated API. |
 | FR-16-02 | C | Maintain authorised configuration versions for units, operational rules, source freshness and price assumptions. | Historical trip calculation uses original version; changes audit actor/reason. |
 | FR-16-03 | C | Keep append-only audit events for consequential actions and corrections; retain links to affected records. | Attempted deletion of approved plan history blocked; corrections append new evidence. |
 | FR-16-04 | C | Show source health, connection status, errors and safe recovery; do not expose secrets. | Provider failure no credentials in UI/logs; status remains truthful. |
 | FR-16-05 | C | Support controlled backup, restoration and demo reset with explicit scope. | Restore fixture recovers expected records; reset cannot cross scenario boundaries. |
-| FR-16-06 | A | Saved views, role management, authorised data export and configurable notifications. | User permissions enforced consistently in UI and API; revocation reflected in subscriptions. |
+| FR-16-06 | A | Saved views, optional simulated departmental role views, scoped data export and configurable notifications. Actual user role management and permission revocation deferred under D-053. | Views and exports respect selected workspace; simulated roles are not represented as security controls. |
 
 ## Non-functional requirements
 
@@ -217,7 +217,7 @@ Targets explicitly marked provisional are engineering hypotheses for measurement
 | NFR-03 | Live update latency | Provisional p95 accepted event-to-visible latest state <=2 s under declared fixture, excluding labelled external network delay; test burst, disconnect and ordering; freshness thresholds TBD. | D-003,R-04,R-09; 07,11,17 |
 | NFR-04 | Optimisation runtime | Provisional small fixture 25 orders/12 vehicles <=10 s for usable candidate; national fixture budget and quality threshold TBD in 06/17. Timeout explicit, no invalid plan. | D-003,R-14; 06,17 |
 | NFR-05 | Durability | Committed plan, stock and delivery outcomes survive restart; duplicate and concurrent commands tested; transaction failure leaves no partial allocations. | R-02,R-03,R-09; 10,11,15 |
-| NFR-06 | Security | Least privilege and object-scope authorization in all interfaces; secrets not in client/repo/log; negative role tests and applicable ASVS controls; exact target TBD. | S-038,R-05; 16 |
+| NFR-06 | Security | Initial no-login local profile: restrict network exposure, preserve workspace/entity scoping, least-privilege service/database access, safe command boundaries and secrets protection. Identity-based access control and public multi-user deployment require separate approval and applicable security review. | D-053,S-038,R-05,R-81; 11,16 |
 | NFR-07 | Accessibility | Propose WCAG 2.2 AA target for applicable web UI; keyboard, contrast, labels, non-colour cues, motion control, accessible status and linked table; evaluate applicability if desktop. | S-037,D-004,R-15; 14,15 |
 | NFR-08 | Reproducibility | Record seed, time, input/config and version hashes, environment and external-data snapshots when permitted; repeat fixed scenario and compare meaningful outputs. | R-13; 07,15,17 |
 | NFR-09 | Degraded operation | Map/provider/solver outage does not destroy committed state; explicit unavailable status, recover snapshot/delta; no silent straight-line route fallback. | R-06,R-07,R-09; 04,05,11,12 |
@@ -230,3 +230,8 @@ Targets explicitly marked provisional are engineering hypotheses for measurement
 ## Change control
 
 Record parent decision, rationale, impact, dependency and acceptance evidence when changing any ID; preserve superseded IDs and trace links. Requirement coverage is not implementation completion. See [functional discovery](03_FUNCTIONAL_DISCOVERY.md), [decision register](../DECISIONS.md), [source register](../SOURCE_REGISTER.md).
+
+
+## Owner scope amendment: D-053 (2026-11-28)
+
+Owner explicitly rejects authentication/login setup for Lapioche initial release, citing House Price Intelligence setup friction. D-053 approves no mandatory login/authentication feature for initial local portfolio release. Local-only loopback, synthetic default operator, optional simulated departmental role selection (not access control), no public writable unauthenticated deployment are proposed safeguards. Keep workspace isolation, operational audit, data integrity, secrets protection and safe reset. Real multi-user authentication/authorisation deferred until separately authorised. Historical research remains evidence, not binding scope. FR-16-01/06 and NFR-06 are revised in place, retaining IDs; prior wording remains in Git history. Any older references to mandatory authentication/role login in discovery, architecture, technology, data design and verification gates are superseded for initial local scope. Security review and negative isolation tests remain mandatory before claims; no authentication implementation authorised.

@@ -9,6 +9,8 @@
 - Employee roster, dynamic petrol/diesel cost calculation and a rich, filterable, interactive live South African map with clickable routes.
 - Corporate theme: dark Ace of Spades. Exact logo, colours, wordmark and tagline remain open.
 
+- Initial release must not require login/authentication setup (D-053). No registration, passwords, OAuth, external identity provider or identity-based RBAC prerequisite. Proposed local-only profile opens directly into operations, with synthetic operator attribution; optional simulated department switching is not security. Hosted/public writable access is not authorised under this scope. Preserve workspace isolation, audit, database integrity and secrets protection.
+
 ## Working company hypothesis (proposed)
 
 Lapioche Beverage Group (Pty) Ltd. is a fictional FMCG manufacturer/distributor of non-alcoholic beverages. Proposed products: water, soft drinks, energy drinks and juice. Proposed network: Johannesburg HQ, two factories, nine distribution centres, 150 vehicles (30 articulated, 50 medium, 50 vans, 20 utility), 450 employees. These are illustrative scale assumptions, not measured needs or binding commitments. Proposed customers include retailers, wholesalers and restaurants. Own products, not third-party freight. Confirm industry, legal naming, scale, facilities and distribution channels through discovery.

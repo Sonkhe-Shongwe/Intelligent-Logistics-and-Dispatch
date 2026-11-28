@@ -56,5 +56,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-050 | 2026-11-28 | PROPOSED | Shared resource commitment exclusion and atomic lock/version/retry policy | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
 | D-051 | 2026-11-28 | PROPOSED | Spatial index and telemetry retention/deduplication strategy subject to proof | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
 | D-052 | 2026-11-28 | PROPOSED | Durable database jobs/events/checkpoints, scoped permissions, migrations/restore and 16 proof gates | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
+| D-053 | 2026-11-28 | APPROVED | No mandatory login/authentication setup in initial release; defer real user accounts and identity-based access control. Retain operational audit and workspace isolation. No unauthenticated public writable deployment authorised. | Owner instruction 2026-11-28; [product vision](company/PRODUCT_VISION.md) and [revised requirements](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
