@@ -59,6 +59,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-53 | Cosmetic movement or superseded route corrupts distance, fuel or delivery | Critical | 07,10,13 |
 | R-54 | Scheduler bypasses domain invariants or simulation affects unrelated environment | Critical | 07,08,10,16 |
 | R-55 | Endless event cascade, deadlock or stale solver result blocks or corrupts run | High | 07,11,15 |
+| R-56 | Circular module dependencies or private data access erode domain boundaries | High | 08,09,10,15 |
+| R-57 | Partial cross-module commits violate hard stock and resource invariants | Critical | 08,10,13,15 |
+| R-58 | CPU/native solver or accelerated scheduler starves API and database | High | 08,09,11,17 |
+| R-59 | Job lease/retry or competing scheduler writers duplicate operational effects | Critical | 08,10,11,15 |
+| R-60 | Local/hosted/desktop profile divergence or premature installer scope | High | 08,09,14,17 |
+| R-61 | Startup, schema migration, persistent volume or graph version mismatch prevents safe recovery | High | 08,10,15,16,17 |
+| R-62 | Local or hosted demo exposes privileged interfaces, secrets or unrelated scenario data | Critical | 08,11,16 |
+| R-63 | Premature microservices, brokers or excessive abstractions exceed development capacity | High | 08,09,15,17 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -75,3 +83,5 @@ Batch 05 proposed mitigations and proof gates: [routing report](research/05_ROUT
 Batch 06 proposed mitigations and gates: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). Proposed roles optimisation/domain engineer, finance/operations policy owner and independent QA. Likelihood and residual risk unmeasured; all open.
 
 Batch 07 mitigations and proof gates: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). Proposed simulation/domain, data/QA and security owners; likelihood and residual risk unmeasured, all open.
+
+Batch 08 mitigations and gates: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). Proposed architecture/domain, platform/security and QA owners; likelihood and residual risk unmeasured, all open.

@@ -121,6 +121,27 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-115 | [UK government digital twin definition](https://www.gov.uk/government/publications/digital-twin-definition/digital-twin-official) | 2026-11-28 | Stricter real-world counterpart, assurance and validation envelope; terminology comparison, not SA regulation. |
 | S-116 | [Python heapq reference](https://docs.python.org/3/library/heapq.html) | 2026-11-28 | Priority queue and tie-breaking reference; opened 3.15.2 docs, not runtime selection. |
 | S-117 | [NumPy parallel random number generation](https://numpy.org/doc/stable/reference/random/parallel.html) | 2026-11-28 | SeedSequence/spawn stream design reference; opened 2.5 manual, no package adoption. |
+| S-118 | [Martin Fowler, Monolith First](https://martinfowler.com/bliki/MonolithFirst.html) | 2026-11-28 | Practitioner argument, not empirical proof of universal superiority; modularity required. |
+| S-119 | [Microsoft microservices architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices) | 2026-11-28 | Independent scale/deployment and distributed consistency, network and DevOps trade-offs. |
+| S-120 | [Microsoft domain analysis](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) | 2026-11-28 | Business capabilities, bounded contexts and shared vocabulary; no cloud requirement. |
+| S-121 | [Microsoft tactical DDD](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design) | 2026-11-28 | Entities, aggregates, domain services and events; cross-service consistency advice adapted to single transactional core. |
+| S-122 | [Alistair Cockburn, Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture) | 2026-11-28 | Original ports/adapters design, isolated tests and interface boundaries. |
+| S-123 | [C4 model introduction](https://c4model.com/introduction) | 2026-11-28 | Context, container, component and code diagrams; container term is logical runtime unit, not necessarily Docker. |
+| S-124 | [Microsoft queue-based load leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) | 2026-11-28 | Decoupling bursts, throughput and asynchronous trade-offs. |
+| S-125 | [Microsoft circuit breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) | 2026-11-28 | Dependency failure isolation, timeout and retry distinctions. |
+| S-126 | [Docker Compose production](https://docs.docker.com/compose/how-tos/production/) | 2026-11-28 | Single-server deployment/configuration, no guarantee of HA. |
+| S-127 | [Electron security](https://www.electronjs.org/docs/latest/tutorial/security) | 2026-11-28 | Context isolation, sandboxing, Node integration and IPC security; exact package not chosen. |
+| S-128 | [Tauri process model](https://v2.tauri.app/concept/process-model/) | 2026-11-28 | Core and OS-provided WebView processes; platform/GPU compatibility untested. |
+| S-129 | [Tauri capabilities](https://v2.tauri.app/security/capabilities/) | 2026-11-28 | Explicit permissions and IPC capability configuration; no wrapper selected. |
+| S-130 | [Twelve-Factor App configuration](https://12factor.net/config) | 2026-11-28 | Separate per-environment config and credentials from code; production secret handling still required. |
+| S-131 | [Robert C. Martin, Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | 2026-11-28 | Inward source dependency direction and boundary data; avoid ceremonial layers. |
+| S-132 | [Microsoft web-queue-worker](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/web-queue-worker) | 2026-11-28 | Separate resource-heavy work from request handling; queue overhead and job lifecycle. |
+| S-133 | [Microsoft bulkhead pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead) | 2026-11-28 | Separate resource pools and isolate cascading failure; initial URL failed, alternate URL opened. |
+| S-134 | [Docker Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/) | 2026-11-28 | Readiness healthchecks and dependency start/stop sequencing. |
+| S-135 | [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) | 2026-11-28 | Opened current 19 documentation; atomicity example, exact version not selected and isolation design pending. |
+| S-136 | [Michael Nygard, Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | 2026-11-28 | Concise architecture decision context, status and consequences; existing decision register retained. |
+| S-137 | [OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) | 2026-11-28 | Traces, metrics and logs; instrumentation guidance, no backend selected. |
+| S-138 | [MDN PWA offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation) | 2026-11-28 | Caching and browser-controlled service-worker lifetime; not a reliable continuous scheduler. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -135,3 +156,5 @@ Batch 05 evidence: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORK
 Batch 06 evidence: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). 14 full-page sources, two indexed-only leads and prior VROOM reference revisited. No dataset, software or service acquired.
 
 Batch 07 evidence: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). 19 opened documentation/project references; no software, data or service acquired. Limitations in report.
+
+Batch 08 evidence: [architecture report](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md). 21 opened references, conceptual diagrams and proof plan; no infrastructure acquired or activated.

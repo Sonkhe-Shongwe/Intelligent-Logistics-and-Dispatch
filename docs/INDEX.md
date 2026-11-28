@@ -23,5 +23,6 @@
 - [Batch 05: Routing engines and road networks](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md) (live state governs status).
 - [Batch 06: Algorithms and intelligent dispatch](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md) (live state governs status).
 - [Batch 07: Real-time simulation and digital twin](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md) (live state governs status).
+- [Batch 08: Application architecture and system design](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md) (live state governs status).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

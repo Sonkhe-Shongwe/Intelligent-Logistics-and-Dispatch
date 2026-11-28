@@ -1,6 +1,6 @@
 # Batch 07 | Real-time simulation and digital-twin-inspired operations
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" following Batch 06 review and Batch 07 preview interpreted as acceptance of bounded Batch 06 research for progression and authorisation of Batch 07 only. No implementation, library, dataset, stack, provider, paid service or deployment approved.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 07 review and Batch 08 preview; live state governs status; no proposed decisions approved. Owner "next" following Batch 06 review and Batch 07 preview interpreted as acceptance of bounded Batch 06 research for progression and authorisation of Batch 07 only. No implementation, library, dataset, stack, provider, paid service or deployment approved.
 
 ## 1. Scope and evidence
 
@@ -116,3 +116,8 @@ D-033 propose language-neutral durable DES kernel with periodic vehicle projecti
 ## 12. Limitations and continuation
 
 19 new opened sources, SimPy stable URLs resolve to mixed 4.1.1/4.1.2 cached snapshots; pin runtime versions later. salabim manual returned 403, repository README accessible; OMNeT++ manual cache miss and common-random-numbers article CAPTCHA, not relied on for claims. NIST announcement only, not full IR. No physical counterpart, calibrated distributions, legal roster rules, actual geography/routing, solver, measured storage/performance, dependency licence files or prototype. Source descriptions and limits recorded. Batch 07 package ready for owner review. Next Batch 08 application architecture (modular monolith vs microservices, event-driven boundaries, domain-driven design, web/desktop/deployment alternatives, failure isolation and integration), on owner instruction. See [catalogue](03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md), [risks](../RISK_REGISTER.md), [decisions](../DECISIONS.md), [live state](../../CONTINUATION_STATE.json).
+
+
+## 13. Progression receipt
+
+Owner 'next' after Batch 07 review and Batch 08 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 08 only. D-033–037 remain PROPOSED. See [Batch 08](08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md).

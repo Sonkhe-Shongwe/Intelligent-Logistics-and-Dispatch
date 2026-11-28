@@ -41,5 +41,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-035 | 2026-11-28 | PROPOSED | Frozen exogenous inputs/named random streams, route-progress/fuel model, controlled incidents and paired experiments | Batch 07 |
 | D-036 | 2026-11-28 | PROPOSED | Transactional current state, event journal, durable pending queue/outbox, consistent checkpoint and read-only replay | Batch 07 |
 | D-037 | 2026-11-28 | PROPOSED | Bounded telemetry under acceleration, 14 verification gates, explicitly synthetic digital-twin-inspired terminology | Batch 07 |
+| D-038 | 2026-11-28 | PROPOSED | Modular monolith business core, bounded compute workers and provider adapters; evidence-based extraction only | [Batch 08](research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md) |
+| D-039 | 2026-11-28 | PROPOSED | Context ownership, inward dependencies and feature-based pragmatic DDD/ports | Batch 08 |
+| D-040 | 2026-11-28 | PROPOSED | Atomic hard-invariant transactions, durable jobs/journal/outbox and selective async projections | Batch 08 |
+| D-041 | 2026-11-28 | PROPOSED | Browser-first common core, local and optional hosted profiles; desktop wrapper deferred pending evidence | Batch 08 |
+| D-042 | 2026-11-28 | PROPOSED | Coordinated monorepo release, Compose/native alternatives and 13 architecture proof gates | Batch 08 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
