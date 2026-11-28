@@ -1,0 +1,10 @@
+{
+  "operation": "LAP-P0-06-PG-STATIC-CORRECTED-ONCE-20261129",
+  "authority": "Owner full approval within exact P0.06 static and conditional runtime scope; targeted source correction after first receipt reconciled.",
+  "source_sha": "3fdc7887660c50ab7ae63759b3bc5b124bb4c84b",
+  "source_tree": "bc8ffe1a6e90a13aca52f0616677d7fdb22b6a7e",
+  "pin": {
+    "proofs/m0/postgresql_native_static_ci.py": "3d14a261eec79e39b17d6bfae6acc50b55a35e1b"
+  },
+  "scope": "Same exact archive and official sidecar, corrected static notice inventory only; unchanged 512 KiB relevant text cap, no optional execution, no engine execution. Standard public Windows x64, logs-only, no paid resources."
+}
