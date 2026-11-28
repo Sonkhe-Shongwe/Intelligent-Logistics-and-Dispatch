@@ -19,3 +19,5 @@ Delivery direction: desktop-first web application with optional PWA and local of
 [M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Limited disposable database proof only; target environment and stack selection remain open.
 
 [Local development and GitHub workflow](docs/continuation/LOCAL_WORKFLOW.md): controlled clone, validation and publication. Local Windows setup remains to be verified.
+
+[Current project status and P-style scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md). Percentages reflect explicit evidence rather than estimated project completion.

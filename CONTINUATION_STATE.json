@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-TARGET-INVENTORY-20261128",
-    "parent_sha": "915c287c355e70b04c77b54fe3125a34c6535185",
+    "id": "LAP-P0-SCORECARD-20261128",
+    "parent_sha": "289b4587f310c8968e94dc91a7b07fc68e12bd43",
     "date": "2026-11-28",
-    "scope": "Owner-supplied Windows inventory and local structural validation receipt; M0.2 toolchain diagnostics",
+    "scope": "Adopt owner-requested P-style evidence scorecard and phase workflow; no technical work or phase advancement",
     "state": "RECONCILED"
   },
   "phase": {
@@ -152,6 +152,8 @@
     "scope": "Verify target .NET SDK/runtimes and available development tools; propose bounded native zero-cost setup and actual comparative proof sequence. Target inventory received, no full gate PASS.",
     "next_action": "Owner syncs local clean checkout to latest checkpoint and reports read-only dotnet SDK/runtime version diagnostics; establish explicit permitted native setup before installations. Actual provider/Identity/solver/map proofs remain open; no M1, cloud accounts or spending.",
     "read": [
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/specification/PHASE_WORKFLOW.md",
       "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md",
       "docs/continuation/LOCAL_WORKFLOW.md",
       "scripts/repo_flow.py",
@@ -181,7 +183,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

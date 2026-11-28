@@ -13,6 +13,11 @@
 | [Source register](SOURCE_REGISTER.md) | Inspected source index |
 | [Risk register](RISK_REGISTER.md) | Prospective and observed risks |
 
+## Project progress
+
+- [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
+- [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).
+
 ## Current engineering specification
 
 - [Single specification entry](specification/README.md) (consolidated proposals; decision register governs approval).

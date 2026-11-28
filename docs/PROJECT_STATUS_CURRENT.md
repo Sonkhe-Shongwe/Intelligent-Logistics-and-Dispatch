@@ -1,0 +1,72 @@
+# LaPioché Logistique | Current project status
+
+28 November 2026. Owner requested PilotODIN P-style percentages and comprehensive transparent workflows. Reporting convention adapted from [PilotODIN current acceptance scorecard](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b8dcfec251e78509ad780ce1d247a2d717510d61/docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) (active feature branch independently inspected; not PilotODIN main). Use its equal five-point checks, zero credit for unverified scope, separate source progress and separate owner signoff. The specific LaPioché checklist is a new proposed reporting baseline, not imported PilotODIN product criteria or new execution authority. [Live state](../CONTINUATION_STATE.json) owns actual task, operation and authority. This file owns earned engineering acceptance; do not maintain competing totals. [Phase workflow](specification/PHASE_WORKFLOW.md) owns proposed sequencing; existing M0–M6 identifiers remain stable.
+
+## Phase ledger
+
+| Phase | Existing milestone | Acceptance | Disposition |
+| --- | --- | --- | --- |
+| P0 | M0 feasibility/design | 2/20 (10%) | ACTIVE, M0 authorised |
+| P1 | M1 application foundation | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P4 | M4 simulation and recovery | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P5 | M5 analytics and quality | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P6 | M6 demo and packaging | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+
+Research 19/19 accepted (100%), separate from engineering; documentation remediation published with residual dependencies. Production application implementation not started, release not certified. Do not average phase percentages or research counts into an invented overall project completion percentage. Future phases require explicit per-check baseline before any earned scoring; 0% is a not-started indicator, not measured acceptance fraction.
+
+## P0 engineering scorecard
+
+Each check earns five points only when the stated result is evidenced at the stated scope. PASS = 5; OPEN/PARTIAL/NOT_RUN/BLOCKED/FAIL = 0. Retain failed and superseded evidence. Repeated tests receive no duplicate credit. If new evidence invalidates an earlier result, record regression and remove credit until restored. Changing denominator or acceptance scope requires explicit review and versioned reconciliation, not silently increasing score. P0.18 alternative disposition requires explicit owner approval and evidence; no fake hosted PASS. Owner signoff and unresolved blocking risks remain independent closure conditions even at 100%.
+
+| Check | Required result and scope | Status | Evidence/dependency | Points |
+| --- | --- | --- | --- | ---: |
+| P0.01 | Target hardware/OS/tool inventory recorded, actual Windows owner output | PASS | [Inventory receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) | 5 |
+| P0.02 | Actual Windows local checkout matches verified remote revision; clean index structural validation passes | PASS | [Checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md): 59 files, 488 links, 106 requirements | 5 |
+| P0.03 | Actual Windows fast-forward sync of new checkpoint and structural revalidation; no forced changes | NOT_RUN | Owner sync output pending | 0 |
+| P0.04 | Exact .NET SDK/runtime architecture and usable Node/npm toolchain verified on target | OPEN | SDK version absent from inventory; diagnostic pending | 0 |
+| P0.05 | Approved native setup; disposable C#/React clean build and same-origin published startup | NOT_RUN | G17-01 scoped proof; no installs authorised implicitly | 0 |
+| P0.06 | Actual candidate PostgreSQL scoped constraints, transactions, concurrent stock/interval, idempotency and isolated restore | NOT_RUN | G17-03/04, G18-02 | 0 |
+| P0.07 | Actual patched SQLite candidate through intended provider, same constraint/race/restore fixture | PARTIAL | [Six Python sandbox checks](engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md) not actual target EF/provider proof | 0 |
+| P0.08 | Comparable target provider measurements and decision-ready one-engine comparison, limitations and fallback | NOT_RUN | G18-02; P0.06/07 dependencies | 0 |
+| P0.09 | Actual simple local login/logout, role/workspace denial, CSRF/throttle/session checks | NOT_RUN | G17-02; AUTH-01–05 applicable | 0 |
+| P0.10 | Licensed regional road graph, truck profile and directed matrix/route parity proof; national feasibility disposition | NOT_RUN | G17-05; no graph acquisition yet | 0 |
+| P0.11 | Actual map rendering, linked list/filter/selection and unavailable/stale state, local assets and attribution | NOT_RUN | G17-06, G18-04 applicable | 0 |
+| P0.12 | Native OR-Tools candidate tiny oracle and small 25/12 baseline comparison; independent validator zero hard violations | NOT_RUN | G17-07; same demand/service and explicit unserved | 0 |
+| P0.13 | Disposable simulation scheduler/checkpoint proof, ordering/idempotency/reconnect and deterministic restart | NOT_RUN | G17-04/08 appropriate proof slice | 0 |
+| P0.14 | Physical Windows joint proof workload resource/latency receipt, headroom and paging; honest scale limits | NOT_RUN | G17-09; inventory alone earns no credit here | 0 |
+| P0.15 | Two or three coherent visual directions rendered on identical fictional data, representative login/map/dispatch/roster and review | PARTIAL | [Preserved schematic HTML](engineering/m0/design_exploration.html); render not verified | 0 |
+| P0.16 | Bounded representative fictional portrait/livery sample, manifest linkage, optimisation, quality and rights review | NOT_RUN | G18-04; no images generated | 0 |
+| P0.17 | Exact proposed dependency, asset/data and own-code rights/security/version inventory with unresolved items explicitly held | OPEN | B16/DA-09/10; no redistribution clearance | 0 |
+| P0.18 | R0 hosted feasibility disposition: current free terms/quotas and measured bounded profile if authorised, or explicitly approved local-only defer with evidence of constraint | OPEN | G17-10/11, G18-03; Neon allowance unresolved; no host provisioned | 0 |
+| P0.19 | Local proof launch/restart/offline after prerequisites prepared; recovery and no external mandatory identity; PWA scope/degraded behaviour documented | NOT_RUN | G17-01, G18-01 applicable proof; hosted PWA not implied | 0 |
+| P0.20 | Final decision-ready proof packet: exact receipts, outstanding risks, selected candidate recommendation, scope/role/design/asset and M1 acceptance plan | OPEN | Requires preceding evidence; owner signoff remains separate | 0 |
+| **Total** | **2/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **10/100** |
+
+## P0 package progress
+
+These are projections of the same acceptance rows, not additional credits or source completion claims.
+
+| Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 2/5 | ACTIVE | Hardware and checkout verified; SDK diagnostic next |
+| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | PARTIAL | SQLite sandbox only |
+| P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
+| P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
+| P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
+
+Historical M0 work-package inventory: 1/9 complete (M0.1), M0.2 active, M0.3 and M0.6 partial, remaining not complete. This is a work-package count (11.1%), not acceptance (10%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
+
+## Current work
+
+P0-A / M0.2: owner syncs existing clean local repository and runs read-only .NET SDK/runtime diagnostic. Actual local Windows build, provider comparison and all dependent runtime checks remain unexecuted. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. No installs, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
+
+## Required reporting at every substantive checkpoint
+
+1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
+2. Source/work-package progress separately with denominator and scope; if no source work, say so. Research separate.
+3. Work performed vs planned, exact tests (passed/failed/skipped/not run), limitations and blockers; preserve failures and avoid adding totals across revisions.
+4. GitHub verified commit/ref, actual local vs remote state if observed, operation status and cost. No unverified owner machine or hosted claims.
+5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
+

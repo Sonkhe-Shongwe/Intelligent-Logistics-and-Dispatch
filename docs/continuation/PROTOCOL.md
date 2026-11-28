@@ -42,3 +42,7 @@ Research closure: report must include questions, findings, source evidence, alte
 ## Handoff output
 
 Report scope, actual Git commit/link, evidence checked, progress delta, decisions/proposals, blockers and next action. Keep the live task short and dependency ordered. Historical documents are not active instructions.
+
+## P-style reporting
+
+Follow [current scorecard](../PROJECT_STATUS_CURRENT.md) and [phase workflow](../specification/PHASE_WORKFLOW.md). Live state retains stable task/milestone identifiers and next action. Any percentage must have explicit denominator and evidence scope; acceptance is not source completion. Preserve prior scores/receipts in Git; no estimated arbitrary percentage or inflated progress from repeated tests. Update score only on qualifying evidence and verify exact file/commit. Owner phase signoff separate, no automatic advance even at 100%.
