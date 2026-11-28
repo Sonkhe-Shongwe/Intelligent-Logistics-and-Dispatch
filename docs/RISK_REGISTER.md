@@ -33,6 +33,12 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-27 | Unknown/stale/estimated data presented as measured zero or current | High | 03,04,07,11,12,13 |
 | R-28 | Simulation reset, replay or event contamination crosses run/environment boundaries | Critical | 03,07,10,16 |
 | R-29 | Untraceable or unverifiable requirements lead to false acceptance claims | High | 03,15,18 |
+| R-30 | Basemap provider unavailable or incompatible tile/style schema | High | 04,09,12,17 |
+| R-31 | Tile/data/style/font licence or prohibited offline caching | High | 04,14,16 |
+| R-32 | GPU/browser performance, route geometry and resource leaks | High | 04,11,14,17 |
+| R-33 | Swapped coordinates/CRS, display animation or geodesic distance mistaken for actual routed travel | Critical | 04,05,07,10,13 |
+| R-34 | Regional archive, range/CORS or remote style assets prevent offline demonstration | High | 04,09,17 |
+| R-35 | Third-party map/geocoder requests expose sensitive location data or unauthorised overlay | Critical | 04,11,12,16 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -41,3 +47,5 @@ For each later update include likelihood, consequence, mitigation owner, evidenc
 Batch 02 preliminary mitigations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). Proposed responsible roles: engineering lead for licences/integration/consistency, dispatch domain owner for plan validation; likelihood and residual risk unmeasured. All remain open.
 
 Batch 03 preliminary mitigations: [functional discovery](research/03_FUNCTIONAL_DISCOVERY.md) and [requirements catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md). Proposed accountable roles: product owner for scope/requirements; domain engineer for state ownership and provenance; security/simulation engineer for isolation. Likelihood and residual risk not measured. All open.
+
+Batch 04 proposed mitigations and acceptance gates: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md). Proposed accountable roles: geospatial engineering for data/rendering/offline, security for scope/privacy, product owner for provider choice and budget. Likelihood and residual risk unmeasured; all open.

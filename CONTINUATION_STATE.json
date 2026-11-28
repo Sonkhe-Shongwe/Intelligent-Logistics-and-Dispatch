@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-03-REVIEW-20261128",
-    "parent_sha": "f7e387b798e722879110dfd403f630aa9446b07e",
+    "id": "LAP-RESEARCH-04-REVIEW-20261128",
+    "parent_sha": "feb4b28d0fb45a14ba32359c4cb2967ab83faeef",
     "date": "2026-11-28",
-    "scope": "Batch 03 functional discovery and tiered requirements; Batch 02 accepted for progression only; proposals remain unapproved",
+    "scope": "Batch 04 renderer/data/tiles/licence/cost comparison, proposed map architecture and proof plan; Batch 03 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 2,
+    "closed": 3,
     "batches": [
       {
         "id": "01",
@@ -34,13 +34,15 @@
       },
       {
         "id": "03",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/03_FUNCTIONAL_DISCOVERY.md",
-        "catalogue": "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md"
+        "catalogue": "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
+        "acceptance": "Owner 'nex' after Batch 03 review and Batch 04 preview; interpreted as bounded research acceptance for progression only, not approval of requirements."
       },
       {
         "id": "04",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md"
       },
       {
         "id": "05",
@@ -101,12 +103,12 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-03-OWNER-REVIEW",
+    "id": "RESEARCH-04-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review proposed functional requirements, role boundaries, tiers and acceptance ideas",
-    "next_action": "On owner direction accept bounded Batch 03 research for progression and begin Batch 04 mapping technology and geospatial feasibility; do not approve proposed requirements or stack implicitly.",
+    "scope": "Review map candidates, licensing, hosting, interaction and benchmark plan",
+    "next_action": "On owner direction accept bounded Batch 04 research for progression and begin Batch 05 road routing and truck restriction feasibility; do not select stack or execute proofs implicitly.",
     "read": [
-      "docs/research/03_FUNCTIONAL_DISCOVERY.md",
+      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
@@ -116,8 +118,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Investigate Batch 04 map rendering, data/tiles/licences and interactive behaviours when authorised",
-      "Batch 05 truck routing and national road-network evidence"
+      "Investigate Batch 05 routing engines, SA road coverage and truck constraints when authorised",
+      "Batch 06 dispatch optimisation, travel matrices and constraints"
     ]
   },
   "operation": {
@@ -125,7 +127,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' after Batch 02 review and Batch 03 preview authorises Batch 03 public research/documentation and progression from Batch 02 only; no product or implementation approvals.",
+    "approved": "Owner 'nex' after Batch 03 review and Batch 04 preview authorises Batch 04 public research/documentation and progression only; no renderer, provider, acquisition, prototype or implementation approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

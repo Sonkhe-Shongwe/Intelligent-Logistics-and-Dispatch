@@ -42,9 +42,37 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-036 | [NASA Systems Engineering Handbook Appendix C](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) | 2026-11-28 | Methodology: uniquely identified, traceable, verifiable requirements; not a Lapioche certification. |
 | S-037 | [W3C WCAG 2.2](https://www.w3.org/TR/wcag/) | 2026-11-28 | Web accessibility standard; keyboard, motion/update control and status cues; applicability and compliance untested. |
 | S-038 | [OWASP ASVS overview](https://asvs.owasp.org/) | 2026-11-28 | Security verification framework, version 5.0.0 identified on inspected page; exact controls to assess in Batch 16, no compliance claim. |
+| S-039 | [MapLibre GeoJSONSource API](https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/) | 2026-11-28 | setData, updateData with unique IDs; version-specific API, not measured performance. |
+| S-040 | [MapLibre animate point along route](https://maplibre.org/maplibre-gl-js/docs/examples/animate-a-point-along-a-route/) | 2026-11-28 | Example uses interpolated line movement; not routing, telemetry or national fleet benchmark. |
+| S-041 | [MapLibre large GeoJSON performance guide](https://maplibre.org/maplibre-gl-js/docs/guides/large-data/) | 2026-11-28 | Data reduction, chunking, vector tiles, clustering and zoom optimisation; guidance not measured on target. |
+| S-042 | [MapLibre Map API](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/) | 2026-11-28 | Rendered feature queries and map interaction; API availability must be pinned to selected release. |
+| S-043 | [MapLibre GL JS licence](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt) | 2026-11-28 | BSD-3-Clause-style notice and endorsement conditions plus included code notices; exact release/dependencies not audited. |
+| S-044 | [Mapbox GL JS feature query example](https://docs.mapbox.com/mapbox-gl-js/example/queryrenderedfeatures/) | 2026-11-28 | Interactive map feature selection; example only. |
+| S-045 | [Mapbox GL JS billing guide](https://docs.mapbox.com/mapbox-gl-js/guides/pricing/) | 2026-11-28 | Map-load initialisation, 12-hour max session; service terms separately required. |
+| S-046 | [Mapbox public price list](https://www.mapbox.com/pricing) | 2026-11-28 | Map Loads and Map Seats schedules inspected; USD public list, applicable plan/terms not confirmed. |
+| S-047 | [Google Maps JavaScript shapes](https://developers.google.com/maps/documentation/javascript/shapes) | 2026-11-28 | Polyline/shape overlays and custom styling documentation; not a truck routing guarantee. |
+| S-048 | [Google Maps public pricing](https://developers.google.com/maps/billing-and-pricing/pricing) | 2026-11-28 | Dynamic Maps free cap and first paid tier, separate services billed by SKU; USD list not quote. |
+| S-049 | [Google Maps JS policies](https://developers.google.com/maps/documentation/javascript/policies) | 2026-11-28 | Storage/caching, display and attribution constraints; exact service-specific legal terms need review. |
+| S-050 | [Leaflet API reference](https://leafletjs.com/reference.html) | 2026-11-28 | Opened reference is 2.0.0-beta.5 prerelease; stable 1.9.4 reference retrieval failed; no stable-version claim or licence audit. |
+| S-051 | [deck.gl TripsLayer](https://deck.gl/docs/api-reference/geo-layers/trips-layer) | 2026-11-28 | Timestamped paths and trail animation; relative timestamps avoid float32 precision loss. |
+| S-052 | [deck.gl MapLibre integration](https://deck.gl/docs/developer-guide/base-maps/using-with-maplibre) | 2026-11-28 | Overlay/interleaved integration, WebGL2 dependency; version compatibility not tested. |
+| S-053 | [OSM copyright and licence](https://www.openstreetmap.org/copyright) | 2026-11-28 | ODbL database attribution and share-alike obligations where applicable; distinct from app code/hosting terms. |
+| S-054 | [OSMF raster tile usage policy](https://operations.osmfoundation.org/policies/tiles/) | 2026-11-28 | Public tile server limited capacity, identification/caching and no bulk/offline downloads. |
+| S-055 | [OSMF vector tile usage policy](https://operations.osmfoundation.org/policies/vector/) | 2026-11-28 | Public vector tile policy, switchability, attribution, no bulk archive downloads; not SLA. |
+| S-056 | [Geofabrik Africa download index](https://download.geofabrik.de/africa.html) | 2026-11-28 | Cached August 2026 listing SA 398 MB compressed PBF and SA+Lesotho 517 MB; not current exact size or graph/tile storage estimate. |
+| S-057 | [OpenFreeMap project website](https://openfreemap.org/) | 2026-11-28 | Public instance advertised free, no API key or SLA; published attribution and limited offline-download policy; terms not fully audited. |
+| S-058 | [Protomaps PMTiles concepts](https://docs.protomaps.com/pmtiles/) | 2026-11-28 | Single archive, range requests; storage/requests/egress may cost, not free hosting. |
+| S-059 | [Protomaps MapLibre integration](https://docs.protomaps.com/pmtiles/maplibre) | 2026-11-28 | Custom protocol and client lifecycle; no install performed. |
+| S-060 | [Protomaps basemap downloads](https://docs.protomaps.com/basemaps/downloads) | 2026-11-28 | ODbL Produced Work attribution, regional extraction, zoom-size trade-off; no archive downloaded or actual SA size measured. |
+| S-061 | [PMTiles cloud storage](https://docs.protomaps.com/pmtiles/cloud-storage) | 2026-11-28 | Range support and CORS when cross-origin; no provider selected. |
+| S-062 | [PostGIS ST_DWithin](https://postgis.net/docs/ST_DWithin.html) | 2026-11-28 | Geography distances in metres, geometry in CRS units and index-assisted radius query; not driving distance. |
+| S-063 | [IETF RFC 7946 GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | 2026-11-28 | 2016 proposed standard, WGS84 longitude then latitude, geometry semantics; application validation still needed. |
+| S-064 | [OSMF Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/) | 2026-11-28 | Public service max 1 request/s, no autocomplete/systematic queries, bulk limits and deliberate informed use; not recommended as application dependency. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
 
 Batch 03 synthesises earlier domain and competitor evidence plus three methodology references; no external asset or service acquisition. See [functional discovery](research/03_FUNCTIONAL_DISCOVERY.md).
+
+Batch 04 evidence: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md). 26 new inspected references, no asset acquisition or service activation; limitations and price assumptions in report.

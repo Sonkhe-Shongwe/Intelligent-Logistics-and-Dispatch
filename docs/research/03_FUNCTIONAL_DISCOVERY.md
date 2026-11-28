@@ -1,6 +1,6 @@
 # Batch 03 | Complete functional discovery
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" after Batch 02 review and Batch 03 preview interpreted as acceptance of Batch 02 bounded evidence for progression and authorisation of Batch 03, not approval of any proposed product or stack. No code, runtime tests, paid services, source reuse or deployment.
+Date: 2026-11-28. Status: bounded research package accepted for progression 2026-11-28 by owner 'nex' following review and Batch 04 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 02 review and Batch 03 preview interpreted as acceptance of Batch 02 bounded evidence for progression and authorisation of Batch 03, not approval of any proposed product or stack. No code, runtime tests, paid services, source reuse or deployment.
 
 ## 1. Scope, evidence and method
 
@@ -131,3 +131,8 @@ Open: confirm beverage business and scale, fixture/demand distribution, depot po
 ## 11. Recommendation and exit review
 
 Recommend D-017 16 logical modules with independently traceable, tiered requirements; D-018 core vertical slice, full advanced/pinnacle contingent on research and owner approval; D-019 independent state transitions, domain ownership and separate synthetic/actual/estimated provenance; D-020 measurable NFR targets to calibrate during feasibility. Keep previous decisions open. Batch 03 proposed package ready for owner review; no implementation, compliance or performance achievement. Next Batch 04 geospatial/map technologies, only upon owner direction. Research references [source register](../SOURCE_REGISTER.md), risks [risk register](../RISK_REGISTER.md), status [live state](../../CONTINUATION_STATE.json).
+
+
+## 12. Progression receipt
+
+Owner 'nex' after Batch 03 review and Batch 04 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 04 only. D-017–020 remain PROPOSED, as do detailed functional requirements. See [Batch 04](04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md).

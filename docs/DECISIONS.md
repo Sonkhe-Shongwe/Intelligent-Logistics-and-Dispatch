@@ -24,5 +24,9 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-018 | 2026-11-28 | PROPOSED | Core vertical workflow first, advanced/pinnacle gated by feasibility; no full ERP/WMS/HR | Batch 03 |
 | D-019 | 2026-11-28 | PROPOSED | Distinct order/shipment/trip/stop state, stock custody, versioned approval, isolated simulation/provenance | Batch 03 |
 | D-020 | 2026-11-28 | PROPOSED | Non-functional targets provisional until target machine, data and measured feasibility established | [Catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) |
+| D-021 | 2026-11-28 | PROPOSED | Evaluate MapLibre GL JS first, deck.gl only when measured need, Leaflet/simple fallback and commercial alternatives | [Batch 04](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md) |
+| D-022 | 2026-11-28 | PROPOSED | OSM-derived geography, OpenFreeMap online exploratory candidate, regional versioned PMTiles for independent demo subject to proof/licence | Batch 04 |
+| D-023 | 2026-11-28 | PROPOSED | Separate basemap, routing, telemetry, geocoding and spatial storage; stable IDs, provenance and linked map/list scope | Batch 04 |
+| D-024 | 2026-11-28 | PROPOSED | Ten map acceptance gates, inherited provisional latency/scale targets; no offline or measured performance claim until tested | Batch 04 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
