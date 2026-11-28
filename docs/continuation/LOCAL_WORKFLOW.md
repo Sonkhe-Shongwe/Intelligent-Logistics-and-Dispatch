@@ -46,3 +46,5 @@ Owner subsequently reported successful Windows helper sync to 9a4e1b229ff1592107
 ## Migration recovery for owner-local evidence
 
 Before another sync or run, recover any existing receipt for a previously issued command; the last observed local HEAD may differ from live main. See [dated migration handoff](MIGRATION_HANDOFF_2026-11-28.md) and [live state](../../CONTINUATION_STATE.json). Do not infer the owner's local execution from GitHub publication. Use normal non-admin PowerShell, preserve local work and do not rerun a successful or unresolved probe. Last submitted sync evidence at this audit is 56b905fd5f9d5dc242265f2a484271f4cdfb62d4 (83 files, 589 links, 106 requirements), [P0-B metadata receipt](../engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json). No local sync to a newer revision or local push is asserted.
+
+Latest owner sync evidence supersedes the dated migration observation: 8980caed78158b04f8b192cb7722626402e7fd15, 88 tracked files, 628 internal links, 106 requirements, structural PASS. [Static archive receipt reconciliation](../engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md). No local push or subsequent sync asserted. Use normal PowerShell.

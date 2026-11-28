@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-MIGRATION-AUDIT-P0-B-20261128",
-    "parent_sha": "59373441676522a0ecd7653072a5bcf2cb7008d2",
+    "id": "LAP-P0-B-STATIC-RECEIPT-20261128",
+    "parent_sha": "8980caed78158b04f8b192cb7722626402e7fd15",
     "date": "2026-11-28",
-    "scope": "Document audit, current entry/status reconciliation, D-101 terminology clarification and exact pending owner receipt recovery; no acceptance or authority delta",
+    "scope": "Reconcile owner static archive inspection receipt and licence/native evidence; next restore-only authority pending; no acceptance or authority delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 static seven-archive inspection authorised and command issued; owner-local outcome unconfirmed. Migration handoff preserves recovery; no restore or package execution.",
-    "next_action": "Read dated migration handoff. First establish whether owner ran previously issued database_archive_probe.py; if yes recover complete existing JSON, original synced revision and outer exit, before sync or rerun. If confirmed not run, verify unchanged probe/pins blobs then provide original command. Reconcile actual evidence and review licences/signatures/hash/native assets. No repeat metadata/P0-A; no restore, package execution, PostgreSQL acquisition/installation, global install, hosting or production work.",
+    "scope": "P0-B B1 seven direct archives inspected and receipt reconciled; direct licence identification complete; four licence acceptance flags and isolated transitive restore/audit authority pending.",
+    "next_action": "Obtain explicit owner approval for bounded isolated per-provider NuGet restore-only graph resolution/audit and direct MIT licence disposition as proposed in archive inspection report. On approval prepare reviewed script/limits and owner-local handoff. Do not repeat metadata or static archive proof. No build/package runtime, PostgreSQL acquisition/installation, production, hosting or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md",
       "docs/continuation/MIGRATION_HANDOFF_2026-11-28.md",
       "proofs/m0/database_archive_probe.py",
       "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",

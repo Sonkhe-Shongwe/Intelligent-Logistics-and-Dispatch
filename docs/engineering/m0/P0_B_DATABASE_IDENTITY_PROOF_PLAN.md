@@ -22,3 +22,7 @@ Owner accepts P0-A and approves bounded P0-B preparation on 28 November 2026. [P
 B1 owner inventory and seven exact NuGet metadata records passed. See [metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) and [acquisition scope](P0_B_ACQUISITION_SCOPE.md). B1 not yet closed: static package licences and transitive graph unresolved. B2 proposed common fixture unchanged; no runtime tests or engine installation authorised. Historical boundary resolved by subsequent explicit owner authorisation. See [acquisition scope](P0_B_ACQUISITION_SCOPE.md). Static archive probe issued, owner outcome unconfirmed; recover receipt before retry. No restore, transitive acquisition or native engine installation authorised.
 
 Current handoff: [migration audit and receipt recovery](../../continuation/MIGRATION_HANDOFF_2026-11-28.md). This is preparation only; all four P0-B acceptance checks remain unearned.
+
+## Current B1 disposition
+
+[Static archive inspection report](P0_B_ARCHIVE_INSPECTION_REPORT.md): owner receipt reconciled, seven direct archives inspected, no runtime proof. B1 awaits explicit isolated restore-only authority and licence disposition; B2 fixture remains proposed. P0-B 0/4. Do not rerun prior probes.
