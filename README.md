@@ -2,7 +2,7 @@
 
 A planned internal logistics and distribution platform for a fictional South African company. The project is a flagship software engineering portfolio initiative for graduate applications in 2027 for 2028 intakes.
 
-**Start here:** [START_HERE.md](START_HERE.md). The project is in research, not implementation. See [live state](CONTINUATION_STATE.json) for the current batch. Company operating assumptions, technical choices and detailed scope remain open unless explicitly approved.
+**Start here:** [START_HERE.md](START_HERE.md). Research is complete; M0 technical feasibility and design exploration is authorised. Production implementation is not authorised. See [live state](CONTINUATION_STATE.json) for the current batch. Company operating assumptions, technical choices and detailed scope remain open unless explicitly approved.
 
 [Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
 
@@ -15,3 +15,5 @@ Visual direction: professional and spacious; no mandatory dark theme (D-069). Di
 [Master reconstruction blueprint](docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md) | [Requirements and acceptance matrix](docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Implementation and demo roadmap](docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md). Proposed research baseline; implementation requires explicit authority.
 
 Delivery direction: desktop-first web application with optional PWA and local offline demo; R0 subscription target and realistic synthetic visual population. See [delivery and asset addendum](docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No deployment, generated population or application claimed.
+
+[M0 initial feasibility receipt](docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md). Limited disposable database proof only; target environment and stack selection remain open.

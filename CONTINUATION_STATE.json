@@ -5,16 +5,17 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-CLOSED-20261128",
-    "parent_sha": "b054efc50b253764a7f54ad66acd34205cf3add9",
+    "id": "LAP-M0-INITIAL-PROOF-20261128",
+    "parent_sha": "00bb5508318adb871d1037abf4099a38eb61bf2a",
     "date": "2026-11-28",
-    "scope": "Close B18 research; D-101–103 delivery, R0 target and synthetic visual direction; D-104/105 conditional proof proposals",
+    "scope": "Bounded zero-cost M0 authorised; sandbox inventory, six SQLite assertions, initial design exploration, target inventory pending",
     "state": "RECONCILED"
   },
   "phase": {
-    "active": "RESEARCH",
+    "active": "M0_FEASIBILITY",
     "implementation_authorised": false,
-    "release_certified": false
+    "release_certified": false,
+    "m0_authorised": true
   },
   "research": {
     "total": 19,
@@ -146,24 +147,25 @@
     ]
   },
   "task": {
-    "id": "M0-AUTHORITY-PENDING",
+    "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
     "status": "BLOCKED",
-    "scope": "Research closed; await explicit bounded M0 technical feasibility and design exploration authority",
-    "next_action": "Obtain explicit owner approval for M0 and exact permitted local setup, prototype/test and representative visual sample operations. No account provisioning, mass generation, deployments or spending. Then establish authorised live task and evidence plan.",
+    "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
+    "next_action": "Owner runs read-only Windows inventory or supplies equivalent OS/CPU/RAM/GPU/disk/tool versions; review initial visual directions. Use verified target environment and actual free toolchain before provider/solver tests. No external account or paid use; no M1.",
     "read": [
+      "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
       "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
-      "docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md",
       "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
-      "docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
       "docs/DECISIONS.md",
-      "docs/RISK_REGISTER.md",
-      "docs/continuation/PROTOCOL.md"
+      "proofs/m0/sqlite_probe.py",
+      "proofs/m0/Inspect-LaPioche.ps1",
+      "docs/engineering/m0/sqlite_probe_receipt.json"
     ],
     "after": [
-      "M0 technical proofs and design exploration only when explicitly authorised",
-      "Owner approves conditional stack and design before M1"
+      "Actual M0 provider/Identity/native solver/map tests",
+      "Owner review of visual direction and conditional stack",
+      "Explicit M1 authorisation"
     ]
   },
   "operation": {
@@ -171,8 +173,8 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'okay next' closes bounded B18 review and approves D-101–103 direction, D-104/105 proposals. Earlier approved directions retained. No engineering execution, image generation, installation, external acquisition, service provisioning, deployment or spending approved.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
-    "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
+    "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }
 }

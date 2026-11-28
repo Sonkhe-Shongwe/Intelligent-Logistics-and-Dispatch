@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "journal": "delete"
+  },
+  "scope": "disposable Linux stdlib SQLite, rollback journal only; not target Windows/EF Core/WAL/production",
+  "results": [
+    {
+      "case": "stock_race",
+      "status": "PASS",
+      "detail": {
+        "outcomes": [
+          "committed",
+          "shortage"
+        ],
+        "remaining": 30
+      },
+      "ms": 4.55
+    },
+    {
+      "case": "idempotency",
+      "status": "PASS",
+      "detail": "Same key/payload no second effect; altered payload rejected",
+      "ms": 0.05
+    },
+    {
+      "case": "rollback",
+      "status": "PASS",
+      "detail": "Quantity unchanged after rollback",
+      "ms": 0.22
+    },
+    {
+      "case": "scope_fk",
+      "status": "PASS",
+      "detail": "Cross-workspace FK rejected",
+      "ms": 0.05
+    },
+    {
+      "case": "interval_guard",
+      "status": "PASS",
+      "detail": "Overlap rejected; touching interval accepted (sequential)",
+      "ms": 2.29
+    },
+    {
+      "case": "backup",
+      "status": "PASS",
+      "detail": "Isolated backup integrity and selected facts checked",
+      "ms": 1.84
+    }
+  ]
+}

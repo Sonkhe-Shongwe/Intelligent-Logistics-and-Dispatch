@@ -49,3 +49,6 @@
 - [Batch 18: Delivery, cost and synthetic asset addendum](research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md) (direction and conditional proofs).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.
+
+## Engineering evidence
+- [M0 initial feasibility receipt](engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md) (partial, sandbox-only; live state governs).
