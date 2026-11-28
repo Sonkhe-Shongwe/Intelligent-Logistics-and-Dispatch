@@ -88,7 +88,7 @@ Date 2026-11-28. PROPOSED baseline, NOT_RUN. This matrix allocates existing FR I
 | FR-15-03 | C | BASE | M1/M4 | UX14-15 | G17-04/08; Q15-11/12/13/25/26 | Generate canonical time-stamped positions, order/delivery and operational events from documented seed and scenario inputs. Catalogue scope and acceptance; synthetic demo boundary. |
 | FR-15-04 | C | BOUNDED | M1/M4 | UX14-15 | G17-04/08; Q15-11/12/13/25/26 | Inject breakdown, late delivery, stock shortage and duplicate/late telemetry to demonstrate recovery. Breakdown and duplicate/late telemetry required for golden path; late delivery and shortage fixture tests, additional UI injection controls conditional. |
 | FR-15-05 | C | BOUNDED | M1/M4 | UX14-15 | G17-04/08; Q15-11/12/13/25/26 | Persist scenario checkpoint and replay history without mutating live state. Checkpoint and bounded read-only history, no arbitrary historical reconstruction claim. |
-| FR-15-06 | A | BOUNDED | M4/M5 | UX14-15/18 | G17-07/08; Q15-26 | Run paired baseline/improved scenarios, compare metrics and export reproducible receipt. Paired seeded comparison and reproducible receipt; no stochastic expansion. |
+| FR-15-06 | A | BOUNDED | M4/M5 | UX14-15/18 | G17-07/08; Q15-26 | Run paired baseline/improved scenarios, compare metrics and export reproducible receipt. Paired seeded comparison and reproducible receipt for one approved comparable fixture/seed set; richer scenario combinations deferred. |
 | FR-15-07 | P | DEFER | Later | UX14-15 | Reassess before implementation | Evaluate richer stochastic demand and traffic models or real telemetry adapters. Stretch/external/research dependency, not first-release acceptance. |
 | FR-16-01 | C | BASE | M1/M5 | UX14-16/20 | G17-01/02/03/10; Q15-09/23/24 | Simple genuine local username/password sign-in using seeded fictional accounts; no mandatory external account, registration, email verification or OTP (D-085). Maintain workspace-scoped commands and attributable audit; exact role matrix proposed. Catalogue scope and acceptance; synthetic demo boundary. |
 | FR-16-02 | C | BASE | M1/M5 | UX14-16/20 | G17-01/02/03/10; Q15-09/23/24 | Maintain authorised configuration versions for units, operational rules, source freshness and price assumptions. Catalogue scope and acceptance; synthetic demo boundary. |
@@ -120,7 +120,7 @@ Totals: 92 original FR, 58 BASE, 13 BOUNDED, 21 DEFER; all candidate scope only.
 
 ## Reconciled gate variants (historical IDs preserved)
 
-- G10-13, G11-11, G15-10/12, Q15-20/23, G16-01/03: D-085 genuine local login and server-side role/workspace checks replace no-login expectation. Loopback, scope, origin and private service requirements retained. G17-02 adds login/session/CSRF and G17-10 adds optional hosted profile.
+- G10-13, G11-11, G14-02, G15-10/12, Q15-20/23, G16-01/03: D-085 genuine local login and server-side role/workspace checks replace no-login expectation. Loopback, scope, origin and private service requirements retained. G17-02 adds login/session/CSRF and G17-10 adds optional hosted profile.
 - G10-05/08, G15-06, Q15-05/06/15/24: test actual selected provider. For SQLite, application-managed version, transaction-protected interval guard, canonical coordinate/distance oracle and actual native FK/WAL/migration/restore; PostGIS-specific tests remain applicable only if selected. Do not claim equivalent SQL features or skip correctness. G17-03/04/05 verify provider-specific replacement.
 - B14 design gates and D-096 amendment required. UX14-20 login added; historical no-login labels superseded. Before M1 UI implementation owner reviews visual directions; rendered actual-state desktop screenshots, keyboard/reflow/contrast, bundle/map performance and cross-screen consistency required. No mockup or rendered proof yet.
 - National scale and time/latency NFR targets are provisional; G17-09 actual hardware determines whether to revise target. G17-05 must prove actual national routing or owner approves explicit scope change; no silent downgrade to regional.
@@ -132,3 +132,5 @@ Per [Q15 catalogue](15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) and [G17 catalogu
 
 ## Delivery and asset addendum
 D-101–103 additional owner direction; [G18-01–05](18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md) cross-cutting acceptance proposals for NFR-06/07/09/11/12/13/14 and FR-06-04/07-01/16-01/16-05. No additional FR ID or scope count change. Actual DB proof must match selected provider; PWA and images not yet implemented.
+
+Current expanded UC, rule, KPI and per-requirement acceptance mapping: [v1.2 traceability](../specification/REQUIREMENTS_TRACEABILITY.md). Existing allocation preserved.

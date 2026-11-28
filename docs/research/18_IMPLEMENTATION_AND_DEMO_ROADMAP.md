@@ -1,11 +1,11 @@
 # Batch 18 | Implementation and graduate demonstration roadmap
 
-Date 2026-11-28. PROPOSED, all NOT_STARTED. This is a future work sequence, not authorisation or an implementation progress ledger. Use [master blueprint](18_MASTER_RECONSTRUCTION_BLUEPRINT.md), [requirements matrix](18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md), B17 G17-01–12, B15 Q15-01–26 and earlier gates. Implementation will need a new authorised live task and actual receipts, not this static roadmap. No actual code, downloads, installation or design file.
+Date 2026-11-28. Historical proposed planning baseline; live state governs actual progress. This is a future work sequence, not authorisation or an implementation progress ledger. Use [master blueprint](18_MASTER_RECONSTRUCTION_BLUEPRINT.md), [requirements matrix](18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md), B17 G17-01–12, B15 Q15-01–26 and earlier gates. Implementation will need a new authorised live task and actual receipts, not this static roadmap. No actual code, downloads, installation or design file.
 
 ## M0 | Prove before committing to stack (20–40 focused hours estimate)
 
 - Owner approves bounded proof scope and hardware/setup/acquisition rules; inventory exact OS/CPU/RAM/GPU/disk, existing IDE/SDK and network. Pin tool/runtime candidates only after approval; verify package/native security/rights. No paid account/hosting.
-- Small native C# publish/React static serving, genuine seeded Identity login/CSRF, SQLite native version/FK/transaction/overlap and backup restore tests; test native OR-Tools tiny constraint fixture and regional map/routing asset feasibility. Actual target hardware and independent assertions, retain failure. Compare PostgreSQL or alternative engine if blocker, don't install duplicate stack without scope.
+- Small native C# publish/React static serving, genuine seeded Identity login/CSRF, compare actual local PostgreSQL and patched SQLite FK/transaction/overlap and backup restore tests; test native OR-Tools tiny constraint fixture and regional map/routing asset feasibility. Actual target hardware and independent assertions, retain failure. Select one production DB engine after proof; don't install duplicate stack without scope.
 - Design exploration can be planned here; produce two or three coherent visual directions using identical synthetic information and representative login/map/dispatch/roster layouts; owner review before M1 UI lock. Figma/design artifacts, packages and data assets subject to explicit approval and rights.
 - Exit: evidence G17-01/02/03/05/06/07/09 appropriate proof fixture, decisions approve/repair/fallback, documented tool/setup procedure, remaining national scope and licence gaps. Prototype approval does not approve production build. No test results presently.
 
@@ -35,7 +35,7 @@ Published native Windows launch/shutdown, offline bounded fixture with licensed 
 
 ## Delivery planning and gates
 
-B17 estimates total 260–465 focused hours before 20% contingency (312–558), not deadline or promised delivery. 20h/week hypothetical 13–23.25 weeks before contingency. Re-estimate after M0/M2; avoid feature creep. Dependency: M0 -> owner conditional stack/design approval -> M1 -> M2 -> M3 -> M4 -> M5 -> M6. Parallel design and test planning, not uncontrolled multi-service development. Scope priorities matrix, defer advanced portals/overlays before compromising invariants, core optimisation, national objective or UI quality. Milestone acceptance requires actual code/build/test/run receipts, correct source revision, known residual risks and owner acceptance. Current research-only state does not permit M0 execution. If user approves research only, keep implementation_authorised false.
+B17 estimates total 260–465 focused hours before 20% contingency (312–558), not deadline or promised delivery. 20h/week hypothetical 13–23.25 weeks before contingency. Re-estimate after M0/M2; avoid feature creep. Dependency: M0 -> owner conditional stack/design approval -> M1 -> M2 -> M3 -> M4 -> M5 -> M6. Parallel design and test planning, not uncontrolled multi-service development. Scope priorities matrix, defer advanced portals/overlays before compromising invariants, core optimisation, national objective or UI quality. Milestone acceptance requires actual code/build/test/run receipts, correct source revision, known residual risks and owner acceptance. M0 is now separately authorised, within live recorded scope. M1 requires separate explicit authority.
 
 ## Graduate interview demonstration
 

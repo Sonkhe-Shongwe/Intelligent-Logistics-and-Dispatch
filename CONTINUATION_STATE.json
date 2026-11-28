@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-DOC-AUDIT-20261128",
-    "parent_sha": "e39bbf4e1c2c57ba781f6cf192a5663d45f14895",
+    "id": "LAP-M0-DR-CORE-20261128",
+    "parent_sha": "3e3a2c66b22ce3947ac25f45149c321879667366",
     "date": "2026-11-28",
-    "scope": "Documentation audit of all tracked files; findings only; M0 target inventory blocker retained",
+    "scope": "Owner-authorised documentation remediation: current specification, 15 UC, 106 AT trace, auth and architecture reconciliation; remaining audit cleanup",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,10 @@
     "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
     "status": "BLOCKED",
     "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
-    "next_action": "Review documentation audit and authorise targeted remediation before M1; retain M0 target inventory blocker. Owner runs read-only Windows inventory or supplies equivalent specs/tool versions; review design directions. No external account or paid use; no M1.",
+    "next_action": "Continue authorised documentation remediation (historical banners, risk/source/evidence, inventory and design preservation); then target Windows inventory and M0 proof. No M1.",
     "read": [
+      "docs/specification/README.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md",
       "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
       "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
@@ -174,7 +176,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

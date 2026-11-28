@@ -1,0 +1,28 @@
+# Software requirements | current v1.2 draft
+
+Approved product directions D-002/003/005/054/069/084–086/096/101–103: own-product nationwide fictional South African distribution, graduate interview objective, genuine simple local login, controllable data, one application, desktop-first web with optional PWA, optional hosted readiness at R0 additional recurring subscription target, distinctive frontend and realistic synthetic imagery. National map/filter/clickable routes, fleet, roster and dynamic fuel are retained. No mandatory external authentication, real GPS/customer/employee data, anonymous public writes or paid services. R0 is target not guarantee. Exact company identity, scale, roles and requirements remain proposed.
+
+Scope source: [original 92 FR and 14 NFR](../research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md), [B18 allocation](../research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md). The [current trace matrix](REQUIREMENTS_TRACEABILITY.md) maintains the original IDs and tiers, 58 BASE, 13 BOUNDED, 21 DEFER; no scope approved by audit. BOUNDED means first-release portion only, original acceptance retained; not full FR completion. Deferred rows retain original acceptance but no first-release obligation. No hard integrity rule weakened. D-098 proposed scope needs owner review after M0. Original business-rule semantics and KPI formulae remain in [B13](../research/13_OPERATIONAL_BUSINESS_RULES.md), referenced per requirement. No legal compliance claims.
+
+| Module | First-release workflow | Milestone candidate |
+| --- | --- | --- |
+| M01 | Operational summaries, source/clock and drill-down | M5 |
+| M02 | National map, linked filters, route and vehicle inspector, simulated positions | M3/M4 |
+| M03 | Fictional company network, customers, windows | M1/M2 |
+| M04 | Products, lots, custody and reservations | M2/M4 |
+| M05 | Orders, shipments and fulfilment | M2 |
+| M06 | Powered assets/trailers, capacity and eligibility | M2 |
+| M07 | Fictional employees and credentials | M1/M2 |
+| M08 | Shift/leave/break coverage and conflict rejection | M2 |
+| M09 | Baseline and solver, independent validation, versioned publish | M2/M3 |
+| M10 | Journey, stop outcomes and cargo disposition | M4 |
+| M11 | Versioned fuel prices, accrual, reconciliation | M2/M4/M5 |
+| M12 | Defects, maintenance, clearance | M2/M4 |
+| M13 | Incidents and validated recovery | M4 |
+| M14 | Comparable KPI and drill-down | M5 |
+| M15 | Seeded simulation, checkpoint/replay, scoped reset | M1/M4 |
+| M16 | Login, configuration, audit, health and backup | M1/M5 |
+
+Golden path: authenticate -> inspect national operations -> order and stock -> check roster/fleet -> compare baseline and optimiser -> validate/publish -> simulate -> breakdown/recovery -> cost and KPIs -> checkpoint/replay/reset. [15 use cases](USE_CASES_AND_PERMISSIONS.md) and [test matrix](REQUIREMENTS_TRACEABILITY.md) specify acceptance. Synthetic scenario candidate: 2 factories, 9 DCs, 150 powered assets, 450 employees; exact seed and national runtime feasibility open. All requirements not yet implemented; partial sandbox evidence is not release qualification.
+
+Performance targets inherited from B03/B17 are provisional: p95 map filter <=500 ms, accepted-event visibility <=2s, small 25-order/12-vehicle usable plan <=10s; national 150 assets/100 routes 5 virtual-second samples. Actual target, test conditions, legal rules and full gate coverage review at M0/M1; do not silently replace nationwide scope by regional. 

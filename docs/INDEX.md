@@ -13,6 +13,10 @@
 | [Source register](SOURCE_REGISTER.md) | Inspected source index |
 | [Risk register](RISK_REGISTER.md) | Prospective and observed risks |
 
+## Current engineering specification
+
+- [Single specification entry](specification/README.md) (consolidated proposals; decision register governs approval).
+
 ## Research reports
 
 - [Batch 01: Logistics industry and domain research](research/01_LOGISTICS_DOMAIN_RESEARCH.md) (live state governs status).

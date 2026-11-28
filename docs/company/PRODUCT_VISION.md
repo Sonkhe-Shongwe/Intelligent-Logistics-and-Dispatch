@@ -1,6 +1,6 @@
 # LaPioché Logistique | Company and product discovery baseline
 
-28 November 2026. This is a pre-research concept, not a signed-off functional specification.
+28 November 2026. Product direction with historical company hypotheses; not a signed-off functional specification.
 
 ## Owner direction
 
@@ -27,7 +27,7 @@ Real-time behaviour can be demonstrated through explicitly labelled reproducible
 
 Complement PilotODIN with domain modelling, backend design, algorithms, optimisation, geospatial engineering, real-time state, database transactions, testing and reproducible evidence. Graduate portfolio target is aspirational, not a completed CV achievement. See [graduate portfolio roadmap](https://github.com/Sonkhe-Shongwe/sa-tech-grad-playbook./blob/main/docs/PORTFOLIO_ROADMAP_CURRENT.md).
 
-No language, stack, architecture, commercial provider, budget, release format or scope has been selected. Research precedes implementation.
+Desktop-first web and optional PWA direction approved (D-101); exact language, stack, architecture, provider and detailed scope remain candidates. R0 target D-102; M0 authorised, M1 not authorised. [Current specification](../specification/README.md).
 
 ## Delivery and visual population amendment
 D-101–103: desktop-first web with optional PWA, R0 additional subscription target and realistic unique synthetic employee/vehicle imagery. No exact asset count, DB/host or generation method approved; [B18 addendum](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md).
