@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "LAP-RESEARCH-01-REVIEW-20261128",
-    "parent_sha": "79a9fb96798956308255a9cc06f5563ed1465b2f",
+    "parent_sha": "bf6683f2bcb7dc460955d88af4261e6b290257b2",
     "date": "2026-11-28",
-    "scope": "Batch 01 domain evidence package for owner review; no implementation or decisions promoted",
+    "scope": "Batch 01 domain evidence package for owner review; registry formatting and status-pointer consistency corrected; no implementation or decisions promoted",
     "state": "RECONCILED"
   },
   "phase": {

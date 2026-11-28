@@ -1,6 +1,6 @@
 # Master research programme
 
-Proposed sequence as of 28 November 2026. Owner requested comprehensive research in batches; exact sequence and individual technical decisions are not yet approved. No batch started or completed.
+Proposed sequence as of 28 November 2026. Owner requested comprehensive research in batches; exact sequence and individual technical decisions are not yet approved. See [live state](../../CONTINUATION_STATE.json) for actual research progress; this plan does not own batch status.
 
 | Batch | Topic | Main deliverable |
 | --- | --- | --- |

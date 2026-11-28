@@ -7,7 +7,6 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-001 | [Graduate portfolio roadmap](https://github.com/Sonkhe-Shongwe/sa-tech-grad-playbook./blob/main/docs/PORTFOLIO_ROADMAP_CURRENT.md) | 2026-11-28 | Selected software portfolio concept and desired evidence; planning, not technical validation |
 | S-002 | [PilotODIN agent entry](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7489365b3f6488792c09989eec04c9fcd8f42c14/AGENTS.md) | 2026-11-28 | Continuation pattern, not logistics architecture |
 | S-003 | [PilotODIN v2 recovery protocol](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7489365b3f6488792c09989eec04c9fcd8f42c14/docs/continuation/PROTOCOL.md) | 2026-11-28 | State ownership, scoped reads, recovery and checkpoint design; product-specific safeguards not automatically transferred |
-
 | S-004 | [CCBA South Africa market profile](https://www.ccbagroup.com/where-we-operate/south-africa/) | 2026-11-28 | Corporate self-report; 11 plants, six provinces, partner distribution; outlet/partner counts not reconciled across pages. |
 | S-005 | [CCBSA company and operating footprint](https://www.ccbsaco.com/who-we-are/) | 2026-11-28 | Corporate self-report; multiple regions and plants; older FAQ outlet count differs from market profile; not a fleet census. |
 | S-006 | [BevCo official company profile](https://thebeveragecompany.co.za/) | 2026-11-28 | Corporate self-report of local/international beverage manufacturing and distribution; no throughput or fleet data. |

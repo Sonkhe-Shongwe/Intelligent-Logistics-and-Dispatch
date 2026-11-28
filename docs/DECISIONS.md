@@ -13,7 +13,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-007 | 2026-11-28 | PROPOSED | 18 batches in six phases, research gate before implementation | [Research plan](research/MASTER_RESEARCH_PLAN.md); exact plan and advancement remain subject to owner direction |
 | D-008 | 2026-11-28 | OPEN | Application form, tech stack, provider, hosting, real vs simulated operational integrations, budget and release scope | Research required |
 | D-009 | 2026-11-28 | PROPOSED | Lean continuation v2 adaptation: single state, scoped reads, Git checkpoints, recovery | Owner requested PilotODIN style; details adapted by assistant, reviewable |
-
 | D-010 | 2026-11-28 | PROPOSED | Hybrid own-fleet beverage distribution with configurable national scale and smaller fixtures | [Batch 01](research/01_LOGISTICS_DOMAIN_RESEARCH.md), owner review pending |
 | D-011 | 2026-11-28 | PROPOSED | TMS control tower with fleet, logistics roster, minimal stock/traceability and costs; defer full ERP/WMS/HR | Batch 01, owner review pending |
 | D-012 | 2026-11-28 | PROPOSED | Batch/expiry, partial deliveries, return logistics, trailer and driver handover concepts; depth pending | Batch 01, owner review pending |
