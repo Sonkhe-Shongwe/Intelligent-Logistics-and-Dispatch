@@ -87,3 +87,6 @@ Further research results, specifications, architecture decisions, design and val
 - [Pinned disposable React manifest](../proofs/m0/react_fixture/package.json) and [lockfile probe](../proofs/m0/react_lockfile_probe.py) (resolution/audit only; pending target result).
 
 - [P0-A exact lockfile receipt](engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json), [scoped review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md), [frozen lockfile](../proofs/m0/react_fixture/package-lock.json) and [React web proof](../proofs/m0/react_web_probe.py) (prepared, not run).
+
+- [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md).
+- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (proposed, owner package review pending).

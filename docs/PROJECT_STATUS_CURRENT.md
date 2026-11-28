@@ -6,7 +6,7 @@
 
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
-| P0 | M0 feasibility/design | 4/20 (20%) | ACTIVE, M0 authorised |
+| P0 | M0 feasibility/design | 5/20 (25%) | ACTIVE, M0 authorised |
 | P1 | M1 application foundation | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
@@ -26,7 +26,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.02 | Actual Windows local checkout matches verified remote revision; clean index structural validation passes | PASS | [Checkout receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md): 59 files, 488 links, 106 requirements | 5 |
 | P0.03 | Actual Windows fast-forward sync of new checkpoint and structural revalidation; no forced changes | PASS | [Owner sync receipt](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md): 62 files, 508 links, 106 requirements, exact 9a4e1b2 | 5 |
 | P0.04 | Exact .NET SDK/runtime architecture and usable Node/npm toolchain verified on target | PASS | [Post-install diagnostic](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md): SDK 10.0.404, ASP.NET 10.0.15, win-x64, Node 24.22.0, npm 11.19.1 | 5 |
-| P0.05 | Approved native setup; disposable C#/React clean build and same-origin published startup | PARTIAL | [Stage 1 receipt](engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json): 11/11 PASS; [React stage 2](engineering/m0/P0_A_REACT_PROOF_PLAN.md) browser/exit screenshot received; full receipt pending | 0 |
+| P0.05 | Approved native setup; disposable C#/React clean build and same-origin published startup | PASS | [Stage 1 receipt](engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json): 11/11 PASS; [Stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json): 19/19 PASS, exact frozen graph, owner local revision reconciled | 5 |
 | P0.06 | Actual candidate PostgreSQL scoped constraints, transactions, concurrent stock/interval, idempotency and isolated restore | NOT_RUN | G17-03/04, G18-02 | 0 |
 | P0.07 | Actual patched SQLite candidate through intended provider, same constraint/race/restore fixture | PARTIAL | [Six Python sandbox checks](engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md) not actual target EF/provider proof | 0 |
 | P0.08 | Comparable target provider measurements and decision-ready one-engine comparison, limitations and fallback | NOT_RUN | G18-02; P0.06/07 dependencies | 0 |
@@ -42,7 +42,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.18 | R0 hosted feasibility disposition: current free terms/quotas and measured bounded profile if authorised, or explicitly approved local-only defer with evidence of constraint | OPEN | G17-10/11, G18-03; Neon allowance unresolved; no host provisioned | 0 |
 | P0.19 | Local proof launch/restart/offline after prerequisites prepared; recovery and no external mandatory identity; PWA scope/degraded behaviour documented | NOT_RUN | G17-01, G18-01 applicable proof; hosted PWA not implied | 0 |
 | P0.20 | Final decision-ready proof packet: exact receipts, outstanding risks, selected candidate recommendation, scope/role/design/asset and M1 acceptance plan | OPEN | Requires preceding evidence; owner signoff remains separate | 0 |
-| **Total** | **4/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **20/100** |
+| **Total** | **5/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **25/100** |
 
 ## P0 package progress
 
@@ -50,17 +50,17 @@ These are projections of the same acceptance rows, not additional credits or sou
 
 | Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 4/5 | ACTIVE | Framework-only proof passed; React browser/exit screenshot received; full receipt pending |
-| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | PARTIAL | SQLite sandbox only |
+| P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner package review pending |
+| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | PARTIAL | SQLite sandbox only; [next proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md), owner review pending |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
 
-Historical M0 work-package inventory: 1/9 complete (M0.1), M0.2 active, M0.3 and M0.6 partial, remaining not complete. This is a work-package count (11.1%), not acceptance (20%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
+Historical M0 work-package inventory: 2/9 complete (M0.1 and M0.2), M0.3 and M0.6 partial, remaining not complete. This is a work-package count (22.2%), not acceptance (25%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
 
 ## Current work
 
-P0-A / M0.2: owner post-installation SDK/runtime diagnostic verified. P0 acceptance 15% -> 20% (+5 points), P0-A 60% -> 80%. P0.05 stage 1 actual Windows framework-only build/publish/HTTP passed (11/11, exact CRLF source hash); React stage 2 remains required; owner authorised bounded acquisition/proof, metadata access blocked in sandbox; corrected owner metadata probe passed 6/6; direct pins and exact graph frozen; npm audit zero reported vulnerabilities, MPL-2.0 flags reviewed for local proof only; owner screenshot shows React browser PASS and outer exit 0; complete existing build/installation receipt and executed revision pending. [Frozen graph review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md). [Metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md). Provider comparison and dependent runtime checks remain unexecuted. This checkpoint 20% -> 20%, P0-A 80% -> 80%; no new points. SDK first-run development certificate side effect recorded; no trust/removal authorised. Current target 7.8 GiB usable RAM with 1.07 GiB available at inventory; memory risk, not sustained benchmark. R0 additional spend reported. Owner-installed SDK is recorded; no further installation, remote account, generation or deployment implied. [Live task](../CONTINUATION_STATE.json) is authoritative for the next action. 
+P0-A / M0.2 engineering acceptance complete: owner stage 1 11/11 and stage 2 19/19 passed, source and exact lock reconciled, 24 Windows packages match, actual browser and published API confirmed. [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md). P0 20% -> 25% (+5 points), P0-A 80% -> 100%. Owner package review pending; next P0-B [proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md). No full G17/G18 pass, provider selection, global install or M1 authority. Memory snapshots show 0.606 GiB minimum recorded available, not peak workload. R0 additional spend reported. [Live task](../CONTINUATION_STATE.json) governs next action.
 
 ## Required reporting at every substantive checkpoint
 
