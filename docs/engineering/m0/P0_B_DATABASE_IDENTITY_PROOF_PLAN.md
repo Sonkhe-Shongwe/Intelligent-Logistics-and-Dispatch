@@ -30,3 +30,7 @@ Current handoff: [migration audit and receipt recovery](../../continuation/MIGRA
 ## Selected dependency graphs reconciled
 
 [Combined restore and static recovery reconciliation](P0_B_PROVIDER_RESTORE_RECONCILIATION.md): both restores passed, PostgreSQL 7/7 and SQLite 13/13 static evidence. B1 licence and build-asset review pending, proposed B2/SQLite proof authority pending. No local runtime proof or PostgreSQL native acquisition. Do not rerun prior probes.
+
+## Approved SQLite feasibility handoff
+
+Owner accepted remaining selected dependency licence terms and approved bounded R0 SQLite P0.07 proof, including locked acquisition, build-asset review and security validation. See [staged proof](P0_B_SQLITE_RUNTIME_PROOF.md). B2 shared fixture contract frozen; no provider selection or runtime evidence yet. PostgreSQL native acquisition and Identity execution remain outside this approval.

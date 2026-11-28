@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-SELECTED-GRAPH-STATIC-COMPLETE-20261128",
-    "parent_sha": "7c4479c6492358d40c6b7971bd731b189e90e84c",
-    "date": "2026-11-28",
-    "scope": "Reconcile successful SQLite static recovery, all selected graphs inspected; licence disposition and next proof authority pending; no acceptance delta",
+    "id": "LAP-P0-B-SQLITE-P07-STAGE-A-20261129",
+    "parent_sha": "165a5bf5648e3f9e3154b9054a5e712c45917777",
+    "date": "2026-11-29",
+    "scope": "Record owner licence and SQLite feasibility approval; freeze fixture contract and prepare verified local feed/build asset review stage; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 both restores and all selected static inspection slices reconciled (PostgreSQL 7/7, SQLite 13/13, 15 unique); licence disposition and build-asset review remain; runtime not authorised.",
-    "next_action": "Obtain explicit owner disposition of remaining selected package terms and bounded R0 B2/SQLite P0.07 proof authority as proposed in combined reconciliation (locked replay, audit and build asset review before build, normal non-elevated execution, disposable synthetic fixture only). On approval prepare exact proof source/commands; separately verify PostgreSQL native archive metadata before requesting acquisition authority. No repeat of completed restore/static operations, no production, hosting or M1.",
+    "scope": "P0-B B1 licence disposition accepted; B2 fixture contract frozen; approved P0.07 staged proof, stage A verified local feed/build asset review prepared, owner run requested; no build/runtime yet.",
+    "next_action": "Owner syncs clean main, runs sqlite_runtime_stage_a.py self-test and static stage A once, returns original LaPioche-Sqlite-P07-StageA JSON, synced HEAD and outer exit; retain successful staging folder. Review actual build asset text, prepare locked replay/audit and C# fixture proof before build/runtime. No repeat of completed restore/static recovery. Prior elevated exception only static/restore-only, runtime normal non-elevated or separate decision. No PostgreSQL acquisition, Identity execution, production, hosting or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
+      "proofs/m0/sqlite_runtime_stage_a.py",
       "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
       "proofs/m0/sqlite_restore_observed_lock.json",
       "proofs/m0/database_sqlite_recovery_probe.py",
@@ -191,7 +193,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }
