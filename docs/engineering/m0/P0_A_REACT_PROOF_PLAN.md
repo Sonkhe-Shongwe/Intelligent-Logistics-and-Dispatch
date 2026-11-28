@@ -18,3 +18,7 @@ Read-only official public registry metadata review first: exact current compatib
 ## Next dependency
 
 Owner approval for the bounded zero-cost temporary React/TypeScript/Vite proof acquisition and execution only, followed by pinned dependency review and exact proof script preparation. No install performed by assistant. 
+
+## Owner authorisation and metadata access checkpoint
+
+Owner explicitly authorised bounded zero-cost acquisition and P0.05 stage 2 proof, review/pin first; no global installation, production implementation or paid services. Prior authorisation dependency resolved. Sandbox registry DNS unavailable; exact package metadata not fully accessible via public web. See [dependency review and metadata handoff](P0_A_REACT_METADATA_REVIEW.md). Owner-local metadata-only probe is the next step; no install or package execution until reviewed exact versions/lockfile. Stage 1 not repeated.

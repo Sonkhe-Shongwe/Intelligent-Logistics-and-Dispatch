@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-NATIVE-STAGE1-20261128",
-    "parent_sha": "b7a3a7ba198e47fb904ef025421369b1477453f5",
+    "id": "LAP-P0-A-REACT-METADATA-20261128",
+    "parent_sha": "672d40830cda50cef4e933c74432cea676c9dca3",
     "date": "2026-11-28",
-    "scope": "Owner stage 1 native web proof received, source reconciled, 11/11 scoped PASS; stage 2 acquisition proposal, no score change",
+    "scope": "Record explicit stage 2 authorisation, preliminary public review, sandbox DNS limitation and metadata-only owner handoff; no install or acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 1 accepted at framework-only scope. Stage 2 disposable React/TS/Vite build and published same-origin actual browser/API proof requires separate bounded dependency acquisition approval. No M1.",
-    "next_action": "Owner authorises bounded zero-cost temporary React/TypeScript/Vite proof acquisition and execution; then review exact compatible package metadata/lockfile, security/rights and prepare pinned proof. Do not rerun stage 1 or modify trust store. No global installs, production changes, hosted accounts, database installation or spending.",
+    "scope": "P0.05 stage 2 bounded acquisition and proof authorised; stage 1 accepted. Exact metadata and graph review before installing or executing packages. Sandbox registry DNS unavailable.",
+    "next_action": "Owner syncs clean checkout and runs metadata-only react_metadata_probe.py, returns synced HEAD, JSON and exit. Review exact registry metadata and pin direct dependencies; generate/review lockfile and security/licence graph before any package installation or code execution. No repeat stage 1, no global install, production implementation or paid services.",
     "read": [
+      "docs/engineering/m0/P0_A_REACT_METADATA_REVIEW.md",
+      "proofs/m0/react_metadata_probe.py",
       "docs/engineering/m0/P0_A_REACT_PROOF_PLAN.md",
       "docs/engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json",
       "docs/engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md",
@@ -177,7 +179,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }
