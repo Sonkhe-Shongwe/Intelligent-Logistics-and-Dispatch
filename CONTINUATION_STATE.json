@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-REACT-LOCK-REVIEW-20261128",
-    "parent_sha": "ebd4b8dd183e09c9692c879d5a3a9ca2dee1907e",
+    "id": "LAP-P0-A-REACT-BROWSER-OBSERVED-20261128",
+    "parent_sha": "5ab54372b631ad532481550926fe2be84a86d4dc",
     "date": "2026-11-28",
-    "scope": "Preserve exact owner lock/audit receipt, frozen lockfile, bounded MPL review and prepare locked React browser proof; no acceptance delta",
+    "scope": "Record owner screenshot evidence of successful stage 2 browser/cleanup and exit; full receipt and exact executed revision pending, no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 2 authorised; exact lockfile and advisory review received; MPL flags resolved for private disposable proof only. Await owner execution of reviewed frozen React/ASP.NET browser probe.",
-    "next_action": "Owner syncs clean checkout and runs react_web_probe.py once; existing browser opens synthetic loopback fixture, leave open until terminal completes; return complete JSON/exit and screenshot if available. Reconcile build, browser and cleanup evidence before P0.05 credit. No repeat lock/metadata/stage 1, no global install, product implementation or paid services.",
+    "scope": "P0.05 stage 2 owner screenshots report successful browser integration, cleanup and exit 0; full existing JSON receipt and exact executed revision still required before acceptance.",
+    "next_action": "Owner submits existing react_web_probe.py JSON receipt (clipboard or saved LaPioche-React-*.json temporary file) and local Git HEAD before further sync. Do not rerun. Reconcile source hash, exact frozen inputs, all required build/API/browser/cleanup checks and exit before awarding P0.05. No new install or phase advancement.",
     "read": [
       "docs/engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md",
       "docs/engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json",
