@@ -6,8 +6,10 @@ A planned internal logistics and distribution platform for a fictional South Afr
 
 [Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
 
-No working application, live fleet, benchmark, deployment or completed research batch is claimed. The fictional operation must be clearly labelled wherever demonstrated.
+No working application, live fleet, benchmark or deployment is claimed. Research packages are documented and their review status is tracked in live state. The fictional operation must be clearly labelled wherever demonstrated.
 
-Working display branding: LaPioché Logistique, subject to final accent/descriptor review under D-054. No mandatory login (D-053).
+Working display branding: LaPioché Logistique, subject to final accent/descriptor review under D-054. Simple genuine local username/password with fictional accounts, no mandatory external authentication or registration (D-085 supersedes D-053). Local-first controlled database and optional hosted readiness (D-086).
 
-Visual direction: professional and spacious; no mandatory dark theme (D-069). Exact light/dark palette and branding remain reviewable.
+Visual direction: professional and spacious; no mandatory dark theme (D-069). Distinctive workflow-specific frontend, appropriate mature libraries encouraged (D-096). Exact palette, branding, packages and stack remain reviewable.
+
+[Master reconstruction blueprint](docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md) | [Requirements and acceptance matrix](docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Implementation and demo roadmap](docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md). Proposed research baseline; implementation requires explicit authority.

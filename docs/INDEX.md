@@ -42,4 +42,8 @@
 - [Batch 17: Technical, financial and delivery feasibility](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md) (live state governs review).
 - [Batch 17: Feasibility proof catalogue](research/17_FEASIBILITY_PROOF_CATALOGUE.md) (all NOT_RUN).
 
+- [Batch 18: Master reconstruction blueprint](research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md) (proposed baseline; live state governs review).
+- [Batch 18: Requirements and acceptance matrix](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) (all proposed/NOT_RUN).
+- [Batch 18: Implementation and demo roadmap](research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md) (planning only).
+
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.
