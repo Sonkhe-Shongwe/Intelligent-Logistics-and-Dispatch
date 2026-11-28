@@ -4,7 +4,7 @@
 
 ## Scope and controls
 
-[Static receipt reconciliation](P0_B_ARCHIVE_INSPECTION_REPORT.md) is complete. [Frozen pins](../../../proofs/m0/database_candidate_pins.json) and [archive inspector](../../../proofs/m0/database_archive_probe.py) are reused without changes. [Restore probe](../../../proofs/m0/database_restore_probe.py) generates two isolated disposable SDK projects, sequential PostgreSQL then SQLite, net10.0/win-x64 framework-dependent plus ASP.NET Core framework reference. Direct PackageReference versions are exact closed ranges; graph resolution may select new transitive packages only inside this proof. Each profile receives fresh isolated package, HTTP, plugin, scratch and CLI/user-home directories; explicit NuGet config clears package/fallback/audit sources and permits official NuGet.org only. Signature validation required with the three documented NuGet repository SHA256 fingerprints (including the observed direct receipt certificate); no untrusted-root allowance or global trust/config modification. No owner credentials passed intentionally; subprocess uses a small Windows environment allowlist. Package source mapping explicit. NuGetAudit all, low and higher, warnings as errors, no ignore failed sources. No separate restore after package import, no build, run, test, publish or database commands. Fresh projects outside repository and directory/project extension imports disabled. The installed SDK/MSBuild still runs and extracts packages; this is not a hardened OS sandbox or zero code execution of tooling. No unreviewed package build target deliberately invoked. No elevated terminal.
+[Static receipt reconciliation](P0_B_ARCHIVE_INSPECTION_REPORT.md) is complete. [Frozen pins](../../../proofs/m0/database_candidate_pins.json) and [archive inspector](../../../proofs/m0/database_archive_probe.py) are reused without changes. [Restore probe](../../../proofs/m0/database_restore_probe.py) generates two isolated disposable SDK projects, sequential PostgreSQL then SQLite, net10.0/win-x64 framework-dependent plus ASP.NET Core framework reference. Direct PackageReference versions are exact closed ranges; graph resolution may select new transitive packages only inside this proof. Each profile receives fresh isolated package, HTTP, plugin, scratch and CLI/user-home directories; explicit NuGet config clears package/fallback/audit sources and permits official NuGet.org only. Signature validation required with the three documented NuGet repository SHA256 fingerprints (including the observed direct receipt certificate); no untrusted-root allowance or global trust/config modification. No owner credentials passed intentionally; subprocess uses a small Windows environment allowlist. Package source mapping explicit. NuGetAudit all, low and higher, warnings as errors, no ignore failed sources. No separate restore after package import, no build, run, test, publish or database commands. Fresh projects outside repository and directory/project extension imports disabled. The installed SDK/MSBuild still runs and extracts packages; this is not a hardened OS sandbox or zero code execution of tooling. No unreviewed package build target deliberately invoked. Standard non-elevated terminal preferred; see subsequent owner-approved privilege exception below.
 
 Restore creates packages.lock.json and project.assets.json. Receipt includes full lock data, target package identities, raw archive and lock/cache hashes, source, per-package verifier output, nuspec licence/acceptance/notice/native/build-asset inventory using the existing bounded static inspector. Direct raw hashes must match frozen catalog pins; content hashes remain separately recorded. Strict graph/asset/cache equality and win-x64 target, exact direct graph; mismatch is a hold not automatic repair. Any warning/error, signature/source/hash issue, timeout or unexpected layout stops with partial evidence. No assertion of vulnerability absence beyond returned audit result, no licence acceptance of new transitive terms, no build or native runtime test. No package binaries are published. Review actual graph and build assets before later execution. Lockfiles are initial resolution, not yet locked-mode replay.
 
@@ -14,7 +14,7 @@ Official references reviewed 28 November 2026: [dotnet restore](https://learn.mi
 
 ## Owner-local execution
 
-The reviewed probe is prepared at this checkpoint; run once only after clean sync and source self-test, normal non-admin PowerShell in existing clone. Source self-test checks XML configuration and exact profiles offline, not runtime restore or full security. No restore was executed by assistant. On interruption recover existing receipt before sync/retry; if unsure list matching TEMP files first. Preserve original JSON and terminal output, inspect for private paths or credentials before sharing. Expected successful restore-only result REVIEW_REQUIRED / outer exit 0, two profiles REVIEW_REQUIRED with cleanup true. It earns zero P0 acceptance points. Any other outcome stop and return existing partial output; no retry.
+The reviewed probe is prepared at this checkpoint; run once only after clean sync and source self-test, PowerShell in existing clone (see subsequent owner-approved privilege exception). Source self-test checks XML configuration and exact profiles offline, not runtime restore or full security. No restore was executed by assistant. On interruption recover existing receipt before sync/retry; if unsure list matching TEMP files first. Preserve original JSON and terminal output, inspect for private paths or credentials before sharing. Expected successful restore-only result REVIEW_REQUIRED / outer exit 0, two profiles REVIEW_REQUIRED with cleanup true. It earns zero P0 acceptance points. Any other outcome stop and return existing partial output; no retry.
 
 ```powershell
 py -3 scripts/repo_flow.py sync
@@ -61,3 +61,27 @@ if (-not $isAdmin) {
 ```
 
 No repeat of completed metadata or direct archive probe. Return full new JSON and terminal evidence; no automatic retry for new failure. Restore source and input blobs unchanged. P0 25%, P0-B 0%, R0 additional spend target.
+
+## Current handoff: approved privilege warning exception, 28 November 2026
+
+Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner screenshots show elevated status persists when opening PowerShell normally; subsequent pre-check stopped before sync or probe execution. Prior failed receipt and recovery instructions above are historical and retained. The previous administrator restriction is superseded only for this bounded restore-only probe. No UAC, trust-store, execution-policy or machine settings changes approved. Windows platform remains mandatory. Script records administrator boolean and warning in receipt and prints warning to stderr; it does not request elevation. Running restore under elevation increases the potential impact of compromised tooling or dependencies; owner accepts this narrow operational adjustment, not a general privilege exception for later runtime proofs. All other source lines, direct pins, signer/audit restrictions, isolated caches, time/storage thresholds, failure/cleanup and no-build boundaries preserved. Source diff checked against previous source; no Windows execution or offline self-test by assistant observed. 
+
+Run once in existing repository PowerShell (previous administrator pre-check no longer applicable). Use the following current command, not the historical recovery block. New receipt GUID; preserve previous failed receipt. Stop on any new failure and return actual output. If result unknown, recover receipt before retrying.
+
+```powershell
+py -3 scripts/repo_flow.py sync
+if ($LASTEXITCODE -eq 0) {
+    git rev-parse HEAD
+    py -3 -B proofs/m0/database_restore_probe.py --self-test
+    if ($LASTEXITCODE -eq 0) {
+        $receipt = Join-Path $env:TEMP ("LaPioche-Restore-" + [guid]::NewGuid().ToString() + ".json")
+        py -3 -B proofs/m0/database_restore_probe.py | Set-Content -Path $receipt -Encoding UTF8
+        $code = $LASTEXITCODE
+        Write-Host "Exit code: $code"
+        Write-Host "Receipt: $receipt"
+        Set-Clipboard -Value $receipt
+    }
+}
+```
+
+Expected REVIEW_REQUIRED, outer exit 0, two profiles REVIEW_REQUIRED and temporary cleanup true; administrator warning by itself is not a failure. No provider restore has yet been observed; no new acceptance points. P0 5/20, P0-B 0/4, R0 target. No build or native database execution.

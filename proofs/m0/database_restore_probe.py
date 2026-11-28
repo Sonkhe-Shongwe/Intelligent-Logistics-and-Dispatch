@@ -325,8 +325,13 @@ def main():
                          "observed_archive_bytes":MAX_ARCHIVES,"packages_per_profile":MAX_PACKAGES,
                          "hard_network_byte_cap":False}}
     try:
-        if sys.platform != "win32" or ctypes.windll.shell32.IsUserAnAdmin():
-            raise RuntimeError("Use normal non-administrator Windows PowerShell")
+        if sys.platform != "win32":
+            raise RuntimeError("Windows required")
+        receipt["administrator"] = bool(ctypes.windll.shell32.IsUserAnAdmin())
+        receipt["privilege_warning"] = None
+        if receipt["administrator"]:
+            receipt["privilege_warning"] = "Owner-approved elevated restore-only run; elevated privileges increase potential impact. No elevation requested or security controls disabled."
+            print("WARNING: " + receipt["privilege_warning"], file=sys.stderr, flush=True)
         receipt["self_test"] = self_test()
         pins = validated_pins()
         dotnet = shutil.which("dotnet.exe")

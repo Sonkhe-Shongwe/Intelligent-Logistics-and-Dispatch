@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-RESTORE-ADMIN-GUARD-20261128",
-    "parent_sha": "65a533c855d6582081996218d5341aafb593b832",
+    "id": "LAP-P0-B-RESTORE-PRIVILEGE-WARNING-20261128",
+    "parent_sha": "5cb3f1305a19d10ee1d6c2e23b7ff01c1bacf257",
     "date": "2026-11-28",
-    "scope": "Reconcile failed owner restore precondition before any provider acquisition; retain receipt; reissue unchanged proof with explicit non-elevated preflight; no acceptance or authority delta",
+    "scope": "Owner-approved privilege warning exception for restore-only probe; historical precondition failure preserved; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 restore-only attempt failed at non-administrator guard before any provider restore; original source and pins hashes reconciled; retry only from normal non-elevated terminal.",
-    "next_action": "Owner opens standard Windows PowerShell, checks WindowsPrincipal administrator role false, then follows restore-only plan recovery command once. Sync clean main, report exact HEAD/self-test/outer exit and attach new original LaPioche-Restore-*.json. Prior attempt reconciled, profiles empty, no acquisition. No blind retries, no build/runtime, PostgreSQL engine acquisition/installation, hosting or M1. If new attempt outcome unknown recover receipt first.",
+    "scope": "P0-B B1 restore-only proof prepared with owner-approved recorded privilege warning; Windows still required, all other controls unchanged. Previous guard failure reconciled; no provider restore attempted.",
+    "next_action": "Owner syncs clean main, runs updated database_restore_probe.py offline self-test and restore-only proof once in existing Windows PowerShell; attaches new original LaPioche-Restore-*.json, exact synced HEAD, self-test and outer exit. Elevated status is recorded with warning under narrow approval. If already run recover receipt before retry; no blind retries, no build/runtime, PostgreSQL engine acquisition/installation, hosting or M1.",
     "read": [
       "docs/engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json",
       "docs/engineering/m0/P0_B_RESTORE_ONLY_PLAN.md",
@@ -186,7 +186,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }
