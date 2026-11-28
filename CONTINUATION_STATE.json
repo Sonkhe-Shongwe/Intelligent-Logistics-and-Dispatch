@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-10-D053-SCOPE-20261128",
-    "parent_sha": "c45ee66eecdaad395373f98d9233303754b925f1",
+    "id": "LAP-RESEARCH-11-REVIEW-20261128",
+    "parent_sha": "71b5b0f2da1521f648d346140b5c447a0a699928",
     "date": "2026-11-28",
-    "scope": "Recorded owner D-053 no mandatory authentication in initial release; revised requirements, product vision, model caveats and risk; Batch 10 remains REVIEW",
+    "scope": "Batch 11 interface and communication research, D-054 brand direction, D-053 no-login boundary; Batch 10 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 9,
+    "closed": 10,
     "batches": [
       {
         "id": "01",
@@ -77,13 +77,15 @@
       },
       {
         "id": "10",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
-        "model": "docs/research/10_LOGICAL_DATA_MODEL.md"
+        "model": "docs/research/10_LOGICAL_DATA_MODEL.md",
+        "acceptance": "Owner 'okay next' after Batch 10 review and D-053 amendment; bounded package accepted for progression only, not schema approval."
       },
       {
         "id": "11",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md"
       },
       {
         "id": "12",
@@ -116,17 +118,15 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-10-OWNER-REVIEW",
+    "id": "RESEARCH-11-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review Batch 10 design and D-053 no-login scope amendment; preserve workspace isolation and operational audit",
-    "next_action": "On owner direction close bounded Batch 10 research and begin Batch 11 APIs, background operations and real-time communication under D-053 no-login initial local scope. No public writable deployment, authentication implementation, schema or stack approved.",
+    "scope": "Review API, jobs, live protocol and no-login local scope; brand direction D-054",
+    "next_action": "On owner direction close bounded Batch 11 research and begin Batch 12 South African external data; no provider, implementation or public deployment implicitly approved.",
     "read": [
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
+      "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
       "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
       "docs/research/10_LOGICAL_DATA_MODEL.md",
-      "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
-      "docs/research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md",
-      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -135,8 +135,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 11 interface and communication contracts when authorised",
-      "Batch 12 South African data integrations"
+      "Batch 12 South African external data when authorised",
+      "Batch 13 operational rules"
     ]
   },
   "operation": {
@@ -144,7 +144,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner explicitly rejects login/authentication setup in initial release (D-053); document scope only. Batch 10 remains REVIEW; Batch 11 not authorised yet.",
+    "approved": "Owner 'okay next' authorises Batch 11 research and progression from Batch 10; D-053 no mandatory login and D-054 brand direction apply. No implementation, deployment, accounts or data acquisition approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

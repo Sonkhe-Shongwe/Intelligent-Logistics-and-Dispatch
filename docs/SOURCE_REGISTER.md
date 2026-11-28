@@ -200,6 +200,20 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-194 | [PostGIS ST_IsValid](https://postgis.net/docs/ST_IsValid.html) | 2026-11-28 | 2D geometry validity, not geographic or road safety validation. |
 | S-195 | [EF Core concurrency](https://learn.microsoft.com/en-us/ef/core/saving/concurrency) | 2026-11-28 | Optimistic concurrency token and conflict handling; token does not alone prevent cross-row conflicts. |
 | S-196 | [EF Core applying migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) | 2026-11-28 | Reviewed scripts/bundles and migration cautions; actual PostgreSQL-specific migration tests pending. |
+| S-197 | [HTTP semantics RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) | 2026-11-28 | HTTP methods, status, strong If-Match and conditional updates; no implemented API. |
+| S-198 | [Problem Details RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) | 2026-11-28 | Machine-readable errors and problem+json; do not leak internal details. |
+| S-199 | [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) | 2026-11-28 | Inspected versioned spec, not claimed latest; actual generator/client compatibility pending. |
+| S-200 | [SignalR JavaScript client](https://learn.microsoft.com/en-us/aspnet/core/signalr/javascript-client?view=aspnetcore-10.0) | 2026-11-28 | Explicit automatic reconnect configuration, initial connection failure separately handled. |
+| S-201 | [SignalR configuration](https://learn.microsoft.com/en-us/aspnet/core/signalr/configuration?view=aspnetcore-10.0) | 2026-11-28 | Bounded buffers, opt-in stateful reconnect; temporary replay, not durable history. |
+| S-202 | [SignalR groups](https://learn.microsoft.com/en-us/aspnet/core/signalr/groups?view=aspnetcore-10.0) | 2026-11-28 | Group membership not preserved on ordinary reconnect, in-memory; routing not security. |
+| S-203 | [MDN server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) | 2026-11-28 | One-way stream, event ID/retry; server must implement replay. |
+| S-204 | [MDN WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) | 2026-11-28 | Bidirectional interface, conventional browser API lacks automatic backpressure. |
+| S-205 | [ASP.NET Core health checks](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks?view=aspnetcore-10.0) | 2026-11-28 | Liveness/readiness distinction; checks and thresholds untested. |
+| S-206 | [ASP.NET Core CORS](https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0) | 2026-11-28 | CORS relaxes same-origin restrictions, not authentication. |
+| S-207 | [Kestrel endpoints](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-10.0) | 2026-11-28 | Loopback binding configuration; container/network exposure proof still needed. |
+| S-208 | [SignalR security](https://learn.microsoft.com/en-us/aspnet/core/signalr/security?view=aspnetcore-10.0) | 2026-11-28 | WebSocket origin restrictions separate from CORS; diagnostics/limits; no auth requirement adopted. |
+| S-209 | [Asynchronous request-reply pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) | 2026-11-28 | 202, Location and Retry-After pattern; no Azure dependency. |
+| S-210 | [ASP.NET Core rate limiting](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit?view=aspnetcore-10.0) | 2026-11-28 | Concurrency and rate limit middleware; first URL failed, corrected path retrieved; limits not measured. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -220,3 +234,5 @@ Batch 08 evidence: [architecture report](research/08_APPLICATION_ARCHITECTURE_AN
 Batch 09 evidence: [technology stack report](research/09_OPTIMAL_TECHNOLOGY_STACK.md). 38 opened references; compatibility and career-source limitations explicitly documented. No acquisition or execution.
 
 Batch 10 evidence: [database research](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) and [logical model](research/10_LOGICAL_DATA_MODEL.md). 20 new opened references, prior spatial reference revisited; no database or DDL executed.
+
+Batch 11 evidence: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). 14 opened new references; no execution or installation.

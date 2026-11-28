@@ -85,6 +85,12 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-79 | RLS owner bypass or pooled context leakage creates false security | Critical | 10,11,16 |
 | R-80 | Schema breadth and index overhead exceed solo/hardware feasibility | High | 10,17,18 |
 | R-81 | No-login local profile unintentionally exposed as publicly writable or simulated role switch mistaken for access control | Critical | 11,14,16,17 |
+| R-82 | Snapshot/stream race, stale cursor or filtered sequence misinterpretation | High | 11,14,15 |
+| R-83 | Retry duplicates business effects or stale worker overwrites valid result | Critical | 11,13,15 |
+| R-84 | Unbounded client/worker buffers or reconnect storm | High | 11,14,17 |
+| R-85 | Cross-origin or externally exposed mutation in no-login local profile | Critical | 11,16,17 |
+| R-86 | DTO/event version or numeric precision incompatibility | High | 11,15 |
+| R-87 | Misleading success/readiness or secret leakage in diagnostics | High | 11,15,16 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -109,3 +115,5 @@ Batch 09 mitigations and proof gates: [technology stack report](research/09_OPTI
 Batch 10 mitigations and gates: [database report](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md). Proposed data/domain, QA and security roles; likelihood/residual risk unmeasured, all open.
 
 D-053 mitigation: initial local-only loopback profile, synthetic data and explicit actor attribution, enforce workspace scoping and protect secrets. No public writable deployment without separate authorisation and security assessment; read-only hosted demo is a potential later option, not approved. Risk open, not an observed defect.
+
+Batch 11 mitigations and gates: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). All prospective, open, unmeasured.

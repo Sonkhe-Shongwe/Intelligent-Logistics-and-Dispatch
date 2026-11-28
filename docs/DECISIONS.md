@@ -4,7 +4,7 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | ID | Date | Status | Decision / direction | Basis |
 | --- | --- | --- | --- | --- |
-| D-001 | 2026-11-28 | APPROVED | Company name Lapioche | Owner: "Lapioche is the name" |
+| D-001 | 2026-11-28 | SUPERSEDED | Original company name Lapioche; spelling updated by D-054 | Owner: "Lapioche is the name" |
 | D-002 | 2026-11-28 | APPROVED | Internal distribution of company's own products nationwide | Owner: "its own"; earlier national dispatch description |
 | D-003 | 2026-11-28 | APPROVED | Trucks/vehicles, employee roster, dynamic fuel calculation, rich filterable live SA map and clickable routes are desired capabilities | Owner's product description; exact behaviour pending research |
 | D-004 | 2026-11-28 | APPROVED | Dark Ace of Spades theme | Owner: "a dark ace of spade theme" |
@@ -57,5 +57,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-051 | 2026-11-28 | PROPOSED | Spatial index and telemetry retention/deduplication strategy subject to proof | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
 | D-052 | 2026-11-28 | PROPOSED | Durable database jobs/events/checkpoints, scoped permissions, migrations/restore and 16 proof gates | [Batch 10](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md) |
 | D-053 | 2026-11-28 | APPROVED | No mandatory login/authentication setup in initial release; defer real user accounts and identity-based access control. Retain operational audit and workspace isolation. No unauthenticated public writable deployment authorised. | Owner instruction 2026-11-28; [product vision](company/PRODUCT_VISION.md) and [revised requirements](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) |
+| D-054 | 2026-11-28 | APPROVED | Brand direction: LaPioche with French-style final e; D-001 superseded for spelling. Working display LaPioché Logistique proposed, exact accent/descriptor reviewable; repository unchanged. | Owner correction 2026-11-28; [vision](company/PRODUCT_VISION.md) |
+| D-055 | 2026-11-28 | PROPOSED | REST/OpenAPI typed commands, versioned contracts and problem details | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
+| D-056 | 2026-11-28 | PROPOSED | SignalR-first evaluation, SSE alternative, explicit snapshot/delta replay and bounded telemetry | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
+| D-057 | 2026-11-28 | PROPOSED | Durable jobs, idempotent receipts, leases/fencing and transactional outbox; bounded retries | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
+| D-058 | 2026-11-28 | PROPOSED | No-login local loopback and same-origin safeguards, no public writable mode, 14 proof gates | [Batch 11](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

@@ -107,3 +107,8 @@ D-048 propose relational schema ownership, scope composite keys and 10-group log
 ## 14. D-053 owner scope amendment (2026-11-28)
 
 Owner explicitly rejects authentication/login setup for Lapioche initial release, citing House Price Intelligence setup friction. D-053 approves no mandatory login/authentication feature for initial local portfolio release. Local-only loopback, synthetic default operator, optional simulated departmental role selection (not access control), no public writable unauthenticated deployment are proposed safeguards. Keep workspace isolation, operational audit, data integrity, secrets protection and safe reset. Real multi-user authentication/authorisation deferred until separately authorised. Historical research remains evidence, not binding scope. Update G10-13 to test workspace and entity scoping, loopback exposure, safe reset, least-privilege database service and audit integrity in initial local mode. Identity-specific RBAC/RLS identity tests are deferred with real authentication; workspace-based RLS remains optional defence in depth, not login requirement. No test executed. See [logical model](10_LOGICAL_DATA_MODEL.md) and [decision register](../DECISIONS.md).
+
+
+## 15. Progression receipt
+
+Owner 'okay next' after Batch 10 review and D-053 amendment authorises Batch 11 only. D-048–052 remain PROPOSED; no schema approval. See [Batch 11](11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md).

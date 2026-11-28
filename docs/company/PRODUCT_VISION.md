@@ -1,10 +1,10 @@
-# Lapioche | Company and product discovery baseline
+# LaPioché Logistique | Company and product discovery baseline
 
 28 November 2026. This is a pre-research concept, not a signed-off functional specification.
 
 ## Owner direction
 
-- Company name: Lapioche.
+- Company brand direction: LaPioche with French-style final e (D-054). Owner corrected name to LaPioche and requested French-style final e. Working display proposal: LaPioché Logistique (acute accent, French descriptor); exact accent/descriptor interpreted by assistant and remain reviewable. ASCII LaPioche for code/paths; existing GitHub slug unchanged. Not a registered company or trademark clearance.
 - A specific company distributing its own products across South Africa using trucks and other vehicles.
 - Employee roster, dynamic petrol/diesel cost calculation and a rich, filterable, interactive live South African map with clickable routes.
 - Corporate theme: dark Ace of Spades. Exact logo, colours, wordmark and tagline remain open.
@@ -13,7 +13,7 @@
 
 ## Working company hypothesis (proposed)
 
-Lapioche Beverage Group (Pty) Ltd. is a fictional FMCG manufacturer/distributor of non-alcoholic beverages. Proposed products: water, soft drinks, energy drinks and juice. Proposed network: Johannesburg HQ, two factories, nine distribution centres, 150 vehicles (30 articulated, 50 medium, 50 vans, 20 utility), 450 employees. These are illustrative scale assumptions, not measured needs or binding commitments. Proposed customers include retailers, wholesalers and restaurants. Own products, not third-party freight. Confirm industry, legal naming, scale, facilities and distribution channels through discovery.
+LaPioche Beverage Group (Pty) Ltd. is a fictional FMCG manufacturer/distributor of non-alcoholic beverages. Proposed products: water, soft drinks, energy drinks and juice. Proposed network: Johannesburg HQ, two factories, nine distribution centres, 150 vehicles (30 articulated, 50 medium, 50 vans, 20 utility), 450 employees. These are illustrative scale assumptions, not measured needs or binding commitments. Proposed customers include retailers, wholesalers and restaurants. Own products, not third-party freight. Confirm industry, legal naming, scale, facilities and distribution channels through discovery.
 
 ## Working product hypothesis (proposed)
 

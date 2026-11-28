@@ -1,4 +1,4 @@
-# Lapioche | Agent instructions
+# LaPioche | Agent instructions
 
 Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Active branch: main unless the owner explicitly changes it.
 
@@ -6,10 +6,12 @@ Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Active branch: ma
 2. Reconcile any PREPARED, ISSUED or UNKNOWN operation before retrying. Inspect Git history, diffs and any actual run receipts. Unknown is neither failure nor permission. Do not force push or overwrite owner work.
 3. Follow the live task's scoped reading references. Resolve changed headings rather than trusting stale line numbers. Do not reread all historical logs for every session.
 4. Owner instructions and explicit decisions control scope. State is routing, not authority. Clearly label VERIFIED, PROPOSED, APPROVED, OPEN, BLOCKED and SUPERSEDED claims. Do not promote a design idea, provider marketing claim, synthetic test or source check into proof of actual runtime or release behaviour.
-5. Research is evidence-led: compare alternatives against Lapioche, record source URL, access date, supporting claim, limitations, licensing and evidence gaps. Distinguish provider claims, independent evidence, assumptions and measured results. Never invent sources or research completion.
+5. Research is evidence-led: compare alternatives against LaPioche, record source URL, access date, supporting claim, limitations, licensing and evidence gaps. Distinguish provider claims, independent evidence, assumptions and measured results. Never invent sources or research completion.
 6. Work in bounded batches. A generic "continue" resumes authorised work or its review; it does not grant phase advancement, new spending, accounts, paid API use, external acquisition/installation, real employee or customer data access, deployment, or consequential operations. Routine public research and documentation are allowed within an owner-authorised batch. No implementation until explicitly authorised.
 7. Publish coherent changes non-force with expected HEAD where available; verify the actual publication. Use write-ahead records for consequential operations, not routine reads or small documentation changes. No unnecessary commits or duplicate ledgers.
 8. Keep personal data, credentials and real company data out of the repository. Fictional company data and simulated telemetry must be visibly labelled. Use British/South African English and no em dashes.
 9. Close a batch only when its exit evidence is recorded and reviewed; unresolved evidence is disclosed. Owner approval is required for binding product/architecture decisions and advancement to the next batch unless explicitly authorised in a bounded multi-batch instruction.
 
 [Full continuation protocol](docs/continuation/PROTOCOL.md) | [Research method](docs/research/RESEARCH_METHOD.md) | [Decision register](docs/DECISIONS.md).
+
+Branding: D-054 governs current spelling; working display LaPioché Logistique. D-053 excludes mandatory login in initial local release. Historical research may retain earlier spelling and superseded auth proposals.

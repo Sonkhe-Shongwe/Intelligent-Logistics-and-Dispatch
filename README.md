@@ -1,4 +1,4 @@
-# Intelligent Logistics and Dispatch | Lapioche
+# LaPioché Logistique | Intelligent Logistics and Dispatch
 
 A planned internal logistics and distribution platform for a fictional South African company. The project is a flagship software engineering portfolio initiative for graduate applications in 2027 for 2028 intakes.
 
@@ -7,3 +7,5 @@ A planned internal logistics and distribution platform for a fictional South Afr
 [Research programme](docs/research/MASTER_RESEARCH_PLAN.md) | [Company and product direction](docs/company/PRODUCT_VISION.md) | [Decision register](docs/DECISIONS.md) | [Documentation index](docs/INDEX.md)
 
 No working application, live fleet, benchmark, deployment or completed research batch is claimed. The fictional operation must be clearly labelled wherever demonstrated.
+
+Working display branding: LaPioché Logistique, subject to final accent/descriptor review under D-054. No mandatory login (D-053).
