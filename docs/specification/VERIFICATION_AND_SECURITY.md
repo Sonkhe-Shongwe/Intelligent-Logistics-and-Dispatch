@@ -18,3 +18,7 @@ Evidence contract: run_id, UTC start/end, exact revision/source blob and SHA256,
 M0 decision packet before M1: exact Windows inventory and tool versions; SQLite/PostgreSQL comparative actual receipts; Identity/CSRF; native OR-Tools and routing/map proof; design direction and representative screens; generation/asset/licence plan; exact optional hosting quota and budget safeguards or explicitly defer; final physical schema/API contracts scheduled before affected implementation; owner approval of bounded stack/scope/role matrix and exact remaining gates. No blanket approval of 88 proposals. Release gates require actual full in-scope AT, applicable BR13/KPI, G/Q results, two golden path rehearsals, restore, accessibility and rights. M0 authorisation not M1 authority.
 
 Future runs use [receipt template](../engineering/m0/PROOF_RECEIPT_TEMPLATE.json). Null fields in template are not evidence; actual run records fill them or state explicit not-applicable/unknown reason. Existing receipt remains unchanged.
+
+## Cloud execution verification
+
+D-106/107 [engineering execution policy](../continuation/CLOUD_ENGINEERING_WORKFLOW.md) requires exact revision/workflow/runner identity, locked dependencies, reviewed actions/imports, fresh security checks, least privilege, bounded runs, sanitised receipts, actual terminal result and strict R0 safeguards. CI correctness does not prove owner-machine performance, local/offline behaviour, hosting or release readiness. Existing gates and acceptance criteria remain unchanged.

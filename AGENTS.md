@@ -24,7 +24,7 @@ D-101–103: desktop-first web, optional PWA, R0 additional subscription target,
 
 Current engineering entry: [docs/specification/README.md](docs/specification/README.md). Use consolidated specifications and approved decisions, not historical no-login or SQLite-first language as live implementation authority. Documentation remediation does not approve candidate designs.
 
-Local workflow: [LOCAL_WORKFLOW.md](docs/continuation/LOCAL_WORKFLOW.md) and scripts/repo_flow.py. Local work must be reviewed and explicitly staged/committed/published; no background push, force or automatic merge. GitHub remains authoritative for shared checkpoints. Helper validation does not change owner authority.
+Engineering workflow: D-106/107 govern [cloud-first engineering and R0 execution](docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md). Prefer approved, verified-free CI for routine engineering; [local workflow](docs/continuation/LOCAL_WORKFLOW.md) remains fallback and device-specific evidence route. No background push, force, automatic merge, paid usage, unapproved CI activation or deployment. GitHub remains authoritative. Helper validation does not change owner authority or prove runtime.
 
 Progress reporting (owner-directed P style): P0–P6 are presentation aliases for M0–M6; preserve existing IDs. [Current scorecard](docs/PROJECT_STATUS_CURRENT.md) owns acceptance and [phase workflow](docs/specification/PHASE_WORKFLOW.md) owns proposed sequencing. Report earned/total and percent separately from source/work-package progress, scope, actual evidence, blockers, verified Git checkpoint, cost and next action. Five points per evidenced P0 check; partial/failed/blocked/not-run earns zero; no duplicate credit or implied phase approval. Owner signoff separate.
 
