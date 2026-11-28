@@ -45,6 +45,12 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-39 | Routing graph build, storage or runtime exceeds target hardware | High | 05,09,17 |
 | R-40 | Wrong toll class, plaza crossing or tariff version corrupts estimate | High | 05,12,13 |
 | R-41 | Map matching, border policy or closure handling masks route deviation or unsafe plan | Critical | 05,07,11,16 |
+| R-42 | Cost or penalty weighting hides unserved high-priority demand or safety violation | Critical | 06,13,15 |
+| R-43 | Multiple solver vehicle combinations share a driver/trailer or stock reservation | Critical | 06,10,13 |
+| R-44 | Integer scaling/rounding or overflow invalidates constraint or cost model | High | 06,10,13,15 |
+| R-45 | Unfair comparison, cherry-picked runs or misleading optimality status | High | 06,15,17 |
+| R-46 | Recovery churn or changed plan rewrites completed work or loses cargo custody | Critical | 06,07,10,13 |
+| R-47 | Solver native package, model complexity or enterprise-only features prevent viable release | High | 06,09,17 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -57,3 +63,5 @@ Batch 03 preliminary mitigations: [functional discovery](research/03_FUNCTIONAL_
 Batch 04 proposed mitigations and acceptance gates: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md). Proposed accountable roles: geospatial engineering for data/rendering/offline, security for scope/privacy, product owner for provider choice and budget. Likelihood and residual risk unmeasured; all open.
 
 Batch 05 proposed mitigations and proof gates: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md). Routing engineer for profile/data/graph; dispatch domain owner for safety and plan validation; finance/domain owner for tariffs; security owner for external data. Likelihood and residual risk unmeasured, all open.
+
+Batch 06 proposed mitigations and gates: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). Proposed roles optimisation/domain engineer, finance/operations policy owner and independent QA. Likelihood and residual risk unmeasured; all open.

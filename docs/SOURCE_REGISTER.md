@@ -86,6 +86,22 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-080 | [N3 Toll Concession tariffs](https://www.n3tc.co.za/toll-tariffs/) | 2026-11-28 | Full page inspected; four classes, mainline/ramp distinction, Mariannhill separate; page references 2024 Gazette and is not relied on for current prices. |
 | S-081 | [OSRM upstream repository](https://github.com/Project-OSRM/osrm-backend) | 2026-11-28 | Official indexed repository excerpt only; BSD-2-Clause label and Docker workflow; licence file not fully reviewed. |
 | S-082 | [OpenRouteService upstream repository](https://github.com/GIScience/openrouteservice) | 2026-11-28 | Official indexed repository excerpt only; GPL-3.0/LGPL-3.0 labels and Docker setup; component-specific obligations not audited. |
+| S-083 | [OR-Tools vehicle routing overview](https://developers.google.com/optimization/routing) | 2026-11-28 | VRP variants, constraints and limitations of optimality; open-source solver distinct from hosted API. |
+| S-084 | [OR-Tools dimensions](https://developers.google.com/optimization/routing/dimensions) | 2026-11-28 | Cumulative quantities, slack/waiting, heterogeneous capacity; example not validated against Lapioche. |
+| S-085 | [OR-Tools penalties](https://developers.google.com/optimization/routing/penalties) | 2026-11-28 | Optional visits can be dropped for finite cost; inappropriate penalty can reduce service. |
+| S-086 | [OR-Tools routing options](https://developers.google.com/optimization/routing/routing_options) | 2026-11-28 | Search strategies, limits, statuses; pinned release semantics require verification. |
+| S-087 | [OR-Tools time windows](https://developers.google.com/optimization/routing/vrptw) | 2026-11-28 | Time matrix and solution windows; no national performance evidence. |
+| S-088 | [OR-Tools employee scheduling](https://developers.google.com/optimization/scheduling/employee_scheduling) | 2026-11-28 | CP-SAT shift assignment examples; not South African legal rules. |
+| S-089 | [OR-Tools CP-SAT](https://developers.google.com/optimization/cp/cp_solver/) | 2026-11-28 | Integer model, constraint solver and language examples; scale/overflow must be validated. |
+| S-090 | [OR-Tools licence](https://github.com/google/or-tools/blob/stable/LICENSE) | 2026-11-28 | Apache-2.0 text inspected, exact release/third-party dependencies pending. |
+| S-091 | [Timefold routing guide](https://docs.timefold.ai/timefold-solver/latest/quickstart/quarkus-vehicle-routing/quarkus-vehicle-routing-quickstart) | 2026-11-28 | Opened snapshot 2.4.0; planning entities and feasible hard/soft scores; current indexed version differs. |
+| S-092 | [Timefold non-disruptive replanning](https://docs.timefold.ai/timefold-solver/latest/responding-to-change/non-disruptive-replanning) | 2026-11-28 | Opened snapshot 2.4.0; pinning and change penalties; exact version support pending. |
+| S-093 | [Timefold solver introduction](https://docs.timefold.ai/timefold-solver/latest/introduction) | 2026-11-28 | Opened snapshot 2.4.0; Java 21+, hard/medium/soft, library vs REST product; no paid edition assumed. |
+| S-094 | [Timefold core licence](https://github.com/TimefoldAI/timefold-solver/blob/main/LICENSE.txt) | 2026-11-28 | Apache-2.0 text inspected; enterprise/cloud and dependencies separate. |
+| S-095 | [PyVRP documentation](https://pyvrp.org/) | 2026-11-28 | Opened 0.14.0a0 snapshot; heterogeneous/multi-depot, reloading, windows; some compatibility, fairness and break features explicitly Enterprise; stable reference unavailable. |
+| S-096 | [SINTEF Solomon 100-customer benchmark](https://www.sintef.no/projectweb/top/vrptw/100-customers/) | 2026-11-28 | 1987 instances, hierarchical vehicle count then distance and precision rules; best known is not necessarily proven optimal. |
+| S-097 | [DIMACS CVRP challenge](https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp) | 2026-11-28 | Indexed-only lead; full page unavailable; no benchmark results or dataset rights inferred. |
+| S-098 | [Uchoa et al. 2017 CVRP benchmark paper](https://doi.org/10.1016/j.ejor.2016.08.012) | 2026-11-28 | Indexed bibliographic/abstract lead only; full article not inspected; candidate benchmark family, not numerical evidence. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -96,3 +112,5 @@ Batch 03 synthesises earlier domain and competitor evidence plus three methodolo
 Batch 04 evidence: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md). 26 new inspected references, no asset acquisition or service activation; limitations and price assumptions in report.
 
 Batch 05 evidence: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md). 15 full-page references and three indexed-only leads, explicitly differentiated; no software/data acquisition or live queries.
+
+Batch 06 evidence: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). 14 full-page sources, two indexed-only leads and prior VROOM reference revisited. No dataset, software or service acquired.

@@ -1,6 +1,6 @@
 # Batch 05 | Routing engines and road networks
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" after Batch 04 review and Batch 05 preview interpreted as acceptance of bounded Batch 04 evidence for progression and authorisation of Batch 05 only. No renderer, provider, route dataset, budget, prototype or implementation approved.
+Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 05 review and Batch 06 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 04 review and Batch 05 preview interpreted as acceptance of bounded Batch 04 evidence for progression and authorisation of Batch 05 only. No renderer, provider, route dataset, budget, prototype or implementation approved.
 
 ## 1. Scope and decision criteria
 
@@ -81,3 +81,8 @@ D-025 propose Valhalla first local evaluation, HERE commercial comparator, ORS/G
 ## 11. Evidence limits and next action
 
 15 new full-page documentation sources inspected and 3 indexed-only leads registered separately. Google announcement and LVR reference full-page retrieval failed; GraphHopper hosted API returned no readable text; exact Valhalla map matching page redirected; ORS build configuration page failed; OSRM and ORS licence labels are search excerpts, not completed licence audits. No SA street restriction census, actual route/matrix requests, current toll amounts, traffic/closure coverage, price quotes or hardware tests. No PDF relied on. All limitations and proof gates recorded. Batch 05 ready for owner review; next Batch 06 algorithms and intelligent dispatch (graph algorithms, capacitated VRP/time windows, OR-Tools, VROOM, Timefold, custom baseline, dynamic recovery and benchmark fairness), only on owner instruction. See [Batch 04](04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md), [catalogue](03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md), [risks](../RISK_REGISTER.md), [decisions](../DECISIONS.md), [state](../../CONTINUATION_STATE.json).
+
+
+## 12. Progression receipt
+
+Owner 'next' after Batch 05 review and Batch 06 preview interpreted as acceptance of bounded research for progression and authorisation of Batch 06 only. D-025–028 remain PROPOSED. See [Batch 06](06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md).

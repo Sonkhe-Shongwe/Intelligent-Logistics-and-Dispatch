@@ -32,5 +32,9 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-026 | 2026-11-28 | PROPOSED | Explicit vehicle combination profile, hard restriction and unknown/violation gate, SA coverage validation | Batch 05 |
 | D-027 | 2026-11-28 | PROPOSED | Provider-neutral versioned directional matrix and final-leg revalidation; no car/straight-line fallback for truck | Batch 05 |
 | D-028 | 2026-11-28 | PROPOSED | Versioned toll and fuel inputs; measured graph build/runtime and licence gates before selection | Batch 05 |
+| D-029 | 2026-11-28 | PROPOSED | Independent deterministic feasible baselines, tiny exact oracle and mature solver for complex routing | [Batch 06](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md) |
+| D-030 | 2026-11-28 | PROPOSED | Evaluate OR-Tools Routing first, CP-SAT for separate assignment/roster, VROOM comparator, Timefold/PyVRP conditional | Batch 06 |
+| D-031 | 2026-11-28 | PROPOSED | Service-first lexicographic objective, non-negotiable hard constraints, independent validation and atomic publish | Batch 06 |
+| D-032 | 2026-11-28 | PROPOSED | Pinned/versioned recovery, explicit solver statuses, fair reproducible benchmarks and 13 proof gates | Batch 06 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

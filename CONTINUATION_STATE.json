@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-05-REVIEW-20261128",
-    "parent_sha": "c97446dfb8e5ea35678170092f14fe42ab0bdfca",
+    "id": "LAP-RESEARCH-06-REVIEW-20261128",
+    "parent_sha": "37d75e1adc83c8ac7c7430e9aecefb120c775a6d",
     "date": "2026-11-28",
-    "scope": "Batch 05 routing comparison, truck restriction and matrix contracts, SA coverage/cost gaps and 12 proof gates; Batch 04 accepted for progression only",
+    "scope": "Batch 06 algorithm/solver comparison, objective/constraints, recovery and benchmark specification; Batch 05 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 4,
+    "closed": 5,
     "batches": [
       {
         "id": "01",
@@ -47,12 +47,14 @@
       },
       {
         "id": "05",
-        "status": "REVIEW",
-        "report": "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md"
+        "status": "CLOSED",
+        "report": "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
+        "acceptance": "Owner 'next' following Batch 05 review and Batch 06 preview; bounded research accepted for progression only, not engine approval."
       },
       {
         "id": "06",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md"
       },
       {
         "id": "07",
@@ -105,13 +107,14 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-05-OWNER-REVIEW",
+    "id": "RESEARCH-06-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review routing engine candidates, truck restrictions, matrices, SA evidence gaps and proof gates",
-    "next_action": "On owner direction close bounded Batch 05 research and start Batch 06 algorithms and intelligent dispatch; no engine or prototype implicitly approved.",
+    "scope": "Review algorithms, solver candidates, constraint and objective policy, recovery and benchmark plan",
+    "next_action": "On owner direction close bounded Batch 06 research and begin Batch 07 digital twin and simulation; do not implicitly approve solver, stack or prototypes.",
     "read": [
-      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
+      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
+      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
       "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
@@ -121,8 +124,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 06 optimisation algorithms, constraints, baseline and benchmarking",
-      "Batch 07 digital twin and simulation"
+      "Batch 07 simulation and event model when authorised",
+      "Batch 08 application architecture"
     ]
   },
   "operation": {
@@ -130,7 +133,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 05 public research/documentation and progression from Batch 04 only; no engine, account, download, prototype or implementation authorised.",
+    "approved": "Owner 'next' authorises Batch 06 research/documentation and progression from Batch 05 only; no solver, package, dataset acquisition, prototype or implementation approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }
