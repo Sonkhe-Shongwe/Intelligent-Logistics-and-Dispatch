@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "TEMPLATE_NOT_RUN",
+  "run_id": null,
+  "utc_started_at": null,
+  "utc_finished_at": null,
+  "source_commit": null,
+  "source_blob": null,
+  "source_sha256": null,
+  "fixture_id": null,
+  "fixture_sha256": null,
+  "seed": null,
+  "environment": {
+    "os": null,
+    "architecture": null,
+    "cpu": null,
+    "ram_gib": null,
+    "tool_versions": {},
+    "db_version": null,
+    "graph_version": null,
+    "config_hash": null
+  },
+  "invocation": null,
+  "exit_code": null,
+  "results": [
+    {
+      "id": null,
+      "expected": null,
+      "observed": null,
+      "status": "NOT_RUN"
+    }
+  ],
+  "counts": {
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "not_run": null
+  },
+  "artifacts": [
+    {
+      "path": null,
+      "sha256": null,
+      "kind": null
+    }
+  ],
+  "limitations": [],
+  "authority": null,
+  "follow_up": null
+}

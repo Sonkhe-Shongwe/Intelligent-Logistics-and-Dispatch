@@ -153,7 +153,7 @@ Batch 09 mitigations and proof gates: [technology stack report](research/09_OPTI
 
 Batch 10 mitigations and gates: [database report](research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md). Proposed data/domain, QA and security roles; likelihood/residual risk unmeasured, all open.
 
-D-053 mitigation: initial local-only loopback profile, synthetic data and explicit actor attribution, enforce workspace scoping and protect secrets. No public writable deployment without separate authorisation and security assessment; read-only hosted demo is a potential later option, not approved. Risk open, not an observed defect.
+Historical D-053 mitigation, superseded by D-085: local-only loopback profile, genuine authenticated principal and synthetic actor attribution, server-side role/workspace scoping and protected secrets. No public writable deployment without separate authorisation and security assessment; read-only hosted demo is a potential later option, not approved. Risk open, not an observed defect.
 
 Batch 11 mitigations and gates: [communication report](research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md). All prospective, open, unmeasured.
 
@@ -179,6 +179,12 @@ Batch 16A scope amendment: D-085 replaces no-login assumption; D-086 adds option
 | R-130 | Hosted persistent volume/keys lost, visitor/admin isolation or proxy failure | Critical | G17-10 |
 | R-131 | Metered compute/egress/volume costs exceed owner cap | High | G17-11 |
 | R-132 | Solo scope, learning and demo reliability exceed available time | High | G17-12 |
+| R-133 | Generic library styling or disconnected screen design weakens portfolio demonstration | High (proposed) | G14-01/13, G18-04 |
+| R-134 | Overlapping libraries, excessive motion or unverified premium components increase complexity, cost or accessibility risk | High (proposed) | G14-06/07/08/13, G18-04 |
+| R-135 | Historical assumptions, scope or authority misinterpreted as approval | High (proposed) | Current specification and owner decision gate |
+| R-136 | Free hosting suspension, overrun, ephemeral state or remote DB quota | High (proposed) | G17-10/11, G18-03/05 |
+| R-137 | PWA caches private/stale data or implies unsupported offline operation | Critical (proposed) | G18-01, AUTH-03/04 |
+| R-138 | Synthetic asset duplication, inconsistency, rights, allowance or size | High (proposed) | G18-04 |
 
 Mitigations and proof plan: [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No observed defects, residual likelihood unmeasured.
 
@@ -187,3 +193,7 @@ D-096 aesthetic amendment: R-104/109/110 remain open; additional R-133 (generic 
 Batch 18 synthesis: R-135 prospective scope/authority ambiguity or treating historical no-login/PostgreSQL assumptions and research closure as implementation approval. Mitigate via [master blueprint](research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md), per-FR scope/acceptance matrix, decision register, explicit M0 authority, provider-specific gate reconciliation and actual receipts. All prior open risks remain; no new observed defects or measured residual risk.
 
 Batch 18 addendum: R-136 free hosting suspension/overrun/ephemeral state or remote DB quota; R-137 PWA caching private/stale state or mistaken offline promise; R-138 asset duplication, inconsistency, rights, generation allowance and bundle/egress size. All OPEN, prospective. G18-01–05 and [addendum](research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No actual test.
+
+## Current risk governance
+
+All 138 numbered risks are prospective and OPEN unless subsequently closed with actual evidence. New rows R-133–138 are normalised; prior narrative remains provenance. R-128/R-130/R-131 overlap R-136 on free-host database limits; assess together, do not count as observed defects. R-129 and R-138 share asset footprint checks; R-132/R-135 share scope governance; R-133/R-134 depend on visual and accessibility review. Proposed accountable roles: owner for scope, budget, provider, design and distribution decisions; engineering for proof and mitigation, owner reviews closure. See [verification](specification/VERIFICATION_AND_SECURITY.md). No measured likelihood or risk closure.

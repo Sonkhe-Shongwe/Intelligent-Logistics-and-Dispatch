@@ -40,3 +40,6 @@ Two static directions on identical illustrative live-map workspace: A warm edito
 | M0.9 Stack decision | NOT_RUN | Actual M0 evidence and owner approval before M1 |
 
 Next action: acquire owner Windows inventory and visual preference; continue zero-cost bounded proofs once environment verified. No deployment or cloud DB activation. No production implementation authorisation. No research batch reopened. [Blueprint](../../research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md), [addendum](../../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md), [G17](../../research/17_FEASIBILITY_PROOF_CATALOGUE.md).
+## Documentation remediation note
+
+Original M0 evidence above remains historical, including screenshot timeout and incomplete run metadata. Exact original [design exploration](design_exploration.html) recovered and preserved; Git blob 18f8f0b44f18842368be840ad38653354010ed29 matches original local bytes and recorded SHA256. Static illustrative data, no successful render or functional proof. [Windows inventory script](../../../proofs/m0/Inspect-LaPioche.ps1) extended to report tool version tokens and explicit missing/error states; not executed on owner Windows. [Current evidence contract](../../specification/VERIFICATION_AND_SECURITY.md) governs future runs; do not backfill unknown metadata. Existing SQLite receipt unchanged.

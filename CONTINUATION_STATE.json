@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-M0-DR-CORE-20261128",
-    "parent_sha": "3e3a2c66b22ce3947ac25f45149c321879667366",
+    "id": "LAP-M0-DOC-REMEDIATION-20261128",
+    "parent_sha": "47ec51db22f06beac5dad05904707f9a3fcc9aaf",
     "date": "2026-11-28",
-    "scope": "Owner-authorised documentation remediation: current specification, 15 UC, 106 AT trace, auth and architecture reconciliation; remaining audit cleanup",
+    "scope": "DR-01–04 consolidated current specification, historical reconciliation, risk/evidence/inventory cleanup and exact design artifact; M0 proof blockers preserved",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,19 +150,21 @@
     "id": "M0-01-TARGET-INVENTORY-AND-PROOF",
     "status": "BLOCKED",
     "scope": "Obtain owner Windows hardware and tool inventory; continue bounded M0 database/Identity/solver/map and design proofs. Sandbox partial evidence recorded.",
-    "next_action": "Continue authorised documentation remediation (historical banners, risk/source/evidence, inventory and design preservation); then target Windows inventory and M0 proof. No M1.",
+    "next_action": "Review current consolidated specification; owner runs updated read-only Windows inventory or supplies exact equivalent hardware/tool versions. Continue actual bounded M0 provider, Identity, solver/map and visual proof; confirm source/rights/quotas before selection; no M1 or provider provisioning.",
     "read": [
+      "docs/engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md",
       "docs/specification/README.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md",
+      "docs/specification/SYSTEM_DESIGN.md",
+      "docs/specification/VERIFICATION_AND_SECURITY.md",
+      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
       "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
-      "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
-      "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
-      "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
       "docs/DECISIONS.md",
-      "proofs/m0/sqlite_probe.py",
       "proofs/m0/Inspect-LaPioche.ps1",
+      "docs/engineering/m0/design_exploration.html",
+      "docs/engineering/m0/PROOF_RECEIPT_TEMPLATE.json",
+      "proofs/m0/sqlite_probe.py",
       "docs/engineering/m0/sqlite_probe_receipt.json"
     ],
     "after": [
