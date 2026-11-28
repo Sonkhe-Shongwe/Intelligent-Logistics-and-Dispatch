@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-SCORECARD-20261128",
-    "parent_sha": "289b4587f310c8968e94dc91a7b07fc68e12bd43",
+    "id": "LAP-P0-A-SYNC-SDK-DIAGNOSTIC-20261128",
+    "parent_sha": "9a4e1b229ff15921073fa8ad11e8a167ba1e9d37",
     "date": "2026-11-28",
-    "scope": "Adopt owner-requested P-style evidence scorecard and phase workflow; no technical work or phase advancement",
+    "scope": "Owner Windows sync passed; .NET runtime diagnostic, SDK absent; P0.03 earned, P0.04 partial",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-02-TOOLCHAIN-VERIFICATION",
     "status": "IN_PROGRESS",
     "scope": "Verify target .NET SDK/runtimes and available development tools; propose bounded native zero-cost setup and actual comparative proof sequence. Target inventory received, no full gate PASS.",
-    "next_action": "Owner syncs local clean checkout to latest checkpoint and reports read-only dotnet SDK/runtime version diagnostics; establish explicit permitted native setup before installations. Actual provider/Identity/solver/map proofs remain open; no M1, cloud accounts or spending.",
+    "next_action": "Owner reviews and explicitly chooses zero-cost .NET 10 SDK installation only, then supplies dotnet --info / --list-sdks / --list-runtimes and Node/npm version outputs; sync before editing. No other installs, M1, hosted accounts or spending. P0.05 native proof pending.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PHASE_WORKFLOW.md",

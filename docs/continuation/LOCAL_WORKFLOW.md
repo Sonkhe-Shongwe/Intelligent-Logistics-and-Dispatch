@@ -40,3 +40,5 @@ Next: owner clones actual repository and runs status/check, then Windows invento
 ## Owner checkout verification
 
 Owner reported clean main at 915c287c355e70b04c77b54fe3125a34c6535185 and successful structural check of 59 tracked files, 488 links and 106 requirements on Windows/Python 3.12.3. See [target inventory receipt](../engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md). Actual sync/push still untested. Sync before further work after remote checkpoints.
+
+Owner subsequently reported successful Windows helper sync to 9a4e1b229ff15921073fa8ad11e8a167ba1e9d37, 62 files, 508 links, 106 requirements and matching independently verified remote HEAD. [Receipt](../engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md). P0.03 passed; actual local push remains untested, and new documentation checkpoints require normal sync before editing.
