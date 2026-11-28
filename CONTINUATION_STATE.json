@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "LAP-RESEARCH-10-REVIEW-20261128",
-    "parent_sha": "f197dd0e5039cf247b2979fa1600177f670ef4e0",
+    "parent_sha": "b0b6366162e1f9a3792f9ccad28446833ed1b310",
     "date": "2026-11-28",
-    "scope": "Batch 10 database research, proposed logical model, integrity/concurrency and persistence proof gates; Batch 09 accepted for progression only",
+    "scope": "Batch 10 database research, proposed logical model, integrity/concurrency and persistence proof gates; Batch 09 accepted for progression only; corrected group-count typo after read-back verification",
     "state": "RECONCILED"
   },
   "phase": {
