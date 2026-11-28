@@ -85,3 +85,7 @@ if ($LASTEXITCODE -eq 0) {
 ```
 
 Expected REVIEW_REQUIRED, outer exit 0, two profiles REVIEW_REQUIRED and temporary cleanup true; administrator warning by itself is not a failure. No provider restore has yet been observed; no new acceptance points. P0 5/20, P0-B 0/4, R0 target. No build or native database execution.
+
+## Current recovery after PostgreSQL partial success
+
+[Partial receipt reconciliation](P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) supersedes the previous both-profile restore handoff. PostgreSQL restore/audit succeeded; subsequent assistant hash check failed. Retain observed lock, recover only three unresolved transitive static inspections, reuse four matching prior direct static results, then first SQLite restore. No repeat of PostgreSQL restore. Updated probe executes this recovery automatically using the same latest sync/self-test/receipt command above. Expected two REVIEW_REQUIRED profiles, first mode RECOVER_STATIC_ONLY_NO_RESTORE, second FRESH_RESTORE. If receipt already exists recover before rerun; if any new failure stop. Do not execute historical variants. No authority or acceptance delta.

@@ -16,11 +16,22 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
-from database_archive_probe import EXPECTED, inspect_archive, expected_url
+from database_archive_probe import EXPECTED, inspect_archive, expected_url, download
 
 HERE = Path(__file__).resolve().parent
 PINS = HERE / "database_candidate_pins.json"
 INSPECTOR = HERE / "database_archive_probe.py"
+RECOVERED_LOCK = HERE / "postgresql_restore_observed_lock.json"
+# Exact lock content hashes from the reconciled owner receipt, not raw archive hashes.
+RECOVERED_CONTENT = {
+    "microsoft.aspnetcore.identity.entityframeworkcore/10.0.15": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g==",
+    "microsoft.entityframeworkcore/10.0.15": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw==",
+    "microsoft.entityframeworkcore.relational/10.0.15": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
+    "npgsql.entityframeworkcore.postgresql/10.0.4": "KRFbmHOn260bgSSQTKZsKtvEFW1k1AaZUtb/IPmW31M47qMkzAOglP7FHQgMeqpZeMJ2rjRwczfEUP5lyWUAdA==",
+    "microsoft.entityframeworkcore.abstractions/10.0.15": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ==",
+    "microsoft.entityframeworkcore.analyzers/10.0.15": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA==",
+    "npgsql/10.0.4": "m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw=="
+}
 SDK = "10.0.404"
 FEED = "https://api.nuget.org/v3/index.json"
 PROFILES = {
@@ -116,7 +127,29 @@ def self_test():
         assert doc.findtext("./PropertyGroup/RuntimeIdentifier") == "win-x64"
         assert [(n.get("Include"), n.get("Version")) for n in doc.findall("./ItemGroup/PackageReference")] == [
             (name, "[" + EXPECTED[name][0] + "]") for name in names]
-    return {"status":"PASS_SOURCE_SELF_TEST_ONLY","profiles":list(PROFILES)}
+    raw = EXPECTED["Microsoft.AspNetCore.Identity.EntityFrameworkCore"][1]
+    content = RECOVERED_CONTENT["microsoft.aspnetcore.identity.entityframeworkcore/10.0.15"]
+    assert raw != content
+    validate_cache_hashes(FEED, raw, raw, content, content)
+    for candidate in ((FEED,raw,content,content,content),
+                      (FEED,raw,raw,raw,content),
+                      ("https://unexpected.invalid",raw,raw,content,content)):
+        try:
+            validate_cache_hashes(*candidate)
+        except RuntimeError:
+            pass
+        else:
+            raise RuntimeError("Cache regression test failed")
+    validate_verifier_hashes([content], content)
+    try:
+        validate_verifier_hashes([raw], content)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("Verifier regression test failed")
+    recovered_rows()
+    return {"status":"PASS_SOURCE_SELF_TEST_ONLY","profiles":list(PROFILES),
+            "hash_regression":"PASS_SOURCE_SELF_TEST_ONLY","recovered_lock":"MATCH"}
 
 def clean_env(root):
     keys = {"systemroot","windir","path","pathext","comspec","systemdrive","os",
@@ -238,6 +271,75 @@ def lock_inventory(lock, profile):
         raise RuntimeError("Unexpected direct graph or package count")
     return rows
 
+def validate_cache_hashes(source, raw, sidecar, metadata_hash, lock_hash):
+    if source != FEED or sidecar != raw or metadata_hash != lock_hash:
+        raise RuntimeError("Cache source, raw archive hash or content hash mismatch")
+
+def validate_verifier_hashes(hashes, lock_hash):
+    if hashes != [lock_hash]:
+        raise RuntimeError("Signed verifier content hash does not match lock")
+
+def verifier_hashes(output):
+    return list(dict.fromkeys(re.findall(
+        r"(?im)content hash\s*:\s*([A-Za-z0-9+/]{86}==)",output)))
+
+def recovered_rows():
+    lock = bounded_json(RECOVERED_LOCK)
+    rows = lock_inventory(lock,"postgresql")
+    if {name+"/"+version:h for (name,version),h in rows.items()} != RECOVERED_CONTENT:
+        raise RuntimeError("Recovered PostgreSQL lock identity or content hash changed")
+    return lock, rows
+
+def recover_postgresql(root, dotnet, pins, result):
+    # Prior successful restore/audit is retained; acquire only three missing transitive
+    # archives, not a second restore or a repeat of the four direct static inspections.
+    deadline = time.monotonic()+PROFILE_SECONDS
+    env = clean_env(root)
+    config = root/"NuGet.Config"
+    config.write_text(configuration(),encoding="utf-8")
+    (root/"global.json").write_text(json.dumps({"sdk":{"version":SDK,"rollForward":"disable"}}),encoding="utf-8")
+    result["mode"] = "RECOVER_STATIC_ONLY_NO_RESTORE"
+    result["previous_restore_receipt"] = "5822c609ef8ae5154f93842b853a6d2195846acfc723140feb43d538eda95686"
+    result["lockfile"], rows = recovered_rows()
+    result["recovered_lock_sha256"] = digest(RECOVERED_LOCK)
+    result["config_xml"] = configuration()
+    result["sdk"] = run(root,env,dotnet,["--version"],deadline,result,"sdk_version",30).strip()
+    if result["sdk"] != SDK:
+        raise RuntimeError("Reviewed SDK changed")
+    result["downloaded_bytes"] = 0
+    for (name,version), content_hash in sorted(rows.items()):
+        if deadline-time.monotonic() < 140:
+            raise RuntimeError("Insufficient profile time for bounded archive inspection")
+        item = {"id":name,"version":version,"lock_content_sha512":content_hash,"status":"REVIEW_REQUIRED"}
+        result["packages"].append(item)
+        if name in pins:
+            if version != pins[name]["version"]:
+                raise RuntimeError("Recovered direct version mismatch")
+            item["raw_archive_sha512"] = pins[name]["metadata_package_sha512"]
+            item["status"] = "REUSED_PRIOR_STATIC_EVIDENCE"
+            item["evidence"] = "P0_B_ARCHIVE_INSPECTION_REPORT.md: exact prior verifier content hash matches recovered lock"
+            continue
+        archive = root/(name+"."+version+".nupkg")
+        item["official_content_url"] = expected_url(name,version)
+        count, raw = download(item["official_content_url"],archive,MAX_ARCHIVES-result["downloaded_bytes"])
+        result["downloaded_bytes"] += count
+        item.update(bytes=count,raw_archive_sha512=raw)
+        total, archives = observed_sizes(root)
+        result["peak_observed_temporary_bytes"] = max(result["peak_observed_temporary_bytes"],total)
+        result["peak_observed_archive_bytes"] = max(result["peak_observed_archive_bytes"],archives)
+        if total > MAX_DISK or archives > MAX_ARCHIVES or time.monotonic() >= deadline:
+            raise RuntimeError("Recovery storage or time bound exceeded")
+        output = run(root,env,dotnet,["nuget","verify",archive,"--all","--verbosity","detailed","--configfile",config],
+                     deadline,result,"verify:"+name+"/"+version,90)
+        item["verifier_content_hashes"] = verifier_hashes(output)
+        validate_verifier_hashes(item["verifier_content_hashes"],content_hash)
+        item["archive"] = inspect_archive(archive,name,version)
+        if not item["archive"]["signature_entry_present"]:
+            raise RuntimeError("Signature entry missing")
+        item["status"] = "INSPECTED_REVIEW_REQUIRED"
+        archive.unlink()
+    result["status"] = "REVIEW_REQUIRED"
+
 def profile_probe(root, profile, dotnet, pins, result):
     deadline = time.monotonic()+PROFILE_SECONDS
     env = clean_env(root)
@@ -295,16 +397,16 @@ def profile_probe(root, profile, dotnet, pins, result):
         metadata = bounded_json(directory/".nupkg.metadata")
         item["cache_source"] = metadata.get("source")
         item["cache_content_hash"] = metadata.get("contentHash")
-        if item["cache_source"] != FEED or item["cache_sha512"] != content_hash or item["cache_content_hash"] != content_hash:
-            raise RuntimeError("Cache source or content hash does not match lock")
+        validate_cache_hashes(item["cache_source"], item["raw_archive_sha512"], item["cache_sha512"],
+                              item["cache_content_hash"], content_hash)
         if name in pins:
             pin = pins[name]
             if version != pin["version"] or item["raw_archive_sha512"] != pin["metadata_package_sha512"]:
                 raise RuntimeError("Direct signed archive differs from frozen pin")
-        output = run(root,env,dotnet,["nuget","verify",archive,"--all","--verbosity","normal","--configfile",config],
+        output = run(root,env,dotnet,["nuget","verify",archive,"--all","--verbosity","detailed","--configfile",config],
                      deadline,result,"verify:"+name+"/"+version,90)
-        item["verifier_content_hashes"] = list(dict.fromkeys(re.findall(
-            r"(?im)content hash\s*:\s*([A-Za-z0-9+/]{86}==)",output)))
+        item["verifier_content_hashes"] = verifier_hashes(output)
+        validate_verifier_hashes(item["verifier_content_hashes"],content_hash)
         item["archive"] = inspect_archive(archive,name,version)
         if not item["archive"]["signature_entry_present"]:
             raise RuntimeError("Signature entry missing")
@@ -320,7 +422,8 @@ def main():
         return 0
     receipt = {"scope":"P0-B B1 isolated NuGet restore-only, audit and static graph inspection; no build/runtime",
                "started_utc":utc(),"status":"FAIL","source_sha256":digest(Path(__file__)),
-               "pins_sha256":digest(PINS),"inspector_sha256":digest(INSPECTOR),"profiles":[],
+               "pins_sha256":digest(PINS),"inspector_sha256":digest(INSPECTOR),
+               "recovered_lock_sha256":digest(RECOVERED_LOCK),"profiles":[],
                "limits":{"per_profile_seconds":PROFILE_SECONDS,"observed_temp_bytes":MAX_DISK,
                          "observed_archive_bytes":MAX_ARCHIVES,"packages_per_profile":MAX_PACKAGES,
                          "hard_network_byte_cap":False}}
@@ -347,7 +450,11 @@ def main():
             with tempfile.TemporaryDirectory(prefix="lapioche-restore-") as tmp:
                 root = Path(tmp)
                 try:
-                    profile_probe(root,profile,dotnet,pins,result)
+                    if profile == "postgresql":
+                        recover_postgresql(root,dotnet,pins,result)
+                    else:
+                        result["mode"] = "FRESH_RESTORE"
+                        profile_probe(root,profile,dotnet,pins,result)
                 except Exception as e:
                     result["status"] = "FAIL"
                     result["error"] = redact(str(e),root) if isinstance(e,RuntimeError) else type(e).__name__

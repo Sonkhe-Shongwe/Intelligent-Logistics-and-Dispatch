@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-RESTORE-PRIVILEGE-WARNING-20261128",
-    "parent_sha": "5cb3f1305a19d10ee1d6c2e23b7ff01c1bacf257",
+    "id": "LAP-P0-B-POSTGRESQL-PARTIAL-RECOVERY-20261128",
+    "parent_sha": "6a0d7246829dd9b538f9ce10b76da805d2d1b553",
     "date": "2026-11-28",
-    "scope": "Owner-approved privilege warning exception for restore-only probe; historical precondition failure preserved; no acceptance delta",
+    "scope": "Reconcile actual PostgreSQL restore success and hash-comparison failure; freeze observed lock and prepare bounded recovery of missing static inspections plus first SQLite restore",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 restore-only proof prepared with owner-approved recorded privilege warning; Windows still required, all other controls unchanged. Previous guard failure reconciled; no provider restore attempted.",
-    "next_action": "Owner syncs clean main, runs updated database_restore_probe.py offline self-test and restore-only proof once in existing Windows PowerShell; attaches new original LaPioche-Restore-*.json, exact synced HEAD, self-test and outer exit. Elevated status is recorded with warning under narrow approval. If already run recover receipt before retry; no blind retries, no build/runtime, PostgreSQL engine acquisition/installation, hosting or M1.",
+    "scope": "P0-B B1 PostgreSQL restore/audit successful at observed scope, cache comparison failed; graph preserved, corrected verification and partial recovery prepared; SQLite not attempted.",
+    "next_action": "Owner syncs clean main, runs updated database_restore_probe.py offline self-test and recovery once in existing Windows PowerShell; recover three exact PostgreSQL transitive static inspections without repeating restore, then first SQLite restore. Return original new LaPioche-Restore-*.json and exact synced HEAD/self-test/outer exit. Recover receipt before retry; no blind retries, build/runtime, native PostgreSQL acquisition, hosting or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md",
+      "proofs/m0/postgresql_restore_observed_lock.json",
       "docs/engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json",
       "docs/engineering/m0/P0_B_RESTORE_ONLY_PLAN.md",
       "proofs/m0/database_restore_probe.py",

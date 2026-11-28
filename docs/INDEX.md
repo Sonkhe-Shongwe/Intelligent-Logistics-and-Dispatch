@@ -103,3 +103,5 @@ Further research results, specifications, architecture decisions, design and val
 ## Migration and continuity
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).
 - [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).
+
+- [P0-B PostgreSQL partial restore report](engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) and [observed lock](../proofs/m0/postgresql_restore_observed_lock.json) (restore succeeded, static recovery pending; no engine proof).
