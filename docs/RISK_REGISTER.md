@@ -114,6 +114,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-108 | Ambiguous confirmation or invalid/destructive command path corrupts state | Critical | 14,15,16 |
 | R-109 | Theme variants, screen count or premium UI features exceed feasibility | High | 14,17,18 |
 | R-110 | Unverified font, icon, map style or component asset licence | High | 14,16,17 |
+| R-111 | Mocked infrastructure or superficial coverage hides real invariant failures | Critical | 15,17 |
+| R-112 | Flaky tests, shared fixtures or weak oracle produce false pass | High | 15,17 |
+| R-113 | Untrusted CI action, dependency drift or secret exposure | Critical | 15,16 |
+| R-114 | Unbounded CI costs or excessive QA complexity impede delivery | High | 15,17 |
+| R-115 | Biased benchmark or incomparable service/cost results misrepresented | High | 15,17,18 |
+| R-116 | Migration or test cleanup targets actual workspace or unverified restore | Critical | 15,16 |
+| R-117 | Generated code not independently understood or defensible | High | 15,18 |
+| R-118 | Skipped, failed or unexecuted checks misrepresented as release readiness | Critical | 15,17,18 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -146,3 +154,5 @@ Batch 12 mitigations and gates: [external data report](research/12_SOUTH_AFRICAN
 Batch 13 mitigations and gates: [operational rules](research/13_OPERATIONAL_BUSINESS_RULES.md). All prospective, open and unmeasured.
 
 Batch 14 mitigations and gates: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md). All prospective and open; token contrast arithmetic is not rendered accessibility proof.
+
+Batch 15 mitigations and gates: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md). All prospective/open, no test or release evidence.

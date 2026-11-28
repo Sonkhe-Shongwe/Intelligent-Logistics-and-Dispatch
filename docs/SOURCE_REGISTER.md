@@ -261,6 +261,24 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-255 | [Carbon typography](https://carbondesignsystem.com/elements/typography/overview/) | 2026-11-28 | Typography hierarchy and tokens; not selection of Carbon typeface. |
 | S-256 | [WAI APG grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) | 2026-11-28 | Interactive grid keyboard/focus contract; prefer native table when adequate. |
 | S-257 | [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) | 2026-11-28 | Visibility, recognition, error prevention and recovery; design review checklist not measured UX. |
+| S-258 | [.NET unit testing best practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices) | 2026-11-28 | Readable tests, independent cases, arrange/act/assert and regression rationale; no actual test suite. |
+| S-259 | [ASP.NET Core integration tests](https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0) | 2026-11-28 | WebApplicationFactory/TestServer and test configuration; not actual network binding proof. |
+| S-260 | [EF Core testing strategy](https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy) | 2026-11-28 | Real production database provider vs doubles; in-memory provider not relational correctness proof. |
+| S-261 | [NuGet PackageReference and lock files](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files) | 2026-11-28 | Locked restore, application lockfile scope and dependency resolution; exact build not tested. |
+| S-262 | [NuGet dependency auditing](https://learn.microsoft.com/en-us/nuget/concepts/auditing-packages) | 2026-11-28 | Audit mode and advisory severity; feed coverage and reachability not guaranteed. |
+| S-263 | [npm ci v11](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | 2026-11-28 | Frozen lockfile install, consistent flags; unversioned page returned no readable text, versioned page retrieved. |
+| S-264 | [Playwright best practices](https://playwright.dev/docs/best-practices) | 2026-11-28 | User-facing locators, isolation, web-first assertions and failure traces; no runtime execution. |
+| S-265 | [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) | 2026-11-28 | Least privilege, pinned action SHAs and untrusted input; actual repository controls not configured. |
+| S-266 | [BenchmarkDotNet overview](https://benchmarkdotnet.org/articles/overview.html) | 2026-11-28 | Managed-code benchmark tooling and environment reporting; not system performance proof. |
+| S-267 | [FsCheck](https://fscheck.github.io/FsCheck/) | 2026-11-28 | Generated properties and shrinking counterexamples; exact package compatibility pending. |
+| S-268 | [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) | 2026-11-28 | Ham Vocke practitioner guidance, multiple granularities; not fixed test ratios. |
+| S-269 | [Vitest guide](https://vitest.dev/guide/) | 2026-11-28 | Vite-compatible frontend test candidate; version and browser support pending. |
+| S-270 | [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | 2026-11-28 | Required checks and availability by plan/visibility; no account entitlement or protection verified. |
+| S-271 | [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | 2026-11-28 | Compute/storage/plan usage and charges; no actual allowance, budget or purchase assessed. |
+| S-272 | [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) | 2026-11-28 | Automated axe checks catch some accessibility defects; manual testing still needed. |
+| S-273 | [FakeTimeProvider testing](https://learn.microsoft.com/en-us/dotnet/core/extensions/timeprovider-testing) | 2026-11-28 | Deterministic controllable time; simulation clock remains separate. |
+| S-274 | [.NET global.json](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json) | 2026-11-28 | SDK selection and roll-forward distinct from target runtime; choose pinned compatible policy. |
+| S-275 | [Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates) | 2026-11-28 | Configuration and dependency update PRs; no automatic approval or enabling. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -289,3 +307,5 @@ Batch 12 evidence: [external data report](research/12_SOUTH_AFRICAN_EXTERNAL_DAT
 Batch 13 evidence: [operational rulebook](research/13_OPERATIONAL_BUSINESS_RULES.md). 13 retrieved references and one indexed-only lead; legal applicability unresolved, no implementation or tests.
 
 Batch 14 evidence: [UX research](research/14_UI_UX_AND_DESIGN_SYSTEM.md), 12 new opened references, S-037/042/166 revisited, calculated token contrast only; no implementation or usability tests.
+
+Batch 15 evidence: [quality report](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md), 18 retrieved sources; no build or tests executed.

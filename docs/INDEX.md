@@ -32,5 +32,7 @@
 - [Batch 13: Operational business rules, lifecycle and KPIs](research/13_OPERATIONAL_BUSINESS_RULES.md) (live state governs status).
 - [Batch 14: UI/UX and design system](research/14_UI_UX_AND_DESIGN_SYSTEM.md) (live state governs status).
 - [Batch 14: Screen and interaction catalogue](research/14_SCREEN_AND_INTERACTION_CATALOGUE.md) (proposed).
+- [Batch 15: Engineering best practices and quality assurance](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) (live state governs status).
+- [Batch 15: Verification and evidence catalogue](research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) (planned, not executed).
 
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

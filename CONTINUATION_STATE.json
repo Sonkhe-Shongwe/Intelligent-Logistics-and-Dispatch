@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-14-REVIEW-20261128",
-    "parent_sha": "b7bf5daac2a8bb91a7f2314900143308f26eb6db",
+    "id": "LAP-RESEARCH-15-REVIEW-20261128",
+    "parent_sha": "6c795aebe71ade8aa542887556a0c3e71aaf6ee6",
     "date": "2026-11-28",
-    "scope": "Batch 14 UI/UX research, D-069 broadened visual direction, candidate tokens, screen and interaction catalogue, 15 proof gates; Batch 13 accepted for progression only",
+    "scope": "Batch 15 engineering standards, 26 proposed acceptance cases, benchmark and evidence framework, 18 quality gates; Batch 14 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 13,
+    "closed": 14,
     "batches": [
       {
         "id": "01",
@@ -102,13 +102,16 @@
       },
       {
         "id": "14",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
-        "catalogue": "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md"
+        "catalogue": "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md",
+        "acceptance": "Owner 'next' after Batch 14 review and Batch 15 preview; bounded research accepted for progression only, not theme or library approval."
       },
       {
         "id": "15",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
+        "catalogue": "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md"
       },
       {
         "id": "16",
@@ -125,17 +128,19 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-14-OWNER-REVIEW",
+    "id": "RESEARCH-15-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review visual alternatives, light-first proposal, screen flows, accessibility and verification under D-069",
-    "next_action": "On owner direction close bounded Batch 14 research and begin Batch 15 engineering quality and testing; no UI theme, library, implementation or accessibility certification implicitly approved.",
+    "scope": "Review engineering standards, test and evidence catalogue, benchmark and CI proposal",
+    "next_action": "On owner direction close bounded Batch 15 research and begin Batch 16 security, privacy, legal and licensing; no implementation, CI activation, deployment or certification implicitly approved.",
     "read": [
-      "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
-      "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md",
+      "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
+      "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md",
-      "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
+      "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
+      "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
       "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
+      "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -144,8 +149,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 15 engineering quality and testing when authorised",
-      "Batch 16 security, privacy, legal and licensing"
+      "Batch 16 security/privacy/legal/licensing when authorised",
+      "Batch 17 technical and delivery feasibility"
     ]
   },
   "operation": {
@@ -153,7 +158,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 14 research and progression from Batch 13; D-069 withdraws mandatory dark theme, D-053 no-login and D-054 brand direction apply. No exact theme, design asset, stack, implementation or deployment approved.",
+    "approved": "Owner 'next' authorises Batch 15 research and progression from Batch 14 only; D-053, D-054 and D-069 apply. No code, test execution, CI activation, settings, paid services or deployment approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

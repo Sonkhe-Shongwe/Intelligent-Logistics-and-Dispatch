@@ -77,5 +77,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-071 | 2026-11-28 | PROPOSED | Map-first shell, 19 candidate views and eight task flows, progressive disclosure and responsive density | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
 | D-072 | 2026-11-28 | PROPOSED | Accessible interaction and state semantics, contrast tokens and common component contracts | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
 | D-073 | 2026-11-28 | PROPOSED | 15 UX proof gates and feasibility-gated UI library, optional dark and advanced features | [Batch 14](research/14_UI_UX_AND_DESIGN_SYSTEM.md) |
+| D-074 | 2026-11-28 | PROPOSED | Lean code and architecture standards, selective patterns and ADR review | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
+| D-075 | 2026-11-28 | PROPOSED | Risk-driven test pyramid, independent oracles, real DB integration and 26-case proposed evidence catalogue | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
+| D-076 | 2026-11-28 | PROPOSED | Short-lived implementation branches, local-first staged CI and pinned dependencies, cost controls | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
+| D-077 | 2026-11-28 | PROPOSED | Fair benchmark methodology, traceable run receipts and definition of done | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
+| D-078 | 2026-11-28 | PROPOSED | 18 quality verification gates and independent technical defence before release claims | [Batch 15](research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
