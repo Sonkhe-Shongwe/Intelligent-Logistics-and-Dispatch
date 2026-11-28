@@ -36,5 +36,10 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-030 | 2026-11-28 | PROPOSED | Evaluate OR-Tools Routing first, CP-SAT for separate assignment/roster, VROOM comparator, Timefold/PyVRP conditional | Batch 06 |
 | D-031 | 2026-11-28 | PROPOSED | Service-first lexicographic objective, non-negotiable hard constraints, independent validation and atomic publish | Batch 06 |
 | D-032 | 2026-11-28 | PROPOSED | Pinned/versioned recovery, explicit solver statuses, fair reproducible benchmarks and 13 proof gates | Batch 06 |
+| D-033 | 2026-11-28 | PROPOSED | Language-neutral durable discrete-event scheduler with sampled vehicle projection; SimPy comparator, framework conditional on stack | [Batch 07](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md) |
+| D-034 | 2026-11-28 | PROPOSED | Explicit virtual clock/run lifecycle, typed events, shared domain validation and scenario isolation | Batch 07 |
+| D-035 | 2026-11-28 | PROPOSED | Frozen exogenous inputs/named random streams, route-progress/fuel model, controlled incidents and paired experiments | Batch 07 |
+| D-036 | 2026-11-28 | PROPOSED | Transactional current state, event journal, durable pending queue/outbox, consistent checkpoint and read-only replay | Batch 07 |
+| D-037 | 2026-11-28 | PROPOSED | Bounded telemetry under acceleration, 14 verification gates, explicitly synthetic digital-twin-inspired terminology | Batch 07 |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.

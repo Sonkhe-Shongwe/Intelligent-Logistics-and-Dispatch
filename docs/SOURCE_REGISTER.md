@@ -102,6 +102,25 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-096 | [SINTEF Solomon 100-customer benchmark](https://www.sintef.no/projectweb/top/vrptw/100-customers/) | 2026-11-28 | 1987 instances, hierarchical vehicle count then distance and precision rules; best known is not necessarily proven optimal. |
 | S-097 | [DIMACS CVRP challenge](https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/capacitated-vrp) | 2026-11-28 | Indexed-only lead; full page unavailable; no benchmark results or dataset rights inferred. |
 | S-098 | [Uchoa et al. 2017 CVRP benchmark paper](https://doi.org/10.1016/j.ejor.2016.08.012) | 2026-11-28 | Indexed bibliographic/abstract lead only; full article not inspected; candidate benchmark family, not numerical evidence. |
+| S-099 | [SimPy overview](https://simpy.readthedocs.io/en/stable/index.html) | 2026-11-28 | 4.1.2 opened; generator-based discrete events, resources, real-time/step modes, MIT stated; no durable checkpoint guarantee. |
+| S-100 | [SimPy environments](https://simpy.readthedocs.io/en/stable/topical_guides/environments.html) | 2026-11-28 | Opened 4.1.1 snapshot; run/step/time, boundary semantics; stable URLs show different cached releases. |
+| S-101 | [SimPy time and scheduling](https://simpy.readthedocs.io/en/stable/topical_guides/time_and_scheduling.html) | 2026-11-28 | 4.1.2 guide; deterministic sequential scheduling and heap; not persistence implementation. |
+| S-102 | [SimPy real-time simulations](https://simpy.readthedocs.io/en/stable/topical_guides/real-time-simulations.html) | 2026-11-28 | Pacing factor and strict mode; simulation vs wall time; no performance claim. |
+| S-103 | [SimPy shared resources](https://simpy.readthedocs.io/en/stable/topical_guides/resources.html) | 2026-11-28 | Resources, containers and stores for limited capacity; examples, not company rules. |
+| S-104 | [Eclipse SUMO overview](https://sumo.dlr.de/docs/SUMO_at_a_Glance.html) | 2026-11-28 | Microscopic, time-discrete traffic simulation; upstream speed claims not used as Lapioche evidence. |
+| S-105 | [NIST digital twin publication announcement](https://www.nist.gov/news-events/news/2025/02/security-and-trust-considerations-digital-twin-technology-nist-releases-ir) | 2026-11-28 | 14 February 2025 announcement on representations and trust; full IR not read; no certification. |
+| S-106 | [Microsoft event sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) | 2026-11-28 | Selective adoption, snapshots, idempotency, schema evolution and trade-offs; cloud architecture guidance, no Azure dependency implied. |
+| S-107 | [Python random reference](https://docs.python.org/3.12/library/random.html) | 2026-11-28 | Opened 3.12.13 snapshot; independent instances, getstate/setstate, reproducibility limits; PRNG not for security. |
+| S-108 | [AWS transactional outbox guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) | 2026-11-28 | Atomic state/outbox and duplicate delivery considerations; no AWS dependency implied. |
+| S-109 | [SUMO save and load](https://sumo.dlr.de/docs/Simulation/SaveAndLoad.html) | 2026-11-28 | Snapshot inputs, RNG opt-in and platform dependence, known state omissions; not proof for Lapioche. |
+| S-110 | [DESMO-J project homepage](https://desmoj.sourceforge.net/home.html) | 2026-11-28 | Java object-oriented DES, Apache 2.0 stated; page shows 2.5.1e; maintenance/current runtime unverified. |
+| S-111 | [SimSharp repository](https://github.com/heal-research/SimSharp) | 2026-11-28 | C# SimPy port, MIT stated, .NET compatibility described; current runtime and performance not tested. |
+| S-112 | [CloudEvents specification](https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md) | 2026-11-28 | Source plus ID uniqueness, type/time/version envelope; mutable main, standard conformance not claimed. |
+| S-113 | [SUMO randomness](https://eclipse.dev/sumo/docs/Simulation/Randomness.html) | 2026-11-28 | Multiple RNGs and seed repeatability caveats; no empirical Lapioche findings. |
+| S-114 | [salabim repository](https://github.com/salabim/salabim) | 2026-11-28 | Object-oriented DES, queues/resources/animation, MIT stated; official manual returned 403; no package tested. |
+| S-115 | [UK government digital twin definition](https://www.gov.uk/government/publications/digital-twin-definition/digital-twin-official) | 2026-11-28 | Stricter real-world counterpart, assurance and validation envelope; terminology comparison, not SA regulation. |
+| S-116 | [Python heapq reference](https://docs.python.org/3/library/heapq.html) | 2026-11-28 | Priority queue and tie-breaking reference; opened 3.15.2 docs, not runtime selection. |
+| S-117 | [NumPy parallel random number generation](https://numpy.org/doc/stable/reference/random/parallel.html) | 2026-11-28 | SeedSequence/spawn stream design reference; opened 2.5 manual, no package adoption. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
@@ -114,3 +133,5 @@ Batch 04 evidence: [map research](research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_EN
 Batch 05 evidence: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md). 15 full-page references and three indexed-only leads, explicitly differentiated; no software/data acquisition or live queries.
 
 Batch 06 evidence: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). 14 full-page sources, two indexed-only leads and prior VROOM reference revisited. No dataset, software or service acquired.
+
+Batch 07 evidence: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). 19 opened documentation/project references; no software, data or service acquired. Limitations in report.

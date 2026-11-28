@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-06-REVIEW-20261128",
-    "parent_sha": "37d75e1adc83c8ac7c7430e9aecefb120c775a6d",
+    "id": "LAP-RESEARCH-07-REVIEW-20261128",
+    "parent_sha": "afb676488347522e132ea2cce6abaac3d0b99d24",
     "date": "2026-11-28",
-    "scope": "Batch 06 algorithm/solver comparison, objective/constraints, recovery and benchmark specification; Batch 05 accepted for progression only",
+    "scope": "Batch 07 simulation design, framework comparison, clock, durability, event contracts and proof gates; Batch 06 accepted for progression only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 18,
-    "closed": 5,
+    "closed": 6,
     "batches": [
       {
         "id": "01",
@@ -53,12 +53,14 @@
       },
       {
         "id": "06",
-        "status": "REVIEW",
-        "report": "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md"
+        "status": "CLOSED",
+        "report": "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
+        "acceptance": "Owner 'next' following Batch 06 review and Batch 07 preview; bounded package accepted for progression only, not solver approval."
       },
       {
         "id": "07",
-        "status": "NOT_STARTED"
+        "status": "REVIEW",
+        "report": "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md"
       },
       {
         "id": "08",
@@ -107,15 +109,14 @@
     ]
   },
   "task": {
-    "id": "RESEARCH-06-OWNER-REVIEW",
+    "id": "RESEARCH-07-OWNER-REVIEW",
     "status": "REVIEW",
-    "scope": "Review algorithms, solver candidates, constraint and objective policy, recovery and benchmark plan",
-    "next_action": "On owner direction close bounded Batch 06 research and begin Batch 07 digital twin and simulation; do not implicitly approve solver, stack or prototypes.",
+    "scope": "Review simulation model, framework candidates, clock, reproducibility, recovery and proof plan",
+    "next_action": "On owner direction close bounded Batch 07 research and start Batch 08 application architecture; no framework, stack or prototype implicitly approved.",
     "read": [
+      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
       "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
       "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
-      "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
       "docs/company/PRODUCT_VISION.md",
       "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
@@ -124,8 +125,8 @@
       "docs/research/RESEARCH_METHOD.md"
     ],
     "after": [
-      "Batch 07 simulation and event model when authorised",
-      "Batch 08 application architecture"
+      "Batch 08 application architecture when authorised",
+      "Batch 09 optimal technology stack"
     ]
   },
   "operation": {
@@ -133,7 +134,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' authorises Batch 06 research/documentation and progression from Batch 05 only; no solver, package, dataset acquisition, prototype or implementation approved.",
+    "approved": "Owner 'next' authorises Batch 07 public research/documentation and progression from Batch 06 only; no framework, dataset, prototype or implementation authorised.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

@@ -51,6 +51,14 @@ These are prospective risks, not observed defects. Severity is provisional; refi
 | R-45 | Unfair comparison, cherry-picked runs or misleading optimality status | High | 06,15,17 |
 | R-46 | Recovery churn or changed plan rewrites completed work or loses cargo custody | Critical | 06,07,10,13 |
 | R-47 | Solver native package, model complexity or enterprise-only features prevent viable release | High | 06,09,17 |
+| R-48 | Virtual/wall clock confusion or speed-dependent business results | High | 07,11,15 |
+| R-49 | Non-deterministic event/seed/solver or mismatched exogenous inputs invalidates comparisons | High | 06,07,15,17 |
+| R-50 | Checkpoint omits queue/RNG/cursor or restores ledger and side effects inconsistently | Critical | 07,10,11,15,16 |
+| R-51 | Fictional model or simulated observations mistaken for actual operations | High | 07,12,14,17 |
+| R-52 | Accelerated simulation amplifies telemetry/backlog/storage beyond capacity | High | 07,10,11,17 |
+| R-53 | Cosmetic movement or superseded route corrupts distance, fuel or delivery | Critical | 07,10,13 |
+| R-54 | Scheduler bypasses domain invariants or simulation affects unrelated environment | Critical | 07,08,10,16 |
+| R-55 | Endless event cascade, deadlock or stale solver result blocks or corrupts run | High | 07,11,15 |
 
 Batch 01 evidence and preliminary mitigations: [domain report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Likelihood and accountable roles remain unmeasured/proposed; all risks remain open.
 
@@ -65,3 +73,5 @@ Batch 04 proposed mitigations and acceptance gates: [map research](research/04_M
 Batch 05 proposed mitigations and proof gates: [routing report](research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md). Routing engineer for profile/data/graph; dispatch domain owner for safety and plan validation; finance/domain owner for tariffs; security owner for external data. Likelihood and residual risk unmeasured, all open.
 
 Batch 06 proposed mitigations and gates: [algorithms report](research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md). Proposed roles optimisation/domain engineer, finance/operations policy owner and independent QA. Likelihood and residual risk unmeasured; all open.
+
+Batch 07 mitigations and proof gates: [simulation report](research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md). Proposed simulation/domain, data/QA and security owners; likelihood and residual risk unmeasured, all open.
