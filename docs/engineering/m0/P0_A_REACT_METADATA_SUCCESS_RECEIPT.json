@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "provenance": "Owner-pasted Windows output, transcribed as JSON; not direct assistant execution",
+  "sync": {
+    "head": "0adaee90f5a6c91166a6452afd1a34b7cf0440c2",
+    "files": 70,
+    "internal_links": 545,
+    "requirements": 106,
+    "status": "PASS (structural only)"
+  },
+  "source": {
+    "path": "proofs/m0/react_metadata_probe.py",
+    "blob": "79cf438bd3b7e81f9f23527a442f41cda2c68e6e",
+    "sha256_windows_crlf": "0a2102abecf95271cb0fddc241d98765fb09c46c3b4a525ca4173487eae26c12",
+    "verification": "Reported hash matches previously computed CRLF SHA256 in metadata review; same tracked blob verified."
+  },
+  "outer_exit_code": 0,
+  "owner_receipt": {
+    "scope": "P0.05 stage 2 metadata only; no install or package execution",
+    "started_utc": "2026-11-28T20:18:08.605515+00:00",
+    "source_sha256": "0a2102abecf95271cb0fddc241d98765fb09c46c3b4a525ca4173487eae26c12",
+    "packages": [
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "dist.tarball": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+        "dist.integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "license": "MIT",
+        "peerDependencies": {
+          "react": "^19.3.1"
+        },
+        "dependencies": {
+          "scheduler": "^0.28.0"
+        },
+        "dist.tarball": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+        "dist.integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+      },
+      {
+        "name": "typescript",
+        "version": "7.0.2",
+        "license": "Apache-2.0",
+        "engines": {
+          "node": ">=16.20.0"
+        },
+        "dependencies": {
+          "@typescript/typescript-aix-ppc64": "7.0.2",
+          "@typescript/typescript-linux-arm": "7.0.2",
+          "@typescript/typescript-linux-x64": "7.0.2",
+          "@typescript/typescript-sunos-x64": "7.0.2",
+          "@typescript/typescript-win32-x64": "7.0.2",
+          "@typescript/typescript-darwin-x64": "7.0.2",
+          "@typescript/typescript-netbsd-x64": "7.0.2",
+          "@typescript/typescript-freebsd-x64": "7.0.2",
+          "@typescript/typescript-linux-arm64": "7.0.2",
+          "@typescript/typescript-linux-ppc64": "7.0.2",
+          "@typescript/typescript-linux-s390x": "7.0.2",
+          "@typescript/typescript-openbsd-x64": "7.0.2",
+          "@typescript/typescript-win32-arm64": "7.0.2",
+          "@typescript/typescript-darwin-arm64": "7.0.2",
+          "@typescript/typescript-netbsd-arm64": "7.0.2",
+          "@typescript/typescript-freebsd-arm64": "7.0.2",
+          "@typescript/typescript-linux-loong64": "7.0.2",
+          "@typescript/typescript-linux-riscv64": "7.0.2",
+          "@typescript/typescript-openbsd-arm64": "7.0.2",
+          "@typescript/typescript-linux-mips64el": "7.0.2"
+        },
+        "optionalDependencies": {
+          "@typescript/typescript-aix-ppc64": "7.0.2",
+          "@typescript/typescript-linux-arm": "7.0.2",
+          "@typescript/typescript-linux-x64": "7.0.2",
+          "@typescript/typescript-sunos-x64": "7.0.2",
+          "@typescript/typescript-win32-x64": "7.0.2",
+          "@typescript/typescript-darwin-x64": "7.0.2",
+          "@typescript/typescript-netbsd-x64": "7.0.2",
+          "@typescript/typescript-freebsd-x64": "7.0.2",
+          "@typescript/typescript-linux-arm64": "7.0.2",
+          "@typescript/typescript-linux-ppc64": "7.0.2",
+          "@typescript/typescript-linux-s390x": "7.0.2",
+          "@typescript/typescript-openbsd-x64": "7.0.2",
+          "@typescript/typescript-win32-arm64": "7.0.2",
+          "@typescript/typescript-darwin-arm64": "7.0.2",
+          "@typescript/typescript-netbsd-arm64": "7.0.2",
+          "@typescript/typescript-freebsd-arm64": "7.0.2",
+          "@typescript/typescript-linux-loong64": "7.0.2",
+          "@typescript/typescript-linux-riscv64": "7.0.2",
+          "@typescript/typescript-openbsd-arm64": "7.0.2",
+          "@typescript/typescript-linux-mips64el": "7.0.2"
+        },
+        "dist.tarball": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+        "dist.integrity": "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA=="
+      },
+      {
+        "name": "vite",
+        "version": "8.4.0",
+        "license": "MIT",
+        "engines": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "peerDependencies": {
+          "tsx": "^4.8.1",
+          "jiti": ">=1.21.0",
+          "less": "^4.0.0",
+          "sass": "^1.70.0",
+          "yaml": "^2.4.2",
+          "stylus": ">=0.54.8",
+          "terser": "^5.16.0",
+          "esbuild": "^0.27.0 || ^0.28.0",
+          "sugarss": "^5.0.0",
+          "@types/node": "^20.19.0 || >=22.12.0",
+          "sass-embedded": "^1.70.0",
+          "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+        },
+        "peerDependenciesMeta": {
+          "tsx": {
+            "optional": true
+          },
+          "jiti": {
+            "optional": true
+          },
+          "less": {
+            "optional": true
+          },
+          "sass": {
+            "optional": true
+          },
+          "yaml": {
+            "optional": true
+          },
+          "stylus": {
+            "optional": true
+          },
+          "terser": {
+            "optional": true
+          },
+          "esbuild": {
+            "optional": true
+          },
+          "sugarss": {
+            "optional": true
+          },
+          "@types/node": {
+            "optional": true
+          },
+          "sass-embedded": {
+            "optional": true
+          },
+          "@vitejs/devtools": {
+            "optional": true
+          }
+        },
+        "dependencies": {
+          "postcss": "^8.5.33",
+          "rolldown": "~1.3.2",
+          "picomatch": "^4.0.7",
+          "tinyglobby": "^0.2.17",
+          "lightningcss": "^1.33.0"
+        },
+        "optionalDependencies": {
+          "fsevents": "~2.3.3",
+          "napi-windows-process-start-time": "^0.1.0"
+        },
+        "dist.tarball": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+        "dist.integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw=="
+      },
+      {
+        "name": "@types/react",
+        "version": "19.3.3",
+        "license": "MIT",
+        "peerDependencies": {},
+        "dependencies": {
+          "csstype": "^3.2.2"
+        },
+        "dist.tarball": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+        "dist.integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="
+      },
+      {
+        "name": "@types/react-dom",
+        "version": "19.3.0",
+        "license": "MIT",
+        "peerDependencies": {
+          "@types/react": "^19.3.0"
+        },
+        "dependencies": {},
+        "dist.tarball": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+        "dist.integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="
+      }
+    ],
+    "status": "PASS",
+    "node": "v24.22.0",
+    "npm": "11.19.1",
+    "finished_utc": "2026-11-28T20:18:26.868081+00:00"
+  }
+}

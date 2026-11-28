@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-A-REACT-METADATA-REPAIR-20261128",
-    "parent_sha": "3f9cb8b07dca14b308072261008a88ed42b1457f",
+    "id": "LAP-P0-A-REACT-PINS-20261128",
+    "parent_sha": "0adaee90f5a6c91166a6452afd1a34b7cf0440c2",
     "date": "2026-11-28",
-    "scope": "Reconcile failed owner metadata probe and reproduce/fix duplicate npm config; no package execution or acceptance delta",
+    "scope": "Reconcile successful six-package metadata receipt, freeze direct proof pins, prepare lockfile-only resolution/audit; no install or score delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,12 @@
   "task": {
     "id": "M0-02-NATIVE-WEB-PROOF",
     "status": "BLOCKED",
-    "scope": "P0.05 stage 2 authorised. Original metadata probe failed before registry; sandbox reproduced duplicate config defect, corrected script prepared; exact dependency review pending.",
-    "next_action": "Owner syncs clean checkout and runs corrected react_metadata_probe.py once; return synced HEAD, JSON and exit code. Do not repeat original failed revision. Review exact metadata and pin dependencies/lockfile before installation; no global install, production implementation or paid services.",
+    "scope": "P0.05 stage 2 authorised; stage 1 accepted, corrected metadata 6/6 passed, direct pins frozen for fixture. Complete transitive graph/lock/audit review before install.",
+    "next_action": "Owner syncs clean checkout and runs react_lockfile_probe.py once; return complete JSON receipt (including exact lockfile base64/parsed graph and audit) and exit, preferably attach saved output file. Review all transitive versions, sources, integrity, licences, advisories, native/script entries before npm ci. No repeat metadata or stage 1, no global install, production implementation or paid services.",
     "read": [
+      "docs/engineering/m0/P0_A_REACT_METADATA_SUCCESS_RECEIPT.json",
+      "proofs/m0/react_fixture/package.json",
+      "proofs/m0/react_lockfile_probe.py",
       "docs/engineering/m0/P0_A_REACT_METADATA_REVIEW.md",
       "docs/engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json",
       "proofs/m0/react_metadata_probe.py",

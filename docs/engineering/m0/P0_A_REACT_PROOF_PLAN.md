@@ -22,3 +22,7 @@ Owner approval for the bounded zero-cost temporary React/TypeScript/Vite proof a
 ## Owner authorisation and metadata access checkpoint
 
 Owner explicitly authorised bounded zero-cost acquisition and P0.05 stage 2 proof, review/pin first; no global installation, production implementation or paid services. Prior authorisation dependency resolved. Sandbox registry DNS unavailable; exact package metadata not fully accessible via public web. See [dependency review and metadata handoff](P0_A_REACT_METADATA_REVIEW.md). Owner-local metadata-only probe is the next step; no install or package execution until reviewed exact versions/lockfile. Stage 1 not repeated.
+
+## Metadata and pinned graph handoff
+
+Corrected metadata probe 6/6 PASS; exact direct pins frozen for disposable fixture only. See [metadata receipt](P0_A_REACT_METADATA_SUCCESS_RECEIPT.json) and [review](P0_A_REACT_METADATA_REVIEW.md). Next resolve and audit the lockfile without installing or executing dependencies; inspect complete returned graph and exact bytes before package acquisition. Original authorisation remains sufficient, no new approval requested. Stage 2 remains unexecuted.

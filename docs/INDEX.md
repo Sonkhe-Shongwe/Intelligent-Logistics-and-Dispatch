@@ -82,3 +82,6 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-A React dependency metadata review](engineering/m0/P0_A_REACT_METADATA_REVIEW.md) (bounded acquisition authorised, owner metadata handoff pending).
 
 - [P0-A metadata failure receipt](engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json) (original failure preserved; targeted config repair documented).
+
+- [P0-A successful React metadata receipt](engineering/m0/P0_A_REACT_METADATA_SUCCESS_RECEIPT.json) (six direct packages, no install).
+- [Pinned disposable React manifest](../proofs/m0/react_fixture/package.json) and [lockfile probe](../proofs/m0/react_lockfile_probe.py) (resolution/audit only; pending target result).
