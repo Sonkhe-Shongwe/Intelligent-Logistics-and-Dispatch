@@ -1,5 +1,7 @@
 # Batch 13 | Operational business rules, lifecycle and KPI definitions
 
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 13 review and revised theme direction; live state governs status; no proposed policy approved. Owner "next" after Batch 12 review and Batch 13 preview authorises Batch 13 and bounded acceptance of Batch 12 for progression only. D-053 no mandatory login and D-054 working LaPioché Logistique branding remain. No new company policy, legal certification, real operation, implementation or payroll system approved.
 
 ## 1. Basis and boundaries

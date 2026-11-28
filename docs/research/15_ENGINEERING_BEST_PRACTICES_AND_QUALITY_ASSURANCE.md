@@ -1,5 +1,7 @@
 # Batch 15 | Engineering best practices and quality assurance
 
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 15 review and preview; live state governs status; no proposed decision approved. Owner "next" after Batch 14 review and preview authorises Batch 15 and bounded acceptance of Batch 14 for progression only. D-053 no mandatory login, D-054 brand direction and D-069 broad professional visual direction apply. No architecture/stack approval, implementation, CI activation, repository settings changes, package installation, spending or deployment authorised.
 
 ## 1. Scope and evidence

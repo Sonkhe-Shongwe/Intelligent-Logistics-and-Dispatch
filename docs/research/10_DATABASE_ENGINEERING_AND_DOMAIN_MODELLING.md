@@ -1,6 +1,8 @@
 # Batch 10 | Database engineering and domain modelling
 
-Date: 2026-11-28. Status: REVIEW. Owner "next" following Batch 09 review and Batch 10 preview authorises this research and accepts Batch 09 bounded package for progression only. No database, schema, stack, implementation, migration, installation or data acquisition approved.
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
+Date: 2026-11-28. Status: bounded research accepted for progression; live state governs. Owner "next" following Batch 09 review and Batch 10 preview authorises this research and accepts Batch 09 bounded package for progression only. No database, schema, stack, implementation, migration, installation or data acquisition approved.
 
 ## 1. Scope and evidence
 

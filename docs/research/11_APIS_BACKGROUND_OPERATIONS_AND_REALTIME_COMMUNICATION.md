@@ -1,5 +1,7 @@
 # Batch 11 | APIs, background operations and real-time communication
 
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 11 review and Batch 12 preview; live state governs status; no proposed decisions approved. Owner "okay next" authorises Batch 11 and closes bounded Batch 10 research for progression only. D-053 excludes mandatory login/authentication; D-054 records corrected LaPioche branding and French-style final e direction. Working display recommendation LaPioché Logistique (acute accent and French descriptor proposed, not legal/trademark approval); ASCII LaPioche for code identifiers; existing repository URL unchanged. Prior reports remain historical evidence. No stack, API implementation, deployment, provider or account authorised.
 
 ## 1. Scope and evidence

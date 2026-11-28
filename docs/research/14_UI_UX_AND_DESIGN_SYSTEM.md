@@ -1,5 +1,7 @@
 # Batch 14 | UI/UX, design system and visual identity
 
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 14 review and preview; live state governs status; no proposed design approved. Owner "UI UX does not have to be limited to dark theme ... a system that uses whitepaces but professional is good ... next" supersedes mandatory dark D-004 through D-069 and authorises Batch 14. Batch 13 bounded research accepted for progression only. Owner permits broader visual exploration; light-first, premium minimal brand treatment and exact tokens below are recommendations, not approved final artwork. Ace of Spades motif can remain as an optional restrained brand device, not a mandatory UI style. D-053 no login and D-054 LaPioché Logistique working display apply. No implementation, Figma production file, asset purchase, logo registration or UI library commitment.
 
 ## 1. Design questions and evidence

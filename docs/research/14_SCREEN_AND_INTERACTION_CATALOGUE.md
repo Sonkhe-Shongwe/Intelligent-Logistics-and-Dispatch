@@ -1,5 +1,7 @@
 # Batch 14 | Screen and interaction catalogue
 
+> Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
+
 Date: 2026-11-28. PROPOSED. This is a UX design inventory, not an implementation or a promise of 19 separate pages. All 16 functional modules mapped to reusable page templates, tabs/drawers where appropriate. C/A/P are research tier candidates; Batch 17 determines viable first slice. D-069 removes mandatory dark theme; D-053 removes mandatory authentication. D-054 brand direction applies. No Figma file, rendered mock-up, application, or user test claimed.
 
 | Screen ID | Screen / workspace | Module | Tier | Main content and action | Future acceptance |
