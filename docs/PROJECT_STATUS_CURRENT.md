@@ -51,7 +51,7 @@ These are projections of the same acceptance rows, not additional credits or sou
 | Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
-| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | ACTIVE | SQLite sandbox only; [B1 provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), 7/7 metadata received; static acquisition approval pending |
+| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 0/4 | ACTIVE | SQLite sandbox only; [B1 provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), 7/7 metadata received; static acquisition authorised, inspection receipt pending |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
@@ -60,7 +60,7 @@ Historical M0 work-package inventory: 2/9 complete (M0.1 and M0.2), M0.3 and M0.
 
 ## Current work
 
-P0-A owner accepted 5/5; P0-B / M0.3–M0.4 bounded preparation active. [Provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), common synthetic fixture and read-only inventory/metadata probe prepared. Owner metadata receipt accepted 7/7, exact direct pins recorded; static acquisition approval pending (SQLite native licence and full graph unresolved). No package acquisition, engine selection or M1. P0 unchanged 25%, P0-B 0%, R0 additional spend reported. [Live task](../CONTINUATION_STATE.json) governs next action.
+P0-A owner accepted 5/5; P0-B / M0.3–M0.4 bounded preparation active. [Provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), common synthetic fixture and read-only inventory/metadata probe prepared. Owner metadata receipt accepted 7/7, exact direct pins recorded; static acquisition authorised and probe prepared (SQLite native licence and full graph unresolved); no archives acquired yet. No engine selection or M1. P0 unchanged 25%, P0-B 0%, R0 additional spend reported. [Live task](../CONTINUATION_STATE.json) governs next action.
 
 ## Required reporting at every substantive checkpoint
 

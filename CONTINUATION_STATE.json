@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-B-METADATA-20261128",
-    "parent_sha": "56b905fd5f9d5dc242265f2a484271f4cdfb62d4",
+    "id": "LAP-P0-B-STATIC-ACQUISITION-20261128",
+    "parent_sha": "8491b98141afb198bfc27cebed278f395aa4802c",
     "date": "2026-11-28",
-    "scope": "Reconcile owner seven-package metadata and inventory; freeze direct candidate metadata, propose static acquisition only; no new authority or acceptance points",
+    "scope": "Record narrow owner archive inspection authority; sandbox DNS blocker and prepared owner-local static probe; no acceptance delta",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0-B B1 metadata accepted 7/7, direct candidate pins reconciled; static archive/actual licence review and later dependency graph unresolved. Await specific acquisition approval; B2 fixture remains proposed.",
-    "next_action": "Owner reviews and authorises zero-cost temporary acquisition of seven exact direct NuGet package archives for static hash/signature/licence/native-asset inspection only. No restore/build, package execution, PostgreSQL archive acquisition, global install, service changes, accounts, hosting or M1. Do not rerun metadata. Prepare bounded acquisition probe after approval.",
+    "scope": "P0-B B1 direct archive inspection authorised; exact seven package pins frozen; sandbox DNS unavailable, owner-local static inspection receipt pending. No restore or execution.",
+    "next_action": "Owner syncs clean checkout and runs database_archive_probe.py once, returns synced HEAD, complete JSON receipt and outer exit code (attach file). Review signature/hash, actual licence/notice and native assets. Stop on failure or unresolved terms. Do not rerun metadata. No restore, package execution, PostgreSQL acquisition/installation, global install, production work or paid services.",
     "read": [
+      "proofs/m0/database_archive_probe.py",
       "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",
       "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
       "proofs/m0/database_candidate_pins.json",
@@ -180,7 +181,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

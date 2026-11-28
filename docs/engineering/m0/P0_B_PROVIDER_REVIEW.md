@@ -29,3 +29,5 @@ No security audit, licence clearance of full graph, NuGet content hash, archive 
 ## B1 metadata result received
 
 [Full metadata receipt](P0_B_PROVIDER_METADATA_RECEIPT.json) reconciled: 7/7, exact script CRLF hash, sync and exit verified at owner-reported scope. Direct dependency ranges compatible, SQLite package licence unresolved, no transitive audit/restore or native runtime. [Acquisition boundary](P0_B_ACQUISITION_SCOPE.md) records next proposed static package inspection only, requiring specific owner approval. Do not repeat the inventory. No acceptance delta.
+
+Static direct archive inspection explicitly authorised and prepared; see [acquisition scope](P0_B_ACQUISITION_SCOPE.md). Sandbox DNS unavailable; owner run pending. No restore or transitive acquisition authorised.
