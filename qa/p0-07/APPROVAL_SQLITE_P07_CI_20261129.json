@@ -1,0 +1,20 @@
+{
+  "operation": "LAP-P0-07-SQLITE-CI-ONCE-20261129",
+  "authority": "Owner explicitly approves bounded R0 SQLite P0.07 GitHub Actions pilot using PilotODIN methodology, standard public Windows runners, pinned dependencies, controlled push-triggered execution and logs-only evidence. Prepare, execute and verify autonomously within scope. Preserve all other safeguards.",
+  "source_sha": "144211c2b0bc9a3eb79ee588a24c0d59c67f9755",
+  "source_tree": "49c656f89e766ece38a9f02a5ab9bbfb358425ec",
+  "activation_branch": "qa/p0-07-sqlite-ci-20261129",
+  "scope": "One first-attempt standard public Windows x64 runner, exact SDK and selected graph, rehydrate only for actual locked runtime proof, fresh audit, reviewed imports, DB01-DB09, logs only, no paid services, no caches or artifacts, no production or other provider/Identity execution.",
+  "pins": {
+    "proofs/m0/database_archive_probe.py": "4b2b8caffe3f5d2ac6c06f5d18dde007e3800c2c",
+    "proofs/m0/database_candidate_pins.json": "28ce057057845257e3c6a8ee2114ab1786e3c0b5",
+    "proofs/m0/database_fixture.json": "0ef491236fef19b7b110284ff7edccf22821900b",
+    "proofs/m0/database_restore_probe.py": "1e8aa1d75caf7d7f1af7b078a4527ec1adacbf3e",
+    "proofs/m0/database_sqlite_recovery_probe.py": "e7d4225780c9a003d13456c6d28647ca8db286c8",
+    "proofs/m0/sqlite_p07_ci_harness.cs": "de76fdd964266be7771da9dcec43ef41ccab2d94",
+    "proofs/m0/sqlite_restore_observed_lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369",
+    "proofs/m0/sqlite_runtime_ci.py": "5dd1786d1435d355e97d8dfe673173da2d1e8f16",
+    "proofs/m0/sqlite_runtime_ci_stage_b.py": "81a0795f78fde9867096209f796e0fa68b10476c",
+    "proofs/m0/sqlite_runtime_stage_a.py": "e531f369864d2d94c9305a9a0555ed70e621a791"
+  }
+}

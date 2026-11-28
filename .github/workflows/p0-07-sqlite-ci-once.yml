@@ -1,0 +1,96 @@
+name: P0.07 SQLite actual provider proof (one use)
+on:
+  push:
+    branches: [qa/p0-07-sqlite-ci-20261129]
+    paths:
+      - 'qa/p0-07/APPROVAL_SQLITE_P07_CI_20261129.json'
+permissions:
+  contents: read
+jobs:
+  sqlite-proof-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-07-sqlite-ci-20261129' && github.run_attempt == 1 && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '144211c2b0bc9a3eb79ee588a24c0d59c67f9755'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-07/APPROVAL_SQLITE_P07_CI_20261129.json') '049e9b75ce27d083262673da24f3070942354176'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-07-sqlite-ci-once.yml', 'qa/p0-07/APPROVAL_SQLITE_P07_CI_20261129.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '144211c2b0bc9a3eb79ee588a24c0d59c67f9755'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and input pins
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '144211c2b0bc9a3eb79ee588a24c0d59c67f9755'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '49c656f89e766ece38a9f02a5ab9bbfb358425ec'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/database_archive_probe.py') '4b2b8caffe3f5d2ac6c06f5d18dde007e3800c2c'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/database_candidate_pins.json') '28ce057057845257e3c6a8ee2114ab1786e3c0b5'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/database_fixture.json') '0ef491236fef19b7b110284ff7edccf22821900b'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/database_restore_probe.py') '1e8aa1d75caf7d7f1af7b078a4527ec1adacbf3e'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/database_sqlite_recovery_probe.py') 'e7d4225780c9a003d13456c6d28647ca8db286c8'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/sqlite_p07_ci_harness.cs') 'de76fdd964266be7771da9dcec43ef41ccab2d94'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/sqlite_restore_observed_lock.json') '914b02a5e07b4ad73a883809ca7ea3318b213369'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/sqlite_runtime_ci.py') '5dd1786d1435d355e97d8dfe673173da2d1e8f16'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/sqlite_runtime_ci_stage_b.py') '81a0795f78fde9867096209f796e0fa68b10476c'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/sqlite_runtime_stage_a.py') 'e531f369864d2d94c9305a9a0555ed70e621a791'
+          Write-Host 'Exact source and 10 file pins verified.'
+      - name: Check exact SDK availability
+        id: sdk
+        shell: pwsh
+        run: |
+          $found = $false
+          if (Get-Command dotnet -ErrorAction SilentlyContinue) {
+            $sdks = @(dotnet --list-sdks)
+            if ($LASTEXITCODE -eq 0 -and ($sdks -match '^10\.0\.404\s+\[')) { $found = $true }
+          }
+          "available=$($found.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - name: Prepare exact SDK if absent (disposable hosted runner)
+        if: steps.sdk.outputs.available != 'true'
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.404'
+          architecture: x64
+          cache: false
+      - name: Exact input acquisition, locked audit, build and DB01-DB09
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B proofs/m0/sqlite_runtime_ci.py
+          exit $LASTEXITCODE
