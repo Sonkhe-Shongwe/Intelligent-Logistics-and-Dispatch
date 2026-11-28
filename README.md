@@ -13,3 +13,5 @@ Working display branding: LaPioché Logistique, subject to final accent/descript
 Visual direction: professional and spacious; no mandatory dark theme (D-069). Distinctive workflow-specific frontend, appropriate mature libraries encouraged (D-096). Exact palette, branding, packages and stack remain reviewable.
 
 [Master reconstruction blueprint](docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md) | [Requirements and acceptance matrix](docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Implementation and demo roadmap](docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md). Proposed research baseline; implementation requires explicit authority.
+
+Delivery direction: desktop-first web application with optional PWA and local offline demo; R0 subscription target and realistic synthetic visual population. See [delivery and asset addendum](docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md). No deployment, generated population or application claimed.

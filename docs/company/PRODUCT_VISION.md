@@ -28,3 +28,6 @@ Real-time behaviour can be demonstrated through explicitly labelled reproducible
 Complement PilotODIN with domain modelling, backend design, algorithms, optimisation, geospatial engineering, real-time state, database transactions, testing and reproducible evidence. Graduate portfolio target is aspirational, not a completed CV achievement. See [graduate portfolio roadmap](https://github.com/Sonkhe-Shongwe/sa-tech-grad-playbook./blob/main/docs/PORTFOLIO_ROADMAP_CURRENT.md).
 
 No language, stack, architecture, commercial provider, budget, release format or scope has been selected. Research precedes implementation.
+
+## Delivery and visual population amendment
+D-101–103: desktop-first web with optional PWA, R0 additional subscription target and realistic unique synthetic employee/vehicle imagery. No exact asset count, DB/host or generation method approved; [B18 addendum](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md).

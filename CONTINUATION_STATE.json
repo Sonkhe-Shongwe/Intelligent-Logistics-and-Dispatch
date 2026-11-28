@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-RESEARCH-18-REVIEW-20261128",
-    "parent_sha": "e7945bdefe01988463aa826e3045f78b504fbe68",
+    "id": "LAP-RESEARCH-CLOSED-20261128",
+    "parent_sha": "b054efc50b253764a7f54ad66acd34205cf3add9",
     "date": "2026-11-28",
-    "scope": "Final master reconstruction blueprint, complete FR/NFR trace allocation, conditional architecture, design and M0–M6 demo roadmap; B17 accepted for progression only",
+    "scope": "Close B18 research; D-101–103 delivery, R0 target and synthetic visual direction; D-104/105 conditional proof proposals",
     "state": "RECONCILED"
   },
   "phase": {
@@ -18,7 +18,7 @@
   },
   "research": {
     "total": 19,
-    "closed": 18,
+    "closed": 19,
     "batches": [
       {
         "id": "01",
@@ -136,36 +136,34 @@
       },
       {
         "id": "18",
-        "status": "REVIEW",
+        "status": "CLOSED",
         "report": "docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md",
         "catalogue": "docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md",
-        "roadmap": "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md"
+        "roadmap": "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
+        "acceptance": "Owner 'okay next' following B18 review and synthetic imagery, R0 target and web/PWA discussion; bounded research acceptance and D-101–103 directions only. No M0 authority.",
+        "addendum": "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md"
       }
     ]
   },
   "task": {
-    "id": "RESEARCH-18-OWNER-REVIEW",
-    "status": "REVIEW",
-    "scope": "Review final research blueprint and proposed first-release scope, actor/account roles, conditional stack, distinctive design and proof/implementation roadmap; no implementation authority",
-    "next_action": "Owner may accept or revise bounded Batch 18 research. Explicit separate authorisation and bounded setup/acquisition scope required before M0 technical proof or implementation; generic next alone does not grant restricted operations.",
+    "id": "M0-AUTHORITY-PENDING",
+    "status": "BLOCKED",
+    "scope": "Research closed; await explicit bounded M0 technical feasibility and design exploration authority",
+    "next_action": "Obtain explicit owner approval for M0 and exact permitted local setup, prototype/test and representative visual sample operations. No account provisioning, mass generation, deployments or spending. Then establish authorised live task and evidence plan.",
     "read": [
+      "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
       "docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md",
-      "docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md",
       "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
-      "docs/DECISIONS.md",
-      "docs/company/PRODUCT_VISION.md",
+      "docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
-      "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
-      "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
-      "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
-      "docs/research/10_LOGICAL_DATA_MODEL.md",
+      "docs/DECISIONS.md",
       "docs/RISK_REGISTER.md",
-      "docs/research/RESEARCH_METHOD.md"
+      "docs/continuation/PROTOCOL.md"
     ],
     "after": [
-      "Owner acceptance closes B18 only",
-      "Explicit bounded M0 proof/implementation authority required before any actual engineering execution"
+      "M0 technical proofs and design exploration only when explicitly authorised",
+      "Owner approves conditional stack and design before M1"
     ]
   },
   "operation": {
@@ -173,7 +171,7 @@
     "id": null
   },
   "authority": {
-    "approved": "Owner 'next' after B17 review and D-096 amendment authorises B18 documentation consolidation and progression from B17 only; D-002/003/005/054/069/084–086/096 binding; D-087–095/097–100 proposed. No implementation, prototype, installation, acquisitions, actual accounts, deployment or spending approved.",
+    "approved": "Owner 'okay next' closes bounded B18 review and approves D-101–103 direction, D-104/105 proposals. Earlier approved directions retained. No engineering execution, image generation, installation, external acquisition, service provisioning, deployment or spending approved.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No implementation, installation, paid service usage, deployment, real personal data access, new commitments or phase advancement without appropriate explicit authority."
   }

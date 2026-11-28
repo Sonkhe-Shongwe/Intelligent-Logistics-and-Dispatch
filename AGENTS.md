@@ -19,3 +19,5 @@ Branding: D-054 governs current spelling; working display LaPioché Logistique. 
 Visual direction: D-069 supersedes mandatory dark D-004; do not constrain UI design to dark mode. Light-first and any specific palette or motif remain proposals pending review.
 
 Frontend quality: D-096 requires distinctive professional workflow-specific UI, not generic/default-template design. Appropriate mature libraries/packages encouraged subject to licence, security, compatibility, accessibility, performance and local-first boundaries. D-097 candidate frontend composition is not a selection. Carry the Batch 14 amendment into Batch 18; no installation or implementation authority implied.
+
+D-101–103: desktop-first web, optional PWA, R0 additional subscription target, realistic synthetic population imagery. D-104/105 proposals in B18 addendum; no provider, generation method, exact asset quantity, provisioning or spending approved. Research closure requires explicit M0 authority before any execution.

@@ -46,4 +46,6 @@
 - [Batch 18: Requirements and acceptance matrix](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) (all proposed/NOT_RUN).
 - [Batch 18: Implementation and demo roadmap](research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md) (planning only).
 
+- [Batch 18: Delivery, cost and synthetic asset addendum](research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md) (direction and conditional proofs).
+
 Further research results, specifications, architecture decisions, design and validation records will be added when authorised and produced. No empty placeholder directories or duplicate progress files are necessary.

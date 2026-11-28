@@ -331,6 +331,11 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-325 | [Apache ECharts ARIA](https://echarts.apache.org/handbook/en/best-practices/aria/) | 2026-11-28 | ARIA descriptions and decal patterns; requires explicit configuration and accessible alternatives. |
 | S-326 | [Lucide guide](https://lucide.dev/guide/) | 2026-11-28 | Open-source SVG icon library; exact packaged asset licence review pending. |
 | S-327 | [FullCalendar scheduler licence key](https://fullcalendar.io/docs/schedulerLicenseKey) | 2026-11-28 | Premium scheduler features require licence key; no free-use assumption or purchase approval. |
+| S-328 | [Render free services](https://render.com/docs/free) | 2026-11-28 | Opened cached docs: idle, ephemeral disk, free hours, overage/suspension, external traffic and DB expiry limitations; actual account not inspected. |
+| S-329 | [Render compute plans](https://render.com/docs/compute-plans) | 2026-11-28 | Opened cached docs: free 512 MB and 0.1 CPU; not workload proof. |
+| S-330 | [ASP.NET Core key storage providers](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/implementation/key-storage-providers?view=aspnetcore-10.0) | 2026-11-28 | Opened: EF Core key persistence support; encryption/configuration and provider compatibility untested. |
+| S-331 | [Microsoft Edge PWA development](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/) | 2026-11-28 | Opened: manifest, standalone browser, separate server and optional service worker; actual offline backend not implied. |
+| S-332 | [Neon storage announcement](https://neon.com/blog/neon-free-plan-1-gb-per-project) | 2026-11-28 | INDEXED_ONLY lead: 1 GB per project claimed; article cache miss, plans/pricing unsupported markdown. Exact allowance not verified. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 

@@ -129,3 +129,6 @@ Totals: 92 original FR, 58 BASE, 13 BOUNDED, 21 DEFER; all candidate scope only.
 ## Acceptance evidence contract
 
 Per [Q15 catalogue](15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) and [G17 catalogue](17_FEASIBILITY_PROOF_CATALOGUE.md): requirement ID, test/gate, exact commit and fixture/hash/seed, environment/versions, expected vs observed, command, exit/counts, artifact/hash and limitations. Track NOT_RUN/PASS/FAIL/BLOCKED/SKIPPED/FLAKY; a failed run remains in history. Milestone acceptance is not release certification. No real data or secrets in evidence. Maintain implemented trace and test receipt only after authorised work; source code and actual observed results determine CV claims.
+
+## Delivery and asset addendum
+D-101–103 additional owner direction; [G18-01–05](18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md) cross-cutting acceptance proposals for NFR-06/07/09/11/12/13/14 and FR-06-04/07-01/16-01/16-05. No additional FR ID or scope count change. Actual DB proof must match selected provider; PWA and images not yet implemented.
