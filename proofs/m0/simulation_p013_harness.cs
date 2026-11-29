@@ -110,7 +110,7 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
         Ledger(c,t,id,"A",b.A-a.A);Ledger(c,t,id,"V1",b.V1-a.V1);Ledger(c,t,id,"V2",b.V2-a.V2);Ledger(c,t,id,"ACCEPTED",b.Accepted-a.Accepted);Ledger(c,t,id,"HOLD",b.Hold-a.Hold);
         Ledger(c,t,id,"RESERVED",b.Reserved-a.Reserved);Ledger(c,t,id,"METRES1",b.Metres1-a.Metres1);Ledger(c,t,id,"METRES2",b.Metres2-a.Metres2);Ledger(c,t,id,"FUEL1",a.Tank1-b.Tank1);Ledger(c,t,id,"FUEL2",a.Tank2-b.Tank2);Ledger(c,t,id,"TOLL",b.Toll-a.Toll);
     }
-    static string Step(SqliteConnection c,long fence,string crash="") {
+    static string Step(SqliteConnection c,long fence,string crash="",bool cascadeProbe=false) {
         using var t=c.BeginTransaction(deferred:false);AssertFence(c,t,fence);
         var e=Next(c,t)??throw new InvalidOperationException("Empty queue");
         var a=StateAt(c,t);Require(e.Schema==1&&e.Workspace=="W1"&&e.Run=="R1"&&e.Tick>=a.Tick&&(e.Tick>a.Tick||e.Phase>=a.Phase),"Invalid schedule");
@@ -138,7 +138,8 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
             case "E12": Require(a.V2Position=="C"&&a.V2==10&&a.Outstanding==10,"Delivery receipt");b=b with{Accepted=8,Outstanding=2,V2=2};break;
             case "E13": Require(a.V2==2&&a.Accepted==8&&a.V2Held,"Return departure");b=b with{V2Leg="C-B:gen2"};break;
             case "E14": Require(a.V2Leg=="C-B:gen2"&&a.V2==2&&a.Metres2==3000,"Return receipt");b=b with{V2=0,Hold=2,V2Position="B",Metres2=5000,Tank2=9000,V2Held=false,V2Leg=""};break;
-            default: throw new InvalidOperationException("Unknown event");
+            default:
+                Require(cascadeProbe&&e.Id.StartsWith("CASCADE-",StringComparison.Ordinal),"Unknown event");outcome="PROBE";break;
         }
         Invariants(b);
         Exec(c,t,"INSERT INTO receipt VALUES($p0,$p1,$p2)",e.Id,Hash(Json(e)),outcome);
@@ -200,6 +201,11 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
         Require(s.V1Position==x.V1Position&&s.V2Position==x.V2Position&&s.V3Position==x.V3Position&&s.V1Blocked==x.V1Blocked&&s.V1Held==x.V1Held&&s.V2Held==x.V2Held&&s.Plan==x.Plan&&s.StalePlanRejected,"Resource oracle");
         foreach(var (kind,value) in new[]{("A",-10),("V1",0),("V2",0),("ACCEPTED",8),("HOLD",2),("RESERVED",0),("METRES1",3000),("METRES2",5000),("FUEL1",600),("FUEL2",1000),("TOLL",500)})
             Require(Number(c,null,"SELECT coalesce(sum(delta),0) FROM ledger WHERE kind=$p0",kind)==value,"Independent ledger "+kind);
+    }
+    static bool RejectAllocation(SqliteConnection c,long fence,int quantity,int capacity,bool blocked,bool exclusive,string reason) {
+        using var t=c.BeginTransaction(deferred:false);AssertFence(c,t,fence);
+        var st=StateAt(c,t);Require(!AllocationAllowed(st,quantity,capacity,blocked,exclusive),"Negative allocation unexpectedly valid");
+        Audit(c,t,reason);t.Commit();return false; // no reservation/stock mutation
     }
     static string Replay(SqliteConnection c,Event e,string workspace,long fence) {
         Require(workspace=="W1"&&e.Workspace==workspace&&e.Run=="R1"&&e.Schema==1,"SCOPE");
@@ -281,13 +287,18 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
     }
     static void Suite(string root) {
         string reference="";string p=Fresh(root,"base");
-        Case("S01","Frozen T1 order, manual boundaries; guard-only cascade/past diagnostic",()=>{
+        Case("S01","Frozen T1 order, manual boundaries, persisted 33rd same-tick hold and past guard",()=>{
             using var c=Open(p);long f=Fence(c);Through(c,f,"E06");ExpectSnapshot(c,"E06");Require(Next(c)?.Id=="E05","Safety before conflict");Checkpoint(c,f);
             Through(c,f,"E08");ExpectSnapshot(c,"E08");Require(Next(c)?.Id=="E09","Handover before depart");Checkpoint(c,f);
             Through(c,f,"E12");ExpectSnapshot(c,"E12");Finish(c,f);ExpectFinal(c);reference=Digest(c);
             var end=StateAt(c);Require(!ScheduleAllowed(end,new Event("PAST",0,20,16,"W1","R1",1,0)),"Past guard");
-            // Actual cascade limit still needs separate persisted 33-event fixture, not credited here.
-            Require(MaxSameTick==32&&MaxPending==64,"Declared bounds");
+            string probe=Fresh(root,"cascade");using var pc=Open(probe);long pf=Fence(pc);
+            using(var t=pc.BeginTransaction(deferred:false)){AssertFence(pc,t,pf);Exec(pc,t,"DELETE FROM pending");Store(pc,t,new State(NextSeq:34));
+                for(int n=1;n<=33;n++)Insert(pc,t,new Event("CASCADE-"+n.ToString("D2",CultureInfo.InvariantCulture),0,20,n,"W1","R1",1,0));t.Commit();}
+            for(int n=1;n<=32;n++)Require(Step(pc,pf,cascadeProbe:true)=="CASCADE-"+n.ToString("D2",CultureInfo.InvariantCulture),"Stable sequence");
+            string held=Digest(pc);Rejected(()=>Step(pc,pf,cascadeProbe:true),"CASCADE_HOLD");
+            Require(Next(pc)?.Id=="CASCADE-33"&&Digest(pc)==held&&Number(pc,null,"SELECT count(*) FROM fact")==0,"Persisted cascade hold");
+            Rejected(()=>Step(pc,pf,cascadeProbe:true),"CASCADE_HOLD"); // same pending, no repeat mutation
         });
         Case("S02","Full T1 virtual-clock determinism; actual full 1x/10x/60x pace not executed in this slice",()=>{
             foreach(int speed in new[]{1,10,60,0}){string file=Fresh(root,"clock"+speed);using var c=Open(file);long f=Fence(c);var clock=new VirtualClock();
@@ -314,12 +325,12 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
             ReceiveOutbox(reopened,f,"E12");Require(Number(reopened,null,"SELECT count(*) FROM inbox WHERE id='E12'")==1&&Number(reopened,null,"SELECT acked FROM outbox WHERE id='E12'")==1,"Redelivery dedup");
             Finish(reopened,f);ExpectFinal(reopened);Require(Digest(reopened)==reference,"Recovered digest");
         });
-        Case("S06","Stale fence and scoped idempotency actual DB; invalid allocation validator diagnostic",()=>{
+        Case("S06","Stale fence, scoped idempotency and invalid allocation transactions in disposable DB",()=>{
             string file=Fresh(root,"negative");using var c=Open(file);long old=Fence(c);Through(c,old,"E06");long f=Fence(c);string before=Digest(c);
             Rejected(()=>Step(c,old),"STALE_FENCE");
             var e=fixture.Events.Single(x=>x.Id=="E01");Rejected(()=>Replay(c,e with{Tick=1},"W1",f),"KEY_CONFLICT");Rejected(()=>Replay(c,e,"W2",f),"SCOPE");Rejected(()=>Replay(c,e with{Schema=2},"W1",f),"SCOPE");
-            var st=StateAt(c);Require(!AllocationAllowed(st,13,12,false,true)&&!AllocationAllowed(st,100,120,false,true)&&!AllocationAllowed(st,1,12,true,true)&&!AllocationAllowed(st,1,12,false,false),"Invalid allocation guards");
-            using(var t=c.BeginTransaction(deferred:false)){AssertFence(c,t,f);Audit(c,t,"NEGATIVE_CASES_REJECTED");t.Commit();}
+            Require(!RejectAllocation(c,f,13,12,false,true,"OVER_CAPACITY")&&!RejectAllocation(c,f,100,120,false,true,"INSUFFICIENT_STOCK")&&!RejectAllocation(c,f,1,12,true,true,"BLOCKED")&&!RejectAllocation(c,f,1,12,false,false,"RESOURCE_CONFLICT"),"Allocation rejection");
+            Require(Number(c,null,"SELECT count(*) FROM audit WHERE reason IN('OVER_CAPACITY','INSUFFICIENT_STOCK','BLOCKED','RESOURCE_CONFLICT')")==4,"Negative audit");
             Require(Digest(c)==before,"Rejected commands changed canonical state");Finish(c,f);ExpectFinal(c);Require(Digest(c)==reference,"Negative digest");
         });
         Case("S07","Actual child exit after staged checkpoint; corrupt/version manifest rejection",()=>{
@@ -329,12 +340,20 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
             Require(ReadCheckpoint(reopened)==valid&&Number(reopened,null,"SELECT count(*) FROM checkpoint WHERE slot='staged'")==1&&Next(reopened)?.Id=="E09","Prior valid retained");
             string payload=Scalar(reopened,null,"SELECT payload FROM checkpoint WHERE slot='valid'");Rejected(()=>ValidateManifest(payload+"x",valid),"RECOVERY_REQUIRED");
             string wrong=Json(Read<Snapshot>(payload) with{Config="wrong-version"});Rejected(()=>ValidateManifest(wrong,Hash(wrong)),"RECOVERY_REQUIRED");
+            // Corrupt only independent disposable backup copies, never the authoritative base.
+            foreach(var kind in new[]{"hash","version"}) {
+                string bad=Path.Combine(root,"bad-"+kind+".db");using(var target=Open(bad,true)){Scalar(target,null,"PRAGMA journal_mode=WAL");reopened.BackupDatabase(target);}
+                using var bc=Open(bad);long priorFence=Number(bc,null,"SELECT fence FROM meta");string priorDigest=Digest(bc);
+                if(kind=="hash")Exec(bc,null,"UPDATE checkpoint SET hash='bad' WHERE slot='valid'");
+                else Exec(bc,null,"UPDATE checkpoint SET payload=$p0,hash=$p1 WHERE slot='valid'",wrong,Hash(wrong));
+                Rejected(()=>Restart(bc),"RECOVERY_REQUIRED");Require(Number(bc,null,"SELECT fence FROM meta")==priorFence&&Digest(bc)==priorDigest,"Corruption changed authoritative state");
+            }
             Require(ReadCheckpoint(reopened)==valid,"Original manifest changed");Finish(reopened,f);ExpectFinal(reopened);Require(Digest(reopened)==reference,"Checkpoint digest");
         });
         Case("S08","SQLite backup and isolated restored child-process continuation",()=>{
             string file=Fresh(root,"backup-source"),backup=Path.Combine(root,"snapshot.db"),restored=Path.Combine(root,"restored.db"),before;
             using(var c=Open(file)){long f=Fence(c);Through(c,f,"E08");Checkpoint(c,f);before=Digest(c);
-                using var target=Open(backup,true);c.BackupDatabase(target);}
+                using var target=Open(backup,true);Require(Scalar(target,null,"PRAGMA journal_mode=WAL").Equals("wal",StringComparison.OrdinalIgnoreCase),"Backup target WAL");c.BackupDatabase(target);}
             string backupHash=FileHash(backup);File.Copy(backup,restored,false);
             using(var c=Open(restored)){Require(Digest(c)==before&&Next(c)?.Id=="E09","Restore boundary");}
             Child(restored,0,"restart-finish",0);using var done=Open(restored);ExpectFinal(done);Require(Digest(done)==reference&&FileHash(backup)==backupHash,"Restore digest or backup changed");
@@ -350,7 +369,6 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
         Case("S10-DIAGNOSTIC","Actual 60-virtual-second 150-asset pacing window with durable E01-E03; not sustained G17-04 or UI proof",()=>{foreach(int speed in new[]{1,10,60})Pace(root,speed);});
         results.Add(new{id="S10",status="HELD_NOT_RUN",scope="Representative sustained load, UI responsiveness and retention unresolved"});
         results.Add(new{id="S02-FULL",status="HELD_NOT_RUN",scope="Full real-time T1 modes exceed proposed narrow job budget"});
-        results.Add(new{id="S01-CASCADE",status="HELD_NOT_RUN",scope="Persisted 33rd same-tick event fixture not yet implemented"});
     }
     public static int Main(string[] args) {
         var timer=Stopwatch.StartNew();string status="FAIL";string? error=null;

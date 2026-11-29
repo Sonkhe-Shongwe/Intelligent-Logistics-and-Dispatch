@@ -228,7 +228,7 @@ def execute(root,stage,dotnet,result):
                     break
     runtime=result.get("runtime",{})
     expected={"S01","S02","S03","S04","S05","S06","S07","S08","S09-PROTOCOL","S10-DIAGNOSTIC"}
-    held={"S09","S10","S02-FULL","S01-CASCADE"}
+    held={"S09","S10","S02-FULL"}
     cases=runtime.get("cases",[])
     if (runtime.get("status")!="PARTIAL_REVIEW_REQUIRED" or runtime.get("native_version")!="3.54.1" or
         runtime.get("loaded_native_sha256")!=result["native_output_sha256"] or
