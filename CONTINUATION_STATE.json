@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-EXACT-OFFLINE-AND-VIABILITY-20261129",
-    "parent_sha": "89c9d70522f7372b1292cec0e5903a8b6dd82f7e",
+    "id": "LAP-P0-10-CONTROLLED-SOURCE-BUILD-DESIGN-20261129",
+    "parent_sha": "fa7e8593b48d4636f5c2b710e434235e932836a5",
     "date": "2026-11-29",
-    "scope": "D-110 exact offline 60-check pass and publisher/rights/tool security viability review; OCI hold, no artifact acquisition or CI",
+    "scope": "D-110 controlled Valhalla CLI source-build design, exact source/gitlink and registry metadata, security/rights/resource holds; no acquisition/build/CI",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "Exact published inspector 60-check offline pass on sandbox Python 3.13.5; D-113 consumed, OCI further acquisition not justified now, publisher SBOM/attestation, complete rights, patched tool/isolation and runtime held.",
-    "next_action": "D-110 read-only controlled source-build feasibility design: pin exact required source/submodule and Prime Server commits, supported security patch path, immutable signed distro/build/runtime dependency revisions, build options, full SBOM/notice/source-to-binary provenance, R0 resource gates and Windows compatibility; compare against held OCI/alternative lanes. Do not repeat exact offline suite unless source/runtime changes. No acquisition/installation/build/CI/PBF/graph/M1 until separately approved; present bounded viable proposal or binding owner decision if held.",
+    "scope": "Controlled native Linux CLI feasibility design proposed, exact master/gitlinks and candidate registry identities recorded; full signed dependency lock, advisory applicability, licence closure, actual resource fit and Windows compatibility held. OCI remains held; D-113 consumed.",
+    "next_action": "D-110 B1 targeted lock/rights closure: resolve exact Valhalla advisory GHSA-7cwp-v2h3-vx6x applicability and patch ancestry, required/excluded source dependency/notice map and signed Ubuntu Noble snapshot/revision availability metadata including SQLite WAL-reset and OpenSSL support, exact CLI target/config dependency review and bounded R0 evidence/isolation feasibility. No acquisition, installation, build or CI; if metadata/rights unavailable after bounded review, present owner decision to pursue alternative or revised sequence, do not loop. Only propose new B2 authority after complete reviewed lock; no PBF/graph/M1.",
     "read": [
+      "docs/engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md",
       "docs/engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
       "proofs/m0/routing_p010_oci_static_ci.py",

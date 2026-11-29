@@ -83,3 +83,7 @@ P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-
 ## Exact offline inspector and distribution viability (29 November 2026)
 
 [Exact offline receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) and [viability review](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#13-d-110--exact-offline-preflight-and-distribution-viability): published blob 176f99ad executed offline, Python 3.13.5, 60-check gate exit 0 and clean temporary workspace. No CI or external artifact acquisition. OCI further acquisition held on publisher provenance/SBOM, rights and exact parser security/isolation; controlled source-build feasibility design proposed. P0.10 actual routing NOT_RUN, P0 9/20 (45%), P0-C 0/5, no new acceptance credit. Live state governs.
+
+## Controlled source-build design (29 November 2026)
+
+[Design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): exact master/gitlink/registry pins and smaller one-shot CLI profile proposed; upstream workflow metadata informs resource planning, not cold build proof. Complete signed dependency lock, security, licence, provenance and resource fit OPEN. OCI held, B1 read-only closure next. No acquisition/install/build/CI or PBF/graph; P0.10 NOT_RUN, P0 9/20 (45%), P0-C 0/5; no new acceptance. Live state governs.
