@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   simulation-partial-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-simulation-correction-d121-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '83f32d438ce0870dad15bd7086266d43c84849f8' }}
+    if: ${{ false }} # D-122 consumed; no repeat
     runs-on: windows-2025
     timeout-minutes: 15
     env:
