@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-LIFECYCLE-SUPPLEMENT-20261129",
-    "parent_sha": "6d7b0bf9d7ce2c037b52976bad2ba9021c4dc4ba",
+    "id": "LAP-P0-10-STATIC-A2-PREPARED-20261129",
+    "parent_sha": "d1e85798f2e6d7c40e8de14e7530d2e5447b9a64",
     "date": "2026-11-29",
-    "scope": "Read-only OpenSSL lifecycle and exact ORS notice supplement; retain blocked Stage A2 proposal, operation and acceptance unchanged",
-    "state": "RECONCILED"
+    "scope": "D-112 one-use Stage A2 write-ahead, source and activation verified; no execution yet",
+    "state": "PREPARED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "BLOCKED",
-    "scope": "D-110 read-only distribution reconciliation complete; Windows package held; exact official Linux AMD64 OCI base candidate and bounded Stage A2 static-only proposal. Owner acquisition/one-job authority required.",
-    "next_action": "Owner authorise bounded R0 Stage A2 static-only OCI manifest/config/layer inspection of ghcr.io/valhalla/valhalla@sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2 on one standard public Ubuntu x64 CI job with reviewed caps and BBBike metadata-only identity review; no container execution, install, PBF acquisition, graph or M1. Stop if manifest/size/security/rights gate fails. Do not replay D-111.",
+    "status": "IN_PROGRESS",
+    "scope": "D-112 bounded static-only Stage A2 approved; Windows wheel remains held; exact pinned OCI candidate only.",
+    "next_action": "Activate exact prepared QA commit once after verifying current refs, public R0 lane and no matching other workflows; reconcile actual run before any retry. If already issued, inspect run instead.",
     "read": [
       "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
@@ -177,40 +177,29 @@
     ]
   },
   "operation": {
-    "state": "RECONCILED",
-    "id": "LAP-P0-10-STATIC-A-ONCE-20261129",
-    "authority": "D-111 explicit owner approval, one bounded static job only",
-    "branch": "qa/p0-10-static-a-20261129",
-    "source_sha": "8412a04ab0801a8e2fde3207ba2076368b03371f",
-    "source_tree": "4920671c0003e0ec1966bd6d12bd04099ca89c71",
-    "expected_parent_sha": "8412a04ab0801a8e2fde3207ba2076368b03371f",
-    "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
-    "activation_tree": "4d8af01e45f252afc1892b5fd3c75f4cee288954",
-    "marker_path": "qa/p0-10/APPROVAL_ROUTING_STATIC_A_20261129.json",
-    "marker_blob": "36452811824131699c98fc054ba05583f77a5019",
-    "workflow_path": ".github/workflows/p0-10-static-a-once.yml",
-    "workflow_blob": "d9e57e87b3ce3dbc378faaff8c2fb4621fbec13c",
+    "state": "PREPARED",
+    "id": "LAP-P0-10-STATIC-A2-ONCE-20261129",
+    "authority": "D-112 explicit owner approval, one bounded static job only",
+    "branch": "qa/p0-10-static-a2-20261129",
+    "source_sha": "9eb66ee7d0f86cb4b475caf0d9fdfe6a3f9cce03",
+    "source_tree": "dc11ecc36ddeaa3480a680f2a41b6e29884dc398",
+    "expected_parent_sha": "9eb66ee7d0f86cb4b475caf0d9fdfe6a3f9cce03",
+    "activation_sha": "9d5108321462b04cdc6f2b42e9c731455dc31d1a",
+    "activation_tree": "cef1c0baca4f9f9186b30631bbfc5267fea6353e",
+    "marker_path": "qa/p0-10/APPROVAL_ROUTING_STATIC_A2_20261129.json",
+    "marker_blob": "0514a0ef6a053b0f185b31f57e6c352411431987",
+    "workflow_path": ".github/workflows/p0-10-static-a2-once.yml",
+    "workflow_blob": "33ee8721b68a998604e1a6e097054ccfb5ebba8c",
     "source_pins": {
-      "proofs/m0/postgresql_owned_workspace.py": "9a7064e00f559f772d7a265f88fce5f38e2e0c10",
-      "proofs/m0/routing_p010_static_ci.py": "521557b712f70963ccc3f2b8a590e748953ce93c"
+      "proofs/m0/routing_p010_oci_static_ci.py": "c408739dce67f6277cec0feed4d94c599803887b"
     },
-    "scope": "Exact wheel and metadata only, existing CPython x64, standard public windows-2025, one job first attempt, 15 min, logs only, no paid use/install/import/native load/PBF/graph",
-    "expected_evidence": "LAP_ROUTING_RECEIPT and inventory/native/notice/stage logs, exact provenance claims and hash, private workspace and cleanup, blocked slices preserved.",
-    "recovery": "Consumed and reconciled. No replay or further job under D-111.",
-    "run_id": 46219608144,
-    "job_id": 141211172267,
-    "run_attempt": 1,
-    "observed_status": "completed",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46219608144",
-    "conclusion": "success",
-    "receipt": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json",
-    "event_receipt": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json",
-    "review": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
-    "disarm_sha": "2d829b522057c017d260263262dd85e53f727a9d",
-    "result": "Static inspection succeeded, exact wheel integrity, 58 files, 34 AMD64, regional MD5/polygon retrieved; runtime blocked on provenance/rights/security and data link/size. No replay."
+    "image_digest": "sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2",
+    "scope": "One first-attempt ubuntu-24.04 standard public hosted x64 job, 15 min, 4 MiB OCI metadata, 32 layers, 1 GiB compressed, 3 GiB expanded, 8 GiB headroom, 256 KiB BBBike metadata, no image execution/install/PBF GET/graph; logs only",
+    "expected_evidence": "LAP_OCI_EVENT and LAP_OCI_RECEIPT or bounded preflight hold; actual run/attempt/head, manifest/config/layer hashes, logical package/notice and native inventory, regional metadata, cleanup and holds",
+    "recovery": "Prior D-111 reconciled and consumed. Check exact QA head and run history; no retry, no duplicate activation. Reconcile terminal evidence and disarm workflow."
   },
   "authority": {
-    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services. Owner explicitly accepts P0-B as engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation beginning with P0.10 exact routing engine, licensed regional road data, dependencies, security, compatibility and acquisition review. D-110. Preserve existing acceptance criteria and approval boundaries; no acquisition, installation, CI activation, PBF download, production, hosting, owner-device changes or M1 inferred. Owner explicitly authorises bounded R0 P0.10 Stage A static acquisition/inspection of exact Windows x64 pyvalhalla 3.9.3, publisher provenance and BBBike Johannesburg checksum/polygon metadata, one standard public Windows x64 CI job, no installation/native execution/PBF acquisition/graph construction/production/M1. D-111. All prior security and cost limits preserved.",
+    "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services. Owner explicitly accepts P0-B as engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation beginning with P0.10 exact routing engine, licensed regional road data, dependencies, security, compatibility and acquisition review. D-110. Preserve existing acceptance criteria and approval boundaries; no acquisition, installation, CI activation, PBF download, production, hosting, owner-device changes or M1 inferred. Owner explicitly authorises bounded R0 P0.10 Stage A static acquisition/inspection of exact Windows x64 pyvalhalla 3.9.3, publisher provenance and BBBike Johannesburg checksum/polygon metadata, one standard public Windows x64 CI job, no installation/native execution/PBF acquisition/graph construction/production/M1. D-111. All prior security and cost limits preserved. Owner explicitly authorises the bounded R0 P0.10 Stage A2 static-only OCI inspection exactly as specified in the verified checkpoint; duplicate identical messages constitute one operation, not two. One standard public Ubuntu x64 first-attempt job only; exact digest, reviewed caps, no runtime/installation/PBF GET/graph/production/M1. All prior boundaries retained. D-112.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority."
   }

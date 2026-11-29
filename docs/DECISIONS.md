@@ -126,4 +126,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | D-111 | 2026-11-29 | APPROVED | Bounded R0 P0.10 Stage A static acquisition and inspection of exact Windows x64 pyvalhalla 3.9.3 wheel, publisher provenance and BBBike Johannesburg checksum/polygon metadata only, one standard public Windows x64 CI job. No installation, native execution, PBF acquisition, graph construction, production or M1. All existing controls retained. | Explicit owner approval; [review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) |
 
+| D-112 | 2026-11-29 | APPROVED | Bounded R0 P0.10 Stage A2 static-only exact official Ubuntu AMD64 OCI inspection, one standard public hosted Ubuntu x64 job first attempt, reviewed caps and BBBike metadata only; no container execution, install, PBF acquisition, graph, production or M1. D-111 consumed; identical approvals do not authorise duplicate execution. | Explicit owner approval; [exact scope](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#5-proposed-p010-stage-a2-single-bounded-static-oci-inspection-not-runtime) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
