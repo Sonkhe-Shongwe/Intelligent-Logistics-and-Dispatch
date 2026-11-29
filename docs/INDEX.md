@@ -130,3 +130,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL corrected environment runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_ENV_RECEIPT.json) (actual version and build PASS, full initdb still 0xc0000135).
 
 - [PostgreSQL synthetic reduced-token access receipt](engineering/m0/P0_B_POSTGRESQL_TEMP_ACCESS_RECEIPT.json) and [diagnostic source](../proofs/m0/postgresql_temp_access_ci.py) (private tempfile access failed under reduced token; inherited sibling access passed; actual engine untested).
+
+- [PostgreSQL inherited workspace cancellation evidence](engineering/m0/P0_B_POSTGRESQL_RUNTIME_INHERITED_CANCELLED.json) (pg_ctl startup reached; no final runtime receipt or acceptance).
