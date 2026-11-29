@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-09-IDENTITY-AUTHORISED-20261129",
-    "parent_sha": "641ec487f4b93089bb3e72d95e6ec8e574b9b40a",
+    "id": "LAP-P0-09-IDENTITY-ONCE-PREPARED-20261129",
+    "parent_sha": "68a62947fa25426edea94ca7187526849e880aa1",
     "date": "2026-11-29",
-    "scope": "Owner approval of conditional PostgreSQL and bounded R0 Identity feasibility",
+    "scope": "Write-ahead exact R0 disposable Identity proof source and unique activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.09 actual bounded Identity feasibility on approved conditional PostgreSQL 18, reused reviewed graph and disposable Windows CI.",
-    "next_action": "Prepare separate HTTP Identity harness with reviewed pinned dependencies and isolated PostgreSQL startup/cleanup; record exact source/activation and validate before unique CI activation. No replay of P0.06/07.",
+    "scope": "P0.09 source reviewed and exact activation prepared; actual compile/runtime acceptance pending.",
+    "next_action": "Verify actual QA source and prepared activation, publish once with expected HEAD; inspect exact run/attempt/job, reconcile terminal Identity receipt and disarm. No replay.",
     "read": [
+      "docs/engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md",
       "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json",
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json",
@@ -174,19 +175,19 @@
     ]
   },
   "operation": {
-    "state": "RECONCILED",
-    "id": "LAP-P0-06-PG-RUNTIME-HANDLES-ONCE-20261129",
-    "authority": "Existing owner full bounded P0.06 approval; native handle lifetime correction only",
-    "branch": "qa/p0-06-pg-runtime-handles-20261129",
-    "source_sha": "e16085cdcc613edf96a4527c1053299148814000",
-    "source_tree": "3cd2ffe90a204f10e86277c56134b657e64ff740",
-    "expected_parent_sha": "e16085cdcc613edf96a4527c1053299148814000",
-    "activation_sha": "94cc84ea6d882c4b4d2a0ec4bc10daca4790abbf",
-    "activation_tree": "cbb63f3774d346b8f38f081f408f60c845cb416f",
-    "marker_path": "qa/p0-06/APPROVAL_PG_RUNTIME_HANDLES_20261129.json",
-    "marker_blob": "4b06fb65cd440e73127e44a8624f0e337e9f73a6",
-    "workflow_path": ".github/workflows/p0-06-pg-runtime-handles-once.yml",
-    "workflow_blob": "b514ef046beb64b195b50c6683a2fc97659550ef",
+    "state": "PREPARED",
+    "id": "LAP-P0-09-IDENTITY-ONCE-20261129",
+    "authority": "D-109 explicit owner approved complete bounded P0.09 Identity feasibility at R0 including reviewed acquisition, disposable CI execution, evidence publication",
+    "branch": "qa/p0-09-identity-20261129",
+    "source_sha": "65275ea07fd9b2e639cc11a9e8afc9200c3a74a5",
+    "source_tree": "3681fe23f87352e9c7d8b17fc147a513f02d7e2f",
+    "expected_parent_sha": "65275ea07fd9b2e639cc11a9e8afc9200c3a74a5",
+    "activation_sha": "c9014fa259c5fa5b9fb3b3305416a5956c07f69f",
+    "activation_tree": "a82faf2e2454fa2833a7477d74c17f252a8283aa",
+    "marker_path": "qa/p0-09/APPROVAL_IDENTITY_20261129.json",
+    "marker_blob": "1ccfd25db8dc1e99552c3088adccff270a56ace4",
+    "workflow_path": ".github/workflows/p0-09-identity-once.yml",
+    "workflow_blob": "0288fd70fe2036d44ffe68caaf1c5c84876dcdc9",
     "source_pins": {
       "proofs/m0/postgresql_p06_ci_harness.cs": "23d36888d74c9f0f364f8392cc30ff78915ab643",
       "proofs/m0/postgresql_runtime_ci_build.py": "c3057b09a12f0d81c67478b22224d7153f7d0f1d",
@@ -206,21 +207,14 @@
       "proofs/m0/postgresql_restore_observed_lock.json": "0a1c379435206c6c6ebccaa6786b7fe44134af71",
       "proofs/m0/sqlite_runtime_stage_a.py": "e531f369864d2d94c9305a9a0555ed70e621a791",
       "proofs/m0/database_sqlite_recovery_probe.py": "e7d4225780c9a003d13456c6d28647ca8db286c8",
-      "proofs/m0/sqlite_restore_observed_lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+      "proofs/m0/sqlite_restore_observed_lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369",
+      "proofs/m0/identity_p09_ci_harness.cs": "6deaf6e384b4cea0ae9df49270acc2c94925048d",
+      "proofs/m0/identity_p09_fixture.json": "8bff5ac63a76bdd33c0dbc7cc7b040987a7333a3",
+      "proofs/m0/identity_p09_runtime_ci.py": "1d4ddb61027ece0415e4291136b45e1c076db1a5"
     },
-    "scope": "Standard public Windows x64, 15 min logs only; same input/security gates and fixture, DEVNULL for no-input native commands, private SQL file only for psql, precise errno/winerror, incremental evidence and owned stop. No ACL changes, new install, Identity or M1.",
-    "expected_evidence": "Exact run/source, native commands and identity, nine actual database cases and owned cleanup, or precise failure.",
-    "recovery": "Consumed and reconciled. Do not reactivate or rerun; inspect recorded evidence if needed.",
-    "run_id": 46216078499,
-    "job_id": 141200406450,
-    "run_attempt": 1,
-    "observed_status": "completed",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46216078499",
-    "conclusion": "success",
-    "result": "Nine actual database cases passed; 15 additional race pairs passed; verified owned server identity, shutdown and cleanup; no replay.",
-    "receipt": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json",
-    "stage_receipt": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json",
-    "disarm_sha": "4b20b623764f078e050bda6c6d567e6cd1ef2281"
+    "scope": "One standard public Windows x64 15-minute logs-only job; already reviewed exact native and managed inputs; separate synthetic Identity HTTPS harness; no DB01-09 rerun, no real data or external hosting, production or M1",
+    "expected_evidence": "Exact run source/activation/attempt, I01-I09 actual cases, locked build, private loopback server identity and owned stop/cleanup or precise failure.",
+    "recovery": "Inspect actual ref/run; no replay. Reconcile terminal evidence and disarm."
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services.",
