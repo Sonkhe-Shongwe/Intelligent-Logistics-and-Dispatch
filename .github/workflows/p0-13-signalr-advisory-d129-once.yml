@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   signalr-advisory-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-advisory-d129-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '92f8f235c35dd4c2435e1b9d9134e0e3d16ad3e4' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
