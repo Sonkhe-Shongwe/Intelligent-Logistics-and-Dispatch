@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   identity-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-09-sqlite-identity-source-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '696d02890140c4b7a758bf00ee452da61eb4cd19' }}
+    if: ${{ false }} # D-118 consumed; no repeat
     runs-on: windows-2025
     timeout-minutes: 15
     env:
