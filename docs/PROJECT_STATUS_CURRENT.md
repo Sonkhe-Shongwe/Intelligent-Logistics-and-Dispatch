@@ -87,3 +87,7 @@ P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-
 ## Controlled source-build design (29 November 2026)
 
 [Design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): exact master/gitlink/registry pins and smaller one-shot CLI profile proposed; upstream workflow metadata informs resource planning, not cold build proof. Complete signed dependency lock, security, licence, provenance and resource fit OPEN. OCI held, B1 read-only closure next. No acquisition/install/build/CI or PBF/graph; P0.10 NOT_RUN, P0 9/20 (45%), P0-C 0/5; no new acceptance. Live state governs.
+
+## Stage B1 bounded closure (29 November 2026)
+
+[Controlled build design, section 9](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md#9-stage-b1-targeted-closure--terminal-preparation-disposition-29-november-2026): relevant pinned defensive source and four ancestor commits verified, 17/17 root licence documents located/read for classification; signed dependency lock, full rights/advisory applicability and R0 resource/isolation/retention held. No B2 execution. Proposed owner-approved preparation resequence P0.11 then P0.12/P0.13 while P0.10 NOT_RUN/held; original checks/order remain until decision. P0 9/20 (45%), P0-C 0/5, no new credit. Live state governs.

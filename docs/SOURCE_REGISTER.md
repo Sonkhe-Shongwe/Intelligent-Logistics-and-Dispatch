@@ -418,6 +418,20 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-408 | [OpenSSL 3.5.9 release source](https://github.com/openssl/openssl/commit/45e844fa2a14ec92d146bd8f5778ac130b6625fb) | 2026-11-29 | Resolved exact tag source; GitHub commit verification false, official release signature and port recipe not verified. |
 | S-409 | [vcpkg binary caching](https://learn.microsoft.com/en-us/vcpkg/reference/binarycaching) | 2026-11-29 | Disable default/external binary caches with clear; no paid cache or storage proposal. |
 
+| S-410 | [Valhalla publisher advisory index](https://github.com/valhalla/valhalla/security/advisories) | 2026-11-29 | Indexed titles and severity recovered; exact advisory body still inaccessible. |
+| S-411 | [Polygon search change and ancestry](https://github.com/valhalla/valhalla/commit/9eecaca4ef895a74189c9a8819a95afb7db4b2b7) | 2026-11-29 | Exact commit and compare verified; polygon source guard present, formal advisory closure not established. |
+| S-412 | [Empty coordinates correction](https://github.com/valhalla/valhalla/commit/92e89e1b5c8130d5d9d64ee3ae3cc9946c7e3ff7) | 2026-11-29 | Exact ancestor and regression file listed; no execution. |
+| S-413 | [Polygon fill correction](https://github.com/valhalla/valhalla/commit/c3d78137c98c3056727d471cdd6efa971778f5bc) | 2026-11-29 | Exact ancestor, related corrective change, not proof all degenerate polygons safe. |
+| S-414 | [JSONP deprecation](https://github.com/valhalla/valhalla/commit/2b74c4cfb41a0987e7803380949a5eaa753cabc3) | 2026-11-29 | Exact ancestor; source deprecation, no security certification. |
+| S-415 | [Exact RapidJSON source licence](https://github.com/Tencent/rapidjson/blob/083f359f5c36198accc2b9360ce1e32a333231d9/license.txt) | 2026-11-29 | Actual text read; MIT plus third-party BSD and JSON licence carve-out; exclude restricted jsonchecker material and verify selected files. |
+| S-416 | [Exact utf8proc source licence](https://github.com/JuliaStrings/utf8proc/blob/79cdd5ab40c79afa559f689ffc13b76812dee1ac/LICENSE.md) | 2026-11-29 | Actual text read; MIT plus Unicode data notice. |
+| S-417 | [Ubuntu Noble SQLite package listing](https://packages.ubuntu.com/noble-updates/sqlite3) | 2026-11-29 | Indexed revision differs from older opened page; not signed snapshot metadata. |
+| S-418 | [SQLite WAL-reset backport lead](https://www.ubuntuupdates.org/package/core/noble/main/proposed/sqlite3) | 2026-11-29 | Indexed 2.10 changelog; opened cached page older; not promotion or signature proof. |
+| S-419 | [Ubuntu Noble libssl3t64](https://packages.ubuntu.com/noble/libssl3t64) | 2026-11-29 | Indexed 3.0.13-0ubuntu3.16 security listing, no signed lock. |
+| S-420 | [Ubuntu OpenSSL advisory](https://ubuntu.com/security/notices/USN-8847-1) | 2026-11-29 | Listed patched revision for specified issues, not exhaustive clearance. |
+| S-421 | [Ubuntu exact candidate snapshot metadata](https://snapshot.ubuntu.com/ubuntu/20261128T000000Z/dists/noble-security/InRelease) | 2026-11-29 | Access failed; noble and noble-updates also inaccessible. No signature or package index verified. |
+| S-422 | [GitHub standard runner specification](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | 2026-11-29 | Indexed public standard runner free compute, 4 CPU 16 GB 14 GB disk; no workload measurement. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

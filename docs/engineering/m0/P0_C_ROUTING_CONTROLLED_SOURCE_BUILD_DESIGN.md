@@ -104,3 +104,73 @@ GitHub standard public Linux/Windows runner advertises 4 CPU, 16 GB memory, 14 G
 | OSRM 26.11.0 | efficient table/route | truck custom profile and dynamic restriction/graph parity not proven |
 
 **Recommendation:** controlled Linux CLI is the most promising next design lane, not build-ready. Do not repeat OCI or move directly to a Windows cold build. First do a narrowly scoped B1 lock-and-rights closure; if no verified security/rights/signed-input path within bounded research, stop and present explicit owner alternative/sequence decision. No binding provider decision, no G17-05 scope reduction, no national graph claim. P0.10 runtime NOT_RUN; P0-C 0/5; P0 9/20 (45%); research 19/19; M0 work packages 4/9; zero new acceptance. Source progress is design and partial exact pins only. No acquisition, installation, build, CI, PBF or graph. R0 additional expenditure. See S-394–409 in [source register](../../SOURCE_REGISTER.md) and [historical distribution reconciliation](P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md).
+
+## 9. Stage B1 targeted closure | terminal preparation disposition (29 November 2026)
+
+Owner expressly requests bounded advisory, signed package lock, required dependencies/licences and R0 feasibility closure, with concrete alternative if unjustifiable; no acquisition, installation, build or CI. Live main 6cf7ec2b34dbf5f5d657f2f3d4d29f8a7e0e321c, historical D-113 reconciled, exact offline inspector receipt unchanged, no active runs or main workflows, QA disarmed. Read-only GitHub source/metadata and public documentation/index queries only. No software/data artifact or package body, no signed index file obtained, no local command or build executed, no CI, no PBF/graph, R0 additional expenditure. B1 review complete at its bounded research scope; **build readiness HOLD**, not acceptance or owner-approved change of sequence.
+
+### 9.1 Advisory applicability: materially narrowed, not cleared
+
+Publisher [advisory index](https://github.com/valhalla/valhalla/security/advisories) search result returned four titles/severity, although full page and exact GHSA-7cwp-v2h3-vx6x page retrieval failed (cache miss); GitHub advisory REST access denied in prior review. 7cwp-v2h3-vx6x and 62gg-xh5q-334r published 16 Sep 2026, high, polygon resource bounds and invalid linear cost feature crash respectively; qpf6-xp29-pg6r high, degenerate polygon matrix resource exhaustion, published 9 Jun; 85xx-39j8-r56x moderate, JSONP issue, published 25 May. Secondary CVE record CVE-2026-54716 for qpf6 reports <=3.7.0 affected, but exact publisher fixed-range closure not obtained; do not promote third-party range to full clearance. No proof of a vulnerable or fixed current executable.
+
+Exact pinned master 4d8b2061b566412ce61eb8a2001b7cfa2392356a source and path history actually read. GitHub compare confirms each candidate change below is a strict ancestor, behind=0 and merge base equals change SHA. Commit search endpoint denied; path-specific commit history succeeded, no repeat required.
+
+| Change | Exact SHA | Verified ancestry / source evidence |
+| --- | --- | --- |
+| Polygon search refactor #6156 | 9eecaca4ef895a74189c9a8819a95afb7db4b2b7 | master 92 ahead; commit changes configuration, search and avoid tests; pinned polygon_search.cc blob 29fa25c57f328fb6d2f1aa294a1b1e89f763ba3f contains vertex-count and perimeter guard, same blob at release. |
+| Empty feature correction #6328 | 92e89e1b5c8130d5d9d64ee3ae3cc9946c7e3ff7 | master 88 ahead; commit changes worker, route action, regression file. Pinned worker e25a578f7014fa785f17c1a650005289d0d0e602 and loki worker a8e34576247bce9a26095677e8fe30c00829046d contain empty-shape checks. |
+| Polygon flood-fill fix #6086 | c3d78137c98c3056727d471cdd6efa971778f5bc | master 166 ahead; related polygon correction, no formal CVE-to-patch binding. |
+| JSONP deprecation #6099 | 2b74c4cfb41a0987e7803380949a5eaa753cabc3 | master 172 ahead; worker contains deprecation handling. |
+
+Pinned config generator c00500fc0668a3661ae3e2c9ab9e48f9a8414058 default max_exclude_polygons_vertices 100. Direct CLI invokes same actor route/matrix, so removing HTTP is not a security fix. Evidence supports mitigation leads, not complete reachability, all input paths or regression proof. Formal affected/fixed version or publisher advisory patch linkage, configured limits and bounded negative regression tests with reviewed trusted fixtures still required. Do not bypass required features or claim safety from a wrapper; no crafted request execution. Keep master candidate pinned, not binding engine choice.
+
+### 9.2 Required/excluded input and notice closure
+
+Actual source CMake reads: root cd4bc5c246fbc185817ac9d91896726e2dee55dc; baldr 508ffbf1ee8c3453a1d99ce5e8785093ae9052a3 (tz generation uses make/awk); loki dcfb5549a7252f4eb8b92ee70d293344e1d75bdf (utf8proc C compiled, flatbush/vtzero); mjolnir 8e69a384d60cdb9809c64a655a456e8b63afd7ce (data tools link GEOS, SpatiaLite, LuaJIT, zlib, OpenSSL and optional expat; just_gtfs, statsd, libosmium headers); tyr 12a32f523b16443a0860c88a15d0505185e5fc19; test 7d91fe936df1bf5b68a00dc4d1fd0b193471a8e4. Source-selected candidate classification (not a resolved CMake/link graph):
+
+| Scope | Inputs |
+| --- | --- |
+| Retain for Linux CLI/data proof | cxxopts, date, rapidjson, unordered_dense, flatbush, utf8proc, vtzero, protozero, tz, libosmium, just_gtfs, cpp-statsd-client (source references/includes); exact pins in section 3. |
+| Test-only candidate | googletest, microtar; actual test target dependency mapping still required. |
+| Excluded by proposed flags/platform, verify no indirect use | dirent Windows-only include, fastcov coverage off, nanobind bindings off. Prime Server/ZeroMQ/CZMQ service off, direct cURL HTTP off, GeoTIFF off; cannot assert transitive absence until complete package/link graph. |
+| Host/graph tools | compiler C++20, CMake, make/awk, pkg-config, protobuf compiler, generated sources, Boost, zlib, SQLite, SpatiaLite, GEOS, LuaJIT, OpenSSL, LZ4, optional expat, actual transitive and system closure. |
+
+All 17 top-level gitlinks' root licence texts retrieved at exact commits (18 documents because protozero has two). Section 3 records exact pins and matching blobs except RapidJSON, now retrieved from Tencent/rapidjson canonical repository at exact 083f359f5c36198accc2b9360ce1e32a333231d9, license.txt blob 7ccc161c84b243687498a0dae5043c1da6173ac4. Root-document identity/classification, not final binary rights clearance. Read full short notices; longer composite texts reviewed for applicable terms and exceptions, file-by-file selected code/notice inclusion not mapped. 
+
+| Component | Root-document finding and pending action |
+| --- | --- |
+| cpp-statsd-client, cxxopts, dirent, fastcov, just_gtfs, microtar, unordered_dense | MIT-form; retain relevant notices, distinguish excluded/test/build-only. |
+| date | MIT per-file; collect individual authors/copyrights, root alone insufficient. |
+| flatbush | MIT plus Boost-derived bit_cast BSL-1.0; preserve both applicable notices. |
+| googletest, nanobind | BSD-3-Clause form; notice and non-endorsement. |
+| libosmium | BSL-1.0, preserve applicable terms including source distribution condition. |
+| protozero | BSD-2-Clause form plus Apache-2.0 folly material; review actual source and applicable notices/patent terms. |
+| rapidjson | MIT plus third-party BSD and JSON-licenced material; upstream identifies bin/jsonchecker as restricted component. Exclude from build/distribution, inspect selected headers and imported code; no approval to redistribute unreviewed archive. |
+| tz | Generally public-domain declaration with named BSD-3-Clause exceptions; map actual generated database/source and retain applicable rights. |
+| utf8proc | MIT original/new work plus Unicode data licence; retain Unicode notice/conditions where incorporated. |
+| vtzero | BSD-2-Clause. |
+
+just_gtfs .gitmodules blob 3906885f070f0d384fee1ca8905f7881c6bf984c maps nested doctest to onqtam/doctest at existing pin f25235f4c2f8a5fcf8e888114a90864ef5e4bf56; only relevant if selected tests require, not reviewed for incorporation. No blanket recursive fetch. Remaining nested inputs, full file-level notices, distro package copyright texts, static linkage, generated data and output SBOM remain OPEN. No owner acceptance of new licence terms inferred. Source-level licence map advances; rights gate not cleared.
+
+### 9.3 Signed Ubuntu package lock: failed to establish
+
+Candidate timestamp 20261128T000000Z. Exact noble, noble-updates and noble-security InRelease URLs attempted via read-only web retrieval; all inaccessible. No raw signature, trusted-key fingerprint, signed Packages digest or exact selected binary digest/size/architecture chain obtained. No .deb, tarball or archive acquired. Ubuntu Snapshot documentation establishes mechanism only. Exact apt dependency graph, transitive package/source revisions and immutable host/toolchain manifest not resolved. No fabricated signed pins.
+
+Official Ubuntu package search indexed sqlite3 Noble security 3.45.1-1ubuntu2.8; noble-updates search showed 2.9, but opened cached page actually 2.7. Secondary UbuntuUpdates indexed changelog claims WAL-reset repair in 2.10 and conflicting proposed/updates context; opened pages materially older (2.7 and older proposed). No verified promotion into signed stable/security pockets, actual backport patch or source-ID evidence. Do not install proposed, assume a backport, or infer safety from the upstream major number. A signed updated source/package or separately reviewed supported upstream SQLite remains a dependency, not a pin. Official indexed libssl3t64 Noble 3.0.13-0ubuntu3.16 security corroborates USN-8847-1 for specified fixes, not exhaustive patch clearance or exact snapshot contents. Previous binutils/Python reviewed revisions retained, no host package check. Remaining OpenSSL support/applicability, protobuf matched compiler/library, all host/runtime dependencies and redistribution rights open. Signed metadata unavailable in current access lane; do not request build approval based on these leads.
+
+### 9.4 R0 resource and evidence verdict
+
+GitHub standard public runner specification reconfirmed from current indexed documentation: free compute, 4 CPU, 16 GB RAM, 14 GB SSD advertised, not measured free disk or account audit. No change to R0 policy. Prior actual upstream run durations 55m29s Linux and 108m12s Windows, not cold-build evidence. Proposed 90-minute Linux/2 jobs/10 GiB memory/8 GiB scratch/1 GiB compressed-input envelope remains unmeasured and not authorised; exact dependency sizes and host isolation enforcement unknown. Logs-only mode cannot carry output to a later job or deliver a verified distributable; requires a separate retention/rights decision or combined authorised same-job proof. No credible enforceable build envelope while input lock incomplete. The exact offline 60-check inspector test remains historical and was not repeated. No B2 activation, build script or acquisition request prepared.
+
+### 9.5 Concrete alternative engineering direction (owner decision required)
+
+**Recommend re-sequence P0-C, retain P0.10 as NOT_RUN/held.** B1 is terminal bounded preparation review, not reason to loop the same inaccessible endpoints. Controlled native Valhalla remains a conditional candidate, OCI/wheel remain held, ORS/GraphHopper/OSRM prior feature/rights holds unchanged. No engine selected or substituted. Do not use a public demo API or simulated roads as a routing pass.
+
+Proposed revised sequence (preparation-only until separately authorised):
+1. P0.11 map feasibility preparation: review exact MapLibre package, local style/fonts/sprites/archive licence and regional asset source/attribution; design synthetic, visibly labelled map/list selection and unavailable/stale cases, separate actual licensed regional WebGL asset proof; no bulk downloads. Existing 150 assets/100 routes and actual regional requirements unchanged.
+2. P0.12 solver feasibility preparation: exact native .NET OR-Tools and transitive pin/security/notice review, freeze independently specified 25-job/12-vehicle synthetic directed matrix with explicit unknown/unreachable and profile semantics plus tiny exhaustive oracle, independent hard-constraint validator, same objective and unserved/status requirements. Synthetic matrix is an interface/test fixture, not geographical routing evidence. Do not award P0.12 before actual full existing criteria including native runtime, results and measurements.
+3. P0.13 scheduler preparation: deterministic synthetic canonical events, ordered replay, checkpoint, reconnect/idempotency, restart fixture; no production schema or implementation. Actual separate proof required.
+4. Return to P0.10 only on material new evidence: complete signed dependency and notice closure plus verified advisory disposition and viable free build/isolation/retention proposal, or an alternative engine demonstrated at source/design level to meet the same truck/directed matrix/route parity obligations with a credible exact distribution/security path. If none, bring binding owner architecture decision, not weakened acceptance or indefinite investigation.
+5. P0.14 physical joint proof and P0.19 remain dependent on actual required preceding runtime evidence; no substitute with synthetic fixture or CI. P0-C cannot close until P0.10 actual regional and national feasibility disposition and all other checks pass. No new package or phase start before owner approves revised sequence, no M1.
+
+Existing order C1-C5 in proof plan remains authoritative until explicit owner decision; this proposal does not change it. Recommended owner action: approve revised P0-C preparation sequence starting P0.11 with P0.10 held, all original criteria unchanged, read-only R0 preparation only. Alternative: retain C1 blocked until independent signed-input and advisory evidence is available. Do not ask for B2 acquisition approval now. P0.10 NOT_RUN, P0 9/20 (45%), P0-C 0/5; research 19/19, M0 packages 4/9, no production implementation. No new CI, acquisition, installation, build, graph or spend. See S-410–422.

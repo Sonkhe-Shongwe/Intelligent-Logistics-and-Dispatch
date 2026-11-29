@@ -144,3 +144,7 @@ Whiteouts apply to lower layers only; reject ambiguous symlink/non-directory anc
 ## 14. D-110 | Controlled source-build design
 
 [Controlled source-build feasibility design](P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md) records exact master/gitlink pins, upstream Linux and Windows job metadata, smaller native CLI mode, critical vcpkg baseline security holds, proposed signed Ubuntu snapshot lock, SBOM/licence/provenance and R0 staged resource/authority design. Complete dependency lock and rights/security closure not established; OCI further acquisition remains held. B1 read-only lock/rights closure next; no acquisition, installation, build or CI. No acceptance change. See S-394–409.
+
+## 15. D-110 | B1 bounded closure and owner sequence decision
+
+[Controlled build design, section 9](P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md#9-stage-b1-targeted-closure--terminal-preparation-disposition-29-november-2026): exact defensive source and four ancestors verified, all 17 top-level licence roots reviewed for classification, signed Ubuntu lock and full security/rights/resource closure not obtained. B2 not justified; propose revised independent preparation sequence P0.11, P0.12, P0.13 subject to owner decision, P0.10 held and all acceptance unchanged. No further repeated OCI acquisition or B1 loop; no build/CI. S-410–422.
