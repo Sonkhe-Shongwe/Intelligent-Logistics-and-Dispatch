@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "LAP-P009-SQLITE-IDENTITY-D118-RECONCILED-20261129",
-    "parent_sha": "8b92076660413a16d71d3eddc34b315a5a80394c",
+    "parent_sha": "486a05c7ccdf9f916a0142089643799cf9c49b8f",
     "date": "2026-11-29",
-    "scope": "Actual D-118 one-use SQLite Identity first-attempt proof 9/9 PASS, receipt reviewed, activation disarmed, five acceptance points restored; next approval boundary",
+    "scope": "Actual D-118 one-use SQLite Identity first-attempt proof 9/9 PASS, receipt reviewed, activation disarmed, five acceptance points restored; next approval boundary; current specification cross-references reconciled",
     "state": "RECONCILED"
   },
   "phase": {

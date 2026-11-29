@@ -1,6 +1,6 @@
 # P0-C | Geospatial, solver and simulation proof preparation (proposal)
 
-29 November 2026. P0-B historical P0.06–09 owner acceptance under D-110 retained; current P0.09 reopened under D-115. C1–C5 acceptance IDs/criteria retained; D-114 revises read-only preparation order P0.11 -> P0.12 -> P0.13, P0.10 held. [Hardware-aware review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) is read-only research, not a resequence or scope change. P0-C 0/5, current P0 8/20; no new acquisition, install, execution or provider selection authorised by this proposal. P0-C is M0.5; M1 remains unauthorised. Preserve D-003 national map/routing objective, D-106/107/108 cloud-first R0 rules, and conditional SQLite D-115. Prior research remains historical evidence; Valhalla, MapLibre and OR-Tools are candidates, not selected production dependencies.
+29 November 2026. P0-B historical P0.06–09 owner acceptance under D-110 retained; P0.09 reopened under D-115 and restored by D-118; owner review separate. C1–C5 acceptance IDs/criteria retained; D-114 revises read-only preparation order P0.11 -> P0.12 -> P0.13, P0.10 held. [Hardware-aware review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) is read-only research, not a resequence or scope change. P0-C 0/5, current P0 9/20; no new acquisition, install, execution or provider selection authorised by this proposal. P0-C is M0.5; M1 remains unauthorised. Preserve D-003 national map/routing objective, D-106/107/108 cloud-first R0 rules, and conditional SQLite D-115. Prior research remains historical evidence; Valhalla, MapLibre and OR-Tools are candidates, not selected production dependencies.
 
 | Order | Acceptance check | Bounded proposed proof |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Original acceptance criteria remain unchanged; D-114 supersedes original prepara
 
 ## D-114–116 owner approval and active preparation
 
-P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md), source-level preparation with unresolved exact acquisition pins. Next read-only P0.12 then P0.13; return precise execution proposals only after rights, provenance, security, resource and R0 preflight. P0.10 held; no synthetic map or matrix substitution for geographical evidence. D-115 SQLite Identity reproof separate, current P0.09 NOT_RUN; D-116 architecture and benchmark preparation only. No new acquisition, CI, installation, build or M1.
+P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md), source-level preparation with unresolved exact acquisition pins. Next read-only P0.12 then P0.13; return precise execution proposals only after rights, provenance, security, resource and R0 preflight. P0.10 held; no synthetic map or matrix substitution for geographical evidence. D-115 SQLite Identity reproof separate, D-118 actual PASS restored P0.09; D-116 architecture and benchmark preparation only. No new acquisition, CI, installation, build or M1.
 
 ## P0.12 preparation checkpoint
 
@@ -30,4 +30,4 @@ P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REV
 
 ## P0.13 preparation and cross-proof readiness
 
-[Simulation and recovery preparation](P0_C_SIMULATION_RECOVERY_PREPARATION.md) freezes a declarative deterministic tape and manual oracle, SQLite transaction/fence/checkpoint/reconnect scenarios and exact next source-preparation approval proposal. All D-114 initial read-only reviews P0.11–13 documented; actual P0.11/12/13 NOT_RUN, P0.10 held. P0.09 SQLite Identity source preparation recommended next, explicit owner approval required; no acquisition, build, CI or runtime. No acceptance change.
+[Simulation and recovery preparation](P0_C_SIMULATION_RECOVERY_PREPARATION.md) freezes a declarative deterministic tape and manual oracle, SQLite transaction/fence/checkpoint/reconnect scenarios and exact next source-preparation approval proposal. All D-114 initial read-only reviews P0.11–13 documented; actual P0.11/12/13 NOT_RUN, P0.10 held. Historical next dependency P0.09 source preparation subsequently approved and executed under D-117/118; actual I01–09 PASS, P0 9/20. P0.13 source-only approval proposed next; no new acquisition/build/CI/runtime authority.
