@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   simulation-partial-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-simulation-source-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '12506032f8974b57ac0122880872341a65ee5996' }}
+    if: ${{ false }} # D-120 consumed; no repeat
     runs-on: windows-2025
     timeout-minutes: 15
     env:
