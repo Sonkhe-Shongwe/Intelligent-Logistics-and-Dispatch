@@ -122,3 +122,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL runtime rights-gate receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_NOTICE_GATE_RECEIPT.json) and [additional notice evidence](engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json) (all six text hashes verified; runtime not reached).
 
 - [PostgreSQL successful build and native loader-failure receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_LOADER_RECEIPT.json) (initdb exit 0xC0000135, DB01–09 not run).
+
+- [PostgreSQL static loader diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json) and [parser source](../proofs/m0/postgresql_loader_diagnosis_ci.py) (no ordinary missing import in inspected locations; actual loader cause unresolved).
