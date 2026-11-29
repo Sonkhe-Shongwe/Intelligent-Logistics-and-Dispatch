@@ -1513,6 +1513,9 @@ def main():
     finally:
         R["cleanup"]=root is None or not root.exists()
 if __name__=="__main__":
+    raise SystemExit("D131_TEXT_ONLY: consumed D130 runner disabled")
+
+if __name__=="__main__":
     try:
         main()
     except Exception as e:
