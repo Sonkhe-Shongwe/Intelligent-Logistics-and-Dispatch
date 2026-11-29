@@ -120,5 +120,8 @@ def main():
     print("LAP_P07_RECEIPT "+json.dumps(receipt,ensure_ascii=True,separators=(",",":")),flush=True)
     return 0 if receipt["status"]=="REVIEW_REQUIRED" else 1
 
+if __name__ == "__main__":
+    raise SystemExit("D128_METADATA_ONLY: inherited runner disabled")
+
 if __name__=="__main__":
     sys.exit(main())

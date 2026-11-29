@@ -96,5 +96,8 @@ def main():
     print("LAP_PG_TEMP_ACCESS "+json.dumps(r,ensure_ascii=True,separators=(",",":")),flush=True)
     return 0 if r["status"]=="REVIEW_REQUIRED" else 1
 
+if __name__ == "__main__":
+    raise SystemExit("D128_METADATA_ONLY: inherited runner disabled")
+
 if __name__=="__main__":
     sys.exit(main())

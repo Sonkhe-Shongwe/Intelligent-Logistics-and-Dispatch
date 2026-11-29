@@ -81,5 +81,8 @@ def run():
         for name,fn in [('stock_race',race),('idempotency',duplicate),('rollback',rollback),('scope_fk',foreign_key),('interval_guard',overlap),('backup',backup)]:check(name,fn)
         c.close()
     return {'environment':{'platform':platform.platform(),'python':platform.python_version(),'sqlite':sqlite3.sqlite_version,'journal':journal},'scope':'disposable Linux stdlib SQLite, rollback journal only; not target Windows/EF Core/WAL/production','results':results}
+if __name__ == "__main__":
+    raise SystemExit("D128_METADATA_ONLY: inherited runner disabled")
+
 if __name__=='__main__':
     result=run();print(json.dumps(result,indent=2));raise SystemExit(any(x['status']!='PASS' for x in result['results']))

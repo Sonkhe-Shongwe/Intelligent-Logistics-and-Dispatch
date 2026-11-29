@@ -109,5 +109,8 @@ def main():
     print(json.dumps(receipt,indent=2,ensure_ascii=True))
     return 0 if receipt["status"]=="PASS_METADATA_ONLY" else 1
 
+if __name__ == "__main__":
+    raise SystemExit("D128_METADATA_ONLY: inherited runner disabled")
+
 if __name__=="__main__":
     sys.exit(main())

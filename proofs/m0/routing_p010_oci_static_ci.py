@@ -649,6 +649,9 @@ def main():
             cleanup=cleaned,container_executed=False,installed=False,pbf_get=False,graph=False,
             advisory_clearance=False,licence_clearance=False,signature_verified=False),sort_keys=True),flush=True)
     return 0 if result.startswith("STATIC_INVENTORY_COMPLETE") and cleaned else 2
+if __name__ == "__main__":
+    raise SystemExit("D128_METADATA_ONLY: inherited runner disabled")
+
 if __name__=="__main__":
     try:
         if sys.argv[1:]==["--self-test-only"]:
