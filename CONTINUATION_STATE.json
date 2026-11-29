@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D136-COMPILER-INPUT-SOURCE-PREPARED-20261129",
-    "parent_sha": "0718c92dca932ba3de06be150321a37dd8ddd011",
+    "id": "LAP-P0-ENGINEERING-EFFICIENCY-AUDIT-20261129",
+    "parent_sha": "ac29578cd7dc7852c79e07fab587537fb3c61711",
     "date": "2026-11-29",
-    "scope": "D-136 owner approval, pinned upstream compiler path review and isolated disabled source scaffolds; conditional D-137 installed-toolchain inventory proposal",
+    "scope": "Targeted engineering efficiency audit and practical outcome-batch proposal; no execution or policy amendment",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,12 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "REVIEW",
-    "scope": "D-136 source-only preparation published, exact installed SDK/reference-pack hashes, imported target/task closure and actual compiler inputs held. D-135 consumed. P0.13 PARTIAL zero points; P0 9/20 (45%).",
-    "next_action": "Owner accepts D-136 source-only review and explicitly approves bounded R0 D-137 installed SDK/reference-pack inventory only under section 31. One standard public Windows x64 first-attempt file-hash-only job, no network acquisitions, SDK/MSBuild/Csc invocation, restore, build or runtime. Review actual manifest before any capture authority; no replay or credit.",
+    "scope": "Owner requested review of stalled progress. D-136 preserved, D-137 unapproved inventory proposal parked pending review. Targeted efficiency audit complete; proposed D-138 limited standard-toolchain trust and outcome-batch A, no execution or acceptance change.",
+    "next_action": "Owner explicitly approves or revises D-138 limited methodology amendment and bounded first practical outcome batch A under sections 2 and 4 of docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md. Until then no acquisition, build, CI activation or policy change. D-137 not approved or consumed; do not issue it absent explicit direction.",
     "read": [
+      "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/specification/PHASE_WORKFLOW.md",
       "docs/engineering/m0/P0_C_SIGNALR_D135_RESTORE_RECEIPT.json",
       "docs/engineering/m0/P0_C_SIGNALR_D134_RESTORE_RECEIPT.json",
       "docs/engineering/m0/P0_C_SIGNALR_D133_RESTORE_RECEIPT.json",
@@ -176,14 +179,13 @@
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "proofs/m0/sqlite_restore_observed_lock.json",
       "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
       "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "D-135 consumed/disarmed; no replay. D-136 source-only branch verified, no activation.",
-      "D-137 installed toolchain file inventory requires separate approval; actual target/task closure and compiler-input capture separately held.",
-      "S09/S10, P0.10/11/12 holds, P0.14/19 physical and D-115 broader recovery/spatial/load/national objective remain mandatory. No M1."
+      "Preserve D-135 consumed and D-136 source-only evidence; D-137 unapproved/parked.",
+      "D-138 proposal only; if approved pursue A1 real transport and A2 actual rendered UI as independent bounded lanes, no automatic credit.",
+      "Remaining P0 acceptance, physical tests, national objective, R0, rights/security and M1 boundary unchanged."
     ]
   },
   "operation": {
