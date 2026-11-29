@@ -1,0 +1,77 @@
+name: P0.13 SignalR source/import diagnostics D-134 one use
+on:
+  push:
+    branches: ['qa/p0-13-signalr-restore-sources-d134-20261129']
+    paths:
+      - 'qa/p0-13/APPROVAL_SIGNALR_RESTORE_SOURCES_D134_20261129.json'
+permissions:
+  contents: read
+jobs:
+  signalr-restore-sources-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-restore-sources-d134-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '607a6253cb14fb22845d68d6f2df60b4872c0ee2' }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '607a6253cb14fb22845d68d6f2df60b4872c0ee2'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-13/APPROVAL_SIGNALR_RESTORE_SOURCES_D134_20261129.json') '452d97bace45fdd149a4bb4507f7fceba6e2884c'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-13-signalr-restore-sources-d134-once.yml', 'qa/p0-13/APPROVAL_SIGNALR_RESTORE_SOURCES_D134_20261129.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '607a6253cb14fb22845d68d6f2df60b4872c0ee2'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '607a6253cb14fb22845d68d6f2df60b4872c0ee2'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '46ac345a5d9ac31b20c3a68e3e6b559ff69813f4'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-13/APPROVAL_SIGNALR_RESTORE_SOURCES_D134_20261129.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P013-SIGNALR-RESTORE-SOURCES-ONCE-20261129-D134' -or $m.source_sha -cne '607a6253cb14fb22845d68d6f2df60b4872c0ee2' -or $m.source_tree -cne '46ac345a5d9ac31b20c3a68e3e6b559ff69813f4' -or $m.source_pins.Count -ne 165 -or $m.mode -cne 'signalr-restore-sources') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact restore-only source tree and 165 tracked blob pins verified.'
+      - name: Fresh audit, exact 14 archives and local locked restore only
+        timeout-minutes: 13
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D134_APPROVAL: 'LAP-P013-SIGNALR-RESTORE-SOURCES-ONCE-20261129-D134'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B proofs/m0/signalr_d132_restore_ci.py
+          exit $LASTEXITCODE
