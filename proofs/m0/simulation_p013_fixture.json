@@ -1,0 +1,262 @@
+{
+  "Id": "SIM-T1-v1",
+  "Schema": 1,
+  "StartUtc": "2026-01-01T06:00:00Z",
+  "Horizon": 1000,
+  "Workspace": "W1",
+  "Run": "R1",
+  "Events": [
+    {
+      "Id": "E01",
+      "Tick": 0,
+      "Phase": 30,
+      "Seq": 1,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E02",
+      "Tick": 30,
+      "Phase": 20,
+      "Seq": 2,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E03",
+      "Tick": 60,
+      "Phase": 40,
+      "Seq": 3,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E04",
+      "Tick": 180,
+      "Phase": 20,
+      "Seq": 4,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E05",
+      "Tick": 360,
+      "Phase": 30,
+      "Seq": 5,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E06",
+      "Tick": 360,
+      "Phase": 10,
+      "Seq": 6,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E07",
+      "Tick": 390,
+      "Phase": 30,
+      "Seq": 7,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E08",
+      "Tick": 420,
+      "Phase": 20,
+      "Seq": 8,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E09",
+      "Tick": 420,
+      "Phase": 40,
+      "Seq": 9,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E10",
+      "Tick": 540,
+      "Phase": 20,
+      "Seq": 10,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E11",
+      "Tick": 720,
+      "Phase": 20,
+      "Seq": 11,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E12",
+      "Tick": 780,
+      "Phase": 20,
+      "Seq": 12,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E13",
+      "Tick": 780,
+      "Phase": 40,
+      "Seq": 13,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E14",
+      "Tick": 980,
+      "Phase": 20,
+      "Seq": 14,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 0
+    },
+    {
+      "Id": "E15",
+      "Tick": 660,
+      "Phase": 20,
+      "Seq": 15,
+      "Workspace": "W1",
+      "Run": "R1",
+      "Schema": 1,
+      "Generation": 1
+    }
+  ],
+  "ExpectedOrder": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E06",
+    "E05",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E15",
+    "E11",
+    "E12",
+    "E13",
+    "E14"
+  ],
+  "ExpectedSnapshots": [
+    {
+      "After": "E06",
+      "A": 90,
+      "V1": 10,
+      "V2": 0,
+      "Accepted": 0,
+      "Hold": 0,
+      "Reserved": 0,
+      "Tank1": 9400,
+      "Tank2": 10000,
+      "Metres": 3000,
+      "Fuel": 600
+    },
+    {
+      "After": "E08",
+      "A": 90,
+      "V1": 0,
+      "V2": 10,
+      "Accepted": 0,
+      "Hold": 0,
+      "Reserved": 0,
+      "Tank1": 9400,
+      "Tank2": 10000,
+      "Metres": 3000,
+      "Fuel": 600
+    },
+    {
+      "After": "E12",
+      "A": 90,
+      "V1": 0,
+      "V2": 2,
+      "Accepted": 8,
+      "Hold": 0,
+      "Reserved": 0,
+      "Tank1": 9400,
+      "Tank2": 9400,
+      "Metres": 6000,
+      "Fuel": 1200
+    },
+    {
+      "After": "E14",
+      "A": 90,
+      "V1": 0,
+      "V2": 0,
+      "Accepted": 8,
+      "Hold": 2,
+      "Reserved": 0,
+      "Tank1": 9400,
+      "Tank2": 9000,
+      "Metres": 8000,
+      "Fuel": 1600
+    }
+  ],
+  "Final": {
+    "Consumed": 15,
+    "AcceptedGroups": 13,
+    "Rejected": "E05",
+    "Stale": "E15",
+    "Outstanding": 2,
+    "V1Metres": 3000,
+    "V2Metres": 5000,
+    "TollCents": 500,
+    "FuelCents": 3520,
+    "CombinedCents": 4020,
+    "V1Position": "X",
+    "V2Position": "B",
+    "V3Position": "B",
+    "V1Blocked": true,
+    "V1Held": true,
+    "V2Held": false,
+    "Plan": 2
+  },
+  "Cases": {
+    "S01": "Ordering, past scheduling, same-tick cascade",
+    "S02": "Pause/step/resume and 1x/10x/60x/headless",
+    "S03": "Child exit before transfer commit",
+    "S04": "Child exit after transfer commit",
+    "S05": "Delivery receipt and outbox redelivery",
+    "S06": "Fence, invalid allocation, stale arrival, key conflict",
+    "S07": "Interrupted staging, corrupt and wrong version",
+    "S08": "SQLite backup, isolated restore and process restart",
+    "S09": "Real authenticated transport reconnect (held); cursor protocol diagnostic",
+    "S10": "150 assets, 5 virtual second sampling; real pacing and bounded load diagnostic"
+  }
+}
