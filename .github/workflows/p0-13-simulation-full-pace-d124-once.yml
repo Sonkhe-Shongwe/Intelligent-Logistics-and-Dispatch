@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   simulation-full-pace-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-remaining-d123-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == 'c1188a787d1733e11d413b4793a47a27d1a75e67' }}
+    if: ${{ false }} # D-124 consumed; no repeat
     runs-on: windows-2025
     timeout-minutes: 30
     env:
