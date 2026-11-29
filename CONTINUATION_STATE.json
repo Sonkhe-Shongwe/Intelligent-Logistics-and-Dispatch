@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A-RECONCILED-20261129",
-    "parent_sha": "3049b2f2c2f3640512457ae122ee5d45038e5881",
+    "id": "LAP-P0-10-STATIC-A-RECONCILED-COUNT-VERIFIED-20261129",
+    "parent_sha": "a3083158e561fe62a9536056b0daf6f48c5a2a6f",
     "date": "2026-11-29",
-    "scope": "Publish verified static wheel and regional metadata evidence; disarm consumed job and hold runtime",
+    "scope": "Reconcile report import count to exact preserved Stage A receipt; no acceptance or operation change",
     "state": "RECONCILED"
   },
   "phase": {
