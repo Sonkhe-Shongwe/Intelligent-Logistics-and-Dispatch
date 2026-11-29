@@ -162,3 +162,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-120 P0.13 partial execution failure receipt](engineering/m0/P0_C_SIMULATION_D120_FAILURE_RECEIPT.json) ([review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#8-d-120-terminal-reconciliation-compile-failure-runtime-not_run), CS7036, runtime NOT_RUN, disarmed).
 
 - [D-121 corrected P0.13 source and separate execution proposal](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#9-d-121-corrected-source-and-separate-execution-proposal) (one-line correction, uncompiled, D-120 preserved).
+
+- [D-122 corrected partial simulation actual receipt](engineering/m0/P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json) ([review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#11-d-122-terminal-reconciliation-ten-partial-diagnostics-passed-zero-acceptance-points), 10 PASS_SLICE, 3 held, disarmed, zero points).

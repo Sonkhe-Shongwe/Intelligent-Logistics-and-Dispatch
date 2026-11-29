@@ -43,3 +43,7 @@ Owner accepted restored P0-B and approved disposable simulation/recovery source 
 ## D-121 source correction
 
 [Corrected source and separate proposal](P0_C_SIMULATION_SOURCE_REVIEW.md#9-d-121-corrected-source-and-separate-execution-proposal): one-line nullable Snapshot constructor fix on new isolated branch at cccce47a7ece0ff0b20b6449794ab3824efff5ed; no compilation or runtime. D-120 disarmed and failure preserved; future branch/approval gate binding explicitly requires separate authority. P0.13 NOT_RUN, P0 9/20. Original criteria and holds unchanged.
+
+## D-122 corrected partial execution reconciliation
+
+[Actual receipt](P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json) and [review](P0_C_SIMULATION_SOURCE_REVIEW.md#11-d-122-terminal-reconciliation-ten-partial-diagnostics-passed-zero-acceptance-points): first-attempt corrected build and ten partial diagnostics passed, S02-FULL/S09/S10 HELD_NOT_RUN. D-120 compile failure preserved, D-122 consumed/disarmed. P0.13 PARTIAL zero points, P0 9/20. Remaining-scope design/source preparation only proposed for separate owner approval. Original C4/G17-04/08 and physical gates unchanged; no M1.
