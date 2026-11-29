@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-B1-CLOSURE-HOLD-20261129",
-    "parent_sha": "6cf7ec2b34dbf5f5d657f2f3d4d29f8a7e0e321c",
+    "id": "LAP-P0-10-LOCAL-WSL-DIAGNOSTIC-20261129",
+    "parent_sha": "b6e894c7c346aaffeff98ebd55e21a111745a9e7",
     "date": "2026-11-29",
-    "scope": "D-110 bounded B1 review: advisory mitigation ancestry and top-level licence map verified; signed dependency/resource closure held; revised sequence proposed for owner decision; no execution",
+    "scope": "Owner-reported WSL diagnostic and Resolute dependency leads; no acquisition/build/runtime or acceptance change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "B1 bounded review complete, build readiness HOLD; exact advisory applicability, signed Ubuntu closure, full rights and enforceable R0 resource/isolation/retention gates unresolved. P0.10 NOT_RUN; no B2, OCI or Windows wheel acquisition. Proposed P0-C preparation resequence requires explicit owner approval.",
-    "next_action": "Owner decision: approve revised P0-C preparation order starting P0.11 map package/asset rights review, then P0.12 solver and P0.13 scheduler independent preparation with clearly synthetic fixtures, keeping P0.10 NOT_RUN/held and all original criteria, dependency gates and physical P0.14/P0.19 unchanged. Read-only R0 scope only; no acquisition, installation, build, CI or M1. Alternatively keep C1 blocked until materially new signed dependency/advisory/rights and free resource evidence. Do not repeat B1 or offline suite without changed evidence. No new phase/provider selection.",
+    "scope": "B1 bounded review complete, build readiness HOLD; exact advisory applicability, signed Ubuntu closure, full rights and enforceable R0 resource/isolation/retention gates unresolved. P0.10 NOT_RUN; no B2, OCI or Windows wheel acquisition. Proposed P0-C preparation resequence requires explicit owner approval. Owner local WSL2 Resolute startup and cached SQLite/OpenSSL leads recorded; no build readiness change.",
+    "next_action": "Within D-110, reconcile owner-local read-only cached apt simulation if supplied; assess practical hybrid feasibility proposal using actual Resolute metadata, not Noble assumptions. No new acquisition/install/build/CI/graph without explicit authority. Owner decision required before changing binding execution methodology or P0-C sequence. Preserve P0.10 NOT_RUN and original criteria.",
     "read": [
       "docs/engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md",
       "docs/engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json",
