@@ -154,3 +154,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.13 deterministic simulation and recovery preparation](engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md) (read-only event tape, manual oracle, recovery/reconnect and cross-proof readiness; P0.09 source-only approval proposed next).
 
 - [P0.09 SQLite Identity source review](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) (D-117 source-only, isolated verified source and separate conditional activation proposal).
+
+- [D-118 actual SQLite Identity receipt](engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json) (9/9 PASS, [reconciled](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md), one-use consumed/disarmed).

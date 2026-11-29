@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P009-SQLITE-IDENTITY-D118-ISSUED-20261129",
-    "parent_sha": "3dbb088e795323b224f607c0372aeece01055f63",
+    "id": "LAP-P009-SQLITE-IDENTITY-D118-RECONCILED-20261129",
+    "parent_sha": "8b92076660413a16d71d3eddc34b315a5a80394c",
     "date": "2026-11-29",
-    "scope": "Exact first-attempt run observed; reconcile actual terminal evidence and disarm, no retry",
+    "scope": "Actual D-118 one-use SQLite Identity first-attempt proof 9/9 PASS, receipt reviewed, activation disarmed, five acceptance points restored; next approval boundary",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,30 +148,34 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "D-114 revised read-only P0-C preparation active; P0.10 NOT_RUN/held after B1, D-113 consumed; P0.11 initial read-only review completed with package/version and source/licence evidence, exact npm integrity/lock, regional archive source/hash/caps and final asset manifest unresolved. No execution or release clearance. D-115 conditional patched SQLite local-first; P0.09 current provider reproof NOT_RUN, historical PostgreSQL I01–09 preserved, P0 8/20 (40%). D-116 candidate architecture/benchmark preparation only; no new measured fit. P0.12 initial preparation reviewed; stable OR-Tools 9.15.6755 publisher archive metadata, dependency/security and native rights holds, frozen synthetic tiny/25-job-12-vehicle specification and independent validator; no actual oracle/solver execution. P0.12 NOT_RUN. P0.13 read-only preparation reviewed: frozen synthetic event tape and hand-worked expected stock/custody/fuel/cost, transaction/fence/checkpoint/reconnect cases, existing 13-package SQLite lock evidence; actual runtime NOT_RUN. D-114 ordered initial reviews P0.11–13 complete at documentation scope; no new execution permission. Next explicit approval boundary: P0.09 selected-provider disposable proof source preparation only; no repeat of DB01–09 or prior PostgreSQL Identity. D-117 source-only preparation authorised and completed at published isolated source f48b111441210b48391f51ef8ee6363f232b668e, four new proof files, no workflows, explicit hard stop. Review source and exact conditional activation proposal; no compiled or runtime evidence; P0.09 NOT_RUN.",
-    "next_action": "D-118 issued run 46254843016 job 141321032154 attempt 1; inspect exact terminal status/logs, verify receipt and disarm consumed activation, never rerun. No score credit pending actual evidence.",
+    "status": "BLOCKED",
+    "scope": "D-118 actual P0.09 SQLite-backed Identity proof reconciled, 9/9 PASS at hosted Windows x64 scope, P0-B engineering acceptance 4/4 restored, P0 9/20 (45%). Owner package review separate. D-114 initial P0.11–13 read-only preparation complete; P0.10 actual routing held, P0.11/12 acquisition readiness held, P0.13 deterministic tape prepared NOT_RUN. D-115 conditional SQLite, physical recovery/spatial/load and offline gates remain; D-116 architecture preparation only. No new execution authority.",
+    "next_action": "OWNER REVIEW AND APPROVAL REQUIRED: acknowledge restored P0-B engineering acceptance and approve bounded R0 P0.13 disposable simulation/recovery proof SOURCE PREPARATION ONLY on isolated source branch, using frozen SIM-T1-v1 tape, historical exact 13-package SQLite lock, existing .NET shared framework and read-only exact client/transport dependency review. Preserve S01–S10 and G17-04/08 original criteria; prepare deterministic scheduler, transaction/fence/checkpoint/reconnect test source and separately reviewable proof proposal; no acquisition/restore/build/test/CI/install/deployment/owner-device changes/M1 or new dependency adoption. If exact SignalR client closure unresolved, keep transport held, do not claim full P0.13 readiness or substitute protocol tests. See P0_C_SIMULATION_RECOVERY_PREPARATION.md and SQLite Identity source review section 7.",
     "read": [
       "docs/engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md",
-      "docs/engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md",
+      "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+      "docs/engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md",
+      "docs/engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md",
+      "docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md",
       "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
-      "docs/engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json",
-      "docs/engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json",
       "proofs/m0/sqlite_restore_observed_lock.json",
+      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
+      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
+      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
       "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
-      "docs/SOURCE_REGISTER.md",
-      "docs/engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md"
+      "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "After explicit one-use approval, verify live main and isolated source, exact successor and activation bindings; reconcile actual first-attempt receipt and cleanup before any acceptance or retry.",
-      "If actual I01–09 fully pass and source/native/rights/security/run evidence reviewed, restore P0.09 five points only; historical P0.07 not repeated. If blocked preserve reason and stop.",
-      "P0.13 separate preparation/approval; P0.10/11/12 holds, physical P0.14/P0.19 and D-115 recovery/spatial/load remain. No M1."
+      "After explicit P0.13 source-only approval, prepare exact source and conditional execution proposal; no actual execution until separately authorised.",
+      "P0.10/11/12 held pending material new security/rights/source evidence; no repeat of consumed D-118 or prior proofs. P0.14/P0.19 physical, national scope and D-115 recovery/spatial/load mandatory.",
+      "P0.15–20 remain open/partial as scorecard; M1 not authorised."
     ]
   },
   "operation": {
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "id": "LAP-P009-SQLITE-IDENTITY-ONCE-20261129-D118",
     "authority": "D-118 explicit owner one-use conditional approval",
     "branch": "qa/p0-09-sqlite-identity-source-20261129",
@@ -345,8 +349,13 @@
     "run_id": 46254843016,
     "job_id": 141321032154,
     "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46254843016"
+    "observed_status": "completed",
+    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46254843016",
+    "conclusion": "success",
+    "receipt": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+    "review": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md",
+    "disarm_sha": "2cc3209ccb4ce9543d25389766ab13d9c45d2140",
+    "result": "Actual SQLite Identity I01–09 9/9 PASS, exact 13 package raw/signed hashes and native source/hash, fresh audit, locked restore/build/runtime exit 0, cleanup true, artifacts 0. D-118 consumed; no replay. P0.09 five points restored."
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services. Owner explicitly accepts P0-B as engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation beginning with P0.10 exact routing engine, licensed regional road data, dependencies, security, compatibility and acquisition review. D-110. Preserve existing acceptance criteria and approval boundaries; no acquisition, installation, CI activation, PBF download, production, hosting, owner-device changes or M1 inferred. Owner explicitly authorises bounded R0 P0.10 Stage A static acquisition/inspection of exact Windows x64 pyvalhalla 3.9.3, publisher provenance and BBBike Johannesburg checksum/polygon metadata, one standard public Windows x64 CI job, no installation/native execution/PBF acquisition/graph construction/production/M1. D-111. All prior security and cost limits preserved. Owner explicitly authorises the bounded R0 P0.10 Stage A2 static-only OCI inspection exactly as specified in the verified checkpoint; duplicate identical messages constitute one operation, not two. One standard public Ubuntu x64 first-attempt job only; exact digest, reviewed caps, no runtime/installation/PBF GET/graph/production/M1. All prior boundaries retained. D-112. Owner explicitly authorises one bounded R0 P0.10 Stage A3 corrected static-only OCI inspection, remaining source preparation, no redundant regional metadata, one first-attempt standard public Ubuntu x64 job, original controls and caps, no installation, container execution, PBF acquisition, graph or M1. D-113. Owner explicitly approves revised read-only P0-C preparation order P0.11, P0.12, P0.13 while P0.10 held (D-114); patched SQLite as conditional local-first single-engine candidate subject to mandatory provider-specific Identity, recovery, spatial and physical load proofs (D-115 supersedes only provider direction of D-109); proposed hardware-aware architecture and benchmark preparation candidates only (D-116). R0, original acceptance and execution boundaries preserved; no acquisition, installation, CI, deployment, owner-device changes or M1. Owner explicitly approves bounded R0 P0.09 SQLite-backed Identity disposable proof SOURCE PREPARATION ONLY, using previously reviewed dependency graph and I01–09 semantics, isolated source branch. Preserve acceptance criteria and all prior boundaries. No acquisition, restore, build, runtime tests, CI activation, installation, deployment, owner-device changes or M1. D-117. Source-only candidate published with intentional disabled execution gate; future execution requires separate explicit approval. Owner explicitly authorises D-118 exact conditional R0 one-use P0.09 SQLite Identity execution proposal section 5 at main 7ffb04d37264b6748c984c57cb6372f0c56c58fb and prior source f48b111441210b48391f51ef8ee6363f232b668e. Minimal gate change only; 13 pinned dependencies, security/rights, locked restore, disposable build and I01–09 on one first-attempt standard public Windows x64 job; stated caps, write-ahead, logs-only, fail-closed, cleanup/disarm; no retries, new dependency/terms, owner-device, deployment, production or M1.",

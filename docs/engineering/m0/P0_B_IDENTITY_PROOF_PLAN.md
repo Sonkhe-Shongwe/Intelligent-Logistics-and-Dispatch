@@ -47,3 +47,7 @@ P0.09 earns five points under equivalent hosted provider/RID scope. P0 9/20 (45%
 ## D-117 selected-provider source preparation
 
 [SQLite Identity source review](P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) records explicit source-only approval and isolated source f48b111441210b48391f51ef8ee6363f232b668e, separate conditional execution proposal. Historical PostgreSQL receipts remain valid at original scope, not transferred. P0.09 NOT_RUN, P0 8/20. No acquisition, restore, build, CI or runtime authorised by D-117.
+
+## D-118 selected-provider reproof complete
+
+[Actual SQLite Identity receipt](P0_B_SQLITE_IDENTITY_D118_RECEIPT.json) and [reconciliation](P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md#7-d-118-terminal-reconciliation-actual-pass-at-proof-scope): run 46254843016, I01–09 9/9 actual PASS, exact native SQLite 3.54.1, 13 packages matched, fresh audit, cleanup/disarm. P0.09 restored, P0-B 4/4, P0 9/20. Owner review separate, no duplicate credit or expanded release/physical proof.
