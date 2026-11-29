@@ -583,6 +583,11 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-561 | [OR-Tools routing penalties](https://developers.google.com/optimization/routing/penalties) | 2026-11-29 | Opened optional disjunction penalty semantics; fixture-specific dominance proof independently derived. |
 | S-562 | [Pinned routing search enums and parameters](https://github.com/google/or-tools/blob/551ad10d94835c99e5e1e684500d3db398c0e345/ortools/constraint_solver/routing_enums.proto) | 2026-11-29 | Exact enum and [parameter proto](https://github.com/google/or-tools/blob/551ad10d94835c99e5e1e684500d3db398c0e345/ortools/constraint_solver/routing_parameters.proto) read; no generated C# or actual execution. |
 
+| S-563 | [SQLite transaction control](https://www.sqlite.org/lang_transaction.html) | 2026-11-29 | Reopened one-writer and transaction/busy semantics; no execution. |
+| S-564 | [SQLite online backup API](https://www.sqlite.org/backup.html) | 2026-11-29 | Reopened provider-consistent snapshot guidance; restore proof not performed. |
+| S-565 | [SQLite write-ahead logging](https://www.sqlite.org/wal.html) | 2026-11-29 | Reopened WAL concurrency, local-host and attached database limits, checkpoint and WAL-reset discussion; no fresh exact native security clearance. |
+| S-566 | [ASP.NET Core SignalR .NET client](https://learn.microsoft.com/en-us/aspnet/core/signalr/dotnet-client?view=aspnetcore-10.0) | 2026-11-29 | Opened .NET client package requirement despite access banner; no exact client dependency lock or reconnect runtime proof. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

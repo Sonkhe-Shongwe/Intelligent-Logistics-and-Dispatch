@@ -150,3 +150,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.11 map and offline candidate review](engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md) (D-114 read-only preparation, acquisition held; D-115 SQLite reproof, D-116 candidate preparation).
 
 - [P0.12 native solver candidate and synthetic fixture review](engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md) (read-only; package metadata, tiny oracle and frozen 25/12 specification; native execution held).
+
+- [P0.13 deterministic simulation and recovery preparation](engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md) (read-only event tape, manual oracle, recovery/reconnect and cross-proof readiness; P0.09 source-only approval proposed next).

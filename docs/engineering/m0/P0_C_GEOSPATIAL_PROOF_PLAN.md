@@ -27,3 +27,7 @@ P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REV
 ## P0.12 preparation checkpoint
 
 [Native solver candidate and frozen synthetic fixture design](P0_C_SOLVER_CANDIDATE_REVIEW.md) reviewed under D-114; exact stable publisher metadata, tiny oracle expectation, deterministic 25/12 specification, independent validator and proof design recorded. NuGet lock/native security/rights and exact scope unresolved; P0.12 NOT_RUN. Next P0.13 read-only preparation. No execution or acceptance change.
+
+## P0.13 preparation and cross-proof readiness
+
+[Simulation and recovery preparation](P0_C_SIMULATION_RECOVERY_PREPARATION.md) freezes a declarative deterministic tape and manual oracle, SQLite transaction/fence/checkpoint/reconnect scenarios and exact next source-preparation approval proposal. All D-114 initial read-only reviews P0.11–13 documented; actual P0.11/12/13 NOT_RUN, P0.10 held. P0.09 SQLite Identity source preparation recommended next, explicit owner approval required; no acquisition, build, CI or runtime. No acceptance change.
