@@ -1,0 +1,1822 @@
+"""D-132: exact SignalR locked restore only, no compilation or package runtime."""
+import datetime as dt
+import base64
+import stat
+import subprocess
+import tempfile
+import zipfile
+import xml.etree.ElementTree as ET
+import gzip
+import hashlib
+import io
+import json
+import os
+import pathlib
+import re
+import shutil
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+OP="LAP-P013-SIGNALR-RESTORE-ONCE-20261129-D132"
+BRANCH="refs/heads/qa/p0-13-signalr-restore-d132-20261129"
+INDEX="https://api.nuget.org/v3/index.json"
+VINDEX="https://api.nuget.org/v3/vulnerabilities/index.json"
+TARGETS={
+  "microsoft.aspnetcore.signalr.client": "10.0.15",
+  "microsoft.aspnetcore.signalr.client.core": "10.0.15",
+  "microsoft.aspnetcore.http.connections.client": "10.0.15",
+  "microsoft.aspnetcore.signalr.protocols.json": "10.0.15",
+  "microsoft.aspnetcore.signalr.common": "10.0.15",
+  "microsoft.extensions.dependencyinjection": "10.0.15",
+  "microsoft.extensions.logging": "10.0.15",
+  "microsoft.aspnetcore.http.connections.common": "10.0.15",
+  "microsoft.extensions.logging.abstractions": "10.0.15",
+  "microsoft.extensions.options": "10.0.15",
+  "microsoft.aspnetcore.connections.abstractions": "10.0.15",
+  "microsoft.extensions.dependencyinjection.abstractions": "10.0.15",
+  "microsoft.extensions.primitives": "10.0.15",
+  "microsoft.extensions.features": "10.0.15",
+  "microsoft.aspnetcore.identity.entityframeworkcore": "10.0.15",
+  "microsoft.entityframeworkcore": "10.0.15",
+  "microsoft.entityframeworkcore.relational": "10.0.15",
+  "microsoft.entityframeworkcore.sqlite.core": "10.0.15",
+  "sqlite": "3.54.1",
+  "sqlitepclraw.bundle_e_sqlite3": "3.0.5",
+  "microsoft.data.sqlite.core": "10.0.15",
+  "microsoft.entityframeworkcore.abstractions": "10.0.15",
+  "microsoft.entityframeworkcore.analyzers": "10.0.15",
+  "microsoft.extensions.dependencymodel": "10.0.15",
+  "sqlitepclraw.config.e_sqlite3": "3.0.5",
+  "sqlitepclraw.core": "3.0.5",
+  "sqlitepclraw.provider.e_sqlite3": "3.0.5",
+  "microsoft.aspnetcore.app.runtime.win-x64": "10.0.15"
+}
+M=1024**2
+START=time.monotonic()
+R={"operation_id":OP,"status":"HELD","run_id":os.environ.get("GITHUB_RUN_ID"),
+   "run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),"activation_sha":os.environ.get("GITHUB_SHA"),
+   "started_utc":dt.datetime.now(dt.timezone.utc).isoformat(),"targets":TARGETS,
+   "requests":[],"pages":[],"results":{},"known_comparisons":[],"unknowns":[],
+   "wire_bytes":0,"decoded_bytes":0,"temporary_files_written":0,"archive_acquisition":False,
+   "restore_issued":False,"restore_command_passed":False,"build_compile_runtime":False,"persistent_cache":False,"artifact_upload":False}
+
+class Hold(RuntimeError): pass
+def need(ok,msg):
+    if not ok: raise Hold(msg)
+def deadline():
+    need(time.monotonic()-START<780,"CONTROLLER_DEADLINE")
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        raise urllib.error.HTTPError(req.full_url,code,msg,headers,fp)
+OPENER=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),
+    urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+PAGE=re.compile(r"https://api\.nuget\.org/v3-vulnerabilities/(?:[0-9.]+/)+vulnerability\.(base|update)\.json\Z")
+def unique(pairs):
+    out={}
+    for k,v in pairs:
+        need(k not in out,"DUPLICATE_JSON_KEY")
+        out[k]=v
+    return out
+def get(url):
+    deadline()
+    need(url in (INDEX,VINDEX) or PAGE.fullmatch(url),"OFFICIAL_METADATA_PATH_ONLY")
+    need(len(R["requests"])<4 and all(x["url"]!=url for x in R["requests"]),"GET_CAP_OR_DUPLICATE")
+    cap=16*M-R["wire_bytes"]
+    need(cap>0,"WIRE_TOTAL_CAP")
+    tick=time.monotonic()
+    rec={"url":url,"status":None,"wire_bytes":0}
+    R["requests"].append(rec)
+    buf=bytearray()
+    try:
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D132-restore-only/1.0"})
+        with OPENER.open(req,timeout=30) as resp:
+            rec["status"]=resp.status
+            need(resp.status==200 and resp.geturl()==url,"HTTP_RESPONSE")
+            enc=resp.headers.get("Content-Encoding","identity").lower()
+            need(enc in ("gzip","identity"),"ENCODING")
+            rec["encoding"]=enc
+            length=resp.headers.get("Content-Length")
+            if length is not None: need(length.isdigit() and int(length)<=cap,"WIRE_LENGTH_CAP")
+            while True:
+                deadline()
+                need(time.monotonic()-tick<30,"REQUEST_DEADLINE")
+                if len(buf)==cap:
+                    need(length is not None and int(length)==cap,"WIRE_CAP_BOUNDARY")
+                    break
+                chunk=resp.read(min(65536,cap-len(buf)))
+                if not chunk: break
+                buf.extend(chunk)
+                rec["wire_bytes"]=len(buf)
+            need(length is None or len(buf)==int(length),"CONTENT_LENGTH_MISMATCH")
+            need(time.monotonic()-tick<=30,"REQUEST_DEADLINE")
+        data=bytes(buf)
+        rec["wire_sha256"]=hashlib.sha256(data).hexdigest()
+        dc=min(32*M,64*M-R["decoded_bytes"])
+        need(dc>0,"DECODED_TOTAL_CAP")
+        if enc=="gzip":
+            with gzip.GzipFile(fileobj=io.BytesIO(data)) as z: data=z.read(dc+1)
+        rec["decoded_bytes"]=len(data)
+        need(len(data)<=dc,"DECODED_CAP")
+        R["decoded_bytes"]+=len(data)
+        rec["metadata_sha256"]=hashlib.sha256(data).hexdigest()
+        need(not data.startswith(b"PK"),"ARCHIVE_DENIED")
+        deadline()
+        return json.loads(data,object_pairs_hook=unique)
+    except urllib.error.HTTPError as e:
+        rec["status"]=e.code
+        e.close()
+        raise Hold("HTTP_STATUS_"+str(e.code)) from None
+    finally:
+        R["wire_bytes"]+=rec["wire_bytes"]
+        rec["elapsed_seconds"]=round(time.monotonic()-tick,6)
+
+# NuGet numeric 1-4 segment versions; stable pins only. SemVer prerelease
+# identifiers compared case-insensitively, numeric before text, release last.
+VR=re.compile(r"([0-9]+(?:\.[0-9]+){0,3})(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?\Z")
+def version(s):
+    m=VR.fullmatch(s)
+    need(m is not None,"UNSUPPORTED_VERSION")
+    nums=tuple(map(int,m[1].split(".")))
+    nums=nums+(0,)*(4-len(nums))
+    pre=m[2]
+    if pre is None: return (nums,1,())
+    labels=tuple((0,int(x)) if x.isdigit() else (1,x.lower()) for x in pre.split("."))
+    return (nums,0,labels)
+def bounds(s):
+    s=s.strip()
+    if VR.fullmatch(s): return (version(s),True,None,False)
+    need(len(s)>=3 and s[0] in "[(" and s[-1] in "])","UNSUPPORTED_RANGE")
+    if "," not in s:
+        need(s[0]=="[" and s[-1]=="]","UNSUPPORTED_SINGLE_RANGE")
+        v=version(s[1:-1].strip())
+        return (v,True,v,True)
+    need(s.count(",")==1,"UNSUPPORTED_RANGE")
+    a,b=(x.strip() for x in s[1:-1].split(","))
+    lo=version(a) if a else None
+    hi=version(b) if b else None
+    li=s[0]=="["; ui=s[-1]=="]"
+    need((lo is not None or not li) and (hi is not None or not ui),"INVALID_UNBOUNDED_RANGE")
+    need(lo is None or hi is None or lo<hi or (lo==hi and li and ui),"INVALID_RANGE")
+    return lo,li,hi,ui
+def affected(pin,s):
+    v=version(pin); lo,li,hi,ui=bounds(s)
+    return (lo is None or v>lo or (li and v==lo)) and (hi is None or v<hi or (ui and v==hi))
+def timestamp(s):
+    need(isinstance(s,str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)",s),"TIMESTAMP_FORMAT")
+    v=dt.datetime.fromisoformat(s.replace("Z","+00:00"))
+    need(v.utcoffset()==dt.timedelta(0),"TIMESTAMP_NOT_UTC")
+    return v
+
+KNOWN=[
+ ("GHSA-67wp-ghc2-fw2g","microsoft.aspnetcore.app.runtime.win-x64","10.0.0-preview.1.25120.3","10.0.15"),
+ ("GHSA-334f-vvp4-7g6p","microsoft.aspnetcore.signalr.common","10.0.0","10.0.13"),
+ ("GHSA-wr8v-9x5q-ggcm","microsoft.aspnetcore.app.runtime.win-x64","10.0.0-preview.1.25120.3","10.0.15")]
+def audit():
+    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true"
+         and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows"
+         and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"
+         and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1"
+         and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true"
+         and os.environ.get("LAP_D132_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+    R["scratch_free_bytes"]=shutil.disk_usage(pathlib.Path(os.environ["RUNNER_TEMP"])).free
+    need(R["scratch_free_bytes"]>=2*1024**3,"SCRATCH_MINIMUM")
+    need(len(TARGETS)==28 and all(version(v)[1]==1 for v in TARGETS.values()),"TARGET_PINS")
+    # Pure in-process assertions, no external requests.
+    need(affected("10.0.0","[10.0.0-preview.1.25120.3, 10.0.15)") and
+         not affected("10.0.15","[10.0.0-preview.1.25120.3,10.0.15)") and
+         affected("3.0.5","[3.0.5]") and not affected("3.0.5","(,3.0.5)") and
+         affected("3.0.5","(,3.0.5]") and affected("3.0.5","3.0.5"),"RANGE_SELF_CHECK")
+    index=get(INDEX)
+    need(isinstance(index,dict) and any(x.get("@type")=="VulnerabilityInfo/6.7.0" and x.get("@id")==VINDEX for x in index["resources"]),"VULNERABILITY_RESOURCE_BINDING")
+    vi=get(VINDEX)
+    need(isinstance(vi,list) and len(vi)==2 and all(isinstance(x,dict) for x in vi),"INDEX_PAGE_COUNT")
+    entries={x["@name"]:x for x in vi}
+    need(set(entries)=={"base","update"} and len({x["@id"] for x in vi})==2,"INDEX_NAMES_OR_DUPLICATE")
+    now=dt.datetime.now(dt.timezone.utc)
+    times={k:timestamp(v["@updated"]) for k,v in entries.items()}
+    for k in ("base","update"):
+        x=entries[k]; match=PAGE.fullmatch(x["@id"])
+        need(match is not None and match[1]==k,"PAGE_PATH_BINDING")
+        age=(now-times[k]).total_seconds()
+        R["pages"].append({"name":k,"url":x["@id"],"updated":x["@updated"],"age_seconds":age})
+        need(age>=-300,"FUTURE_TIMESTAMP")
+    need(times["base"]<=times["update"] and (now-times["update"]).total_seconds()<=48*3600,"STALE_OR_UNORDERED_UPDATE")
+    for k,pin in TARGETS.items(): R["results"][k]={"version":pin,"entries":[],"affected_count":0}
+    seen=set()
+    for page in R["pages"]:
+        data=get(page["url"])
+        if data==[]: data={}
+        need(isinstance(data,dict),"PAGE_SCHEMA")
+        page["package_count"]=len(data); page["advisory_entry_count"]=0; page["target_entries"]=0
+        for ident,items in data.items():
+            deadline()
+            need(isinstance(ident,str) and ident==ident.lower() and isinstance(items,list),"PACKAGE_SCHEMA")
+            page["advisory_entry_count"]+=len(items)
+            for item in items:
+                need(isinstance(item,dict) and isinstance(item.get("url"),str) and
+                     type(item.get("severity")) is int and 0<=item["severity"]<=3 and
+                     isinstance(item.get("versions"),str),"ADVISORY_SCHEMA")
+                if ident not in TARGETS: continue
+                page["target_entries"]+=1
+                row={"page":page["name"],"url":item["url"],"severity":item["severity"],"range":item["versions"]}
+                key=(ident,row["url"],row["severity"],row["range"])
+                if key in seen:
+                    row["duplicate_additive_entry"]=True
+                seen.add(key)
+                try:
+                    row["affected"]=affected(TARGETS[ident],row["range"])
+                    if row["affected"]: R["results"][ident]["affected_count"]+=1
+                except Hold as e:
+                    row["affected"]=None; row["hold"]=str(e)
+                    R["unknowns"].append({"id":ident,**row})
+                R["results"][ident]["entries"].append(row)
+        page["complete"]=True
+    for ghsa,ident,lo,hi in KNOWN:
+        matches=[x for x in R["results"][ident]["entries"] if x["url"].lower()=="https://github.com/advisories/"+ghsa.lower()]
+        expected=(version(lo),True,version(hi),False)
+        comparable=[]
+        for x in matches:
+            try:
+                lo_v,li,hi_v,ui=bounds(x["range"])
+                previous="10.0."+str(int(hi.split(".")[-1])-1)
+                comparable.append(lo_v==version(lo) and li and
+                    ((hi_v==version(hi) and not ui) or (hi_v==version(previous) and ui))
+                    and x["affected"] is False and not affected(TARGETS[ident],"["+lo+","+hi+")"))
+            except Hold: comparable.append(False)
+        check={"id":ident,"advisory":ghsa,"introduced":lo,"fixed":hi,"pin":TARGETS[ident],
+               "matching_entries":matches,"published_range_matched":any(comparable)}
+        R["known_comparisons"].append(check)
+        if not check["published_range_matched"]: R["unknowns"].append({"id":ident,"advisory":ghsa,"hold":"KNOWN_RANGE_NOT_MATCHED"})
+    R["affected_pins"]=[k for k,v in R["results"].items() if v["affected_count"]]
+    R["zero_entry_pins"]=[k for k,v in R["results"].items() if not v["entries"]]
+    need(len(R["requests"])==4 and all(x.get("complete") for x in R["pages"]),"INCOMPLETE_FEED")
+    need(not R["unknowns"] and not R["affected_pins"],"SECURITY_HOLD")
+    R["advisory_status"]="EXACT_PIN_SNAPSHOT_REVIEW_REQUIRED"
+
+
+FEED=INDEX
+CERTS = (
+    "0E5F38F57DC1BCC806D8494F4F90FBCEDD988B46760709CBEEC6F4219AA6157D",
+    "5A2901D6ADA3D18260B9C6DFE2133C95D74B9EEF6AE0E5DC334C8454D1477DF4",
+    "1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D",
+)
+def configuration():
+    certificates = "\n".join('      <certificate fingerprint="%s" hashAlgorithm="SHA256" allowUntrustedRoot="false" />' %
+                             fp for fp in CERTS)
+    return """<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <config><add key="signatureValidationMode" value="require" /></config>
+  <packageSources><clear /><add key="nuget.org" value="%s" protocolVersion="3" /></packageSources>
+  <auditSources><clear /><add key="nuget.org" value="%s" /></auditSources>
+  <fallbackPackageFolders><clear /></fallbackPackageFolders>
+  <packageSourceMapping><packageSource key="nuget.org"><package pattern="*" /></packageSource></packageSourceMapping>
+  <trustedSigners><repository name="nuget.org" serviceIndex="%s">
+%s
+  </repository></trustedSigners>
+</configuration>
+""" % (FEED, FEED, FEED, certificates)
+
+def clean_env(root):
+    keys = {"systemroot","windir","path","pathext","comspec","systemdrive","os",
+            "processor_architecture","processor_identifier","number_of_processors",
+            "programfiles","programfiles(x86)","programw6432","commonprogramfiles",
+            "commonprogramfiles(x86)","commonprogramw6432"}
+    env = {k:v for k,v in os.environ.items() if k.lower() in keys}
+    for name in ("cli","home","appdata","localappdata","temp","packages","http","plugins","scratch"):
+        (root/name).mkdir()
+    env.update(DOTNET_CLI_HOME=str(root/"cli"), USERPROFILE=str(root/"home"), HOME=str(root/"home"),
+               APPDATA=str(root/"appdata"), LOCALAPPDATA=str(root/"localappdata"),
+               TEMP=str(root/"temp"), TMP=str(root/"temp"),
+               DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1",
+               DOTNET_GENERATE_ASPNET_CERTIFICATE="false", DOTNET_CLI_UI_LANGUAGE="en-US",
+               DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="true", MSBUILDDISABLENODEREUSE="1",
+               NUGET_PACKAGES=str(root/"packages"), NUGET_HTTP_CACHE_PATH=str(root/"http"),
+               NUGET_PLUGINS_CACHE_PATH=str(root/"plugins"), NUGET_SCRATCH=str(root/"scratch"))
+    return env
+
+EXPECTED={
+  "microsoft.aspnetcore.signalr.client": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.signalr.client.core",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.http.connections.client",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.client.core",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.http.connections.client",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.client.core",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.http.connections.client",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.client.core": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.signalr.protocols.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.timeprovider",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.channels",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.protocols.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.protocols.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.timeprovider",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.channels",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.aspnetcore.signalr.protocols.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.timeprovider",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.channels",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.http.connections.client": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.http.connections.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.net.http",
+        "range": "4.3.4",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.net.serversentevents",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.runtime.interopservices.runtimeinformation",
+        "range": "4.3.0",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.http.connections.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.http.connections.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.net.serversentevents",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.aspnetcore.http.connections.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.net.serversentevents",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.protocols.json": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.signalr.common",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.common": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.net.sockets",
+        "range": "4.3.0",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.text.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.text.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.dependencyinjection": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.tasks.extensions",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net9.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.tasks.extensions",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.logging": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.valuetuple",
+        "range": "4.6.2",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net9.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.extensions.dependencyinjection",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.logging.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.options",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.http.connections.common": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.text.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.aspnetcore.connections.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.text.json",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.logging.abstractions": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.buffers",
+        "range": "4.6.1",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.memory",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net9.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.diagnostics.diagnosticsource",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.buffers",
+        "range": "4.6.1",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.memory",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.options": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.valuetuple",
+        "range": "4.6.2",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net9.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.componentmodel.annotations",
+        "range": "5.0.0",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.extensions.dependencyinjection.abstractions",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.extensions.primitives",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.componentmodel.annotations",
+        "range": "5.0.0",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.connections.abstractions": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.extensions.features",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.io.pipelines",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net10.0": [
+      {
+        "id": "microsoft.extensions.features",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.extensions.features",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.io.pipelines",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": [
+      {
+        "id": "microsoft.extensions.features",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.io.pipelines",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.dependencyinjection.abstractions": {
+    ".netframework4.6.2": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.tasks.extensions",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [],
+    "net9.0": [],
+    "net10.0": [],
+    "netstandard2.0": [
+      {
+        "id": "microsoft.bcl.asyncinterfaces",
+        "range": "10.0.15",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.threading.tasks.extensions",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "netstandard2.1": []
+  },
+  "microsoft.extensions.primitives": {
+    ".netframework4.6.2": [
+      {
+        "id": "system.memory",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.runtime.compilerservices.unsafe",
+        "range": "6.1.2",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ],
+    "net8.0": [],
+    "net9.0": [],
+    "net10.0": [],
+    "netstandard2.0": [
+      {
+        "id": "system.memory",
+        "range": "4.6.3",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      },
+      {
+        "id": "system.runtime.compilerservices.unsafe",
+        "range": "6.1.2",
+        "include": None,
+        "exclude": "Build,Analyzers"
+      }
+    ]
+  },
+  "microsoft.extensions.features": {
+    ".netframework4.6.2": [],
+    "net10.0": [],
+    "netstandard2.0": []
+  }
+}
+
+MAX_ARCHIVES=128*M
+MAX_ARCHIVE=16*M
+MAX_EXPANDED=128*M
+MAX_TOTAL_EXPANDED=512*M
+R.update({"packages":[],"archive_requests":[],"archive_bytes":0,"expanded_bytes":0,
+          "peak_observed_temporary_bytes":0,"commands":[],"signed_content_holds":[]})
+def sample(root):
+    deadline()
+    total=0
+    for p in root.rglob("*"):
+        need(not p.is_symlink(),"TEMP_SYMLINK")
+        if p.is_file(): total+=p.stat().st_size
+    R["peak_observed_temporary_bytes"]=max(R["peak_observed_temporary_bytes"],total)
+    need(total<=512*M,"TEMP_CAP")
+def command(dotnet,args,root,env,label,limit):
+    deadline()
+    start=time.monotonic()
+    # Bound tool output on disk; sample during execution and stop on limit.
+    out=root/"command-output.txt"
+    p=None
+    try:
+        with out.open("wb") as fp:
+            p=subprocess.Popen([dotnet,*map(str,args)],cwd=root,env=env,stdout=fp,stderr=subprocess.STDOUT)
+            while p.poll() is None:
+                sample(root)
+                need(out.stat().st_size<=M,"COMMAND_OUTPUT_CAP")
+                need(time.monotonic()-start<limit,"COMMAND_TIMEOUT")
+                time.sleep(.1)
+        need(out.stat().st_size<=M,"COMMAND_OUTPUT_CAP")
+        raw=out.read_bytes()
+        output=raw.decode("utf-8",errors="replace").replace(str(root),"<temporary>").replace(str(pathlib.Path.home()),"<home>")
+        R["commands"].append({"name":label,"exit_code":p.returncode,"elapsed_seconds":round(time.monotonic()-start,3),
+            "output_sha256":hashlib.sha256(raw).hexdigest(),"nuget_codes":sorted(set(re.findall(r"NU\d{4}",output))),
+            "diagnostics":[line[:400] for line in output.splitlines() if re.search(r"(?i)\b(error|warning|failed)\b",line)][:12] if p.returncode else []})
+        need(p.returncode==0,"COMMAND_FAILURE_"+label)
+        return output
+    finally:
+        if p is not None and p.poll() is None:
+            system32=pathlib.Path(os.environ["SystemRoot"])/"System32"/"taskkill.exe"
+            subprocess.run([str(system32),"/PID",str(p.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,check=False)
+            if p.poll() is None: p.kill()
+            p.wait(timeout=10)
+        if out.exists(): out.unlink()
+def download(ident,path,root,item):
+    deadline()
+    need(ident in EXPECTED and TARGETS[ident]=="10.0.15","ARCHIVE_PIN")
+    url="https://api.nuget.org/v3-flatcontainer/"+ident+"/10.0.15/"+ident+".10.0.15.nupkg"
+    need(len(R["archive_requests"])<14 and len(R["requests"])==4 and
+         all(x["url"]!=url for x in R["archive_requests"]),"ARCHIVE_REQUEST_CAP")
+    cap=min(MAX_ARCHIVE,MAX_ARCHIVES-R["archive_bytes"])
+    need(cap>0,"ARCHIVE_TOTAL_CAP")
+    rec={"url":url,"status":None,"bytes":0}
+    R["archive_requests"].append(rec); R["archive_acquisition"]=True
+    h256=hashlib.sha256(); h512=hashlib.sha512(); start=time.monotonic()
+    try:
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D132-restore-only/1.0"})
+        with OPENER.open(req,timeout=30) as resp,path.open("xb") as out:
+            rec["status"]=resp.status
+            need(resp.status==200 and resp.geturl()==url and resp.headers.get("Content-Encoding","identity").lower()=="identity","ARCHIVE_HTTP")
+            length=resp.headers.get("Content-Length")
+            if length is not None: need(length.isdigit() and int(length)<=cap,"ARCHIVE_LENGTH_CAP")
+            while True:
+                deadline()
+                need(time.monotonic()-start<30,"ARCHIVE_REQUEST_DEADLINE")
+                if rec["bytes"]==cap:
+                    need(length is not None and int(length)==cap,"ARCHIVE_CAP_BOUNDARY")
+                    break
+                data=resp.read(min(65536,cap-rec["bytes"]))
+                if not data: break
+                out.write(data); out.flush(); h256.update(data); h512.update(data)
+                rec["bytes"]+=len(data); R["archive_bytes"]+=len(data)
+                sample(root)
+            need(length is None or rec["bytes"]==int(length),"ARCHIVE_LENGTH_MISMATCH")
+            need(time.monotonic()-start<=30,"ARCHIVE_REQUEST_DEADLINE")
+        need(rec["bytes"]>0,"EMPTY_ARCHIVE")
+        item.update(bytes=rec["bytes"],raw_archive_sha256=h256.hexdigest(),
+                    raw_archive_sha512=base64.b64encode(h512.digest()).decode("ascii"))
+    except urllib.error.HTTPError as e:
+        rec["status"]=e.code; e.close()
+        raise Hold("ARCHIVE_HTTP_"+str(e.code)) from None
+    finally:
+        rec["elapsed_seconds"]=round(time.monotonic()-start,6)
+
+PINS={
+  "microsoft.aspnetcore.connections.abstractions": {
+    "id": "Microsoft.AspNetCore.Connections.Abstractions",
+    "bytes": 163559,
+    "sha256": "7b57eec623ed79ca798f5f203b084b135498b31116ae0b96cb70e6eb414d47f2",
+    "sha512": "AH8gDY8s0/9G0JLwHYIUDCnUPTt93rpS7nziSGc5Vn9XRWS23kiGXCyegcw9XA6NT1WzAJjYEnDoBm3u8DH92Q==",
+    "signed": "gdR+wQ8UudWmp0zMxPYCQatkM6W8zkPQJQe/UpC2r4AQfJaB8CEKDVSnfqU6bdF4qhWtNHC9Qf0TCbWAaVCOCQ==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Connections.Abstractions.dll",
+        "bytes": 43344,
+        "sha256": "ecd4b44008553830f54bea1293e6ba3ecfef28275c01a9f562fd63ac6c361d4d"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.http.connections.client": {
+    "id": "Microsoft.AspNetCore.Http.Connections.Client",
+    "bytes": 252142,
+    "sha256": "2731f9493222445b337d9491c488a07adffdce021beea35bfb2cc593e70f151d",
+    "sha512": "G320kt/3mQ1qQRnfqE5aRas2Rn0JlIH0ZEYoa8QZOPt9ByJQQm94f8GKAu43h2TH33cKn0HzwBoVxZHT4pQjlw==",
+    "signed": "TxR1UiKDHUrKzVmiPrlF5QWROgk1GqmIAxUioZi1QaLi5fAhAgcjbs1odpoKDSfv8RxJXTPmAoQLgObZwighlg==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Http.Connections.Client.dll",
+        "bytes": 116520,
+        "sha256": "01e1e412a4db4243003b25225d66a3d258b05cfbfcdfa1bbe0db3285f4363548"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.http.connections.common": {
+    "id": "Microsoft.AspNetCore.Http.Connections.Common",
+    "bytes": 93036,
+    "sha256": "2af33129eba09a017f8e99140010ed73d13aa41a47b9c8f3a48db7de3fcb03f7",
+    "sha512": "wys821fC0VZOn87i7F2CLi/sjCjYiN6ogzzR9shR4V5xFfVvfrfII+fjQKvUdRKPIXpoeW8aC0IRr+QK/2VryQ==",
+    "signed": "lERai3qk54hE7DztFoIMZ9d3E2SJbPwIZcmS+pciOxjHA+X7lW4nQ9+DZHhq8YZuK6DlXEzWzwSuzcinWS4tXA==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Http.Connections.Common.dll",
+        "bytes": 28968,
+        "sha256": "63847ce2fa9a9f70ed7cdcb89205d30b847862d8ba28f8674893f2680b20700d"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.client": {
+    "id": "Microsoft.AspNetCore.SignalR.Client",
+    "bytes": 82786,
+    "sha256": "71ed60c5c46cdb165388494c9314f59f28c6ea6c408c53a117d1e37eec321a60",
+    "sha512": "q3+vj+ftYYvtsC2xZndOq/6ooMaM6XKzllPYoFpdvlssfgUtyMa0IpERdSyfhB1fGH/4KB904cyOFuIbqrgd4w==",
+    "signed": "mmv6w8Gt10Nqd7kz29V0IqnzrcYUeokmt1nufabfOth50LXYB2KNCzqCAfP9GO+iDc3iRuReX418uAnJjuma/A==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.dll",
+        "bytes": 20776,
+        "sha256": "e43bf73704bb62c36d7b6271637641fc175226d7f2128625108836cf3f04ddd1"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.client.core": {
+    "id": "Microsoft.AspNetCore.SignalR.Client.Core",
+    "bytes": 404405,
+    "sha256": "2817b0e05b2743957b2c4f9588e2dbdbf1807baa798858bb6ec1244877ba92c7",
+    "sha512": "tzBRppA3hzLjD4keg/jmfykksX7ns/IDgKEJSSK2UR3yrFTj+xv0O34cpCJvGoBcCHkJikkPIoN0Audo0tsmlg==",
+    "signed": "z19Lex/ADfsq2XiJoFV1RkVqgmk3P4HTEzDdQmWHxf0Tv5jhzMZXrIxUIure193M1b0mgsQoLbK3bivcQkqKvw==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+        "bytes": 211240,
+        "sha256": "e82e983306e23bbf6a9fccf0f368b7574d1e08f48e969f17c84318314f7e1d3b"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.common": {
+    "id": "Microsoft.AspNetCore.SignalR.Common",
+    "bytes": 122999,
+    "sha256": "32deda57bd249cabceed995ba58c9eb986f90eb917a35275a0dd5f512e7ea317",
+    "sha512": "sOpe0oYuoVwCJKTLaEpwtL4mrqP9b205SjkUkPnTzbrGGDSrtI40p9qP79D06xf8HDERpdGC80v+tSP8b8DB+Q==",
+    "signed": "YJ7JXv0P2NZ72ZrYQ40DI2nPDvSeoVFe51Mgm50sckjF+2IwAgSbEGj+Ekz/ojymkKSNY6jB1Kn4AlQePqNwWg==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Common.dll",
+        "bytes": 42792,
+        "sha256": "e2fdb6382db77c5c7b9c6b375a73b8c5a3c6465e959517a67a6dbbc4eddfe6f4"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.aspnetcore.signalr.protocols.json": {
+    "id": "Microsoft.AspNetCore.SignalR.Protocols.Json",
+    "bytes": 113014,
+    "sha256": "6988bd14d0b82ee6a0c7c471c089b3bc84823fbff7029be9bc8a76852d7313f4",
+    "sha512": "2nVVw0KW0u2Jra6NADKSOPkHAWgNOtuKGTjBysxjHCZkolGbD92MptrbXUNjbGbtANYW5i6zIbGoE5fgdp3gwQ==",
+    "signed": "FrNeCUyhsOQ0qV+s+pWU17MIlVTPU0qMp/c/Bn3zCRkoPoH05QfF3fsR+narKVke4pi5lMs3myEFH8IUZ0M9Mw==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+        "bytes": 38184,
+        "sha256": "5880de723a57a937679f22da0ba007a34dc678cea68ad970e1f7054403d76cf2"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.extensions.dependencyinjection": {
+    "id": "Microsoft.Extensions.DependencyInjection",
+    "bytes": 349626,
+    "sha256": "dab1222fd1f7854869ed0c7302f85456c333370115223ab8224b2f5d2bfb6218",
+    "sha512": "ksorDyXnMansZdnvkdQ7tVT355WZu5i4TbBZ/dmzB9RMNi5vvu+fpPZmWnQPOpx2NZCpYQ72WLKbqSngmnexVQ==",
+    "signed": "7DUIgHeJpBs1RG0hYwWDOImXP03+uPrV5KtyUPxrZsiWadlg95aYijNKCZ2j2UmufQAmN6XEQfx4B/J6TuE7lg==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll",
+        "bytes": 95528,
+        "sha256": "f89a743daecfae9bae17de7d21cd13b886dc7e969a4ae6b174a308ad57e1af71"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  },
+  "microsoft.extensions.dependencyinjection.abstractions": {
+    "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "bytes": 283999,
+    "sha256": "0192135c4c8cf40f6287c64e482e0d0c0e5ee2893ae1624e79f91c034e7b06e2",
+    "sha512": "/BgAnpJqGZShUhmN819eO638XinCiSfAhd6msE/Wa3Hp18bj+9YpV7PQiZRXtUYlEWy+fuR8dKCGDxuTtmG1Tw==",
+    "signed": "KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "bytes": 65872,
+        "sha256": "16089974a0a87a0cffffa6a0c778314c21776ca4093ed098bb866c65bd2e75eb"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  },
+  "microsoft.extensions.features": {
+    "id": "Microsoft.Extensions.Features",
+    "bytes": 91974,
+    "sha256": "94064ccd354f4b36bdeddcd9a320e49521d5c72334d78e23784ea0deda31207f",
+    "sha512": "sdv7FxQV5lsHPGVMraMWMYz4KeXqMiNgkDwYZ4rNKaZLNN80+HNVZEa/vibLchk1lW7NPsChh9zoSK6AXjwA6Q==",
+    "signed": "IJmW3kUfW834XV01Q08fluFhKRfxCw21eyIiF3PCtF3THHSjj8AOOroGCORr0mW0JMH0E389UNdGyssxLcgsKg==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Features.dll",
+        "bytes": 26448,
+        "sha256": "6af47f8efc3ae4abd455ac22d62a371201b0bea5623c11a011c55eb191625743"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 56748,
+        "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+      }
+    ]
+  },
+  "microsoft.extensions.logging": {
+    "id": "Microsoft.Extensions.Logging",
+    "bytes": 228236,
+    "sha256": "35248b4aa3017ab98ec3bc7ef63ab4029c7ea208fd5833dc7d6ec01b78f07f04",
+    "sha512": "pImcV5GyMudgKp/86Oh/hHSF/gEFZsY+QLU4hBcpCNORw4cykfUiKcNJL2BN/QEE+dLhwSC+kazdhEpTlIranw==",
+    "signed": "Vya6t+hqCLeoZsbsJo5FzrEoOTK7syIeuaxLl3F8QagD3sXVxAQgmVEq5+jaA4gQ4yreg27fZ8gJH96bWtxoBQ==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Logging.dll",
+        "bytes": 51496,
+        "sha256": "bdd49b25d0fdfe6561dc60332886dd5526bb9620fd73e08d1d9d3dcddfc96551"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  },
+  "microsoft.extensions.logging.abstractions": {
+    "id": "Microsoft.Extensions.Logging.Abstractions",
+    "bytes": 807959,
+    "sha256": "e4f897f294eaf318276f6e5d16fbd5b9fc5465d9b088007416beef94062f098b",
+    "sha512": "BxDcU6n0HWlprUFwWrpkNocsSmojQT9hb+mwDqKdk3CtwTuynGPM0zmRLoWXrE7Z/6QYK5TAVcGLPRp/qukYBg==",
+    "signed": "s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "bytes": 66856,
+        "sha256": "7bccdf600978551f2dda2031b07e57ca8500c6a511685cdde2f3fe92d015d0cc"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  },
+  "microsoft.extensions.options": {
+    "id": "Microsoft.Extensions.Options",
+    "bytes": 491672,
+    "sha256": "f0987e03909500400b6e916daefec5b1efe934a26ec6bf5f060a918d56b4fa63",
+    "sha512": "SoCO6AnicoTxVNgs3n10QZh4t9aXzHPdkzytW6yLng53y6WVeP81JVlmmBlXVBhgE0Qpx2mz3aEMUewKsSMQWw==",
+    "signed": "vF3ghTChyyX3BDqRFUurk+fn8vZySFmWHm4vIeeOQbBrjnPqWrr5ceyCb1jrGpMasYdcK9IuJskLVQZWBfNxCg==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Options.dll",
+        "bytes": 65320,
+        "sha256": "9efeba66804be6ee5b32e0c0c76cc04f0b98168d44f9441a92541809e6e45271"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  },
+  "microsoft.extensions.primitives": {
+    "id": "Microsoft.Extensions.Primitives",
+    "bytes": 207121,
+    "sha256": "5be133916801ba62ce03dde9367b7a88e0bebf99f844b598fd22b4f6f360f6c5",
+    "sha512": "M4UJKPQVXS4uIIf7g3cEyPTSau0hKWp6wXdFOoZ9i7+wiAcfieAjveY0qk1JY03c3Opxj3r+iLRzTKdfXLAAsw==",
+    "signed": "NjzLiZ1/bYx8VwLqHxNnCfDTQQbCY7P1dwT7JM5FiANiaSfI6UKHi0/sla+jyRbOIbPAMJkhWQ/9pH3tMf+IrQ==",
+    "dll": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Primitives.dll",
+        "bytes": 44880,
+        "sha256": "f3b14a9f611092703746f1f5122878582c798094238ce423a56dcc4662c97c46"
+      }
+    ],
+    "notices": [
+      {
+        "path": "THIRD-PARTY-NOTICES.TXT",
+        "bytes": 78041,
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+      }
+    ]
+  }
+}
+
+HERE=pathlib.Path(__file__).resolve().parent
+def local(tag): return tag.rsplit("}",1)[-1]
+def file_digest(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            deadline()
+            b=f.read(65536)
+            if not b: break
+            h.update(b)
+    return h.hexdigest()
+def local_config(feed):
+    doc=ET.fromstring(configuration())
+    for tag in ("packageSources","auditSources","packageSourceMapping","fallbackPackageFolders"):
+        x=doc.find(tag); x.clear()
+        if tag!="packageSourceMapping": ET.SubElement(x,"clear")
+    ET.SubElement(doc.find("packageSources"),"add",key="verified-local",value=str(feed))
+    mapping=ET.SubElement(doc.find("packageSourceMapping"),"packageSource",key="verified-local")
+    for ident in sorted(PINS): ET.SubElement(mapping,"package",pattern=PINS[ident]["id"])
+    return ET.tostring(doc,encoding="unicode")
+def read_json(path):
+    need(path.is_file() and path.stat().st_size<=16*M,"JSON_OUTPUT_SIZE")
+    return json.loads(path.read_bytes(),object_pairs_hook=unique)
+def inspect_outputs(root,project,lock_expected,lock_bytes):
+    assets_path=root/"obj"/"project.assets.json"
+    lockpath=root/"packages.lock.json"
+    a=read_json(assets_path); actual=read_json(lockpath)
+    R["assets_sha256"]=file_digest(assets_path);R["lock_sha256_after"]=file_digest(lockpath)
+    R["lock_byte_equal"]=lockpath.read_bytes()==lock_bytes
+    R["actual_lock"]=actual
+    need(actual==lock_expected and R["lock_byte_equal"],"LOCK_CHANGED")
+    need(set(a["targets"])=={"net10.0","net10.0/win-x64"},"ASSETS_TARGETS")
+    expected={ident+"/10.0.15" for ident in PINS}
+    need(set(x.lower() for x in a["libraries"])==expected,"LIBRARY_SET")
+    R["libraries"]=[]
+    for k,v in a["libraries"].items():
+        ident=k.lower().split("/")[0]; pin=PINS[ident]
+        need(v["type"]=="package" and v["sha512"]==pin["signed"] and v["path"].lower()==ident+"/10.0.15","LIBRARY_IDENTITY")
+        pkg=root/"packages"/ident/"10.0.15"
+        archive=pkg/(ident+".10.0.15.nupkg")
+        need(archive.is_file() and archive.stat().st_size==pin["bytes"] and file_digest(archive)==pin["sha256"],"RESTORED_RAW_IDENTITY")
+        side=pkg/(ident+".10.0.15.nupkg.sha512")
+        need(side.is_file() and side.read_text(encoding="utf-8").strip()==pin["signed"],"RESTORED_CONTENT_HASH")
+        notice_rows=[]
+        for n in pin["notices"]:
+            path=pkg/n["path"]
+            need(path.is_file() and path.stat().st_size==n["bytes"] and file_digest(path)==n["sha256"],"NOTICE_IDENTITY")
+            notice_rows.append(n)
+        for n in pin["dll"]:
+            path=pkg/n["path"]
+            need(path.is_file() and path.stat().st_size==n["bytes"] and file_digest(path)==n["sha256"],"DLL_IDENTITY")
+        R["libraries"].append({"id":ident,"version":"10.0.15","contentHash":v["sha512"],"path":v["path"],"notices":notice_rows,"net10_dll":pin["dll"],"inventory_only_special_files":[x for x in v.get("files",[]) if x.lower().startswith(("analyzers/","build/","buildtransitive/","buildmultitargeting/"))]})
+    R["asset_targets"]={}; R["holds"]=[]
+    for target,libs in a["targets"].items():
+        need(set(x.lower() for x in libs)==expected,"TARGET_LIBRARY_SET")
+        rows=[]
+        for k,v in libs.items():
+            ident=k.lower().split("/")[0];pin=PINS[ident]
+            expected_dll={n["path"] for n in pin["dll"]}
+            row={"id":ident,"type":v.get("type"),"dependencies":v.get("dependencies",{}),"compile":list(v.get("compile",{})),"runtime":list(v.get("runtime",{})),"other_asset_groups":{g:x for g,x in v.items() if g not in ("type","dependencies","compile","runtime","frameworkAssemblies","frameworkReferences")}}
+            rows.append(row)
+            if set(row["compile"])!=expected_dll or set(row["runtime"])!=expected_dll or v.get("type")!="package":
+                R["holds"].append({"target":target,"id":ident,"reason":"NET10_ASSET_MISMATCH"})
+            for g in ("build","buildTransitive","buildMultiTargeting","analyzers","native","runtimeTargets","contentFiles"):
+                x=v.get(g,{})
+                if any(not p.endswith("/_._") and p!="_._" for p in x):
+                    R["holds"].append({"target":target,"id":ident,"reason":"UNEXPECTED_ACTIVE_"+g,"paths":list(x)})
+        R["asset_targets"][target]=rows
+    need(set(pathlib.Path(x).resolve() for x in a["packageFolders"])=={(root/"packages").resolve()},"PACKAGE_FOLDERS")
+    sources=a["project"]["restore"]["sources"]
+    need(set(pathlib.Path(x).resolve() for x in sources)=={(root/"verified-feed").resolve()},"RESTORE_SOURCES")
+    need(not a["project"]["restore"].get("fallbackFolders"),"FALLBACK_FOLDERS")
+    R["generated_imports"]=[]
+    for suffix in ("props","targets"):
+        path=root/"obj"/(project.name+".nuget.g."+suffix)
+        need(path.is_file() and path.stat().st_size<=M,"GENERATED_IMPORT_FILE")
+        txt=path.read_text(encoding="utf-8-sig")
+        need("<!DOCTYPE" not in txt.upper() and "<!ENTITY" not in txt.upper(),"GENERATED_XML_DECLARATION")
+        tree=ET.fromstring(txt)
+        # Only SDK-generated properties are permitted, no package imports or tasks.
+        imports=[{k:v.replace(str(root),"<temporary>").replace(str(root).replace("\\","/"),"<temporary>") for k,v in n.attrib.items()} for n in tree.iter() if local(n.tag)=="Import"]
+        forbidden=[local(n.tag) for n in tree.iter() if local(n.tag) not in ("Project","PropertyGroup","ImportGroup","Import","RestoreSuccess","RestoreTool","ProjectAssetsFile","NuGetPackageRoot","NuGetPackageFolders","NuGetProjectStyle","NuGetToolVersion") and not local(n.tag).startswith("Pkg")]
+        R["generated_imports"].append({"file":path.name,"sha256":file_digest(path),"imports":imports,"unexpected_nodes":forbidden})
+        if imports or forbidden: R["holds"].append({"file":path.name,"reason":"UNREVIEWED_IMPORT_OR_NODE"})
+    # Only inert metadata inspection; package inventory may contain analyzers even if not selected.
+    # Compiler input exclusion remains a later gate.
+    R["restore_complete"]=True
+    need(not R["holds"],"RESTORE_ASSET_OR_IMPORT_HOLD")
+def main():
+    audit()
+    need(R.get("advisory_status")=="EXACT_PIN_SNAPSHOT_REVIEW_REQUIRED","ADVISORY_GATE")
+    dotnet=shutil.which("dotnet.exe")
+    need(dotnet is not None,"SDK_MISSING")
+    root=None
+    try:
+        with tempfile.TemporaryDirectory(prefix="lapioche-d132-",dir=os.environ["RUNNER_TEMP"]) as tmp:
+            root=pathlib.Path(tmp);R["temporary_files_written"]=True
+            env=clean_env(root)
+            env.update(MSBuildEnableWorkloadResolver="false",DOTNET_CLI_HOME=str(root/"cli"))
+            feed=root/"verified-feed";feed.mkdir()
+            cfg=root/"NuGet.Config";cfg.write_text(local_config(feed),encoding="utf-8")
+            (root/"global.json").write_text(json.dumps({"sdk":{"version":"10.0.404","rollForward":"disable"}}),encoding="utf-8")
+            R["sdk"]=command(dotnet,["--version"],root,env,"sdk_version",30).strip()
+            need(R["sdk"]=="10.0.404","SDK_VERSION_MISMATCH")
+            runtime=command(dotnet,["--list-runtimes"],root,env,"runtime_inventory",30)
+            R["runtime_versions"]=[line.split(" [")[0] for line in runtime.splitlines() if line.startswith(("Microsoft.NETCore.App ","Microsoft.AspNetCore.App "))]
+            need("Microsoft.NETCore.App 10.0.15" in R["runtime_versions"] and "Microsoft.AspNetCore.App 10.0.15" in R["runtime_versions"],"RUNTIME_MISSING")
+            for ident,pin in sorted(PINS.items()):
+                item={"id":ident,"version":"10.0.15","status":"HELD"};R["packages"].append(item)
+                path=feed/(ident+".10.0.15.nupkg")
+                download(ident,path,root,item)
+                need(item["bytes"]==pin["bytes"] and item["raw_archive_sha256"]==pin["sha256"] and item["raw_archive_sha512"]==pin["sha512"],"D130_ARCHIVE_IDENTITY")
+                output=command(dotnet,["nuget","verify",path,"--all","--verbosity","detailed","--configfile",cfg],root,env,"verify:"+ident,45)
+                hashes=list(dict.fromkeys(re.findall(r"(?im)content hash\s*:\s*([A-Za-z0-9+/]{86}==)",output)))
+                compact=re.sub(r"[^A-Fa-f0-9]","",output).upper()
+                fingerprints=[x for x in CERTS if x in compact]
+                item["signature_verification"]={"reported_content_hashes":hashes,"reviewed_fingerprints_seen":fingerprints,"output":output[-12000:]}
+                need(hashes==[pin["signed"]] and "1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D" in fingerprints and "CN=Microsoft Corporation" in output and "Timestamp:" in output and "repository" in output.lower() and "successfully verified" in output.lower() and not re.search(r"\bNU\d{4}\b",output),"SIGNATURE_IDENTITY")
+                item["status"]="EXACT_REVIEWED_ARCHIVE"
+            need(len(R["packages"])==14 and len(R["archive_requests"])==14,"PACKAGE_COUNT")
+            project=root/"Probe.csproj"
+            shutil.copyfile(HERE/"signalr_d132_restore.csproj",project)
+            lock_bytes=(HERE/"signalr_d132_candidate_lock.json").read_bytes();lock_expected=json.loads(lock_bytes,object_pairs_hook=unique)
+            (root/"packages.lock.json").write_bytes(lock_bytes)
+            R["candidate_lock_sha256"]=hashlib.sha256(lock_bytes).hexdigest()
+            R["project_sha256"]=file_digest(project)
+            need(not (root/"obj").exists() and not any((root/"packages").iterdir()),"NONEMPTY_RESTORE_STATE")
+            # Fresh independent official advisory gate completed above; disable duplicate restore audit/network.
+            args=["restore",project,"--configfile",cfg,"--packages",root/"packages","--locked-mode","--no-http-cache","--disable-parallel","--disable-build-servers","--verbosity","normal","-p:RestoreSources="+str(feed),"-p:RestoreAdditionalProjectSources=","-p:RestoreFallbackFolders=","-p:RestoreAdditionalProjectFallbackFolders=","-p:RestoreIgnoreFailedSources=false","-p:NuGetAudit=false","-p:ImportDirectoryBuildProps=false","-p:ImportDirectoryBuildTargets=false","-p:ImportDirectoryPackagesProps=false"]
+            R["restore_issued"]=True
+            output=command(dotnet,args,root,env,"locked_restore",180)
+            R["restore_command_passed"]=True
+            need(not re.search(r"\bNU\d{4}\b",output),"RESTORE_DIAGNOSTIC")
+            inspect_outputs(root,project,lock_expected,lock_bytes)
+            R["status"]="RESTORE_ONLY_REVIEW_REQUIRED"
+    finally:
+        R["cleanup"]=root is None or not root.exists()
+if __name__=="__main__":
+    try: main()
+    except Exception as e:
+        R["status"]="HELD";R["error"]=str(e) if isinstance(e,Hold) else type(e).__name__
+    finally:
+        R.setdefault("cleanup",True)
+        R["elapsed_seconds"]=round(time.monotonic()-START,6)
+        R["finished_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
+        print("LAP_D132_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+    sys.exit(0 if R["status"]=="RESTORE_ONLY_REVIEW_REQUIRED" and R["cleanup"] else 1)

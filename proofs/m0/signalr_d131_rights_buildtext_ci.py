@@ -262,6 +262,9 @@ def main():
     finally:
         R["cleanup"]=root is None or not root.exists()
 if __name__=="__main__":
+    raise SystemExit("D132_RESTORE_ONLY: consumed D131 runner disabled")
+
+if __name__=="__main__":
     try: main()
     except Exception as e:
         R["status"]="HELD";R["error"]=str(e) if isinstance(e,Hold) else type(e).__name__
