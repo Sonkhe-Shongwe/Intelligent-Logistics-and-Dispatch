@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "LAP-P012-SOLVER-PREPARATION-20261129",
-    "parent_sha": "ec1f024214b2361c5fea19313a9e4adac464fe23",
+    "parent_sha": "a26a6517ca753c3a98cee99f9d569672ab55191d",
     "date": "2026-11-29",
-    "scope": "Read-only exact stable OR-Tools source/release metadata, synthetic fixture specification and independent oracle/validator design; no dependency acquisition or native execution",
+    "scope": "Read-only exact stable OR-Tools source/release metadata, synthetic fixture specification and independent oracle/validator design; no dependency acquisition or native execution; post-publication arithmetic verification corrected aggregate publisher-declared package bytes only",
     "state": "RECONCILED"
   },
   "phase": {
