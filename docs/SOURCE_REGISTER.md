@@ -518,6 +518,19 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-501 | [MapLibre GeoJSONSource](https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/) | 2026-11-29 | Reopened unique IDs and best-effort updateData; exact package unpinned. |
 | S-502 | [.NET Channels and PriorityQueue](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) | 2026-11-29 | Opened bounded channel Wait/drop modes; [PriorityQueue .NET 10](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-10.0) text with access banner, unversioned URL cache miss, indexed equal-priority FIFO caveat; no runtime. |
 
+| S-503 | [.NET PriorityQueue](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-10.0) | 2026-11-29 | Opened .NET 10 API text despite access banner; quaternary min-heap and no equal-priority FIFO guarantee. |
+| S-504 | [.NET Channels](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) | 2026-11-29 | Reopened bounded channel backpressure; shared framework, no acquisition. |
+| S-505 | [.NET TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider?view=net-10.0) | 2026-11-29 | Opened monotonic timestamp and clock abstraction; unrelated preview package/access banner, no package pin. |
+| S-506 | [.NET Worker Services](https://learn.microsoft.com/en-us/dotnet/core/extensions/workers) | 2026-11-29 | Opened BackgroundService/host lifecycle guidance; does not establish durable jobs. |
+| S-507 | [SimSharp repository README](https://github.com/heal-research/SimSharp) | 2026-11-29 | Opened MIT statement, iterator/yield model and publisher MachineShop throughput example; no independent target or checkpoint proof. |
+| S-508 | [SimSharp NuGet metadata](https://www.nuget.org/packages/SimSharp) | 2026-11-29 | Opened cached 3.4.2 netstandard2.0/net45 metadata; latest, exact package rights, native execution and compatibility not verified. |
+| S-509 | [SimPy time and scheduling](https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html) | 2026-11-29 | Opened development-labelled 4.1.2 snapshot; sequential event execution and equal-time FIFO, not pinned runtime. |
+| S-510 | [SUMO save/load](https://eclipse.dev/sumo/docs/Simulation/SaveAndLoad.html) | 2026-11-29 | Opened RNG defaults/platform dependence and omitted model states, no adoption. |
+| S-511 | [SignalR configuration](https://learn.microsoft.com/en-us/aspnet/core/signalr/configuration?view=aspnetcore-10.0) | 2026-11-29 | Opened configuration and JSON/MessagePack reference; reconnect/durable replay remain application-owned. |
+| S-512 | [System.Random](https://learn.microsoft.com/en-us/dotnet/api/system.random?view=net-10.0) | 2026-11-29 | Opened API reference; pseudorandom algorithm version/state must be verified, not assumed portable. |
+| S-513 | [PostgreSQL 18 transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html) | 2026-11-29 | Opened isolation semantics; retry/fence/transaction proof application-specific. |
+| S-514 | [Event sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) | 2026-11-29 | Opened complexity trade-offs; no Azure service or full event sourcing required. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
