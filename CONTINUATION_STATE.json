@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A-RECONCILED-COUNT-VERIFIED-20261129",
-    "parent_sha": "a3083158e561fe62a9536056b0daf6f48c5a2a6f",
+    "id": "LAP-P0-10-DISTRIBUTION-RECONCILIATION-20261129",
+    "parent_sha": "b30c3ffa0463d659c399df10e7989f687ff8ae44",
     "date": "2026-11-29",
-    "scope": "Reconcile report import count to exact preserved Stage A receipt; no acceptance or operation change",
+    "scope": "Read-only exact upstream provenance, dependency and OCI alternative review; static acquisition proposal",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "P0.10 Stage A static job reconciled; runtime held on exact native component rights/security/provenance and regional data identity. D-110 read-only preparation remains authorised; D-111 consumed.",
-    "next_action": "Continue D-110 read-only reconciliation of actual native component versions/patches/notices and independent publisher provenance; review patched native distribution or alternative candidate, exact regional data link/size/snapshot metadata and decision-ready revised scope. No further acquisition, CI or runtime without new specific authority. Do not replay Stage A.",
+    "status": "BLOCKED",
+    "scope": "D-110 read-only distribution reconciliation complete; Windows package held; exact official Linux AMD64 OCI base candidate and bounded Stage A2 static-only proposal. Owner acquisition/one-job authority required.",
+    "next_action": "Owner authorise bounded R0 Stage A2 static-only OCI manifest/config/layer inspection of ghcr.io/valhalla/valhalla@sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2 on one standard public Ubuntu x64 CI job with reviewed caps and BBBike metadata-only identity review; no container execution, install, PBF acquisition, graph or M1. Stop if manifest/size/security/rights gate fails. Do not replay D-111.",
     "read": [
+      "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json",
@@ -170,10 +171,9 @@
       "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md"
     ],
     "after": [
-      "Resolve rights/security/provenance and exact data identity; seek specific new authority only for a reviewed acquisition/actual proof",
-      "P0.10 actual routing proofs and national feasibility disposition, then remaining P0-C within applicable authority",
-      "Physical P0.14 remains separate; owner review of visual direction and conditional stack",
-      "Explicit M1 authorisation"
+      "Review exact static OCI receipt, distro package patches and rights/provenance; no execution if unresolved",
+      "Separately authorise actual P0.10 regional routing proof and national feasibility disposition only if gates clear",
+      "Physical P0.14 and P0.19 remain separate; no M1"
     ]
   },
   "operation": {
