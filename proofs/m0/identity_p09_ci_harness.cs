@@ -75,6 +75,12 @@ static class Proof {
     static readonly string managerPassword=Password(),dispatcherPassword=Password(),adminPassword=Password(),lockedPassword=Password();
     static string managerId="";
     static bool cookieFlags=false;
+    static bool temporaryUserKeyImport=false;
+    static object SafeException(Exception e){
+        var chain=new List<object>();
+        for(Exception? p=e;p!=null&&chain.Count<6;p=p.InnerException)chain.Add(new{type=p.GetType().Name,hresult=p.HResult,http_request_error=p is HttpRequestException he?he.HttpRequestError.ToString():null});
+        return chain;
+    }
     static Browser Client(bool cookies=true)=>new(url,thumb,cookies);
     static async Task<bool> Csrf(HttpContext ctx,IAntiforgery anti) {
         try { await anti.ValidateRequestAsync(ctx); return true; }
@@ -197,7 +203,7 @@ static class Proof {
     static async Task Case(string id,Func<Task> test) {
         var sw=System.Diagnostics.Stopwatch.StartNew();
         try{await test();Cases.Add(new{id,status="PASS",elapsed_ms=sw.Elapsed.TotalMilliseconds});}
-        catch(Exception e){Cases.Add(new{id,status="FAIL",elapsed_ms=sw.Elapsed.TotalMilliseconds,error_type=e.GetType().Name,assertion=e is ProofFailure?e.Message:null});throw;}
+        catch(Exception e){Cases.Add(new{id,status="FAIL",elapsed_ms=sw.Elapsed.TotalMilliseconds,error_type=e.GetType().Name,assertion=e is ProofFailure?e.Message:null,exception_chain=SafeException(e)});throw;}
     }
     static async Task Stop(){if(app!=null){await app.StopAsync();await app.DisposeAsync();app=null;}}
     public static async Task<int> Main(string[] args) {
@@ -215,7 +221,19 @@ static class Proof {
             var san=new SubjectAlternativeNameBuilder();san.AddIpAddress(IPAddress.Loopback);request.CertificateExtensions.Add(san.Build());
             request.CertificateExtensions.Add(new X509BasicConstraintsExtension(false,false,0,true));
             request.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature|X509KeyUsageFlags.KeyEncipherment,true));
-            cert=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5),DateTimeOffset.UtcNow.AddHours(2));
+            var eku=new OidCollection();eku.Add(new Oid("1.3.6.1.5.5.7.3.1"));
+            request.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension(eku,false));
+            using(var generated=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5),DateTimeOffset.UtcNow.AddHours(2))){
+                string pfxPassword=Password();
+                byte[] pfx=generated.Export(X509ContentType.Pkcs12,pfxPassword);
+                try{
+                    // Schannel requires a native key container. UserKeySet only is temporary;
+                    // no PersistKeySet, machine key, trust-store addition or on-disk PFX.
+                    cert=X509CertificateLoader.LoadPkcs12(pfx,pfxPassword,X509KeyStorageFlags.UserKeySet);
+                    Check(cert.HasPrivateKey&&cert.GetCertHashString(HashAlgorithmName.SHA256)==generated.GetCertHashString(HashAlgorithmName.SHA256),"Temporary certificate import");
+                    temporaryUserKeyImport=true;
+                }finally{CryptographicOperations.ZeroMemory(pfx);}
+            }
             thumb=cert.GetCertHashString(HashAlgorithmName.SHA256);
             app=await Host();await Seed();
             using var manager=Client();using var dispatcher=Client();using var admin=Client();using var anonymous=Client();
@@ -299,13 +317,13 @@ static class Proof {
                 Check(limited,"Actual request throttle");
             });
         } catch(Exception e) {
-            if(Cases.Count==0||Cases.All(x=>(string?)x.GetType().GetProperty("status")?.GetValue(x)=="PASS"))Cases.Add(new{id="PRECONDITION",status="FAIL",error_type=e.GetType().Name});
+            if(Cases.Count==0||Cases.All(x=>(string?)x.GetType().GetProperty("status")?.GetValue(x)=="PASS"))Cases.Add(new{id="PRECONDITION",status="FAIL",error_type=e.GetType().Name,assertion=e is ProofFailure?e.Message:null,exception_chain=SafeException(e)});
         } finally {
             try{await Stop();}catch(Exception e){Cases.Add(new{id="HOST_CLEANUP",status="FAIL",error_type=e.GetType().Name});}
             cert?.Dispose();
         }
         bool ok=Cases.Count==9&&Cases.All(x=>(string?)x.GetType().GetProperty("status")?.GetValue(x)=="PASS");
-        Console.WriteLine(JsonSerializer.Serialize(new{status=ok?"PASS":"FAIL",cases=Cases,elapsed_ms=sw.Elapsed.TotalMilliseconds,framework=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,identity_assembly=typeof(UserManager<IdentityUser>).Assembly.GetName().Version?.ToString(),provider_assembly=typeof(NpgsqlConnection).Assembly.GetName().Version?.ToString(),cookie_flags=cookieFlags,scope="synthetic HTTPS Kestrel and actual Identity store, no product/hub/hosting certification"}));
+        Console.WriteLine(JsonSerializer.Serialize(new{status=ok?"PASS":"FAIL",cases=Cases,elapsed_ms=sw.Elapsed.TotalMilliseconds,framework=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,identity_assembly=typeof(UserManager<IdentityUser>).Assembly.GetName().Version?.ToString(),provider_assembly=typeof(NpgsqlConnection).Assembly.GetName().Version?.ToString(),cookie_flags=cookieFlags,temporary_user_key_import=temporaryUserKeyImport,scope="synthetic HTTPS Kestrel and actual Identity store, no product/hub/hosting certification"}));
         return ok?0:1;
     }
 }
