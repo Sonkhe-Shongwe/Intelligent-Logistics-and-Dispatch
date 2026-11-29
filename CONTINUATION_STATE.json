@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-OWNER-APPROVAL-MAP-PREPARATION-20261129",
-    "parent_sha": "228d8f5dcec945e64aa2c74b46e4c72752bebf8d",
+    "id": "LAP-P012-SOLVER-PREPARATION-20261129",
+    "parent_sha": "ec1f024214b2361c5fea19313a9e4adac464fe23",
     "date": "2026-11-29",
-    "scope": "Explicit D-114–116 owner decisions, selected-provider acceptance reconciliation, P0.11 read-only source/metadata and rights review; no acquisition or execution",
+    "scope": "Read-only exact stable OR-Tools source/release metadata, synthetic fixture specification and independent oracle/validator design; no dependency acquisition or native execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "READY",
-    "scope": "D-114 revised read-only P0-C preparation active; P0.10 NOT_RUN/held after B1, D-113 consumed; P0.11 initial read-only review completed with package/version and source/licence evidence, exact npm integrity/lock, regional archive source/hash/caps and final asset manifest unresolved. No execution or release clearance. D-115 conditional patched SQLite local-first; P0.09 current provider reproof NOT_RUN, historical PostgreSQL I01–09 preserved, P0 8/20 (40%). D-116 candidate architecture/benchmark preparation only; no new measured fit.",
-    "next_action": "Continue approved read-only P0.12 solver feasibility preparation next: exact native .NET OR-Tools release/RID/package and transitive security/rights metadata, tiny exhaustive oracle and frozen synthetic directed 25-job/12-vehicle matrix, independent hard validator and bounded proof proposal. P0.11 remains NOT_RUN with acquisition-readiness hold; revisit only on material exact npm integrity/lock, regional archive and asset manifest evidence. P0.10 held. No acquisition/install/build/CI or implementation. P0.09 SQLite-specific reproof plan outstanding, separate execution authority.",
+    "scope": "D-114 revised read-only P0-C preparation active; P0.10 NOT_RUN/held after B1, D-113 consumed; P0.11 initial read-only review completed with package/version and source/licence evidence, exact npm integrity/lock, regional archive source/hash/caps and final asset manifest unresolved. No execution or release clearance. D-115 conditional patched SQLite local-first; P0.09 current provider reproof NOT_RUN, historical PostgreSQL I01–09 preserved, P0 8/20 (40%). D-116 candidate architecture/benchmark preparation only; no new measured fit. P0.12 initial preparation reviewed; stable OR-Tools 9.15.6755 publisher archive metadata, dependency/security and native rights holds, frozen synthetic tiny/25-job-12-vehicle specification and independent validator; no actual oracle/solver execution. P0.12 NOT_RUN.",
+    "next_action": "Continue approved read-only P0.13 simulation and recovery preparation: use B07, B11, B13, G17-04/08, C4, D-115 SQLite and D-116 hardware-aware review; freeze deterministic canonical event tape and expected recovery/ordering/idempotency/checkpoint/reconnect cases, review exact dependencies and scope, no implementation or execution. P0.10 held; P0.11 and P0.12 acquisition readiness held pending exact inputs/rights/security/resource closure; P0.09 SQLite reproof outstanding. No acquisition/install/build/CI, deployment or M1.",
     "read": [
       "docs/engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md",
       "docs/engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md",
@@ -168,12 +168,15 @@
       "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
       "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
       "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
-      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md"
+      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
+      "docs/engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md",
+      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md"
     ],
     "after": [
-      "P0.13 read-only preparation after P0.12; no runtime proof before exact inputs, limits, rights and fresh explicit authority.",
-      "Prepare SQLite Identity/recovery/spatial/load proof separately; no automatic transfer of PostgreSQL evidence or duplicate credit. P0.10 held until material new evidence and explicit approval.",
-      "P0.14 and P0.19 physical, national scope and R0 remain; no M1."
+      "After P0.13 read-only preparation, consolidate outstanding P0.09/11/12/13 exact proof-readiness gates and present only credible bounded execution proposals for explicit approval; no repeated unchanged probes.",
+      "P0.10 reopens on material new security/rights/signed-input and R0 evidence plus specific approval; no synthetic geography credit.",
+      "Physical P0.14/P0.19, national scope, D-115 provider-specific Identity/recovery/spatial/load and R0 remain mandatory. No M1."
     ]
   },
   "operation": {

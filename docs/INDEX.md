@@ -148,3 +148,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Current documentation audit](engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md): governance reconciliation, preservation and scoped structural checks.
 
 - [P0.11 map and offline candidate review](engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md) (D-114 read-only preparation, acquisition held; D-115 SQLite reproof, D-116 candidate preparation).
+
+- [P0.12 native solver candidate and synthetic fixture review](engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md) (read-only; package metadata, tiny oracle and frozen 25/12 specification; native execution held).

@@ -23,3 +23,7 @@ Original acceptance criteria remain unchanged; D-114 supersedes original prepara
 ## D-114–116 owner approval and active preparation
 
 P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md), source-level preparation with unresolved exact acquisition pins. Next read-only P0.12 then P0.13; return precise execution proposals only after rights, provenance, security, resource and R0 preflight. P0.10 held; no synthetic map or matrix substitution for geographical evidence. D-115 SQLite Identity reproof separate, current P0.09 NOT_RUN; D-116 architecture and benchmark preparation only. No new acquisition, CI, installation, build or M1.
+
+## P0.12 preparation checkpoint
+
+[Native solver candidate and frozen synthetic fixture design](P0_C_SOLVER_CANDIDATE_REVIEW.md) reviewed under D-114; exact stable publisher metadata, tiny oracle expectation, deterministic 25/12 specification, independent validator and proof design recorded. NuGet lock/native security/rights and exact scope unresolved; P0.12 NOT_RUN. Next P0.13 read-only preparation. No execution or acceptance change.
