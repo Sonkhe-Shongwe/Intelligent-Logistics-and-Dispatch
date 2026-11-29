@@ -65,10 +65,9 @@ def main():
               os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1" and
               os.environ.get("GITHUB_EVENT_NAME")=="push" and os.environ.get("GITHUB_REPOSITORY")==
               "Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and
-              os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-13-simulation-source-20261129",
+              os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-13-simulation-correction-d121-20261129",
               "Expected exact first-attempt hosted Windows x64 pilot")
-        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P013_APPROVAL")=="D119-SOURCE-ONLY-NOT-AUTHORITY","Approval binding required")
-        raise RuntimeError("SOURCE_ONLY: separate exact approval required")
+        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P013_APPROVAL")=="LAP-P013-CORRECTED-PARTIAL-ONCE-20261129-D122","Approval binding required")
         receipt["administrator"]=bool(ctypes.windll.shell32.IsUserAnAdmin())
         receipt["privilege_scope"]="Disposable GitHub-hosted runner only; no owner-device privilege exception"
         receipt["self_tests"]=[a.self_test(),b.self_test()]
