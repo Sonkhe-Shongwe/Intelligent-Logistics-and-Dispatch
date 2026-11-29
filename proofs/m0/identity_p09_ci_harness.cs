@@ -32,9 +32,9 @@ sealed class ProofDb(DbContextOptions<ProofDb> options):IdentityDbContext<Identi
 sealed record LoginBody(string Username,string Password);
 sealed record WriteBody(string? Actor);
 sealed class ProofClock:TimeProvider {
-    DateTimeOffset offsetBase=DateTimeOffset.UtcNow;
-    public override DateTimeOffset GetUtcNow()=>offsetBase;
-    public void Advance(TimeSpan delta)=>offsetBase+=delta;
+    TimeSpan offset=TimeSpan.Zero;
+    public override DateTimeOffset GetUtcNow()=>DateTimeOffset.UtcNow+offset;
+    public void Advance(TimeSpan delta)=>offset+=delta;
 }
 sealed class Browser:IDisposable {
     public readonly CookieContainer Cookies=new();
@@ -61,9 +61,10 @@ sealed class Browser:IDisposable {
     public string Session()=>Cookies.GetCookies(Base)["__Host-LapProof"]?.Value??throw new InvalidOperationException("Missing session cookie");
     public void Dispose()=>Http.Dispose();
 }
+sealed class ProofFailure(string message):Exception(message) { }
 static class Proof {
     const string Cookie="__Host-LapProof";
-    public static void Check(bool b,string message){if(!b)throw new InvalidOperationException(message);}
+    public static void Check(bool b,string message){if(!b)throw new ProofFailure(message);}
     static readonly ProofClock Clock=new();
     static readonly List<object> Cases=new();
     static string conn="",root="",thumb="";
@@ -196,7 +197,7 @@ static class Proof {
     static async Task Case(string id,Func<Task> test) {
         var sw=System.Diagnostics.Stopwatch.StartNew();
         try{await test();Cases.Add(new{id,status="PASS",elapsed_ms=sw.Elapsed.TotalMilliseconds});}
-        catch(Exception e){Cases.Add(new{id,status="FAIL",elapsed_ms=sw.Elapsed.TotalMilliseconds,error_type=e.GetType().Name});throw;}
+        catch(Exception e){Cases.Add(new{id,status="FAIL",elapsed_ms=sw.Elapsed.TotalMilliseconds,error_type=e.GetType().Name,assertion=e is ProofFailure?e.Message:null});throw;}
     }
     static async Task Stop(){if(app!=null){await app.StopAsync();await app.DisposeAsync();app=null;}}
     public static async Task<int> Main(string[] args) {
@@ -207,7 +208,7 @@ static class Proof {
             Check(fixture.RootElement.GetProperty("fixture_id").GetString()=="LAP-P0-09-IDENTITY-SYNTHETIC-1"&&fixture.RootElement.GetProperty("cases").EnumerateObject().Count()==9,"Fixture identity");
             string? password=Environment.GetEnvironmentVariable("PGPASSWORD");
             Check(!string.IsNullOrEmpty(password)&&Environment.GetEnvironmentVariable("PGHOST")=="127.0.0.1"&&Environment.GetEnvironmentVariable("PGUSER")=="lap_test","Owned cluster environment");
-            conn=new NpgsqlConnectionStringBuilder{Host="127.0.0.1",Port=int.Parse(Environment.GetEnvironmentVariable("LAP_PG_PORT")!),Username="lap_test",Password=password,Database="identity_proof",Pooling=false,SslMode=SslMode.Disable,Timeout=5,CommandTimeout=5,IncludeErrorDetail=false,PersistSecurityInfo=false}.ConnectionString;
+            conn=new NpgsqlConnectionStringBuilder{Host="127.0.0.1",Port=int.Parse(Environment.GetEnvironmentVariable("LAP_PG_PORT")!),Username="lap_test",Password=password!,Database="identity_proof",Pooling=false,SslMode=SslMode.Disable,Timeout=5,CommandTimeout=5,IncludeErrorDetail=false,PersistSecurityInfo=false}.ConnectionString;
             using(var pg=new NpgsqlConnection(conn)){await pg.OpenAsync();using var cmd=new NpgsqlCommand("SELECT current_setting('server_version_num')",pg);Check((string?)await cmd.ExecuteScalarAsync()=="180007","Provider native identity");}
             Directory.CreateDirectory(Path.Combine(root,"keys"));
             using var rsa=RSA.Create(2048);var request=new CertificateRequest("CN=LaPioche disposable proof",rsa,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
