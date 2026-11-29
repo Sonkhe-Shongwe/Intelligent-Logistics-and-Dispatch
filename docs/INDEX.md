@@ -120,3 +120,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL corrected native static receipt](engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json), [actual engine notice](engineering/m0/P0_B_POSTGRESQL_NATIVE_NOTICE_RECEIPT.json), [first partial receipt](engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_FIRST_RECEIPT.json) and [reviewed static source](../proofs/m0/postgresql_native_static_ci.py) (158/158 signatures valid; conditional runtime next).
 
 - [PostgreSQL runtime rights-gate receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_NOTICE_GATE_RECEIPT.json) and [additional notice evidence](engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json) (all six text hashes verified; runtime not reached).
+
+- [PostgreSQL successful build and native loader-failure receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_LOADER_RECEIPT.json) (initdb exit 0xC0000135, DB01–09 not run).

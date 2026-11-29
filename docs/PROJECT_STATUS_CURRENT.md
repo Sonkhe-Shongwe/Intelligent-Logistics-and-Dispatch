@@ -51,7 +51,7 @@ These are projections of the same acceptance rows, not additional credits or sou
 | Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
-| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 1/4 | ACTIVE | [P0.07 passed](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) on actual hosted Windows x64; PostgreSQL native proof, provider comparison and Identity pending |
+| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 1/4 | ACTIVE | [P0.07 passed](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) on actual hosted Windows x64; PostgreSQL locked build passed; native loader diagnosis, provider comparison and Identity pending |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
