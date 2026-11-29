@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-06-PG-TEMP-ACCESS-ISSUED-20261129",
-    "parent_sha": "a91f0c5a39bb8c139d54f074b0a06832701d41bd",
+    "id": "LAP-P0-06-PG-TEMP-ACCESS-RECONCILED-20261129",
+    "parent_sha": "7add505bf337403e60e1c738d6fc413222d2b66e",
     "date": "2026-11-29",
-    "scope": "Record exact synthetic diagnostic run identity",
+    "scope": "Reconcile synthetic reduced-token directory access evidence and disarm; no engine execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,12 @@
   },
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "P0.06 upstream restricted-token path identified; synthetic access diagnostic prepared; no native execution.",
-    "next_action": "Inspect exact run 46211550531, job 141186186278, attempt 1; reconcile terminal synthetic result and disarm. No replay.",
+    "status": "READY",
+    "scope": "P0.06 strong evidence of Python temporary directory access restriction; actual initdb/DB01–09 pending.",
+    "next_action": "Review safe fresh job-private inherited-directory correction, verify ACL scope and actual reduced-token access before writing archives or credentials, preserve PostgreSQL privilege drop and all prior gates. If unsuitable, stop and seek separately scoped alternate lane. No ACL mutation, global settings or blind retry. No Identity, production or M1.",
     "read": [
+      "docs/engineering/m0/P0_B_POSTGRESQL_TEMP_ACCESS_RECEIPT.json",
+      "proofs/m0/postgresql_temp_access_ci.py",
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_ENV_RECEIPT.json",
       "docs/engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json",
       "proofs/m0/postgresql_version_probe_ci.py",
@@ -189,30 +191,8 @@
     ]
   },
   "operation": {
-    "state": "ISSUED",
-    "id": "LAP-P0-06-PG-TEMP-ACCESS-ONCE-20261129",
-    "authority": "Existing bounded P0.06 corrective diagnostic scope, no engine or permission changes",
-    "branch": "qa/p0-06-pg-temp-access-20261129",
-    "source_sha": "f8a2f28d0f30b5b25f31163e12721fa0a323f964",
-    "source_tree": "4b1b3d2ffd205177990a1ea6cf0ed912f4fd612f",
-    "expected_parent_sha": "f8a2f28d0f30b5b25f31163e12721fa0a323f964",
-    "activation_sha": "2e72f9737293f7c313fffaa8eefa31dd1b0e7a06",
-    "activation_tree": "e07d888e26f9ee4c0b78d8f0a3da67c6c7d78949",
-    "marker_path": "qa/p0-06/APPROVAL_PG_TEMP_ACCESS_20261129.json",
-    "marker_blob": "05ded3af8b7b4dd8f1819c3bf9fb46229137d336",
-    "workflow_path": ".github/workflows/p0-06-pg-temp-access-once.yml",
-    "workflow_blob": "b550b97bbb7a9708b3763438e1cb5b0e393843a6",
-    "source_pins": {
-      "proofs/m0/postgresql_temp_access_ci.py": "dee64d61e470efb96463296bace7bf347f568192"
-    },
-    "scope": "Standard public Windows x64, logs only, synthetic temp access probe with reduced thread token; no acquired binaries, ACL mutation, credentials, new packages or database process.",
-    "expected_evidence": "Exact source/run, normal/reduced access results for two owned synthetic directories, cleanup.",
-    "recovery": "Inspect exact QA ref and actual run; no replay; reconcile terminal result and disarm.",
-    "run_id": 46211550531,
-    "job_id": 141186186278,
-    "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46211550531"
+    "state": "NONE",
+    "id": null
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1.",

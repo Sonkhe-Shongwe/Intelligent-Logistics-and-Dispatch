@@ -128,3 +128,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL actual API-set and version diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json) and [source](../proofs/m0/postgresql_version_probe_ci.py) (13/13 contracts, 2/2 version exits; cluster not yet started).
 
 - [PostgreSQL corrected environment runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_ENV_RECEIPT.json) (actual version and build PASS, full initdb still 0xc0000135).
+
+- [PostgreSQL synthetic reduced-token access receipt](engineering/m0/P0_B_POSTGRESQL_TEMP_ACCESS_RECEIPT.json) and [diagnostic source](../proofs/m0/postgresql_temp_access_ci.py) (private tempfile access failed under reduced token; inherited sibling access passed; actual engine untested).
