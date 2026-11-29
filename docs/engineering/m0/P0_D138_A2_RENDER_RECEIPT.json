@@ -1,0 +1,257 @@
+{
+  "scope": "D-138 A2 static prototype sandbox browser render only",
+  "status": "RENDERED_OWNER_REVIEW_REQUIRED",
+  "source_blob": "d3c751db9671657eed082cdd9ad26b8fa6edb539",
+  "prototype_sha256": "4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e",
+  "browser": "Chromium 144.0.7559.96",
+  "renderer": "installed Playwright, sandbox, page.set_content, network requests blocked; no owner Windows device",
+  "rendered": [
+    {
+      "theme": "warm",
+      "screen": "login",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 768,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "2376cdf3cb29591c1f732d79b56a14ca1cea5f871396455f59d2d417fe31e990"
+    },
+    {
+      "theme": "warm",
+      "screen": "map",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 1020,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "2af9fe3e6f20a004da381742463b74b9b080a07b59bc5836d526166f83e20bcb"
+    },
+    {
+      "theme": "warm",
+      "screen": "dispatch",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 919,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "38b2f9815684796e350ac7fc5dd82215ce215cf6643c2a712297a7f27e12942e"
+    },
+    {
+      "theme": "warm",
+      "screen": "roster",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 865,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "ba0b5eff1ecb33e6be6aa54673530445911d3f8ff75a8dada310cae6fc21786e"
+    },
+    {
+      "theme": "cool",
+      "screen": "login",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 768,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "acc0ebc0aad7b260d2227484efbc7ad970ffbcd0f4e1c1afd440466d3b77b33f"
+    },
+    {
+      "theme": "cool",
+      "screen": "map",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 1024,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "925d464f02aa21bab4b58fc819cbbf3d7ea6911bc64f66571a4e9582c4a8fc37"
+    },
+    {
+      "theme": "cool",
+      "screen": "dispatch",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 923,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "f1f5f3a084e96d7ca2969ff7bb98fcbf5a0c3fff7f1b202fbb1bc9c357c699d2"
+    },
+    {
+      "theme": "cool",
+      "screen": "roster",
+      "viewport": [
+        1366,
+        768
+      ],
+      "height": 869,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "766c1be6cc170b103f4045803fa79588b459393f9231da53cd9d977cc371f7ad"
+    },
+    {
+      "theme": "warm",
+      "screen": "login",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "f33bee6ff4cb2e79726d773b231bf2fe06e688cc8056ac22a7ff87d38ab0209f"
+    },
+    {
+      "theme": "warm",
+      "screen": "map",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "0ab39c63590266384c9b145ba1578606e7b733187d15a146362eab05628fb59a"
+    },
+    {
+      "theme": "warm",
+      "screen": "dispatch",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "808c53b603db3556f0420660af107b770ea3c1449315f9206642dd8f2b2224ff"
+    },
+    {
+      "theme": "warm",
+      "screen": "roster",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "92d810594f9297ecfba904d59d90bdd77a2d7025ea4e0c1c4a53d6baaa82c83a"
+    },
+    {
+      "theme": "cool",
+      "screen": "login",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "a2c33081d16f71259f1f12791a5449aa434d1e83408ac062db4963d697978cb8"
+    },
+    {
+      "theme": "cool",
+      "screen": "map",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "c68b07eb93dccefbae3c5d21114236c40edb4640164fa6d174bf38adc7b89240"
+    },
+    {
+      "theme": "cool",
+      "screen": "dispatch",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "1245d932b324c160fc4c026eef70e203e2db460b78e87e576270593cd0f62f30"
+    },
+    {
+      "theme": "cool",
+      "screen": "roster",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "height": 1080,
+      "horizontal_overflow": false,
+      "keyboard_activation": true,
+      "focus_outline": true,
+      "sha256": "c4029910c9b11ec232e47bbaa771d91eb38587e7ae20d340475d99860670d144"
+    }
+  ],
+  "diagnostics": {
+    "external_requests": 0,
+    "page_errors": 0,
+    "half_viewport_reflow_horizontal_overflow": 0,
+    "half_viewport_checks": 16,
+    "reduced_motion_media": true,
+    "selected_palette_contrast_ratios": {
+      "warm": [
+        14.36,
+        6.72,
+        6,
+        6.46,
+        7.89,
+        7.51,
+        12.83
+      ],
+      "cool": [
+        14.4,
+        6.71,
+        5.91,
+        5.86,
+        6.92,
+        7.21,
+        12.69
+      ]
+    },
+    "initial_file_navigation": "ERR_BLOCKED_BY_ADMINISTRATOR; used in-memory authored HTML with set_content",
+    "initial_half_viewport_overflow": "map, dispatch, roster at 683px, corrected grid min-width",
+    "limitations": "selected palette pairs only, not full WCAG audit; half-width reflow surrogate, not actual browser zoom; disabled credentials, static map diagram, no server; owner visual approval outstanding"
+  },
+  "user_deliverables": {
+    "zip_sha256": "d8c26bcf866d5d3a63e07461fc413add0c679c936da40df5a5c01b7070b892e4",
+    "raw_receipt_sha256": "4b51577bf4aea55db3ee4675dd188978cfd4e403ca24f03cd38adabab07fa173",
+    "warm_review_sha256": "63f496f746f87b9b0b222f69b73fefd031849a828e97a92b44d50c846dc78dd3",
+    "cool_review_sha256": "5e632a4995b365ccce77a77a9bc3cd56761ca80297db0664742c11c598713124",
+    "location": "conversation attachment, not persisted in Git; exact source and derived receipt preserved in Git"
+  },
+  "additional_cost": "R0",
+  "acceptance_points": 0
+}

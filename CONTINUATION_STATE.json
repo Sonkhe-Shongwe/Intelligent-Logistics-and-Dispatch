@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D138-BATCH-A-APPROVED-20261129",
-    "parent_sha": "b71d914e607354fda64c7328d1466b4d3d53480d",
+    "id": "LAP-D138-A2-RENDERED-20261129",
+    "parent_sha": "5cceec88fab78fd399e72da61e17ac506a942c7e",
     "date": "2026-11-29",
-    "scope": "Owner approved limited engineering methodology and bounded A1/A2 outcome batch",
+    "scope": "A2 actual 16 browser renders; owner visual review pending; A1 authorised",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-138 approved. A1 real transport and A2 independent rendered prototype work within exact sections 2/4. D-137 parked; P0 9/20.",
-    "next_action": "Prepare and verify A1 combined lock, exact package identities, fixture/auth, pre-Csc controls; write ahead before activation. Prepare/render A2 using existing sandbox browser tooling; owner review separate. No automatic credit.",
+    "scope": "D-138 A2 rendered 16 actual browser screenshots with static prototype, owner design review pending; A1 combined lock and transport source preparation active. P0 9/20.",
+    "next_action": "Continue authorised A1 exact combined lock and real transport preparation; one first attempt plus one corrective attempt maximum, write ahead before activation. A2 owner design review pending, no new CI for A2.",
     "read": [
+      "docs/engineering/m0/design_d138_prototype.html",
+      "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PHASE_WORKFLOW.md",
@@ -183,9 +185,9 @@
       "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "D-135 consumed; D-136 preserved; D-137 parked.",
-      "A1 and A2 can proceed independently within D-138; max two A1 first-attempt jobs and one A2 hosted job if needed.",
-      "No P0.13 final credit until S10 and full scope; no M1."
+      "D-138 approval recorded; A2 actual render receipt and source published; no credit until owner review and applicable evidence.",
+      "A1 approved under sections 2 and 4, no further routine approval required. D-137 parked.",
+      "P0.13 S10 and physical checks still held; no M1."
     ]
   },
   "operation": {
