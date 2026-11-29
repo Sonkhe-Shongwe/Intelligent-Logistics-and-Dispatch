@@ -588,6 +588,10 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-565 | [SQLite write-ahead logging](https://www.sqlite.org/wal.html) | 2026-11-29 | Reopened WAL concurrency, local-host and attached database limits, checkpoint and WAL-reset discussion; no fresh exact native security clearance. |
 | S-566 | [ASP.NET Core SignalR .NET client](https://learn.microsoft.com/en-us/aspnet/core/signalr/dotnet-client?view=aspnetcore-10.0) | 2026-11-29 | Opened .NET client package requirement despite access banner; no exact client dependency lock or reconnect runtime proof. |
 
+| S-567 | [SQLite release history](https://www.sqlite.org/draft/changes.html) | 2026-11-29 | Indexed 3.54.1 exact source ID corroborates historical receipt; not native security clearance. |
+| S-568 | [.NET 10.0.15 release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.15/10.0.15.md) | 2026-11-29 | Indexed exact Identity EF version; no fresh package audit. |
+| S-569 | [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) | 2026-11-29 | Rechecked indexed free standard public runner terms; actual repository public metadata confirmed, no billing audit or execution. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
