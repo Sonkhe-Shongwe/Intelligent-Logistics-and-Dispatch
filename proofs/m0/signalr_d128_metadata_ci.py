@@ -311,6 +311,9 @@ def main():
     R["status"]="METADATA_REVIEW_REQUIRED"
 
 if __name__=="__main__":
+    raise SystemExit("D129_ADVISORY_ONLY: consumed D128 runner disabled")
+
+if __name__=="__main__":
     try:
         main()
     except Exception as e:
