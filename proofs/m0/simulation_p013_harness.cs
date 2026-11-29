@@ -257,7 +257,7 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
         Require(principalWorkspace=="W1"&&requestWorkspace==principalWorkspace,"SCOPE"); // test principal, not actual hub authentication
         using var t=c.BeginTransaction(deferred:true);long high=Number(c,t,"SELECT coalesce(max(cursor),0) FROM fact");
         bool reset=epoch!=Epoch||after<floor||after>high;var page=reset?new Page(Epoch,high,true,Capture(c,t),Array.Empty<Fact>()):
-            new Page(Epoch,high,false,Rows(c,t,"SELECT cursor,id,payload FROM fact WHERE cursor>$p0 AND cursor<=$p1 ORDER BY cursor LIMIT 64",r=>new Fact(r.GetInt64(0),r.GetString(1),r.GetString(2)),after,high));
+            new Page(Epoch,high,false,null,Rows(c,t,"SELECT cursor,id,payload FROM fact WHERE cursor>$p0 AND cursor<=$p1 ORDER BY cursor LIMIT 64",r=>new Fact(r.GetInt64(0),r.GetString(1),r.GetString(2)),after,high));
         t.Commit();return page;
     }
     static void LoadFixture(string path) {
