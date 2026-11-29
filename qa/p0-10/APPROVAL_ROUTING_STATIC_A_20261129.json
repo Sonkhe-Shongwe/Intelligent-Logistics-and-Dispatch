@@ -1,0 +1,15 @@
+{
+  "id": "LAP-P0-10-STATIC-A-ONCE-20261129",
+  "authority": "D-111 exact owner static-only acquisition",
+  "source_sha": "8412a04ab0801a8e2fde3207ba2076368b03371f",
+  "source_tree": "4920671c0003e0ec1966bd6d12bd04099ca89c71",
+  "source_pins": {
+    "proofs/m0/postgresql_owned_workspace.py": "9a7064e00f559f772d7a265f88fce5f38e2e0c10",
+    "proofs/m0/routing_p010_static_ci.py": "521557b712f70963ccc3f2b8a590e748953ce93c"
+  },
+  "approved_wheel": "pyvalhalla-3.9.3-cp312-abi3-win_amd64.whl",
+  "sha256": "2cf0d92f878783add8d2354e5e525d80dbb85052203f6a8752951ac19c8382c7",
+  "metadata_only": "BBBike Johannesburg directory, CHECKSUM.txt, Johannesburg.poly",
+  "no_execution": true,
+  "first_attempt_only": true
+}

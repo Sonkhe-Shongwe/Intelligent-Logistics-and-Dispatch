@@ -1,0 +1,67 @@
+name: P0.10 routing static A (one use)
+on:
+  push:
+    branches: [qa/p0-10-static-a-20261129]
+    paths:
+      - 'qa/p0-10/APPROVAL_ROUTING_STATIC_A_20261129.json'
+permissions:
+  contents: read
+jobs:
+  static-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-10-static-a-20261129' && github.run_attempt == 1 && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '8412a04ab0801a8e2fde3207ba2076368b03371f'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-10/APPROVAL_ROUTING_STATIC_A_20261129.json') '36452811824131699c98fc054ba05583f77a5019'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-10-static-a-once.yml', 'qa/p0-10/APPROVAL_ROUTING_STATIC_A_20261129.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached static inspection source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: '8412a04ab0801a8e2fde3207ba2076368b03371f'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and input pins
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '8412a04ab0801a8e2fde3207ba2076368b03371f'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '4920671c0003e0ec1966bd6d12bd04099ca89c71'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/postgresql_owned_workspace.py') '9a7064e00f559f772d7a265f88fce5f38e2e0c10'
+          RequireEqual (git -C source hash-object --no-filters 'proofs/m0/routing_p010_static_ci.py') '521557b712f70963ccc3f2b8a590e748953ce93c'
+          Write-Host 'Exact static inspection source and two file pins verified.'
+      - name: Approved static archive and regional metadata only
+        shell: pwsh
+        working-directory: source
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -I -B proofs/m0/routing_p010_static_ci.py
+          exit $LASTEXITCODE
