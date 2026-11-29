@@ -67,8 +67,7 @@ def main():
               "Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and
               os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-09-sqlite-identity-source-20261129",
               "Expected exact first-attempt hosted Windows x64 Identity proof")
-        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P09_SQLITE_APPROVAL")=="D117-SOURCE-ONLY-NOT-AUTHORITY", "Public runner and reviewed activation binding required")
-        raise RuntimeError("SOURCE_ONLY: activation gate intentionally disabled until separate owner approval")
+        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P09_SQLITE_APPROVAL")=="LAP-P009-SQLITE-IDENTITY-ONCE-20261129-D118", "Public runner and reviewed activation binding required")
         receipt["administrator"]=bool(ctypes.windll.shell32.IsUserAnAdmin())
         receipt["privilege_scope"]="Disposable GitHub-hosted runner only; no owner-device privilege exception"
         receipt["self_tests"]=[a.self_test(),b.self_test()]
