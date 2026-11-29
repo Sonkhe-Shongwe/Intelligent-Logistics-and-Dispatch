@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   signalr-rights-buildtext-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-rights-buildtext-d131-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '263dd7d1a405c1f64ec6b3fbcdda2cf9fde45fbf' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
