@@ -75,3 +75,7 @@ P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-
 ## Stage A3 terminal update (29 November 2026)
 
 [Stage A3 receipt](engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json) and [reconciliation](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md): exact hosted 25-check synthetic gate passed, inspection advanced to layer 1 ordinal 4,282 then MEMBER_PATH hold; cleanup verified, no regional refresh, one-use workflow disarmed. D-113 consumed; no runtime/graph, P0 9/20 (45%), P0-C 0/5, no acceptance credit. D-110 read-only targeted diagnosis remains; fresh authority required before further acquisition/CI. Live state governs.
+
+## Comprehensive static inspector audit (29 November 2026)
+
+[Audit and guarded candidate](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#12-d-110--comprehensive-static-inspector-compatibilitysecurity-audit): D-113 remains consumed; 32/32 isolated reproduced guard checks passed, exact 60-case candidate suite prepared NOT_RUN; no external archive acquisition or CI. P0.10 runtime NOT_RUN, P0 9/20 (45%), P0-C 0/5. No acceptance credit. Exact offline preflight and viable clearance-path review before any fresh specific owner authority. Live state governs.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A3-RECONCILED-20261129",
-    "parent_sha": "d0aaba63f69aa4d47f9ff5274b9323d7d1137b3b",
+    "id": "LAP-P0-10-OCI-COMPREHENSIVE-AUDIT-20261129",
+    "parent_sha": "aac2a32b5615b6a64f838a3ef7a9552741fe43fd",
     "date": "2026-11-29",
-    "scope": "Reconcile actual corrected Stage A3 synthetic pass and MEMBER_PATH static hold; disarm and preserve all acceptance/authority boundaries",
+    "scope": "D-110 comprehensive static inspector audit and guarded candidate; 32/32 reproduced guard tests, 60 exact candidate checks prepared NOT_RUN; no external artifact acquisition or CI",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-113 consumed; exact full corrected hosted self-test 25 checks passed, image inspection advanced beyond previous TEXT_INVALID but stopped MEMBER_PATH at layer 1 ordinal 4282. Full image/rights/security/provenance and runtime remain held; previous regional metadata retained.",
-    "next_action": "D-110 read-only targeted MEMBER_PATH diagnosis: separate member name vs hardlink target and absolute vs literal backslash, retain rejection of absolute member/hardlink paths and traversal, assess POSIX literal backslash only with exact logical identity and synthetic regressions, no raw unsafe names. Review independent publisher/build evidence and whether this candidate is worth further bounded static work; no blind repeat. Obtain new specific authority before any replacement acquisition/CI, no container execution, PBF, graph or M1.",
+    "scope": "D-113 consumed; comprehensive guarded candidate published, MEMBER_PATH exact cause unknown; 32/32 reproduced guards passed, exact full 60-check offline suite NOT_RUN. Full OCI/rights/security/provenance/runtime remain held.",
+    "next_action": "Complete exact published inspector --self-test-only verification (no network; expected 60 checks/exit 0) if exact source can be transferred to authorised sandbox; read-only review exact-digest publisher SBOM/notice/security provenance and trusted CPython/readelf parser suitability, and evaluate whether full static inventory has credible clearance path. Do not reacquire image or activate CI; only propose one consolidated replacement job if preflight and efficiency review justify it, with fresh explicit owner authority. If held, present bounded alternative/source-build proposal. No road refresh/PBF/graph/M1.",
     "read": [
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
       "proofs/m0/routing_p010_oci_static_ci.py",

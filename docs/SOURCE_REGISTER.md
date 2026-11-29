@@ -387,6 +387,11 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-380 | [OpenSSL lifecycle](https://openssl-corporation.org/lifecycle.html) | 2026-11-29 | Indexed 3.5 LTS supported to 8 April 2030; no replacement selected. |
 | S-381 | [ORS exact notice](https://github.com/GIScience/openrouteservice/blob/v10.1.1/NOTICE.md) | 2026-11-29 | Actual exact tag notice differs from root GPLv3 text; rights held. |
 
+| S-382 | [OCI layer filesystem changeset](https://specs.opencontainers.org/image-spec/layer/) | 2026-11-29 | Read-only layer, whiteout, duplicate and hardlink semantics; not exact image validation. |
+| S-383 | [Linux pathname semantics](https://www.man7.org/linux/man-pages/man7/pathname.7.html) | 2026-11-29 | Slash and NUL structural restrictions; literal internal backslash may be valid; no actual failed name known. |
+| S-384 | [CPython v3.12.3 tarfile source](https://github.com/python/cpython/blob/v3.12.3/Lib/tarfile.py) | 2026-11-29 | Exact source reviewed for next/header/extension processing; candidate private-hook compatibility requires exact offline test. |
+| S-385 | [Valhalla 3.9.3 exact Docker workflow](https://github.com/valhalla/valhalla/blob/5c7f918e61306521d79cc4496d40c19c5305fa4b/.github/workflows/docker-build.yml) | 2026-11-29 | Exact source disables provenance, no explicit SBOM; no listed release assets in current latest API; no independent image signature/rights/security clearance. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
