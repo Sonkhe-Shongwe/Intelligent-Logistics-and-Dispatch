@@ -124,3 +124,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL successful build and native loader-failure receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_LOADER_RECEIPT.json) (initdb exit 0xC0000135, DB01–09 not run).
 
 - [PostgreSQL static loader diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json) and [parser source](../proofs/m0/postgresql_loader_diagnosis_ci.py) (no ordinary missing import in inspected locations; actual loader cause unresolved).
+
+- [PostgreSQL actual API-set and version diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json) and [source](../proofs/m0/postgresql_version_probe_ci.py) (13/13 contracts, 2/2 version exits; cluster not yet started).
