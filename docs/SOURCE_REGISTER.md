@@ -455,6 +455,24 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-442 | [PostgreSQL support versioning](https://www.postgresql.org/support/versioning/) | 2026-11-29 | Indexed 18.7 and major 18 support to 2030-11-14; future activation fresh security review. |
 | S-443 | [ASP.NET Core Identity API for SPA](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization?view=aspnetcore-10.0) | 2026-11-29 | Provider integration supported in Microsoft docs; actual project SQLite Identity untested. |
 
+| S-444 | [WSL architecture comparison](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) | 2026-11-29 | WSL2 lightweight Linux VM, WSL1 cross-filesystem trade-off; not measured on owner device. |
+| S-445 | [WSL configuration and reclamation](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) | 2026-11-29 | Global memory default 50%, swap default 25% rounded up, experimental automatic cache reclamation; actual local settings/version unknown. |
+| S-446 | [WSL development filesystem guidance](https://learn.microsoft.com/en-us/windows/wsl/setup/environment) | 2026-11-29 | Keep Linux workloads on Linux filesystem for performance; avoid cross-filesystem database/graph working files. |
+| S-447 | [WSL networking](https://learn.microsoft.com/en-us/windows/wsl/networking) | 2026-11-29 | NAT default, localhost forwarding/mirrored networking and firewall; actual exposure must be tested. |
+| S-448 | [WSL enterprise security](https://learn.microsoft.com/windows/wsl/enterprise) | 2026-11-29 | Interop and Windows filesystem access retain user permissions; WSL not untrusted-code sandbox by default. |
+| S-449 | [Docker Desktop Windows requirements](https://docs.docker.com/desktop/setup/install/windows-install/) | 2026-11-29 | Opened requirements specify 8 GB system RAM, WSL2 prerequisites; minimum is not workload fitness. |
+| S-450 | [Docker Desktop Resource Saver](https://docs.docker.com/desktop/use-desktop/resource-saver/) | 2026-11-29 | Opened WSL-specific explanation: pauses engine, does not stop shared WSL VM or directly reclaim memory; no local benchmark. |
+| S-451 | [Docker WSL backend](https://docs.docker.com/desktop/features/wsl/) | 2026-11-29 | Dynamic allocation; shares WSL infrastructure, not separate VM per container. |
+| S-452 | [Docker resource limits](https://docs.docker.com/engine/containers/resource_constraints) | 2026-11-29 | Default containers unconstrained, memory caps can cause OOM; limit excludes host/VM overhead. |
+| S-453 | [Docker Desktop licence](https://docs.docker.com/subscription-billing/desktop-license/) | 2026-11-29 | Personal, education, noncommercial OSS and qualifying small-business free use; no terms accepted or new account. |
+| S-454 | [.NET publish modes](https://learn.microsoft.com/en-us/dotnet/core/deploying/) | 2026-11-29 | Framework-dependent/self-contained and RID-specific native dependencies; no new build. |
+| S-455 | [.NET single-file deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/) | 2026-11-29 | Platform-specific bundle; native extraction may occur; no measured RAM saving. |
+| S-456 | [Windows Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) | 2026-11-29 | Owned process group lifecycle/limits, not a security sandbox; no implementation. |
+| S-457 | [Windows process assignment to Job Objects](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject) | 2026-11-29 | Job memory limits apply to assigned processes; verify containment and failure handling. |
+| S-458 | [.NET process standard output](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.standardoutput?view=net-10.0) | 2026-11-29 | Drain stdout/stderr without deadlock; bound outputs and no shell interpolation. |
+| S-459 | [OR-Tools Windows .NET package route](https://developers.google.com/optimization/install/dotnet/pkg_windows) | 2026-11-29 | Native C++ wrapper available via .NET NuGet; exact current package, CRT/dependencies, rights and runtime unverified. |
+| S-460 | [WSL disk space management](https://learn.microsoft.com/en-us/windows/wsl/disk-space) | 2026-11-29 | VHD filesystem and management; actual allocation and disk growth unmeasured. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
