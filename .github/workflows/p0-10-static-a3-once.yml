@@ -1,0 +1,55 @@
+name: P0.10 routing static A3 (one use)
+on:
+  push:
+    branches: [qa/p0-10-static-a3-20261129]
+    paths: ['qa/p0-10/APPROVAL_ROUTING_STATIC_A3_20261129.json']
+permissions:
+  contents: read
+jobs:
+  static-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-10-static-a3-20261129' && github.run_attempt == 1 && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact activation
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_EVENT_NAME" = push
+          grep -qx 'VERSION_ID="24.04"' /etc/os-release
+          test "$(git -C activation rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C activation rev-parse HEAD^)" = '7a7430b36545e3ae5648bd8562d8750ce4080f5d'
+          test "$(git -C activation hash-object --no-filters 'qa/p0-10/APPROVAL_ROUTING_STATIC_A3_20261129.json')" = '765f5d8a496fa739db43473e142cd148e83e55ec'
+          test "$(git -C activation diff-tree --no-commit-id --name-only -r HEAD | LC_ALL=C sort)" = "$(printf '%s\n' '.github/workflows/p0-10-static-a3-once.yml' 'qa/p0-10/APPROVAL_ROUTING_STATIC_A3_20261129.json' | LC_ALL=C sort)"
+      - name: Checkout exact detached source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: '7a7430b36545e3ae5648bd8562d8750ce4080f5d'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = '7a7430b36545e3ae5648bd8562d8750ce4080f5d'
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 'de0999d0709ee8efb22d4324ffc45b7803ac6f20'
+          test "$(git -C source hash-object --no-filters 'proofs/m0/routing_p010_oci_static_ci.py')" = '3b941064b48b080ce689a084f43fb91e8cb1c3d1'
+          python3 -I -B -c 'import ast,pathlib; ast.parse(pathlib.Path("source/proofs/m0/routing_p010_oci_static_ci.py").read_text())'
+      - name: Bounded static OCI only with mandatory synthetic gate
+        shell: bash
+        working-directory: source
+        run: |
+          set -euo pipefail
+          python3 -I -B 'proofs/m0/routing_p010_oci_static_ci.py'
