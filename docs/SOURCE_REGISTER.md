@@ -558,6 +558,19 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-538 | [Chrome performance reference](https://developer.chrome.com/docs/devtools/performance/reference) | 2026-11-29 | Opened timeline/CPU/network profiling; no actual browser trace. |
 | S-539 | [Windows performance counters](https://learn.microsoft.com/en-us/windows/win32/perfctrs/about-performance-counters) | 2026-11-29 | Opened administrative counters, built-in tools and <=1 Hz guidance; exact target counter availability unverified. |
 
+| S-540 | [MapLibre v6.20.0 release](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0) | 2026-11-29 | GitHub release metadata and tag source inspected; dist ZIP declared digest, not downloaded or npm integrity. |
+| S-541 | [MapLibre package manifest](https://github.com/maplibre/maplibre-gl-js/blob/0a5b073a639c4b2855901c1ba8e0bb351d768243/package.json) | 2026-11-29 | Exact source dependencies and BSD-3-Clause metadata; [LICENSE.txt](https://github.com/maplibre/maplibre-gl-js/blob/0a5b073a639c4b2855901c1ba8e0bb351d768243/LICENSE.txt) inspected, third-party notices; no full graph. |
+| S-542 | [MapLibre XSS advisory](https://github.com/advisories/GHSA-jrc7-96c5-q579) | 2026-11-29 | Indexed publisher and OSV/CVE evidence fixed 6.4.1; direct advisory and OSV cache misses, full security closure pending; release notes 6.20.0 additional attribution sanitisation. |
+| S-543 | [PMTiles JS source](https://github.com/protomaps/PMTiles/blob/aec8fa1341222fdddb3318e9ffa8e18e19b312f7/js/package.json) | 2026-11-29 | Pinned source version 4.5.0, fflate range; root BSD notice read, npm indexed; no distribution binding. |
+| S-544 | [Protomaps style source](https://github.com/protomaps/basemaps/blob/42ffaaa4a85a41bfcb23e43cc0f5b492a5eca123/styles/package.json) | 2026-11-29 | Version 5.7.2 source and indexed npm; code/data notices inspected, no exact generated style. |
+| S-545 | [Protomaps basemap rights](https://github.com/protomaps/basemaps/blob/42ffaaa4a85a41bfcb23e43cc0f5b492a5eca123/LICENSE_DATA.md) | 2026-11-29 | ODbL, Natural Earth, ESA WorldCover CC BY 4.0 if applicable, Mapzen MIT; map snapshot specifics pending. |
+| S-546 | [Basemap assets](https://github.com/protomaps/basemaps-assets/tree/028c18f713baecad011301ff7a69acc39bcc2ae7) | 2026-11-29 | Tree metadata and README, OFL and linked Mapzen MIT notice read; no asset bodies acquired. |
+| S-547 | [Protomaps downloads](https://docs.protomaps.com/basemaps/downloads) | 2026-11-29 | Opened partial extracts, build retention/hash guidance; build index no readable lines, no exact archive. |
+| S-548 | [PMTiles CLI](https://docs.protomaps.com/pmtiles/cli) | 2026-11-29 | Opened extract/verify metadata guidance; no exact CLI acquisition or execution. |
+| S-549 | [Protomaps MapLibre assets and protocol](https://docs.protomaps.com/basemaps/maplibre) | 2026-11-29 | Opened glyph/sprite/style guidance and [PMTiles protocol](https://docs.protomaps.com/pmtiles/maplibre); no CDN use. |
+| S-550 | [OSMF attribution](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) | 2026-11-29 | Opened attribution safe-harbour guidance, legal text controls. |
+| S-551 | [ASP.NET static files](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files?view=aspnetcore-10.0) | 2026-11-29 | Opened with older-version banner; general static serving/memory guidance, exact .NET 10 range behaviour not proved. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

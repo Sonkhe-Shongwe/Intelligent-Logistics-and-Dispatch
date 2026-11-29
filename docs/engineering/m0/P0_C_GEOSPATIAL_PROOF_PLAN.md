@@ -1,6 +1,6 @@
 # P0-C | Geospatial, solver and simulation proof preparation (proposal)
 
-29 November 2026. P0-B engineering checks P0.06–09 complete; owner accepted under D-110. Original C1–C5 order retained; P0.10 runtime held. [Hardware-aware review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) is read-only research, not a resequence or scope change. P0-C 0/5, P0 9/20; no new acquisition, install, execution or provider selection authorised by this proposal. P0-C is M0.5; M1 remains unauthorised. Preserve D-003 national map/routing objective, D-106/107/108 cloud-first R0 rules, and conditional PostgreSQL D-109. Prior research remains historical evidence; Valhalla, MapLibre and OR-Tools are candidates, not selected production dependencies.
+29 November 2026. P0-B historical P0.06–09 owner acceptance under D-110 retained; current P0.09 reopened under D-115. C1–C5 acceptance IDs/criteria retained; D-114 revises read-only preparation order P0.11 -> P0.12 -> P0.13, P0.10 held. [Hardware-aware review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) is read-only research, not a resequence or scope change. P0-C 0/5, current P0 8/20; no new acquisition, install, execution or provider selection authorised by this proposal. P0-C is M0.5; M1 remains unauthorised. Preserve D-003 national map/routing objective, D-106/107/108 cloud-first R0 rules, and conditional SQLite D-115. Prior research remains historical evidence; Valhalla, MapLibre and OR-Tools are candidates, not selected production dependencies.
 
 | Order | Acceptance check | Bounded proposed proof |
 | --- | --- | --- |
@@ -18,4 +18,8 @@ Sources: [routing research](../../research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.
 
 ## Current disposition
 
-Original order and criteria remain unchanged. [Routing distribution reconciliation](P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md) and [controlled build](P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md) record consumed D-111/112/113, actual offline synthetic preflight, B1 hold and unapproved alternate sequence. Owner requests hardware-aware research before further dependency work; [review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) records the research agenda. No acquisition, installation, graph, CI, production or M1. Physical acceptance not waived.
+Original acceptance criteria remain unchanged; D-114 supersedes original preparation ordering only. [Routing distribution reconciliation](P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md) and [controlled build](P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md) record consumed D-111/112/113, actual offline synthetic preflight, B1 hold and previously proposed alternate sequence now approved at read-only preparation scope. Owner requests hardware-aware research before further dependency work; [review](HARDWARE_AWARE_FEASIBILITY_REVIEW.md) records the research agenda. No acquisition, installation, graph, CI, production or M1. Physical acceptance not waived.
+
+## D-114–116 owner approval and active preparation
+
+P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md), source-level preparation with unresolved exact acquisition pins. Next read-only P0.12 then P0.13; return precise execution proposals only after rights, provenance, security, resource and R0 preflight. P0.10 held; no synthetic map or matrix substitution for geographical evidence. D-115 SQLite Identity reproof separate, current P0.09 NOT_RUN; D-116 architecture and benchmark preparation only. No new acquisition, CI, installation, build or M1.

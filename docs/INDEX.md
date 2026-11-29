@@ -90,7 +90,7 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-A exact lockfile receipt](engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json), [scoped review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md), [frozen lockfile](../proofs/m0/react_fixture/package-lock.json) and [React web proof](../proofs/m0/react_web_probe.py) (completed on target; 19/19 stage 2 checks).
 
 - [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md) (5/5, owner accepted).
-- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (historical preparation; actual P0-B subsequently accepted, D-109 conditional engine direction).
+- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (historical preparation; historical P0-B accepted; D-115 conditional SQLite direction, current Identity reproof).
 
 - [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (7/7 metadata received; shared fixture proposed, not executed).
 
@@ -146,3 +146,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Controlled source-build design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): B1 hold, WSL leads and embedded routing comparison. No build authority.
 - [Hardware-aware feasibility research](engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md): current read-only research route, not a new phase or acceptance ledger.
 - [Current documentation audit](engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md): governance reconciliation, preservation and scoped structural checks.
+
+- [P0.11 map and offline candidate review](engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md) (D-114 read-only preparation, acquisition held; D-115 SQLite reproof, D-116 candidate preparation).
