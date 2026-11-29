@@ -382,6 +382,11 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-376 | [Ubuntu SQLite security notice](https://ubuntu.com/security/notices/USN-8775-1) | 2026-11-29 | Noble security revision example, no exact image package mapping or WAL-reset disposition. |
 | S-377 | [GitHub Packages billing](https://docs.github.com/en/billing/concepts/product-billing/github-packages) | 2026-11-29 | Public packages free; GHCR storage/bandwidth currently free, actual exact image eligibility recheck required. |
 
+| S-378 | [OpenSSL 3.6 EOL](https://openssl-library.org/post/2026-11-01-eol34-36/) | 2026-11-29 | Publisher indexed 1 November 2026 EOL; full-page cache miss. |
+| S-379 | [OpenSSL 3.6 release notes](https://www.openssl-library.org/news/openssl-3.6-notes/) | 2026-11-29 | Publisher indexed 3.6.1 security patch details; full-page cache miss. |
+| S-380 | [OpenSSL lifecycle](https://openssl-corporation.org/lifecycle.html) | 2026-11-29 | Indexed 3.5 LTS supported to 8 April 2030; no replacement selected. |
+| S-381 | [ORS exact notice](https://github.com/GIScience/openrouteservice/blob/v10.1.1/NOTICE.md) | 2026-11-29 | Actual exact tag notice differs from root GPLv3 text; rights held. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

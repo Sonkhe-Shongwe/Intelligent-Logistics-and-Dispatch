@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-DISTRIBUTION-RECONCILIATION-20261129",
-    "parent_sha": "b30c3ffa0463d659c399df10e7989f687ff8ae44",
+    "id": "LAP-P0-10-LIFECYCLE-SUPPLEMENT-20261129",
+    "parent_sha": "6d7b0bf9d7ce2c037b52976bad2ba9021c4dc4ba",
     "date": "2026-11-29",
-    "scope": "Read-only exact upstream provenance, dependency and OCI alternative review; static acquisition proposal",
+    "scope": "Read-only OpenSSL lifecycle and exact ORS notice supplement; retain blocked Stage A2 proposal, operation and acceptance unchanged",
     "state": "RECONCILED"
   },
   "phase": {
