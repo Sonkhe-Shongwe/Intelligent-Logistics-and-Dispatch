@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_PREPARED_EXECUTION_DISABLED",
+  "decision": "D-136",
+  "approved_main": "0718c92dca932ba3de06be150321a37dd8ddd011",
+  "base_source": "c1020fa5ff001a62b187dc38064ccaa14c52e430",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "rid": "win-x64",
+  "tfm": "net10.0",
+  "project_sha256": "de8f021557204c838ba874c81606de415a0b78c36439d211a15bcd22107e5651",
+  "lock_sha256": "0bc591b4d6f43ca7730183a76861fa31798dc9c335a325d1ed3de5a9dcf1dc11",
+  "package_reference_candidates": [
+    {
+      "id": "microsoft.aspnetcore.connections.abstractions",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.connections.abstractions/10.0.15/lib/net10.0/Microsoft.AspNetCore.Connections.Abstractions.dll",
+      "bytes": 43344,
+      "sha256": "ecd4b44008553830f54bea1293e6ba3ecfef28275c01a9f562fd63ac6c361d4d"
+    },
+    {
+      "id": "microsoft.aspnetcore.http.connections.client",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.http.connections.client/10.0.15/lib/net10.0/Microsoft.AspNetCore.Http.Connections.Client.dll",
+      "bytes": 116520,
+      "sha256": "01e1e412a4db4243003b25225d66a3d258b05cfbfcdfa1bbe0db3285f4363548"
+    },
+    {
+      "id": "microsoft.aspnetcore.http.connections.common",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.http.connections.common/10.0.15/lib/net10.0/Microsoft.AspNetCore.Http.Connections.Common.dll",
+      "bytes": 28968,
+      "sha256": "63847ce2fa9a9f70ed7cdcb89205d30b847862d8ba28f8674893f2680b20700d"
+    },
+    {
+      "id": "microsoft.aspnetcore.signalr.client",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.signalr.client/10.0.15/lib/net10.0/Microsoft.AspNetCore.SignalR.Client.dll",
+      "bytes": 20776,
+      "sha256": "e43bf73704bb62c36d7b6271637641fc175226d7f2128625108836cf3f04ddd1"
+    },
+    {
+      "id": "microsoft.aspnetcore.signalr.client.core",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.signalr.client.core/10.0.15/lib/net10.0/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+      "bytes": 211240,
+      "sha256": "e82e983306e23bbf6a9fccf0f368b7574d1e08f48e969f17c84318314f7e1d3b"
+    },
+    {
+      "id": "microsoft.aspnetcore.signalr.common",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.signalr.common/10.0.15/lib/net10.0/Microsoft.AspNetCore.SignalR.Common.dll",
+      "bytes": 42792,
+      "sha256": "e2fdb6382db77c5c7b9c6b375a73b8c5a3c6465e959517a67a6dbbc4eddfe6f4"
+    },
+    {
+      "id": "microsoft.aspnetcore.signalr.protocols.json",
+      "version": "10.0.15",
+      "relative_path": "microsoft.aspnetcore.signalr.protocols.json/10.0.15/lib/net10.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+      "bytes": 38184,
+      "sha256": "5880de723a57a937679f22da0ba007a34dc678cea68ad970e1f7054403d76cf2"
+    },
+    {
+      "id": "microsoft.extensions.dependencyinjection",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.dependencyinjection/10.0.15/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll",
+      "bytes": 95528,
+      "sha256": "f89a743daecfae9bae17de7d21cd13b886dc7e969a4ae6b174a308ad57e1af71"
+    },
+    {
+      "id": "microsoft.extensions.dependencyinjection.abstractions",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.dependencyinjection.abstractions/10.0.15/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "bytes": 65872,
+      "sha256": "16089974a0a87a0cffffa6a0c778314c21776ca4093ed098bb866c65bd2e75eb"
+    },
+    {
+      "id": "microsoft.extensions.features",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.features/10.0.15/lib/net10.0/Microsoft.Extensions.Features.dll",
+      "bytes": 26448,
+      "sha256": "6af47f8efc3ae4abd455ac22d62a371201b0bea5623c11a011c55eb191625743"
+    },
+    {
+      "id": "microsoft.extensions.logging",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.logging/10.0.15/lib/net10.0/Microsoft.Extensions.Logging.dll",
+      "bytes": 51496,
+      "sha256": "bdd49b25d0fdfe6561dc60332886dd5526bb9620fd73e08d1d9d3dcddfc96551"
+    },
+    {
+      "id": "microsoft.extensions.logging.abstractions",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.logging.abstractions/10.0.15/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll",
+      "bytes": 66856,
+      "sha256": "7bccdf600978551f2dda2031b07e57ca8500c6a511685cdde2f3fe92d015d0cc"
+    },
+    {
+      "id": "microsoft.extensions.options",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.options/10.0.15/lib/net10.0/Microsoft.Extensions.Options.dll",
+      "bytes": 65320,
+      "sha256": "9efeba66804be6ee5b32e0c0c76cc04f0b98168d44f9441a92541809e6e45271"
+    },
+    {
+      "id": "microsoft.extensions.primitives",
+      "version": "10.0.15",
+      "relative_path": "microsoft.extensions.primitives/10.0.15/lib/net10.0/Microsoft.Extensions.Primitives.dll",
+      "bytes": 44880,
+      "sha256": "f3b14a9f611092703746f1f5122878582c798094238ce423a56dcc4662c97c46"
+    }
+  ],
+  "upstream": {
+    "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+    "files": [
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.PackageDependencyResolution.targets",
+        "blob": "a1b3e49023d4b7b39d8025e96474993f3ff8e904",
+        "lines": "80–84, 230–313, 437–507"
+      },
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/ResolvePackageAssets.cs",
+        "blob": "31d6c5959cc48cc059a5c8add71da8b4bb82b463",
+        "lines": "926–1065"
+      },
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.ConflictResolution.targets",
+        "blob": "78169f96cace761e0d6522c767a62e75d11c6738",
+        "lines": "15–59"
+      },
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets",
+        "blob": "9ffde1b6fad39eeb5a7fefb05a9f4bc8348707d3",
+        "lines": "14–17, 431–503"
+      },
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/ResolveTargetingPackAssets.cs",
+        "blob": "f64fa18ee2289d17ca65f47363c389f2a46ef97e",
+        "lines": "203–215, 330–395"
+      },
+      {
+        "path": "src/msbuild/src/Tasks/Microsoft.Common.CurrentVersion.targets",
+        "blob": "3d3b65fc9b0a1711fb4bf08710bd6e2b5df6e734",
+        "lines": "2358–2535, 3638–3655"
+      },
+      {
+        "path": "src/roslyn/src/Compilers/Core/MSBuildTask/Microsoft.CSharp.Core.targets",
+        "blob": "50ad256227afdff358bff2c79a4720191ac4dd0a",
+        "lines": "35–184"
+      },
+      {
+        "path": "src/roslyn/src/Compilers/Core/MSBuildTask/Microsoft.Managed.Core.targets",
+        "blob": "3f73efa8f77cbe77281283c072a644039b551c94",
+        "lines": "1–64, 68–129"
+      },
+      {
+        "path": "src/roslyn/src/Compilers/Core/MSBuildTask/ManagedCompiler.cs",
+        "blob": "d7e52b89bd594565239288978e50ddb22ad42127",
+        "lines": "506–557, 912–965"
+      },
+      {
+        "path": "src/roslyn/src/Compilers/Core/MSBuildTask/Csc.cs",
+        "blob": "6b2a6fdaa3f69aed67ca70bdeb7e084c0ff774a7",
+        "lines": "131–134, 522–616, 711–814"
+      },
+      {
+        "path": "src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.targets",
+        "blob": "e557003b02d41aa270646253ff6ce16c72a39730",
+        "lines": "229–253"
+      }
+    ]
+  },
+  "inventory": {
+    "roots": [
+      "sdk/10.0.404",
+      "packs/Microsoft.NETCore.App.Ref/10.0.15"
+    ],
+    "required": [
+      "dotnet.exe",
+      "sdk/10.0.404/MSBuild.dll",
+      "sdk/10.0.404/Microsoft.Build.dll",
+      "sdk/10.0.404/Microsoft.Common.CurrentVersion.targets",
+      "sdk/10.0.404/Roslyn/Microsoft.CSharp.Core.targets",
+      "sdk/10.0.404/Roslyn/Microsoft.Managed.Core.targets",
+      "sdk/10.0.404/Roslyn/bincore/csc.dll",
+      "sdk/10.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.PackageDependencyResolution.targets",
+      "sdk/10.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.ConflictResolution.targets",
+      "sdk/10.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets",
+      "packs/Microsoft.NETCore.App.Ref/10.0.15/data/FrameworkList.xml"
+    ],
+    "max_files": 12000,
+    "max_total_bytes": 2147483648,
+    "max_file_bytes": 268435456,
+    "max_receipt_bytes": 4194304,
+    "deadline_seconds": 240,
+    "installed_manifest": null,
+    "reason": "No installed file hashes or complete resolved import closure verified at D-135; never substitute upstream source blobs for installed bytes."
+  },
+  "capture": {
+    "status": "HELD",
+    "expected_reference_set": null,
+    "expected_analyzer_set": null,
+    "expected_import_set": null,
+    "package_candidates_not_selection": true,
+    "proposed_target": "CoreCompile",
+    "compiler_launch": false,
+    "properties": {
+      "SkipCompilerExecution": "true",
+      "ProvideCommandLineArgs": "true",
+      "UseHostCompilerIfAvailable": "false",
+      "UseSharedCompilation": "false",
+      "DisableImplicitLibraryPacksFolder": "true"
+    },
+    "require_zero_package_analyzers": true,
+    "require_zero_package_imports": true,
+    "require_reviewed_sdk_task_closure": true,
+    "require_exact_final_items_and_csc_args": true,
+    "require_no_output_assemblies": true,
+    "require_no_unreviewed_inputs": true
+  },
+  "execution_authorised": false
+}

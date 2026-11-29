@@ -1,0 +1,20 @@
+<!-- Inert template: .in suffix, not imported by Probe.csproj. Never copy into a project
+     or run until the separately approved installed import/task closure and capture controller
+     have been reviewed. The first prerequisite is deliberately an unconditional Error. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="LAPD136Disabled">
+    <Error Text="D-136 source only; separate exact approval and reviewed entry required." />
+  </Target>
+  <Target Name="LAPD136Capture" DependsOnTargets="LAPD136Disabled;FindReferenceAssembliesForReferences;CoreCompile"
+          Returns="@(CscCommandLineArgs)">
+    <Error Condition="'$(SkipCompilerExecution)' != 'true' Or '$(ProvideCommandLineArgs)' != 'true'"
+           Text="Compiler command capture mode not proven." />
+  </Target>
+  <!-- Illustrative pre-Csc item capture point only: ordering and remaining BeforeTargets
+       must be verified from exact installed import closure; emitted CscCommandLineArgs
+       still required to establish final task arguments. No raw paths may enter public logs. -->
+  <Target Name="LAPD136BeforeCoreCompile" BeforeTargets="CoreCompile" DependsOnTargets="LAPD136Disabled">
+    <Error Condition="'$(SkipCompilerExecution)' != 'true' Or '$(ProvideCommandLineArgs)' != 'true' Or '$(UseSharedCompilation)' != 'false' Or '$(UseHostCompilerIfAvailable)' != 'false'"
+           Text="Unsafe compiler capture mode." />
+  </Target>
+</Project>
