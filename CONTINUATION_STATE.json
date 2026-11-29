@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-HARDWARE-FRONTEND-RESEARCH-20261129",
-    "parent_sha": "9c606d4ddfa64b7933133f2426ee78ecb8748960",
+    "id": "LAP-HARDWARE-JOINT-BUDGET-REVIEW-20261129",
+    "parent_sha": "754fd1ee1e277f86978b49185afec1657dedcb0b",
     "date": "2026-11-29",
-    "scope": "Read-only frontend framework comparison, verified React baseline and low-memory UI lifecycle/benchmark design; no binding change or runtime proof",
+    "scope": "Nine-topic supplementary hardware research complete at documentation scope; integrated resource budgets, benchmark protocol and explicit owner decision packet; no execution or binding change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Hardware-aware research in progress under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held. Topic 2 database resource review complete; patched SQLite proposed as local-first candidate subject to owner decision and future proof, D-109 conditional PostgreSQL primary unchanged. Topic 3 execution architecture reviewed; native Windows preferred for local runtime, WSL targeted support/conditional router fallback, Docker not mandatory; no new measured joint workload or distribution clearance. Topic 4 map renderer research reviewed; tuned 2D MapLibre preferred first candidate, Leaflet Canvas/OpenLayers fallback conditional; no actual WebGL, asset rights or physical memory proof. Topic 5 .NET runtime and deployment reviewed; untrimmed Release JIT baseline, compare workstation against observed default server/DATAS, no arbitrary heap cap or AOT conversion; no runtime measurement. Topic 6 algorithm memory reviewed; compact directed matrix/status, bounded versioned cache, native callback-copy inspection, selected-leg geometry and durable bounded event state recommended; no actual profiling or execution. Topic 7 simulation reviewed; in-process C# DES preferred, durable scheduler and fenced transactions, separate visual telemetry and backpressure, reproducible input/checkpoint design; no runtime proof. Topic 8 frontend reviewed; retain React/TS/Vite candidate, bounded normalized projection, one map lifecycle, measured selective virtualization and lazy feature modules; alternatives conditional, no comparative runtime measurement.",
-    "next_action": "On owner continuation proceed with final supplementary hardware-aware research topic 9: joint resource budgets and benchmark design, synthesise topics 1–8, native Windows and hosted receipts, exact G17-04/05/06/07/08/09 and P0.14/P0.19 gates; propose measurable budgets, matched scenarios, admission/degradation and decision-ready routing/DB/sequence options for owner review. No acquisition/install/build/CI or binding change. Preserve D-109, P0.10 hold, original proof order and physical acceptance.",
+    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Nine-topic hardware-aware research reviewed under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held. Topic 2 database resource review complete; patched SQLite proposed as local-first candidate subject to owner decision and future proof, D-109 conditional PostgreSQL primary unchanged. Topic 3 execution architecture reviewed; native Windows preferred for local runtime, WSL targeted support/conditional router fallback, Docker not mandatory; no new measured joint workload or distribution clearance. Topic 4 map renderer research reviewed; tuned 2D MapLibre preferred first candidate, Leaflet Canvas/OpenLayers fallback conditional; no actual WebGL, asset rights or physical memory proof. Topic 5 .NET runtime and deployment reviewed; untrimmed Release JIT baseline, compare workstation against observed default server/DATAS, no arbitrary heap cap or AOT conversion; no runtime measurement. Topic 6 algorithm memory reviewed; compact directed matrix/status, bounded versioned cache, native callback-copy inspection, selected-leg geometry and durable bounded event state recommended; no actual profiling or execution. Topic 7 simulation reviewed; in-process C# DES preferred, durable scheduler and fenced transactions, separate visual telemetry and backpressure, reproducible input/checkpoint design; no runtime proof. Topic 8 frontend reviewed; retain React/TS/Vite candidate, bounded normalized projection, one map lifecycle, measured selective virtualization and lazy feature modules; alternatives conditional, no comparative runtime measurement. Topic 9 joint budgets, staged physical benchmark and owner decision packet completed at research scope. No new measured fit; P0.10 remains held and current sequence/provider unchanged until explicit owner decision.",
+    "next_action": "OWNER DECISION REQUIRED: review Topic 9 consolidated decision packet in docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md. Recommend authorise revised read-only P0-C preparation order P0.11 -> P0.12 -> P0.13 while P0.10 stays NOT_RUN/held; separately decide whether to retain D-109 conditional PostgreSQL primary or adopt patched SQLite as conditional local-first candidate with mandatory provider-specific Identity/recovery/spatial/load reproof and explicit hosted feasibility disposition. Endorse native Windows modular monolith/React/MapLibre/C# DES/OR-Tools candidates and benchmark approach for preparation only, not final stack or runtime approval. No acquisition/install/build/CI, provider switch, proof-order change, deployment, owner-device change or M1 until specifically authorised. Generic next alone does not resolve these owner decisions.",
     "read": [
       "docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md",
       "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",
@@ -178,9 +178,9 @@
       "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json"
     ],
     "after": [
-      "Continue remaining hardware-aware topics within owner-directed research; preserve P0.10 execution hold and no repeated unchanged probes.",
-      "Reopen routing execution only on credible new evidence and explicit scope/authority; no proof-order or provider change without owner decision.",
-      "Physical P0.14 and P0.19 remain separate; no M1."
+      "If owner explicitly approves revised order, record decision and proceed with bounded P0.11 preparation only; no acquisition/CI/runtime until exact scope approved.",
+      "If owner selects conditional SQLite direction, record supersession of applicable D-109 selection only and plan provider-specific proof; do not transfer PostgreSQL Identity evidence or repeat unchanged provider comparison.",
+      "P0.10 reopens only on material new exact security/rights/signed-input/R0 build and retention evidence plus explicit authority; physical P0.14/P0.19 and all original gates remain. No M1."
     ]
   },
   "operation": {

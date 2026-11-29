@@ -547,6 +547,17 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-528 | [W3C grid/table properties](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/) | 2026-11-29 | Opened row/column count/index semantics for virtualised rows; not accessibility certification. |
 | S-529 | [Vite features and React Profiler](https://vite.dev/guide/features.html) | 2026-11-29 | Opened build/code splitting reference; [React Profiler](https://react.dev/reference/react/Profiler) also opened, render timing and profiling overhead; no build performed. |
 
+| S-530 | [Windows memory performance information](https://learn.microsoft.com/en-us/windows/win32/memory/memory-performance-information) | 2026-11-29 | Opened system and process memory counter/API mappings; commit and working set distinct, no target measurement. |
+| S-531 | [Windows performance troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows) | 2026-11-29 | Opened administrative counter collection and CPU/memory/disk method; server examples not laptop thresholds. |
+| S-532 | [.NET runtime metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-runtime) | 2026-11-29 | Reopened managed heap/GC/working set and allocation metrics excluding native allocation. |
+| S-533 | [GitHub hosted runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | 2026-11-29 | Opened standard public runner free compute terms and advertised specification; actual eligibility and job capacity still required. |
+| S-534 | [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | 2026-11-29 | Opened free standard public compute, separate storage/larger runner considerations; no billing audit. |
+| S-535 | [Microsoft GPU Task Manager](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/) | 2026-11-29 | Opened GPU memory/engine accounting and cross-process shared memory; no Iris Xe measurement. |
+| S-536 | [Windows GPU counter limitation](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/gpu-process-memory-counters-report-wrong-value) | 2026-11-29 | Opened known Windows 10 GPU process counter issue; cross-check totals, not proof target affected. |
+| S-537 | [Chrome memory diagnosis](https://developer.chrome.com/docs/devtools/memory-problems) | 2026-11-29 | Reopened Task Manager, heap and detached DOM diagnostics; instrumentation separate from acceptance. |
+| S-538 | [Chrome performance reference](https://developer.chrome.com/docs/devtools/performance/reference) | 2026-11-29 | Opened timeline/CPU/network profiling; no actual browser trace. |
+| S-539 | [Windows performance counters](https://learn.microsoft.com/en-us/windows/win32/perfctrs/about-performance-counters) | 2026-11-29 | Opened administrative counters, built-in tools and <=1 Hz guidance; exact target counter availability unverified. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
