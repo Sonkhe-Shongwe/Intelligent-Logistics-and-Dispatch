@@ -1,4 +1,4 @@
-"""D-132: exact SignalR locked restore only, no compilation or package runtime."""
+"""D-133: corrected exact SignalR locked restore only, no compilation or package runtime."""
 import datetime as dt
 import base64
 import stat
@@ -21,8 +21,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-OP="LAP-P013-SIGNALR-RESTORE-ONCE-20261129-D132"
-BRANCH="refs/heads/qa/p0-13-signalr-restore-d132-20261129"
+OP="LAP-P013-SIGNALR-RESTORE-VERIFY-ONCE-20261129-D133"
+BRANCH="refs/heads/qa/p0-13-signalr-restore-verify-d133-20261129"
 INDEX="https://api.nuget.org/v3/index.json"
 VINDEX="https://api.nuget.org/v3/vulnerabilities/index.json"
 TARGETS={
@@ -92,7 +92,7 @@ def get(url):
     R["requests"].append(rec)
     buf=bytearray()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D132-restore-only/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D133-restore-verify/1.0"})
         with OPENER.open(req,timeout=30) as resp:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url,"HTTP_RESPONSE")
@@ -181,7 +181,7 @@ def audit():
          and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1"
          and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true"
-         and os.environ.get("LAP_D132_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+         and os.environ.get("LAP_D133_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     R["scratch_free_bytes"]=shutil.disk_usage(pathlib.Path(os.environ["RUNNER_TEMP"])).free
     need(R["scratch_free_bytes"]>=2*1024**3,"SCRATCH_MINIMUM")
     need(len(TARGETS)==28 and all(version(v)[1]==1 for v in TARGETS.values()),"TARGET_PINS")
@@ -1348,7 +1348,7 @@ def download(ident,path,root,item):
     R["archive_requests"].append(rec); R["archive_acquisition"]=True
     h256=hashlib.sha256(); h512=hashlib.sha512(); start=time.monotonic()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D132-restore-only/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D133-restore-verify/1.0"})
         with OPENER.open(req,timeout=30) as resp,path.open("xb") as out:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url and resp.headers.get("Content-Encoding","identity").lower()=="identity","ARCHIVE_HTTP")
@@ -1696,6 +1696,34 @@ def local_config(feed):
 def read_json(path):
     need(path.is_file() and path.stat().st_size<=16*M,"JSON_OUTPUT_SIZE")
     return json.loads(path.read_bytes(),object_pairs_hook=unique)
+def no_link(path):
+    st=path.lstat()
+    need(not stat.S_ISLNK(st.st_mode) and not (getattr(st,"st_file_attributes",0)&0x400),"CACHE_LINK_OR_REPARSE")
+def cache_inventory(cache):
+    expected_dirs={ident for ident in PINS}
+    need({p.name for p in cache.iterdir()}==expected_dirs,"CACHE_PACKAGE_SET")
+    count=0
+    for ident in sorted(expected_dirs):
+        d=cache/ident
+        no_link(d)
+        need(d.is_dir() and {p.name for p in d.iterdir()}=={"10.0.15"},"CACHE_VERSION_SET")
+        pkg=d/"10.0.15"
+        no_link(pkg)
+        for base,dirs,files in os.walk(pkg,followlinks=False):
+            deadline()
+            for name in dirs+files:
+                child=pathlib.Path(base)/name
+                no_link(child)
+                count+=1
+                need(count<=70000,"CACHE_ENTRY_CAP")
+                if name.lower().endswith(".nupkg"):
+                    need(child==pkg/(ident+".10.0.15.nupkg"),"UNEXPECTED_CACHE_ARCHIVE")
+    R["cache_entry_count"]=count
+def bounded_hash_value(s):
+    return s if isinstance(s,str) and re.fullmatch(r"[A-Za-z0-9+/]{86}==",s) else "<invalid-or-missing>"
+def check_file(path,pin):
+    no_link(path)
+    return path.is_file() and path.stat().st_size==pin["bytes"] and file_digest(path)==pin["sha256"]
 def inspect_outputs(root,project,lock_expected,lock_bytes):
     assets_path=root/"obj"/"project.assets.json"
     lockpath=root/"packages.lock.json"
@@ -1708,23 +1736,47 @@ def inspect_outputs(root,project,lock_expected,lock_bytes):
     expected={ident+"/10.0.15" for ident in PINS}
     need(set(x.lower() for x in a["libraries"])==expected,"LIBRARY_SET")
     R["libraries"]=[]
+    cache=root/"packages"
+    no_link(cache)
+    cache_inventory(cache)
     for k,v in a["libraries"].items():
         ident=k.lower().split("/")[0]; pin=PINS[ident]
-        need(v["type"]=="package" and v["sha512"]==pin["signed"] and v["path"].lower()==ident+"/10.0.15","LIBRARY_IDENTITY")
-        pkg=root/"packages"/ident/"10.0.15"
+        pkg=cache/ident/"10.0.15"
         archive=pkg/(ident+".10.0.15.nupkg")
-        need(archive.is_file() and archive.stat().st_size==pin["bytes"] and file_digest(archive)==pin["sha256"],"RESTORED_RAW_IDENTITY")
         side=pkg/(ident+".10.0.15.nupkg.sha512")
-        need(side.is_file() and side.read_text(encoding="utf-8").strip()==pin["signed"],"RESTORED_CONTENT_HASH")
-        notice_rows=[]
-        for n in pin["notices"]:
-            path=pkg/n["path"]
-            need(path.is_file() and path.stat().st_size==n["bytes"] and file_digest(path)==n["sha256"],"NOTICE_IDENTITY")
-            notice_rows.append(n)
-        for n in pin["dll"]:
-            path=pkg/n["path"]
-            need(path.is_file() and path.stat().st_size==n["bytes"] and file_digest(path)==n["sha256"],"DLL_IDENTITY")
-        R["libraries"].append({"id":ident,"version":"10.0.15","contentHash":v["sha512"],"path":v["path"],"notices":notice_rows,"net10_dll":pin["dll"],"inventory_only_special_files":[x for x in v.get("files",[]) if x.lower().startswith(("analyzers/","build/","buildtransitive/","buildmultitargeting/"))]})
+        meta_path=pkg/".nupkg.metadata"
+        row={"id":ident,"version":"10.0.15","status":"HELD","contentHash":bounded_hash_value(v.get("sha512")),"notices":[],"net10_dll":[]}
+        R["libraries"].append(row)
+        need(v["type"]=="package" and v["sha512"]==pin["signed"] and v["path"]==ident+"/10.0.15","LIBRARY_IDENTITY")
+        row["path"]=v["path"]
+        for path in (archive,side,meta_path): no_link(path)
+        need(archive.is_file() and archive.stat().st_size==pin["bytes"],"RESTORED_ARCHIVE_SIZE")
+        raw=archive.read_bytes()
+        row.update(raw_sha256=hashlib.sha256(raw).hexdigest(),raw_sha512=base64.b64encode(hashlib.sha512(raw).digest()).decode("ascii"),raw_bytes=len(raw))
+        need(side.is_file() and side.stat().st_size<=256,"RAW_SIDECAR_SIZE")
+        row["raw_sidecar_sha512"]=bounded_hash_value(side.read_text(encoding="utf-8-sig").strip())
+        need(meta_path.is_file() and meta_path.stat().st_size<=16384,"METADATA_SIZE")
+        meta=read_json(meta_path)
+        row["metadata_content_sha512"]=bounded_hash_value(meta.get("contentHash"))
+        row["metadata_source_local_feed"]=isinstance(meta.get("source"),str) and pathlib.Path(meta["source"]).resolve()==(root/"verified-feed").resolve()
+        row["raw_identity_match"]=row["raw_sha256"]==pin["sha256"] and row["raw_sha512"]==pin["sha512"]
+        row["sidecar_match"]=row["raw_sidecar_sha512"]==pin["sha512"]
+        row["signed_content_match"]=row["metadata_content_sha512"]==pin["signed"] and row["contentHash"]==pin["signed"]
+        need(row["raw_identity_match"],"RESTORED_RAW_IDENTITY")
+        need(row["sidecar_match"],"RESTORED_RAW_SIDECAR")
+        need(row["signed_content_match"],"RESTORED_SIGNED_CONTENT")
+        need(row["metadata_source_local_feed"],"RESTORED_METADATA_SOURCE")
+        for key,field in (("notices","notices"),("dll","net10_dll")):
+            for n in pin[key]:
+                path=pkg/n["path"]
+                verified=check_file(path,n)
+                row[field].append({**n,"verified":verified})
+                need(verified,"RESTORED_"+key.upper()+"_IDENTITY")
+        row["inventory_only_special_files"]=[x for x in v.get("files",[]) if x.lower().startswith(("analyzers/","build/","buildtransitive/","buildmultitargeting/"))]
+        row["status"]="VERIFIED"
+    need(len(R["libraries"])==14,"LIBRARY_COUNT")
+    expected_edges={k.lower():{n.lower():bounds(v) for n,v in x.get("dependencies",{}).items()} for k,x in lock_expected["dependencies"]["net10.0"].items()}
+    need(sum(len(x) for x in expected_edges.values())==21,"EXPECTED_EDGE_COUNT")
     R["asset_targets"]={}; R["holds"]=[]
     for target,libs in a["targets"].items():
         need(set(x.lower() for x in libs)==expected,"TARGET_LIBRARY_SET")
@@ -1734,13 +1786,18 @@ def inspect_outputs(root,project,lock_expected,lock_bytes):
             expected_dll={n["path"] for n in pin["dll"]}
             row={"id":ident,"type":v.get("type"),"dependencies":v.get("dependencies",{}),"compile":list(v.get("compile",{})),"runtime":list(v.get("runtime",{})),"other_asset_groups":{g:x for g,x in v.items() if g not in ("type","dependencies","compile","runtime","frameworkAssemblies","frameworkReferences")}}
             rows.append(row)
+            actual_edges={n.lower():bounds(v) for n,v in row["dependencies"].items()}
+            if actual_edges!=expected_edges[ident]: R["holds"].append({"target":target,"id":ident,"reason":"DEPENDENCY_EDGE_MISMATCH"})
             if set(row["compile"])!=expected_dll or set(row["runtime"])!=expected_dll or v.get("type")!="package":
                 R["holds"].append({"target":target,"id":ident,"reason":"NET10_ASSET_MISMATCH"})
-            for g in ("build","buildTransitive","buildMultiTargeting","analyzers","native","runtimeTargets","contentFiles"):
-                x=v.get(g,{})
+            for g,x in row["other_asset_groups"].items():
+                if not isinstance(x,dict):
+                    R["holds"].append({"target":target,"id":ident,"reason":"UNREVIEWED_ASSET_GROUP_"+g})
+                    continue
                 if any(not p.endswith("/_._") and p!="_._" for p in x):
                     R["holds"].append({"target":target,"id":ident,"reason":"UNEXPECTED_ACTIVE_"+g,"paths":list(x)})
         R["asset_targets"][target]=rows
+        if sum(len(x["dependencies"]) for x in rows)!=21: R["holds"].append({"target":target,"reason":"EDGE_COUNT"})
     need(set(pathlib.Path(x).resolve() for x in a["packageFolders"])=={(root/"packages").resolve()},"PACKAGE_FOLDERS")
     sources=a["project"]["restore"]["sources"]
     need(set(pathlib.Path(x).resolve() for x in sources)=={(root/"verified-feed").resolve()},"RESTORE_SOURCES")
@@ -1768,7 +1825,7 @@ def main():
     need(dotnet is not None,"SDK_MISSING")
     root=None
     try:
-        with tempfile.TemporaryDirectory(prefix="lapioche-d132-",dir=os.environ["RUNNER_TEMP"]) as tmp:
+        with tempfile.TemporaryDirectory(prefix="lapioche-d133-",dir=os.environ["RUNNER_TEMP"]) as tmp:
             root=pathlib.Path(tmp);R["temporary_files_written"]=True
             env=clean_env(root)
             env.update(MSBuildEnableWorkloadResolver="false",DOTNET_CLI_HOME=str(root/"cli"))
@@ -1818,5 +1875,5 @@ if __name__=="__main__":
         R.setdefault("cleanup",True)
         R["elapsed_seconds"]=round(time.monotonic()-START,6)
         R["finished_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
-        print("LAP_D132_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D133_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="RESTORE_ONLY_REVIEW_REQUIRED" and R["cleanup"] else 1)
