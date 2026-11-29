@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A2-RECONCILED-20261129",
-    "parent_sha": "a27a693f914f2f4b1e67776eb73c7299490173c2",
+    "id": "LAP-P0-10-STATIC-A2-CORRECTION-PREPARED-20261129",
+    "parent_sha": "983a2155d569f7a9ea3ae8b9d375a84cfe456e13",
     "date": "2026-11-29",
-    "scope": "D-112 Stage A2 actual controlled static failure and road metadata recovered; workflow disarmed, no runtime or acceptance change",
+    "scope": "D-110 targeted TEXT_INVALID diagnosis, guarded source preparation and synthetic excerpt checks; no CI, acquisition or acceptance change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "D-112 consumed and reconciled; exact OCI manifest/config, first layer and regional HEAD metadata recovered. Static parser failed TEXT_INVALID during layer 1; full inventory, security, rights, provenance and actual road snapshot/runtime remain held.",
-    "next_action": "Read-only targeted TEXT_INVALID diagnosis and inspector correction preparation: distinguish path/link/ELF field with bounded sanitised context, support valid Unicode safely or reject with precise reason, preserve traversal/control/size/overlay checks and add synthetic regression fixtures. Review exact OCI metadata and existing road receipt; do not repeat prior completed metadata as an independent proof. Obtain new specific owner authority before any further acquisition or one-use CI. No runtime/PBF/graph/M1.",
+    "status": "BLOCKED",
+    "scope": "D-112 consumed; exact root cause unknown. Corrected static inspector source prepared with field-specific rejection codes, printable UTF-8 archive names/links and bounded failure context; 25 synthetic excerpt checks passed in sandbox, exact full script not executed. No acquisition/CI authority.",
+    "next_action": "Owner specifically authorise one replacement R0 static-only OCI job using corrected inspector blob 42a47884d99f8c513e760d34b569bc9f270ef1f3 and original pinned Valhalla digest/caps, with exact reviewed new source/activation marker and no CI retry; omit regional metadata requests already recovered unless a separately justified refresh is approved. Before activation review source and exact synthetic self-test gate, preserve all security/cost/rights and no-runtime/PBF/graph/M1 boundaries. No replay of D-112.",
     "read": [
+      "proofs/m0/routing_p010_oci_static_ci.py",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json",
       "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
