@@ -52,7 +52,7 @@ These are projections of the same acceptance rows, not additional credits or sou
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
 | P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 4/4 | ACCEPTANCE COMPLETE | [P0.09 actual proof](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md); owner accepted (D-110) |
-| P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | ACTIVE | [P0.10 exact candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md); static acquisition authority pending; no runtime tests |
+| P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | ACTIVE | [P0.10 exact candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md); D-111 static acquisition authorised; exact one-use operation prepared, no runtime tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
 
@@ -60,7 +60,7 @@ Historical M0 work-package inventory: 4/9 complete at bounded engineering packag
 
 ## Current work
 
-P0-A owner accepted 5/5. P0-B owner accepted 4/4 under D-110; [provider comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md) and [Identity reconciliation](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md) remain authoritative evidence. P0 9/20 (45%), P0-B 100%. P0-C preparation authorised and active; [exact P0.10 candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) identifies Valhalla 3.9.3 native Windows x64 wheel, exact publisher SHA-256 and BBBike Johannesburg small regional data candidate, with unresolved exact PBF checksum, actual native licence/SBOM and security disposition. Static acquisition/inspection authority pending; no software archive/data archive/CI/runtime, no new acceptance, no owner-device change. No production source, full gate credit, hosting or M1. R0 expected; no billing audit. [Live state](../CONTINUATION_STATE.json) governs next action.
+P0-A owner accepted 5/5. P0-B owner accepted 4/4 under D-110; [provider comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md) and [Identity reconciliation](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md) remain authoritative evidence. P0 9/20 (45%), P0-B 100%. P0-C preparation authorised and active; [exact P0.10 candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) identifies Valhalla 3.9.3 native Windows x64 wheel, exact publisher SHA-256 and BBBike Johannesburg small regional data candidate, with unresolved exact PBF checksum, actual native licence/SBOM and security disposition. D-111 static acquisition authorised; exact one-use CI operation prepared, no actual receipt yet, no PBF or runtime, no new acceptance, no owner-device change. No production source, full gate credit, hosting or M1. R0 expected; no billing audit. [Live state](../CONTINUATION_STATE.json) governs next action.
 
 ## Required reporting at every substantive checkpoint
 

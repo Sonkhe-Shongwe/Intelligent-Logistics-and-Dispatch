@@ -124,4 +124,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | D-110 | 2026-11-29 | APPROVED | Owner accepts P0-B engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation, beginning with P0.10 exact engine/data/dependency/security/compatibility/acquisition review. No provider selection, acquisition, installation, CI activation, graph execution, production, owner-device change or M1 inferred; existing gates retained. | Explicit owner instruction; [P0-C review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) |
 
+| D-111 | 2026-11-29 | APPROVED | Bounded R0 P0.10 Stage A static acquisition and inspection of exact Windows x64 pyvalhalla 3.9.3 wheel, publisher provenance and BBBike Johannesburg checksum/polygon metadata only, one standard public Windows x64 CI job. No installation, native execution, PBF acquisition, graph construction, production or M1. All existing controls retained. | Explicit owner approval; [review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
