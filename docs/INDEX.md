@@ -102,7 +102,8 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B restore administrator guard failure receipt](engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) (no provider restore attempted; historical recovery; current exception in restore-only plan).
 
 ## Migration and continuity
-- [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (latest dated handoff at publication; live state owns subsequent changes).
+- [Migration handoff, 29 November 2026](continuation/MIGRATION_HANDOFF_2026-11-29.md) (D-125 issued, exact recovery path, latest dated snapshot; live state owns subsequent changes).
+- [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (historical; do not repeat its pending acquisition instruction).
 - [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).
 
 - [P0-B PostgreSQL partial restore report](engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md) and [observed lock](../proofs/m0/postgresql_restore_observed_lock.json) (restore succeeded, historical partial result; see combined reconciliation; no engine proof).
@@ -151,7 +152,7 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0.12 native solver candidate and synthetic fixture review](engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md) (read-only; package metadata, tiny oracle and frozen 25/12 specification; native execution held).
 
-- [P0.13 deterministic simulation and recovery preparation](engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md) (read-only event tape, manual oracle, recovery/reconnect and cross-proof readiness; P0.09 source-only approval proposed next).
+- [P0.13 deterministic simulation and recovery preparation](engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md) (historical frozen tape and oracle; D-122 and D-124 actual bounded proof evidence supersede earlier task routing).
 
 - [P0.09 SQLite Identity source review](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) (D-117 source-only, isolated verified source and separate conditional activation proposal).
 

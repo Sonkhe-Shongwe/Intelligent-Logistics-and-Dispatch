@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P013-D125-LOAD1-ISSUED-20261129",
-    "parent_sha": "f901230e549c90e5ac5a337704b968116116452f",
+    "id": "LAP-MIGRATION-D125-ISSUED-20261129",
+    "parent_sha": "69f89b44e7ea7f447a135ed90e23e5d9f0bc430a",
     "date": "2026-11-29",
-    "scope": "Exact load-1-only first-attempt run observed; terminal evidence pending; reconcile and disarm without retry",
+    "scope": "Owner-requested conversation migration handoff; verified live D-125 issued run, continuity references and scorecard; no new execution or authority",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-124 full-horizon T1 actual pacing evidenced at all three speeds, D-122 partial evidence owner accepted D-123; S10 sustained DB-only lanes NOT_RUN, actual authenticated S09 and S10 UI held. P0.13 PARTIAL zero points, P0 9/20 (45%). D-124 consumed/disarmed; D-120/D-122 preserved. No new authority.",
+    "scope": "D-124 full-horizon T1 actual pacing evidenced at all three speeds, owner accepted D-125; D-122 partial evidence owner accepted D-123. D-125 sustained load-1 ISSUED, terminal outcome pending; load-10/60 NOT_RUN, S09 actual transport and S10 real UI held. P0.13 PARTIAL zero points; P0 9/20 (45%). D-120/D-122/D-124 consumed/disarmed; no replay or new authority.",
     "next_action": "D-125 issued run 46268616712 job 141364200741 attempt 1, load-1 only. Inspect actual status; if not terminal preserve issued checkpoint, no trigger. On terminal verify exact receipt/source/package identities, actual 300s warmup/1800s measurement, count/retention/backup and continuation oracles, metrics/limits/cleanup or failure, disarm consumed workflow and publish reconciliation. No retry, other lane or transport/UI execution, zero P0.13 points.",
     "read": [
+      "docs/continuation/MIGRATION_HANDOFF_2026-11-29.md",
       "docs/engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md",
       "docs/engineering/m0/P0_C_SIMULATION_D124_FULL_PACE_RECEIPT.json",
       "docs/engineering/m0/P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json",
@@ -169,8 +170,8 @@
       "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "If explicit load-1 approval, create exact isolated branch from D-123, verify minimal gate/branch/mode bindings and all 158 pins; write ahead before activation, reconcile actual terminal evidence and disarm. Never replay D-120/D-122/D-124.",
-      "Load-10/load-60 independently approved only after preceding evidence, no automatic chain. Actual S09/S10 UI and full G17-04/08 acceptance remain held. No duplicate credit.",
+      "Reconcile issued D-125 first; if still running preserve exact run identity, no new trigger or redundant checkpoint. If terminal verify actual evidence/failure and disarm, no retry.",
+      "Load-10/load-60 independently approved only after preceding evidence; no automatic chain. Actual S09/S10 UI and full G17-04/08 acceptance remain held; no duplicate credit.",
       "P0.10/11/12 holds, P0.14/19 physical and D-115 broader recovery/spatial/load/national objective remain mandatory. No M1."
     ]
   },
