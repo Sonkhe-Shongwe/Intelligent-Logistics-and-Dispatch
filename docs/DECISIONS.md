@@ -128,4 +128,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | D-112 | 2026-11-29 | APPROVED | Bounded R0 P0.10 Stage A2 static-only exact official Ubuntu AMD64 OCI inspection, one standard public hosted Ubuntu x64 job first attempt, reviewed caps and BBBike metadata only; no container execution, install, PBF acquisition, graph, production or M1. D-111 consumed; identical approvals do not authorise duplicate execution. | Explicit owner approval; [exact scope](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#5-proposed-p010-stage-a2-single-bounded-static-oci-inspection-not-runtime) |
 
+| D-113 | 2026-11-29 | APPROVED | One bounded R0 P0.10 Stage A3 corrected static-only exact OCI inspection on a standard public Ubuntu x64 runner, first attempt, original caps/security controls, no redundant road metadata; no installation, container execution, PBF acquisition, graph, production or M1. | Explicit owner approval; [distribution review](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
