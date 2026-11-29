@@ -246,6 +246,9 @@ def execute(root,stage,dotnet,result,mode):
         x=actual[0]
         if (x["measured_batches"]!=1800*speed//5 or x["measured_samples"]!=1800*speed*30 or
             x["business_groups"]!=1800*speed//30 or x["retained_rows"]!=1800 or x["latest_rows"]!=150 or
+            x["cursor"]!=2100*speed//30 or x["lifetime_samples"]!=2100*speed*30 or
+            x["expired_samples"]!=x["lifetime_samples"]-1800 or x["busy_locked_exceptions"]!=0 or
+            x["checkpoint_calls"]!=35 or len(x["checkpoint_samples"])!=35 or
             x["digest"]!=x["restored_digest"] or x["continued_digest"]!=x["restored_continued_digest"]):
             raise RuntimeError("Sustained retention/recovery receipt mismatch")
     result["status"]="REVIEW_REQUIRED"

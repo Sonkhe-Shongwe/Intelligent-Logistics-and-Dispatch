@@ -495,7 +495,7 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
                 if(stop.Token.WaitHandle.WaitOne(1000))break;
             }
         });
-        var clock=Stopwatch.StartNew();double warmAt=0,maxLag=0,maxBatchMs=0;int maxDue=0;long walMax=0;int checkpoints=0;long checkpointBusy=0;
+        var clock=Stopwatch.StartNew();double warmAt=0,maxLag=0,maxBatchMs=0;int maxDue=0;long walMax=0;int checkpoints=0;long checkpointBusy=0;var checkpointSamples=new List<int[]>();
         try {
             for(int n=1;n<=total;n++){
                 double target=(double)n*5/speed;WaitUntil(clock,target);
@@ -507,7 +507,7 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
                 if(n==warm)warmAt=clock.Elapsed.TotalSeconds;
                 if(n%(60*speed/5)==0){
                     walMax=Math.Max(walMax,File.Exists(file+"-wal")?new FileInfo(file+"-wal").Length:0);
-                    var cp=Rows(c,null,"PRAGMA wal_checkpoint(PASSIVE)",r=>r.GetInt32(0));checkpointBusy+=cp.Single();checkpoints++;
+                    var cp=Rows(c,null,"PRAGMA wal_checkpoint(PASSIVE)",r=>new[]{r.GetInt32(0),r.GetInt32(1),r.GetInt32(2)}).Single();checkpointBusy+=cp[0];checkpoints++;checkpointSamples.Add(cp);
                 }
                 if(reader.IsFaulted)reader.GetAwaiter().GetResult();
             }
@@ -525,13 +525,13 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
         return new{speed,warm_wall_seconds=warmAt,measured_wall_seconds=wall,warm_batches=warm,measured_batches=measure,measured_samples=(long)measure*LoadAssets,
             requested_rate=30*speed,actual_rate=(long)measure*LoadAssets/wall,actual_speed=measure*5/wall,max_lag_ms=maxLag*1000,max_due_batches=maxDue,max_batch_ms=maxBatchMs,
             telemetry_p95_ms=P95(tele),business_p95_ms=P95(business),business_groups=business.Count,reader_p95_ms=P95(reads),reader_samples_all_windows=reads.Count,
-            wal_sampled_max_bytes=walMax,checkpoint_calls=checkpoints,checkpoint_busy=checkpointBusy,retained_rows=snap.Recent.Length,latest_rows=snap.Latest.Length,
+            wal_sampled_max_bytes=walMax,checkpoint_calls=checkpoints,checkpoint_busy=checkpointBusy,checkpoint_samples=checkpointSamples,busy_locked_exceptions=0,retained_rows=snap.Recent.Length,latest_rows=snap.Latest.Length,
             lifetime_samples=(long)total*LoadAssets,expired_samples=(long)total*LoadAssets-snap.Recent.Length,cursor=snap.Cursor,stock_a=snap.A,stock_b=snap.B,
             digest,restored_digest=Hash(Json(recovered)),continued_digest=continuedHash,restored_continued_digest=Hash(Json(restoredContinued)),backup_sha256=backupHash,
             scope="Sustained database-only representative candidate; no real UI/transport, no physical hardware acceptance"};
     }
     public static int Main(string[] args) {
-        var timer=Stopwatch.StartNew();string status="FAIL",mode="UNSET";string? error=null;var actual=new List<object>();
+        var timer=Stopwatch.StartNew();string status="FAIL",mode="UNSET";string? error=null;int? sqliteError=null,sqliteExtendedError=null;var actual=new List<object>();
         try {
             Require(args.Length==3,"Arguments");
             Require(Environment.GetEnvironmentVariable("LAP_P013_REMAINING_RUNTIME")=="SEPARATELY_APPROVED_REMAINING","Runtime activation required");
@@ -543,8 +543,10 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
                 foreach(int speed in new[]{1,10,60})actual.Add(FullPace(root,speed,reference));
             }else actual.Add(Sustained(root,int.Parse(mode.AsSpan(5),CultureInfo.InvariantCulture)));
             status="REMAINING_SLICE_REVIEW_REQUIRED";
-        }catch(Exception ex){error=ex is InvalidOperationException?ex.Message:ex.GetType().Name;}
-        using var proc=Process.GetCurrentProcess();Console.WriteLine(Json(new{status,error,mode,fixture_sha256=fixtureHash,native_version=nativeHash==NativeHash?"3.54.1":"UNVERIFIED",native_source_id=nativeHash==NativeHash?NativeSource:"UNVERIFIED",loaded_native_sha256=nativeHash,framework=RuntimeInformation.FrameworkDescription,elapsed_ms=timer.Elapsed.TotalMilliseconds,peak_working_set_bytes=proc.PeakWorkingSet64,actual,held=new[]{"S09-real-transport","S10-real-UI","P0.13-full-acceptance"},scope="Remaining-scope database slices only; no full P0.13 acceptance"}));
+        }catch(Exception ex){error=ex is InvalidOperationException?ex.Message:ex.GetType().Name;
+            var inner=ex is AggregateException ag?ag.Flatten().InnerExceptions.FirstOrDefault():ex;
+            if(inner is SqliteException se){sqliteError=se.SqliteErrorCode;sqliteExtendedError=se.SqliteExtendedErrorCode;}}
+        using var proc=Process.GetCurrentProcess();Console.WriteLine(Json(new{status,error,sqlite_error_code=sqliteError,sqlite_extended_error_code=sqliteExtendedError,mode,fixture_sha256=fixtureHash,native_version=nativeHash==NativeHash?"3.54.1":"UNVERIFIED",native_source_id=nativeHash==NativeHash?NativeSource:"UNVERIFIED",loaded_native_sha256=nativeHash,framework=RuntimeInformation.FrameworkDescription,elapsed_ms=timer.Elapsed.TotalMilliseconds,peak_working_set_bytes=proc.PeakWorkingSet64,actual,held=new[]{"S09-real-transport","S10-real-UI","P0.13-full-acceptance"},scope="Remaining-scope database slices only; no full P0.13 acceptance"}));
         return status=="REMAINING_SLICE_REVIEW_REQUIRED"?0:1;
     }
 }
