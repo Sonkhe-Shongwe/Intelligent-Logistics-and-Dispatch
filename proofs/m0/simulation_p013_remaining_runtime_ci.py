@@ -67,10 +67,9 @@ def main():
               "Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and
               os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-13-remaining-d123-20261129",
               "Expected exact first-attempt hosted Windows x64 pilot")
-        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P013_APPROVAL")=="D123-SOURCE-ONLY-NOT-AUTHORITY","Approval binding required")
-        raise RuntimeError("SOURCE_ONLY: separate exact lane approval required")
+        check(os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_P013_APPROVAL")=="LAP-P013-FULL-PACE-ONCE-20261129-D124","Approval binding required")
         mode=os.environ.get("LAP_P013_REMAINING_MODE","")
-        check(mode in {"full-pace","load-1","load-10","load-60"},"Exact lane required")
+        check(mode=="full-pace","Exact full-pace lane required")
         receipt["mode"]=mode
         receipt["administrator"]=bool(ctypes.windll.shell32.IsUserAnAdmin())
         receipt["privilege_scope"]="Disposable GitHub-hosted runner only; no owner-device privilege exception"
