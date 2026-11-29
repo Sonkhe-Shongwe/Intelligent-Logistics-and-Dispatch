@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-09-IDENTITY-ONCE-ISSUED-20261129",
-    "parent_sha": "0a74575b7d017a35885825c9738561e28b51b5de",
+    "id": "LAP-P0-09-IDENTITY-FIRST-FAILED-20261129",
+    "parent_sha": "7b7eae3873e55af1892d7968338d80673afadeb2",
     "date": "2026-11-29",
-    "scope": "Record observed exact one-use P0.09 run and job identity",
+    "scope": "Reconcile first Identity run failure, disarm and route narrowly scoped TLS correction",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.09 source reviewed and exact activation prepared; actual compile/runtime acceptance pending.",
-    "next_action": "Inspect exact run 46217474183, job 141204723843, attempt 1; reconcile stage/final receipt and disarm. No replay.",
+    "scope": "P0.09 first run locked build/server setup passed; I01 HttpRequestException; remaining cases not run.",
+    "next_action": "Prepare reviewed Schannel-compatible disposable certificate import and redacted exception diagnostics; fresh exact one-use activation under D-109, no replay.",
     "read": [
+      "docs/engineering/m0/P0_B_IDENTITY_FIRST_RECEIPT.json",
+      "docs/engineering/m0/P0_B_IDENTITY_FIRST_STAGES.json",
       "docs/engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md",
       "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json",
@@ -175,7 +177,7 @@
     ]
   },
   "operation": {
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "id": "LAP-P0-09-IDENTITY-ONCE-20261129",
     "authority": "D-109 explicit owner approved complete bounded P0.09 Identity feasibility at R0 including reviewed acquisition, disposable CI execution, evidence publication",
     "branch": "qa/p0-09-identity-20261129",
@@ -214,12 +216,17 @@
     },
     "scope": "One standard public Windows x64 15-minute logs-only job; already reviewed exact native and managed inputs; separate synthetic Identity HTTPS harness; no DB01-09 rerun, no real data or external hosting, production or M1",
     "expected_evidence": "Exact run source/activation/attempt, I01-I09 actual cases, locked build, private loopback server identity and owned stop/cleanup or precise failure.",
-    "recovery": "Inspect actual ref/run; no replay. Reconcile terminal evidence and disarm.",
+    "recovery": "Consumed, do not replay. Review new source correction before unique activation.",
     "run_id": 46217474183,
     "job_id": 141204723843,
     "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46217474183"
+    "observed_status": "completed",
+    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46217474183",
+    "conclusion": "failure",
+    "receipt": "docs/engineering/m0/P0_B_IDENTITY_FIRST_RECEIPT.json",
+    "stage_receipt": "docs/engineering/m0/P0_B_IDENTITY_FIRST_STAGES.json",
+    "disarm_sha": "9333b99bf3e5c4709a360ef4191bf00a21262f71",
+    "result": "I01 HttpRequestException, build and owned server setup/stop/cleanup verified; I02-I09 not run"
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services.",
