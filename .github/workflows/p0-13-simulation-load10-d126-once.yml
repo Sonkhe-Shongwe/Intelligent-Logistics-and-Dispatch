@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   simulation-load10-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-load10-d126-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '08926e0fd3e2e201810591c2d511921234237b7f' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 45
     env:
