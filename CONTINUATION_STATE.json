@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-LOCAL-WSL-DIAGNOSTIC-20261129",
-    "parent_sha": "b6e894c7c346aaffeff98ebd55e21a111745a9e7",
+    "id": "LAP-P0-10-HARDWARE-ROUTING-RESEARCH-20261129",
+    "parent_sha": "b679d07cbd75c290be208d6090590a9731d21c90",
     "date": "2026-11-29",
-    "scope": "Owner-reported WSL diagnostic and Resolute dependency leads; no acquisition/build/runtime or acceptance change",
+    "scope": "Read-only Itinero 1/2 versus Valhalla exact source memory and functionality comparison; no binding change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,7 +149,7 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "B1 bounded review complete, build readiness HOLD; exact advisory applicability, signed Ubuntu closure, full rights and enforceable R0 resource/isolation/retention gates unresolved. P0.10 NOT_RUN; no B2, OCI or Windows wheel acquisition. Proposed P0-C preparation resequence requires explicit owner approval. Owner local WSL2 Resolute startup and cached SQLite/OpenSSL leads recorded; no build readiness change.",
+    "scope": "B1 bounded review complete, build readiness HOLD; exact advisory applicability, signed Ubuntu closure, full rights and enforceable R0 resource/isolation/retention gates unresolved. P0.10 NOT_RUN; no B2, OCI or Windows wheel acquisition. Proposed P0-C preparation resequence requires explicit owner approval. Owner local WSL2 Resolute startup and cached SQLite/OpenSSL leads recorded; no build readiness change. Itinero alternatives reviewed; no drop-in truck/matrix parity or measured memory advantage; Valhalla conditional preferred, hold unchanged.",
     "next_action": "Within D-110, reconcile owner-local read-only cached apt simulation if supplied; assess practical hybrid feasibility proposal using actual Resolute metadata, not Noble assumptions. No new acquisition/install/build/CI/graph without explicit authority. Owner decision required before changing binding execution methodology or P0-C sequence. Preserve P0.10 NOT_RUN and original criteria.",
     "read": [
       "docs/engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md",

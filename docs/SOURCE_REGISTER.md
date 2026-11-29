@@ -432,6 +432,13 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-421 | [Ubuntu exact candidate snapshot metadata](https://snapshot.ubuntu.com/ubuntu/20261128T000000Z/dists/noble-security/InRelease) | 2026-11-29 | Access failed; noble and noble-updates also inaccessible. No signature or package index verified. |
 | S-422 | [GitHub standard runner specification](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | 2026-11-29 | Indexed public standard runner free compute, 4 CPU 16 GB 14 GB disk; no workload measurement. |
 
+| S-423 | [Itinero 1 pinned source](https://github.com/itinero/routing/tree/b8a004a831d353565572c7ba41b5a40c29d79360) | 2026-11-29 | Default develop head 20 Sep 2023; Apache-2.0 repository metadata; .NET Standard 2.0 and prerelease Reminiscence/OsmSharp references, not a released package identity. |
+| S-424 | [Itinero 1 RouterDb and memory mapping](https://docs.itinero.tech/docs/itinero/basic-concepts/routerdb.html) | 2026-11-29 | Publisher describes memory mapping and contracted graphs; no hardware measurement. |
+| S-425 | [Itinero 1 truck profile](https://github.com/itinero/routing/blob/b8a004a831d353565572c7ba41b5a40c29d79360/src/Itinero/Osm/Vehicles/bigtruck.lua) | 2026-11-29 | Pinned built-in profile declares maxweight/maxwidth; no height/length/axle in declared constraints, access list omits hgv. |
+| S-426 | [Itinero 2 exact source](https://github.com/itinero/routing2/tree/5ff6b3e078fb4b0364d4268ab9343ef9b0e31025) | 2026-11-29 | Develop 11 Oct 2026; tiled on-demand design, .NET 10, 2.0.46-alpha-000 source version; no proven cache bound. |
+| S-427 | [Itinero 2 many-to-many implementation](https://github.com/itinero/routing2/blob/5ff6b3e078fb4b0364d4268ab9343ef9b0e31025/src/Itinero/Routing/IRouterManyToManyExtensions.cs) | 2026-11-29 | Path and route matrix methods present; direct weight-matrix Calculate returns Not implemented at pin. |
+| S-428 | [Valhalla pinned truck costing](https://github.com/valhalla/valhalla/blob/4d8b2061b566412ce61eb8a2001b7cfa2392356a/src/sif/truckcost.cc) | 2026-11-29 | Exact source checks height, width, length, weight, axle load, hazmat; runtime and OSM completeness unverified. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
