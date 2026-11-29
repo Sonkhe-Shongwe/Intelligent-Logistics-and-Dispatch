@@ -413,13 +413,11 @@ def main():
         ids=c.get("rootfs",{}).get("diff_ids",[])
         require(c.get("rootfs",{}).get("type")=="layers" and len(ids)==len(layers) and all(digest_ok(x) for x in ids),"DIFF_IDS")
         emit("manifest",digest=IMAGE,config=cfg["digest"],compressed_declared=total,layers=[dict(digest=d["digest"],size=d["size"],media=d["mediaType"],diff_id=ids[i]) for i,d in enumerate(layers)])
-        # Road metadata only. Failure is explicitly held, never triggers a PBF GET.
-        stage="road_metadata"
-        try: summary["road_identity_partial"]=road()
-        except (Hold,HTTPError,ValueError,OSError) as e:
-            emit("road_hold",reason=str(e) if isinstance(e,Hold) else type(e).__name__,
-                 diagnostic=e.diagnostic if isinstance(e,TextHold) else None)
-            summary["road_identity_partial"]=False
+        # The earlier road metadata is preserved, not re-fetched or re-credited.
+        # No current snapshot claim; future revalidation requires applicable authority.
+        summary["road_identity"]="PRIOR_RECEIPT_NOT_REFRESHED"
+        emit("road_metadata_carried_forward",prior_run="46221289770",
+             receipt_blob="7a5db87acd410609cac0bf99688a1defd4fda577",snapshot="UNKNOWN",pbf_get=False)
         fs={}
         for i,d in enumerate(layers):
             stage="layer_acquisition"; active_layer=i; layer_start_entries=stats["entries"]
