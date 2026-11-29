@@ -1,0 +1,86 @@
+name: P0.13 sustained load-10 D-126 one use
+on:
+  push:
+    branches: ['qa/p0-13-load10-d126-20261129']
+    paths:
+      - 'qa/p0-13/APPROVAL_SIMULATION_LOAD10_D126_20261129.json'
+permissions:
+  contents: read
+jobs:
+  simulation-load10-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-load10-d126-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '08926e0fd3e2e201810591c2d511921234237b7f' }}
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '08926e0fd3e2e201810591c2d511921234237b7f'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-13/APPROVAL_SIMULATION_LOAD10_D126_20261129.json') '1e115efb4d84c4b371f9a42ca14bb148b5eb9224'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-13-simulation-load10-d126-once.yml', 'qa/p0-13/APPROVAL_SIMULATION_LOAD10_D126_20261129.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '08926e0fd3e2e201810591c2d511921234237b7f'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '08926e0fd3e2e201810591c2d511921234237b7f'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '41457e05b834bae2604edb46fafc91f443e07796'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-13/APPROVAL_SIMULATION_LOAD10_D126_20261129.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P013-LOAD10-ONCE-20261129-D126' -or $m.source_sha -cne '08926e0fd3e2e201810591c2d511921234237b7f' -or $m.source_tree -cne '41457e05b834bae2604edb46fafc91f443e07796' -or $m.source_pins.Count -ne 158 -or $m.mode -cne 'load-10') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact sustained load-10 source tree and 158 tracked blob pins verified.'
+      - name: Require exact existing SDK and runtime (no install)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Reviewed SDK absent' }
+          $sdks = @(dotnet --list-sdks)
+          if ($LASTEXITCODE -ne 0 -or -not ($sdks -match '^10\.0\.404\s+\[')) { throw 'Reviewed SDK absent' }
+          $runtimes = @(dotnet --list-runtimes)
+          if ($LASTEXITCODE -ne 0 -or -not ($runtimes -match '^Microsoft\.NETCore\.App 10\.0\.15\s+\[') -or -not ($runtimes -match '^Microsoft\.AspNetCore\.App 10\.0\.15\s+\[')) { throw 'Reviewed runtime absent' }
+      - name: Exact archive and security gates, locked build and sustained load-10 only
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_P013_APPROVAL: 'LAP-P013-LOAD10-ONCE-20261129-D126'
+          LAP_P013_REMAINING_MODE: 'load-10'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B proofs/m0/simulation_p013_remaining_runtime_ci.py
+          exit $LASTEXITCODE
