@@ -1,0 +1,1344 @@
+[
+  {
+    "kind": "STAGE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "stage": "workspace_verified"
+    }
+  },
+  {
+    "kind": "STAGE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "stage": "wheel_verified",
+      "bytes": 22320250,
+      "sha256": "2cf0d92f878783add8d2354e5e525d80dbb85052203f6a8752951ac19c8382c7"
+    }
+  },
+  {
+    "kind": "INVENTORY",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "entries": [
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/DELVEWHEEL",
+          "bytes": 441,
+          "sha256": "c9171ddf8fb1de44929fc05b36142bc027da79d62265af0c22cbe2f13f3fbbd6"
+        },
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/METADATA",
+          "bytes": 14129,
+          "sha256": "b90b5d12c3bba618bdf114d33ac447f206022e75e86ef263dac2855998274108"
+        },
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/RECORD",
+          "bytes": 5918,
+          "sha256": "dcc01cd7bf405120103ccc602b33c6f7475148e80704597f09ed371909e5981e"
+        },
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/WHEEL",
+          "bytes": 104,
+          "sha256": "f3f55188d41b28ee72e5e00e7fc7b58fae30e539ac65c432bd78ea41f20a1cde"
+        },
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/entry_points.txt",
+          "bytes": 538,
+          "sha256": "76fc727ab62dbc834a988a6bec3bb0d51619f7d4e71aaa9158548a383d5b2864"
+        },
+        {
+          "name": "pyvalhalla-3.9.3.dist-info/licenses/COPYING",
+          "bytes": 1157,
+          "sha256": "d3e8579981845aabe2cd96bbb87673fc079f4e219cc84e8ef66647d5ef4f7f5d"
+        },
+        {
+          "name": "pyvalhalla.libs/abseil_dll-0308fadf7339d2913443d10cd1e1f57d.dll",
+          "bytes": 2002432,
+          "sha256": "c67306808478a2fae6b99a892596e1b04ade27f21990f663a4247b188b32e393"
+        },
+        {
+          "name": "pyvalhalla.libs/freexl-1-1c540180d5c2043b50ae9991c17aec7e.dll",
+          "bytes": 67072,
+          "sha256": "9c0026f9241e567eee0d6232db0cf2b43e36daa641edd9558cbfdb2327594456"
+        },
+        {
+          "name": "pyvalhalla.libs/geos-7bd1b9b655402ba5b2072ddbf01ca442.dll",
+          "bytes": 2600448,
+          "sha256": "99c51257c9aa02f45e7382862164d32a2899e5ea018ca1162875f528bae5a58c"
+        },
+        {
+          "name": "pyvalhalla.libs/geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+          "bytes": 498176,
+          "sha256": "ae65c6c7779785da426feef689859d0c26aff2a93beea9a5c7a74c00af64d926"
+        },
+        {
+          "name": "pyvalhalla.libs/geotiff-f47dfb933d493a69cefe0acfe62bf5be.dll",
+          "bytes": 160256,
+          "sha256": "e85a7ccba1e1352f020958f527e3ede63fd1313922d64798512b41c30895603e"
+        },
+        {
+          "name": "pyvalhalla.libs/iconv-2-59441bde74d5cb98014fad463f4807fa.dll",
+          "bytes": 1092096,
+          "sha256": "59441bde74d5cb98014fad463f4807fa8fed9bc920ad5535353a92bd63c94c82"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "INVENTORY",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "entries": [
+        {
+          "name": "pyvalhalla.libs/jpeg62-5bd54b3c04aea94c59231f46b0afc6dc.dll",
+          "bytes": 718336,
+          "sha256": "5bd54b3c04aea94c59231f46b0afc6dc7d64761ab014a650f7c959b88c887fb4"
+        },
+        {
+          "name": "pyvalhalla.libs/libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+          "bytes": 5349888,
+          "sha256": "7308b5c37683574fbd05bc92e4f6249f89881c88d90b6e90c56af321e281cb37"
+        },
+        {
+          "name": "pyvalhalla.libs/libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+          "bytes": 656896,
+          "sha256": "ee2c001bbe8786fabcf37aac8690a243e15411d9f6662bf43a5057080956be41"
+        },
+        {
+          "name": "pyvalhalla.libs/libczmq-5fc8d4ca500dc4e9aac55f1b8febacfb.dll",
+          "bytes": 316928,
+          "sha256": "a7034d5873c62e9994a583da9571739b571e1296c062359603f4d4c1c6f8c415"
+        },
+        {
+          "name": "pyvalhalla.libs/libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+          "bytes": 166400,
+          "sha256": "f0b818e0de1a42a8d8fb97c9ff8029ef77d3d9f8a192e0db82c760488803465b"
+        },
+        {
+          "name": "pyvalhalla.libs/liblzma-d522438303a6b6fe35126ac3ea7addea.dll",
+          "bytes": 185344,
+          "sha256": "d522438303a6b6fe35126ac3ea7addeaabb2664f036c4dfacfddfc4d4f8c318a"
+        },
+        {
+          "name": "pyvalhalla.libs/libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+          "bytes": 1504768,
+          "sha256": "fe9085768ebe02d604f6d28a43a27dbc28d5fe1f5050681e5423bba6e26a6294"
+        },
+        {
+          "name": "pyvalhalla.libs/libxml2-7c984a244101122453a9d4cb325aa3c6.dll",
+          "bytes": 1216000,
+          "sha256": "9de958a5918f1c3565445448e4cce0e6354fafbd292b48b39494b835b17626c2"
+        },
+        {
+          "name": "pyvalhalla.libs/libzmq-mt-4_3_5-6b7343dc283ae48aaa3872d9ef27ae64.dll",
+          "bytes": 478208,
+          "sha256": "bcbf7a83417a1b42237ed755426f939234c2f63568d78779fc3d51d2204c8868"
+        },
+        {
+          "name": "pyvalhalla.libs/lua51-74dcf09ce7f55f4542ef596db06d0ecc.dll",
+          "bytes": 541184,
+          "sha256": "74dcf09ce7f55f4542ef596db06d0eccb2eae1c473ec2d6abb173d90ad13d7fb"
+        },
+        {
+          "name": "pyvalhalla.libs/lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+          "bytes": 130560,
+          "sha256": "36a66a7536faf8c284553fcd74e0cd61cea3106c94338067d46f5966d51d25b5"
+        },
+        {
+          "name": "pyvalhalla.libs/minizip-f995e9270dab5b79bdbe08c7ab820807.dll",
+          "bytes": 48128,
+          "sha256": "24683572b77650c96197d63cf17117af1c2fe037467a6fff27c46b442abe2224"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "INVENTORY",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "entries": [
+        {
+          "name": "pyvalhalla.libs/msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+          "bytes": 643440,
+          "sha256": "aa30f46a44704dd3d8207f5fe859b4f9ac0d4e53de486b18841fc586827ea946"
+        },
+        {
+          "name": "pyvalhalla.libs/msvcp140_1-2d2e8be4d239b1f66b612d98a2c5e82b.dll",
+          "bytes": 15360,
+          "sha256": "4ca52516b3477bc6e8621183466f4ba9ea843347e0c4a7e21e90f7c79e4b596b"
+        },
+        {
+          "name": "pyvalhalla.libs/prime_server-ca083aa834f0383e4cdf5f7fc5ceed74.dll",
+          "bytes": 1768448,
+          "sha256": "6fc9b639a538c06e1848fcff538db2871a84a9e0b29c168d326912e920697916"
+        },
+        {
+          "name": "pyvalhalla.libs/proj_9-94e8811efa4c8edfe5e25d0cf9ff8afb.dll",
+          "bytes": 3434496,
+          "sha256": "ff6f2a1c71713950234cc8aaa135ac93ef8f1cd66f2f2d702959aa3b3b26d5b7"
+        },
+        {
+          "name": "pyvalhalla.libs/spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+          "bytes": 8246272,
+          "sha256": "458a9d0b9b105e6fc6126bc91e290c96b13efe953e94c1b30135c4b6a8f713f7"
+        },
+        {
+          "name": "pyvalhalla.libs/sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+          "bytes": 1139200,
+          "sha256": "58d24fce420587c0906a5217ee555e32094ddbb928e405894b2482baef7393d2"
+        },
+        {
+          "name": "pyvalhalla.libs/tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+          "bytes": 474624,
+          "sha256": "14568ffb48a1c30fa9ca083c5f08d08819164f751b6846cf58a9d457d60b9fc1"
+        },
+        {
+          "name": "pyvalhalla.libs/zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll",
+          "bytes": 90112,
+          "sha256": "66c3a3cdb4a32f7e00697f1c86f17a0c67a7ed564accbb09b72d3700640e6954"
+        },
+        {
+          "name": "valhalla/__init__.py",
+          "bytes": 953,
+          "sha256": "ce55f56bcae8edae110611be5522920cd6fcba1e7fb3fe4084b21f7694bf5e43"
+        },
+        {
+          "name": "valhalla/__main__.py",
+          "bytes": 2351,
+          "sha256": "c5ab12efe04b81a00aa1807349bd7a0327a2403a1f5e5596d440289478aeb205"
+        },
+        {
+          "name": "valhalla/__version__.py",
+          "bytes": 552,
+          "sha256": "171bcd376102fd60c939caabeefd38e02942f86c3f196235851202ba8fccfc12"
+        },
+        {
+          "name": "valhalla/_scripts.py",
+          "bytes": 2051,
+          "sha256": "ac9c1a877e417c7c367f050c7b6b061ff9e54990180c1795d8062b2f1c8ed2f7"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "INVENTORY",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "entries": [
+        {
+          "name": "valhalla/_valhalla.pyd",
+          "bytes": 7200768,
+          "sha256": "e0029a0a4836d118af36f2a275539267dba67894ccabf5213225e5b883ed48d7"
+        },
+        {
+          "name": "valhalla/_valhalla.pyi",
+          "bytes": 14651,
+          "sha256": "5fada88afd9e9d99e190bcfc059c66d7b2a8345efeb136c2f244d1b2524a0d10"
+        },
+        {
+          "name": "valhalla/actor.py",
+          "bytes": 4709,
+          "sha256": "33905d83331bbe8674669a6a0e6006f0f15cb690346f67fcca4a1e8e9652c105"
+        },
+        {
+          "name": "valhalla/baldr/__init__.py",
+          "bytes": 151,
+          "sha256": "fdc9bacc40f95031abd88d1e0d3779acbdaece7f7bd35a9796dd41a68835e714"
+        },
+        {
+          "name": "valhalla/baldr/utils/__init__.py",
+          "bytes": 1185,
+          "sha256": "59e4c41f3df68dc11e4ad24be0e5748fc4b22f4bdcc37a72fd694aa69f353de5"
+        },
+        {
+          "name": "valhalla/baldr/utils/graph_utils.py",
+          "bytes": 1810,
+          "sha256": "9422abb09ae0e2429a1ab26a683b64288a35ffb7feaa04c606a69c86fca6ecc7"
+        },
+        {
+          "name": "valhalla/baldr/utils/tar_index.py",
+          "bytes": 4157,
+          "sha256": "ca730bb42a3f1ca0b57ac978d9a3289e5ac072ffe2a2b626563da018b0e99c29"
+        },
+        {
+          "name": "valhalla/bin/valhalla_add_landmarks.exe",
+          "bytes": 2856960,
+          "sha256": "db85a56f13c9f8867308d7b09551bc23106ebf2354e77125d37686c08318d970"
+        },
+        {
+          "name": "valhalla/bin/valhalla_add_predicted_traffic.exe",
+          "bytes": 2336256,
+          "sha256": "7752334d6098ec0d3741f2a82be3f66c832b0e765ae5d25e04f7d5650be0a2e5"
+        },
+        {
+          "name": "valhalla/bin/valhalla_build_admins.exe",
+          "bytes": 942592,
+          "sha256": "4ca6103248c6b4f47b63977ddbb9856c2c7ad218d6f5c554e7cfb48ec541f5bf"
+        },
+        {
+          "name": "valhalla/bin/valhalla_build_tiles.exe",
+          "bytes": 4344320,
+          "sha256": "cc8eb1e4b0e5736fdfca89d74dbf510b83ce6b2151ac3d2d72bd2b4b70d2cf67"
+        },
+        {
+          "name": "valhalla/bin/valhalla_convert_transit.exe",
+          "bytes": 2605568,
+          "sha256": "6eabca8b64ada6bc4955accca42bda17c653ddcdb4714bfc4ca7a9e516452e07"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "INVENTORY",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "entries": [
+        {
+          "name": "valhalla/bin/valhalla_ingest_transit.exe",
+          "bytes": 2081792,
+          "sha256": "887e93dceb1891e3f61931747d14b9ff9a8ea092e716de5984985bc0c520db49"
+        },
+        {
+          "name": "valhalla/bin/valhalla_service.exe",
+          "bytes": 6930944,
+          "sha256": "0a2fb23663e68084b465fc499c768330d514902098fe21717ee77bb6aa016b32"
+        },
+        {
+          "name": "valhalla/config.py",
+          "bytes": 5607,
+          "sha256": "985a1d1839bdb8381ddb8aec4295fac3d6185f59b79bdf7bba9fdcd697495aa2"
+        },
+        {
+          "name": "valhalla/midgard/__init__.py",
+          "bytes": 55,
+          "sha256": "874aa805a5a34a4e69d2c89c027b4853d9d12335b9b81b2f14b8d9851895454d"
+        },
+        {
+          "name": "valhalla/midgard/utils/__init__.py",
+          "bytes": 131,
+          "sha256": "10a501cc003e60103c650ef0f38e5e0507a36ac7b46dc8f48ed70d6e08983a8a"
+        },
+        {
+          "name": "valhalla/mjolnir/__init__.py",
+          "bytes": 200,
+          "sha256": "ec4a431ef9743a252608a90974f69c5743e86ef7d0153762301844a2adec43aa"
+        },
+        {
+          "name": "valhalla/utils/__init__.py",
+          "bytes": 1370,
+          "sha256": "fadcda5350adaafd42ae208a80dd8c0ce91842f70d1f342cad859c5df2186959"
+        },
+        {
+          "name": "valhalla/valhalla_build_config.py",
+          "bytes": 52685,
+          "sha256": "0db31a4cd4ba3fdb07ea3b8fafc7df5e5de7119825b8ceaee85a8134682f4aff"
+        },
+        {
+          "name": "valhalla/valhalla_build_elevation.py",
+          "bytes": 13214,
+          "sha256": "27d6bf16edfbfaba1e5fb069f5fcf076cbcf026c98a040414d31a570574efe6c"
+        },
+        {
+          "name": "valhalla/valhalla_build_extract.py",
+          "bytes": 20357,
+          "sha256": "70dacff517ac4dcb5361cec378e222ca7948715a550aebc25d6a08957f4f647f"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/abseil_dll-0308fadf7339d2913443d10cd1e1f57d.dll",
+      "machine": "AMD64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "bcrypt.dll",
+        "dbghelp.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/freexl-1-1c540180d5c2043b50ae9991c17aec7e.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "iconv-2-59441bde74d5cb98014fad463f4807fa.dll",
+        "kernel32.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "minizip-f995e9270dab5b79bdbe08c7ab820807.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/geos-7bd1b9b655402ba5b2072ddbf01ca442.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "geos-7bd1b9b655402ba5b2072ddbf01ca442.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/geotiff-f47dfb933d493a69cefe0acfe62bf5be.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "proj_9-94e8811efa4c8edfe5e25d0cf9ff8afb.dll",
+        "tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/iconv-2-59441bde74d5cb98014fad463f4807fa.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "1.18.0.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/jpeg62-5bd54b3c04aea94c59231f46b0afc6dc.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "62.4.0.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+      "machine": "AMD64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "crypt32.dll",
+        "kernel32.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "3.6.0.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+      "machine": "AMD64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "crypt32.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "secur32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "8.18.0.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libczmq-5fc8d4ca500dc4e9aac55f1b8febacfb.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "libzmq-mt-4_3_5-6b7343dc283ae48aaa3872d9ef27ae64.dll",
+        "rpcrt4.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "2.7.3.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/liblzma-d522438303a6b6fe35126ac3ea7addea.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "5.4.4.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+      "machine": "AMD64",
+      "imports": [
+        "abseil_dll-0308fadf7339d2913443d10cd1e1f57d.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "29.5.0.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libxml2-7c984a244101122453a9d4cb325aa3c6.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "iconv-2-59441bde74d5cb98014fad463f4807fa.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "2.15.1.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/libzmq-mt-4_3_5-6b7343dc283ae48aaa3872d9ef27ae64.dll",
+      "machine": "AMD64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "ws2_32.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "4.3.5.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/lua51-74dcf09ce7f55f4542ef596db06d0ecc.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/minizip-f995e9270dab5b79bdbe08c7ab820807.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "14.51.36260.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/msvcp140_1-2d2e8be4d239b1f66b612d98a2c5e82b.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "14.51.36260.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/prime_server-ca083aa834f0383e4cdf5f7fc5ceed74.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libczmq-5fc8d4ca500dc4e9aac55f1b8febacfb.dll",
+        "libzmq-mt-4_3_5-6b7343dc283ae48aaa3872d9ef27ae64.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "ws2_32.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/proj_9-94e8811efa4c8edfe5e25d0cf9ff8afb.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "ole32.dll",
+        "shell32.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "freexl-1-1c540180d5c2043b50ae9991c17aec7e.dll",
+        "geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+        "iconv-2-59441bde74d5cb98014fad463f4807fa.dll",
+        "kernel32.dll",
+        "libxml2-7c984a244101122453a9d4cb325aa3c6.dll",
+        "proj_9-94e8811efa4c8edfe5e25d0cf9ff8afb.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "vcruntime140.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "3.51.2.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "jpeg62-5bd54b3c04aea94c59231f46b0afc6dc.dll",
+        "kernel32.dll",
+        "liblzma-d522438303a6b6fe35126ac3ea7addea.dll",
+        "vcruntime140.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "4.7.1.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla.libs/zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": [
+        "1.3.1.0"
+      ]
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/_valhalla.pyd",
+      "machine": "AMD64",
+      "imports": [
+        "abseil_dll-0308fadf7339d2913443d10cd1e1f57d.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geotiff-f47dfb933d493a69cefe0acfe62bf5be.dll",
+        "kernel32.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "msvcp140_1-2d2e8be4d239b1f66b612d98a2c5e82b.dll",
+        "ole32.dll",
+        "prime_server-ca083aa834f0383e4cdf5f7fc5ceed74.dll",
+        "python3.dll",
+        "shell32.dll",
+        "tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "ws2_32.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_add_landmarks.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "ole32.dll",
+        "shell32.dll",
+        "spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_add_predicted_traffic.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_build_admins.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+        "kernel32.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "lua51-74dcf09ce7f55f4542ef596db06d0ecc.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_build_tiles.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+        "kernel32.dll",
+        "libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lua51-74dcf09ce7f55f4542ef596db06d0ecc.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "ole32.dll",
+        "shell32.dll",
+        "spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "ws2_32.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_convert_transit.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geos_c-1b178a776dde79fbe6380b2517577f4c.dll",
+        "kernel32.dll",
+        "libcrypto-3-x64-7308b5c37683574fbd05bc92e4f6249f.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libexpat-f0b818e0de1a42a8d8fb97c9ff8029ef.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "ole32.dll",
+        "shell32.dll",
+        "spatialite-c69e045d6ab8f3aef5d6b9a47a228b33.dll",
+        "sqlite3-58d24fce420587c0906a5217ee555e32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_ingest_transit.exe",
+      "machine": "AMD64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NATIVE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "valhalla/bin/valhalla_service.exe",
+      "machine": "AMD64",
+      "imports": [
+        "abseil_dll-0308fadf7339d2913443d10cd1e1f57d.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geotiff-f47dfb933d493a69cefe0acfe62bf5be.dll",
+        "kernel32.dll",
+        "libcurl-9195f123ebfb5e2252a6a5f5741891c8.dll",
+        "libprotobuf-lite-3c2c8f9293a70c649edabdbd4b388d44.dll",
+        "lz4-36a66a7536faf8c284553fcd74e0cd61.dll",
+        "msvcp140-aa30f46a44704dd3d8207f5fe859b4f9.dll",
+        "msvcp140_1-2d2e8be4d239b1f66b612d98a2c5e82b.dll",
+        "ole32.dll",
+        "prime_server-ca083aa834f0383e4cdf5f7fc5ceed74.dll",
+        "shell32.dll",
+        "tiff-b2b79b54e4a5da781874c88a4c1a1a44.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "ws2_32.dll",
+        "zlib1-66c3a3cdb4a32f7e00697f1c86f17a0c.dll"
+      ],
+      "delay_imports": [],
+      "version_hints": []
+    }
+  },
+  {
+    "kind": "NOTICE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "name": "pyvalhalla-3.9.3.dist-info/licenses/COPYING",
+      "sha256": "d3e8579981845aabe2cd96bbb87673fc079f4e219cc84e8ef66647d5ef4f7f5d",
+      "bytes": 1157,
+      "text_indicators": [
+        "MIT"
+      ]
+    }
+  },
+  {
+    "kind": "STAGE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "stage": "static_inspection_complete",
+      "files": 58,
+      "native_count": 34
+    }
+  },
+  {
+    "kind": "STAGE",
+    "record": {
+      "run_id": "46219608144",
+      "activation_sha": "a062b2058880d585c1f036bd8c4f9ec059b67260",
+      "stage": "regional_metadata_complete",
+      "results": {
+        "listing": "RETRIEVED",
+        "checksum": "RETRIEVED",
+        "polygon": "RETRIEVED"
+      }
+    }
+  }
+]

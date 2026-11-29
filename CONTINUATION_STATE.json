@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A-ISSUED-20261129",
-    "parent_sha": "04ed6d8a43b27fe1797379c02375420839346536",
+    "id": "LAP-P0-10-STATIC-A-RECONCILED-20261129",
+    "parent_sha": "3049b2f2c2f3640512457ae122ee5d45038e5881",
     "date": "2026-11-29",
-    "scope": "Record exact observed Stage A run and job, no replay",
+    "scope": "Publish verified static wheel and regional metadata evidence; disarm consumed job and hold runtime",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,12 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.10 Stage A static-only approved, one exact CI activation prepared; no runtime or data acquisition.",
-    "next_action": "Inspect exact run 46219608144 job 141211172267 attempt 1; reconcile terminal static receipt and inventory/metadata, disarm consumed activation. No replay.",
+    "scope": "P0.10 Stage A static job reconciled; runtime held on exact native component rights/security/provenance and regional data identity. D-110 read-only preparation remains authorised; D-111 consumed.",
+    "next_action": "Continue D-110 read-only reconciliation of actual native component versions/patches/notices and independent publisher provenance; review patched native distribution or alternative candidate, exact regional data link/size/snapshot metadata and decision-ready revised scope. No further acquisition, CI or runtime without new specific authority. Do not replay Stage A.",
     "read": [
+      "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
+      "docs/engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json",
+      "docs/engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json",
       "docs/engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md",
       "docs/engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -167,14 +170,14 @@
       "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md"
     ],
     "after": [
-      "Review exact static archive and regional metadata receipt, component rights/security and pin actual PBF before acquisition/runtime approval",
-      "P0.10 actual routing proofs and national feasibility disposition, then remaining P0-C proofs within applicable authority",
+      "Resolve rights/security/provenance and exact data identity; seek specific new authority only for a reviewed acquisition/actual proof",
+      "P0.10 actual routing proofs and national feasibility disposition, then remaining P0-C within applicable authority",
       "Physical P0.14 remains separate; owner review of visual direction and conditional stack",
       "Explicit M1 authorisation"
     ]
   },
   "operation": {
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "id": "LAP-P0-10-STATIC-A-ONCE-20261129",
     "authority": "D-111 explicit owner approval, one bounded static job only",
     "branch": "qa/p0-10-static-a-20261129",
@@ -193,12 +196,18 @@
     },
     "scope": "Exact wheel and metadata only, existing CPython x64, standard public windows-2025, one job first attempt, 15 min, logs only, no paid use/install/import/native load/PBF/graph",
     "expected_evidence": "LAP_ROUTING_RECEIPT and inventory/native/notice/stage logs, exact provenance claims and hash, private workspace and cleanup, blocked slices preserved.",
-    "recovery": "Inspect actual QA head and run history before issue/retry; reconcile exact run/attempt and disarm. No replay; approval is one job only.",
+    "recovery": "Consumed and reconciled. No replay or further job under D-111.",
     "run_id": 46219608144,
     "job_id": 141211172267,
     "run_attempt": 1,
-    "observed_status": "in_progress",
-    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46219608144"
+    "observed_status": "completed",
+    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46219608144",
+    "conclusion": "success",
+    "receipt": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json",
+    "event_receipt": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json",
+    "review": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
+    "disarm_sha": "2d829b522057c017d260263262dd85e53f727a9d",
+    "result": "Static inspection succeeded, exact wheel integrity, 58 files, 34 AMD64, regional MD5/polygon retrieved; runtime blocked on provenance/rights/security and data link/size. No replay."
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services. Owner explicitly accepts P0-B as engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation beginning with P0.10 exact routing engine, licensed regional road data, dependencies, security, compatibility and acquisition review. D-110. Preserve existing acceptance criteria and approval boundaries; no acquisition, installation, CI activation, PBF download, production, hosting, owner-device changes or M1 inferred. Owner explicitly authorises bounded R0 P0.10 Stage A static acquisition/inspection of exact Windows x64 pyvalhalla 3.9.3, publisher provenance and BBBike Johannesburg checksum/polygon metadata, one standard public Windows x64 CI job, no installation/native execution/PBF acquisition/graph construction/production/M1. D-111. All prior security and cost limits preserved.",

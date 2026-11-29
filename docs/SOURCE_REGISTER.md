@@ -360,6 +360,14 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-354 | [BBBike Johannesburg polygon](https://download.bbbike.org/osm/bbbike/Johannesburg/Johannesburg.poly) | 2026-11-29 | Older cached public boundary coordinate metadata only; actual PBF extent not verified. |
 | S-355 | [BBBike extract licensing](https://download.bbbike.org/osm/) | 2026-11-29 | Indexed free extracts and ODbL, no data acquisition; contributor metadata and current snapshot held. |
 | S-356 | [Geofabrik South Africa and Lesotho](https://download.geofabrik.de/africa/south-africa-and-lesotho.html) | 2026-11-29 | Older opened directory dated snapshots/size and omitted contributor identifiers; fresh index size not exact current bytes; no national data download. |
+| S-357 | [Exact pyvalhalla release metadata](https://pypi.org/pypi/pyvalhalla/3.9.3/json) | 2026-11-29 | Actual Stage A HTTPS metadata, exact package identity, hash, URL, size; actual bytes matched receipt. |
+| S-358 | [Exact wheel publisher provenance](https://pypi.org/integrity/pyvalhalla/3.9.3/pyvalhalla-3.9.3-cp312-abi3-win_amd64.whl/provenance) | 2026-11-29 | Actual endpoint and attestation subject binding; cryptographic signature and exact source commit not verified. |
+| S-359 | [BBBike Johannesburg checksum](https://download.bbbike.org/osm/bbbike/Johannesburg/CHECKSUM.txt) | 2026-11-29 | Actual metadata receipt MD5 for Johannesburg.osm.pbf, no PBF or immutable source identity. |
+| S-360 | [Valhalla release vcpkg configuration](https://github.com/valhalla/valhalla/blob/5c7f918e61306521d79cc4496d40c19c5305fa4b/vcpkg-configuration.json) | 2026-11-29 | Exact pinned builtin/prime-server registries; not actual binary SBOM. |
+| S-361 | [Exact vcpkg baseline port manifests](https://github.com/microsoft/vcpkg/tree/66c0373dc7fca549e5803087b9487edfe3aca0a1/ports) | 2026-11-29 | Ten exact manifest versions/licence fields inspected via connector; actual wheel patch and notices unresolved. |
+| S-362 | [SQLite 3.51.3 release notes](https://sqlite.org/releaselog/3_51_3.html) | 2026-11-29 | Publisher release fix for WAL-reset corruption; 3.51.2 version hint matches baseline, applicability/backport not established. |
+| S-363 | [SQLite WAL documentation](https://sqlite.org/wal.html) | 2026-11-29 | Publisher describes affected range through 3.51.2 and concurrency conditions. |
+| S-364 | [curl 8.18.0 vulnerabilities](https://curl.se/docs/vuln-8.18.0.html) | 2026-11-29 | Publisher indexed exact version vulnerability list; wheel build features and patch disposition unresolved. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
