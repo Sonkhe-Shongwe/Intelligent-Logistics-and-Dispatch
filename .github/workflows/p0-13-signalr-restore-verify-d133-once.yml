@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   signalr-restore-verify-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-restore-verify-d133-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == 'a4c4db00297677417ddf23a200a6359948a76018' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 15
     env:
