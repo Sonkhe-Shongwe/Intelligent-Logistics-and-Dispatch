@@ -138,4 +138,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | D-117 | 2026-11-29 | APPROVED | Bounded R0 P0.09 SQLite-backed Identity disposable proof source preparation only, previously reviewed SQLite graph and I01–09 semantics, isolated source branch. No acquisition, restore, build, runtime tests, CI activation, installation, deployment, owner-device changes or M1. Separate execution approval required. Preserve prior evidence and acceptance criteria. | Explicit owner instruction; [source review and separate proposal](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) |
 
+| D-118 | 2026-11-29 | APPROVED | Exact conditional one-use R0 P0.09 SQLite Identity proof under section 5 of the source review at 7ffb04d37264b6748c984c57cb6372f0c56c58fb; minimal gate change, 13 pinned inputs, rights/security, locked restore, disposable build and I01–09, standard public Windows x64 first attempt, logs-only and stated caps; no retry, new dependency/terms, owner-device, deployment, production or M1. | Explicit owner approval; [exact source review](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
