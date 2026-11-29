@@ -35,3 +35,7 @@ P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REV
 ## D-119 P0.13 source-only preparation
 
 Owner accepted restored P0-B and approved disposable simulation/recovery source preparation. [Source review](P0_C_SIMULATION_SOURCE_REVIEW.md) records exact isolated source, fixture and partial diagnostic scope; S02 full pace, S09 actual transport, S10 sustained workload held. Original S01–10/G17-04/08 criteria unchanged. P0.13 NOT_RUN, current P0 9/20, no CI or acquisition. Separate conditional partial execution approval next.
+
+## D-120 partial attempt reconciliation
+
+[D-120 source review and failure receipt](P0_C_SIMULATION_SOURCE_REVIEW.md#8-d-120-terminal-reconciliation-compile-failure-runtime-not_run): actual first-attempt locked restore passed, build failed CS7036; no simulation runtime, no points. Workflow disarmed, D-120 consumed. Source correction only on a new isolated branch proposed for separate approval; S02-FULL, S09, S10 held. P0 9/20, P0-B owner accepted D-119; no automatic retry or M1.

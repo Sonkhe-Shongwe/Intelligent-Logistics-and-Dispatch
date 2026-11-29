@@ -158,3 +158,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-118 actual SQLite Identity receipt](engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json) (9/9 PASS, [reconciled](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md), one-use consumed/disarmed).
 
 - [P0.13 isolated simulation/recovery source review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md) (D-119 owner accepted P0-B; frozen tape, exact source, partial execution proposal and actual transport/full pacing/load holds).
+
+- [D-120 P0.13 partial execution failure receipt](engineering/m0/P0_C_SIMULATION_D120_FAILURE_RECEIPT.json) ([review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#8-d-120-terminal-reconciliation-compile-failure-runtime-not_run), CS7036, runtime NOT_RUN, disarmed).
