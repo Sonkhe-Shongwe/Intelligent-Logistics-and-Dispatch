@@ -1,0 +1,77 @@
+name: P0.13 SignalR metadata-only D-128 one use
+on:
+  push:
+    branches: ['qa/p0-13-signalr-metadata-d128-20261129']
+    paths:
+      - 'qa/p0-13/APPROVAL_SIGNALR_METADATA_D128_20261129.json'
+permissions:
+  contents: read
+jobs:
+  signalr-metadata-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-metadata-d128-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '46e7a17d1794039fb224b49ae57ac350d47c6ae2' }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '46e7a17d1794039fb224b49ae57ac350d47c6ae2'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-13/APPROVAL_SIGNALR_METADATA_D128_20261129.json') 'c100a33449a6ee15621b9342ddf5fa656bcb56e2'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-13-signalr-metadata-d128-once.yml', 'qa/p0-13/APPROVAL_SIGNALR_METADATA_D128_20261129.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '46e7a17d1794039fb224b49ae57ac350d47c6ae2'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '46e7a17d1794039fb224b49ae57ac350d47c6ae2'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '1780eb80805de1c32d150884481634122a30cf5b'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-13/APPROVAL_SIGNALR_METADATA_D128_20261129.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P013-SIGNALR-METADATA-ONCE-20261129-D128' -or $m.source_sha -cne '46e7a17d1794039fb224b49ae57ac350d47c6ae2' -or $m.source_tree -cne '1780eb80805de1c32d150884481634122a30cf5b' -or $m.source_pins.Count -ne 159 -or $m.mode -cne 'signalr-metadata') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact metadata-only source tree and 159 tracked blob pins verified.'
+      - name: Official NuGet metadata-only probe (no archives)
+        timeout-minutes: 7
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D128_APPROVAL: 'LAP-P013-SIGNALR-METADATA-ONCE-20261129-D128'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B proofs/m0/signalr_d128_metadata_ci.py
+          exit $LASTEXITCODE
