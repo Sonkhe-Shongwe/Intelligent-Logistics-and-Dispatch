@@ -51,3 +51,7 @@ Owner accepted restored P0-B and approved disposable simulation/recovery source 
 ## D-123 remaining-scope preparation
 
 [Remaining-scope source/design review](P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md): D-122 partial evidence owner accepted, full pacing and sustained DB-only candidates prepared at 4fbd5374724dd118cdbde06000f8e7094a165d2e, actual authenticated transport/UI held. Separate full-pace execution approval next, longer time limits proposed not authorised; original S01–10/G17-04/08 and physical gates unchanged. P0.13 PARTIAL zero points; P0 9/20, no M1.
+
+## D-124 full-pace reconciliation
+
+[Actual receipt](P0_C_SIMULATION_D124_FULL_PACE_RECEIPT.json) and [review](P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md#8-d-124-terminal-reconciliation-and-next-exact-load-1-proposal): actual full 1000s T1 at 1/10/60x, equal digests and independent final oracle, D-124 consumed/disarmed. P0.13 PARTIAL zero points, P0 9/20. Separate load-1 DB-only approval proposed; full S09/S10 and physical gates held. No M1.

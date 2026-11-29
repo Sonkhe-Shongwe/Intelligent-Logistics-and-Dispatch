@@ -166,3 +166,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-122 corrected partial simulation actual receipt](engineering/m0/P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json) ([review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#11-d-122-terminal-reconciliation-ten-partial-diagnostics-passed-zero-acceptance-points), 10 PASS_SLICE, 3 held, disarmed, zero points).
 
 - [D-123 P0.13 remaining-scope source/design review](engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md) (actual D-122 evidence accepted, full-pace and sustained DB-only source, transport/UI held, separate exact execution proposal).
+
+- [D-124 actual full-pace receipt](engineering/m0/P0_C_SIMULATION_D124_FULL_PACE_RECEIPT.json) ([review and next proposal](engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md#8-d-124-terminal-reconciliation-and-next-exact-load-1-proposal), 1/10/60x complete T1, disarmed, zero points).
