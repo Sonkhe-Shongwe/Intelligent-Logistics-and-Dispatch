@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-OCI-COMPREHENSIVE-AUDIT-20261129",
-    "parent_sha": "aac2a32b5615b6a64f838a3ef7a9552741fe43fd",
+    "id": "LAP-P0-10-EXACT-OFFLINE-AND-VIABILITY-20261129",
+    "parent_sha": "89c9d70522f7372b1292cec0e5903a8b6dd82f7e",
     "date": "2026-11-29",
-    "scope": "D-110 comprehensive static inspector audit and guarded candidate; 32/32 reproduced guard tests, 60 exact candidate checks prepared NOT_RUN; no external artifact acquisition or CI",
+    "scope": "D-110 exact offline 60-check pass and publisher/rights/tool security viability review; OCI hold, no artifact acquisition or CI",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-113 consumed; comprehensive guarded candidate published, MEMBER_PATH exact cause unknown; 32/32 reproduced guards passed, exact full 60-check offline suite NOT_RUN. Full OCI/rights/security/provenance/runtime remain held.",
-    "next_action": "Complete exact published inspector --self-test-only verification (no network; expected 60 checks/exit 0) if exact source can be transferred to authorised sandbox; read-only review exact-digest publisher SBOM/notice/security provenance and trusted CPython/readelf parser suitability, and evaluate whether full static inventory has credible clearance path. Do not reacquire image or activate CI; only propose one consolidated replacement job if preflight and efficiency review justify it, with fresh explicit owner authority. If held, present bounded alternative/source-build proposal. No road refresh/PBF/graph/M1.",
+    "scope": "Exact published inspector 60-check offline pass on sandbox Python 3.13.5; D-113 consumed, OCI further acquisition not justified now, publisher SBOM/attestation, complete rights, patched tool/isolation and runtime held.",
+    "next_action": "D-110 read-only controlled source-build feasibility design: pin exact required source/submodule and Prime Server commits, supported security patch path, immutable signed distro/build/runtime dependency revisions, build options, full SBOM/notice/source-to-binary provenance, R0 resource gates and Windows compatibility; compare against held OCI/alternative lanes. Do not repeat exact offline suite unless source/runtime changes. No acquisition/installation/build/CI/PBF/graph/M1 until separately approved; present bounded viable proposal or binding owner decision if held.",
     "read": [
+      "docs/engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
       "proofs/m0/routing_p010_oci_static_ci.py",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json",

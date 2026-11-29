@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "authority": "D-110 read-only preparation; owner explicitly authorises exact offline verification, no CI or external artifact acquisition",
+  "repository": "Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch",
+  "verified_commit": "89c9d70522f7372b1292cec0e5903a8b6dd82f7e",
+  "path": "proofs/m0/routing_p010_oci_static_ci.py",
+  "git_blob": "176f99add19b64caa7d74e2371bfca29dca9cff4",
+  "sha256": "f20b8a1fe25d3f84dde44239954b63ef5b13e813938ec0de6ea8491f8e1e00e4",
+  "bytes": 39892,
+  "transfer": "GitHub connector UTF-8 source, compressed text relay into sandbox, independently reconstructed and verified Git blob; raw hostname DNS failed, no OCI/artifact download",
+  "environment": {
+    "platform": "isolated Linux sandbox",
+    "python": "3.13.5",
+    "python_debian_revision": "3.13.5-2+deb13u4",
+    "binutils_debian_revision": "2.44-3",
+    "readelf_version": "GNU readelf (GNU Binutils for Debian) 2.44",
+    "user": "unprivileged sandbox user",
+    "hosted_ci": false
+  },
+  "syntax": "PASS",
+  "command": "python3 -I -B <hash-verified inspector> --self-test-only",
+  "result": "PASS_EXACT_OFFLINE_SYNTHETIC_ONLY",
+  "exit_code": 0,
+  "stdout": "LAP_OCI_EVENT {\"activation\": null, \"checks\": 60, \"kind\": \"self_test\", \"run\": null}\n",
+  "stderr": "",
+  "temporary_remaining": 0,
+  "cleanup": true,
+  "declared_checks": 60,
+  "network_mode": "disabled in source; no --inspect; sandbox DNS unavailable; no packet capture",
+  "notes": [
+    "First shell wrapper printed syntax PASS, exit code 0 and zero temporary files, but tool wrapper reported status 1; independent subprocess invocation captured exact child return code 0, stdout, empty stderr and cleanup. No duplicate credit.",
+    "No external executable invoked by the inspector self-test; environment fingerprint commands only.",
+    "Actual Ubuntu 24.04 runner Python 3.12.3 package revision/private tarfile hooks and readelf security suitability not established.",
+    "No actual image parsing, SBOM, notices, licence, signature, graph, runtime, CI, or engineering acceptance credit."
+  ]
+}

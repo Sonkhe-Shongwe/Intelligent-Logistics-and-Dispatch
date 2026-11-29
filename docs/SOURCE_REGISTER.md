@@ -392,6 +392,15 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-384 | [CPython v3.12.3 tarfile source](https://github.com/python/cpython/blob/v3.12.3/Lib/tarfile.py) | 2026-11-29 | Exact source reviewed for next/header/extension processing; candidate private-hook compatibility requires exact offline test. |
 | S-385 | [Valhalla 3.9.3 exact Docker workflow](https://github.com/valhalla/valhalla/blob/5c7f918e61306521d79cc4496d40c19c5305fa4b/.github/workflows/docker-build.yml) | 2026-11-29 | Exact source disables provenance, no explicit SBOM; no listed release assets in current latest API; no independent image signature/rights/security clearance. |
 
+| S-386 | [Valhalla exact upstream run artifact metadata](https://api.github.com/repos/valhalla/valhalla/actions/runs/44046814888/artifacts) | 2026-11-29 | Six .dockerbuild records listed; no archive acquired; SBOM/attestations not established. |
+| S-387 | [GitHub repository attestation API](https://docs.github.com/en/rest/repos/attestations) | 2026-11-29 | Exact subject-digest attestation metadata and independent signature validation; connector denies endpoint. |
+| S-388 | [Docker build SBOM attestations](https://docs.docker.com/build/metadata/attestations/sbom/) | 2026-11-29 | Image subject-bound SBOM; no exact Valhalla SBOM verified. |
+| S-389 | [Valhalla exact security policy](https://github.com/valhalla/valhalla/blob/5c7f918e61306521d79cc4496d40c19c5305fa4b/SECURITY.md) | 2026-11-29 | Master security patches; 3.x.y backports considered on request. |
+| S-390 | [Valhalla exact build dependency script](https://github.com/valhalla/valhalla/blob/5c7f918e61306521d79cc4496d40c19c5305fa4b/scripts/install-linux-deps.sh) | 2026-11-29 | Unpinned apt revisions and Prime Server tag; not actual cached binary linkage. |
+| S-391 | [Prime Server exact current resolved tag licence](https://github.com/kevinkreiser/prime_server/blob/fea0909dd07548a611ea20b81f4b42b091f6c0d2/COPYING) | 2026-11-29 | BSD-2-Clause-form notice obligations; historical cached build identity unproved. |
+| S-392 | [Canonical USN-9214-1 machine-readable notice](https://github.com/canonical/ubuntu-security-notices/blob/main/osv/usn/USN-9214-1.json) | 2026-11-29 | Actual JSON read; Noble binutils 2.42-4ubuntu2.11 fixed baseline, per-tool applicability and runner revision unverified. |
+| S-393 | [Canonical USN-8744-1 machine-readable notice](https://github.com/canonical/ubuntu-security-notices/blob/main/osv/usn/USN-8744-1.json) | 2026-11-29 | Actual JSON read; Noble Python 3.12.3-1ubuntu0.17 fixed baseline, extraction filter issue distinct from inspector stream parsing. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

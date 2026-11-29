@@ -79,3 +79,7 @@ P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-
 ## Comprehensive static inspector audit (29 November 2026)
 
 [Audit and guarded candidate](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#12-d-110--comprehensive-static-inspector-compatibilitysecurity-audit): D-113 remains consumed; 32/32 isolated reproduced guard checks passed, exact 60-case candidate suite prepared NOT_RUN; no external archive acquisition or CI. P0.10 runtime NOT_RUN, P0 9/20 (45%), P0-C 0/5. No acceptance credit. Exact offline preflight and viable clearance-path review before any fresh specific owner authority. Live state governs.
+
+## Exact offline inspector and distribution viability (29 November 2026)
+
+[Exact offline receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) and [viability review](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#13-d-110--exact-offline-preflight-and-distribution-viability): published blob 176f99ad executed offline, Python 3.13.5, 60-check gate exit 0 and clean temporary workspace. No CI or external artifact acquisition. OCI further acquisition held on publisher provenance/SBOM, rights and exact parser security/isolation; controlled source-build feasibility design proposed. P0.10 actual routing NOT_RUN, P0 9/20 (45%), P0-C 0/5, no new acceptance credit. Live state governs.
