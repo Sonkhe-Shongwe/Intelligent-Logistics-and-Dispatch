@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   signalr-transport-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-transport-d138-a1-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == 'c73fa3e30a48fe5f772153c3edef6932d2004a4f' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 25
     env:
