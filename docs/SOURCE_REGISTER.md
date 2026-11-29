@@ -493,6 +493,20 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-478 | [PMTiles concepts](https://docs.protomaps.com/pmtiles/) | 2026-11-29 | On-demand range reads, archive not full memory load; no archive selected. |
 | S-479 | [Protomaps security and privacy](https://docs.protomaps.com/guide/security-privacy) | 2026-11-29 | Public archives downloadable, self-host local assets and separate protected operational data; exact security setup pending. |
 
+| S-480 | [.NET GC configuration](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/garbage-collector) | 2026-11-29 | Opened; GC heap commit/bookkeeping cap, server heap count, DATAS default and conservation; not host cap. |
+| S-481 | [Workstation and server GC](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/workstation-server-gc) | 2026-11-29 | Opened; workload-specific GC modes and threading; no target measurement. |
+| S-482 | [.NET publishing overview](https://learn.microsoft.com/en-us/dotnet/core/deploying/) | 2026-11-29 | Opened; framework-dependent versus self-contained modes; exact native dependencies remain separate. |
+| S-483 | [ASP.NET Core Native AOT](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/native-aot?view=aspnetcore-10.0) | 2026-11-29 | Opened corrected URL after trailing-slash failure; partial SignalR and other authentication unsupported in compatibility table; vendor template results only. |
+| S-484 | [Trim self-contained apps](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trim-self-contained) | 2026-11-29 | Opened; reflection risk and warnings; no product proof. |
+| S-485 | [ReadyToRun](https://learn.microsoft.com/en-us/dotnet/core/deploying/ready-to-run) | 2026-11-29 | Opened; startup trade-off and larger assemblies/working set. |
+| S-486 | [ASP.NET performance guidance](https://learn.microsoft.com/en-us/aspnet/core/performance/performance-best-practices?view=aspnetcore-10.0) | 2026-11-29 | Opened redirect labelled older article; general async and allocation advice only, not .NET 10 compatibility. |
+| S-487 | [dotnet-counters](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters) | 2026-11-29 | Opened; diagnostic collection and dnx automatic acquisition; no tool run. |
+| S-488 | [ArrayPool API](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.arraypool-1?view=net-10.0) | 2026-11-29 | Opened; reusable buffers; exact retention and performance unmeasured. |
+| S-489 | [Runtime compilation configuration](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/compilation) | 2026-11-29 | Opened; tiered compilation default and JIT trade-off. |
+| S-490 | [Native AOT deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/) | 2026-11-29 | Opened; compatibility/build constraints; no actual AOT proof. |
+| S-491 | [Runtime metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-runtime) | 2026-11-29 | Opened; managed metrics reference, separate OS/native measurement required. |
+| S-492 | [EF advanced performance and single-file packaging](https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics) | 2026-11-29 | Opened; context pooling/connection distinction; [single-file publishing](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview) also opened, native/external assets and runtime proof remain. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
