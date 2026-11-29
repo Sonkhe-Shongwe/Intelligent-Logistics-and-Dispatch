@@ -156,3 +156,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.09 SQLite Identity source review](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md) (D-117 source-only, isolated verified source and separate conditional activation proposal).
 
 - [D-118 actual SQLite Identity receipt](engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json) (9/9 PASS, [reconciled](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md), one-use consumed/disarmed).
+
+- [P0.13 isolated simulation/recovery source review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md) (D-119 owner accepted P0-B; frozen tape, exact source, partial execution proposal and actual transport/full pacing/load holds).

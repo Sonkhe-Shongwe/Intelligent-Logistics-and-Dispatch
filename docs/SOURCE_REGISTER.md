@@ -592,6 +592,14 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-568 | [.NET 10.0.15 release notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.15/10.0.15.md) | 2026-11-29 | Indexed exact Identity EF version; no fresh package audit. |
 | S-569 | [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage) | 2026-11-29 | Rechecked indexed free standard public runner terms; actual repository public metadata confirmed, no billing audit or execution. |
 
+| S-570 | [SignalR .NET client exact indexed version](https://www.nuget.org/packages/Microsoft.AspNetCore.SignalR.Client/10.0.15) | 2026-11-29 | Indexed version and selected dependency; exact Gallery page cache miss; no package bytes or lock. |
+| S-571 | [SignalR Client.Core exact indexed version](https://www.nuget.org/packages/Microsoft.AspNetCore.SignalR.Client.Core/10.0.15) | 2026-11-29 | Indexed version/Protocols.Json range; exact pages cache miss; no resolved graph. |
+| S-572 | [HTTP Connections Client exact indexed version](https://www.nuget.org/packages/Microsoft.AspNetCore.Http.Connections.Client/10.0.15) | 2026-11-29 | Indexed version/Common dependency; exact pages cache miss; no archive identity. |
+| S-573 | [ASP.NET Core exact upstream source](https://github.com/dotnet/aspnetcore/tree/547fc16b976e18911f9df7630f1f75758ab248f2) | 2026-11-29 | Tag v10.0.15, three client csproj and MIT root licence inspected; source references not binary dependency closure. |
+| S-574 | [SignalR .NET client documentation](https://learn.microsoft.com/en-us/aspnet/core/signalr/dotnet-client?view=aspnetcore-10.0) | 2026-11-29 | Opened with access banner and text, separate client package, explicit reconnect behaviour; no actual transport. |
+| S-575 | [SignalR groups](https://learn.microsoft.com/en-us/aspnet/core/signalr/groups?view=aspnetcore-10.0) | 2026-11-29 | Opened with access banner and text, groups require rejoin and are not security; scope checks needed. |
+| S-576 | [SignalR configuration](https://learn.microsoft.com/en-us/aspnet/core/signalr/configuration?view=aspnetcore-10.0) | 2026-11-29 | Opened with access banner and text, client/server protocol and buffer options; no exact production config or proof. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.

@@ -31,3 +31,7 @@ P0.11 first: [candidate and offline asset review](P0_C_MAP_OFFLINE_CANDIDATE_REV
 ## P0.13 preparation and cross-proof readiness
 
 [Simulation and recovery preparation](P0_C_SIMULATION_RECOVERY_PREPARATION.md) freezes a declarative deterministic tape and manual oracle, SQLite transaction/fence/checkpoint/reconnect scenarios and exact next source-preparation approval proposal. All D-114 initial read-only reviews P0.11–13 documented; actual P0.11/12/13 NOT_RUN, P0.10 held. Historical next dependency P0.09 source preparation subsequently approved and executed under D-117/118; actual I01–09 PASS, P0 9/20. P0.13 source-only approval proposed next; no new acquisition/build/CI/runtime authority.
+
+## D-119 P0.13 source-only preparation
+
+Owner accepted restored P0-B and approved disposable simulation/recovery source preparation. [Source review](P0_C_SIMULATION_SOURCE_REVIEW.md) records exact isolated source, fixture and partial diagnostic scope; S02 full pace, S09 actual transport, S10 sustained workload held. Original S01–10/G17-04/08 criteria unchanged. P0.13 NOT_RUN, current P0 9/20, no CI or acquisition. Separate conditional partial execution approval next.
