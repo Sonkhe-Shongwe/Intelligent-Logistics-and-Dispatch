@@ -1,0 +1,14 @@
+{
+  "operation": "LAP-P0-06-PG-VERSION-PROBE-ONCE-20261129",
+  "authority": "Existing full P0.06 bounded runtime approval; version-only corrective diagnosis after static reconciliation.",
+  "source_sha": "0d6ca192443a074758fbde8b1a1bab40a412cc7d",
+  "source_tree": "a71c4114d1e5930741367967974d1d0c04629a8a",
+  "pins": {
+    "proofs/m0/postgresql_version_probe_ci.py": "4378c3d31a2b2d407d92cacda508a3201b352489",
+    "proofs/m0/postgresql_native_static_ci.py": "3d14a261eec79e39b17d6bfae6acc50b55a35e1b",
+    "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json": "f1b28ed4eeed68c09d68179be0f3e158c7c1ac79",
+    "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json": "0f7d4d3091b8903214f7894b592b8a506574a919",
+    "docs/engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json": "884f782da64eb4dfac7ff96f4d4e56ee22634cf8"
+  },
+  "scope": "Resolve 13 OS API-set contracts via trusted System32 only; only if all resolve, rehydrate exact reviewed native archive and verify signatures and notices; launch initdb.exe and postgres.exe --version only, no cluster or installs. Standard public Windows, logs only."
+}
