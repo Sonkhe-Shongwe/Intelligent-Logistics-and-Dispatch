@@ -126,3 +126,5 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL static loader diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json) and [parser source](../proofs/m0/postgresql_loader_diagnosis_ci.py) (no ordinary missing import in inspected locations; actual loader cause unresolved).
 
 - [PostgreSQL actual API-set and version diagnosis receipt](engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json) and [source](../proofs/m0/postgresql_version_probe_ci.py) (13/13 contracts, 2/2 version exits; cluster not yet started).
+
+- [PostgreSQL corrected environment runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_ENV_RECEIPT.json) (actual version and build PASS, full initdb still 0xc0000135).
