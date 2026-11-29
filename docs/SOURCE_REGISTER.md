@@ -473,6 +473,26 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-459 | [OR-Tools Windows .NET package route](https://developers.google.com/optimization/install/dotnet/pkg_windows) | 2026-11-29 | Native C++ wrapper available via .NET NuGet; exact current package, CRT/dependencies, rights and runtime unverified. |
 | S-460 | [WSL disk space management](https://learn.microsoft.com/en-us/windows/wsl/disk-space) | 2026-11-29 | VHD filesystem and management; actual allocation and disk growth unmeasured. |
 
+| S-461 | [MapLibre MapOptions](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MapOptions/) | 2026-11-29 | Revisit; opened cache size per source, pixel ratio dimensions and viewport-dependent defaults; no measured memory cap. |
+| S-462 | [MapLibre large data guide](https://maplibre.org/maplibre-gl-js/docs/guides/large-data/) | 2026-11-29 | Vector tiles, reduced GeoJSON, clustering and zoom tuning; guidance, not target proof. |
+| S-463 | [MapLibre GeoJSONSource](https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/) | 2026-11-29 | Opened updateData unique IDs, best-effort missing ID behavior; reconcile app state separately. |
+| S-464 | [MapLibre setWorkerCount](https://maplibre.org/maplibre-gl-js/docs/API/functions/setWorkerCount/) | 2026-11-29 | Documented default one worker except Safari, set before map creation; no current exact package pin. |
+| S-465 | [Leaflet stable 1.9.4 reference](https://leafletjs.com/reference-1.9.4.html) | 2026-11-29 | Stable reference now retrievable; Canvas paths, tile keepBuffer and updateWhenIdle; raster tile decode and operational cost unmeasured. |
+| S-466 | [OpenLayers VectorLayer API](https://openlayers.org/en/latest/apidoc/module-ol_layer_Vector-VectorLayer.html) | 2026-11-29 | Canvas vector layer buffering and updateWhileAnimating control; exact package and performance not proved. |
+| S-467 | [OpenLayers WebGL vector tile example](https://openlayers.org/en/latest/examples/webgl-vector-tiles.html) | 2026-11-29 | WebGL vector tile alternative, not required for Canvas baseline. |
+| S-468 | [Balla and Gede (2025) rendering comparison](https://www.mdpi.com/2220-9964/14/9/336) | 2026-11-29 | DOI 10.3390/ijgi14090336; indexed article excerpt provides 100k line render timings; full-text retrieval 429, not RAM or operational workload proof. |
+| S-469 | [Protomaps Leaflet vector basemap](https://docs.protomaps.com/basemaps/leaflet) | 2026-11-29 | Opened publisher warning maintenance mode, recommend MapLibre for new projects. |
+| S-470 | [PMTiles for Leaflet](https://docs.protomaps.com/pmtiles/leaflet) | 2026-11-29 | Canvas basemap designed for noninteractive tiles; distinct operational overlays required. |
+| S-471 | [PMTiles for MapLibre](https://docs.protomaps.com/pmtiles/maplibre) | 2026-11-29 | Opened client protocol and one-time React lifecycle; no acquisition. |
+| S-472 | [Protomaps basemaps MapLibre](https://docs.protomaps.com/basemaps/maplibre) | 2026-11-29 | Style, sprites, glyphs and tileset compatibility; offline separate assets. |
+| S-473 | [Protomaps basemap downloads](https://docs.protomaps.com/basemaps/downloads) | 2026-11-29 | Regional extract candidate; provider describes ODbL produced work with attribution; exact archive and obligations not verified. |
+| S-474 | [OSMF raster tile usage policy](https://operations.osmfoundation.org/policies/tiles/) | 2026-11-29 | Revisit public raster bulk/offline prohibition; no acquisition. |
+| S-475 | [OSMF vector tile usage policy](https://operations.osmfoundation.org/policies/vector/) | 2026-11-29 | Separate public vector service policy; no tile-archive scraping/offline shortcut. |
+| S-476 | [Edge DevTools performance reference](https://learn.microsoft.com/en-us/microsoft-edge/devtools/performance/reference) | 2026-11-29 | JS heap, DOM, listeners and GPU memory diagnostics; separate profiling overhead and OS-level measurement. |
+| S-477 | [Edge Browser Task Manager](https://learn.microsoft.com/microsoft-edge/devtools/memory-problems/microsoft-edge-browser-task-manager) | 2026-11-29 | Browser process measurement starting point, not complete system memory. |
+| S-478 | [PMTiles concepts](https://docs.protomaps.com/pmtiles/) | 2026-11-29 | On-demand range reads, archive not full memory load; no archive selected. |
+| S-479 | [Protomaps security and privacy](https://docs.protomaps.com/guide/security-privacy) | 2026-11-29 | Public archives downloadable, self-host local assets and separate protected operational data; exact security setup pending. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
