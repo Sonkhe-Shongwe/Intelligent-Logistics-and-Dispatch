@@ -160,3 +160,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.13 isolated simulation/recovery source review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md) (D-119 owner accepted P0-B; frozen tape, exact source, partial execution proposal and actual transport/full pacing/load holds).
 
 - [D-120 P0.13 partial execution failure receipt](engineering/m0/P0_C_SIMULATION_D120_FAILURE_RECEIPT.json) ([review](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#8-d-120-terminal-reconciliation-compile-failure-runtime-not_run), CS7036, runtime NOT_RUN, disarmed).
+
+- [D-121 corrected P0.13 source and separate execution proposal](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md#9-d-121-corrected-source-and-separate-execution-proposal) (one-line correction, uncompiled, D-120 preserved).

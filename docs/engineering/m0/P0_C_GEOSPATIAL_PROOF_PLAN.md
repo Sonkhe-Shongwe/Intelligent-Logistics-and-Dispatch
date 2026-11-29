@@ -39,3 +39,7 @@ Owner accepted restored P0-B and approved disposable simulation/recovery source 
 ## D-120 partial attempt reconciliation
 
 [D-120 source review and failure receipt](P0_C_SIMULATION_SOURCE_REVIEW.md#8-d-120-terminal-reconciliation-compile-failure-runtime-not_run): actual first-attempt locked restore passed, build failed CS7036; no simulation runtime, no points. Workflow disarmed, D-120 consumed. Source correction only on a new isolated branch proposed for separate approval; S02-FULL, S09, S10 held. P0 9/20, P0-B owner accepted D-119; no automatic retry or M1.
+
+## D-121 source correction
+
+[Corrected source and separate proposal](P0_C_SIMULATION_SOURCE_REVIEW.md#9-d-121-corrected-source-and-separate-execution-proposal): one-line nullable Snapshot constructor fix on new isolated branch at cccce47a7ece0ff0b20b6449794ab3824efff5ed; no compilation or runtime. D-120 disarmed and failure preserved; future branch/approval gate binding explicitly requires separate authority. P0.13 NOT_RUN, P0 9/20. Original criteria and holds unchanged.
