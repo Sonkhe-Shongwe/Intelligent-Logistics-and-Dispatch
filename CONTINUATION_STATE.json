@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-06-PG-RUNTIME-LOADER-RECONCILED-20261129",
-    "parent_sha": "ed49f17cb5c0cfbe304c86094c66b150fcbd2df1",
+    "id": "LAP-P0-06-PG-LOADER-DIAGNOSIS-ONCE-20261129",
+    "parent_sha": "e412189056958a4abff23ac289fc603eb7d0bb8d",
     "date": "2026-11-29",
-    "scope": "Reconcile successful locked PostgreSQL compile and failed initdb loader, preserve original receipt and disarm",
+    "scope": "Write-ahead for static PE dependency diagnosis, no engine execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-03-DATABASE-PROVIDER-PREPARATION",
-    "status": "READY",
-    "scope": "P0.06 actual compile passed; initdb native loader missing DLL (exact dependency unknown), no DB tests. Targeted static diagnosis next within existing authority.",
-    "next_action": "Diagnose exact missing native dependency using PE import closure and retained archive/extraction rules; verify runner system prerequisites, preserve licence/signature gates, no speculative execution or new prerequisite installation. Prepare bounded corrective operation only after source review. No replay, no Identity, production or M1.",
+    "status": "IN_PROGRESS",
+    "scope": "Static PE import diagnosis prepared under existing P0.06 authority; exact missing dependency not established.",
+    "next_action": "Verify prepared operation against exact QA ref, marker and workflow; activate once. Reconcile actual receipt and disarm. No acquired native code execution or installs.",
     "read": [
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_LOADER_RECEIPT.json",
       "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_NOTICE_GATE_RECEIPT.json",
@@ -184,8 +184,28 @@
     ]
   },
   "operation": {
-    "state": "NONE",
-    "id": null
+    "state": "PREPARED",
+    "id": "LAP-P0-06-PG-LOADER-DIAGNOSIS-ONCE-20261129",
+    "authority": "Existing owner full P0.06 approval, bounded corrective static investigation",
+    "branch": "qa/p0-06-pg-loader-diagnosis-20261129",
+    "source_sha": "ffe0f38fc31754acdcb46ce4bed90145595b5a1e",
+    "source_tree": "73f0c8270cfc8e166d10574521dc18704876506b",
+    "expected_parent_sha": "ffe0f38fc31754acdcb46ce4bed90145595b5a1e",
+    "activation_sha": "48d18e72c1557b43cdef2564c0484502a75504c4",
+    "activation_tree": "e1414e9553d2fbeb24313fa129e5e0f6d54858d0",
+    "marker_path": "qa/p0-06/APPROVAL_PG_LOADER_DIAGNOSIS_20261129.json",
+    "marker_blob": "5db489954ae9131d3b885f1a72162cd2a9a281bc",
+    "workflow_path": ".github/workflows/p0-06-pg-loader-diagnosis-once.yml",
+    "workflow_blob": "186cff0d883013c787fadbe69896ea671c7ae351",
+    "source_pins": {
+      "proofs/m0/postgresql_loader_diagnosis_ci.py": "2dd919d7f9570bf550efa47e0eda2d83dce86eda",
+      "proofs/m0/postgresql_native_static_ci.py": "3d14a261eec79e39b17d6bfae6acc50b55a35e1b",
+      "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json": "f1b28ed4eeed68c09d68179be0f3e158c7c1ac79",
+      "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json": "0f7d4d3091b8903214f7894b592b8a506574a919"
+    },
+    "scope": "Standard public Windows x64, 15 min logs only. Exact reviewed archive and signatures/notices; normal/delay PE imports and static closure against prior extraction filter and runner system directories. No engine execution, installs or .NET build.",
+    "expected_evidence": "Exact terminal run/job, source hash, native input gates, import edges and unresolved suspects, cleanup.",
+    "recovery": "Reconcile actual ref and run; no replay. Disarm consumed workflow and preserve receipt before next operation."
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1.",
