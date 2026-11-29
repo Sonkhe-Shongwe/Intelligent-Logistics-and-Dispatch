@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-HARDWARE-DOCUMENTATION-AUDIT-20261129",
-    "parent_sha": "418f5d004bbd1ef15c5c359308b44a058fcf774c",
+    "id": "LAP-HARDWARE-DATABASE-RESEARCH-20261129",
+    "parent_sha": "f477360cc61983107267b769a78409fc66bd3e91",
     "date": "2026-11-29",
-    "scope": "Documentation-only governance reconciliation, preserve evidence and scope; hardware-aware research routing",
+    "scope": "Read-only hardware-aware database research, existing actual receipts and documented memory/spatial/deployment trade-offs; provisional SQLite recommendation, D-109 unchanged",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Hardware-aware research in progress under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held.",
-    "next_action": "On owner continuation resume supplementary hardware-aware research topic 2: SQLite versus tuned PostgreSQL, using existing actual P0.08 comparison and primary documentation; no rerun or engine switch inferred. Reconcile any already-executed owner-local apt simulation if supplied; do not issue it again. Preserve D-109 conditional selection, P0.10 NOT_RUN, original C1–C5 sequence and physical P0.14/P0.19. No acquisition/install/build/CI/graph/PBF/M1 without specific authority. After bounded research present owner decision if architecture change warranted.",
+    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Hardware-aware research in progress under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held. Topic 2 database resource review complete; patched SQLite proposed as local-first candidate subject to owner decision and future proof, D-109 conditional PostgreSQL primary unchanged.",
+    "next_action": "On owner continuation proceed with supplementary hardware-aware research topic 3: native versus virtualised execution using actual Windows/WSL inventory and existing native hosted/local proof receipts; assess memory/lifecycle/security and deployment fit. No new runtime or acquisition. Preserve D-109, P0.10 hold, original proof order and physical P0.14/P0.19. After bounded research present owner architecture decision if warranted.",
     "read": [
       "docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md",
       "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",

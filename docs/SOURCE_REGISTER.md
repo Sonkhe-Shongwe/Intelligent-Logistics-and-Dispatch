@@ -439,6 +439,22 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-427 | [Itinero 2 many-to-many implementation](https://github.com/itinero/routing2/blob/5ff6b3e078fb4b0364d4268ab9343ef9b0e31025/src/Itinero/Routing/IRouterManyToManyExtensions.cs) | 2026-11-29 | Path and route matrix methods present; direct weight-matrix Calculate returns Not implemented at pin. |
 | S-428 | [Valhalla pinned truck costing](https://github.com/valhalla/valhalla/blob/4d8b2061b566412ce61eb8a2001b7cfa2392356a/src/sif/truckcost.cc) | 2026-11-29 | Exact source checks height, width, length, weight, axle load, hazmat; runtime and OSM completeness unverified. |
 
+| S-429 | [SQLite appropriate uses](https://sqlite.org/whentouse.html) | 2026-11-29 | Publisher: device-local storage, one writer at a time; application server can mediate clients; not throughput proof. |
+| S-430 | [SQLite WAL](https://sqlite.org/wal.html) | 2026-11-29 | Same-host WAL, reader/writer concurrency, checkpoint starvation and fixed WAL-reset versions; no actual new native binary verification. |
+| S-431 | [SQLite PRAGMA controls](https://www.sqlite.org/pragma.html) | 2026-11-29 | Cache size per database/connection, mmap/checkpoint/busy/durability configuration; no total process cap. |
+| S-432 | [PostgreSQL 18 resource consumption](https://www.postgresql.org/docs/18/runtime-config-resource.html) | 2026-11-29 | Shared buffers, per-operation work_mem and maintenance/worker multiplication; no actual target measurement. |
+| S-433 | [PostgreSQL 18 connections](https://www.postgresql.org/docs/18/runtime-config-connection.html) | 2026-11-29 | Connection slot resource scaling and bounds; proposed local profile untested. |
+| S-434 | [SQLite EF Core provider limitations](https://learn.microsoft.com/en-us/ef/core/providers/sqlite/limitations) | 2026-11-29 | Provider differences: schema/sequences/generated concurrency tokens, type translation and migration rebuild limits; not implementation proof. |
+| S-435 | [SQLite R*Tree](https://sqlite.org/rtree.html) | 2026-11-29 | Bounding-box candidate lookup, float32/index semantics; exact geometry and geodesic recheck needed. |
+| S-436 | [PostGIS ST_DWithin](https://postgis.net/docs/ST_DWithin.html) | 2026-11-29 | Geography metre distance and index-aware predicate; no PostGIS installed or executed. |
+| S-437 | [PostGIS spatial queries](https://postgis.net/docs/using_postgis_query.html) | 2026-11-29 | Index-aware spatial predicates and joins, candidate alternative for spatial-heavy requirements. |
+| S-438 | [SQLite EF Core spatial data](https://learn.microsoft.com/ef/core/providers/sqlite/spatial) | 2026-11-29 | SpatiaLite spatial provider route; additional native dependencies and exact rights/runtime proof required. |
+| S-439 | [EF Core efficient querying](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying) | 2026-11-29 | Projection, pagination, streaming and tracking trade-offs; internal buffering possible. |
+| S-440 | [SQLite online backup](https://sqlite.org/backup.html) | 2026-11-29 | Provider-consistent backup API, not raw file copying while open. |
+| S-441 | [SQLite copyright](https://www.sqlite.org/copyright.html) | 2026-11-29 | Core public-domain dedication; transitive package rights remain separate. |
+| S-442 | [PostgreSQL support versioning](https://www.postgresql.org/support/versioning/) | 2026-11-29 | Indexed 18.7 and major 18 support to 2030-11-14; future activation fresh security review. |
+| S-443 | [ASP.NET Core Identity API for SPA](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization?view=aspnetcore-10.0) | 2026-11-29 | Provider integration supported in Microsoft docs; actual project SQLite Identity untested. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
