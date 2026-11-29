@@ -31,7 +31,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.07 | Actual patched SQLite candidate through intended provider, same constraint/race/restore fixture | PASS | [Hosted actual EF/SQLite proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md): DB01–09 9/9, SQLite 3.54.1 native hash verified, 15 additional races; [receipt](engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json) | 5 |
 | P0.08 | Comparable target provider measurements and decision-ready one-engine comparison, limitations and fallback | PASS | [Comparative evidence](engineering/m0/P0_B_PROVIDER_COMPARISON.md): same fixture, hosted Windows x64 image and managed framework; limits and conditional recommendation; not provider selection or physical load proof | 5 |
 | P0.09 | Actual simple local login/logout, role/workspace denial, CSRF/throttle/session checks | PASS | [Actual hosted Windows x64 PostgreSQL Identity HTTPS proof](engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json), I01–09 9/9, run 46217799934; verified stop/cleanup | 5 |
-| P0.10 | Licensed regional road graph, truck profile and directed matrix/route parity proof; national feasibility disposition | NOT_RUN | G17-05; [Stage A2 receipt](engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json) and [distribution reconciliation](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md); exact OCI manifest/config and road HEAD verified, Stage A3 exact synthetic gate passed, partial layer inspection blocked MEMBER_PATH; no PBF/graph or runtime | 0 |
+| P0.10 | Licensed regional road graph, truck profile and directed matrix/route parity proof; national feasibility disposition | NOT_RUN | G17-05; [controlled-build hold and alternatives](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md), [exact offline receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json); 60-check synthetic PASS, no actual PBF/graph/runtime | 0 |
 | P0.11 | Actual map rendering, linked list/filter/selection and unavailable/stale state, local assets and attribution | NOT_RUN | G17-06, G18-04 applicable | 0 |
 | P0.12 | Native OR-Tools candidate tiny oracle and small 25/12 baseline comparison; independent validator zero hard violations | NOT_RUN | G17-07; same demand/service and explicit unserved | 0 |
 | P0.13 | Disposable simulation scheduler/checkpoint proof, ordering/idempotency/reconnect and deterministic restart | NOT_RUN | G17-04/08 appropriate proof slice | 0 |
@@ -52,7 +52,7 @@ These are projections of the same acceptance rows, not additional credits or sou
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
 | P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 4/4 | ACCEPTANCE COMPLETE | [P0.09 actual proof](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md); owner accepted (D-110) |
-| P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | ACTIVE | [Stage A2 actual receipt](engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json); exact OCI metadata and road HEAD verified, Stage A3 static layer hold MEMBER_PATH, targeted diagnosis only; new authority required |
+| P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | ACTIVE | P0.10 execution held; [hardware-aware research](engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md), no revised proof order approved |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
 
@@ -60,7 +60,7 @@ Historical M0 work-package inventory: 4/9 complete at bounded engineering packag
 
 ## Current work
 
-P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-C 0/5. D-111 static run 46219608144 and D-112 static run 46221289770 consumed and disarmed. [Stage A2 review](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md) preserves manifest/config, first layer, exact road HEAD and TEXT_INVALID partial static failure; no full native/rights/security clearance, PBF or runtime. D-110 read-only targeted diagnosis and source correction preparation; new specific approval before any further acquisition or CI. No production/M1, R0 expected; no billing audit. [Live state](../CONTINUATION_STATE.json) governs next action.
+P0-A and P0-B owner accepted; P0-C preparation active under D-110, P0.10 actual routing NOT_RUN and execution held. [Live state](../CONTINUATION_STATE.json) owns next action. D-111/112/113 consumed, workflows disarmed. [Routing reconciliation](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md) preserves wheel, A2 TEXT_INVALID, A3 MEMBER_PATH, partial manifest/layer and regional metadata receipts, 25 hosted and 32 reproduced synthetic checks. [Exact offline inspector receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) establishes 60-check Python 3.13.5 PASS for exact blob, not runtime. [Controlled-build design and B1 hold](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md) preserve advisory ancestry, source/rights leads, unresolved signed dependency lock, tool isolation, provenance and resource fit; no new acquisition recommended. [WSL owner-local inventory](engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) and [hardware-aware review](engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md) inform read-only research, next database resource comparison. Original P0-C proof order, conditional PostgreSQL decision, physical P0.14/P0.19, national objective, R0 and execution boundaries unchanged. No product implementation or M1. Prior dated status updates retained verbatim in [previous scorecard revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/418f5d004bbd1ef15c5c359308b44a058fcf774c/docs/PROJECT_STATUS_CURRENT.md); substantive evidence remains in original reports and receipts.
 
 ## Required reporting at every substantive checkpoint
 
@@ -69,25 +69,3 @@ P0-A owner accepted 5/5, P0-B owner accepted 4/4 under D-110. P0 9/20 (45%), P0-
 3. Work performed vs planned, exact tests (passed/failed/skipped/not run), limitations and blockers; preserve failures and avoid adding totals across revisions.
 4. GitHub verified commit/ref, actual local vs remote state if observed, operation status and cost. No unverified owner machine or hosted claims.
 5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
-
-29 November 2026: D-106/107/108 [cloud-first engineering and R0 policy](continuation/CLOUD_ENGINEERING_WORKFLOW.md) exercised in first successful bounded public standard Windows CI proof. Logs-only, no artifact/cache, one-use activation disarmed, no settings change. P0.07 accepted at equivalent actual provider/RID scope; physical Windows P0.14 and local P0.19 unchanged. Original local sources and staged inputs preserved; no owner-device elevated runtime exception inferred.
-
-## Stage A3 terminal update (29 November 2026)
-
-[Stage A3 receipt](engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json) and [reconciliation](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md): exact hosted 25-check synthetic gate passed, inspection advanced to layer 1 ordinal 4,282 then MEMBER_PATH hold; cleanup verified, no regional refresh, one-use workflow disarmed. D-113 consumed; no runtime/graph, P0 9/20 (45%), P0-C 0/5, no acceptance credit. D-110 read-only targeted diagnosis remains; fresh authority required before further acquisition/CI. Live state governs.
-
-## Comprehensive static inspector audit (29 November 2026)
-
-[Audit and guarded candidate](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#12-d-110--comprehensive-static-inspector-compatibilitysecurity-audit): D-113 remains consumed; 32/32 isolated reproduced guard checks passed, exact 60-case candidate suite prepared NOT_RUN; no external archive acquisition or CI. P0.10 runtime NOT_RUN, P0 9/20 (45%), P0-C 0/5. No acceptance credit. Exact offline preflight and viable clearance-path review before any fresh specific owner authority. Live state governs.
-
-## Exact offline inspector and distribution viability (29 November 2026)
-
-[Exact offline receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) and [viability review](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md#13-d-110--exact-offline-preflight-and-distribution-viability): published blob 176f99ad executed offline, Python 3.13.5, 60-check gate exit 0 and clean temporary workspace. No CI or external artifact acquisition. OCI further acquisition held on publisher provenance/SBOM, rights and exact parser security/isolation; controlled source-build feasibility design proposed. P0.10 actual routing NOT_RUN, P0 9/20 (45%), P0-C 0/5, no new acceptance credit. Live state governs.
-
-## Controlled source-build design (29 November 2026)
-
-[Design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): exact master/gitlink/registry pins and smaller one-shot CLI profile proposed; upstream workflow metadata informs resource planning, not cold build proof. Complete signed dependency lock, security, licence, provenance and resource fit OPEN. OCI held, B1 read-only closure next. No acquisition/install/build/CI or PBF/graph; P0.10 NOT_RUN, P0 9/20 (45%), P0-C 0/5; no new acceptance. Live state governs.
-
-## Stage B1 bounded closure (29 November 2026)
-
-[Controlled build design, section 9](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md#9-stage-b1-targeted-closure--terminal-preparation-disposition-29-november-2026): relevant pinned defensive source and four ancestor commits verified, 17/17 root licence documents located/read for classification; signed dependency lock, full rights/advisory applicability and R0 resource/isolation/retention held. No B2 execution. Proposed owner-approved preparation resequence P0.11 then P0.12/P0.13 while P0.10 NOT_RUN/held; original checks/order remain until decision. P0 9/20 (45%), P0-C 0/5, no new credit. Live state governs.

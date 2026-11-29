@@ -90,7 +90,7 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-A exact lockfile receipt](engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json), [scoped review](engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md), [frozen lockfile](../proofs/m0/react_fixture/package-lock.json) and [React web proof](../proofs/m0/react_web_probe.py) (completed on target; 19/19 stage 2 checks).
 
 - [P0-A stage 2 receipt](engineering/m0/P0_A_REACT_WEB_RECEIPT.json) and [acceptance reconciliation](engineering/m0/P0_A_ACCEPTANCE_REPORT.md) (5/5, owner accepted).
-- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (bounded preparation authorised; no database engine or restore approved).
+- [P0-B database and identity proof plan](engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md) (historical preparation; actual P0-B subsequently accepted, D-109 conditional engine direction).
 
 - [P0-B provider review](engineering/m0/P0_B_PROVIDER_REVIEW.md), [shared fixture](../proofs/m0/database_fixture.json) and [read-only inventory/metadata probe](../proofs/m0/database_metadata_probe.py) (7/7 metadata received; shared fixture proposed, not executed).
 
@@ -109,13 +109,13 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0-B combined restore reconciliation](engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md), [SQLite observed lock](../proofs/m0/sqlite_restore_observed_lock.json) and [static recovery probe](../proofs/m0/database_sqlite_recovery_probe.py) (both restores succeeded; selected static inspections complete; remaining terms accepted).
 
-- [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (stage A reconciled; [stage B runner](../proofs/m0/sqlite_runtime_stage_b.py), [disposable harness](../proofs/m0/sqlite_p07_harness.cs) prepared; cloud routing and cost gate pending, local privilege guard retained).
+- [Approved SQLite P0.07 staged proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) and [stage A probe](../proofs/m0/sqlite_runtime_stage_a.py) (historical local stage A reconciled; [stage B runner](../proofs/m0/sqlite_runtime_stage_b.py), [disposable harness](../proofs/m0/sqlite_p07_harness.cs) prepared at that point; subsequent actual CI below, local privilege guard retained).
 
 - [Full documentation audit, 29 November 2026](engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md) (repository-wide structural scan and live governance remediation; historical evidence preserved).
 
 - [P0.07 first actual SQLite CI proof and reconciliation](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md), [exact logged receipt](engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json), [CI harness](../proofs/m0/sqlite_p07_ci_harness.cs), [CI wrapper](../proofs/m0/sqlite_runtime_ci.py), [CI stage B](../proofs/m0/sqlite_runtime_ci_stage_b.py) (DB01–09 PASS, first one-use run disarmed).
 
-- [P0.06 PostgreSQL native candidate review and bounded CI plan](engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md) (18.7-2 packaging candidate, provisional corroborated hash, direct publisher sidecar and bundle inspection pending; no acquisition/runtime yet).
+- [P0.06 PostgreSQL native candidate review and bounded CI plan](engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md) (historical candidate and subsequent actual proof/reconciliation; see final receipts below).
 
 - [PostgreSQL corrected native static receipt](engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json), [actual engine notice](engineering/m0/P0_B_POSTGRESQL_NATIVE_NOTICE_RECEIPT.json), [first partial receipt](engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_FIRST_RECEIPT.json) and [reviewed static source](../proofs/m0/postgresql_native_static_ci.py) (158/158 signatures valid; conditional runtime next).
 
@@ -134,3 +134,15 @@ Further research results, specifications, architecture decisions, design and val
 - [PostgreSQL inherited workspace cancellation evidence](engineering/m0/P0_B_POSTGRESQL_RUNTIME_INHERITED_CANCELLED.json) (pg_ctl startup reached; no final runtime receipt or acceptance).
 
 - [PostgreSQL file-backed runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_FILEIO_RECEIPT.json) and [incremental stages](engineering/m0/P0_B_POSTGRESQL_RUNTIME_FILEIO_STAGES.json) (initdb/start/stop and cleanup verified; Python PermissionError before DB01–09).
+
+## Current P0-B closure and P0-C evidence
+
+- [PostgreSQL terminal runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json) and [incremental stages](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json); [provider comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md), D-109 conditional primary PostgreSQL 18 / patched SQLite fallback.
+- [Identity first proof receipt](engineering/m0/P0_B_IDENTITY_FIRST_RECEIPT.json), [stages](engineering/m0/P0_B_IDENTITY_FIRST_STAGES.json); [Identity TLS terminal receipt](engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json), [stages](engineering/m0/P0_B_IDENTITY_TLS_STAGES.json), [proof reconciliation](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md). P0-B owner accepted under D-110.
+- [P0-C proof plan](engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md) (original acceptance and order retained).
+- [Routing candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md), [Windows static review](engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md), [receipt](engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json), [events](engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json).
+- [Distribution reconciliation](engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md), [A2 receipt](engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json), [A3 receipt](engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json); consumed static-only attempts, no runtime.
+- [Exact offline inspector receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) and [inspector source](../proofs/m0/routing_p010_oci_static_ci.py); exact 60-check offline synthetic PASS, not full routing evidence.
+- [Controlled source-build design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): B1 hold, WSL leads and embedded routing comparison. No build authority.
+- [Hardware-aware feasibility research](engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md): current read-only research route, not a new phase or acceptance ledger.
+- [Current documentation audit](engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md): governance reconciliation, preservation and scoped structural checks.
