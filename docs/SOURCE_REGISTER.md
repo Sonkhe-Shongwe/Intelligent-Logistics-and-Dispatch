@@ -531,6 +531,22 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-513 | [PostgreSQL 18 transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html) | 2026-11-29 | Opened isolation semantics; retry/fence/transaction proof application-specific. |
 | S-514 | [Event sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) | 2026-11-29 | Opened complexity trade-offs; no Azure service or full event sourcing required. |
 
+| S-515 | [React external store](https://react.dev/reference/react/useSyncExternalStore) | 2026-11-29 | Opened v19.2 reference; stable subscribe/snapshot, external adapter candidate; exact 19.3.1 not verified. |
+| S-516 | [React memo](https://react.dev/reference/react/memo) | 2026-11-29 | Opened v19.2 reference; selective memoisation after profiling, no correctness guarantee. |
+| S-517 | [React effects](https://react.dev/reference/react/useEffect) | 2026-11-29 | Opened v19.2 lifecycle/cleanup reference; no target implementation. |
+| S-518 | [React lazy](https://react.dev/reference/react/lazy) | 2026-11-29 | Opened v19.2 deferred component code, not guaranteed module unload. |
+| S-519 | [Vue performance](https://vuejs.org/guide/best-practices/performance) | 2026-11-29 | Opened virtualisation, stable props and shallow-reactivity trade-offs; no target performance. |
+| S-520 | [Svelte effect](https://svelte.dev/docs/svelte/$effect) | 2026-11-29 | Opened runtime dependency tracking; no pinned package or measurement. |
+| S-521 | [Svelte best practices](https://svelte.dev/docs/svelte/best-practices) | 2026-11-29 | Opened fine-grained reactivity/proxy guidance; no target benchmark. |
+| S-522 | [Preact v11 differences](https://preactjs.com/guide/v11/differences-to-react/) | 2026-11-29 | Opened compatibility and event/portal differences; exact third-party compatibility unproved. |
+| S-523 | [Angular performance](https://angular.dev/best-practices/performance) | 2026-11-29 | Opened lazy/defer and change detection including v21+ zoneless guidance; not a selected version. |
+| S-524 | [TanStack Virtual](https://tanstack.com/virtual/latest/docs/introduction) | 2026-11-29 | Opened canonical URL after query-string URL cache miss; headless virtualisation, not accessibility or package clearance. |
+| S-525 | [js-framework-benchmark methodology](https://github.com/krausest/js-framework-benchmark/blob/master/README.md) | 2026-11-29 | Opened random table operations, memory/startup measurements; no matched map/operational benchmark or adopted numeric ranking. |
+| S-526 | [Chrome memory diagnosis](https://developer.chrome.com/docs/devtools/memory-problems) | 2026-11-29 | Opened memory profiling and leak diagnosis; separate profiled from normal timing. |
+| S-527 | [MapLibre Map API](https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/) | 2026-11-29 | Opened remove lifecycle releases internal DOM/events/workers/WebGL; app resources still require cleanup. |
+| S-528 | [W3C grid/table properties](https://www.w3.org/WAI/ARIA/apg/practices/grid-and-table-properties/) | 2026-11-29 | Opened row/column count/index semantics for virtualised rows; not accessibility certification. |
+| S-529 | [Vite features and React Profiler](https://vite.dev/guide/features.html) | 2026-11-29 | Opened build/code splitting reference; [React Profiler](https://react.dev/reference/react/Profiler) also opened, render timing and profiling overhead; no build performed. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
