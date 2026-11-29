@@ -1,0 +1,13 @@
+{
+  "operation": "LAP-P0-06-PG-LOADER-DIAGNOSIS-ONCE-20261129",
+  "authority": "Existing owner full bounded P0.06 approval; targeted static corrective diagnosis after reconciled loader failure.",
+  "source_sha": "ffe0f38fc31754acdcb46ce4bed90145595b5a1e",
+  "source_tree": "73f0c8270cfc8e166d10574521dc18704876506b",
+  "pins": {
+    "proofs/m0/postgresql_loader_diagnosis_ci.py": "2dd919d7f9570bf550efa47e0eda2d83dce86eda",
+    "proofs/m0/postgresql_native_static_ci.py": "3d14a261eec79e39b17d6bfae6acc50b55a35e1b",
+    "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json": "f1b28ed4eeed68c09d68179be0f3e158c7c1ac79",
+    "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json": "0f7d4d3091b8903214f7894b592b8a506574a919"
+  },
+  "scope": "Exact verified archive rehydration for missing PE import evidence, no acquired native code executed, no dependency installs, no .NET restore/build, logs-only standard public Windows x64."
+}
