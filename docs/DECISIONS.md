@@ -122,4 +122,6 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 
 | D-109 | 2026-11-29 | APPROVED | PostgreSQL 18 conditional primary single database engine, patched SQLite fallback if physical/lifecycle constraints require; bounded R0 P0.09 Identity feasibility including reviewed acquisition, disposable CI execution and evidence publication authorised. No production implementation, PostGIS, hosting, owner-device changes or M1; existing gates and security policies retained. | Explicit owner approval on 29 November 2026; [comparative proof](engineering/m0/P0_B_PROVIDER_COMPARISON.md) |
 
+| D-110 | 2026-11-29 | APPROVED | Owner accepts P0-B engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation, beginning with P0.10 exact engine/data/dependency/security/compatibility/acquisition review. No provider selection, acquisition, installation, CI activation, graph execution, production, owner-device change or M1 inferred; existing gates retained. | Explicit owner instruction; [P0-C review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md) |
+
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
