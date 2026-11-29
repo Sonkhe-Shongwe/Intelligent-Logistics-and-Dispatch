@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   pg-runtime-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-06-pg-runtime-handles-20261129' && github.run_attempt == 1 && github.event.repository.private == false }}
+    if: ${{ false }} # Consumed run 46216078499; no replay
     runs-on: windows-2025
     timeout-minutes: 15
     env:
