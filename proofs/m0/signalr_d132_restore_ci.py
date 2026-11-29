@@ -1,4 +1,4 @@
-"""D-134: restore-source and import diagnostics only, no compilation or package runtime."""
+"""D-135: strict local restore isolation and generated XML verification only; no compilation or runtime."""
 import datetime as dt
 import base64
 import stat
@@ -22,8 +22,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-OP="LAP-P013-SIGNALR-RESTORE-SOURCES-ONCE-20261129-D134"
-BRANCH="refs/heads/qa/p0-13-signalr-restore-sources-d134-20261129"
+OP="LAP-P013-SIGNALR-RESTORE-ISOLATION-ONCE-20261129-D135"
+BRANCH="refs/heads/qa/p0-13-signalr-restore-isolation-d135-20261129"
 INDEX="https://api.nuget.org/v3/index.json"
 VINDEX="https://api.nuget.org/v3/vulnerabilities/index.json"
 TARGETS={
@@ -93,7 +93,7 @@ def get(url):
     R["requests"].append(rec)
     buf=bytearray()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D134-restore-sources/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D135-restore-isolation/1.0"})
         with OPENER.open(req,timeout=30) as resp:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url,"HTTP_RESPONSE")
@@ -182,7 +182,7 @@ def audit():
          and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1"
          and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true"
-         and os.environ.get("LAP_D134_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+         and os.environ.get("LAP_D135_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     R["scratch_free_bytes"]=shutil.disk_usage(pathlib.Path(os.environ["RUNNER_TEMP"])).free
     need(R["scratch_free_bytes"]>=2*1024**3,"SCRATCH_MINIMUM")
     need(len(TARGETS)==28 and all(version(v)[1]==1 for v in TARGETS.values()),"TARGET_PINS")
@@ -1349,7 +1349,7 @@ def download(ident,path,root,item):
     R["archive_requests"].append(rec); R["archive_acquisition"]=True
     h256=hashlib.sha256(); h512=hashlib.sha512(); start=time.monotonic()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D134-restore-sources/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D135-restore-isolation/1.0"})
         with OPENER.open(req,timeout=30) as resp,path.open("xb") as out:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url and resp.headers.get("Content-Encoding","identity").lower()=="identity","ARCHIVE_HTTP")
@@ -1815,12 +1815,33 @@ def review_sources(root,a):
     cfg_ok=ps is not None and [local(n.tag) for n in ps]==["clear","add"] and source_rows[1]["name_matches"] and source_rows[1]["value"]["canonical_equal"] and fb is not None and [local(n.tag) for n in fb]==["clear"] and au is not None and [local(n.tag) for n in au]==["clear"] and mapping_ok
     out["config_declarations"]={"sha256":file_digest(cfg),"package_sources":source_rows,"fallback_clear_only":fb is not None and [local(n.tag) for n in fb]==["clear"],"audit_clear_only":au is not None and [local(n.tag) for n in au]==["clear"],"exact_mapping":mapping_ok,"verified":cfg_ok}
     if not cfg_ok: diagnostic_hold("RESTORE_CONFIG_DECLARATIONS")
+# Exact generated shape from pinned NuGet BuildAssetsUtils.cs (D-134 section 28).
+# No XML/MSBuild evaluation, arbitrary Pkg properties, imports or executable nodes.
+MSBUILD_NS="{http://schemas.microsoft.com/developer/msbuild/2003}"
+EXCLUDE_CONDITION=" '$(ExcludeRestorePackageImports)' != 'true' "
+STANDARD_PROPS={
+    "RestoreSuccess":"True",
+    "RestoreTool":"NuGet",
+    "ProjectAssetsFile":"$(MSBuildThisFileDirectory)project.assets.json",
+    "NuGetPackageRoot":None,
+    "NuGetPackageFolders":None,
+    "NuGetProjectStyle":"PackageReference",
+    "NuGetToolVersion":"7.0.0",
+}
 def review_imports(root,project):
     R["generated_imports"]=[]
-    allowed={"Project","PropertyGroup","ImportGroup","Import","RestoreSuccess","RestoreTool","ProjectAssetsFile","NuGetPackageRoot","NuGetPackageFolders","NuGetProjectStyle","NuGetToolVersion"}
+    known={"Project","PropertyGroup","ItemGroup","SourceRoot","Import","ImportGroup",*STANDARD_PROPS}
+    def name(n):
+        return local(n.tag) if isinstance(n.tag,str) else "<non-element>"
+    def whitespace(v):
+        return v is None or not v.strip()
+    def expected_node(n,tag,attrs,children):
+        return (n.tag==MSBUILD_NS+tag and n.attrib==attrs and
+                [x.tag for x in n]==[MSBUILD_NS+x for x in children] and
+                whitespace(n.text) and all(whitespace(x.tail) for x in n))
     for suffix in ("props","targets"):
         path=root/"obj"/(project.name+".nuget.g."+suffix)
-        row={"file":path.name,"present":path.is_file(),"status":"HELD","imports":[],"unexpected_nodes":[]}
+        row={"file":path.name,"present":path.is_file(),"status":"HELD","imports":[],"unexpected_nodes":[],"nodes":[]}
         R["generated_imports"].append(row)
         try:
             need(row["present"],"GENERATED_IMPORT_FILE")
@@ -1830,30 +1851,77 @@ def review_imports(root,project):
             row["sha256"]=file_digest(path)
             txt=path.read_text(encoding="utf-8-sig")
             need("<!DOCTYPE" not in txt.upper() and "<!ENTITY" not in txt.upper(),"GENERATED_XML_DECLARATION")
-            tree=ET.fromstring(txt)
-            need(local(tree.tag)=="Project","GENERATED_XML_ROOT")
+            parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True,insert_pis=True))
+            # Reject processing instructions/comments even outside the root.
+            need(re.search(r"<\?(?!xml\s)|<!--",txt,re.I) is None,"GENERATED_XML_EXTRA_MARKUP")
+            tree=ET.fromstring(txt,parser=parser)
             nodes=list(tree.iter())
-            need(len(nodes)<=2000,"GENERATED_NODE_CAP")
+            row["node_count"]=len(nodes)
+            need(len(nodes)<=64,"GENERATED_NODE_CAP")
+            import io
+            ns=list(ET.iterparse(io.StringIO(txt),events=("start-ns",)))
+            row["namespace_declarations_exact"]=ns==[("start-ns",("",MSBUILD_NS[1:-1]))]
+            row["namespace_declarations_count"]=len(ns)
+            parents={child:parent for parent in nodes for child in parent}
             counts={}
             for n in nodes:
-                tag=local(n.tag)
-                safe_tag=tag if tag in allowed else ("Pkg_property" if tag.startswith("Pkg") else "<other>")
-                counts[safe_tag]=counts.get(safe_tag,0)+1
-                if tag not in allowed and not tag.startswith("Pkg"):
-                    row["unexpected_nodes"].append({"tag_sha256":value_hash(tag)})
-                if tag=="Import":
-                    imp={"attribute_count":len(n.attrib),"attributes":[]}
-                    for k,v in n.attrib.items():
-                        attr={"key":k if k in ("Project","Condition","Label") else "<other>","key_sha256":value_hash(k),"value_sha256":value_hash(v),"characters":len(v)}
-                        if k=="Project":
-                            norm=v.replace("\\","/").lower()
-                            matches=[x for x in REVIEWED_TARGET_SUFFIXES if norm.endswith(x.lower())]
-                            attr["reviewed_relative_suffix"]=matches[0] if len(matches)==1 else None
-                            attr["nuget_root_macro"]=norm.startswith("$(nugetpackageroot)")
-                        imp["attributes"].append(attr)
-                    row["imports"].append(imp)
+                tag=name(n); safe=tag if tag in known else "<other>"
+                counts[safe]=counts.get(safe,0)+1
+                if tag not in known or n.tag!=MSBUILD_NS+tag:
+                    row["unexpected_nodes"].append({"tag_sha256":value_hash(str(n.tag)) if isinstance(n.tag,str) else value_hash("<non-element>")})
+                obs={"tag":safe,"parent":name(parents[n]) if n in parents and name(parents[n]) in known else ("<other>" if n in parents else None),
+                     "namespace_exact":n.tag==MSBUILD_NS+tag,"attribute_count":len(n.attrib),"attributes":[],
+                     "text_sha256":value_hash(n.text),"text_characters":len(n.text or ""),"tail_whitespace":whitespace(n.tail)}
+                for k,v in list(n.attrib.items())[:8]:
+                    a={"key":k if k in ("ToolsVersion","Condition","Include","Project","Label") else "<other>",
+                       "key_sha256":value_hash(k),"value_sha256":value_hash(v),"characters":len(v)}
+                    if k=="Include": a["location"]=describe_location(v,root/"packages")
+                    if k=="Condition":
+                        expected=EXCLUDE_CONDITION if tag in ("ItemGroup","PropertyGroup") else (" '$("+tag+")' == '' " if tag in STANDARD_PROPS else None)
+                        a["expected_match"]=expected is not None and v==expected
+                        if a["expected_match"]: a["verified_value"]=expected
+                    if k=="ToolsVersion": a["expected_match"]=v=="14.0"
+                    obs["attributes"].append(a)
+                if tag in ("NuGetPackageRoot","NuGetPackageFolders"):
+                    obs["text_location"]=describe_location(n.text,root/"packages")
+                    obs["text_match"]=obs["text_location"]["canonical_equal"] and obs["text_location"].get("representation")=="absolute_drive_path"
+                elif tag in STANDARD_PROPS:
+                    obs["text_match"]=n.text==STANDARD_PROPS[tag]
+                    if obs["text_match"]: obs["verified_text"]=STANDARD_PROPS[tag]
+                row["nodes"].append(obs)
+                if tag=="Import": row["imports"].append(obs)
             row["node_counts"]=counts
-            if row["imports"] or row["unexpected_nodes"]:
+            children=["PropertyGroup","ItemGroup"] if suffix=="props" else []
+            root_ok=expected_node(tree,"Project",{"ToolsVersion":"14.0"},children)
+            row["root_exact"]=root_ok
+            row["standard_properties_exact"]=suffix=="targets" and root_ok
+            row["source_root_exact"]=suffix=="targets" and root_ok
+            if suffix=="props" and len(tree)==2:
+                pg,ig=list(tree)
+                prop_ok=expected_node(pg,"PropertyGroup",{"Condition":EXCLUDE_CONDITION},list(STANDARD_PROPS))
+                for n in pg:
+                    tag=name(n)
+                    if tag not in STANDARD_PROPS:
+                        prop_ok=False
+                        continue
+                    value=n.text
+                    if STANDARD_PROPS[tag] is None:
+                        loc=describe_location(value,root/"packages")
+                        value_ok=loc["canonical_equal"] and loc.get("representation")=="absolute_drive_path"
+                    else: value_ok=value==STANDARD_PROPS[tag]
+                    prop_ok=prop_ok and n.tag==MSBUILD_NS+tag and n.attrib=={"Condition":" '$("+tag+")' == '' "} and len(n)==0 and value_ok
+                row["standard_properties_exact"]=prop_ok
+                item_ok=expected_node(ig,"ItemGroup",{"Condition":EXCLUDE_CONDITION},["SourceRoot"])
+                if len(ig)==1:
+                    item=ig[0]; include=item.get("Include")
+                    loc=describe_location(include,root/"packages")
+                    trailing=isinstance(include,str) and include.endswith(("\\","/")) and not include.endswith(("\\\\","//","\\/","/\\"))
+                    row["source_root_include"]={**loc,"trailing_slash":trailing}
+                    item_ok=item_ok and item.tag==MSBUILD_NS+"SourceRoot" and set(item.attrib)=={"Include"} and loc["canonical_equal"] and loc.get("representation")=="absolute_drive_path" and trailing and len(item)==0 and whitespace(item.text)
+                else: item_ok=False
+                row["source_root_exact"]=item_ok
+            row["structure_exact"]=row["namespace_declarations_exact"] and root_ok and row["standard_properties_exact"] and row["source_root_exact"] and not row["imports"] and not row["unexpected_nodes"]
+            if not row["structure_exact"]:
                 diagnostic_hold("UNREVIEWED_IMPORT_OR_NODE",file=path.name)
             else: row["status"]="VERIFIED"
         except Exception as e:
@@ -1967,7 +2035,7 @@ def main():
     need(dotnet is not None,"SDK_MISSING")
     root=None
     try:
-        with tempfile.TemporaryDirectory(prefix="lapioche-d134-",dir=os.environ["RUNNER_TEMP"]) as tmp:
+        with tempfile.TemporaryDirectory(prefix="lapioche-d135-",dir=os.environ["RUNNER_TEMP"]) as tmp:
             root=pathlib.Path(tmp);R["temporary_files_written"]=True
             env=clean_env(root)
             env.update(MSBuildEnableWorkloadResolver="false",DOTNET_CLI_HOME=str(root/"cli"))
@@ -2000,7 +2068,7 @@ def main():
             R["project_sha256"]=file_digest(project)
             need(not (root/"obj").exists() and not any((root/"packages").iterdir()),"NONEMPTY_RESTORE_STATE")
             # Fresh independent official advisory gate completed above; disable duplicate restore audit/network.
-            args=["restore",project,"--configfile",cfg,"--packages",root/"packages","--locked-mode","--no-http-cache","--disable-parallel","--disable-build-servers","--verbosity","normal","-p:RestoreSources="+str(feed),"-p:RestoreAdditionalProjectSources=","-p:RestoreFallbackFolders=","-p:RestoreAdditionalProjectFallbackFolders=","-p:RestoreIgnoreFailedSources=false","-p:NuGetAudit=false","-p:ImportDirectoryBuildProps=false","-p:ImportDirectoryBuildTargets=false","-p:ImportDirectoryPackagesProps=false"]
+            args=["restore",project,"--configfile",cfg,"--packages",root/"packages","--locked-mode","--no-http-cache","--disable-parallel","--disable-build-servers","--verbosity","normal","-p:RestoreSources="+str(feed),"-p:RestoreAdditionalProjectSources=","-p:DisableImplicitLibraryPacksFolder=true","-p:RestoreFallbackFolders=","-p:RestoreAdditionalProjectFallbackFolders=","-p:RestoreIgnoreFailedSources=false","-p:NuGetAudit=false","-p:ImportDirectoryBuildProps=false","-p:ImportDirectoryBuildTargets=false","-p:ImportDirectoryPackagesProps=false"]
             R["restore_issued"]=True
             output=command(dotnet,args,root,env,"locked_restore",180)
             R["restore_command_passed"]=True
@@ -2017,5 +2085,5 @@ if __name__=="__main__":
         R.setdefault("cleanup",True)
         R["elapsed_seconds"]=round(time.monotonic()-START,6)
         R["finished_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
-        print("LAP_D134_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D135_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="RESTORE_ONLY_REVIEW_REQUIRED" and R["cleanup"] else 1)
