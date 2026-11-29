@@ -47,3 +47,7 @@ Owner accepted restored P0-B and approved disposable simulation/recovery source 
 ## D-122 corrected partial execution reconciliation
 
 [Actual receipt](P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json) and [review](P0_C_SIMULATION_SOURCE_REVIEW.md#11-d-122-terminal-reconciliation-ten-partial-diagnostics-passed-zero-acceptance-points): first-attempt corrected build and ten partial diagnostics passed, S02-FULL/S09/S10 HELD_NOT_RUN. D-120 compile failure preserved, D-122 consumed/disarmed. P0.13 PARTIAL zero points, P0 9/20. Remaining-scope design/source preparation only proposed for separate owner approval. Original C4/G17-04/08 and physical gates unchanged; no M1.
+
+## D-123 remaining-scope preparation
+
+[Remaining-scope source/design review](P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md): D-122 partial evidence owner accepted, full pacing and sustained DB-only candidates prepared at 4fbd5374724dd118cdbde06000f8e7094a165d2e, actual authenticated transport/UI held. Separate full-pace execution approval next, longer time limits proposed not authorised; original S01–10/G17-04/08 and physical gates unchanged. P0.13 PARTIAL zero points; P0 9/20, no M1.

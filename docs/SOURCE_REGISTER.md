@@ -600,6 +600,19 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-575 | [SignalR groups](https://learn.microsoft.com/en-us/aspnet/core/signalr/groups?view=aspnetcore-10.0) | 2026-11-29 | Opened with access banner and text, groups require rejoin and are not security; scope checks needed. |
 | S-576 | [SignalR configuration](https://learn.microsoft.com/en-us/aspnet/core/signalr/configuration?view=aspnetcore-10.0) | 2026-11-29 | Opened with access banner and text, client/server protocol and buffer options; no exact production config or proof. |
 
+| S-577 | [SignalR client 10.0.15 indexed Gallery](https://feed.nuget.org/packages/Microsoft.AspNetCore.SignalR.Client/10.0.15) | 2026-11-29 | Indexed display 80.85KB, exact page cache miss; no archive or closure. |
+| S-578 | [SignalR Client.Core 10.0.15 indexed Gallery](https://feed.nuget.org/packages/Microsoft.AspNetCore.SignalR.Client.Core/10.0.15) | 2026-11-29 | Indexed Common dependency; exact page cache miss. |
+| S-579 | [HTTP Connections Client 10.0.15 indexed Gallery](https://feed.nuget.org/packages/Microsoft.AspNetCore.Http.Connections.Client/10.0.15) | 2026-11-29 | Indexed Common dependency, exact page cache miss. |
+| S-580 | [SignalR browser npm version list](https://www.npmjs.com/package/%40microsoft/signalr?activeTab=versions) | 2026-11-29 | Indexed 10.0.11 and 11.0.0 latest; no exact 10.0.11 integrity or dependency lock. |
+| S-581 | [SignalR browser npm dependencies](https://www.npmjs.com/package/%40microsoft/signalr?activeTab=dependencies) | 2026-11-29 | 11.0.0 displayed five dependencies/MIT, not proof exact 10.0.11. |
+| S-582 | [SignalR authentication/authorisation](https://learn.microsoft.com/en-us/aspnet/core/signalr/authn-and-authz?view=aspnetcore-10.0) | 2026-11-29 | Indexed authentication and expiry behaviour; actual transport pending. |
+| S-583 | [SignalR identity binding advisory](https://github.com/advisories/GHSA-67wp-ghc2-fw2g) | 2026-11-29 | Indexed CVE-2026-114146 and 10.0.15 release link, exact applicability closure required. |
+| S-584 | [SignalR DoS advisory](https://github.com/advisories/GHSA-334f-vvp4-7g6p) | 2026-11-29 | Indexed October Common/Core DoS; no clean audit claim. |
+| S-585 | [SignalR Redis advisory](https://github.com/advisories/GHSA-wr8v-9x5q-ggcm) | 2026-11-29 | Indexed November DoS; no Redis proposed, check actual scope. |
+| S-586 | [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits) | 2026-11-29 | Indexed six-hour hosted job limit; proposed 30/45-minute caps require explicit approval. |
+| S-587 | [GitHub runner eligibility](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) | 2026-11-29 | Indexed free standard public compute; no billing audit. |
+| S-588 | [Browser performance recording](https://learn.microsoft.com/en-us/microsoft-edge/devtools/performance/performance-reference) | 2026-11-29 | Indexed event timing/rAF; proposed real UI measurement only. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
