@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "fixture_id": "LAP-P0-09-SQLITE-IDENTITY-SYNTHETIC-1",
+  "data": "Entirely fictional disposable proof accounts; passwords generated in memory",
+  "workspaces": [
+    "W-A",
+    "W-B"
+  ],
+  "roles": [
+    "manager",
+    "dispatcher",
+    "administrator"
+  ],
+  "lockout_failures": 3,
+  "login_requests_per_window": 20,
+  "session_minutes": 30,
+  "cases": {
+    "I01": "Actual password-hashed Identity store, correct/incorrect/unknown login and secure cookie",
+    "I02": "Anonymous and wrong-role read/write denial; valid scoped write",
+    "I03": "Cross-workspace direct read/job/export/reset and forged actor denial, no side effects",
+    "I04": "Missing/invalid CSRF, mismatched origin and host, no effects",
+    "I05": "Actual Identity lockout and fixed-window request throttling",
+    "I06": "Logout and copied-cookie replay rejection using security stamp",
+    "I07": "Server cookie expiry with controlled time provider",
+    "I08": "Web host instance restart with persistent protected key ring and SQLite user store",
+    "I09": "Actual secure cookie attributes, protected key file, secret and provider configuration assertions; exact patched native identity, WAL, integrity and foreign key checks"
+  }
+}
