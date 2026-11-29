@@ -1,0 +1,10 @@
+{
+  "operation": "LAP-P0-06-PG-TEMP-ACCESS-ONCE-20261129",
+  "authority": "Existing bounded P0.06 corrective diagnostic scope; synthetic file only, no engine execution or ACL changes.",
+  "source_sha": "f8a2f28d0f30b5b25f31163e12721fa0a323f964",
+  "source_tree": "4b1b3d2ffd205177990a1ea6cf0ed912f4fd612f",
+  "pins": {
+    "proofs/m0/postgresql_temp_access_ci.py": "dee64d61e470efb96463296bace7bf347f568192"
+  },
+  "scope": "Compare ordinary versus reduced-token read/write access to two new synthetic directories created by standard Python temporary-directory and normal inherited directory creation; no ACL mutation, no credentials, no installations, no PostgreSQL acquisition or startup."
+}
