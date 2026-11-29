@@ -1,7 +1,8 @@
-"""D-133: corrected exact SignalR locked restore only, no compilation or package runtime."""
+"""D-134: restore-source and import diagnostics only, no compilation or package runtime."""
 import datetime as dt
 import base64
 import stat
+import ntpath
 import subprocess
 import tempfile
 import zipfile
@@ -21,8 +22,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-OP="LAP-P013-SIGNALR-RESTORE-VERIFY-ONCE-20261129-D133"
-BRANCH="refs/heads/qa/p0-13-signalr-restore-verify-d133-20261129"
+OP="LAP-P013-SIGNALR-RESTORE-SOURCES-ONCE-20261129-D134"
+BRANCH="refs/heads/qa/p0-13-signalr-restore-sources-d134-20261129"
 INDEX="https://api.nuget.org/v3/index.json"
 VINDEX="https://api.nuget.org/v3/vulnerabilities/index.json"
 TARGETS={
@@ -92,7 +93,7 @@ def get(url):
     R["requests"].append(rec)
     buf=bytearray()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D133-restore-verify/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"gzip","User-Agent":"LaPioche-D134-restore-sources/1.0"})
         with OPENER.open(req,timeout=30) as resp:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url,"HTTP_RESPONSE")
@@ -181,7 +182,7 @@ def audit():
          and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"
          and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1"
          and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true"
-         and os.environ.get("LAP_D133_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+         and os.environ.get("LAP_D134_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     R["scratch_free_bytes"]=shutil.disk_usage(pathlib.Path(os.environ["RUNNER_TEMP"])).free
     need(R["scratch_free_bytes"]>=2*1024**3,"SCRATCH_MINIMUM")
     need(len(TARGETS)==28 and all(version(v)[1]==1 for v in TARGETS.values()),"TARGET_PINS")
@@ -1348,7 +1349,7 @@ def download(ident,path,root,item):
     R["archive_requests"].append(rec); R["archive_acquisition"]=True
     h256=hashlib.sha256(); h512=hashlib.sha512(); start=time.monotonic()
     try:
-        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D133-restore-verify/1.0"})
+        req=urllib.request.Request(url,method="GET",headers={"Accept-Encoding":"identity","User-Agent":"LaPioche-D134-restore-sources/1.0"})
         with OPENER.open(req,timeout=30) as resp,path.open("xb") as out:
             rec["status"]=resp.status
             need(resp.status==200 and resp.geturl()==url and resp.headers.get("Content-Encoding","identity").lower()=="identity","ARCHIVE_HTTP")
@@ -1724,10 +1725,167 @@ def bounded_hash_value(s):
 def check_file(path,pin):
     no_link(path)
     return path.is_file() and path.stat().st_size==pin["bytes"] and file_digest(path)==pin["sha256"]
+# Pinned NuGet PackageSpecWriter writes Source strings as object keys.
+# UriUtility.GetLocalPath/GetAbsolutePath supports file URI -> local path.
+REVIEWED_TARGET_SUFFIXES=["microsoft.extensions.dependencyinjection/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.targets","microsoft.extensions.dependencyinjection/10.0.15/buildTransitive/net461/Microsoft.Extensions.DependencyInjection.targets","microsoft.extensions.dependencyinjection.abstractions/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.Abstractions.targets","microsoft.extensions.dependencyinjection.abstractions/10.0.15/buildTransitive/net461/Microsoft.Extensions.DependencyInjection.Abstractions.targets","microsoft.extensions.logging/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.Logging.targets","microsoft.extensions.logging/10.0.15/buildTransitive/net461/Microsoft.Extensions.Logging.targets","microsoft.extensions.logging.abstractions/10.0.15/buildTransitive/netstandard2.0/Microsoft.Extensions.Logging.Abstractions.targets","microsoft.extensions.logging.abstractions/10.0.15/buildTransitive/net8.0/Microsoft.Extensions.Logging.Abstractions.targets","microsoft.extensions.logging.abstractions/10.0.15/buildTransitive/net462/Microsoft.Extensions.Logging.Abstractions.targets","microsoft.extensions.logging.abstractions/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.Logging.Abstractions.targets","microsoft.extensions.logging.abstractions/10.0.15/buildTransitive/net461/Microsoft.Extensions.Logging.Abstractions.targets","microsoft.extensions.options/10.0.15/buildTransitive/netstandard2.0/Microsoft.Extensions.Options.targets","microsoft.extensions.options/10.0.15/buildTransitive/net8.0/Microsoft.Extensions.Options.targets","microsoft.extensions.options/10.0.15/buildTransitive/net462/Microsoft.Extensions.Options.targets","microsoft.extensions.options/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.Options.targets","microsoft.extensions.options/10.0.15/buildTransitive/net461/Microsoft.Extensions.Options.targets","microsoft.extensions.primitives/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.Primitives.targets","microsoft.extensions.primitives/10.0.15/buildTransitive/net461/Microsoft.Extensions.Primitives.targets"]
+def value_hash(value):
+    if isinstance(value,str):
+        return hashlib.sha256(value.encode("utf-8")).hexdigest()
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode("utf-8")).hexdigest()
+def describe_location(value,expected):
+    row={"shape":type(value).__name__,"sha256":value_hash(value),"class":"unknown","canonical_equal":False}
+    if not isinstance(value,str): return row
+    row["characters"]=len(value)
+    if not value or len(value)>4096 or any(ord(x)<32 for x in value): return row
+    v=value
+    kind="absolute_drive_path"
+    if v.lower().startswith("file://"):
+        kind="file_uri"
+        try:
+            u=urllib.parse.urlsplit(v)
+            if u.scheme.lower()!="file" or u.netloc or u.query or u.fragment or re.search(r"%(?![0-9a-fA-F]{2})",u.path): return row
+            if re.search(r"%2f|%5c|%00",u.path,re.I): return row
+            decoded=urllib.parse.unquote(u.path,encoding="utf-8",errors="strict")
+            if not re.fullmatch(r"/[A-Za-z]:/.*",decoded): return row
+            v=decoded[1:]
+        except (ValueError,UnicodeError):
+            return row
+    elif re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://",v) or v.startswith(("\\\\","//")):
+        row["class"]="remote_or_unc"
+        return row
+    if not re.match(r"^[A-Za-z]:[\\/]",v) or any(ord(x)<32 for x in v) or any(x in v[2:] for x in (":","?","#","%","*","<",">","|")): return row
+    parts=v[3:].replace("\\","/").split("/")
+    if any(x in (".","..") or x.endswith((" ",".")) for x in parts if x): return row
+    canonical=ntpath.normcase(ntpath.normpath(v))
+    target=ntpath.normcase(ntpath.normpath(str(expected)))
+    row["representation"]=kind
+    row["canonical_equal"]=canonical==target
+    row["class"]="exact_local" if row["canonical_equal"] else "other_local"
+    # Fixed allowlisted suffixes only; never publish arbitrary path components.
+    for suffix in ("verified-feed","packages","nuget.config","library-packs"):
+        if ntpath.basename(canonical)==suffix: row["safe_suffix"]=suffix
+    if row["canonical_equal"]:
+        row["redacted"]="<temporary>/"+ntpath.basename(target)
+    return row
+def location_collection(value,expected,shape):
+    info={"shape":type(value).__name__,"sha256":value_hash(value),"count":None,"entries":[],"valid_shape":False}
+    if shape=="object" and isinstance(value,dict):
+        info["count"]=len(value)
+        info["valid_shape"]=len(value)<=64 and all(isinstance(x,str) and isinstance(y,dict) and not y for x,y in value.items())
+        for k,v in list(value.items())[:64]:
+            info["entries"].append({**describe_location(k,expected),"value_shape":type(v).__name__,"value_sha256":value_hash(v),"value_empty_object":v=={}})
+    elif shape=="array" and isinstance(value,list):
+        info["count"]=len(value)
+        info["valid_shape"]=len(value)<=64 and all(isinstance(x,str) for x in value)
+        info["entries"]=[describe_location(x,expected) for x in value[:64]]
+    return info
+def single_exact(info):
+    return info["valid_shape"] and info["count"]==1 and info["entries"][0]["canonical_equal"]
+def diagnostic_hold(reason,**kw):
+    R["holds"].append({"reason":reason,**kw})
+def review_sources(root,a):
+    md=a.get("project",{}).get("restore",{})
+    need(isinstance(md,dict),"RESTORE_METADATA_SHAPE")
+    feed=root/"verified-feed"
+    no_link(feed)
+    need(feed.is_dir() and feed.resolve()==feed,"FEED_IDENTITY")
+    out={}
+    R["restore_source_diagnostics"]=out
+    out["project_sources"]=location_collection(md.get("sources"),feed,"object")
+    out["package_folders"]=location_collection(a.get("packageFolders"),root/"packages","object")
+    out["fallback_folders"]=location_collection(md.get("fallbackFolders",[]),root/"packages","array")
+    out["config_paths"]=location_collection(md.get("configFilePaths"),root/"NuGet.Config","array")
+    for key,reason in (("project_sources","RESTORE_SOURCES"),("package_folders","PACKAGE_FOLDERS"),("config_paths","RESTORE_CONFIG_PATHS")):
+        out[key]["verified"]=single_exact(out[key])
+        if not out[key]["verified"]: diagnostic_hold(reason)
+    fallback=out["fallback_folders"]
+    fallback["verified"]=fallback["valid_shape"] and fallback["count"]==0
+    if not fallback["verified"]: diagnostic_hold("FALLBACK_FOLDERS")
+    cfg=root/"NuGet.Config"
+    no_link(cfg)
+    need(cfg.is_file() and cfg.stat().st_size<=M,"CONFIG_SIZE")
+    txt=cfg.read_text(encoding="utf-8-sig")
+    need("<!DOCTYPE" not in txt.upper() and "<!ENTITY" not in txt.upper(),"CONFIG_XML")
+    doc=ET.fromstring(txt)
+    ps=doc.find("packageSources"); fb=doc.find("fallbackPackageFolders"); au=doc.find("auditSources"); mapping=doc.find("packageSourceMapping")
+    source_rows=[] if ps is None else [{ "tag":local(n.tag) if local(n.tag) in ("clear","add") else "<other>", "name_matches":n.get("key")=="verified-local", "value":describe_location(n.get("value"),feed)} for n in ps]
+    expected_map={p["id"] for p in PINS.values()}
+    map_rows=[] if mapping is None else list(mapping)
+    mapping_ok=len(map_rows)==1 and local(map_rows[0].tag)=="packageSource" and map_rows[0].get("key")=="verified-local" and len(list(map_rows[0]))==14 and all(local(n.tag)=="package" for n in map_rows[0]) and {n.get("pattern") for n in map_rows[0]}==expected_map
+    cfg_ok=ps is not None and [local(n.tag) for n in ps]==["clear","add"] and source_rows[1]["name_matches"] and source_rows[1]["value"]["canonical_equal"] and fb is not None and [local(n.tag) for n in fb]==["clear"] and au is not None and [local(n.tag) for n in au]==["clear"] and mapping_ok
+    out["config_declarations"]={"sha256":file_digest(cfg),"package_sources":source_rows,"fallback_clear_only":fb is not None and [local(n.tag) for n in fb]==["clear"],"audit_clear_only":au is not None and [local(n.tag) for n in au]==["clear"],"exact_mapping":mapping_ok,"verified":cfg_ok}
+    if not cfg_ok: diagnostic_hold("RESTORE_CONFIG_DECLARATIONS")
+def review_imports(root,project):
+    R["generated_imports"]=[]
+    allowed={"Project","PropertyGroup","ImportGroup","Import","RestoreSuccess","RestoreTool","ProjectAssetsFile","NuGetPackageRoot","NuGetPackageFolders","NuGetProjectStyle","NuGetToolVersion"}
+    for suffix in ("props","targets"):
+        path=root/"obj"/(project.name+".nuget.g."+suffix)
+        row={"file":path.name,"present":path.is_file(),"status":"HELD","imports":[],"unexpected_nodes":[]}
+        R["generated_imports"].append(row)
+        try:
+            need(row["present"],"GENERATED_IMPORT_FILE")
+            no_link(path)
+            need(path.stat().st_size<=M,"GENERATED_IMPORT_FILE")
+            row["bytes"]=path.stat().st_size
+            row["sha256"]=file_digest(path)
+            txt=path.read_text(encoding="utf-8-sig")
+            need("<!DOCTYPE" not in txt.upper() and "<!ENTITY" not in txt.upper(),"GENERATED_XML_DECLARATION")
+            tree=ET.fromstring(txt)
+            need(local(tree.tag)=="Project","GENERATED_XML_ROOT")
+            nodes=list(tree.iter())
+            need(len(nodes)<=2000,"GENERATED_NODE_CAP")
+            counts={}
+            for n in nodes:
+                tag=local(n.tag)
+                safe_tag=tag if tag in allowed else ("Pkg_property" if tag.startswith("Pkg") else "<other>")
+                counts[safe_tag]=counts.get(safe_tag,0)+1
+                if tag not in allowed and not tag.startswith("Pkg"):
+                    row["unexpected_nodes"].append({"tag_sha256":value_hash(tag)})
+                if tag=="Import":
+                    imp={"attribute_count":len(n.attrib),"attributes":[]}
+                    for k,v in n.attrib.items():
+                        attr={"key":k if k in ("Project","Condition","Label") else "<other>","key_sha256":value_hash(k),"value_sha256":value_hash(v),"characters":len(v)}
+                        if k=="Project":
+                            norm=v.replace("\\","/").lower()
+                            matches=[x for x in REVIEWED_TARGET_SUFFIXES if norm.endswith(x.lower())]
+                            attr["reviewed_relative_suffix"]=matches[0] if len(matches)==1 else None
+                            attr["nuget_root_macro"]=norm.startswith("$(nugetpackageroot)")
+                        imp["attributes"].append(attr)
+                    row["imports"].append(imp)
+            row["node_counts"]=counts
+            if row["imports"] or row["unexpected_nodes"]:
+                diagnostic_hold("UNREVIEWED_IMPORT_OR_NODE",file=path.name)
+            else: row["status"]="VERIFIED"
+        except Exception as e:
+            row["error"]=str(e) if isinstance(e,Hold) else type(e).__name__
+            diagnostic_hold("GENERATED_IMPORT_DIAGNOSTIC",file=path.name,error=row["error"])
+def independent_diagnostics(root,project,a):
+    R["holds"]=[]
+    try: review_sources(root,a)
+    except Exception as e:
+        diagnostic_hold("SOURCE_DIAGNOSTIC_ERROR",error=str(e) if isinstance(e,Hold) else type(e).__name__)
+    review_imports(root,project)
+    # Preserve per-package source provenance independently of later hash assertions.
+    R["metadata_sources"]=[]
+    for ident in sorted(PINS):
+        row={"id":ident,"verified":False}
+        R["metadata_sources"].append(row)
+        try:
+            pkg=root/"packages"/ident/"10.0.15"
+            for p in (root/"packages",pkg.parent,pkg,pkg/".nupkg.metadata"): no_link(p)
+            meta=pkg/".nupkg.metadata"
+            need(meta.stat().st_size<=16384,"METADATA_SIZE")
+            row["source"]=describe_location(read_json(meta).get("source"),root/"verified-feed")
+            row["verified"]=row["source"]["canonical_equal"]
+        except Exception as e:
+            row["error"]=str(e) if isinstance(e,Hold) else type(e).__name__
+        if not row["verified"]: diagnostic_hold("RESTORED_METADATA_SOURCE",id=ident)
 def inspect_outputs(root,project,lock_expected,lock_bytes):
     assets_path=root/"obj"/"project.assets.json"
     lockpath=root/"packages.lock.json"
-    a=read_json(assets_path); actual=read_json(lockpath)
+    a=read_json(assets_path)
+    independent_diagnostics(root,project,a)
+    actual=read_json(lockpath)
     R["assets_sha256"]=file_digest(assets_path);R["lock_sha256_after"]=file_digest(lockpath)
     R["lock_byte_equal"]=lockpath.read_bytes()==lock_bytes
     R["actual_lock"]=actual
@@ -1758,7 +1916,7 @@ def inspect_outputs(root,project,lock_expected,lock_bytes):
         need(meta_path.is_file() and meta_path.stat().st_size<=16384,"METADATA_SIZE")
         meta=read_json(meta_path)
         row["metadata_content_sha512"]=bounded_hash_value(meta.get("contentHash"))
-        row["metadata_source_local_feed"]=isinstance(meta.get("source"),str) and pathlib.Path(meta["source"]).resolve()==(root/"verified-feed").resolve()
+        row["metadata_source_local_feed"]=describe_location(meta.get("source"),root/"verified-feed")["canonical_equal"]
         row["raw_identity_match"]=row["raw_sha256"]==pin["sha256"] and row["raw_sha512"]==pin["sha512"]
         row["sidecar_match"]=row["raw_sidecar_sha512"]==pin["sha512"]
         row["signed_content_match"]=row["metadata_content_sha512"]==pin["signed"] and row["contentHash"]==pin["signed"]
@@ -1777,7 +1935,7 @@ def inspect_outputs(root,project,lock_expected,lock_bytes):
     need(len(R["libraries"])==14,"LIBRARY_COUNT")
     expected_edges={k.lower():{n.lower():bounds(v) for n,v in x.get("dependencies",{}).items()} for k,x in lock_expected["dependencies"]["net10.0"].items()}
     need(sum(len(x) for x in expected_edges.values())==21,"EXPECTED_EDGE_COUNT")
-    R["asset_targets"]={}; R["holds"]=[]
+    R["asset_targets"]={}
     for target,libs in a["targets"].items():
         need(set(x.lower() for x in libs)==expected,"TARGET_LIBRARY_SET")
         rows=[]
@@ -1798,26 +1956,10 @@ def inspect_outputs(root,project,lock_expected,lock_bytes):
                     R["holds"].append({"target":target,"id":ident,"reason":"UNEXPECTED_ACTIVE_"+g,"paths":list(x)})
         R["asset_targets"][target]=rows
         if sum(len(x["dependencies"]) for x in rows)!=21: R["holds"].append({"target":target,"reason":"EDGE_COUNT"})
-    need(set(pathlib.Path(x).resolve() for x in a["packageFolders"])=={(root/"packages").resolve()},"PACKAGE_FOLDERS")
-    sources=a["project"]["restore"]["sources"]
-    need(set(pathlib.Path(x).resolve() for x in sources)=={(root/"verified-feed").resolve()},"RESTORE_SOURCES")
-    need(not a["project"]["restore"].get("fallbackFolders"),"FALLBACK_FOLDERS")
-    R["generated_imports"]=[]
-    for suffix in ("props","targets"):
-        path=root/"obj"/(project.name+".nuget.g."+suffix)
-        need(path.is_file() and path.stat().st_size<=M,"GENERATED_IMPORT_FILE")
-        txt=path.read_text(encoding="utf-8-sig")
-        need("<!DOCTYPE" not in txt.upper() and "<!ENTITY" not in txt.upper(),"GENERATED_XML_DECLARATION")
-        tree=ET.fromstring(txt)
-        # Only SDK-generated properties are permitted, no package imports or tasks.
-        imports=[{k:v.replace(str(root),"<temporary>").replace(str(root).replace("\\","/"),"<temporary>") for k,v in n.attrib.items()} for n in tree.iter() if local(n.tag)=="Import"]
-        forbidden=[local(n.tag) for n in tree.iter() if local(n.tag) not in ("Project","PropertyGroup","ImportGroup","Import","RestoreSuccess","RestoreTool","ProjectAssetsFile","NuGetPackageRoot","NuGetPackageFolders","NuGetProjectStyle","NuGetToolVersion") and not local(n.tag).startswith("Pkg")]
-        R["generated_imports"].append({"file":path.name,"sha256":file_digest(path),"imports":imports,"unexpected_nodes":forbidden})
-        if imports or forbidden: R["holds"].append({"file":path.name,"reason":"UNREVIEWED_IMPORT_OR_NODE"})
     # Only inert metadata inspection; package inventory may contain analyzers even if not selected.
     # Compiler input exclusion remains a later gate.
     R["restore_complete"]=True
-    need(not R["holds"],"RESTORE_ASSET_OR_IMPORT_HOLD")
+    need(not R["holds"],"RESTORE_SOURCE_ASSET_OR_IMPORT_HOLD")
 def main():
     audit()
     need(R.get("advisory_status")=="EXACT_PIN_SNAPSHOT_REVIEW_REQUIRED","ADVISORY_GATE")
@@ -1825,7 +1967,7 @@ def main():
     need(dotnet is not None,"SDK_MISSING")
     root=None
     try:
-        with tempfile.TemporaryDirectory(prefix="lapioche-d133-",dir=os.environ["RUNNER_TEMP"]) as tmp:
+        with tempfile.TemporaryDirectory(prefix="lapioche-d134-",dir=os.environ["RUNNER_TEMP"]) as tmp:
             root=pathlib.Path(tmp);R["temporary_files_written"]=True
             env=clean_env(root)
             env.update(MSBuildEnableWorkloadResolver="false",DOTNET_CLI_HOME=str(root/"cli"))
@@ -1875,5 +2017,5 @@ if __name__=="__main__":
         R.setdefault("cleanup",True)
         R["elapsed_seconds"]=round(time.monotonic()-START,6)
         R["finished_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
-        print("LAP_D133_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D134_SIGNALR_RESTORE_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="RESTORE_ONLY_REVIEW_REQUIRED" and R["cleanup"] else 1)
