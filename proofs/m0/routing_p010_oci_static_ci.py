@@ -1,12 +1,11 @@
-"""One-use P0.10 A2 static inspection; no image process or arbitrary extraction."""
-import gzip, hashlib, html.parser, json, os, pathlib, platform, re, resource
+"""One-use P0.10 A3 static inspection; no image process or arbitrary extraction."""
+import gzip, hashlib, json, os, pathlib, platform, re, resource
 import io, shutil, ssl, subprocess, sys, tarfile, tempfile, time, urllib.request
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urlsplit
 from urllib.error import HTTPError
 
 IMAGE = "sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2"
 REG = "https://ghcr.io/v2/valhalla/valhalla/"
-CITY = "https://download.bbbike.org/osm/bbbike/Johannesburg/"
 MIB = 1024**2
 GIB = 1024**3
 DEADLINE = time.monotonic() + 720
@@ -55,7 +54,7 @@ def request(url, hosts, headers=None, method="GET", redirect=False):
     tick()
     def checked(u):
         p=urlsplit(u)
-        require(p.scheme=="https" and p.hostname in hosts and p.port in (None,443)
+        require(p.scheme=="https" and p.hostname in hosts and p.hostname in {"ghcr.io","pkg-containers.githubusercontent.com"} and p.port in (None,443)
                 and not p.username and not p.password and not p.fragment, "URL_SCOPE")
     checked(url)
     try:
@@ -289,30 +288,6 @@ def native_inventory(fs):
     return dict(elf_files=len(native),roots=len(roots),closure=len(visited),unresolved=unresolved,
                 graph_builder_present=any(p.endswith("/valhalla_build_tiles") for p in roots),
                 service_present=any(p.endswith("/valhalla_service") for p in roots))
-class Links(html.parser.HTMLParser):
-    def __init__(self): super().__init__(); self.href=[]
-    def handle_starttag(self,tag,attrs):
-        if tag=="a": self.href.extend(v for k,v in attrs if k=="href" and v)
-def road():
-    data=read_meta(CITY,{"download.bbbike.org"},"road_metadata",ROAD_MAX)
-    checksum=read_meta(CITY+"CHECKSUM.txt",{"download.bbbike.org"},"road_metadata",ROAD_MAX)
-    polygon=read_meta(CITY+"Johannesburg.poly",{"download.bbbike.org"},"road_metadata",ROAD_MAX)
-    links=Links(); links.feed(data.decode("utf-8",errors="replace"))
-    exact={urljoin(CITY,x) for x in links.href if urlsplit(x).path.rsplit("/",1)[-1]=="Johannesburg.osm.pbf"}
-    md5=re.findall(r"(?im)^([0-9a-f]{32})\s+\*?(?:\./)?Johannesburg\.osm\.pbf\s*$",checksum.decode("ascii"))
-    record=dict(listing_hash=sha(data),checksum_hash=sha(checksum),polygon_hash=sha(polygon),
-                publisher_md5=md5[0] if len(md5)==1 else None, snapshot="UNKNOWN", pbf_get=False)
-    if len(exact)==1:
-        url=exact.pop()
-        require(url==CITY+"Johannesburg.osm.pbf","PBF_URL_SCOPE")
-        with request(url,{"download.bbbike.org"},method="HEAD") as r:
-            require(r.status==200,"PBF_HEAD_STATUS")
-            length=r.headers.get("Content-Length","")
-            record.update(url=url,length=int(length) if length.isdecimal() else None,
-                          last_modified=safe_text(r.headers.get("Last-Modified",""),field="ROAD_LAST_MODIFIED"),
-                          etag=safe_text(r.headers.get("ETag",""),field="ROAD_ETAG"))
-    emit("road_metadata",**record)
-    return bool(record.get("url") and record.get("length") and record["publisher_md5"])
 def self_test():
     fs={"a":{"type":"dir"},"a/old":{"type":"file","hash":"old"},"a/keep":{"type":"file","hash":"keep"}}
     overlay(fs,{"a/new":{"type":"file","hash":"new"}},[("a/old",False)])
@@ -422,11 +397,9 @@ def main():
         ids=c.get("rootfs",{}).get("diff_ids",[])
         require(c.get("rootfs",{}).get("type")=="layers" and len(ids)==len(layers) and all(digest_ok(x) for x in ids),"DIFF_IDS")
         emit("manifest",digest=IMAGE,config=cfg["digest"],compressed_declared=total,layers=[dict(digest=d["digest"],size=d["size"],media=d["mediaType"],diff_id=ids[i]) for i,d in enumerate(layers)])
-        # Road metadata only. Failure is explicitly held, never triggers a PBF GET.
-        try: summary["road_identity_partial"]=road()
-        except (Hold,HTTPError,ValueError,OSError) as e:
-            emit("road_hold",reason=str(e) if isinstance(e,Hold) else type(e).__name__)
-            summary["road_identity_partial"]=False
+        # Historical Stage A2 road receipt remains authoritative, not refreshed.
+        summary["road_metadata_reused_from_run"]="46221289770"
+        summary["road_metadata_refreshed"]=False
         fs={}
         for i,d in enumerate(layers):
             blob=root/"layer.blob"

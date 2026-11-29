@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-10-STATIC-A3-PREPARED-20261129",
-    "parent_sha": "8e2a1ffcb9126caaad93bbc60f03484908f908ef",
+    "id": "LAP-P0-10-STATIC-A3-RECONCILED-20261129",
+    "parent_sha": "d0aaba63f69aa4d47f9ff5274b9323d7d1137b3b",
     "date": "2026-11-29",
-    "scope": "D-113 one-use corrected OCI static-only write-ahead; no regional refresh; prepared not run",
-    "state": "PREPARED"
+    "scope": "Reconcile actual corrected Stage A3 synthetic pass and MEMBER_PATH static hold; disarm and preserve all acceptance/authority boundaries",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-113 authorises one corrected static-only Stage A3; exact source and activation prepared, runtime held.",
-    "next_action": "Verify exact QA source/ref, public free lane and no matching other workflows; activate once, reconcile actual first-attempt run and disarm. Never retry unresolved or consumed activation.",
+    "scope": "D-113 consumed; exact full corrected hosted self-test 25 checks passed, image inspection advanced beyond previous TEXT_INVALID but stopped MEMBER_PATH at layer 1 ordinal 4282. Full image/rights/security/provenance and runtime remain held; previous regional metadata retained.",
+    "next_action": "D-110 read-only targeted MEMBER_PATH diagnosis: separate member name vs hardlink target and absolute vs literal backslash, retain rejection of absolute member/hardlink paths and traversal, assess POSIX literal backslash only with exact logical identity and synthetic regressions, no raw unsafe names. Review independent publisher/build evidence and whether this candidate is worth further bounded static work; no blind repeat. Obtain new specific authority before any replacement acquisition/CI, no container execution, PBF, graph or M1.",
     "read": [
+      "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
       "proofs/m0/routing_p010_oci_static_ci.py",
       "docs/engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json",
       "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
@@ -179,7 +180,7 @@
     ]
   },
   "operation": {
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "id": "LAP-P0-10-STATIC-A3-ONCE-20261129",
     "authority": "D-113 explicit owner approval; one corrected static-only job",
     "branch": "qa/p0-10-static-a3-20261129",
@@ -198,7 +199,17 @@
     "image_digest": "sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2",
     "scope": "One first-attempt standard public ubuntu-24.04 x64 job, 15 min, 4 MiB metadata, 32 layers, 1 GiB compressed, 3 GiB expanded, 8 GiB headroom, logs only; no road metadata refresh, PBF, installation, image execution, graph or M1",
     "expected_evidence": "Exact activation/source/syntax, 25 in-process synthetic checks before registry contact, manifest/config/layer hashes, static inventory or precise hold, cleanup and no-runtime flags",
-    "recovery": "Inspect actual QA ref and run history before activation; one job, no retry; reconcile terminal receipt and disarm. D-112 consumed."
+    "recovery": "Consumed and reconciled. No replay under D-113. D-110 read-only targeted diagnosis only; further acquisition/CI requires specific new owner authority.",
+    "run_id": 46222092402,
+    "job_id": 141218864617,
+    "run_attempt": 1,
+    "observed_status": "completed",
+    "conclusion": "failure",
+    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46222092402",
+    "receipt": "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
+    "review": "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
+    "disarm_sha": "7aff7c445267c55e6c164b33c93c1feaa981e9e4",
+    "result": "BLOCKED MEMBER_PATH exit 2; 25 exact hosted synthetic checks passed; manifest/config and layer 0 verified, layer 1 compressed verified by source order, ordinal 4282 static parse stopped. No regional refresh, cleanup true, no runtime. D-113 consumed."
   },
   "authority": {
     "approved": "Owner 'Begin M0 technical feasibility and design exploration at zero additional cost.' Authorises bounded M0 read-only inventory, disposable zero-cost local/sandbox tests and design exploration, evidence publication. No M1, paid consumption, deployment, accounts, mass image generation or owner-device changes. Owner 'lets do that full audit( validate, update ,clean and optimize)' authorises documentation remediation only; no candidate decision approval or new execution scope. Owner requests local-to-GitHub repository workflow and automation; authorises helper/documentation publication, not unattended pushes, paid CI, owner-machine access or product implementation. Owner requests PilotODIN P-style percentage reporting and comprehensive transparent workflows; authorises reporting convention and documentation, not new technical execution or candidate approval. Owner explicitly authorises bounded zero-cost React, TypeScript and Vite dependency acquisition and P0.05 stage 2 technical proof; review and pin dependencies first; no global installations, production implementation or paid services. Owner explicitly accepts P0-A and authorises bounded P0-B database/authentication preparation, R0, review/pin dependencies first, existing approval boundaries preserved; no specific acquisition, installation, service changes, production implementation or hosting authority. Owner explicitly authorises bounded zero-cost temporary acquisition of the seven pinned NuGet package archives for static integrity, signature, licence and native binary inspection; no package execution, restore, PostgreSQL installation, global installation or production implementation. Owner explicitly approves bounded R0 isolated NuGet restore-only dependency resolution and auditing for both candidate providers, and accepts the reviewed MIT licence terms for the four direct Microsoft packages. Preserve all other approval boundaries. Owner explicitly approves changing the administrator restriction to a recorded warning for the bounded P0-B restore-only proof; preserve all other safeguards and proceed. Owner explicitly accepts the remaining reviewed selected dependency licence terms for bounded feasibility and approves preparation and execution of the R0 isolated SQLite P0.07 proof, including locked dependency acquisition, build-asset review and security validation before execution. Preserve all other approval boundaries. Owner states local execution is not a priority compared with optimum efficient development, requires everything newly used to be free, and requests documentation update. D-106/107 approved cloud-first engineering direction with local compatibility and strict R0 additional expenditure; documentation only at this checkpoint. CI activation/dispatch, repository billing/settings changes, deployment and target-specific acceptance changes remain subject to separate applicable authority and verified no-charge conditions. Owner requests the same engineering strategy as PilotODIN and a full documentation audit/update/clean/optimise without losing key information. D-108 adopts bounded push-triggered CI methodology; verified public standard-runner logs-only R0 eligibility replaces inapplicable private-repository billing prerequisite. Documentation remediation only; no workflow activation, repository settings or new runtime/phase authority inferred. Owner explicitly approves the bounded R0 SQLite P0.07 GitHub Actions pilot, standard public Windows x64 runner, pinned dependencies, controlled push-triggered execution and logs-only evidence; autonomous preparation, execution and verification within this scope. No local elevation exception, PostgreSQL native acquisition, Identity execution, production, deployment or M1 authority. Owner replies 'next you have full approval' to exact bounded PostgreSQL 18.7-2 P0.06 standard public Windows CI acquisition, static review and conditional runtime proof plan. Authorises both reviewed stages within the stated gates, R0, no further routine approval if all pass; no unreviewed terms or expanded scope, Identity, production, deployment or M1. Owner explicitly approves PostgreSQL 18 as conditional primary database engine, patched SQLite fallback, complete bounded P0.09 Identity feasibility proof at R0 including reviewed dependency acquisition, disposable CI execution and evidence publication; preserve all other security and approval boundaries. D-109. No M1, production, deployment, PostGIS, owner-device changes or paid services. Owner explicitly accepts P0-B as engineering acceptance complete and authorises bounded R0 P0-C geospatial, routing, optimisation and simulation preparation beginning with P0.10 exact routing engine, licensed regional road data, dependencies, security, compatibility and acquisition review. D-110. Preserve existing acceptance criteria and approval boundaries; no acquisition, installation, CI activation, PBF download, production, hosting, owner-device changes or M1 inferred. Owner explicitly authorises bounded R0 P0.10 Stage A static acquisition/inspection of exact Windows x64 pyvalhalla 3.9.3, publisher provenance and BBBike Johannesburg checksum/polygon metadata, one standard public Windows x64 CI job, no installation/native execution/PBF acquisition/graph construction/production/M1. D-111. All prior security and cost limits preserved. Owner explicitly authorises the bounded R0 P0.10 Stage A2 static-only OCI inspection exactly as specified in the verified checkpoint; duplicate identical messages constitute one operation, not two. One standard public Ubuntu x64 first-attempt job only; exact digest, reviewed caps, no runtime/installation/PBF GET/graph/production/M1. All prior boundaries retained. D-112. Owner explicitly authorises one bounded R0 P0.10 Stage A3 corrected static-only OCI inspection, remaining source preparation, no redundant regional metadata, one first-attempt standard public Ubuntu x64 job, original controls and caps, no installation, container execution, PBF acquisition, graph or M1. D-113.",

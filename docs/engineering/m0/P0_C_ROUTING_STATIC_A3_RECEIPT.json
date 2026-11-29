@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "operation": "LAP-P0-10-STATIC-A3-ONCE-20261129",
+  "authority": "D-113",
+  "run_id": 46222092402,
+  "job_id": 141218864617,
+  "attempt": 1,
+  "event": "push",
+  "head": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+  "source": "7a7430b36545e3ae5648bd8562d8750ce4080f5d",
+  "source_tree": "de0999d0709ee8efb22d4324ffc45b7803ac6f20",
+  "source_pins": {
+    "proofs/m0/routing_p010_oci_static_ci.py": "3b941064b48b080ce689a084f43fb91e8cb1c3d1"
+  },
+  "activation_tree": "f5d55844fdf002ddf35dc02ebadb647fc34105b5",
+  "workflow_blob": "63c7890ada2e49206cd569fdfb3bfd056e95e016",
+  "marker_blob": "765f5d8a496fa739db43473e142cd148e83e55ec",
+  "disarm_sha": "7aff7c445267c55e6c164b33c93c1feaa981e9e4",
+  "run_status": "completed",
+  "conclusion": "failure",
+  "job_conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact activation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify one-use activation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact detached source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify immutable source and syntax",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Bounded static OCI only with mandatory synthetic gate",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Post Checkout exact detached source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Checkout exact activation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "exit_code": 2,
+  "events": [
+    {
+      "activation": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+      "checks": 25,
+      "kind": "self_test",
+      "run": "46222092402"
+    },
+    {
+      "activation": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+      "free": 94378283008,
+      "image": "20261122.23.1",
+      "kind": "environment",
+      "platform": "x86_64",
+      "private_mode": "0700",
+      "python": "3.12.3",
+      "run": "46222092402"
+    },
+    {
+      "activation": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+      "compressed_declared": 248672498,
+      "config": "sha256:4d3ef9f43e02307dec5dad9d32128c53d0ba03ba92935b541eabf53e37eeb6f9",
+      "digest": "sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2",
+      "kind": "manifest",
+      "layers": [
+        {
+          "diff_id": "sha256:21210938f5a37a9887b2d0a20428917b923a636ca6efe038c3c7d9cd9f1f9b61",
+          "digest": "sha256:26538842dfbfed820e62531e047bc6cfd3359a7e0a52f59c1a951ccc6ca787fe",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 29793223
+        },
+        {
+          "diff_id": "sha256:a02c18eb81b5dd0898ad08e9106997bd2ecb564643f85d1c2e84e964f1c2d098",
+          "digest": "sha256:2045cb8c9079c1be3f29ae77a93c2e3ebd2dcbb378b82f4ab9e960c3b0888528",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 148120694
+        },
+        {
+          "diff_id": "sha256:8922253aa8b5745cdcd003cfe9c8cee063eb47e7ff3bcfad2109109778eb2467",
+          "digest": "sha256:0fcb0c87b2cc55b8d1978d52406ead47b11a27e6695e246da0afdda1d519c57a",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 55633943
+        },
+        {
+          "diff_id": "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 32
+        },
+        {
+          "diff_id": "sha256:851e65a6d66529f98d3f7cee7faec0b66ae0a5defb7fdedb7559a92d063d56ee",
+          "digest": "sha256:cb6f0cc50acac18b1171ce584e9e511ceeab856e18d0bbd2710b15bca358b8b2",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 15101747
+        },
+        {
+          "diff_id": "sha256:39278b78169b71e36a4594e6e1738286555a60ff6e2ada7ca636c07844a5d601",
+          "digest": "sha256:1e215a2aa3db58c5d33c1a37ead4f79ed750a7f3ef849caa08d5e73dc7d11449",
+          "media": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 22859
+        }
+      ],
+      "run": "46222092402"
+    },
+    {
+      "activation": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+      "diff_id": "sha256:21210938f5a37a9887b2d0a20428917b923a636ca6efe038c3c7d9cd9f1f9b61",
+      "digest": "sha256:26538842dfbfed820e62531e047bc6cfd3359a7e0a52f59c1a951ccc6ca787fe",
+      "entries": 3442,
+      "expanded": 80715776,
+      "index": 0,
+      "kind": "layer",
+      "run": "46222092402",
+      "whiteouts": 0
+    }
+  ],
+  "terminal": {
+    "activation": "6dd7f856f7f0ccf3e5f0d1ce66c4836a61507443",
+    "advisory_clearance": false,
+    "cleanup": true,
+    "container_executed": false,
+    "error": "MEMBER_PATH",
+    "graph": false,
+    "installed": false,
+    "licence_clearance": false,
+    "manifest": "sha256:09474155aa81dbda1b6bfa7bd32917040dcdf5c7a9a9a6322915fe4703ae19c2",
+    "pbf_get": false,
+    "result": "BLOCKED",
+    "run": "46222092402",
+    "signature_verified": false,
+    "stats": {
+      "compressed": 177913917,
+      "elfs": 887,
+      "entries": 7724,
+      "expanded": 175808512,
+      "log": 2456,
+      "metadata": 5565,
+      "road_metadata": 0
+    },
+    "summary": {
+      "failure_context": {
+        "layer_index": 1,
+        "member_ordinal": 4282,
+        "phase": "static_parse"
+      },
+      "road_metadata_refreshed": false,
+      "road_metadata_reused_from_run": "46221289770"
+    }
+  },
+  "limitations": [
+    "Exact full script synthetic self-test emitted 25 checks, not actual OCI runtime proof.",
+    "Layer index 1 compressed digest verified by source order; complete diff ID and overlay not verified.",
+    "MEMBER_PATH at layer index 1 ordinal 4282; absolute member/hardlink name or backslash, exact field/value unknown. No unsafe archive classification established.",
+    "Road metadata not refreshed; prior Stage A2 evidence retained, source snapshot unknown.",
+    "No complete package/notice/native closure or rights/security/signature clearance; no runtime, PBF or graph. Public free lane expected, billing dashboard not audited."
+  ]
+}
