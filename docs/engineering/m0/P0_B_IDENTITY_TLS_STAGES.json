@@ -1,0 +1,339 @@
+[
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "workspace_verified",
+    "evidence": {
+      "workspace_gate": [
+        {
+          "candidate": "runner_temp",
+          "accepted": false,
+          "cleanup": true,
+          "parent_acl": {
+            "owner_allowed": true,
+            "rule_count": 7,
+            "unexpected_allow_count": 3,
+            "dacl_present": true,
+            "protected": false
+          },
+          "error": "Inherited ACL not job-private"
+        },
+        {
+          "candidate": "runner_user_temp",
+          "accepted": true,
+          "cleanup": true,
+          "parent_acl": {
+            "owner_allowed": true,
+            "rule_count": 3,
+            "unexpected_allow_count": 0,
+            "dacl_present": true,
+            "protected": false
+          },
+          "root_acl": {
+            "owner_allowed": true,
+            "rule_count": 3,
+            "unexpected_allow_count": 0,
+            "dacl_present": true,
+            "protected": false
+          },
+          "reduced_access": {
+            "administrator_group_enabled": false,
+            "power_users_group_enabled": false,
+            "read": true,
+            "root_write": true,
+            "nested_write": true
+          }
+        }
+      ],
+      "acl_changes": 0
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "native_inputs_verified",
+    "evidence": {
+      "archive": {
+        "bytes": 389514869,
+        "sha256": "74f3740a2e7844118857f297c2067d226f8f2b0652de96022ce54bb27cd60a79",
+        "content_length": 389514869
+      },
+      "signatures": 158,
+      "notices": 7
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "version_verified",
+    "evidence": {
+      "contracts": 13,
+      "launches": [
+        {
+          "exe": "initdb.exe",
+          "sha256": "d0abd0f9f1f65e1dde6e96b57d007f5cdd98583bc0956a9c755a6fadb9f5e4e7",
+          "exit_code": 0,
+          "ntstatus": "0x0",
+          "version_matches": true,
+          "version_line": "initdb (PostgreSQL) 18.7",
+          "stdout_bytes": 26,
+          "stderr_bytes": 0,
+          "output_sha256": "28ad26696fcb3345030743dbaacd442e3b37ac056aa10d15340769fca85fff8e",
+          "elapsed_seconds": 0.134
+        },
+        {
+          "exe": "postgres.exe",
+          "sha256": "4ed305570945b76a9d386dc0d7006441717953a1a052737a2b6a3e667dec5d58",
+          "exit_code": 0,
+          "ntstatus": "0x0",
+          "version_matches": true,
+          "version_line": "postgres (PostgreSQL) 18.7",
+          "stdout_bytes": 28,
+          "stderr_bytes": 0,
+          "output_sha256": "9f2edf15ed97d2288b8aaa5ac9763fa6bd20bcfff311199f40e7f696d48e290e",
+          "elapsed_seconds": 0.065
+        }
+      ]
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "locked_build_verified",
+    "evidence": {
+      "packages": 7,
+      "commands": [
+        {
+          "name": "sdk_version",
+          "exit_code": 0,
+          "elapsed_seconds": 0.503,
+          "output_sha256": "a391a16c2e43840573b47a7c336fc376a5f58e13cfafb1930a338034912d6dc7",
+          "nuget_codes": []
+        },
+        {
+          "name": "locked_restore",
+          "exit_code": 0,
+          "elapsed_seconds": 5.534,
+          "output_sha256": "56f36a9002877d658d10fbbb8e6eebfcc4b9f806c99a1b33e4715d9ed7cca2d3",
+          "nuget_codes": []
+        },
+        {
+          "name": "build",
+          "exit_code": 0,
+          "elapsed_seconds": 7.085,
+          "output_sha256": "c8015d5d5a1e931661d376fe10cb18889da914e621a9f0b367dc6ae490b88e4b",
+          "nuget_codes": [
+            "NU1605"
+          ]
+        }
+      ],
+      "build_complete": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "initdb_begin",
+    "evidence": {
+      "started": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "initdb_end",
+    "evidence": {
+      "name": "initdb",
+      "stdin_mode": "devnull",
+      "exit_code": 0,
+      "elapsed_seconds": 3.863,
+      "timeout": false,
+      "stdout_bytes": 1128,
+      "stderr_bytes": 0,
+      "output_sha256": "d9cae42bf51f75fdd989e802d12233737bde93f612835d89c552a1164cf72dea",
+      "diagnostic_classes": [
+        "bootstrap",
+        "directory"
+      ]
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_start_begin",
+    "evidence": {
+      "started": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_start_end",
+    "evidence": {
+      "name": "server_start",
+      "stdin_mode": "devnull",
+      "exit_code": 0,
+      "elapsed_seconds": 1.649,
+      "timeout": false,
+      "stdout_bytes": 54,
+      "stderr_bytes": 0,
+      "output_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818",
+      "diagnostic_classes": []
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_identity_begin",
+    "evidence": {
+      "started": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_identity_end",
+    "evidence": {
+      "name": "server_identity",
+      "stdin_mode": "private_file",
+      "exit_code": 0,
+      "elapsed_seconds": 1.89,
+      "timeout": false,
+      "stdout_bytes": 180,
+      "stderr_bytes": 0,
+      "output_sha256": "046cafb9ec03439c3b7421a330970a680508542ba72d37332d3301a302ee93b5",
+      "diagnostic_classes": [
+        "bootstrap"
+      ]
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "owned_server_verified",
+    "evidence": {
+      "version_num": 180007,
+      "loopback": true,
+      "scram": true,
+      "durability": true,
+      "data_directory_verified": true,
+      "loaded_server_sha256": "4ed305570945b76a9d386dc0d7006441717953a1a052737a2b6a3e667dec5d58",
+      "server_working_set_bytes": 17805312
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "fixture_databases_begin",
+    "evidence": {
+      "started": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "fixture_databases_end",
+    "evidence": {
+      "name": "fixture_databases",
+      "stdin_mode": "private_file",
+      "exit_code": 0,
+      "elapsed_seconds": 3.422,
+      "timeout": false,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostic_classes": []
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "runtime_cases",
+    "evidence": {
+      "status": "PASS",
+      "cases": [
+        {
+          "id": "I01",
+          "status": "PASS"
+        },
+        {
+          "id": "I02",
+          "status": "PASS"
+        },
+        {
+          "id": "I03",
+          "status": "PASS"
+        },
+        {
+          "id": "I04",
+          "status": "PASS"
+        },
+        {
+          "id": "I06",
+          "status": "PASS"
+        },
+        {
+          "id": "I07",
+          "status": "PASS"
+        },
+        {
+          "id": "I08",
+          "status": "PASS"
+        },
+        {
+          "id": "I09",
+          "status": "PASS"
+        },
+        {
+          "id": "I05",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_log_summary",
+    "evidence": {
+      "present": true,
+      "bytes": 402,
+      "tail_sha256": "8c3d778a8047303c099c88152ad8ac30c593d61b07031b5c8b188e08d592fb10",
+      "classes": [
+        "ready to accept connections"
+      ]
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_stop_begin",
+    "evidence": {
+      "started": true
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_stop_end",
+    "evidence": {
+      "name": "server_stop",
+      "stdin_mode": "devnull",
+      "exit_code": 0,
+      "elapsed_seconds": 4.182,
+      "timeout": false,
+      "stdout_bytes": 59,
+      "stderr_bytes": 0,
+      "output_sha256": "3a6747065de8c2dbc66a6baa73d5ab09c2c03eb8851704f973ac4b886e6805f2",
+      "diagnostic_classes": []
+    }
+  },
+  {
+    "run_id": "46217799934",
+    "activation_sha": "1ca9776561dd16353e3bba1ad391d612886a434c",
+    "stage": "server_stop_verified",
+    "evidence": {
+      "verified": true
+    }
+  }
+]

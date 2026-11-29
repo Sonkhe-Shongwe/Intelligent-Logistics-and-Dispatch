@@ -6,7 +6,7 @@
 
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
-| P0 | M0 feasibility/design | 8/20 (40%) | ACTIVE, M0 authorised |
+| P0 | M0 feasibility/design | 9/20 (45%) | ACTIVE, M0 authorised |
 | P1 | M1 application foundation | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
@@ -30,7 +30,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.06 | Actual candidate PostgreSQL scoped constraints, transactions, concurrent stock/interval, idempotency and isolated restore | PASS | [Exact hosted Windows x64 receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json), run 46216078499: DB01–09 9/9, 15 additional races, verified server identity, stop and cleanup | 5 |
 | P0.07 | Actual patched SQLite candidate through intended provider, same constraint/race/restore fixture | PASS | [Hosted actual EF/SQLite proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md): DB01–09 9/9, SQLite 3.54.1 native hash verified, 15 additional races; [receipt](engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json) | 5 |
 | P0.08 | Comparable target provider measurements and decision-ready one-engine comparison, limitations and fallback | PASS | [Comparative evidence](engineering/m0/P0_B_PROVIDER_COMPARISON.md): same fixture, hosted Windows x64 image and managed framework; limits and conditional recommendation; not provider selection or physical load proof | 5 |
-| P0.09 | Actual simple local login/logout, role/workspace denial, CSRF/throttle/session checks | NOT_RUN | G17-02; AUTH-01–05 applicable | 0 |
+| P0.09 | Actual simple local login/logout, role/workspace denial, CSRF/throttle/session checks | PASS | [Actual hosted Windows x64 PostgreSQL Identity HTTPS proof](engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json), I01–09 9/9, run 46217799934; verified stop/cleanup | 5 |
 | P0.10 | Licensed regional road graph, truck profile and directed matrix/route parity proof; national feasibility disposition | NOT_RUN | G17-05; no graph acquisition yet | 0 |
 | P0.11 | Actual map rendering, linked list/filter/selection and unavailable/stale state, local assets and attribution | NOT_RUN | G17-06, G18-04 applicable | 0 |
 | P0.12 | Native OR-Tools candidate tiny oracle and small 25/12 baseline comparison; independent validator zero hard violations | NOT_RUN | G17-07; same demand/service and explicit unserved | 0 |
@@ -42,7 +42,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.18 | R0 hosted feasibility disposition: current free terms/quotas and measured bounded profile if authorised, or explicitly approved local-only defer with evidence of constraint | OPEN | G17-10/11, G18-03; Neon allowance unresolved; no host provisioned | 0 |
 | P0.19 | Local proof launch/restart/offline after prerequisites prepared; recovery and no external mandatory identity; PWA scope/degraded behaviour documented | NOT_RUN | G17-01, G18-01 applicable proof; hosted PWA not implied | 0 |
 | P0.20 | Final decision-ready proof packet: exact receipts, outstanding risks, selected candidate recommendation, scope/role/design/asset and M1 acceptance plan | OPEN | Requires preceding evidence; owner signoff remains separate | 0 |
-| **Total** | **8/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **40/100** |
+| **Total** | **9/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **45/100** |
 
 ## P0 package progress
 
@@ -51,16 +51,16 @@ These are projections of the same acceptance rows, not additional credits or sou
 | Package | Scope | Historical ID | Checks | Earned | Status | Next dependency |
 | --- | --- | --- | --- | --- | --- | --- |
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
-| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 3/4 | ACTIVE | P0.06/07 passed on actual hosted Windows x64; [P0.08 comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md) complete; D-109 approved conditional PostgreSQL; bounded P0.09 Identity proof authorised, actual tests pending |
+| P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 4/4 | ACCEPTANCE COMPLETE | [P0.09 actual proof](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md); owner package review pending |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 0/5 | NOT_STARTED | No actual target native tests |
 | P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | Two static visual directions; no rendered review or sample |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
 
-Historical M0 work-package inventory: 2/9 complete (M0.1 and M0.2), M0.3 and M0.6 partial, remaining not complete. This is a work-package count (22.2%), not acceptance (40%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
+Historical M0 work-package inventory: 2/9 complete (M0.1 and M0.2), M0.3 and M0.6 partial, remaining not complete. This is a work-package count (22.2%), not acceptance (45%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
 
 ## Current work
 
-P0-A owner accepted 5/5. P0-B active: [combined dependency reconciliation](engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md) and [SQLite proof](engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md) preserve earlier evidence. PostgreSQL P0.06 run 46216078499/job 141200406450/attempt 1 completed successfully; [receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json) and [18 stage events](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json) record DB01–09 9/9, 15 additional race pairs, verified stop/cleanup, 92.593 s total. Consumed QA activation disarmed at 4b20b623764f078e050bda6c6d567e6cd1ef2281. P0.08 [comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md) completed under equivalent hosted target provider/RID scope; conditional PostgreSQL recommendation with SQLite fallback, subsequently approved by owner under D-109. P0.06 and P0.08 each earn five points; P0 40%, P0-B 75%. P0.09 Identity actual proof now authorised under D-109; preparation, security review and actual execution evidence pending. No replay, owner-device changes, production implementation, hosting or M1. R0 additional expenditure expected, not billing audit. [Live task](../CONTINUATION_STATE.json) governs next action.
+P0-A owner accepted 5/5. P0-B engineering acceptance complete 4/4, owner package review pending. [P0.06/07/08 comparative proof](engineering/m0/P0_B_PROVIDER_COMPARISON.md) and [P0.09 Identity reconciliation](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md) preserve original failures and actual provider evidence. D-109 approved conditional PostgreSQL with patched SQLite fallback. Corrected Identity run 46217799934/job 141205713355/attempt 1 passed all I01–09 on actual Windows x64 PostgreSQL-backed HTTPS, [receipt](engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json), [18 stage records](engineering/m0/P0_B_IDENTITY_TLS_STAGES.json), shutdown/cleanup verified, disarmed 8745255417ff34a1c7e63400a6bd569cb37473f3. P0.09 earns five points, P0 45%, P0-B 100%. [P0-C proposed proof plan](engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md) prepared for owner review; no new acquisition or execution. Historical M0 work-package count retained pending package signoff; no production source, full gate credit, hosting or M1. R0 additional expenditure expected, not billing audit. [Live state](../CONTINUATION_STATE.json) governs next action.
 
 ## Required reporting at every substantive checkpoint
 
