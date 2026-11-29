@@ -1,0 +1,28 @@
+{
+  "operation": "LAP-P0-06-PG-RUNTIME-FILEIO-ONCE-20261129",
+  "authority": "Existing owner full bounded P0.06 approval; file-backed native subprocess and incremental evidence correction only.",
+  "source_sha": "405bcb4d033d8352742803fb386c3e8c96ed6891",
+  "source_tree": "62d820c03a1977af65704180161f73d83d85bb97",
+  "pins": {
+    "proofs/m0/postgresql_p06_ci_harness.cs": "23d36888d74c9f0f364f8392cc30ff78915ab643",
+    "proofs/m0/postgresql_runtime_ci_build.py": "c3057b09a12f0d81c67478b22224d7153f7d0f1d",
+    "proofs/m0/postgresql_runtime_ci.py": "888f716d4744d5edb7b92a00a54f9cbaa4f6577c",
+    "proofs/m0/postgresql_owned_workspace.py": "9a7064e00f559f772d7a265f88fce5f38e2e0c10",
+    "proofs/m0/postgresql_native_static_ci.py": "3d14a261eec79e39b17d6bfae6acc50b55a35e1b",
+    "proofs/m0/postgresql_version_probe_ci.py": "4378c3d31a2b2d407d92cacda508a3201b352489",
+    "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json": "f1b28ed4eeed68c09d68179be0f3e158c7c1ac79",
+    "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json": "0f7d4d3091b8903214f7894b592b8a506574a919",
+    "docs/engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json": "28d4fe480ae71b78d1d1da0a1fe3fd63ee451cf4",
+    "docs/engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json": "884f782da64eb4dfac7ff96f4d4e56ee22634cf8",
+    "docs/engineering/m0/P0_B_POSTGRESQL_TEMP_ACCESS_RECEIPT.json": "8dbb8058556de75e638f3107c639c11bb59677a7",
+    "proofs/m0/database_restore_probe.py": "1e8aa1d75caf7d7f1af7b078a4527ec1adacbf3e",
+    "proofs/m0/database_archive_probe.py": "4b2b8caffe3f5d2ac6c06f5d18dde007e3800c2c",
+    "proofs/m0/database_candidate_pins.json": "28ce057057845257e3c6a8ee2114ab1786e3c0b5",
+    "proofs/m0/database_fixture.json": "0ef491236fef19b7b110284ff7edccf22821900b",
+    "proofs/m0/postgresql_restore_observed_lock.json": "0a1c379435206c6c6ebccaa6786b7fe44134af71",
+    "proofs/m0/sqlite_runtime_stage_a.py": "e531f369864d2d94c9305a9a0555ed70e621a791",
+    "proofs/m0/database_sqlite_recovery_probe.py": "e7d4225780c9a003d13456c6d28647ca8db286c8",
+    "proofs/m0/sqlite_restore_observed_lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+  },
+  "scope": "Exact prior native and managed inputs, verified inherited workspace, bounded file-backed native commands and incremental receipts, verified owned server identity and stop. Standard public Windows x64, 15 min, logs only, no installs, permission changes or privilege bypass."
+}
