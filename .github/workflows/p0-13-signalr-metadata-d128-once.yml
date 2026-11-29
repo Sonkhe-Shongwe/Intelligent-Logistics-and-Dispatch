@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   signalr-metadata-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-signalr-metadata-d128-20261129' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '46e7a17d1794039fb224b49ae57ac350d47c6ae2' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
