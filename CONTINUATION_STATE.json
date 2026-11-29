@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-HARDWARE-DOTNET-RUNTIME-RESEARCH-20261129",
-    "parent_sha": "e6cd6d616b207d741e4984b7bc22484abb902e3e",
+    "id": "LAP-HARDWARE-ALGORITHM-MEMORY-RESEARCH-20261129",
+    "parent_sha": "c2a74bf61717a9544bb3fb4de0dae787a5e6f3dd",
     "date": "2026-11-29",
-    "scope": "Read-only .NET runtime and publishing research, conservative workstation/server GC comparison and matched proof design; no binding change",
+    "scope": "Read-only matrix, solver memory, bounded cache and geometry/event representation research; analytical byte estimates only, no binding change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Hardware-aware research in progress under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held. Topic 2 database resource review complete; patched SQLite proposed as local-first candidate subject to owner decision and future proof, D-109 conditional PostgreSQL primary unchanged. Topic 3 execution architecture reviewed; native Windows preferred for local runtime, WSL targeted support/conditional router fallback, Docker not mandatory; no new measured joint workload or distribution clearance. Topic 4 map renderer research reviewed; tuned 2D MapLibre preferred first candidate, Leaflet Canvas/OpenLayers fallback conditional; no actual WebGL, asset rights or physical memory proof. Topic 5 .NET runtime and deployment reviewed; untrimmed Release JIT baseline, compare workstation against observed default server/DATAS, no arbitrary heap cap or AOT conversion; no runtime measurement.",
-    "next_action": "On owner continuation proceed with supplementary hardware-aware research topic 6: memory-efficient algorithms and data structures, using original dispatch/solver/route/simulation specifications and exact proof gates; compare matrix dimensions and representation, cache version/eviction, native solver memory/concurrency, geometry lifecycle and bounded event state. No acquisition/install/build/CI or binding change. Preserve D-109, P0.10 hold, original proof order and physical P0.14/P0.19.",
+    "scope": "P0.10 execution BLOCKED after B1; exact offline inspector 60-check PASS, D-113 consumed; WSL2 local diagnostics and Itinero alternatives recorded. Hardware-aware research in progress under D-110, no binding sequence/provider/methodology change; original security, rights, signed-input and R0 resource gates remain held. Topic 2 database resource review complete; patched SQLite proposed as local-first candidate subject to owner decision and future proof, D-109 conditional PostgreSQL primary unchanged. Topic 3 execution architecture reviewed; native Windows preferred for local runtime, WSL targeted support/conditional router fallback, Docker not mandatory; no new measured joint workload or distribution clearance. Topic 4 map renderer research reviewed; tuned 2D MapLibre preferred first candidate, Leaflet Canvas/OpenLayers fallback conditional; no actual WebGL, asset rights or physical memory proof. Topic 5 .NET runtime and deployment reviewed; untrimmed Release JIT baseline, compare workstation against observed default server/DATAS, no arbitrary heap cap or AOT conversion; no runtime measurement. Topic 6 algorithm memory reviewed; compact directed matrix/status, bounded versioned cache, native callback-copy inspection, selected-leg geometry and durable bounded event state recommended; no actual profiling or execution.",
+    "next_action": "On owner continuation proceed with supplementary hardware-aware research topic 7: discrete-event simulation, using B07, B13, B11 and G17-04/08 and C4; compare deterministic scheduler versus framework, event queue/checkpoint/replay, telemetry backpressure, virtual-time speed and recovery, bounded memory and correctness. No acquisition/install/build/CI or binding change. Preserve D-109, P0.10 hold, original proof order and physical P0.14/P0.19.",
     "read": [
       "docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md",
       "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",
@@ -166,7 +166,12 @@
       "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
       "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
       "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
-      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md"
+      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
+      "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
+      "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
+      "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
+      "docs/research/13_OPERATIONAL_BUSINESS_RULES.md"
     ],
     "after": [
       "Continue remaining hardware-aware topics within owner-directed research; preserve P0.10 execution hold and no repeated unchanged probes.",

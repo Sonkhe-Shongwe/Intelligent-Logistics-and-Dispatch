@@ -507,6 +507,17 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-491 | [Runtime metrics](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/built-in-metrics-runtime) | 2026-11-29 | Opened; managed metrics reference, separate OS/native measurement required. |
 | S-492 | [EF advanced performance and single-file packaging](https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics) | 2026-11-29 | Opened; context pooling/connection distinction; [single-file publishing](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview) also opened, native/external assets and runtime proof remain. |
 
+| S-493 | [Valhalla matrix API](https://valhalla.github.io/valhalla/api/matrix/) | 2026-11-29 | Opened canonical page; rectangular/compact output, no_shape and time-dependent constraints; old API-reference redirected, no pinned runtime proof. |
+| S-494 | [OR-Tools routing options](https://developers.google.com/optimization/routing/routing_options) | 2026-11-29 | Opened search limits/status; time limit not a memory cap. |
+| S-495 | [OR-Tools stable routing.cc](https://github.com/google/or-tools/blob/stable/ortools/constraint_solver/routing.cc) | 2026-11-29 | Opened lines 3182 and 3337–3409; matrix capture and conditional native callback cache; mutable branch not exact NuGet binding. |
+| S-496 | [OR-Tools dimensions](https://developers.google.com/optimization/routing/dimensions) | 2026-11-29 | Opened cumulative/transit variables, constraints; no native proof. |
+| S-497 | [ASP.NET Core memory cache](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/memory?view=aspnetcore-10.0) | 2026-11-29 | Opened application-defined size units and explicit limits; no automatic pressure cap. |
+| S-498 | [.NET large object heap](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/large-object-heap) | 2026-11-29 | Opened Windows LOH threshold and allocation/fragmentation implications; no app measurement. |
+| S-499 | [.NET memory-mapped files](https://learn.microsoft.com/en-us/dotnet/standard/io/memory-mapped-files) | 2026-11-29 | Opened partial views and OS paging; no measured benefit. |
+| S-500 | [Valhalla shape decoding](https://valhalla.github.io/valhalla/api/decoding/) | 2026-11-29 | Opened polyline6 precision; Google [encoding reference](https://developers.google.com/maps/documentation/utilities/polylinealgorithm) also opened, polyline5 difference; no code copied. |
+| S-501 | [MapLibre GeoJSONSource](https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/) | 2026-11-29 | Reopened unique IDs and best-effort updateData; exact package unpinned. |
+| S-502 | [.NET Channels and PriorityQueue](https://learn.microsoft.com/en-us/dotnet/core/extensions/channels) | 2026-11-29 | Opened bounded channel Wait/drop modes; [PriorityQueue .NET 10](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.priorityqueue-2?view=net-10.0) text with access banner, unversioned URL cache miss, indexed equal-priority FIFO caveat; no runtime. |
+
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 
 Batch 02 evidence and limitations: [competitor report](research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md). No software or external assets acquired; verify exact versions and licence compatibility before use.
