@@ -426,7 +426,13 @@ def main():
                 acquire_layer(d,headers,blob)
                 stage="layer_parse"
                 info=parse_layer(blob,d["mediaType"],ids[i],root,fs)
+                stage="layer_receipt"
                 emit("layer",index=i,digest=d["digest"],diff_id=ids[i],**info)
+            except Exception:
+                # Preserve numeric failure context for every layer hold, including non-text failures.
+                summary["failure_context"]=dict(layer_index=i,phase=stage,
+                    member_ordinal=stats["entries"]-layer_start_entries)
+                raise
             finally: blob.unlink(missing_ok=True)
         active_layer=None; layer_start_entries=None; stage="package_inventory"
         count,notices=package_inventory(fs)

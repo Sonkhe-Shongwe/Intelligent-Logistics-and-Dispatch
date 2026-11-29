@@ -1,6 +1,5 @@
 """Pure, offline text policy for the P0.10 OCI inspector; no external I/O."""
 import hashlib
-import unicodedata
 
 
 class Hold(Exception):
@@ -35,8 +34,8 @@ def safe_text(s, limit=300, *, field="generic", unicode_path=False):
     if unicode_path:
         # Preserve exact Linux names, without case-folding or normalisation.
         # Reject controls, format/bidi characters, surrogates, private-use,
-        # unassigned codepoints and Unicode line/paragraph separators.
-        if any(unicodedata.category(c).startswith("C") or unicodedata.category(c) in ("Zl", "Zp") for c in s):
+        # unassigned codepoints and non-printing Unicode separators.
+        if any(not c.isprintable() for c in s):
             reject("UNSAFE_CODEPOINT")
     elif any(not 32 <= ord(c) < 127 for c in s):
         reject("ASCII_REQUIRED")
@@ -87,7 +86,7 @@ def self_test_text():
     blocked(lambda: path_name("a\\x"), "MEMBER_PATH")
     blocked(lambda: link_parts(""), "LINK_PATH")
     blocked(lambda: link_parts("a\\x"), "LINK_PATH")
-    for c in ("\x00", "\x1b", "\x7f", "\u0085", "\u202e", "\u2028", "\u2029", "\ue000"):
+    for c in ("\x00", "\x1b", "\x7f", "\u0085", "\u00a0", "\u202e", "\u2028", "\u2029", "\ue000"):
         blocked(lambda c=c: path_name("a"+c), "TEXT_INVALID", "archive_member", "UNSAFE_CODEPOINT")
     blocked(lambda: path_name("bad\udcff"), "TEXT_INVALID", "archive_member", "INVALID_UTF8")
     blocked(lambda: path_name("x"*1025), "TEXT_INVALID", "archive_member", "LENGTH")
