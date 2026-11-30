@@ -145,3 +145,6 @@ D-147 [first advisory hold](engineering/m0/P0_D147_A1_ADVISORY_HEADER_HOLD_RECEI
 
 
 D-146 [publisher C2 receipt](engineering/m0/P0_D146_A0_C2_PUBLISHER_RECEIPT.json): exact candidate20261130.pmtiles v4.15.2, declared size139949517460 and BLAKE3 metadata, 1 GET, no archive bytes. Disarmed 5551a1ff453cc56de0dee44d0bc800d00afa8c37. [A2a proposal](engineering/m0/P0_11_A2_STATIC_AND_RANGE_READINESS_PROPOSAL.md) pending approval; no regional extraction or map runtime. P0.11 NOT_RUN; P0 55%.
+
+
+D-148 C3 [receipt](engineering/m0/P0_D148_A2A_C3_BUNDLED_JS_HOLD_RECEIPT.json): nine of28 archives statically inspected, header retained, style-spec bundled JS/notice review HOLD, disarmed f7023ffe42aa369390c6fed687fbd229a821b93b. [Consolidated inspection proposal D-149](engineering/m0/P0_11_A2A_CONSOLIDATED_INSPECTION_PROPOSAL.md) pending explicit revised stop-policy approval. No new run; P0.11 NOT_RUN; P0 55%.
