@@ -440,3 +440,8 @@ D-147 A1 C2 activation published and verified 4f5c53a80e2cf03d7876b10173c63d6745
 ## 67. D-147 A1 C2 reconciled; status review requested
 
 [Actual C2 receipt](P0_D147_A1_C2_ADVISORY_RECEIPT.json), run46513271243 job142181980030 attempt1 success, 212 pins, 18 range tests, frozen graph 28 nodes/36 edges, same digest and payload, zero GET replay, one POST HTTP200 blank content-type, 2-byte chunked strict JSON empty object; no returned matches, not blanket security clearance. 0.928811s controller, no archive/npm/artifacts. Disarmed 6005c218dcf7ecc879026ea202de8bd1a05e0e7c. Candidate graph metadata proof complete, no npm lock or archive integrity, no regional data identity, native holds retained. P0 55%. Owner requests status before further work; no new execution or approval inferred.
+
+
+## 68. A1 targeted independent review and D-146 A0 C2 publisher metadata correction
+
+[Readiness review](P0_11_A1_SECURITY_AND_PUBLISHER_PROVENANCE_REVIEW.md). Official publisher Builds.tsx exact source directly establishes JSON endpoint previously excluded as unverified; direct browser fetch unavailable. A0 correction one exact GET, no registry replay, strict 2MiB/20s, no archive/assets. Targeted MapLibre/minimist advisories outside candidate versions, licence declarations permissive, 42,889,156 declared unpacked bytes across27 of28 nodes, full notice/security/lock closure pending. Source a961c3719d780a96c636da0521dc3bf4bff33b94, activation b9cb4c3fde4d28dcd0d92170f5fbde531d04b81d PREPARED. D-146/D-143 existing authority only, A2/A3 held, P0 55%.
