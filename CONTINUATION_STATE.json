@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P012-B0-C2-D144-NATIVE-SECURITY-HOLD-20261130",
-    "parent_sha": "11715fe254f37cb096579f989c084703f51e60c3",
+    "id": "LAP-P012-NATIVE-ALTERNATIVES-MANAGED-PROPOSAL-20261130",
+    "parent_sha": "3736ef4dc6593b6a08625ffb119166c0d3991097",
     "date": "2026-11-30",
-    "scope": "B0 C2 terminal success reconciled, exact NuGet metadata accepted; native zlib source security applicability hold before B1",
+    "scope": "Read-only upstream alternative review; native security hold retained, bounded managed reference proof proposed",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.12 D-144 B0 exact metadata complete; B1 acquisition held on affirmative native source security risk, read-only candidate/patch evidence review.",
-    "next_action": "Read docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md and exact pinned upstream native sources. Assess patched stable OR-Tools candidate and exact distribution SBOM/build/patch evidence, including zlib CVE-2026-27171 and subsequent security fixes, all other actual native dependencies. No archive acquisition/build/CI until B0 security readiness resolved or separate bounded static-only diagnostic authority agreed; no new identities/prerelease/source build without review. Preserve D-144/D-143, R0 and original T1/S25. No unchanged B0 replay.",
+    "scope": "P0.12 native D-144 B1/B2 remain held; read-only upstream alternative review complete and separate managed reference proof proposed, not approved.",
+    "next_action": "Owner decision on exact managed reference proof in docs/engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md. If approved, record D-145 and prepare/run bounded .NET10 BCL-only fixture/oracle/baseline/independent validator with D-143 corrections, no external packages/native OR-Tools/production and no P0.12 points. D-144 native B1/B2 stay held pending reviewed patched stable distribution, exact composition/rights/security. No RC adoption or native rebuild.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -173,7 +173,8 @@
       "docs/engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md",
       "docs/engineering/m0/P0_D144_B0_METADATA_RECEIPT.json",
       "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
-      "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md"
+      "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
+      "docs/engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -203,7 +204,8 @@
       "P0.12 read-only preparation at 7ad251a99b7e444d25a80a79af9d89f111e92183: v9.15 known C# SetAllowedVehiclesForIndex issue #4982, proposed VehicleVar domain removal and profile-specific reified forbidden arc constraints, actual binding unproven; direct NuGet registration metadata inaccessible, exact hashes/lock/managed Protobuf and native composition unresolved. Staged B0/B1/B2 proposed under R0, original T1/S25 and independent validation retained; no execution or points.",
       "D-144 explicit owner approval of entire conditional B0–B2. B0 source 6846cddd82c22bbb1eed18c7c4178cdc57dcb024, tree 809e243e43a2f54764fff0e7152bb4b7a74e962c, 199 pins (198 unchanged main, one new standalone stdlib controller). Exact candidate OR-Tools six 9.15.6755 identities and managed Protobuf 3.36.2 (Gallery observed 30 November, not final dependency selection); exact NuGet registration/catalog/hash and advisory metadata, bounded/no redirects, no archive/restore/build. Direct registration web access unavailable. Native and managed applicability/graph closure separate review after receipt.",
       "B0 run46497251456 job142125332944 terminal failure, 199 pins/AST pass, seven exact registry records and SHA512 metadata, package sizes total 115347853, net8.0 groups show six OR-Tools dependencies and no further edges under selected compatible groups, provisional only. 23 requests, seven optional sidecars404, advisory index200, no advisory page due to REQUEST_CAP_OR_SCOPE. No archives/build/restore/native execution. Disarmed c19961939f880e2e6ee2508506b59291201e7f86. Official index shows /v3-vulnerabilities/ dated base/update paths; prior authored /v3/vulnerabilities/ pattern mismatched. C2 narrow same-host dated base/update allowlist, logged advertised URLs and documented empty array support; 199 pins, controller only changed. No B1 approval inferred.",
-      "B0 C2 run46497968122 job142127877436 success, 199 pins, 25 metadata GET, 1078598 decoded bytes, 7 exact catalog hashes unchanged, 115347853 declared archive bytes, both advisory pages fetched; one old Protobuf range excludes candidate. Disarmed 27da8cfc8837aacf51b5ed69fc11655ce1bf2486. Independent source review: v9.15 ZLIB1.3.1 fetch and CMake-only patch, native packaging conditional includes ZLIB, CVE-2026-27171 affected source range; exact shipped binary not verified. Native security readiness HOLD, B1/B2 not issued, no new points."
+      "B0 C2 run46497968122 job142127877436 success, 199 pins, 25 metadata GET, 1078598 decoded bytes, 7 exact catalog hashes unchanged, 115347853 declared archive bytes, both advisory pages fetched; one old Protobuf range excludes candidate. Disarmed 27da8cfc8837aacf51b5ed69fc11655ce1bf2486. Independent source review: v9.15 ZLIB1.3.1 fetch and CMake-only patch, native packaging conditional includes ZLIB, CVE-2026-27171 affected source range; exact shipped binary not verified. Native security readiness HOLD, B1/B2 not issued, no new points.",
+      "30 November: verified publisher latest stable v9.15, RC v10.0-rc.1 published23Nov, NuGet10.0.0-rc.1 published25Nov. RC notes zlib1.3.2, wrapper #4982 fix and breaking C# Routing namespace. zlib v1.4 release notes dated4Nov, API published5Nov, further security fixes incl CVE-2026-85091 affecting1.3.2 and inflateGetDictionary issue. RC not cleared, no actual binary inclusion/reachability evidence. Read-only alternative comparison recommends isolated BCL managed reference proof to reuse original T1/S25 baseline/oracle/validator, no P0.12 points or new execution before explicit owner authority. D-144 native gate retained."
     ]
   },
   "operation": {

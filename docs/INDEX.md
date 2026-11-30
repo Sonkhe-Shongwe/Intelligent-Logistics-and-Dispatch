@@ -184,3 +184,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.12 Batch B readiness proposal](engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md): staged metadata, static acquisition and native proof proposal; not approved.
 
 - [P0.12 B0 metadata review and native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md): successful metadata, native source risk and conditional acquisition gate.
+
+- [P0.12 native alternatives and managed reference proof proposal](engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md): updated upstream evidence, separate bounded managed proof decision; not approved.
