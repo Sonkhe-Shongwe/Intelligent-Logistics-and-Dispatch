@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   a2-zoom-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-15-a2-zoom-c2-d143-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '647c82645cdecaa5513dc1ccd94634fa9164cb84' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
