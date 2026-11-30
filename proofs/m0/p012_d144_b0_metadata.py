@@ -1,7 +1,7 @@
 """D-144 B0: exact NuGet metadata only; no nupkg bodies, restore, install or native execution."""
 import os,sys,json,time,hashlib,base64,urllib.request,urllib.parse,urllib.error,gzip,io,re
-OP="LAP-P012-B0-METADATA-D144-20261130"
-BRANCH="refs/heads/qa/p0-12-b0-metadata-d144-20261130"
+OP="LAP-P012-B0-METADATA-C2-D144-20261130"
+BRANCH="refs/heads/qa/p0-12-b0-metadata-c2-d144-20261130"
 START=time.monotonic()
 LIMIT=16*1024*1024
 TOTAL=64*1024*1024
@@ -26,7 +26,7 @@ def allowed(url,kind):
     if kind=="catalog":return re.fullmatch(r"/v3/catalog0/data/[0-9.]+/[a-z0-9.-]+\.json",u.path) is not None and any(u.path.endswith("/"+k+"."+v+".json") for k,v in PINS.items())
     if kind=="hash":return url in {FLAT+k+"/"+v+"/"+k+"."+v+".nupkg.sha512" for k,v in PINS.items()}
     if kind=="advisory_index":return url==VULN
-    if kind=="advisory_page":return re.fullmatch(r"/v3/vulnerabilities/[a-zA-Z0-9_./-]+\.json",u.path) is not None and url!=VULN
+    if kind=="advisory_page":return re.fullmatch(r"/v3-vulnerabilities/[0-9.]+/(?:[0-9.]+/)?vulnerability\.(?:base|update)\.json",u.path) is not None
     return False
 def get(url,kind,optional=False):
     need(time.monotonic()-START<420 and len(R["requests"])<64 and allowed(url,kind),"REQUEST_CAP_OR_SCOPE")
@@ -56,7 +56,7 @@ def digest64(value):
     need(isinstance(value,str) and len(base64.b64decode(value,validate=True))==64,"SHA512_SHAPE")
     return value
 def main():
-    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D144_B0_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D144_B0_C2_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     R["phase"]="service_index"
     index=js(INDEX,"service")
     resources=index["resources"]
@@ -90,7 +90,10 @@ def main():
     need(isinstance(pages,list) and 1<=len(pages)<=16,"ADVISORY_INDEX")
     for page in pages:
         R["phase"]="nuget_advisory_page"
-        url=page["@id"];data=js(url,"advisory_page")
+        url=page["@id"]
+        R.setdefault("advertised_page_urls",[]).append(url)
+        data=js(url,"advisory_page")
+        if data==[]:data={}
         need(isinstance(data,dict),"ADVISORY_PAGE_SHAPE")
         R["vulnerability_pages"].append({"url":url,"name":page.get("@name"),"updated":page.get("@updated"),"package_keys":len(data)})
         for k in PINS:
@@ -108,5 +111,5 @@ if __name__=="__main__":
     finally:
         R["elapsed_seconds"]=round(time.monotonic()-START,6)
         R["cleanup"]="NO_TEMP_FILES_OR_ARCHIVES_CREATED"
-        print("LAP_D144_B0_METADATA_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D144_B0_C2_METADATA_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="B0_METADATA_REVIEW_REQUIRED" else 1)
