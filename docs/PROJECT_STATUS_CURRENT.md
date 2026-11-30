@@ -142,3 +142,6 @@ D-146 [A0 metadata receipt](engineering/m0/P0_D146_A0_METADATA_RECEIPT.json): ex
 
 
 D-147 [first advisory hold](engineering/m0/P0_D147_A1_ADVISORY_HEADER_HOLD_RECEIPT.json), [C2 success receipt](engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json): exact candidate 28 nodes/36 edges, 18 range tests, one advisory POST with valid empty JSON object, no matches returned; no comprehensive clearance or npm lock, no archives. Disarmed 6005c218dcf7ecc879026ea202de8bd1a05e0e7c. A2/A3 not approved, publisher build identity HOLD, P0.11 NOT_RUN, P0 11/20 (55%). Owner requested status review before further execution; no new activation.
+
+
+D-146 [publisher C2 receipt](engineering/m0/P0_D146_A0_C2_PUBLISHER_RECEIPT.json): exact candidate20261130.pmtiles v4.15.2, declared size139949517460 and BLAKE3 metadata, 1 GET, no archive bytes. Disarmed 5551a1ff453cc56de0dee44d0bc800d00afa8c37. [A2a proposal](engineering/m0/P0_11_A2_STATIC_AND_RANGE_READINESS_PROPOSAL.md) pending approval; no regional extraction or map runtime. P0.11 NOT_RUN; P0 55%.

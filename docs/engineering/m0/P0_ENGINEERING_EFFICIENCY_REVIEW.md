@@ -448,3 +448,8 @@ D-147 A1 C2 activation published and verified 4f5c53a80e2cf03d7876b10173c63d6745
 
 
 D-146 A0 C2 activation published and verified b9cb4c3fde4d28dcd0d92170f5fbde531d04b81d, public repository and zero queued/in-progress/matching runs preflight. Observed [run 46515277111](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46515277111) attempt1, status in_progress. ISSUED, terminal evidence pending. P0 55%.
+
+
+## 69. D-146 A0 C2 verified publisher build and proposed A2a
+
+[Actual receipt](P0_D146_A0_C2_PUBLISHER_RECEIPT.json) run46515277111 job142189064632 attempt1 success, 213 pins, 1 GET11808 bytes, 62 records/43 valid, candidate20261130.pmtiles v4.15.2 declared139949517460 bytes and BLAKE3 metadata, no archive/npm/artifacts, disarmed 5551a1ff453cc56de0dee44d0bc800d00afa8c37. Official go-pmtiles v1.31.2 exact release/source reviewed, 21+176 source module requirements and dry-run directory reads; no acquisition/exec. [D-148 proposed A2a](P0_11_A2_STATIC_AND_RANGE_READINESS_PROPOSAL.md) 28 exact tarballs static-only and 127-byte source header range, hard caps, no extraction or npm, no A2b/A3. Pending owner approval. P0 55%, native holds retained.
