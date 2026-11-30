@@ -1,0 +1,1577 @@
+{
+  "operation_id": "LAP-P011-D147-A1-20261130",
+  "activation_sha": "c450bfa64d2e796fc4463bb9937668c9be990c23",
+  "run_id": "46512369327",
+  "run_attempt": "1",
+  "status": "HELD",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/@protomaps%2Fbasemaps/5.7.2",
+      "bytes": 2176,
+      "elapsed_seconds": 0.595241,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "496eed208255bc6c4a94cb11e58b2c76aa0a219d4628fa610957649d45a21fbf"
+    },
+    {
+      "method": "GET",
+      "path": "/maplibre-gl/6.20.0",
+      "bytes": 7163,
+      "elapsed_seconds": 0.260116,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "a2aed9f7c88a9637efc8051bf643a992b9123f994d90b3499615fc8dade8afd8"
+    },
+    {
+      "method": "GET",
+      "path": "/pmtiles/4.5.0",
+      "bytes": 1777,
+      "elapsed_seconds": 0.286225,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "9aace694443378ef8ce75a4bdffbd024dd61bfd2d3e72fae69fa3c75b7cc8432"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fpoint-geometry",
+      "bytes": 2044,
+      "elapsed_seconds": 0.187624,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "884544dfa1a367178c3f6e800155a029bc7aabda7543076f6551ae0d34dfb537"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fpoint-geometry/1.1.0",
+      "bytes": 3802,
+      "elapsed_seconds": 0.251809,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "83719cae4c9baa1741ada7640601f5832ac85d8ab7e0962084d3308939f8d48f"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Ftiny-sdf",
+      "bytes": 22606,
+      "elapsed_seconds": 0.20649,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "349ee6c917ec4f45fcd95267b22b37361d9fe3bfaac32a34e220738ece1abb5b"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Ftiny-sdf/2.3.0",
+      "bytes": 4243,
+      "elapsed_seconds": 0.261294,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "bdd9bfe25a390906ee8e2e12b57f9cd260e082e63a2437af85a24b85cde378e5"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Funitbezier",
+      "bytes": 2795,
+      "elapsed_seconds": 0.258419,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "ebdb14bb76e1e3e2ac1be4ce78162871efb496a2c5695ecc5d48ecf938ee425c"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Funitbezier/1.0.0",
+      "bytes": 3588,
+      "elapsed_seconds": 0.250085,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "9862eb31ecaa3d0e3660091d16339d64574b188e413005abaf48380c803feda0"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fvector-tile",
+      "bytes": 8857,
+      "elapsed_seconds": 0.20357,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "98f0a38e4c49f993ad45ce83475707bb362d82f8666c76da02753ee37a644745"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fvector-tile/3.0.0",
+      "bytes": 3770,
+      "elapsed_seconds": 0.259976,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "0238f2a5127e4c69067aa96b60e93a8b10bf11a24061c29f7e6f81fc17b65494"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fgeojson-vt",
+      "bytes": 24040,
+      "elapsed_seconds": 0.188311,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "d3633d8d69fea34aba112bec94d92ff63371618cd7fa93927a498695a96d5ecf"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fgeojson-vt/7.0.1",
+      "bytes": 3274,
+      "elapsed_seconds": 0.278406,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "fec89e03f92fd21ac979d40f46952a3d0989a8fa52d85871b25de5888aecae43"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fmaplibre-gl-style-spec",
+      "bytes": 212536,
+      "elapsed_seconds": 0.228608,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "07a8b49fd18b9ee6d0fb1027e5ab4eda98b5df32d0939c71f608c67ea464a179"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fmaplibre-gl-style-spec/26.11.0",
+      "bytes": 4296,
+      "elapsed_seconds": 0.275368,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "83a96498a2db5c5e2c65067aea1791ab95e2e0c2a470e167d2cc589179891573"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fmlt",
+      "bytes": 27851,
+      "elapsed_seconds": 0.198321,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "7f4c4bb714d2ed13cd93d41a5993406e81eab614321500e15d5451b7df883faf"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fmlt/1.4.0",
+      "bytes": 2748,
+      "elapsed_seconds": 0.288311,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "2a3172aab2141dc2c10574a7aa60e2f935a5ce4cca2ba1677e9a2f9213045393"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fvt-pbf",
+      "bytes": 13570,
+      "elapsed_seconds": 0.225327,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "173557f290468c5a332cfd5640cea9daadcf218fd65dd399b561ae745f9ec949"
+    },
+    {
+      "method": "GET",
+      "path": "/@maplibre%2Fvt-pbf/4.3.3",
+      "bytes": 2880,
+      "elapsed_seconds": 0.291184,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "637ba6e7d45daa0e2921f248c91f2e92985711dc3465c00d71f8cd871864e228"
+    },
+    {
+      "method": "GET",
+      "path": "/@types%2Fgeojson",
+      "bytes": 27966,
+      "elapsed_seconds": 0.202742,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "5e9a30261be68fb5ace59af53d3ac990e18176792078066bcf5a2a5053a112db"
+    },
+    {
+      "method": "GET",
+      "path": "/@types%2Fgeojson/7946.0.16",
+      "bytes": 1805,
+      "elapsed_seconds": 0.39165,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "d1bbec957c6a4188c99648314d664d6a12e1aaf27661b97e6e3b1533acd86aa3"
+    },
+    {
+      "method": "GET",
+      "path": "/bidi-js",
+      "bytes": 8408,
+      "elapsed_seconds": 0.237464,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "0621351e287494d549d0f4681fdc11e0ccfee0217a6c402639879fd5075051be"
+    },
+    {
+      "method": "GET",
+      "path": "/bidi-js/1.1.0",
+      "bytes": 2027,
+      "elapsed_seconds": 0.204163,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "10b36daa96d5880f104d0f4f4b3a2aee17d02c865ed0f925236bc24de96bce96"
+    },
+    {
+      "method": "GET",
+      "path": "/earcut",
+      "bytes": 36994,
+      "elapsed_seconds": 0.199444,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "0d0d494419023c696e7aa35967e6928736cfc9e897436a48b2d94cc1afb09ef3"
+    },
+    {
+      "method": "GET",
+      "path": "/earcut/3.2.4",
+      "bytes": 4068,
+      "elapsed_seconds": 0.262316,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "7b4f784e669f5e97a273bf4500b2ac7742a0b164e809102dbed430839ddb5b67"
+    },
+    {
+      "method": "GET",
+      "path": "/gl-matrix",
+      "bytes": 31733,
+      "elapsed_seconds": 0.191823,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "1f55d3d41de75f19a435ff1f03b3f08811f2b7a32af84b93b460bbdf3b2c0600"
+    },
+    {
+      "method": "GET",
+      "path": "/gl-matrix/3.4.4",
+      "bytes": 1527,
+      "elapsed_seconds": 0.246527,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "1246928cf93118984182ee720d9d9e9e425ffef91d06d989ec9b19c87528aefd"
+    },
+    {
+      "method": "GET",
+      "path": "/kdbush",
+      "bytes": 11428,
+      "elapsed_seconds": 0.19414,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "d17c85c8a571bf9eaba9e06e9e3a6cebaff1105b92726e4e8bbe3fa6f34e9fbc"
+    },
+    {
+      "method": "GET",
+      "path": "/kdbush/4.1.0",
+      "bytes": 1736,
+      "elapsed_seconds": 0.264061,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "28b9c924cc5e15979c30c05bba7eb80ce157b5be51766f736036e28d3166143f"
+    },
+    {
+      "method": "GET",
+      "path": "/murmurhash-js",
+      "bytes": 1558,
+      "elapsed_seconds": 0.181513,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "99b9b0263f5518f7940a9b0a354f960576d1b2a444a5e9297a1720a8122c6c84"
+    },
+    {
+      "method": "GET",
+      "path": "/murmurhash-js/1.0.0",
+      "bytes": 1199,
+      "elapsed_seconds": 0.255592,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "f8a1b5e33665ddd58a1d78b61edd954fbb8ac316f46145aa2c7cbafaaf1c1598"
+    },
+    {
+      "method": "GET",
+      "path": "/pbf",
+      "bytes": 32833,
+      "elapsed_seconds": 0.186637,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "572aa7a9e74bf19add605a643e0c995915fb082016366736f40ac639a379f8bc"
+    },
+    {
+      "method": "GET",
+      "path": "/pbf/5.2.1",
+      "bytes": 4570,
+      "elapsed_seconds": 0.28542,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "6531a986efec7402b8020260acecf65e0ba9fd0052a5fec8bfbce301cb530d75"
+    },
+    {
+      "method": "GET",
+      "path": "/potpack",
+      "bytes": 7104,
+      "elapsed_seconds": 0.184149,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "593c4b32faa984fd800d8a55b5c91a5e506aeecfa77d9b2cbeaf82cb02c98ecb"
+    },
+    {
+      "method": "GET",
+      "path": "/potpack/2.1.0",
+      "bytes": 1642,
+      "elapsed_seconds": 0.280694,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "85611aacb7cc17824e9e7d6f4f2350e7fce9b0a6b108be44ed76165b91387c45"
+    },
+    {
+      "method": "GET",
+      "path": "/quickselect",
+      "bytes": 3795,
+      "elapsed_seconds": 0.209706,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "17263bb72a97753727396b9daddfc3f0bbfd62372bd5c6abbbeefbb703fad65a"
+    },
+    {
+      "method": "GET",
+      "path": "/quickselect/3.0.0",
+      "bytes": 1665,
+      "elapsed_seconds": 0.43214,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "6ceac72157eb3f617c2c99222b80ba59f6d558427a851f0d1a7f976231010e80"
+    },
+    {
+      "method": "GET",
+      "path": "/tinyqueue",
+      "bytes": 10948,
+      "elapsed_seconds": 0.200831,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "a5e6b7c7dc968c4aab6964c1102f5d891d29bcb3e7ba947077bd853142086b68"
+    },
+    {
+      "method": "GET",
+      "path": "/tinyqueue/3.0.0",
+      "bytes": 1541,
+      "elapsed_seconds": 0.192982,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "cbaab6e6d16f57b82e60ed6335a6e692a45b80ecbafa9f6433d4421233f75faf"
+    },
+    {
+      "method": "GET",
+      "path": "/zustand",
+      "bytes": 209300,
+      "elapsed_seconds": 0.193487,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "01f74d0db16e9ab1305741e6ba2e72b78c9f9c5a6168986fcc1a6c9e871887c5"
+    },
+    {
+      "method": "GET",
+      "path": "/zustand/5.1.0",
+      "bytes": 2811,
+      "elapsed_seconds": 0.179357,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "80becdc16527c1562ca2a038ccfeb5c86bd5647fc9fd9543d80a652b216efaf0"
+    },
+    {
+      "method": "GET",
+      "path": "/fflate",
+      "bytes": 98200,
+      "elapsed_seconds": 0.19513,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "177ad9ff6037cfbe4fbfa45fd9a8cf9c25ed84ad418234aba8b3fb83c715f654"
+    },
+    {
+      "method": "GET",
+      "path": "/fflate/0.8.3",
+      "bytes": 3844,
+      "elapsed_seconds": 0.193492,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "e6f33a19077e6426379512f109594c92acafbcb4888d8633c2a59df73ef7f022"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fjsonlint-lines-primitives",
+      "bytes": 2972,
+      "elapsed_seconds": 0.223031,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "0a1199eb327c15a5521d548d04b6f3f6dbc12ac772fd90d2bf6e343096a129a0"
+    },
+    {
+      "method": "GET",
+      "path": "/@mapbox%2Fjsonlint-lines-primitives/2.0.3",
+      "bytes": 3941,
+      "elapsed_seconds": 0.264488,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "2c9018dfcfd02f7828205dd3be75a21b7d7d87d2fe98108adf544356abd58799"
+    },
+    {
+      "method": "GET",
+      "path": "/json-stringify-pretty-compact",
+      "bytes": 10087,
+      "elapsed_seconds": 0.172805,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "ad465113979a4325f5eec6abdf24b21c0ff46920c96e981e035eb31c38fc9699"
+    },
+    {
+      "method": "GET",
+      "path": "/json-stringify-pretty-compact/4.0.0",
+      "bytes": 2736,
+      "elapsed_seconds": 0.185203,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "44b61ed9268a4958d067e592d2ab8757c26d21f769faebd1d97eff24704bd811"
+    },
+    {
+      "method": "GET",
+      "path": "/minimist",
+      "bytes": 29263,
+      "elapsed_seconds": 0.189604,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "25cbd56d682ec633c16455318ab7f4c95ff74f83892f110c022afa4b9c7e3514"
+    },
+    {
+      "method": "GET",
+      "path": "/minimist/1.2.8",
+      "bytes": 3525,
+      "elapsed_seconds": 0.189556,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "dc08770ea3dc9e8efb9e3592a1c705ee560f0765d0f6887d54499dafb3a08cb1"
+    },
+    {
+      "method": "GET",
+      "path": "/require-from-string",
+      "bytes": 5222,
+      "elapsed_seconds": 0.180955,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "6d64e270367107c4af221ec7f2352971b109438728af81ed11b781505f7b78cf"
+    },
+    {
+      "method": "GET",
+      "path": "/require-from-string/2.0.2",
+      "bytes": 1500,
+      "elapsed_seconds": 0.177926,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "f7439114dccc8a1bbac2f787c5edce24f4183858985e2f60984b489c2433a341"
+    },
+    {
+      "method": "GET",
+      "path": "/protocol-buffers-schema",
+      "bytes": 18393,
+      "elapsed_seconds": 0.183894,
+      "status": 200,
+      "content_type": "application/vnd.npm.install-v1+json",
+      "sha256": "08d3b6c066bd6a26d370f2d5a29da9b15bf91494dc0727d086f5ad5ddbdab2c3"
+    },
+    {
+      "method": "GET",
+      "path": "/protocol-buffers-schema/3.6.1",
+      "bytes": 1572,
+      "elapsed_seconds": 0.287067,
+      "status": 200,
+      "content_type": "application/json",
+      "sha256": "d9881ca9240816c63735b7279d28288a0ae9bf29bc1164580df8a04c600c4441"
+    },
+    {
+      "method": "POST",
+      "path": "/-/npm/v1/security/advisories/bulk",
+      "bytes": 0,
+      "elapsed_seconds": 0.219833,
+      "status": 200,
+      "content_type": ""
+    }
+  ],
+  "decoded_bytes": 941929,
+  "archive_requests": 0,
+  "binary_requests": 0,
+  "npm_invocations": 0,
+  "nodes": [
+    {
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "integrity": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+      "manifest_sha256": "496eed208255bc6c4a94cb11e58b2c76aa0a219d4628fa610957649d45a21fbf",
+      "license": "BSD-3-Clause",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "tsc": "tsc --noEmit",
+        "test": "tsx --test test/*.test.ts",
+        "build": "tsup",
+        "check": "biome check src test --javascript-formatter-indent-style=space --json-formatter-indent-style=space",
+        "format": "biome format --write src test --javascript-formatter-indent-style=space --json-formatter-indent-style=space",
+        "tsc-watch": "tsc --noEmit --watch",
+        "generate_style": "tsx src/cli.ts"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 442916
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "integrity": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "tarball_metadata_only": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+      "manifest_sha256": "a2aed9f7c88a9637efc8051bf643a992b9123f994d90b3499615fc8dade8afd8",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "pbf": "^5.2.0",
+        "earcut": "^3.2.4",
+        "kdbush": "^4.1.0",
+        "bidi-js": "^1.1.0",
+        "potpack": "^2.1.0",
+        "zustand": "^5.1.0",
+        "gl-matrix": "^3.4.4",
+        "tinyqueue": "^3.0.0",
+        "quickselect": "^3.0.0",
+        "@maplibre/mlt": "^1.3.0",
+        "murmurhash-js": "^1.0.0",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/tiny-sdf": "^2.3.0",
+        "@maplibre/vt-pbf": "^4.3.3",
+        "@mapbox/unitbezier": "^1.0.0",
+        "@mapbox/vector-tile": "^3.0.0",
+        "@maplibre/geojson-vt": "^7.0.1",
+        "@mapbox/point-geometry": "^1.1.0",
+        "@maplibre/maplibre-gl-style-spec": "^26.11.0"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {
+        "npm": ">=8.1.0",
+        "node": ">=16.14.0"
+      },
+      "scripts": {
+        "docs": "npm run generate-docs && docker compose run --rm docs",
+        "lint": "eslint",
+        "test": "run-p lint lint-css test-render test-unit test-integration test-build",
+        "bench": "vitest bench --run --config vitest.config.bench.ts --reporter=verbose",
+        "start": "run-p watch-css watch-dev start-server",
+        "codegen": "run-p --print-label generate-style-code generate-unicode-data generate-struct-arrays generate-shaders && npm run generate-typings",
+        "prepare": "npm run codegen",
+        "lint-css": "stylelint **/*.css verbose",
+        "bench-e2e": "node test/bench/e2e/run.ts",
+        "build-css": "postcss -o dist/maplibre-gl.css src/css/maplibre-gl.css",
+        "build-dev": "cross-env BUILD=dev rolldown -c rolldown.config.ts && node -e \"fs.writeFileSync('dist/maplibre-gl-shared-dev.mjs', '')\"",
+        "test-unit": "vitest run --config vitest.config.unit.ts",
+        "typecheck": "tsgo --noEmit && tsgo --project tsconfig.dist.json",
+        "watch-css": "postcss --watch -o dist/maplibre-gl.css src/css/maplibre-gl.css",
+        "watch-dev": "cross-env BUILD=dev rolldown -c rolldown.config.ts --watch",
+        "build-dist": "npm run build-css && npm run generate-unicode-data && npm run generate-shaders && npm run build-dev && npm run build-prod",
+        "build-prod": "cross-env BUILD=production rolldown -c rolldown.config.ts && node -e \"fs.writeFileSync('dist/maplibre-gl-shared.mjs', '')\"",
+        "spellcheck": "cspell",
+        "start-docs": "docker compose run --rm -it --service-ports docs-serve",
+        "test-build": "vitest run --config vitest.config.build.ts",
+        "test-render": "vitest test/integration/render/render.test.ts",
+        "start-server": "st --no-cache -H localhost --port 9966 .",
+        "test-unit-ci": "vitest run --config vitest.config.unit.ts --coverage",
+        "generate-docs": "typedoc && node build/generate-docs.ts",
+        "test-build-ci": "vitest run --config vitest.config.build.ts --coverage",
+        "generate-images": "node build/generate-doc-images.ts",
+        "generate-shaders": "node build/generate-shaders.ts",
+        "generate-typings": "cross-env BUILD=types rolldown -c rolldown.config.ts",
+        "test-integration": "vitest run --config vitest.config.integration.ts",
+        "test-watch-roots": "vitest --config vitest.config.unit.ts --watch",
+        "generate-style-code": "node build/generate-style-code.ts",
+        "test-integration-ci": "vitest run --config vitest.config.integration.ts --coverage",
+        "generate-unicode-data": "node build/generate-unicode-data.ts",
+        "generate-struct-arrays": "node build/generate-struct-arrays.ts"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 30397216
+    },
+    {
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "integrity": "sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==",
+      "tarball_metadata_only": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+      "manifest_sha256": "9aace694443378ef8ce75a4bdffbd024dd61bfd2d3e72fae69fa3c75b7cc8432",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "fflate": "^0.8.2"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "tsc": "tsc --noEmit --watch",
+        "test": "tsx test/index.test.ts",
+        "biome": "biome check src test --apply",
+        "build": "tsup",
+        "biome-check": "biome check src test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 380312
+    },
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "integrity": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz",
+      "manifest_sha256": "83719cae4c9baa1741ada7640601f5832ac85d8ab7e0962084d3308939f8d48f",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "cov": "node --test --experimental-test-coverage",
+        "doc": "documentation readme index.js --section=API --markdown-toc=false",
+        "lint": "eslint --fix index.js test.js",
+        "test": "tsc && node test.js",
+        "pretest": "npm run lint"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 24180
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "integrity": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz",
+      "manifest_sha256": "bdd9bfe25a390906ee8e2e12b57f9cd260e082e63a2437af85a24b85cde378e5",
+      "license": "BSD-2-Clause",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "node --test",
+        "bench": "node bench.js",
+        "start": "st --no-cache --localhost --index index.html .",
+        "pretest": "eslint index.js index.html test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 12970
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz",
+      "manifest_sha256": "9862eb31ecaa3d0e3660091d16339d64574b188e413005abaf48380c803feda0",
+      "license": "BSD-2-Clause",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "node --test test.js",
+        "pretest": "eslint *.js"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 4479
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "integrity": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-3.0.0.tgz",
+      "manifest_sha256": "0238f2a5127e4c69067aa96b60e93a8b10bf11a24061c29f7e6f81fc17b65494",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "pbf": "^5.0.0",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/point-geometry": "~1.1.0"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "cov": "node --test --experimental-test-coverage",
+        "lint": "eslint index.js test/*.js",
+        "test": "tsc && node --test",
+        "pretest": "npm run lint",
+        "prepublishOnly": "npm test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 17650
+    },
+    {
+      "name": "@maplibre/geojson-vt",
+      "version": "7.0.1",
+      "integrity": "sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-7.0.1.tgz",
+      "manifest_sha256": "fec89e03f92fd21ac979d40f46952a3d0989a8fa52d85871b25de5888aecae43",
+      "license": "ISC",
+      "dependencies": {
+        "kdbush": "^4.1.0"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "docs": "typedoc && mkdir -p docs/debug && cp -r debug/* docs/debug && find docs/debug -name '*.html' -exec sed -i 's|../dist/geojson-vt-dev.js|https://unpkg.com/@maplibre/geojson-vt@latest/dist/geojson-vt.js|g' {} +",
+        "lint": "eslint",
+        "test": "vitest",
+        "bench": "tsx bench/benchmark.ts && tsx --expose-gc bench/memory-bench.ts",
+        "build": "rolldown -c",
+        "start": "npm run watch",
+        "watch": "rolldown -cw",
+        "coverage": "vitest run --coverage",
+        "prepublishOnly": "npm run test && npm run build"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 609764
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "integrity": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz",
+      "manifest_sha256": "83a96498a2db5c5e2c65067aea1791ab95e2e0c2a470e167d2cc589179891573",
+      "license": "ISC",
+      "dependencies": {
+        "minimist": "^1.2.8",
+        "tinyqueue": "^3.0.0",
+        "quickselect": "^3.0.0",
+        "@mapbox/unitbezier": "^1.0.0",
+        "json-stringify-pretty-compact": "^4.0.0",
+        "@mapbox/jsonlint-lines-primitives": "^2.0.3"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "fmt": "oxfmt",
+        "docs": "npm run generate-docs && docker run --rm -v ${PWD}:/docs zensical/zensical build",
+        "lint": "eslint",
+        "test": "npm run test-unit && npm run test-integration && npm run test-build",
+        "build": "npm run generate-style-spec && rolldown -c rolldown.config.ts && cp ./src/reference/v8.json ./dist/latest.json",
+        "compile": "tsc",
+        "prepare": "npm run generate-style-spec",
+        "test-unit": "vitest run --config vitest.config.unit.ts",
+        "typecheck": "npm run build && tsgo --noEmit && tsgo --project tsconfig.dist.json",
+        "start-docs": "docker run --rm -v ${PWD}:/docs zensical/zensical serve --open",
+        "test-build": "vitest run --config vitest.config.build.ts",
+        "test-unit-ci": "vitest run --config vitest.config.unit.ts --coverage",
+        "generate-docs": "node ${WATCH+--watch} build/generate-docs.ts",
+        "test-build-ci": "vitest run --config vitest.config.build.ts --coverage",
+        "generate-typings": "cross-env BUILD=types rolldown -c rolldown.config.ts",
+        "test-integration": "vitest run --config vitest.config.integration.ts",
+        "test-watch-roots": "vitest --config vitest.config.unit.ts --watch",
+        "generate-style-spec": "node build/generate-style-spec.ts",
+        "test-integration-ci": "vitest run --config vitest.config.integration.ts --coverage"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 7401729
+    },
+    {
+      "name": "@maplibre/mlt",
+      "version": "1.4.0",
+      "integrity": "sha512-kDjapA8mGAkSAAZr+ZF875w38PdJg7xS79oEADD7S/QdXELmd4hNHgZR/o5WRkWLBgWjKHJdHj/yRyYmU9Inbg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.4.0.tgz",
+      "manifest_sha256": "2a3172aab2141dc2c10574a7aa60e2f935a5ce4cca2ba1677e9a2f9213045393",
+      "license": "(MIT OR Apache-2.0)",
+      "dependencies": {
+        "@mapbox/point-geometry": "^1.1.0"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "lint": "eslint",
+        "test": "vitest run --coverage",
+        "bench": "vitest bench --run src",
+        "build": "tsc",
+        "format": "biome format --write ./src",
+        "format:check": "biome format ./src"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 1257733
+    },
+    {
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.3",
+      "integrity": "sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@maplibre/vt-pbf/-/vt-pbf-4.3.3.tgz",
+      "manifest_sha256": "637ba6e7d45daa0e2921f248c91f2e92985711dc3465c00d71f8cd871864e228",
+      "license": "MIT",
+      "dependencies": {
+        "pbf": "^5.1.2",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/point-geometry": "^1.1.0"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "docs": "typedoc --entryPoints index.ts --out docs/API",
+        "lint": "eslint index.ts lib/**/*.ts test/**/*.ts",
+        "build": "rolldown -c rolldown.config.ts && tsc",
+        "test-unit": "vitest run --config vitest.config.unit.ts",
+        "test-unit-ci": "vitest run --config vitest.config.unit.ts --coverage"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 28105
+    },
+    {
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "integrity": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz",
+      "manifest_sha256": "d1bbec957c6a4188c99648314d664d6a12e1aaf27661b97e6e3b1533acd86aa3",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {},
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 9514
+    },
+    {
+      "name": "bidi-js",
+      "version": "1.1.0",
+      "integrity": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/bidi-js/-/bidi-js-1.1.0.tgz",
+      "manifest_sha256": "10b36daa96d5880f104d0f4f4b3a2aee17d02c865ed0f925236bc24de96bce96",
+      "license": "MIT",
+      "dependencies": {
+        "require-from-string": "^2.0.2"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "npx babel-node --plugins @babel/plugin-transform-modules-commonjs test/runTestsOnSrc.js",
+        "build": "rollup -c rollup.config.js",
+        "test-build": "node test/runTestsOnBuild.js"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 171249
+    },
+    {
+      "name": "earcut",
+      "version": "3.2.4",
+      "integrity": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/earcut/-/earcut-3.2.4.tgz",
+      "manifest_sha256": "7b4f784e669f5e97a273bf4500b2ac7742a0b164e809102dbed430839ddb5b67",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "cov": "node --test --experimental-test-coverage",
+        "test": "node --test",
+        "bench": "node bench/bench-tiles.js",
+        "build": "rollup -c",
+        "pretest": "eslint src test/test.js bench/*.js viz/viz.js && tsc",
+        "prepublishOnly": "npm test && npm run build"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 109815
+    },
+    {
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/gl-matrix/-/gl-matrix-3.4.4.tgz",
+      "manifest_sha256": "1246928cf93118984182ee720d9d9e9e425ffef91d06d989ec9b19c87528aefd",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {},
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 780912
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "integrity": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/kdbush/-/kdbush-4.1.0.tgz",
+      "manifest_sha256": "28b9c924cc5e15979c30c05bba7eb80ce157b5be51766f736036e28d3166143f",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "tsc && node test.js",
+        "bench": "node bench.js",
+        "build": "rollup -c",
+        "pretest": "eslint",
+        "prepublishOnly": "npm run test && npm run build"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 39122
+    },
+    {
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "integrity": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==",
+      "tarball_metadata_only": "https://registry.npmjs.org/murmurhash-js/-/murmurhash-js-1.0.0.tgz",
+      "manifest_sha256": "f8a1b5e33665ddd58a1d78b61edd954fbb8ac316f46145aa2c7cbafaaf1c1598",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": null
+    },
+    {
+      "name": "pbf",
+      "version": "5.2.1",
+      "integrity": "sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/pbf/-/pbf-5.2.1.tgz",
+      "manifest_sha256": "6531a986efec7402b8020260acecf65e0ba9fd0052a5fec8bfbce301cb530d75",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "protocol-buffers-schema": "^3.6.1"
+      },
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "cov": "node --test --experimental-test-coverage test/*.test.js",
+        "test": "node --test test/*.test.js",
+        "bench": "node bench/bench.js",
+        "build": "rolldown -c",
+        "pretest": "eslint *.js compile.js test/*.js test/fixtures/*.js bench/*.js bin/pbf && tsc && tsc -p test/types",
+        "prepublishOnly": "npm run test && npm run build"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 80823
+    },
+    {
+      "name": "potpack",
+      "version": "2.1.0",
+      "integrity": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/potpack/-/potpack-2.1.0.tgz",
+      "manifest_sha256": "85611aacb7cc17824e9e7d6f4f2350e7fce9b0a6b108be44ed76165b91387c45",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "tsc && node test.js",
+        "pretest": "eslint *.js",
+        "prepublishOnly": "npm test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 8467
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "integrity": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+      "tarball_metadata_only": "https://registry.npmjs.org/quickselect/-/quickselect-3.0.0.tgz",
+      "manifest_sha256": "6ceac72157eb3f617c2c99222b80ba59f6d558427a851f0d1a7f976231010e80",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "node test.js",
+        "bench": "node bench.js",
+        "pretest": "eslint *.js && tsc"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 5287
+    },
+    {
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "integrity": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+      "tarball_metadata_only": "https://registry.npmjs.org/tinyqueue/-/tinyqueue-3.0.0.tgz",
+      "manifest_sha256": "cbaab6e6d16f57b82e60ed6335a6e692a45b80ecbafa9f6433d4421233f75faf",
+      "license": "ISC",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "lint": "eslint *.js",
+        "test": "node --test",
+        "bench": "node bench.js",
+        "pretest": "npm run lint",
+        "prepublishOnly": "npm test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 4937
+    },
+    {
+      "name": "zustand",
+      "version": "5.1.0",
+      "integrity": "sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==",
+      "tarball_metadata_only": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
+      "manifest_sha256": "80becdc16527c1562ca2a038ccfeb5c86bd5647fc9fd9543d80a652b216efaf0",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {
+        "immer": ">=9.0.6",
+        "react": ">=18.0.0",
+        "@types/react": ">=18.0.0",
+        "use-sync-external-store": ">=1.2.0"
+      },
+      "peerDependenciesMeta": {
+        "immer": {
+          "optional": true
+        },
+        "react": {
+          "optional": true
+        },
+        "@types/react": {
+          "optional": true
+        },
+        "use-sync-external-store": {
+          "optional": true
+        }
+      },
+      "engines": {
+        "node": ">=12.20.0"
+      },
+      "scripts": {},
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 111698
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+      "tarball_metadata_only": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz",
+      "manifest_sha256": "e6f33a19077e6426379512f109594c92acafbcb4888d8633c2a59df73ef7f022",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "TS_NODE_PROJECT=test/tsconfig.json uvu -b -r ts-node/register test",
+        "build": "npm run build:lib && npm run build:docs && npm run build:demo",
+        "script": "node -r ts-node/register scripts/$SC.ts",
+        "prepack": "npm run build && npm run test",
+        "build:lib": "tsc && tsc --project tsconfig.esm.json && npm run build:rewrite && npm run build:umd",
+        "build:umd": "SC=buildUMD npm run script",
+        "build:demo": "tsc --project tsconfig.demo.json && parcel build demo/index.html --no-cache --public-url \"./\" && SC=cpGHPages npm run script",
+        "build:docs": "typedoc --plugin typedoc-plugin-markdown --hideBreadcrumbs --readme none --disableSources --excludePrivate --excludeProtected --expandParameters --githubPages false --out docs/ src/index.ts",
+        "build:rewrite": "SC=rewriteBuilds npm run script"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 796742
+    },
+    {
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "integrity": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==",
+      "tarball_metadata_only": "https://registry.npmjs.org/@mapbox/jsonlint-lines-primitives/-/jsonlint-lines-primitives-2.0.3.tgz",
+      "manifest_sha256": "2c9018dfcfd02f7828205dd3be75a21b7d7d87d2fe98108adf544356abd58799",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {
+        "node": ">= 22"
+      },
+      "scripts": {
+        "test": "node test/all-tests.js && node test/strict-mode.mjs"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 59337
+    },
+    {
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "integrity": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+      "tarball_metadata_only": "https://registry.npmjs.org/json-stringify-pretty-compact/-/json-stringify-pretty-compact-4.0.0.tgz",
+      "manifest_sha256": "44b61ed9268a4958d067e592d2ab8757c26d21f769faebd1d97eff24704bd811",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "eslint . --report-unused-disable-directives && prettier --check . && node --test",
+        "prepublishOnly": "npm test"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 7412
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "tarball_metadata_only": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+      "manifest_sha256": "dc08770ea3dc9e8efb9e3592a1c705ee560f0765d0f6887d54499dafb3a08cb1",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "lint": "eslint --ext=js,mjs .",
+        "test": "npm run tests-only",
+        "prepack": "npmignore --auto --commentLines=auto",
+        "pretest": "npm run lint",
+        "version": "auto-changelog && git add CHANGELOG.md",
+        "posttest": "aud --production",
+        "prepublish": "not-in-publish || npm run prepublishOnly",
+        "tests-only": "nyc tape 'test/**/*.js'",
+        "postversion": "auto-changelog && git add CHANGELOG.md && git commit --no-edit --amend && git tag -f \"v$(node -e \"console.log(require('./package.json').version)\")\"",
+        "prepublishOnly": "safe-publish-latest"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 54477
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "tarball_metadata_only": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+      "manifest_sha256": "f7439114dccc8a1bbac2f787c5edce24f4183858985e2f60984b489c2433a341",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "scripts": {
+        "test": "mocha"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 3422
+    },
+    {
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "integrity": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+      "tarball_metadata_only": "https://registry.npmjs.org/protocol-buffers-schema/-/protocol-buffers-schema-3.6.1.tgz",
+      "manifest_sha256": "d9881ca9240816c63735b7279d28288a0ae9bf29bc1164580df8a04c600c4441",
+      "license": "MIT",
+      "dependencies": {},
+      "optionalDependencies": {},
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "engines": {},
+      "scripts": {
+        "test": "standard && tape test/*.js"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null,
+      "deprecated": null,
+      "bundledDependencies": null,
+      "declared_unpacked_size": 68888
+    }
+  ],
+  "edges": [
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/tiny-sdf@2.3.0",
+      "name": "@mapbox/tiny-sdf",
+      "range": "^2.3.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/unitbezier@1.0.0",
+      "name": "@mapbox/unitbezier",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/vector-tile@3.0.0",
+      "name": "@mapbox/vector-tile",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/geojson-vt@7.0.1",
+      "name": "@maplibre/geojson-vt",
+      "range": "^7.0.1"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "range": "^26.11.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/mlt@1.4.0",
+      "name": "@maplibre/mlt",
+      "range": "^1.3.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/vt-pbf@4.3.3",
+      "name": "@maplibre/vt-pbf",
+      "range": "^4.3.3"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "bidi-js@1.1.0",
+      "name": "bidi-js",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "earcut@3.2.4",
+      "name": "earcut",
+      "range": "^3.2.4"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "gl-matrix@3.4.4",
+      "name": "gl-matrix",
+      "range": "^3.4.4"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "kdbush@4.1.0",
+      "name": "kdbush",
+      "range": "^4.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "murmurhash-js@1.0.0",
+      "name": "murmurhash-js",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.2.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "potpack@2.1.0",
+      "name": "potpack",
+      "range": "^2.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "quickselect@3.0.0",
+      "name": "quickselect",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "tinyqueue@3.0.0",
+      "name": "tinyqueue",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "zustand@5.1.0",
+      "name": "zustand",
+      "range": "^5.1.0"
+    },
+    {
+      "from": "pmtiles@4.5.0",
+      "to": "fflate@0.8.3",
+      "name": "fflate",
+      "range": "^0.8.2"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "~1.1.0"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.0.0"
+    },
+    {
+      "from": "@maplibre/geojson-vt@7.0.1",
+      "to": "kdbush@4.1.0",
+      "name": "kdbush",
+      "range": "^4.1.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "@mapbox/jsonlint-lines-primitives@2.0.3",
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "range": "^2.0.3"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "@mapbox/unitbezier@1.0.0",
+      "name": "@mapbox/unitbezier",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "json-stringify-pretty-compact@4.0.0",
+      "name": "json-stringify-pretty-compact",
+      "range": "^4.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "minimist@1.2.8",
+      "name": "minimist",
+      "range": "^1.2.8"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "quickselect@3.0.0",
+      "name": "quickselect",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "tinyqueue@3.0.0",
+      "name": "tinyqueue",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "@maplibre/mlt@1.4.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.1.2"
+    },
+    {
+      "from": "bidi-js@1.1.0",
+      "to": "require-from-string@2.0.2",
+      "name": "require-from-string",
+      "range": "^2.0.2"
+    },
+    {
+      "from": "pbf@5.2.1",
+      "to": "protocol-buffers-schema@3.6.1",
+      "name": "protocol-buffers-schema",
+      "range": "^3.6.1"
+    }
+  ],
+  "advisory_status": "NOT_RUN",
+  "semver_selftests": 18,
+  "peer_constraints": [
+    {
+      "node": "zustand@5.1.0",
+      "name": "immer",
+      "range": ">=9.0.6",
+      "kind": "optional_peer_not_selected",
+      "present_versions": []
+    },
+    {
+      "node": "zustand@5.1.0",
+      "name": "react",
+      "range": ">=18.0.0",
+      "kind": "optional_peer_not_selected",
+      "present_versions": []
+    },
+    {
+      "node": "zustand@5.1.0",
+      "name": "@types/react",
+      "range": ">=18.0.0",
+      "kind": "optional_peer_not_selected",
+      "present_versions": []
+    },
+    {
+      "node": "zustand@5.1.0",
+      "name": "use-sync-external-store",
+      "range": ">=1.2.0",
+      "kind": "optional_peer_not_selected",
+      "present_versions": []
+    }
+  ],
+  "graph_digest": "18ba83ca101bae1a0b0e48153f66d9b07cb1262788f08e4430227be2e0119d3d",
+  "unique_names": 28,
+  "versioned_nodes": 28,
+  "graph_status": "CANDIDATE_COMPLETE_NOT_NPM_LOCK",
+  "advisory_request_sha256": "34a50fe45c007c6a12ed22eb8485b1e3d56d7c3034bce90e6e6836e0ef485bc6",
+  "error": "CONTENT_TYPE",
+  "elapsed_seconds": 12.863883,
+  "job_id": 142178792078,
+  "source_sha": "0701a2c611d11dc301bfc754cbb418df9ee2ce01",
+  "source_tree": "4483dd5b612ad26a120c3427d889aecfebb36059",
+  "disarm_sha": "743e21e0e7d54984661936177d47a3db2f5401b2",
+  "run_conclusion": "failure",
+  "review": "Candidate graph complete 28 names/nodes, 36 edges; advisory POST HTTP200 empty/missing Content-Type, stopped before body read. No conclusion on vulnerability applicability. 53 GET and one POST, 941929 recorded decoded bytes; advisory bytes not read. No archive/npm/artifacts. Retain frozen graph, no GET replay. C2 same official endpoint, missing type only permitted for advisory POST, strict nonempty UTF8 JSON and schema required; no clearance on empty body or invalid response."
+}
