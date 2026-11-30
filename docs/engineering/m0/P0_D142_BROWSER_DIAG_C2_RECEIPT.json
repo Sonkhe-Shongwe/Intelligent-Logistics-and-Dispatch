@@ -1,0 +1,167 @@
+{
+  "operation_id": "LAP-P013-BROWSER-DIAG-D142-C2-20261130",
+  "run_id": "46448945765",
+  "run_attempt": "1",
+  "activation_sha": "f9e4debfa9aaaa51b2fa29ebe803150c561cfd30",
+  "status": "HELD",
+  "lanes": [
+    {
+      "mode": "direct_native",
+      "status": "DIRECT_WINDOW_OBSERVED",
+      "window": {
+        "owned_visible_chrome_windows": 1,
+        "owned_foreground_chrome_window": true
+      },
+      "process_alive_at_observation": true,
+      "profile_cleanup": {
+        "matching": 0,
+        "unknown": 0
+      },
+      "cleanup_errors": [],
+      "process_stopped": true,
+      "cleanup_verified": true,
+      "elapsed_seconds": 17.596207
+    },
+    {
+      "mode": "native_port",
+      "status": "HELD",
+      "driver_ready": true,
+      "session_created": true,
+      "browser_version": "158.0.8127.89",
+      "driver_version": "158.0.8127.88",
+      "foreground": {
+        "focused": false,
+        "visible": "visible"
+      },
+      "error": "FOREGROUND_UNAVAILABLE",
+      "diagnostics": {
+        "bytes_observed": 357,
+        "sha256_prefix": "c284aa2375e29480ca266edc520f8a0e96104d717abf0b2112fb89007aa2b9e1",
+        "categories": [],
+        "overflow": false,
+        "read_error": null,
+        "reader_closed": true
+      },
+      "profile_cleanup": {
+        "matching": 0,
+        "unknown": 0
+      },
+      "process_stopped": true,
+      "cleanup_errors": [],
+      "elapsed_seconds": 12.726395,
+      "cleanup_verified": true
+    }
+  ],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.186552,
+      "status": "PASS",
+      "duration_seconds": 0.009472
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.19766
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.202633,
+      "status": "PASS",
+      "duration_seconds": 0.030859
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.233505,
+      "status": "PASS",
+      "duration_seconds": 0.45627
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.689892,
+      "status": "PASS",
+      "duration_seconds": 0.243066
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.93298,
+      "status": "PASS",
+      "duration_seconds": 0.977308
+    },
+    {
+      "phase": "direct_native_profile_baseline",
+      "elapsed_seconds": 1.911509,
+      "status": "PASS",
+      "duration_seconds": 22.081138
+    },
+    {
+      "phase": "direct_native_launch",
+      "elapsed_seconds": 23.99267
+    },
+    {
+      "phase": "direct_native_window_observation",
+      "elapsed_seconds": 23.994343
+    },
+    {
+      "phase": "direct_native_process_cleanup",
+      "elapsed_seconds": 29.613959,
+      "status": "PASS",
+      "duration_seconds": 0.093736
+    },
+    {
+      "phase": "direct_native_profile_cleanup",
+      "elapsed_seconds": 29.707727,
+      "status": "PASS",
+      "duration_seconds": 11.881124
+    },
+    {
+      "phase": "native_port_profile_baseline",
+      "elapsed_seconds": 41.590133,
+      "status": "PASS",
+      "duration_seconds": 11.958666
+    },
+    {
+      "phase": "native_port_driver_launch",
+      "elapsed_seconds": 53.549823
+    },
+    {
+      "phase": "native_port_session_create",
+      "elapsed_seconds": 53.654691
+    },
+    {
+      "phase": "native_port_foreground",
+      "elapsed_seconds": 54.027148
+    },
+    {
+      "phase": "native_port_process_cleanup",
+      "elapsed_seconds": 54.434867,
+      "status": "PASS",
+      "duration_seconds": 0.039004
+    },
+    {
+      "phase": "native_port_profile_cleanup",
+      "elapsed_seconds": 54.473931,
+      "status": "PASS",
+      "duration_seconds": 11.801275
+    }
+  ],
+  "phase": "native_port_profile_cleanup",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 17711504,
+  "error": "HOSTED_FOREGROUND_UNAVAILABLE",
+  "failure_phase": "native_port_profile_cleanup",
+  "elapsed_seconds": 66.296594
+}
