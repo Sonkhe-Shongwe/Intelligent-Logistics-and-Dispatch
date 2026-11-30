@@ -1,0 +1,3668 @@
+{
+  "operation_id": "LAP-P013-S10-PILOT-D142-C2-20261130",
+  "status": "HELD",
+  "run_id": "46367560687",
+  "run_attempt": "1",
+  "activation_sha": "d023658322c62397c86964750a3e1ee436c8c9bd",
+  "started_utc": "2026-11-30T06:37:09.719362+00:00",
+  "targets": {
+    "microsoft.aspnetcore.signalr.client": "10.0.15",
+    "microsoft.aspnetcore.signalr.client.core": "10.0.15",
+    "microsoft.aspnetcore.http.connections.client": "10.0.15",
+    "microsoft.aspnetcore.signalr.protocols.json": "10.0.15",
+    "microsoft.aspnetcore.signalr.common": "10.0.15",
+    "microsoft.extensions.dependencyinjection": "10.0.15",
+    "microsoft.extensions.logging": "10.0.15",
+    "microsoft.aspnetcore.http.connections.common": "10.0.15",
+    "microsoft.extensions.logging.abstractions": "10.0.15",
+    "microsoft.extensions.options": "10.0.15",
+    "microsoft.aspnetcore.connections.abstractions": "10.0.15",
+    "microsoft.extensions.dependencyinjection.abstractions": "10.0.15",
+    "microsoft.extensions.primitives": "10.0.15",
+    "microsoft.extensions.features": "10.0.15",
+    "microsoft.aspnetcore.identity.entityframeworkcore": "10.0.15",
+    "microsoft.entityframeworkcore": "10.0.15",
+    "microsoft.entityframeworkcore.relational": "10.0.15",
+    "microsoft.entityframeworkcore.sqlite.core": "10.0.15",
+    "sqlite": "3.54.1",
+    "sqlitepclraw.bundle_e_sqlite3": "3.0.5",
+    "microsoft.data.sqlite.core": "10.0.15",
+    "microsoft.entityframeworkcore.abstractions": "10.0.15",
+    "microsoft.entityframeworkcore.analyzers": "10.0.15",
+    "microsoft.extensions.dependencymodel": "10.0.15",
+    "sqlitepclraw.config.e_sqlite3": "3.0.5",
+    "sqlitepclraw.core": "3.0.5",
+    "sqlitepclraw.provider.e_sqlite3": "3.0.5",
+    "microsoft.aspnetcore.app.runtime.win-x64": "10.0.15"
+  },
+  "requests": [
+    {
+      "url": "https://api.nuget.org/v3/index.json",
+      "status": 200,
+      "wire_bytes": 1262,
+      "encoding": "gzip",
+      "wire_sha256": "d9c396850421800c9cbd379aab5ce69cdaff9a36aeab75b1ad5dbe63036071af",
+      "decoded_bytes": 9431,
+      "metadata_sha256": "5e763505b0587d013ddda3ddb24e80d3c6590ac6ce60916d4278fb9df018e07f",
+      "elapsed_seconds": 0.104139
+    },
+    {
+      "url": "https://api.nuget.org/v3/vulnerabilities/index.json",
+      "status": 200,
+      "wire_bytes": 265,
+      "encoding": "gzip",
+      "wire_sha256": "77dbbf4f1e0cd0f659590562a3268d443e5844699474dacf4fd358497e90c723",
+      "decoded_bytes": 505,
+      "metadata_sha256": "19761125ce7949a9a62d9be0d99df6e39978dd3bb084022ed366dc1071c0e603",
+      "elapsed_seconds": 0.020908
+    },
+    {
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json",
+      "status": 200,
+      "wire_bytes": 42822,
+      "encoding": "gzip",
+      "wire_sha256": "7c1e3ce927a9b2a00c2a19ae7a206a6e4b761813d5159fa16d689218c2ae34bf",
+      "decoded_bytes": 842803,
+      "metadata_sha256": "1eb8e70c6f384340d6033fc3c48fd9e5dbc5750d1dcd00d1463df4385637ae9a",
+      "elapsed_seconds": 0.031684
+    },
+    {
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/2026.11.29.17.35.22/vulnerability.update.json",
+      "status": 200,
+      "wire_bytes": 127,
+      "encoding": "gzip",
+      "wire_sha256": "214735feb2050eb5198a1bf0980b37722db7515510f743c4ba3fd8ce6dd82fdd",
+      "decoded_bytes": 110,
+      "metadata_sha256": "4bea167a58dcd05bff4210a96618a9b284267c77f9159655582fb6879ee8d302",
+      "elapsed_seconds": 0.02697
+    }
+  ],
+  "pages": [
+    {
+      "name": "base",
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json",
+      "updated": "2026-11-20T05:34:20.7684268Z",
+      "age_seconds": 867769.250256,
+      "package_count": 666,
+      "advisory_entry_count": 8020,
+      "target_entries": 121,
+      "complete": true
+    },
+    {
+      "name": "update",
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/2026.11.29.17.35.22/vulnerability.update.json",
+      "updated": "2026-11-29T17:35:22.2500178Z",
+      "age_seconds": 46907.768665,
+      "package_count": 1,
+      "advisory_entry_count": 1,
+      "target_entries": 0,
+      "complete": true
+    }
+  ],
+  "results": {
+    "microsoft.aspnetcore.signalr.client": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.signalr.client.core": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.http.connections.client": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.signalr.protocols.json": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.signalr.common": {
+      "version": "10.0.15",
+      "entries": [
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[11.0.0-preview.5, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        }
+      ],
+      "affected_count": 0
+    },
+    "microsoft.extensions.dependencyinjection": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.logging": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.http.connections.common": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.logging.abstractions": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.options": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.connections.abstractions": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.dependencyinjection.abstractions": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.primitives": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.features": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.identity.entityframeworkcore": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.entityframeworkcore": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.entityframeworkcore.relational": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.entityframeworkcore.sqlite.core": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "sqlite": {
+      "version": "3.54.1",
+      "entries": [],
+      "affected_count": 0
+    },
+    "sqlitepclraw.bundle_e_sqlite3": {
+      "version": "3.0.5",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.data.sqlite.core": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.entityframeworkcore.abstractions": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.entityframeworkcore.analyzers": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.extensions.dependencymodel": {
+      "version": "10.0.15",
+      "entries": [],
+      "affected_count": 0
+    },
+    "sqlitepclraw.config.e_sqlite3": {
+      "version": "3.0.5",
+      "entries": [],
+      "affected_count": 0
+    },
+    "sqlitepclraw.core": {
+      "version": "3.0.5",
+      "entries": [],
+      "affected_count": 0
+    },
+    "sqlitepclraw.provider.e_sqlite3": {
+      "version": "3.0.5",
+      "entries": [],
+      "affected_count": 0
+    },
+    "microsoft.aspnetcore.app.runtime.win-x64": {
+      "version": "10.0.15",
+      "entries": [
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-655q-9gvg-q4cm",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.1)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-23cv-jh4v-vffm",
+          "severity": 1,
+          "range": "[3.1.0, 3.1.1)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3cf7-7wq6-8842",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.4)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x459-p2rx-f8ff",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.14)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x459-p2rx-f8ff",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.2)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-hxrm-9w7p-39cc",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.8)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f8qx-mjcq-wfgx",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.7)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-vh55-786g-wjwj",
+          "severity": 1,
+          "range": "[3.1.0, 3.1.27]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-vh55-786g-wjwj",
+          "severity": 1,
+          "range": "[6.0.0, 6.0.7]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-hhc7-x9w4-cw47",
+          "severity": 1,
+          "range": "[8.0.0, 8.0.4]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-hhc7-x9w4-cw47",
+          "severity": 1,
+          "range": "[7.0.0, 7.0.18]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-p57v-gv7q-4xfm",
+          "severity": 2,
+          "range": "[7.0.0, 7.0.9]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-25c8-p796-jg6r",
+          "severity": 2,
+          "range": "(, 6.0.20)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-25c8-p796-jg6r",
+          "severity": 2,
+          "range": "[7.0.0, 7.0.9)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7qrv-8f9x-3h32",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.8)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-242j-2gm6-5rwx",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.11)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-242j-2gm6-5rwx",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.2)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-485p-mrj5-8w2v",
+          "severity": 2,
+          "range": "[3.0.0, 3.1.25)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-485p-mrj5-8w2v",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.17)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-485p-mrj5-8w2v",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.5)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3rq8-h3gj-r5c6",
+          "severity": 2,
+          "range": "[3.0.0, 3.1.24]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3rq8-h3gj-r5c6",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.16]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3rq8-h3gj-r5c6",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.4]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-chfc-9w6m-75rf",
+          "severity": 3,
+          "range": "[8.0.0, 8.0.6]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7vw9-cfwx-9gx9",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.0-rc.1.24452.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7vw9-cfwx-9gx9",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.8]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-5rrx-jjjq-q2r5",
+          "severity": 3,
+          "range": "[10.0.0-rc.1.25451.107, 10.0.0-rc.1.25451.107]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-5rrx-jjjq-q2r5",
+          "severity": 3,
+          "range": "[9.0.0, 9.0.9]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-5rrx-jjjq-q2r5",
+          "severity": 3,
+          "range": "[8.0.0, 8.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-vmch-3w2x-vhgq",
+          "severity": 2,
+          "range": "[7.0.0, 7.0.9]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-vmch-3w2x-vhgq",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-2865-hh9g-w894",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.2]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-2865-hh9g-w894",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.13]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-2865-hh9g-w894",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.36]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-g74q-5xw3-j7q9",
+          "severity": 2,
+          "range": "(, 6.0.26]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-g74q-5xw3-j7q9",
+          "severity": 2,
+          "range": "[7.0.0, 7.0.15]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-g74q-5xw3-j7q9",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-4vgm-c2wm-63mw",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.24]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-4vgm-c2wm-63mw",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.13]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-4vgm-c2wm-63mw",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.3]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-9v76-4qcc-frgh",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.26]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-9v76-4qcc-frgh",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.15]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-9v76-4qcc-frgh",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.7]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-cw98-9j8w-wxv9",
+          "severity": 2,
+          "range": "[3.0.0, 3.1.23)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-cw98-9j8w-wxv9",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.15)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-cw98-9j8w-wxv9",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.3)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fcg8-mg9g-6hc4",
+          "severity": 2,
+          "range": "[3.0.0, 3.1.25)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fcg8-mg9g-6hc4",
+          "severity": 2,
+          "range": "[5.0.0, 5.0.17)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fcg8-mg9g-6hc4",
+          "severity": 2,
+          "range": "[6.0.0, 6.0.5)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r8m2-4x37-6592",
+          "severity": 2,
+          "range": "[3.1.0, 3.1.29)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r8m2-4x37-6592",
+          "severity": 2,
+          "range": "[5.0.0, 6.0.9)",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f8h2-vmm9-qhj6",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.27]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f8h2-vmm9-qhj6",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.16]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f8h2-vmm9-qhj6",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.8]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-j8gr-8fp3-5q5h",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.5]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-j8gr-8fp3-5q5h",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-j8gr-8fp3-5q5h",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.25]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x3vp-85cm-q97r",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x3vp-85cm-q97r",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x3vp-85cm-q97r",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-w5qq-qrpp-rf4c",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-w5qq-qrpp-rf4c",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-w5qq-qrpp-rf4c",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-57xr-hfxx-jw5x",
+          "severity": 1,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-57xr-hfxx-jw5x",
+          "severity": 1,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-57xr-hfxx-jw5x",
+          "severity": 1,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-494h-xx7x-5frh",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-494h-xx7x-5frh",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-494h-xx7x-5frh",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-494h-xx7x-5frh",
+          "severity": 2,
+          "range": "[11.0.0-preview.1, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "severity": 3,
+          "range": "[11.0.0-preview.1, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "severity": 3,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "severity": 3,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-fpq8-4vhr-rcxx",
+          "severity": 3,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "severity": 3,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "severity": 3,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "severity": 3,
+          "range": "[11.0.0-preview.1, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-rv87-ccxw-8ggf",
+          "severity": 3,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f4g7-52wc-p8x7",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f4g7-52wc-p8x7",
+          "severity": 2,
+          "range": "[11.0.0-preview.1, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f4g7-52wc-p8x7",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-f4g7-52wc-p8x7",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-mf4x-w4gh-4656",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-mf4x-w4gh-4656",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-mf4x-w4gh-4656",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-xhj5-c3g8-pfj8",
+          "severity": 1,
+          "range": "[8.0.0-rc.1.23421.29, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-xhj5-c3g8-pfj8",
+          "severity": 1,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-xhj5-c3g8-pfj8",
+          "severity": 1,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-xhj5-c3g8-pfj8",
+          "severity": 1,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x33c-w48q-qrgc",
+          "severity": 2,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x33c-w48q-qrgc",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x33c-w48q-qrgc",
+          "severity": 2,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-x33c-w48q-qrgc",
+          "severity": 2,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-m28h-pj36-4364",
+          "severity": 1,
+          "range": "[11.0.0-rc.1.26425.128, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-xw2x-23jm-j582",
+          "severity": 1,
+          "range": "[11.0.0-preview.6.26359.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-5h82-77p6-2wp3",
+          "severity": 1,
+          "range": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-6vjv-7wm8-p67r",
+          "severity": 1,
+          "range": "[11.0.0-preview.2.26159.112, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r3qf-p3jm-8h4p",
+          "severity": 1,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r3qf-p3jm-8h4p",
+          "severity": 1,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.0-preview.1.24081.5]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r3qf-p3jm-8h4p",
+          "severity": 1,
+          "range": "[9.0.0-preview.2.24128.4, 9.0.0-preview.2.24128.4]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-r3qf-p3jm-8h4p",
+          "severity": 1,
+          "range": "[9.0.0-preview.3.24172.13, 9.0.0-preview.3.24172.13]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-8w29-6cjc-h6w4",
+          "severity": 1,
+          "range": "[11.0.0-preview.7.26381.103, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7phj-vgxq-r67h",
+          "severity": 1,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7phj-vgxq-r67h",
+          "severity": 1,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7phj-vgxq-r67h",
+          "severity": 1,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-7phj-vgxq-r67h",
+          "severity": 1,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff",
+          "severity": 1,
+          "range": "[8.0.0, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff",
+          "severity": 1,
+          "range": "[9.0.0, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-3893-7fxc-qvff",
+          "severity": 1,
+          "range": "[10.0.0, 10.0.14]",
+          "affected": false
+        }
+      ],
+      "affected_count": 0
+    }
+  },
+  "known_comparisons": [
+    {
+      "id": "microsoft.aspnetcore.app.runtime.win-x64",
+      "advisory": "GHSA-67wp-ghc2-fw2g",
+      "introduced": "10.0.0-preview.1.25120.3",
+      "fixed": "10.0.15",
+      "pin": "10.0.15",
+      "matching_entries": [
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-67wp-ghc2-fw2g",
+          "severity": 2,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        }
+      ],
+      "published_range_matched": true
+    },
+    {
+      "id": "microsoft.aspnetcore.signalr.common",
+      "advisory": "GHSA-334f-vvp4-7g6p",
+      "introduced": "10.0.0",
+      "fixed": "10.0.13",
+      "pin": "10.0.15",
+      "matching_entries": [
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[10.0.0, 10.0.12]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[11.0.0-preview.5, 11.0.0-rc.1]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[8.0.0, 8.0.31]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-334f-vvp4-7g6p",
+          "severity": 2,
+          "range": "[9.0.0, 9.0.20]",
+          "affected": false
+        }
+      ],
+      "published_range_matched": true
+    },
+    {
+      "id": "microsoft.aspnetcore.app.runtime.win-x64",
+      "advisory": "GHSA-wr8v-9x5q-ggcm",
+      "introduced": "10.0.0-preview.1.25120.3",
+      "fixed": "10.0.15",
+      "pin": "10.0.15",
+      "matching_entries": [
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[8.0.0-preview.1.23112.2, 8.0.33]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[9.0.0-preview.1.24081.5, 9.0.22]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[10.0.0-preview.1.25120.3, 10.0.14]",
+          "affected": false
+        },
+        {
+          "page": "base",
+          "url": "https://github.com/advisories/GHSA-wr8v-9x5q-ggcm",
+          "severity": 2,
+          "range": "[11.0.0-preview.1.26104.118, 11.0.0-rc.3.26522.148]",
+          "affected": false
+        }
+      ],
+      "published_range_matched": true
+    }
+  ],
+  "unknowns": [],
+  "wire_bytes": 44476,
+  "decoded_bytes": 852849,
+  "temporary_files_written": true,
+  "archive_acquisition": true,
+  "restore_issued": true,
+  "restore_command_passed": true,
+  "build_compile_runtime": true,
+  "persistent_cache": false,
+  "artifact_upload": false,
+  "packages": [
+    {
+      "id": "microsoft.aspnetcore.identity.entityframeworkcore",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 96814,
+      "raw_archive_sha256": "ad25e7156867f24c6eed78b146bd8a5ec26bb0495134f43de1cf493f5828897a",
+      "raw_archive_sha512": "1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==",
+      "signed_content": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g=="
+    },
+    {
+      "id": "microsoft.data.sqlite.core",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 208451,
+      "raw_archive_sha256": "56479098121b7d0feb2fed11bec4746b9ae4ae1410601ecb4a954c0b89f937c3",
+      "raw_archive_sha512": "eGkeotCCTox6XLG5s42KtschJlxmTJnPPzlmdvI8oc8Q4b4eL4Yku8Q39BtzQ04+etzaW34YbdqVsTL5y5zbGA==",
+      "signed_content": "mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 1428052,
+      "raw_archive_sha256": "b8290df4495eca015bcfed8a5c8fe0518df0484ceceac4c1e8a83962811ef8ae",
+      "raw_archive_sha512": "Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==",
+      "signed_content": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.abstractions",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 54046,
+      "raw_archive_sha256": "69c0298bec2a031223696630ef224464d5872130023f229bf57e75e7d4224284",
+      "raw_archive_sha512": "oRyWy9Ei2lvt5IILzYbzLrP4xAn6p5GCs3M+bC8l/D4MkxxtUw8+Y6xt9neNW47dAXBT+QRPc+nXDvTm1YlJPA==",
+      "signed_content": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.analyzers",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 52002,
+      "raw_archive_sha256": "c07517561e90686407304ec881407a6a838354deb9ca44d879b528803abdea47",
+      "raw_archive_sha512": "R4O1gQkeRva4PBso1KutuZkj6nD++72xFG5xBCJpCjcZiMLrrp+PCdh//2W3VE+oj1XhS8BVU5taQEmWUEynWw==",
+      "signed_content": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.relational",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 1043731,
+      "raw_archive_sha256": "04f267c9fa04ffc95769abdfdc963c0dea061a9d47e87d84a8a96f1f0301e421",
+      "raw_archive_sha512": "ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==",
+      "signed_content": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.sqlite.core",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 185880,
+      "raw_archive_sha256": "ec72f8b1882abb8017c73c33e99bc97c58eaba36a0b01c33ae125c2abf5c4146",
+      "raw_archive_sha512": "3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==",
+      "signed_content": "+StxCQ7r+6JOt37kltnnJo07Ik7KZEPYCNRWgOM0x2Cy4fKYaE8kB3YOwJF//4uIXZdkzvNgtE+6V6HsLZcQMQ=="
+    },
+    {
+      "id": "microsoft.extensions.dependencymodel",
+      "version": "10.0.15",
+      "status": "VERIFIED",
+      "bytes": 269162,
+      "raw_archive_sha256": "2df05d82ee2eee2a5caa6af1ad4c63e6e71722fd2b342ea698879e71fe318051",
+      "raw_archive_sha512": "HTnr+2XqwxY4/MGJk0QsyeyYySiB3xZDBGT5sEDFyu32SlM/AdkQlCZlE61VDFtMTs7xi+5JTq51BTkeePuBDw==",
+      "signed_content": "087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw=="
+    },
+    {
+      "id": "sqlite",
+      "version": "3.54.1",
+      "status": "VERIFIED",
+      "bytes": 27581786,
+      "raw_archive_sha256": "a08ea100e02c7bc6a502905f0dc7630a6af8ce68df5c96d92032e9efb0ec5244",
+      "raw_archive_sha512": "rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==",
+      "signed_content": "PVpXeQFwnsQ1vXFEiZR3JYYdzmsPLtxObig62uHVfeVOVX8hAemTpr3bRC1n+eVvrohV2BQ/fuQpXaj59uVnHw=="
+    },
+    {
+      "id": "sqlitepclraw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "status": "VERIFIED",
+      "bytes": 16152,
+      "raw_archive_sha256": "e325ce61a86bca381fbd35487264481e1c6a39663546fec82035fa661198c2a1",
+      "raw_archive_sha512": "EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==",
+      "signed_content": "SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ=="
+    },
+    {
+      "id": "sqlitepclraw.config.e_sqlite3",
+      "version": "3.0.5",
+      "status": "VERIFIED",
+      "bytes": 31081,
+      "raw_archive_sha256": "1c3908111a4a14e898839836bea9c4da390edc669b297c404de92422abee3ab1",
+      "raw_archive_sha512": "CiXpXuMj3f64/JINJlUbSv7YVKPZ3agzw1BzMasgQ+DJ8W1iwhAFYDc6/CDlTT9p9Cq91tpude99zA6oYbWvEg==",
+      "signed_content": "aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q=="
+    },
+    {
+      "id": "sqlitepclraw.core",
+      "version": "3.0.5",
+      "status": "VERIFIED",
+      "bytes": 58944,
+      "raw_archive_sha256": "7476b4b8e067d88c4cb598a31893b511037b88e05c28d524f4b4433fe9f69048",
+      "raw_archive_sha512": "JCCdZVJ+D4K7ThUbYQGV05y0cyiRzh8OK6CWU3HaOB8eY2zZJWrn3Ft2xgTjbTO3ymOv3gnmqKQKmy/LXwGqAw==",
+      "signed_content": "k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ=="
+    },
+    {
+      "id": "sqlitepclraw.provider.e_sqlite3",
+      "version": "3.0.5",
+      "status": "VERIFIED",
+      "bytes": 78260,
+      "raw_archive_sha256": "10c6d3daac432bb382dda06c35e5f7ffcce3618792141bd91656527f06ef5b25",
+      "raw_archive_sha512": "cW7pWhJGlc5bLiyDRQnmaZFYW1rRhDtMxtE1/geN/i0uhnoug5eN7wm4aRgzNwgDJR95JTflkgNFUFSsJPgsyQ==",
+      "signed_content": "um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg=="
+    }
+  ],
+  "archive_requests": [
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.identity.entityframeworkcore/10.0.15/microsoft.aspnetcore.identity.entityframeworkcore.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 96814,
+      "elapsed_seconds": 0.065043
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite.core/10.0.15/microsoft.data.sqlite.core.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 208451,
+      "elapsed_seconds": 0.034251
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/10.0.15/microsoft.entityframeworkcore.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 1428052,
+      "elapsed_seconds": 0.089973
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.abstractions/10.0.15/microsoft.entityframeworkcore.abstractions.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 54046,
+      "elapsed_seconds": 0.025586
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.analyzers/10.0.15/microsoft.entityframeworkcore.analyzers.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 52002,
+      "elapsed_seconds": 0.052267
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.relational/10.0.15/microsoft.entityframeworkcore.relational.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 1043731,
+      "elapsed_seconds": 0.082991
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.sqlite.core/10.0.15/microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 185880,
+      "elapsed_seconds": 0.046017
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencymodel/10.0.15/microsoft.extensions.dependencymodel.10.0.15.nupkg",
+      "status": 200,
+      "bytes": 269162,
+      "elapsed_seconds": 0.038117
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/sqlite/3.54.1/sqlite.3.54.1.nupkg",
+      "status": 200,
+      "bytes": 27581786,
+      "elapsed_seconds": 1.254043
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_e_sqlite3/3.0.5/sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg",
+      "status": 200,
+      "bytes": 16152,
+      "elapsed_seconds": 0.048004
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.config.e_sqlite3/3.0.5/sqlitepclraw.config.e_sqlite3.3.0.5.nupkg",
+      "status": 200,
+      "bytes": 31081,
+      "elapsed_seconds": 0.058978
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.core/3.0.5/sqlitepclraw.core.3.0.5.nupkg",
+      "status": 200,
+      "bytes": 58944,
+      "elapsed_seconds": 0.046884
+    },
+    {
+      "url": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.provider.e_sqlite3/3.0.5/sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg",
+      "status": 200,
+      "bytes": 78260,
+      "elapsed_seconds": 0.066593
+    }
+  ],
+  "archive_bytes": 31104361,
+  "expanded_bytes": 0,
+  "peak_observed_temporary_bytes": 148019932,
+  "commands": [
+    {
+      "name": "sdk_version",
+      "exit_code": 0,
+      "elapsed_seconds": 1.948,
+      "output_sha256": "a391a16c2e43840573b47a7c336fc376a5f58e13cfafb1930a338034912d6dc7",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "runtime_inventory",
+      "exit_code": 0,
+      "elapsed_seconds": 0.307,
+      "output_sha256": "eb3c76e215579818337e23177b1db1f1a06e0ba5024c1d436d3d5d3ccea58c2b",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.aspnetcore.identity.entityframeworkcore",
+      "exit_code": 0,
+      "elapsed_seconds": 1.756,
+      "output_sha256": "7b13159460d13b1ed574e3e61ad19acd2bfc87615f40edfd3ebd65f28ad1c8d1",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.data.sqlite.core",
+      "exit_code": 0,
+      "elapsed_seconds": 0.518,
+      "output_sha256": "9d49ddf5d489553d64d4e4d5a11858faccd55580b02e5e89984415fe7c01715c",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.entityframeworkcore",
+      "exit_code": 0,
+      "elapsed_seconds": 0.519,
+      "output_sha256": "a7d458c39661170a650ebfc30ab881a06d845a935760db931259c5f6d2b34077",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.entityframeworkcore.abstractions",
+      "exit_code": 0,
+      "elapsed_seconds": 0.519,
+      "output_sha256": "47c8eec9a1301e89ffe53d3d36f6a01db1b94a9a54ae47f1e8b3466e1a1bfeea",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.entityframeworkcore.analyzers",
+      "exit_code": 0,
+      "elapsed_seconds": 0.518,
+      "output_sha256": "446aef1ca6ad2a16418ab6c9a356297687bab5b667e9e8340bced3dd8159fe8b",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.entityframeworkcore.relational",
+      "exit_code": 0,
+      "elapsed_seconds": 0.519,
+      "output_sha256": "29360c1edf0f0493897715dc040e32252c7cc25b6e931057376b489460e1d9f3",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.entityframeworkcore.sqlite.core",
+      "exit_code": 0,
+      "elapsed_seconds": 0.52,
+      "output_sha256": "ae152bfe629637f7e45cbaf6103b59ba149e23819216f8e5219bc983c29eff2f",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:microsoft.extensions.dependencymodel",
+      "exit_code": 0,
+      "elapsed_seconds": 0.52,
+      "output_sha256": "2626cf8425456e84bacc59a963a6da284801c6779b8a81bb85677320c391da21",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:sqlite",
+      "exit_code": 0,
+      "elapsed_seconds": 0.623,
+      "output_sha256": "0950d5bbe309f7f012ff3001c3693e4927d52a637146d03647082d2894196f51",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:sqlitepclraw.bundle_e_sqlite3",
+      "exit_code": 0,
+      "elapsed_seconds": 0.623,
+      "output_sha256": "daf5337c3a3da2520b491973256dd4e1e7c249b0ebee9e81788dcd1adb438c0f",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:sqlitepclraw.config.e_sqlite3",
+      "exit_code": 0,
+      "elapsed_seconds": 0.52,
+      "output_sha256": "b64d0b93e1aa0c0e7760869fca2f4e412eb5568c53e9a5105cd33dfcb3240483",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:sqlitepclraw.core",
+      "exit_code": 0,
+      "elapsed_seconds": 0.52,
+      "output_sha256": "35a13fb202c571b123c76083a723eec2c50f9d0a80b71ad23b831002eab2bd5a",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "verify:sqlitepclraw.provider.e_sqlite3",
+      "exit_code": 0,
+      "elapsed_seconds": 0.519,
+      "output_sha256": "a896fed3ef1b30148bae585cdf52db13e5fd028b9fd492538042540ce61b406c",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "server:locked_restore",
+      "exit_code": 0,
+      "elapsed_seconds": 3.773,
+      "output_sha256": "92c0029e80eb074d5e512332f16df152ba4afea9d56c25024d699feac2e0f827",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "server:build",
+      "exit_code": 0,
+      "elapsed_seconds": 5.283,
+      "output_sha256": "5d345bb35bad07c4d954df970de4e75acbf663a58934655078663dcbed3e6707",
+      "nuget_codes": [],
+      "diagnostics": []
+    },
+    {
+      "name": "driver_version",
+      "exit_code": 0,
+      "elapsed_seconds": 0.398,
+      "output_sha256": "139edf2a7fac58edce76c1cde457353a14b061782e0821c89b147e961221a115",
+      "nuget_codes": [],
+      "diagnostics": []
+    }
+  ],
+  "signed_content_holds": [],
+  "phase": "cleanup",
+  "phase_trace": [
+    {
+      "phase": "security_audit",
+      "elapsed_seconds": 0.17
+    },
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.363
+    },
+    {
+      "phase": "dependency_and_build",
+      "elapsed_seconds": 0.366
+    },
+    {
+      "phase": "runtime_setup",
+      "elapsed_seconds": 23.032
+    },
+    {
+      "phase": "server_launch",
+      "elapsed_seconds": 24.163
+    },
+    {
+      "phase": "server_ready",
+      "elapsed_seconds": 28.011
+    },
+    {
+      "phase": "driver_launch",
+      "elapsed_seconds": 28.011
+    },
+    {
+      "phase": "driver_ready",
+      "elapsed_seconds": 28.074
+    },
+    {
+      "phase": "browser_session_create",
+      "elapsed_seconds": 28.074
+    },
+    {
+      "phase": "cleanup",
+      "elapsed_seconds": 73.076
+    }
+  ],
+  "scratch_free_bytes": 157854613504,
+  "affected_pins": [],
+  "zero_entry_pins": [
+    "microsoft.aspnetcore.signalr.client",
+    "microsoft.aspnetcore.signalr.client.core",
+    "microsoft.aspnetcore.http.connections.client",
+    "microsoft.aspnetcore.signalr.protocols.json",
+    "microsoft.extensions.dependencyinjection",
+    "microsoft.extensions.logging",
+    "microsoft.aspnetcore.http.connections.common",
+    "microsoft.extensions.logging.abstractions",
+    "microsoft.extensions.options",
+    "microsoft.aspnetcore.connections.abstractions",
+    "microsoft.extensions.dependencyinjection.abstractions",
+    "microsoft.extensions.primitives",
+    "microsoft.extensions.features",
+    "microsoft.aspnetcore.identity.entityframeworkcore",
+    "microsoft.entityframeworkcore",
+    "microsoft.entityframeworkcore.relational",
+    "microsoft.entityframeworkcore.sqlite.core",
+    "sqlite",
+    "sqlitepclraw.bundle_e_sqlite3",
+    "microsoft.data.sqlite.core",
+    "microsoft.entityframeworkcore.abstractions",
+    "microsoft.entityframeworkcore.analyzers",
+    "microsoft.extensions.dependencymodel",
+    "sqlitepclraw.config.e_sqlite3",
+    "sqlitepclraw.core",
+    "sqlitepclraw.provider.e_sqlite3"
+  ],
+  "advisory_status": "EXACT_PIN_SNAPSHOT_REVIEW_REQUIRED",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "lanes": {
+    "server": {
+      "package_count": 13,
+      "restore_issued": true,
+      "build_issued": true,
+      "restore_passed": true,
+      "reviewed_imports": [
+        "microsoft.entityframeworkcore/10.0.15/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props",
+        "sqlite/3.54.1/buildTransitive/net9.0/SQLite.targets"
+      ],
+      "restored": [
+        {
+          "id": "microsoft.aspnetcore.identity.entityframeworkcore",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.data.sqlite.core",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.entityframeworkcore",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.entityframeworkcore.abstractions",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.entityframeworkcore.analyzers",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 0
+        },
+        {
+          "id": "microsoft.entityframeworkcore.relational",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.entityframeworkcore.sqlite.core",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "microsoft.extensions.dependencymodel",
+          "version": "10.0.15",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "sqlite",
+          "version": "3.54.1",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 30
+        },
+        {
+          "id": "sqlitepclraw.bundle_e_sqlite3",
+          "version": "3.0.5",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 0
+        },
+        {
+          "id": "sqlitepclraw.config.e_sqlite3",
+          "version": "3.0.5",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "sqlitepclraw.core",
+          "version": "3.0.5",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        },
+        {
+          "id": "sqlitepclraw.provider.e_sqlite3",
+          "version": "3.0.5",
+          "raw_signed_source_verified": true,
+          "selected_member_count": 1
+        }
+      ],
+      "lock_byte_equal": true,
+      "source_isolation": {
+        "project_sources": {
+          "shape": "dict",
+          "sha256": "c12e7b1830cb063ac1e5f6f3440f50ab098a658c72f8549e45a4c555e9fe1bb1",
+          "count": 1,
+          "entries": [
+            {
+              "shape": "str",
+              "sha256": "7ec70e6d7f8a9ae8d9328c4f9c9f85d9b6e7c3fb67001802b8de56f44c189b07",
+              "class": "exact_local",
+              "canonical_equal": true,
+              "characters": 55,
+              "representation": "absolute_drive_path",
+              "safe_suffix": "verified-feed",
+              "redacted": "<temporary>/verified-feed",
+              "value_shape": "dict",
+              "value_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "value_empty_object": true
+            }
+          ],
+          "valid_shape": true,
+          "verified": true
+        },
+        "package_folders": {
+          "shape": "dict",
+          "sha256": "c4cee179d8dee23431dcd2f1cf04cd9ea6c788cbcd66e2f7bdd7e5ab6bbfed1e",
+          "count": 1,
+          "entries": [
+            {
+              "shape": "str",
+              "sha256": "8e8b26458e9cef2e24ce7ece75d1f486148564dd5c4d4833530ef6d97b52c99f",
+              "class": "exact_local",
+              "canonical_equal": true,
+              "characters": 50,
+              "representation": "absolute_drive_path",
+              "safe_suffix": "packages",
+              "redacted": "<temporary>/packages",
+              "value_shape": "dict",
+              "value_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "value_empty_object": true
+            }
+          ],
+          "valid_shape": true,
+          "verified": true
+        },
+        "fallback_folders": {
+          "shape": "list",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "count": 0,
+          "entries": [],
+          "valid_shape": true,
+          "verified": true
+        },
+        "config_paths": {
+          "shape": "list",
+          "sha256": "5a1f655387a05c23df92ce64381ebea210ac572791f29c2192db31ef34d2bf1c",
+          "count": 1,
+          "entries": [
+            {
+              "shape": "str",
+              "sha256": "aceafd1c2aea8b237e61a5a321b1726f847ffe6417bced7c843494a9b7218542",
+              "class": "exact_local",
+              "canonical_equal": true,
+              "characters": 54,
+              "representation": "absolute_drive_path",
+              "safe_suffix": "nuget.config",
+              "redacted": "<temporary>/nuget.config"
+            }
+          ],
+          "valid_shape": true,
+          "verified": true
+        },
+        "config_declarations": {
+          "sha256": "29bbc9e09a8e6c4c6dd269cc4d849451fbca52f0edea3e066a808c9edf1a1999",
+          "package_sources": [
+            {
+              "tag": "clear",
+              "name_matches": false,
+              "value": {
+                "shape": "NoneType",
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                "class": "unknown",
+                "canonical_equal": false
+              }
+            },
+            {
+              "tag": "add",
+              "name_matches": true,
+              "value": {
+                "shape": "str",
+                "sha256": "7ec70e6d7f8a9ae8d9328c4f9c9f85d9b6e7c3fb67001802b8de56f44c189b07",
+                "class": "exact_local",
+                "canonical_equal": true,
+                "characters": 55,
+                "representation": "absolute_drive_path",
+                "safe_suffix": "verified-feed",
+                "redacted": "<temporary>/verified-feed"
+              }
+            }
+          ],
+          "fallback_clear_only": true,
+          "audit_clear_only": true,
+          "exact_mapping": true,
+          "verified": true
+        }
+      },
+      "compiler_references": [
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Antiforgery.dll",
+          "sha256": "7bc6cdb75f2eef0fb14eab3b7a639ec0558e603221f67d4ab861f1a3393b5c8d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.Abstractions.dll",
+          "sha256": "36000a4f6820fd9d987aa64aa70573a0f4c385ecff4ed95b0fdaaf58c7401437"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.BearerToken.dll",
+          "sha256": "0720aadec6f0d4b8f985441a8e3677769ff1518d8084b55450fff8aa0d4c5f4c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.Cookies.dll",
+          "sha256": "2f295b953be273c2de8697467ad937960a6005ed3455db6efa3607afcd739b53"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.Core.dll",
+          "sha256": "7194eeba1ad95e0cfa81e0331c7ca2e522a11aeb54338954b3fcc6327b48658f"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.dll",
+          "sha256": "17f277d2005f0888a93362cd2d211acf80013e9775df539ad773ae65750754a0"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authentication.OAuth.dll",
+          "sha256": "9e02b5d6b65cc3fb923771aa0cf584d7091e6c1872b43cb187d73ba7d4450cc5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authorization.dll",
+          "sha256": "dc6266c2598b4ae499dc12d978593fd3256fb45dfaff8f42a57b890b55c8058a"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Authorization.Policy.dll",
+          "sha256": "d47706732e14d3abdba9768d26ef6d80994c2616c4a377f7aa7d127b083980b1"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.Authorization.dll",
+          "sha256": "0fbde5d9f84ee0bcdd98f3256899f57b2f6a0aed1b502d9ff2f2a407142a91bb"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.dll",
+          "sha256": "06fe480d7c95ae98104b7cbf16425332da5057c79978dd66cbe66a7b94fb887d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.Endpoints.dll",
+          "sha256": "f8e7d036bb2acccc537521b1fd4b048da04f4de3b10e3cef32a222573dfe486c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.Forms.dll",
+          "sha256": "0256422fe86cccd5af74aad5a257bf41ea76670399187013822b4d95e8dd521e"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.Server.dll",
+          "sha256": "a9131d9249c33f32f26d7eabeb19d545f3a9d733e7625acc99ee5a49f16e9366"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Components.Web.dll",
+          "sha256": "5d2108e69b29ec632ae3c7368507b4efb8445da93bd608d54497710a4e843613"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Connections.Abstractions.dll",
+          "sha256": "7f89e83a91b13d0d8601e0eeefcf9e1aaccc788a13e29a9db9dbb5cc8c92d018"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.CookiePolicy.dll",
+          "sha256": "25e432f465d598e019db121b5707f9cd3748968d5ab6193df0e2732f009ee520"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Cors.dll",
+          "sha256": "8c03101d8cac728738c5f275cedfadfc6f0e7f248343c47f4e1d2ff904623e16"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Cryptography.Internal.dll",
+          "sha256": "ff7b713736fc5d709b591403055763137f9fee1f0442549b9b4014d8d3fed2fd"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Cryptography.KeyDerivation.dll",
+          "sha256": "cf2e6cc14ee648b8f9c4550a38bc544b5e05f95a6e5a14ec70dd6be2940ec56f"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.DataProtection.Abstractions.dll",
+          "sha256": "8570e77bdc00231d5b3bc24096a5c20b34bd25601a81dfdfff0fdaa933a15ae7"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.DataProtection.dll",
+          "sha256": "863320df7d47a9eff03423f4b4e83087576f7fc48370282753021ea28d8aa3a5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.DataProtection.Extensions.dll",
+          "sha256": "e0d0671d84e3b84952cde2ca8bbe76ce11d8d83efe923f0d4eeceda7a2dc264b"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Diagnostics.Abstractions.dll",
+          "sha256": "11f3f0f71adc56269885571d1e9450a6164f9002e45ac2960ba4d790d08abd0d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Diagnostics.dll",
+          "sha256": "b725c720bf16c702a2db9d6261d9774e847b35c911eea3c1befa593a22f71ddf"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Diagnostics.HealthChecks.dll",
+          "sha256": "5f32e3bb4c96b0407d7f5aa139b45207cee5d56a7bd1744230032908be12b1fa"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.dll",
+          "sha256": "450b799efe1973dbe3f3e1c2226813bd26d1375784e8d2dabaf0259e4f267ac8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.HostFiltering.dll",
+          "sha256": "434c80ddc696f9f7043afe08102ed5ecb598b541be5737a3cf642204b55fb931"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Hosting.Abstractions.dll",
+          "sha256": "aa30fb2bed766ef74dcfe8b9bd144c6a93b0c9d101518c9150f2e5cfd8b794f5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Hosting.dll",
+          "sha256": "0969ac2c4b74d2e585ffc36f31e2a347214cced9728780165f994a854989d243"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Hosting.Server.Abstractions.dll",
+          "sha256": "180da4280964815992d5b74cadcabec858ab2c6dee7efe4863542fe2cddc631b"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Html.Abstractions.dll",
+          "sha256": "5d2da30545d669307052fa2e16513202427b9650fc265ae7228d9f0f08cc6caa"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Abstractions.dll",
+          "sha256": "5fb5ab8b5467b0f2f361c1b831382b8873f53a8f0e0c63534e91a34c985769f2"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Connections.Common.dll",
+          "sha256": "8d636c5c2e091f015b06f7f8bc917b008b4afbb77f8fd0b159df455a6de761e2"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Connections.dll",
+          "sha256": "b3637a7526a2f328d33e797a799ae9699289ac68efdf7b427ea9b0da8e9aefe2"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.dll",
+          "sha256": "1a08a1c45b231360255fe6a763b06572f516cb93d02fa9f0883d2162d1259757"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Extensions.dll",
+          "sha256": "df3753eebea5c2bb9168d3e762061e09c9a157cb8bad3e9145985979fbeac81e"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Features.dll",
+          "sha256": "b7d10d46ae6c08c0daac6b8e03248b71814c93fe35a554a768be498d228412a5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Http.Results.dll",
+          "sha256": "57994db8db05579562e78cca64db99348bac13c8e65115755af221ae3a10e571"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.HttpLogging.dll",
+          "sha256": "77374904426478ef60cdf219a927016e7c321ced798b6e5be4e064fdd8d37b21"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.HttpOverrides.dll",
+          "sha256": "f965f3c84e702b2048871db8a024c6017be2951565a5f53737a4470a812f705a"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.HttpsPolicy.dll",
+          "sha256": "42e2058798627249d00e292ff0e485cec2819c59c6aee2e6366815f7b25e6239"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Identity.dll",
+          "sha256": "65d3a480c07da3459c53922bbb6e3837d36f2de3dbc24cfb993f4825b8afdd8e"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll",
+          "sha256": "72730830b673282e5aa4ef6270b13d7a46e73a752eac4aaaf4d0192acd12dda3"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Localization.dll",
+          "sha256": "df4599ed1adcc49d02440f3f52ce83a0fa767416ec2eca0a937d61c549d616f8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Localization.Routing.dll",
+          "sha256": "524a16f25025ae60a0cc57ede5c90f4c714cdbed3db5dfaff6aa537d47a43ddb"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Metadata.dll",
+          "sha256": "7ab52879baa2ea8f059e965f39dd2c6bd6fadabb817323d4b86724497dfe6bcc"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Abstractions.dll",
+          "sha256": "8e560e8f9f0e9abaf035f572f55a26334cf0f2fd229c85bd7cc06c93da9311a4"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.ApiExplorer.dll",
+          "sha256": "21c841d9d9f2ea93202bfce9403cd149fffc288930d32934dd45b43996b56bb8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Core.dll",
+          "sha256": "40cea346c5cc82da6b7285bc08030c36ff0f08254b22707696d66bcd7e518d72"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Cors.dll",
+          "sha256": "b0adf2182275d17f09909493c4beef315bb6814818c931289d44afe9e989299c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.DataAnnotations.dll",
+          "sha256": "82ec14f3f379f33c36d9dbccc438e7a079e6530ffc36be5924f450fe9ae2cd58"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.dll",
+          "sha256": "593b96eb512860b1fe4fdb08e42e805613fc985967800cac26c62b517be148ea"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Formatters.Json.dll",
+          "sha256": "d9d9b37398154ceb69403ecd196f7a31f0c5499ed2d5f2ccd50e13ba1204710d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Formatters.Xml.dll",
+          "sha256": "332577cbb4e938039982d2b6912a044055e6d77afddbacbbb6a73e162c03967b"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Localization.dll",
+          "sha256": "7080370b595b483abf7cc86c4a508979f6073bf4bc62f84a7ecd5bb4a995b0b3"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.Razor.dll",
+          "sha256": "ee9da9e1fbebe4ea96794379785164537d3d6cee7ed927cb51fc2f426556ef03"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.RazorPages.dll",
+          "sha256": "69452f927d2ad2676251e8a883efa335dcf550bd42c13a8d87e07b876ee8390d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.TagHelpers.dll",
+          "sha256": "a1c6c8e5d22dfe918bc5ec6779fef65fb6527cb9305ec7845829f8dca48a71ec"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Mvc.ViewFeatures.dll",
+          "sha256": "18a7f97eb1c7dc9690fb8e0714755ddb25fb2bf7fc20b83953bf6d83627d5cb8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.OutputCaching.dll",
+          "sha256": "3515738cd3bb5aeb0b338ea7c7a3653f4f04c8284a1d7619b8f55ceb80349995"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.RateLimiting.dll",
+          "sha256": "4783d0e220a2f64d368a202fa917686aa61f40cfd44efabe87dd0fd7a3c43520"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Razor.dll",
+          "sha256": "0c3ddc85e5a88c193228f6f113096a955ca274fa8af62d81af737acb78190de0"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Razor.Runtime.dll",
+          "sha256": "545291fc498ecc219033d874042f890cc58013430c83d8a8ae84fb07b7b35333"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.RequestDecompression.dll",
+          "sha256": "6124c9d05a69070b49914b93840d5cebedc52858389a5c56a126c1646deb9846"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.ResponseCaching.Abstractions.dll",
+          "sha256": "b49cd8bc273783bf640d12cf9b7fd9544c1b6836ab391365666b7b640ef64684"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.ResponseCaching.dll",
+          "sha256": "80fbabd8278e4e6feb6c9699e7b33835a263f2b76b45bc9d526d2aabaf7c50c6"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.ResponseCompression.dll",
+          "sha256": "575801d0b07b35cc47d9b052e52daa753d20b4d21da8c8ba1a23699a7d9edea0"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Rewrite.dll",
+          "sha256": "6a57b509bd8e9d09ca7637721366b405dd6a51cac573e7ade13ea3fb31cdb80c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Routing.Abstractions.dll",
+          "sha256": "de285ad1c30633b9d16b45a3670a5b15ce2bbbd956cb50c868e86e64d68e9ff4"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Routing.dll",
+          "sha256": "da1096b72dbac88e3b6908592c9fbfd86bac148a6c9354953abccae5bdc9190f"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.HttpSys.dll",
+          "sha256": "9707f0425f1e89c801ecc185fd16815d63e4d8e6ebfd10208c6f199a823b7644"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.IIS.dll",
+          "sha256": "529bf057599172de521124cd9dc5c81a96645c4072e91d5c92f917513846e965"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.IISIntegration.dll",
+          "sha256": "2cdd745d5ddb0e440f918f4a237b1f41520b95d5981b54433216991240350654"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.Kestrel.Core.dll",
+          "sha256": "edd9e873e0933fbfa0e03bd851b51e77050d5bebe736c6e3b553b29db27123f9"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.Kestrel.dll",
+          "sha256": "469bca23aa06fcec8edccce956922e9acf3734ca4159517a52a074d6d2c599b1"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll",
+          "sha256": "d4b70d36f045389adebf0b637de014c307712f82f3dafacc1dd96168daee2ac5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll",
+          "sha256": "448784a3780d1394f6bb7b77b39bd40402335c4722f65c27ca51c8a985dcf768"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll",
+          "sha256": "6e63b8caa2bfa7dffcb8e9a7f6b1544c2054bb8c35049f6051361c240811d268"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.Session.dll",
+          "sha256": "5352f9d13a9dcff85429695b9f6ab5a0cae498e793883b08112d8783581218c6"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.SignalR.Common.dll",
+          "sha256": "3bbbd20a52f8f6c9a3d5c66eafbe8ad67351bd43a021ccb305fba6e8d2ada9bb"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.SignalR.Core.dll",
+          "sha256": "90e3c77601ba32e0c5a075240ba9efa41eefeaef3532b63e2da70deaf6c22bc3"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.SignalR.dll",
+          "sha256": "25c544115f10d8ac342bc1f13a5f446cbec8faa8743127eb1472647d1e550239"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+          "sha256": "273975e7cbaaefdf8e80fa9361b7ae4e00f2a01c375859f433e4dc487590d2ba"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.StaticAssets.dll",
+          "sha256": "5ccfb6e47a294b54a9b90458317e8d7de4a4c5b532775b315770a9e1d13a0dbf"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.StaticFiles.dll",
+          "sha256": "5af316faac3b544ba9eb6ef59a8bcafdbf3c43b3ac938f78d4335db2622ef3a5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.WebSockets.dll",
+          "sha256": "b130d413a0f517b022af0e3ec40585e7b646ad425906135e9d23450859e56f9b"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.AspNetCore.WebUtilities.dll",
+          "sha256": "49eef554b459136f1c890019fbdd69646ba5a90334598312ed9a5d07b18e5647"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.CSharp.dll",
+          "sha256": "a1c03fccd3c9311dd531c7d7e5ea3fa2df2c12427e9903a21227409239f482db"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.Data.Sqlite.dll",
+          "sha256": "6db4849bbdfd10a8f675cbd30f188903b9e1c193894c9d30f84bdbc41442e202"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.EntityFrameworkCore.Abstractions.dll",
+          "sha256": "f31bb4b2260ca542538c75c6998cf05445de0187f0df19a900c792ed7d7bfdff"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.EntityFrameworkCore.dll",
+          "sha256": "43d486891d48045957bcd538bc6ed9519510ba3ada75df8ad618c003ac2f15b3"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.EntityFrameworkCore.Relational.dll",
+          "sha256": "fcec4758f845b3cf38c5187694d8741d65417da0631a5aa0bc3888151694f869"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.EntityFrameworkCore.Sqlite.dll",
+          "sha256": "10c5de64ec8e52abc0e5cd0057e5aeccfdb2aa4d29cdb7a15ed52eb2e3d200c8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Caching.Abstractions.dll",
+          "sha256": "8180195f6dd55abf31e886d8f065f0a0fd6d27c1265cf6eb9c296ed0d8cdee33"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Caching.Memory.dll",
+          "sha256": "7514f363c7c1f1f74a120d626bb51b42a7cac744d5236254777d743498ab6917"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.Abstractions.dll",
+          "sha256": "bea396377f71e5ad6a73209d276a2fa4c17049325767db6a86e76b9ba78a946c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.Binder.dll",
+          "sha256": "75d4188a78d7a96e2d87dcdf3001e05b47bb33c6559ec27a0ff48f1f9d7332be"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.CommandLine.dll",
+          "sha256": "762c6fb1c22865fd709f36a468eec5697425e0bc61b2ee075eb005110d8f805c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.dll",
+          "sha256": "0fd805722251b9daa5a4e122000edaf9b90de630e93f42bbb9e58dab83477503"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+          "sha256": "7e989df087e9197e03eba5a30131dd93d8118c843cdffb5cb21253b364f5a908"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.FileExtensions.dll",
+          "sha256": "0f38686e2059200b1d5140332cc2d3cc48796921f9fb27c0711d225deb66d189"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.Ini.dll",
+          "sha256": "321704ee57ee3382f35eb0d6cef36714c4139326cfd6158caed56d940de10458"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.Json.dll",
+          "sha256": "b3282dcdf1b8f35997a7999cb221e9e6aec9b7d10bcbcab65069d73cff5d3f82"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.KeyPerFile.dll",
+          "sha256": "7df6fbcc61367b15ea5d0a2644340ecbad5343bb252718d2ab9d2dd61bed7159"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.UserSecrets.dll",
+          "sha256": "48ec0e20fde0c2f2c86e0cdd6ca0ccf1264f6ebe4a0980091f0a501fc6232f21"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Configuration.Xml.dll",
+          "sha256": "3c0ab0cf4e1da609b59de6999b4e012d138d1b8f129e4247608f18587cdd61f5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+          "sha256": "55780e0d7c166396dd0802602b23d9d0246f37ed40567a17715d0f67ccb46dfb"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.DependencyInjection.dll",
+          "sha256": "e57b17beb097a0f5be277f12e6c7fd78e0a64bda97caa3572bdabd4a02a0584a"
+        },
+        {
+          "family": "package",
+          "name": "Microsoft.Extensions.DependencyModel.dll",
+          "sha256": "96253269a7f0114c62f5901f9a0909cb1978018ee387ec99370372c58b5cadc6"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Diagnostics.Abstractions.dll",
+          "sha256": "c233d152310cf63a56965c85126105578628c1b85ba9f9a4143052c7d0165779"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Diagnostics.dll",
+          "sha256": "5bb8b12905defb73a29549625ced4647da879ee7e578407bb0ab3a2a331aac7b"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+          "sha256": "85d058f1802b4936311858d004695a8e7dc6140b244da265021e0bc1fd5bd844"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+          "sha256": "db64f630f7b431cf3bbb66cf30fa9f1c9353f0df8e9b1f371df3bc00643e8319"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Features.dll",
+          "sha256": "2e8abbc02a3cf4041912b129ec8997a785d22eeb9b36846393308d862e18aed8"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.FileProviders.Abstractions.dll",
+          "sha256": "0a4da9852d9a306b45dc8895749e7f61fcf6163c9222b904ca7dc4f5dd1d3417"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.FileProviders.Composite.dll",
+          "sha256": "46793f7ad545765a15eddec45f8176cae32615f573a65445a29ae317492357f5"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.FileProviders.Embedded.dll",
+          "sha256": "1ec8141889c1a9dbfb94dc87f324393a7c4427b026b2b4a3d0472b74e740f08e"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.FileProviders.Physical.dll",
+          "sha256": "6729a12a88710177f875b5bf1e225a66199387eb7488960eefaf17a4f9c9abaf"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.FileSystemGlobbing.dll",
+          "sha256": "b525bee0d835256179cb7adf94df86055049fdad4ecd50fbad8ad863a07d2dff"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Hosting.Abstractions.dll",
+          "sha256": "fe66b24ac4600cd34ba5a59e3d44f70def4288429f6d6c9270fff4fcf6fc7dc3"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Hosting.dll",
+          "sha256": "9d5f81950ef244ad4811f865da6888317aab55f813e5a6b82c05af230df2e47f"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Http.dll",
+          "sha256": "53db129a7b4a2fd21b262fb32dd1e00af499ef5a8cd5696ac787abd6aa7c0b0d"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Identity.Core.dll",
+          "sha256": "77c20269fd8f80b848f6de2490bf1320c086509da06e73e2f777341048ff7d96"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Identity.Stores.dll",
+          "sha256": "353a8879cd50ec4abecacb32a5e29afaab03cbfa5652b757766bbc6ff21843bf"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Localization.Abstractions.dll",
+          "sha256": "892bbad5d598e792ec587cb5da0896ee891eca5501d40231bb8816f194e8d0f3"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Localization.dll",
+          "sha256": "945a080425ceea58a8f89f5685e2c54e4c9974b236fb3feba97e43b60391d075"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.Abstractions.dll",
+          "sha256": "31af0a2489cb7e74f384674a4e31d9eefe96c05b5e813123a8f087c077c8ffcc"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.Configuration.dll",
+          "sha256": "61fffba3ea22c6fd872887d3535e2a0327f9271a05c90c36cf44247ae5b33345"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.Console.dll",
+          "sha256": "6ada4e7bf039e61c7a6fea6e76f915a254df9c1783c1b045280d46546bc9f210"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.Debug.dll",
+          "sha256": "2db24d6c20ed55f627f6d5c7e73917942347fab5f570391adc2a3f153e7fd380"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.dll",
+          "sha256": "a500b779610e15606239bf1476bdb9aa32cb86f85a0df831c1efbe47fbdeec99"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.EventLog.dll",
+          "sha256": "c05bc8a83f0f1bc31cd5c814cd9d4a3f4028370824b97fa4f218ea81ef186e76"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.EventSource.dll",
+          "sha256": "cb9aee5946acdd87f4e4f1e4abb2d4e7a518eca7310edbb4f63d7120c3158b51"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Logging.TraceSource.dll",
+          "sha256": "cf76621993214c8e10d44727d0b73b8ca87efd0d199cdd494de3252fcc7e50cb"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.ObjectPool.dll",
+          "sha256": "404aacc4e0bb43a1074908758a0325970183bb19d489e946006952e46d845422"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+          "sha256": "ac61a7cd43eb8c233a78836c5eb8a9e272faa6535025550e517d4eccbd6bd2f9"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Options.DataAnnotations.dll",
+          "sha256": "541dfa2c935b87fabebe16b9af163de62c644270663d699ce4dd6f3c466591aa"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Options.dll",
+          "sha256": "4a50734551ed163c96248f81dc19504ed92b4250597cf60ff09f2a8f91113449"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Primitives.dll",
+          "sha256": "db30651ccbbefa0c858752e99c647cd81b0e460a55dd333f0f98df2495bf0c82"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.Validation.dll",
+          "sha256": "b2778281a2952591acfb9fb66d605ed92a8db25caa76226e5e32d5b2288bc031"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Extensions.WebEncoders.dll",
+          "sha256": "342f51ffe8f7c50470afba1fa2ba80b27c99653e02667eccc4d5da90afe398c4"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.JSInterop.dll",
+          "sha256": "aaee48464b70c13a4ebf7a42d08e29cdf36737b8a2d8d1bbb02292d57e057408"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Net.Http.Headers.dll",
+          "sha256": "e11daf88971cc04d44c34288b210bbf64d80dba0d906b81004e3cf8d52e13d13"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.VisualBasic.Core.dll",
+          "sha256": "36c921bb6fe5245cdd230204e8edbba1df920fc76e17b52dbe027ec13add77a7"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.VisualBasic.dll",
+          "sha256": "1af2d7c70e0c1e8829587d681e064b1df337b9fae69bfc954172490fb830367c"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Win32.Primitives.dll",
+          "sha256": "96e89f2da46204011880789bc641500cf74b9a43f5d7fffd141d4a60a779bb89"
+        },
+        {
+          "family": "framework",
+          "name": "Microsoft.Win32.Registry.dll",
+          "sha256": "76e7223f5cb685498173eb4f378c8046a4f0fef9fc457b05a9a93605c7986076"
+        },
+        {
+          "family": "framework",
+          "name": "mscorlib.dll",
+          "sha256": "2129b26e6f011805e03fdcfb65d56f2a968c2a783e32eea9ec6678af106cdd48"
+        },
+        {
+          "family": "framework",
+          "name": "netstandard.dll",
+          "sha256": "6b7a22cce7004dea2d1747db1f150e2809afa7d41508b1b288f967ec1332f2f5"
+        },
+        {
+          "family": "package",
+          "name": "SQLitePCLRaw.batteries_v2.dll",
+          "sha256": "1ee3c6ff4d39171690d6ff6f84b4d876ed038ca28e39bb6e74995f52d2aacf8b"
+        },
+        {
+          "family": "package",
+          "name": "SQLitePCLRaw.core.dll",
+          "sha256": "b72c9dfe1479a568d6b84e249eaf949e76c757888f8056fb6ddb9c0480e0dd25"
+        },
+        {
+          "family": "package",
+          "name": "SQLitePCLRaw.provider.e_sqlite3.dll",
+          "sha256": "1d4cb69b3aaf6a9cf40dfe179cc16dd678f12bc024b212d4297654e0a29e220d"
+        },
+        {
+          "family": "framework",
+          "name": "System.AppContext.dll",
+          "sha256": "5824233c5a6129f5741e1e0bd14f60a58a38600bac384dc8b3cd09f969d67543"
+        },
+        {
+          "family": "framework",
+          "name": "System.Buffers.dll",
+          "sha256": "b569db17c9a66433310a3b71a86157f025ae573f60d4bb4e20e5d1c3cac94896"
+        },
+        {
+          "family": "framework",
+          "name": "System.Collections.Concurrent.dll",
+          "sha256": "cf050dcabbd2efb8b8e47d377160250fad44d32ec501ad8b6db82e8349c68dba"
+        },
+        {
+          "family": "framework",
+          "name": "System.Collections.dll",
+          "sha256": "5291a8080cec5ce08703a7e2b0da5ca3e1e61c9a1ead9a9c5384a4be1f4ccfa5"
+        },
+        {
+          "family": "framework",
+          "name": "System.Collections.Immutable.dll",
+          "sha256": "9bc9a7d36725d9a07a02770633870be8d62bea0584e224be839ea58e5108cdd5"
+        },
+        {
+          "family": "framework",
+          "name": "System.Collections.NonGeneric.dll",
+          "sha256": "47356302f3ec77dab8b52be626dd24ef384f5eab6c2dfeb6e879ef61fc2e2708"
+        },
+        {
+          "family": "framework",
+          "name": "System.Collections.Specialized.dll",
+          "sha256": "e715f6cc3a9fce2bf6d4c383c367eb585240df214b1dec97b9b6355836cde05b"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.Annotations.dll",
+          "sha256": "6df9941244d2ca015be5ea99f3e4045a4bcc732b1518ba6bd07de4926c2b5b98"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.DataAnnotations.dll",
+          "sha256": "0b47479c27b050e90cc0c232561781f71a85df75686758eff459890e73045d81"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.dll",
+          "sha256": "6ab65ac403c6a1bf8392b24d098d2734f4a8ea3f6c674b64c9219b01d8f09991"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.EventBasedAsync.dll",
+          "sha256": "355f17680e4bde9fc2c3151e0a7bbd73e80fe0ee8c29b9384aca656f880baf73"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.Primitives.dll",
+          "sha256": "778ffd5f0b0969aef963afc617817d3356e3c21ffb7e1f2a86a405fd491156cd"
+        },
+        {
+          "family": "framework",
+          "name": "System.ComponentModel.TypeConverter.dll",
+          "sha256": "70b250ed0d33af1d351d9fa6e60922f3b3b45d6c211b8e56eb1d26bc6294f950"
+        },
+        {
+          "family": "framework",
+          "name": "System.Configuration.dll",
+          "sha256": "1f7c4f09bd5eebb988c7f6b16db293260a7ffdaf30e407ee44d1e492e83ae78f"
+        },
+        {
+          "family": "framework",
+          "name": "System.Console.dll",
+          "sha256": "33fff2acc52bf04fb8398afc33bf1ba1e8035e97d0ff37fd195ada6390b2b86a"
+        },
+        {
+          "family": "framework",
+          "name": "System.Core.dll",
+          "sha256": "7828fa13325f9b97ddd8d8e6dcb1cc54de1afc5fb2dc69a29f86ca686fb8e04c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Data.Common.dll",
+          "sha256": "4836bd8f950fdcd3ac6675e16d2dbdf0a55dd4b1bd5c33c6a7891e9e014d0027"
+        },
+        {
+          "family": "framework",
+          "name": "System.Data.DataSetExtensions.dll",
+          "sha256": "f7dec6629d252f03e1c90e0a2ead24e482a2a24914101710391aba6dc8a453c7"
+        },
+        {
+          "family": "framework",
+          "name": "System.Data.dll",
+          "sha256": "c9ca5f24741a7170e509ba00a589c13ac43dfc497c94b88d7d265e7d87a8c4fb"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.Contracts.dll",
+          "sha256": "abb02620f56eabfb67697204b7849bb2b60a46590c5837ab2a976cb279793d41"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.Debug.dll",
+          "sha256": "54340793a5d2f86aedc1573f0c438bb53ff810c13ad839362fe153a560acb9bc"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.DiagnosticSource.dll",
+          "sha256": "ed71a190d5bdd55f8f6b9200dbeecec4c0a81db4986f3e3c4f629fa8ae88f21a"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.EventLog.dll",
+          "sha256": "52c8945373a3483aaa8bf5ded48bb2c1c88f154eea96482a0327c25ba1ab3975"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.FileVersionInfo.dll",
+          "sha256": "8c2a28dd6013a27d92817035528a677349e947d80380aac10912de487cfb0110"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.Process.dll",
+          "sha256": "47f5b8565653b349a18f7d9feaefc66a9f845f362043531c82f585362f4e227c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.StackTrace.dll",
+          "sha256": "aa7b33eba0d9296c0b156bb8a1a9680c3f3f07285984de90fbf9fd036c3ad04c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.TextWriterTraceListener.dll",
+          "sha256": "f02eb8967d3c14e4699766f69a34cad4316f94a6f5849dd02545702bfab15a0a"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.Tools.dll",
+          "sha256": "a39e302a28f1f35cd9cd975c52358c7796330080920ddc4dcd3b336760b769fc"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.TraceSource.dll",
+          "sha256": "440cba0ba25e80ac99566384b77afa7c2fa51c73d82d73994430c5755468fad4"
+        },
+        {
+          "family": "framework",
+          "name": "System.Diagnostics.Tracing.dll",
+          "sha256": "d1786a8092c2be01aa8e91edda3988608540a0d3c0fe4258d3b4b9b54b373f3d"
+        },
+        {
+          "family": "framework",
+          "name": "System.dll",
+          "sha256": "97a1f413d77e9c3d92c9a36c6de8e1608bbac801b75046785516ae1e82c397ed"
+        },
+        {
+          "family": "framework",
+          "name": "System.Drawing.dll",
+          "sha256": "76163a1b4918236bf2041036e76d83d75e0405a7a7022168121d21b3aa80e30d"
+        },
+        {
+          "family": "framework",
+          "name": "System.Drawing.Primitives.dll",
+          "sha256": "ceaae74e826a88c7c88d5cf8a3bd9865f4e2b4019cdeb9a4eaffa3ae8a13f5c1"
+        },
+        {
+          "family": "framework",
+          "name": "System.Dynamic.Runtime.dll",
+          "sha256": "02b2c3fd58f793718fd4a0707993b3cfac272541166ada7b0373902fe5fc6384"
+        },
+        {
+          "family": "framework",
+          "name": "System.Formats.Asn1.dll",
+          "sha256": "84e99937864d91f673ea8e00a8ff2e405488f6c7db98fde33f119d823a835464"
+        },
+        {
+          "family": "framework",
+          "name": "System.Formats.Cbor.dll",
+          "sha256": "c11382e1bb2dada938b17336b8ec13f84463fba74f670610ba6315a03f80166f"
+        },
+        {
+          "family": "framework",
+          "name": "System.Formats.Tar.dll",
+          "sha256": "92aa7fe2d10e6cfb56c799ef730ff3bdc755621742d75e52db90d9a75da84eca"
+        },
+        {
+          "family": "framework",
+          "name": "System.Globalization.Calendars.dll",
+          "sha256": "d169ed333b4bab2d6f9ba6a0fc9e4f1a8301e97e9c265a46d949ea5651080c0d"
+        },
+        {
+          "family": "framework",
+          "name": "System.Globalization.dll",
+          "sha256": "bdeb8d26d917976915190c6213907967b5a2ce83b7c575b67a71d121993dfd24"
+        },
+        {
+          "family": "framework",
+          "name": "System.Globalization.Extensions.dll",
+          "sha256": "4a5ff15607bb3af1016a471eb2e3e93b94ab60da4b862de5de9aea27fb1ddf8a"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Compression.Brotli.dll",
+          "sha256": "984cec8f8d2ee4110329858d3f3febb0257d1aef60f170e30d0af540ae71716d"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Compression.dll",
+          "sha256": "105158fb3a4c19a89311bb52ed077a65425584b676100efbbe8e6ef5cc423929"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Compression.FileSystem.dll",
+          "sha256": "889ecc7a7c5b44071aab2826fd6d6b8dad8b88ea04119870a3e4f2caaae95009"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Compression.ZipFile.dll",
+          "sha256": "6ca63f9d9c20494a1141c1fb4e377af0b3c9a6788f33897fe3ec03a7874517dc"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.dll",
+          "sha256": "2699ce957e080e2fa5f87cfedfc0d469475fd8d1ada1f5db09c48a085c2282e3"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.FileSystem.AccessControl.dll",
+          "sha256": "b4eac01472984530ee36144c4eca4c9c6674a7dba11f17da2cfedba79b61617b"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.FileSystem.dll",
+          "sha256": "b2b09f39e7cb61dddb3658d95a4feb62498d25a9a477a1e11f5faf36d829a19b"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.FileSystem.DriveInfo.dll",
+          "sha256": "0783900dd2bb403901cd972151be3566c3511535fd3c4bee66c207dce8b11091"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.FileSystem.Primitives.dll",
+          "sha256": "0602e2f6227d8a0842bba942fb84c9a68331266802c449af9e11aeb45f9193fe"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.FileSystem.Watcher.dll",
+          "sha256": "c2b72568a947fc1fa7060432fd46655cf952ceda0b75e5c087ec6513ca40d2a1"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.IsolatedStorage.dll",
+          "sha256": "965a2656d5db2f5b6acd91ee70a99ac9bcc50c7759cbb12c68d949c2bd1ec28f"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.MemoryMappedFiles.dll",
+          "sha256": "6b4dc4a0a68536169fb2967d9bb2919bc3d44097843860c706ab577dfe6f9c84"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Pipelines.dll",
+          "sha256": "4f831caa8151c80ea14ad38ceb34b36b2d3488dafeb923ed3235069144c755cc"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Pipes.AccessControl.dll",
+          "sha256": "1de44fca45b74a3b69961cc36d3ba3e998b20f3839df0094ab39775468427c72"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.Pipes.dll",
+          "sha256": "e3ab3d906fdd75f6b12256b8e893112a8d582da42032fbcad28c74195f60e1f7"
+        },
+        {
+          "family": "framework",
+          "name": "System.IO.UnmanagedMemoryStream.dll",
+          "sha256": "e3b1ba5a4ff28ee788f1e88dfbb50762135a7c29f0adb93dbac9ac5284dec769"
+        },
+        {
+          "family": "framework",
+          "name": "System.Linq.AsyncEnumerable.dll",
+          "sha256": "8375fab8f6479cfea92d13414a54c8026dcfd28406e9cc57a66a893d21acec3c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Linq.dll",
+          "sha256": "545ea2e23b03ea42a29d4be1e8dbb61227f350abb999ab61e425cfb0cef0aa1a"
+        },
+        {
+          "family": "framework",
+          "name": "System.Linq.Expressions.dll",
+          "sha256": "ab2c42702a6af263c97ee1072b7cece5a3ab9b468dfe50c5403d47edcc270897"
+        },
+        {
+          "family": "framework",
+          "name": "System.Linq.Parallel.dll",
+          "sha256": "39b059129c5b8cccb666c3e26a536e1c906e3b4ec0aa71c05536c8e3992b6f97"
+        },
+        {
+          "family": "framework",
+          "name": "System.Linq.Queryable.dll",
+          "sha256": "e30982cd8e8651cc72e04b5cd73ccfe069c0fa22c97495ff5fbd671fe8d3c27b"
+        },
+        {
+          "family": "framework",
+          "name": "System.Memory.dll",
+          "sha256": "141df53b6bc61607943d4c3639f49b1f8ed543682ad5e7a257f8079cefb81aa1"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.dll",
+          "sha256": "9966e1605fda50d083beaa307bcdb9daf0d8b7bae84771265d8c44534748ffd8"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Http.dll",
+          "sha256": "30dcbcf51de34ae5eecfa3f3807add014d7c13ca99738db7c3a8e95f49a234d3"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Http.Json.dll",
+          "sha256": "67e38b320c4e279325863d8f8c4d638b1edaca929878f91e315cd03264e67c83"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.HttpListener.dll",
+          "sha256": "a606c3cce5d3548f8fac0dd594aa4da333dc604dce0090ab121e08493333dea3"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Mail.dll",
+          "sha256": "13a1fe1db1f2168c505621016ba81e92648726fc30b8e7a4ddec8a7cb35af424"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.NameResolution.dll",
+          "sha256": "36b1feeb7885fceb071fe90b6a837f7466552a16597c99f4a131d23bacd96a64"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.NetworkInformation.dll",
+          "sha256": "4b95a66b9229538824f1b52ec80e91521ecc5fe71ad46dbf684db9ab76739305"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Ping.dll",
+          "sha256": "c767b9dcfc934111cdbf9ede9cf7661fd7714ab09c3e1d4c453c4f069a0b29c8"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Primitives.dll",
+          "sha256": "3e88ee6c92068131255c360fd223b75fef4bef2552da753566765c192153917f"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Quic.dll",
+          "sha256": "eecf4c24a351beaacfcc9fc65bf370a8d532237c2288363b45d409e10ce1e240"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Requests.dll",
+          "sha256": "c580834c795c6309423f0b4641fb2687983cc869af43702edb4d4630f2daea96"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Security.dll",
+          "sha256": "0eab0de08b38ea93245eea0e5018e423174a99f3c43e1db776cc8f251cfc32c9"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.ServerSentEvents.dll",
+          "sha256": "fdf13ae2b83c6fff01744bf11fcf3629eeb5ecb2e48fd3546873ba27243ab09e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.ServicePoint.dll",
+          "sha256": "678104fe7e696b9b182734ed4bbde61f23e8466c942a68baa9f9e504781aa978"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.Sockets.dll",
+          "sha256": "105cc2f2bdf353cf23388ff249313b9374c8eb3ef7c3806579dea7664b0f724f"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.WebClient.dll",
+          "sha256": "8e8c426ddcdcb951424a59e2c941557665710893fe59909ca26fffc5bb4b537c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.WebHeaderCollection.dll",
+          "sha256": "6af525f8d80f69246ca78c8f3e6e3a5af39595407b35eb9772d8118a4e24d4fc"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.WebProxy.dll",
+          "sha256": "6484198ee216bc68869be85a3282d51a6b76d38a1b2194181f2accc927e30963"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.WebSockets.Client.dll",
+          "sha256": "ff4580761edac0f2eca7a97f9867cc54300b109a487b40173f7152a6a2e1e923"
+        },
+        {
+          "family": "framework",
+          "name": "System.Net.WebSockets.dll",
+          "sha256": "743d430175c51dbceda3485b3e4550178c9be59a13286c5b89a8dae19463a192"
+        },
+        {
+          "family": "framework",
+          "name": "System.Numerics.dll",
+          "sha256": "da30ddc2fbfed6382c9a029f4ab19eca96a60ce36bda432f2feb5e209ccd2457"
+        },
+        {
+          "family": "framework",
+          "name": "System.Numerics.Vectors.dll",
+          "sha256": "56892956cadccb1af8a7a2bfe0d7f469c33b896bd746aa5a77c0f3a544536d0a"
+        },
+        {
+          "family": "framework",
+          "name": "System.ObjectModel.dll",
+          "sha256": "b867db3a4f84d0f54c7456710ad5b80070da9b52362fd46b5ff13b04a8b01dcd"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.DispatchProxy.dll",
+          "sha256": "cf1da354467d9cc3a050f8528f6ac08d04bc4b6a858e3c5b3121fe98095f4d2e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.dll",
+          "sha256": "9aa8acb636611ba2324bedd4dd9650bc9e7a1f016cf7acc4c2a69051c0cbed4b"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Emit.dll",
+          "sha256": "e7985117cd85ed442d605d493d52946a9472fb1f7818770bce21b04c7a7a2b66"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Emit.ILGeneration.dll",
+          "sha256": "de43e116c1a4798aa34418f7a107fb3dbefea48df61964abc620c7d36a2e523b"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Emit.Lightweight.dll",
+          "sha256": "df90f0eacde94718f4e5b4cfe1598eb4d2f21a88051aaaa2e17a1b83682d0409"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Extensions.dll",
+          "sha256": "1acbc49deb1a9410cfa6b357c1f2e185e8183584cf4ab237961ddd7a561a0efb"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Metadata.dll",
+          "sha256": "d5b1ef32f8d005a176351a6fd49bb90de8e9d7ee3e101803063431fa2f6fa7a8"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.Primitives.dll",
+          "sha256": "bf3b0bc3ddab81463629e78210eb530743f4d6202d2ab02331dde09821216185"
+        },
+        {
+          "family": "framework",
+          "name": "System.Reflection.TypeExtensions.dll",
+          "sha256": "b7648913409545097abf4936f62c96660b25f15c51adda3c96152543ca40b141"
+        },
+        {
+          "family": "framework",
+          "name": "System.Resources.Reader.dll",
+          "sha256": "c72a47e82365921b09a61f1ca72b722e4d28683d085035937dbfce32ba4503e2"
+        },
+        {
+          "family": "framework",
+          "name": "System.Resources.ResourceManager.dll",
+          "sha256": "41b34aa003a48c68fba186cd7b5ea4f68e8f6ce4418bd5a68a158a79ad58293c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Resources.Writer.dll",
+          "sha256": "55a20cdea691b6c1964a30b9e14d7bf59a7f59e86d9d1ab66b586a9fef68a2ac"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.CompilerServices.Unsafe.dll",
+          "sha256": "0c2a4e77f62bc47e73ee4868364d7de3013cc41b42f71989f601c0cfb2ef8c8d"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.CompilerServices.VisualC.dll",
+          "sha256": "db0e148b84f883b0b9620112bd69d4fc305834c5592d8db69a656b12260a8aa0"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.dll",
+          "sha256": "fc8507281669095a338eeb3cc2a4c0c752f330ce1bafdd9a3cd89311d4eadfe9"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Extensions.dll",
+          "sha256": "95b093657b594177ef20472048c926bb9ae39feae5783d6c630f56183937c433"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Handles.dll",
+          "sha256": "ddedbbb02981acde482bd310b3b48fe9a7003dec68d0cc4b9bcc3663f187a2a8"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.InteropServices.dll",
+          "sha256": "ece82b0872ceb4a4b7111c765acd21c05b0b3398356b1c9580848719438b93d3"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.InteropServices.JavaScript.dll",
+          "sha256": "125a105e7aeba4925d38c6430fdb75c29cc9e69d18b2dcbf7aafbdf87b44e831"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.InteropServices.RuntimeInformation.dll",
+          "sha256": "499c566f61b78a68d0f48ebb3a6d431c4f3875a1067943d903eab1e7d43fedc0"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Intrinsics.dll",
+          "sha256": "9ba92e69ca92189d1ac537962fa0f6b699e0fab96348f2fb040daa6284e615df"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Loader.dll",
+          "sha256": "bd1f897f4035b7d8830b387a68ef3d5d929f947caa3015c9966e0599c8931043"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Numerics.dll",
+          "sha256": "b8df2e8f15ba21a37176f1d7487f02450220da37cfccae02467b210c180e256e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Serialization.dll",
+          "sha256": "20c4a3e000268704d5a9fa72e10ddec5a462f2ed5ecd18e24d53c0b6929d15ed"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Serialization.Formatters.dll",
+          "sha256": "5a224498edbabdf2030da4ff8048e61e41af44c02097eab8a28592187218a9c0"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Serialization.Json.dll",
+          "sha256": "db031f12af5b04a1939131efc14ca89676427afac1cda4475e273e24f95ddd1a"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Serialization.Primitives.dll",
+          "sha256": "b4721e1f40f799c055c2acc4ae5629c49a6c699cceeab1aefd679f55d8d3dab7"
+        },
+        {
+          "family": "framework",
+          "name": "System.Runtime.Serialization.Xml.dll",
+          "sha256": "da0c57cbc659bbcb7de413e72ed92b2543e9699b2f8f99c728816ab07a40dfca"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.AccessControl.dll",
+          "sha256": "af8430ea420055774c935aea0df079adccced58fa5b09f10dabcb30aef21538c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Claims.dll",
+          "sha256": "20d79f18812c3baa78f38902e0de9b52a45169c77e486a03fc1aad3ae99c0296"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Algorithms.dll",
+          "sha256": "bfebcc7308e202b1971d621883574a203ecab74ae992a152dd4071ed08fa00d7"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Cng.dll",
+          "sha256": "a238bc58dabf109aa46685cd4aa3d18a8cc35f4b1e3788710465f2afe5813c9c"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Csp.dll",
+          "sha256": "3737f8ea4d0a41d83e3e2d860e74b3ca2aab7349f9a265577b0f66faaa6ef109"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.dll",
+          "sha256": "39447f3a09b6e9cae88b79750078728e414dcedf257787180d6e15f5383e4726"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Encoding.dll",
+          "sha256": "75b36584506dbd64b68e0d60a2189f70f03262d620cdf26b394b0abc97fe52fd"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.OpenSsl.dll",
+          "sha256": "dc856022ebdec7f030817c7a6a5fcda06aefaa7e2c7b4cd83d8525db476d9823"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Primitives.dll",
+          "sha256": "2d4f209f4b2f7bc0af1e7fb39c99349f6ad081689e89028a8dce1d580e1f39d9"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.X509Certificates.dll",
+          "sha256": "6fe5848bafd502672fd206e4208b64e1aca84627427e131e33167b0795309207"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Cryptography.Xml.dll",
+          "sha256": "55005d698e1ef05c2f6d1e1adf12ee8ae04ee7903ea8c5167c3cd5536c1ba5d9"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.dll",
+          "sha256": "4887e93d7fbf6c6f0909579400ef892d42896a2123cc1a0c702f7c555e9e9d98"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Principal.dll",
+          "sha256": "089428925c94b2cd5a5faede9bf7799ffa144e899a1e56f1c2c05159660da580"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.Principal.Windows.dll",
+          "sha256": "ca3cb2ec3365fc9e2921c9436560f801f94f0612db4db4189042c85cb55095a7"
+        },
+        {
+          "family": "framework",
+          "name": "System.Security.SecureString.dll",
+          "sha256": "f51d458bde0a367ebec626cc1c2247a374f5145170fd5df9fd501426f2cc2c4b"
+        },
+        {
+          "family": "framework",
+          "name": "System.ServiceModel.Web.dll",
+          "sha256": "9af5e984adf9989a462618c55de79429563ee20f583e40ad9d001f5022d0b4bd"
+        },
+        {
+          "family": "framework",
+          "name": "System.ServiceProcess.dll",
+          "sha256": "e40fc253a50bee22e6e20e1af1140bdeb5e92f4459f0427bc8a05a0e81e74821"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.Encoding.CodePages.dll",
+          "sha256": "2393c81b85f4f40e2d96ad4e0e4e8f0e2c4a466cc35c4ab6abdf8b390003d482"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.Encoding.dll",
+          "sha256": "677fef60be9acb153be1ccaac221ecc93c358231d21cbfd69c98ae98fa71929b"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.Encoding.Extensions.dll",
+          "sha256": "1c5e1912e64a8d42566c50fc7b6da7c34f07562d0ad5b3d0f14829d63cf0eab4"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.Encodings.Web.dll",
+          "sha256": "c8f11b47779ba611464f2e0328920f3c8dcd4c3d7c85cef458d397687388edab"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.Json.dll",
+          "sha256": "a611c809a9d4076027687d4c951202cb06b714e8a178f4b7583566012e345111"
+        },
+        {
+          "family": "framework",
+          "name": "System.Text.RegularExpressions.dll",
+          "sha256": "3b1e0eab651b23c1993ff2e18be73c1e561cdf7a0cfea449ce0d8c8d7fd1d096"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.AccessControl.dll",
+          "sha256": "8aa7cb9f234797a4d07e20f7d67dc72cabc6e52ae29250b4b509e8eebc1d4130"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Channels.dll",
+          "sha256": "bdd9a16f583cccec51d1acc52a795ee56c1597b1c3896f38f23e90676924a9ba"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.dll",
+          "sha256": "5564a826e8db99386c1e6678e4ef663daa8cd415f48d465ec65d210dfc326685"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Overlapped.dll",
+          "sha256": "64258773cf1d90e7cde2e720c4fda5346253b7feac73ec2670d62403d0def3d6"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.RateLimiting.dll",
+          "sha256": "763712acc838f005bc354c556ea0d6bc2d7a4ba2b04e9904b6f22fdc3434bfb0"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Tasks.Dataflow.dll",
+          "sha256": "d305d6ec83fdcb436edfb481de3eeb0a0f9087570d0a071735bfa75b3d9912b7"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Tasks.dll",
+          "sha256": "f0bb5a82e4f78a07499688319ba0bf5078758dddd5c6007028d65a18baeff45e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Tasks.Extensions.dll",
+          "sha256": "c5273c4e16be5914a4975a7fe8c63d5db054931fe9bbb8fcef249e83ed246eb0"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Tasks.Parallel.dll",
+          "sha256": "6d68830d67da12f6c2adf0e8a96b693d3557cbcda8556ed664c11fe4aefdd3b8"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Thread.dll",
+          "sha256": "5a8fc87073e7ae33249740c7aa2a32963b5ce6acbffe8d57a4f4a62ef02c22f6"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.ThreadPool.dll",
+          "sha256": "e32047c6a5fd3d871e0822aafd445a4e06d0f01a113c8443a9f8d20627f5b512"
+        },
+        {
+          "family": "framework",
+          "name": "System.Threading.Timer.dll",
+          "sha256": "af0370e66f201115b9cc2bc774ee6e54858647381ed55bb72e44095478d03a44"
+        },
+        {
+          "family": "framework",
+          "name": "System.Transactions.dll",
+          "sha256": "32c9035d0d0425ac81823e0dcf390da9873af970d0c2856f584ac2470d806550"
+        },
+        {
+          "family": "framework",
+          "name": "System.Transactions.Local.dll",
+          "sha256": "7fa63222ed5d1c315a59a5d9f283685133d0d0cd441963d795a75bca11a7d595"
+        },
+        {
+          "family": "framework",
+          "name": "System.ValueTuple.dll",
+          "sha256": "e6ec3e8c2013a3387978258aa60e947b46ef1d0bdb97d26f860609e696e1365e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Web.dll",
+          "sha256": "86c80fb864eecf77cd27c40bba62c5385e44bb689c4fc3c123769ecf4d77efc2"
+        },
+        {
+          "family": "framework",
+          "name": "System.Web.HttpUtility.dll",
+          "sha256": "a518164132e4d9833b05d74f2586bb8b0d4ae34aa507fada43c837c419338339"
+        },
+        {
+          "family": "framework",
+          "name": "System.Windows.dll",
+          "sha256": "32dcb5c5f2dbd85b744ff708f39e3a703f5a75e96bb715569452601de11f1b4f"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.dll",
+          "sha256": "28f10f4ffad07b173af6114e74c5f57e8e02accb59850ef22abc4c6351ef349e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.Linq.dll",
+          "sha256": "dac823176f31b117dbac2ad9576f59607425eca50c73d02331ac3bc4852bb32e"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.ReaderWriter.dll",
+          "sha256": "398c0fbb0655cc800f95ec24d451072ec4946d4d04b2f902b71b1f3963acc127"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.Serialization.dll",
+          "sha256": "3db5344fc841410d44647dd5a1fef3b1d543501d59ded9ebbc96be2372913191"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.XDocument.dll",
+          "sha256": "1da029ae5199d5aa7ee31b188825f5fcee46c26c7db0288d154253085e862e50"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.XmlDocument.dll",
+          "sha256": "dd70d2a5487da1fd127582dce7f9981dcba248d50683052055643dc9e321126b"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.XmlSerializer.dll",
+          "sha256": "74e81c4d9faf979e1385aee18bc46639c79e265fdfd13cab645f5d08f5532eda"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.XPath.dll",
+          "sha256": "7f5631a042f9e83fd8d00424183680f3dac61b7bc07698c7da4e40f460d54096"
+        },
+        {
+          "family": "framework",
+          "name": "System.Xml.XPath.XDocument.dll",
+          "sha256": "7df88b906b2be9b8f354edca23048c2a3b461e52a261521e169c2eee79b6c6c6"
+        },
+        {
+          "family": "framework",
+          "name": "WindowsBase.dll",
+          "sha256": "79d27fe8e5f0b9eef211809d683141a7fbe1af2d920ca7e37456e9870856821e"
+        }
+      ],
+      "compiler_guard": "ALL_ANALYZERS_REMOVED_EXACT_REFERENCES_AND_SOURCES",
+      "compiler_sources": [
+        {
+          "name": "Program.cs",
+          "sha256": "fb68013ba88ea0193eaf9f1cbb62a92082e786e3aa09587135036762524bd2ef"
+        },
+        {
+          "name": "Simulation.cs",
+          "sha256": "6e53a2dcfe376139e771addca189071573835993cbaa4a2f1c1ccc04f0bca507"
+        },
+        {
+          "name": "Probe.GlobalUsings.g.cs",
+          "sha256": "a3c6048bb4d922b1799a9977f84362a3787b68810cac67aa86ac3aa23295f227"
+        },
+        {
+          "name": ".NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+          "sha256": "93d67476196ebfc80d1d7d8844b91146cfd678d105f5ce635eb900ca40610c9b"
+        },
+        {
+          "name": "Probe.AssemblyInfo.cs",
+          "sha256": "1136e3ab1bd8c59bbf14ab27aa9b372e32925f34bafefb9ba35d9d106a61b1f8"
+        }
+      ],
+      "build_passed": true,
+      "binary_sha256": "fb250ef07dd33c2fd00eac59a913af1b5c14c2015e5c3eb30d16fcd56f398606"
+    }
+  },
+  "sdk": "10.0.404",
+  "runtime_versions": [
+    "Microsoft.AspNetCore.App 8.0.6",
+    "Microsoft.AspNetCore.App 8.0.22",
+    "Microsoft.AspNetCore.App 8.0.34",
+    "Microsoft.AspNetCore.App 9.0.6",
+    "Microsoft.AspNetCore.App 9.0.23",
+    "Microsoft.AspNetCore.App 10.0.8",
+    "Microsoft.AspNetCore.App 10.0.11",
+    "Microsoft.AspNetCore.App 10.0.15",
+    "Microsoft.AspNetCore.App 11.0.0",
+    "Microsoft.NETCore.App 8.0.6",
+    "Microsoft.NETCore.App 8.0.22",
+    "Microsoft.NETCore.App 8.0.34",
+    "Microsoft.NETCore.App 9.0.6",
+    "Microsoft.NETCore.App 9.0.23",
+    "Microsoft.NETCore.App 10.0.8",
+    "Microsoft.NETCore.App 10.0.11",
+    "Microsoft.NETCore.App 10.0.15",
+    "Microsoft.NETCore.App 11.0.0"
+  ],
+  "browser_requests": [
+    {
+      "url": "https://api.github.com/advisories?ecosystem=npm&type=reviewed&affects=%40microsoft%2Fsignalr%4010.0.11&per_page=100&is_withdrawn=false",
+      "kind": "advisory",
+      "http": 200,
+      "bytes": 2,
+      "server_date": "2026-11-30T06:37:12+00:00",
+      "cache_age": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "seconds": 0.210705
+    },
+    {
+      "url": "https://api.github.com/advisories?ecosystem=npm&type=malware&affects=%40microsoft%2Fsignalr%4010.0.11&per_page=100&is_withdrawn=false",
+      "kind": "advisory",
+      "http": 200,
+      "bytes": 2,
+      "server_date": "2026-11-30T06:37:12+00:00",
+      "cache_age": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "seconds": 0.207823
+    },
+    {
+      "url": "https://registry.npmjs.org/@microsoft/signalr/-/signalr-10.0.11.tgz",
+      "kind": "archive",
+      "http": 200,
+      "bytes": 514960,
+      "sha256": "ae9efcfc7dccfc81b2f69edd4a0f879a8f0c51c0154c469561c4a5c201310b4c",
+      "seconds": 0.122837
+    }
+  ],
+  "browser_bundle": {
+    "version": "10.0.11",
+    "archive_sha256": "ae9efcfc7dccfc81b2f69edd4a0f879a8f0c51c0154c469561c4a5c201310b4c",
+    "bundle_sha256": "48c5b326a7a0404eb48dc112d8fbbf645f407380fde07cca1e101dee547b356d",
+    "notice_sha256": "960aca06f3691a21af07472d0d56cdb6a420cf4afa4f5fe283bd8482db2d42e0",
+    "node_installed": false,
+    "static_unreviewed_snapshot_utc": "2026-11-30T00:52:51+00:00",
+    "fresh_advisory_categories": [
+      "reviewed",
+      "malware"
+    ],
+    "expanded_bytes": 3003392
+  },
+  "holds": [],
+  "restore_source_diagnostics": {
+    "project_sources": {
+      "shape": "dict",
+      "sha256": "c12e7b1830cb063ac1e5f6f3440f50ab098a658c72f8549e45a4c555e9fe1bb1",
+      "count": 1,
+      "entries": [
+        {
+          "shape": "str",
+          "sha256": "7ec70e6d7f8a9ae8d9328c4f9c9f85d9b6e7c3fb67001802b8de56f44c189b07",
+          "class": "exact_local",
+          "canonical_equal": true,
+          "characters": 55,
+          "representation": "absolute_drive_path",
+          "safe_suffix": "verified-feed",
+          "redacted": "<temporary>/verified-feed",
+          "value_shape": "dict",
+          "value_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "value_empty_object": true
+        }
+      ],
+      "valid_shape": true,
+      "verified": true
+    },
+    "package_folders": {
+      "shape": "dict",
+      "sha256": "c4cee179d8dee23431dcd2f1cf04cd9ea6c788cbcd66e2f7bdd7e5ab6bbfed1e",
+      "count": 1,
+      "entries": [
+        {
+          "shape": "str",
+          "sha256": "8e8b26458e9cef2e24ce7ece75d1f486148564dd5c4d4833530ef6d97b52c99f",
+          "class": "exact_local",
+          "canonical_equal": true,
+          "characters": 50,
+          "representation": "absolute_drive_path",
+          "safe_suffix": "packages",
+          "redacted": "<temporary>/packages",
+          "value_shape": "dict",
+          "value_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "value_empty_object": true
+        }
+      ],
+      "valid_shape": true,
+      "verified": true
+    },
+    "fallback_folders": {
+      "shape": "list",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0,
+      "entries": [],
+      "valid_shape": true,
+      "verified": true
+    },
+    "config_paths": {
+      "shape": "list",
+      "sha256": "5a1f655387a05c23df92ce64381ebea210ac572791f29c2192db31ef34d2bf1c",
+      "count": 1,
+      "entries": [
+        {
+          "shape": "str",
+          "sha256": "aceafd1c2aea8b237e61a5a321b1726f847ffe6417bced7c843494a9b7218542",
+          "class": "exact_local",
+          "canonical_equal": true,
+          "characters": 54,
+          "representation": "absolute_drive_path",
+          "safe_suffix": "nuget.config",
+          "redacted": "<temporary>/nuget.config"
+        }
+      ],
+      "valid_shape": true,
+      "verified": true
+    },
+    "config_declarations": {
+      "sha256": "29bbc9e09a8e6c4c6dd269cc4d849451fbca52f0edea3e066a808c9edf1a1999",
+      "package_sources": [
+        {
+          "tag": "clear",
+          "name_matches": false,
+          "value": {
+            "shape": "NoneType",
+            "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "class": "unknown",
+            "canonical_equal": false
+          }
+        },
+        {
+          "tag": "add",
+          "name_matches": true,
+          "value": {
+            "shape": "str",
+            "sha256": "7ec70e6d7f8a9ae8d9328c4f9c9f85d9b6e7c3fb67001802b8de56f44c189b07",
+            "class": "exact_local",
+            "canonical_equal": true,
+            "characters": 55,
+            "representation": "absolute_drive_path",
+            "safe_suffix": "verified-feed",
+            "redacted": "<temporary>/verified-feed"
+          }
+        }
+      ],
+      "fallback_clear_only": true,
+      "audit_clear_only": true,
+      "exact_mapping": true,
+      "verified": true
+    }
+  },
+  "toolchain_hashes": {
+    "dotnet.exe": "0a1b7ca731245de1f267a9c3c4d1ef8705e0821923fcdd6e0d61c31132f51240",
+    "sdk/10.0.404/MSBuild.dll": "3043cc9392f816045580bd0d80ab54576623e8316c7108510c10c6c9aaac4a88",
+    "sdk/10.0.404/Roslyn/Microsoft.CSharp.Core.targets": "a1c9c8bc54d3443e3a3a918e7384f2a8d4593534e096c5930d0cf96fb628b8f1",
+    "sdk/10.0.404/Roslyn/bincore/csc.dll": "ba32863cd72d260295d739ed26cd1019994fef9d14e171dbfb9bfd298f7db226"
+  },
+  "browser_toolchain": {
+    "driver_version": "158.0.8127.88",
+    "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+    "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+    "headless": false,
+    "accept_insecure_certs": false,
+    "exact_spki_exception_only": true
+  },
+  "runtime_issued": true,
+  "driver_last_command": {
+    "method": "POST",
+    "route": "new_session"
+  },
+  "primary_failure": {
+    "phase": "browser_session_create",
+    "error": "DRIVER_TIMEOUT_NEW_SESSION"
+  },
+  "process_cleanup": true,
+  "browser_profile_processes_remaining": null,
+  "cleanup_errors": [
+    {
+      "step": "profile_query",
+      "error": "TimeoutExpired"
+    }
+  ],
+  "runtime_seconds": 75.246386,
+  "phase_before_cleanup": "browser_session_create",
+  "cleanup_hold": true,
+  "cleanup": true,
+  "error": "DRIVER_TIMEOUT_NEW_SESSION",
+  "elapsed_seconds": 98.354585,
+  "finished_utc": "2026-11-30T06:38:48.073875+00:00"
+}
