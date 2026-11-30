@@ -1,0 +1,79 @@
+name: P0.13 D-142 browser-only port versus pipe diagnostic one use
+on:
+  push:
+    branches: ['qa/p0-13-browser-diag-d142-20261130']
+    paths:
+      - 'qa/p0-13/APPROVAL_BROWSER_DIAG_D142_20261130.json'
+permissions:
+  contents: read
+jobs:
+  s10-pilot-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-browser-diag-d142-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '09782196bc5d5c2f6ecc25f70b9520d74d2108f5' }}
+    runs-on: windows-2025
+    timeout-minutes: 8
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '09782196bc5d5c2f6ecc25f70b9520d74d2108f5'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-13/APPROVAL_BROWSER_DIAG_D142_20261130.json') '3936426ec9f1b978a982449c5f8643044979ceaf'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-13-browser-diag-d142-once.yml', 'qa/p0-13/APPROVAL_BROWSER_DIAG_D142_20261130.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '09782196bc5d5c2f6ecc25f70b9520d74d2108f5'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '09782196bc5d5c2f6ecc25f70b9520d74d2108f5'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '34e20fdee90f30133ff408a57d20d6f16d664b6e'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-13/APPROVAL_BROWSER_DIAG_D142_20261130.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P013-BROWSER-DIAG-D142-20261130' -or $m.source_sha -cne '09782196bc5d5c2f6ecc25f70b9520d74d2108f5' -or $m.source_tree -cne '34e20fdee90f30133ff408a57d20d6f16d664b6e' -or $m.source_pins.Count -ne 198 -or $m.mode -cne 'browser-diag-d142') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact integrated pilot source tree and 198 tracked blob pins verified.'
+      - name: Browser-only native-context port and pipe diagnostic
+        timeout-minutes: 6
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D142_BROWSER_DIAG_APPROVAL: 'LAP-P013-BROWSER-DIAG-D142-20261130'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B -c "import ast,pathlib; ast.parse(pathlib.Path('proofs/m0/s10_d142_browser_diag_ci.py').read_text(encoding='utf-8')); print('Diagnostic Python syntax parsed')"
+          if ($LASTEXITCODE -ne 0) { throw 'Diagnostic source syntax failed' }
+          py -3 -B proofs/m0/s10_d142_browser_diag_ci.py
+          exit $LASTEXITCODE
