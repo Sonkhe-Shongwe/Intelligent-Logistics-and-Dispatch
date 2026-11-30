@@ -1,0 +1,17 @@
+{
+  "version": "10.0.11",
+  "archive": "https://registry.npmjs.org/@microsoft/signalr/-/signalr-10.0.11.tgz",
+  "integrity": "sha512-FulOJ2EEtKvLQcswe/U7v8pzyXyk7Jua5xgWJPPwyQU/2Z9ORvKcVjyO75VvLsem+CJ1ORRexJ+7Bz1FCei2aw==",
+  "archive_sha256": "ae9efcfc7dccfc81b2f69edd4a0f879a8f0c51c0154c469561c4a5c201310b4c",
+  "archive_bytes": 514960,
+  "bundle": "package/dist/browser/signalr.js",
+  "bundle_bytes": 156695,
+  "bundle_sha256": "48c5b326a7a0404eb48dc112d8fbbf645f407380fde07cca1e101dee547b356d",
+  "notice_path": "package/src/third-party-notices.txt",
+  "notice_sha256": "960aca06f3691a21af07472d0d56cdb6a420cf4afa4f5fe283bd8482db2d42e0",
+  "advisory_observed_utc": "2026-11-30T00:52:51+00:00",
+  "license_blobs": {
+    "dotnet": "984713a49622a96da110443c15477613bc12656b",
+    "webpack": "8c11fc7289b75463fe07534fcc8224e333feb7ff"
+  }
+}
