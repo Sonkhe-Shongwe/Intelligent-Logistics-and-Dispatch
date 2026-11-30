@@ -1,0 +1,28 @@
+{
+  "schema": "LAP-D145-manifest-v1",
+  "fixtures": {
+    "T1.json": {
+      "sha256": "9ac88d2992c6d5fb9693355574db17bd253214fa1f73b4b05bfb00ee3ebf4919",
+      "bytes": 3173,
+      "nodes": 6,
+      "cells": 36
+    },
+    "S25.json": {
+      "sha256": "a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",
+      "bytes": 102623,
+      "nodes": 26,
+      "cells": 2028
+    }
+  },
+  "expected": {
+    "tinyBaseMetres": 20000,
+    "tinyBlockedABMetres": 26000,
+    "tinyCapSix": "INFEASIBLE",
+    "tinyBlockedBoth": "INFEASIBLE",
+    "tinyServed": 4,
+    "tinyCases": 10,
+    "smallWitnessServed": 24,
+    "smallWitnessCases": 60,
+    "smallUnknown": "J25"
+  }
+}
