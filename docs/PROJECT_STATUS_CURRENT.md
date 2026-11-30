@@ -69,3 +69,5 @@ P0-A accepted; P0-B engineering acceptance restored to 4/4 by [D-118 actual SQLi
 3. Work performed vs planned, exact tests (passed/failed/skipped/not run), limitations and blockers; preserve failures and avoid adding totals across revisions.
 4. GitHub verified commit/ref, actual local vs remote state if observed, operation status and cost. No unverified owner machine or hosted claims.
 5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
+
+D-140 split transport correction proposed in [section 10 of the engineering efficiency review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md#10-conditional-d-140-split-transport-correction-not-approved); remaining D-138 corrective attempt not issued. No acceptance change.

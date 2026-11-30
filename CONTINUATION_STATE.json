@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D139-PRECISION-DESIGN-PREFERENCE-20261130",
-    "parent_sha": "7831d7f8e373dac675fe40fcc9fd2129f801052a",
+    "id": "LAP-D140-SPLIT-TRANSPORT-PROPOSAL-20261130",
+    "parent_sha": "4ea7ce2f6fda4582fb564b4164b35205869cf285",
     "date": "2026-11-30",
-    "scope": "Owner selected Direction B preference; P0.15 bounded render and preference reviewed; true zoom evidence held; A1 unchanged",
+    "scope": "Read-only exact historical lock and terminal ref review; proposed remaining corrective split transport job",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "BLOCKED",
-    "scope": "D-139 owner prefers Direction B Precision. D-138 A2 actual 16 renders and owner preference recorded; true browser zoom evidence not established, P0.15 PARTIAL. A1 merged dependency graph incompatible; P0 9/20.",
-    "next_action": "Resolve A1 dependency-boundary decision: seek explicit scope amendment for one bounded split client/server proof using unchanged D-118 and D-135 locks, no new package identities, same S09 evidence and D-138 limits; corrective attempt unused. A2 true browser zoom remains held by sandbox navigation policy; retain half-width reflow evidence, do not repeat blocked navigation or infer a zoom pass. No M1 or new CI without authority.",
+    "status": "REVIEW",
+    "scope": "D-140 proposed split proof with unchanged separate 13/14 package locks; D-138 A1 first attempt consumed/disarmed; corrective attempt unissued. D-139 Precision preference retained. P0 9/20.",
+    "next_action": "Owner explicitly approves or revises D-140 bounded split client/server corrective execution exactly under section 10 of docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md. No extra packages or third attempt. Until approval no source preparation/CI/restore/build/runtime; preserve D-138/D-139 holds and R0.",
     "read": [
       "docs/engineering/m0/P0_D138_A1_TRANSPORT_RECEIPT.json",
       "docs/engineering/m0/design_d138_prototype.html",
@@ -186,9 +186,9 @@
       "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "D-138 A1 first run failed closed at locked restore, reconciled/disarmed; no transport cases run. One corrective job remains unused, held by incompatible combined dependency graph.",
-      "D-139 owner prefers Direction B Precision; 16 renders retained, owner preference recorded. Actual browser zoom not verified; no final palette/library or M1 design lock.",
-      "P0.13 S09/S10 and physical checks still held; no M1."
+      "D-138 first attempt failure preserved and disarmed, remaining corrective attempt only conditional on D-140 approval.",
+      "D-139 Precision preferred; actual browser zoom held.",
+      "No automatic P0.13 points, S10/physical checks held; no M1."
     ]
   },
   "operation": {
