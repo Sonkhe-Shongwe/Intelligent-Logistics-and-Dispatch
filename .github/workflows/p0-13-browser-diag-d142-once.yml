@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   s10-pilot-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-browser-diag-d142-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '09782196bc5d5c2f6ecc25f70b9520d74d2108f5' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 8
     env:
