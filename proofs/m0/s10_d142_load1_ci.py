@@ -332,7 +332,8 @@ def runtime(root,dotnet,server,web):
             until=time.monotonic()+35
             while time.monotonic()<until:
                 tick();wd.wait(lambda s:True,3);time.sleep(.45)
-            b=wd.click("reconnect","reconnect")["cursor"];need(b>a,"MISSED_FACT_RECOVERY")
+            pre=wd.wait(lambda s:True)
+            recovered=wd.click("reconnect","reconnect");b=recovered["cursor"];need(b>a and recovered["resyncs"]==pre["resyncs"],"SAME_EPOCH_MISSED_FACT_RECOVERY")
             wd.click("resume","resume")
             R["disconnect_cursor"]={"before":a,"after":b}
             phase("warm_slow_consumer")
@@ -359,7 +360,10 @@ def runtime(root,dotnet,server,web):
                     wd.click("resume","resume")
                     R["reauthentication"]={"before":a,"after":b,"cookie_flags":True,"actual_sign_in":True}
                     phase("measured_interactions")
-                wd.click("filter","filter");state=wd.click("asset-2","select")
+                prior=wd.wait(lambda s:True)
+                toggled=wd.click("filter","filter");need(toggled["even_filter"]!=prior["even_filter"],"FILTER_VISIBLE_STATE")
+                target_asset=2 if pair%2==0 else 4
+                state=wd.click("asset-"+str(target_asset),"select");need(state["selected_asset"]==target_asset and state["selected_asset"]!=prior["selected_asset"],"SELECTION_VISIBLE_STATE")
                 R["measured_schedule"].append({"pair":pair+1,"target_seq":target,"observed_seq":state["seq"],"cursor":state["cursor"]})
                 if pair%5==0:resource_sample(dp,sp,chrome,driver,"measured_pair_"+str(pair+1))
                 if pair==48:
