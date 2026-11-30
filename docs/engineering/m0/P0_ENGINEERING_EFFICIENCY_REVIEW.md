@@ -406,3 +406,8 @@ M03–M05 activation published and verified cd72e09b42893ffb477a90b5cb35b9f21624
 ## 62. P0.11 read-only metadata readiness
 
 [Proposed D-146 A0](P0_11_METADATA_READINESS_PROPOSAL.md), exact root candidate versions confirmed by npm indexed pages, direct registry version JSON unavailable; publisher daily-build listing unreadable and third-party-surfaced JSON endpoint unverified. No package/archive/data acquisition. Propose bounded metadata-only CI, NOT APPROVED. Native P0.10/P0.12 holds unchanged; P0 55%. Await exact A0 approval before activation; no later-stage authority.
+
+
+## 63. D-146 A0 explicit approval and prepared activation
+
+Owner explicitly approved bounded A0 only at b88c38c766b948b66147c7eb0815fc9a83623784. Source e07de6d816bb424665c9ca728d4ab0b49c52ab02, tree 9336da4f72d76766ded495ee970a8cd01d9fea12, 209 pins (208 main unchanged plus one controller), exact activation 5ee2bcb7b47c7134ffa53d9c19b5bbb11d9f427a, tree c5c8fd34494c9ca759db16530420e21bc6d02d78. Four exact GET allowlist (three registry manifests plus publisher-documented maps.protomaps.com/builds/); no secondary endpoint without verified provenance, no redirects, identity encoding and strict byte caps, direct owned stdlib subprocess with 20s timeout. Unknown partial bytes on timeout conservatively consume remaining allowance. Registry dist metadata recorded but never followed. Listing may remain held even if registry slice passes. Source review only, no execution yet. P0 55%, no native or mapping acceptance.
