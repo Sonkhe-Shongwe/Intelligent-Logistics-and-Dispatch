@@ -176,3 +176,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Engineering review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md), [S09 actual transport](engineering/m0/P0_D141_SPLIT_TRANSPORT_RECEIPT.json), [browser failure-chain review](engineering/m0/P0_D142_BROWSER_FAILURE_ROOT_CAUSE_REVIEW.md), [C4 short pilot](engineering/m0/P0_D142_S10_PILOT_C4_RECEIPT.json), [sustained 1x PASS](engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json), [sustained 10x PASS](engineering/m0/P0_D142_S10_LOAD10_RECEIPT.json), [sustained 60x PASS](engineering/m0/P0_D142_S10_LOAD60_RECEIPT.json), [P0.13 combined acceptance review](engineering/m0/P0_13_SIMULATION_ACCEPTANCE_REVIEW.md). S10 3/3; live state owns routing.
 
 - [A2 native zoom import hold and correction receipt](engineering/m0/P0_D138_A2_ZOOM_IMPORT_HOLD_RECEIPT.json): P0.15 actual zoom not yet evidenced; existing render and preference retained.
+
+- [A2 C3 viewport failure root-cause review](engineering/m0/P0_D143_A2_ZOOM_ROOT_CAUSE_REVIEW.md): actual receipt, prior failure progression and discriminating next correction.

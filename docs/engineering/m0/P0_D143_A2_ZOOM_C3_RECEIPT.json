@@ -1,0 +1,223 @@
+{
+  "operation_id": "LAP-P015-A2-ZOOM-C3-D143-20261130",
+  "run_id": "46491187450",
+  "run_attempt": "1",
+  "activation_sha": "d3097228f1f2475a891a0e5b3b7e56580ae167d1",
+  "status": "HELD",
+  "lanes": [
+    {
+      "mode": "native_port",
+      "status": "FOREGROUND_DIAGNOSTIC_PASS",
+      "readiness_samples": [
+        {
+          "elapsed_seconds": 0.023657,
+          "visible": "visible",
+          "focused": false,
+          "active_category": "BODY",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.37916,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "BUTTON",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.668203,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "BUTTON",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        }
+      ],
+      "ordinary_click_issued": true,
+      "baseline_browser_count": 0,
+      "driver_assigned_before_resume": true,
+      "driver_ready": true,
+      "session_created": true,
+      "browser_version": "158.0.8127.89",
+      "driver_version": "158.0.8127.88",
+      "owned_browser_process_count": 8,
+      "blank": {
+        "elapsed_seconds": 4.14255,
+        "visible": "visible",
+        "focused": false,
+        "active_category": "BODY",
+        "probe_focused": false,
+        "owned_os_foreground": true,
+        "owned_visible_windows": 1
+      },
+      "readiness_elapsed_seconds": 0.668216,
+      "zoom_cases": [],
+      "zoom_steps": [],
+      "viewports": [
+        {
+          "requested": [
+            1366,
+            768
+          ],
+          "actual": [
+            1028,
+            637
+          ],
+          "outer": [
+            1044,
+            788
+          ],
+          "dpr": 1
+        }
+      ],
+      "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE",
+      "primary_failure_phase": "actual_browser_zoom",
+      "native_cleanup": {
+        "active_job_processes": 0,
+        "independent_browser_counts": [
+          0,
+          0
+        ],
+        "baseline_all_browser_names_zero": true
+      },
+      "diagnostics": {
+        "bytes_observed": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "categories": []
+      },
+      "process_stopped": true,
+      "cleanup_errors": [],
+      "elapsed_seconds": 7.072933,
+      "cleanup_verified": true
+    }
+  ],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.04671,
+      "status": "PASS",
+      "duration_seconds": 0.00389
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.052624
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.05715,
+      "status": "PASS",
+      "duration_seconds": 0.031693
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.088863,
+      "status": "PASS",
+      "duration_seconds": 0.338057
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.42704,
+      "status": "PASS",
+      "duration_seconds": 0.131946
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.559007,
+      "status": "PASS",
+      "duration_seconds": 0.639419
+    },
+    {
+      "phase": "native_process_baseline",
+      "elapsed_seconds": 1.199871,
+      "status": "PASS",
+      "duration_seconds": 0.002882
+    },
+    {
+      "phase": "local_page_start",
+      "elapsed_seconds": 1.202765
+    },
+    {
+      "phase": "native_port_driver_launch",
+      "elapsed_seconds": 1.245098
+    },
+    {
+      "phase": "native_job_contained_driver_launch",
+      "elapsed_seconds": 1.24518,
+      "status": "PASS",
+      "duration_seconds": 0.001952
+    },
+    {
+      "phase": "native_port_session_create",
+      "elapsed_seconds": 1.298017
+    },
+    {
+      "phase": "native_job_browser_identity",
+      "elapsed_seconds": 5.027102,
+      "status": "PASS",
+      "duration_seconds": 0.008193
+    },
+    {
+      "phase": "blank_observation",
+      "elapsed_seconds": 5.035326
+    },
+    {
+      "phase": "local_page_navigation",
+      "elapsed_seconds": 5.345327
+    },
+    {
+      "phase": "foreground_readiness",
+      "elapsed_seconds": 5.508998
+    },
+    {
+      "phase": "actual_browser_zoom",
+      "elapsed_seconds": 6.177228
+    },
+    {
+      "phase": "cleanup",
+      "elapsed_seconds": 7.37285
+    },
+    {
+      "phase": "owned_job_and_independent_cleanup",
+      "elapsed_seconds": 7.96951,
+      "status": "PASS",
+      "duration_seconds": 0.260108
+    }
+  ],
+  "prototype_sha256": "4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e",
+  "phase": "owned_job_and_independent_cleanup",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "primary_failure": {
+    "phase": "actual_browser_zoom",
+    "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE"
+  },
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 8911464,
+  "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE",
+  "failure_phase": "actual_browser_zoom",
+  "elapsed_seconds": 8.288056,
+  "vanished_browser_inventory_retries": [
+    {
+      "reason": "PROCESS_IMAGE_IDENTITY_WIN32_5",
+      "attempt": 1,
+      "fresh_count": 9
+    }
+  ],
+  "browser_inventory_churn_retries": 0
+}
