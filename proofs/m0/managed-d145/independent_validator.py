@@ -112,3 +112,40 @@ def negative_cases(f, plan):
     reject("unserved_tamper","UNSERVED_PARTITION",lambda g,p:p.update(Unserved=[] if p["Unserved"] else ["J01"]))
     reject("qualification","QUALIFICATION",lambda g,p:g["Vehicles"][v]["Evidence"].update(Inspection=False))
     return results
+
+def fixed_witness(f):
+    # Frozen analytical witness, not passed to either baseline.
+    routes=[]
+    metres=[13500,16700,19900,15100,12400,15600,18800,14000,11300,14500,17700,12900]
+    ends=[1770,2090,2410,1930,1660,1980,2300,1820,1550,1870,2190,1710]
+    for i in range(12):
+        routes.append(dict(Vehicle=i,Profile=i//4+1,Start=0,Return=0,Nodes=[2*i+1,2*i+2],Metres=metres[i],End=ends[i],Cases=5,Mass=500,Volume=1000,Pallets=5))
+    return dict(Method="WITNESS",Fixture=f["Id"],MatrixRevision=f["MatrixRevision"],Snapshot=f["Snapshot"],Rules=f["Rules"],Cost=f["Cost"],Lot=f["Lot"],Lock="LOCK-S25-v1",Status="CANDIDATE_REVIEW_REQUIRED",Routes=routes,Unserved=["J25"],Mandatory=5,High=5,Normal=14,Cases=60,Metres=182400)
+
+def exact_negative_cases(f, witness):
+    results=[]
+    def reject(name,reason,mutate):
+        g,p=copy.deepcopy(f),copy.deepcopy(witness);mutate(g,p)
+        try: validate(g,p)
+        except Invalid as e:
+            need(str(e)==reason,"EXACT_REASON_"+name+":"+str(e))
+            results.append(dict(case=name,expected=reason,actual=str(e)))
+        else: raise Invalid("EXACT_ACCEPTED_"+name)
+    reject("S25-B_J03","ELIGIBILITY",lambda g,p:g["Jobs"][2].update(Eligible=[]))
+    reject("S25-C_stock10","STOCK",lambda g,p:g.update(Stock=10))
+    reject("S25-D_J02_mass","CAPACITY_MASS",lambda g,p:g["Jobs"][1].update(MassPerCase=1000))
+    reject("S25-E_shared_driver","RESOURCE_OVERLAP",lambda g,p:g["Vehicles"][1].update(Driver=g["Vehicles"][0]["Driver"]))
+    reject("S25-F_cycle","DUPLICATE_JOB",lambda g,p:p["Routes"][0].update(Nodes=[1,2,1]))
+    reject("S25-F_invalid_status","NO_USABLE_INCUMBENT",lambda g,p:p.update(Status="INVALID"))
+    return results
+
+def unserved_reasons(f, plan):
+    results={}
+    for jid in plan["Unserved"]:
+        j=next(j for j in f["Jobs"] if j["Id"]==jid)
+        n=j["Node"]; size=f["Nodes"]
+        if all(f["Matrix"][(p-1)*size*size+i*size+n]["Status"]=="UNKNOWN" for p in range(1,f["Profiles"]+1) for i in range(size) if i!=n):
+            results[jid]="UNKNOWN_INBOUND_TRAVEL"
+        else:
+            results[jid]="HEURISTIC_NOT_SERVED_NOT_INFEASIBILITY"
+    return results

@@ -77,15 +77,20 @@ static class Baseline {
   watch.Stop();Need(watch.Elapsed.TotalSeconds<=5,"BASELINE_SEARCH_BOUND");
   return new(method,f.Id,f.MatrixRevision,f.Snapshot,f.Rules,f.Cost,f.Lot,"LOCK-S25-v1",mandatory==mandatoryTotal?"CANDIDATE_REVIEW_REQUIRED":"NO_USABLE_INCUMBENT",routes,skipped.Select(j=>j.Id).OrderBy(x=>x,StringComparer.Ordinal).ToArray(),mandatory,high,normal,stock,routes.Sum(r=>r.Metres),eval,first,watch.Elapsed.TotalMilliseconds);
  }
- public static int Main(){
+ public static int Main(string[] args){
   try{
+   if(args.Length==1&&args[0]=="termination-probe"){Console.WriteLine("OWNED_WORKER_READY");Console.Out.Flush();Thread.Sleep(15000);return 9;}
    var clock=Stopwatch.StartNew();long alloc=GC.GetTotalAllocatedBytes(true);
    var f=Read("S25.json","a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57");
    Need(f.Id=="LAP-S25-v1"&&f.Schema=="LAP-D145-fixture-v1"&&f.Nodes==26&&f.Profiles==3&&f.Jobs.Length==25&&f.Vehicles.Length==12&&f.Matrix.Length==2028,"BASELINE_SCOPE");
    double prep=clock.Elapsed.TotalMilliseconds;var pairs=new List<BaselinePlan[]>();
    for(int i=0;i<3;i++){var first=Solve(f,i==1?"CHEAPEST":"FIFO");var second=Solve(f,i==1?"FIFO":"CHEAPEST");pairs.Add(new[]{first,second});}
+   var jobs=(Job[])f.Jobs.Clone();jobs[2]=jobs[2] with{Eligible=Array.Empty<int>()};
+   var mass=(Job[])f.Jobs.Clone();mass[1]=mass[1] with{MassPerCase=1000};
+   var negatives=new[]{Solve(f with{Jobs=jobs},"CHEAPEST"),Solve(f with{Stock=10},"CHEAPEST"),Solve(f with{Jobs=mass},"CHEAPEST")};
+   Need(negatives.All(x=>x.Status=="NO_USABLE_INCUMBENT"),"MANDATORY_NEGATIVE");
    using var process=Process.GetCurrentProcess();clock.Stop();Need(clock.Elapsed.TotalSeconds<=10,"BASELINE_WORKER_TARGET");
-   Console.WriteLine("LAP_D145_M03_WORKER "+JsonSerializer.Serialize(new{status="M03_REVIEW_REQUIRED",runtime=Environment.Version.ToString(),fixture_sha256="a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",prep_ms=prep,pairs,elapsed_ms=clock.Elapsed.TotalMilliseconds,allocated_bytes=GC.GetTotalAllocatedBytes(true)-alloc,peak_working_set_bytes=process.PeakWorkingSet64,cpu_ms=process.TotalProcessorTime.TotalMilliseconds}));
+   Console.WriteLine("LAP_D145_M03_WORKER "+JsonSerializer.Serialize(new{status="M03_REVIEW_REQUIRED",runtime=Environment.Version.ToString(),fixture_sha256="a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",prep_ms=prep,pairs,negatives,elapsed_ms=clock.Elapsed.TotalMilliseconds,allocated_bytes=GC.GetTotalAllocatedBytes(true)-alloc,peak_working_set_bytes=process.PeakWorkingSet64,cpu_ms=process.TotalProcessorTime.TotalMilliseconds}));
    return 0;
   }catch(Exception e){Console.WriteLine("LAP_D145_M03_WORKER "+JsonSerializer.Serialize(new{status="HELD",error=e.GetType().Name,message=e.Message}));return 1;}
  }
