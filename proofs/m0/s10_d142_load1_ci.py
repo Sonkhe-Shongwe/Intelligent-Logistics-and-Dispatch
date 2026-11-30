@@ -145,7 +145,7 @@ CERTS = (
 def lane(root,kind,dotnet):
     global PINS
     spec=MANIFEST["split"][kind]
-    PINS={k:ALL_PINS[k] for k in spec["packages"]}
+    PINS={k:ALL_PINS[k] for k in spec["packages"]};h.PINS=PINS
     rr=R["lanes"][kind]={"package_count":len(PINS),"restore_issued":False,"build_issued":False}
     env=clean_env(root);env.update(MSBuildEnableWorkloadResolver="false",LAP_D140_RUNTIME="APPROVED")
     feed=root/"verified-feed";feed.mkdir()
