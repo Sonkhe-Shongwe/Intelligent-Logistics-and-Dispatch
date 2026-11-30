@@ -124,3 +124,6 @@ D-143 A2 C4 [receipt](engineering/m0/P0_D143_A2_ZOOM_C4_RECEIPT.json), DISPLAY_M
 
 
 D-143 A2 C5 [receipt](engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json), run46493899427 terminal exact-width HOLD; 32 available-width native zoom/layout/control observations. Disarmed 33751f75c0c683dd7de4aad7497e5545d0a7feee. [Combined original A2 acceptance](engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md) PASS at bounded scope, P0 11/20 (55%), P0-D1/2. No exact-width native zoom or production approval claimed.
+
+
+D-145 [M01/M02 restore hold receipt](engineering/m0/P0_D145_M01_M02_RESTORE_HOLD_RECEIPT.json), run46506065380 attempt1, framework restore exit0 but isolation guard HELD before compiler/oracle. Disarmed 9ea9219f7b1817747d6b13df8ba8f84cb4af081c; C2 source correction prepared, not issued. P0.12 native NOT_RUN, P0 11/20 (55%), no managed stage credit.

@@ -1,0 +1,58 @@
+{
+  "operation_id": "LAP-P012-M01-M02-D145-20261130",
+  "activation_sha": "a0c907076ab06b4f226c6461ac415440814937db",
+  "run_id": "46506065380",
+  "run_attempt": "1",
+  "status": "HELD",
+  "phase": "offline_framework_restore",
+  "commands": [
+    {
+      "name": "sdk_version",
+      "exit": 0,
+      "seconds": 2.956764,
+      "output_sha256": "a391a16c2e43840573b47a7c336fc376a5f58e13cfafb1930a338034912d6dc7",
+      "tail": null
+    },
+    {
+      "name": "runtime_inventory",
+      "exit": 0,
+      "seconds": 0.448589,
+      "output_sha256": "eb3c76e215579818337e23177b1db1f1a06e0ba5024c1d436d3d5d3ccea58c2b",
+      "tail": null
+    },
+    {
+      "name": "restore",
+      "exit": 0,
+      "seconds": 4.909472,
+      "output_sha256": "2c0bd46e2da9a44ddfac3dcf53fe59ad07e0f53ef409a7c1331f260fb33ba1a2",
+      "tail": null
+    }
+  ],
+  "external_packages": 0,
+  "native_ortools": false,
+  "persistent_cache": false,
+  "artifact_upload": false,
+  "source_sha256": {
+    "Program.cs": "7e5b6bac6876068f03e64cbe8daa58173e8633b1ab78c22d8ebd29dc8e578d9b",
+    "Oracle.csproj": "fcd7963adca3e34364decb2c0787a9024b8f699dab69866e5654dd82d7fe4e38",
+    "T1.json": "9ac88d2992c6d5fb9693355574db17bd253214fa1f73b4b05bfb00ee3ebf4919",
+    "S25.json": "a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",
+    "fixture-manifest.json": "497f78a92bde9c80b9a2fb1c51210183c737ee58502ce0ebac031117f7474193"
+  },
+  "toolchain_hashes": {
+    "dotnet.exe": "0a1b7ca731245de1f267a9c3c4d1ef8705e0821923fcdd6e0d61c31132f51240",
+    "sdk/10.0.404/MSBuild.dll": "3043cc9392f816045580bd0d80ab54576623e8316c7108510c10c6c9aaac4a88",
+    "sdk/10.0.404/Roslyn/Microsoft.CSharp.Core.targets": "a1c9c8bc54d3443e3a3a918e7384f2a8d4593534e096c5930d0cf96fb628b8f1",
+    "sdk/10.0.404/Roslyn/bincore/csc.dll": "ba32863cd72d260295d739ed26cd1019994fef9d14e171dbfb9bfd298f7db226"
+  },
+  "sdk": "10.0.404",
+  "error": "RESTORE_SOURCE_GRAPH",
+  "cleanup": true,
+  "elapsed_seconds": 8.4575,
+  "job_id": 142156507449,
+  "source_sha": "c30a4fce31a763062a06ddd55fcad46ec6e8d5be",
+  "source_tree": "f7269e165efb7ba68acd1d69224f254044daab30",
+  "disarm_sha": "9ea9219f7b1817747d6b13df8ba8f84cb4af081c",
+  "run_conclusion": "failure",
+  "review": "Restore command exit 0, empty libraries/targets gate reached and passed by control flow, compound restore source/fallback/dependency gate held. Exact offending field unknown. No compile or worker run. No acceptance credit."
+}
