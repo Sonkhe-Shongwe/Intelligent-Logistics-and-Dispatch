@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P012-M01-M02-D145-C2-PASS-20261130",
-    "parent_sha": "9dba3fc4ee8536386cda7fb2dfcd11660a839828",
+    "id": "LAP-P012-M03-M04-D145-SOURCE-20261130",
+    "parent_sha": "21cf0cb8f89ce8d0c6755c93238ef302ef8fc4b3",
     "date": "2026-11-30",
-    "scope": "D-145 M01/M02 managed reference receipt reviewed and activation disarmed",
+    "scope": "D-145 M03/M04 isolated candidate source prepared, M04 exact negative and M05 controller/lifecycle pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-145 M01/M02 accepted at managed reference scope; next M03–M05 bounded baseline, independent validator and measured lifecycle; D-144 native hold.",
-    "next_action": "Prepare M03–M05 on isolated workflow-free source from accepted C2. Freeze deterministic FIFO and cheapest insertion, separately implemented validator and negative expectations; measure three paired repetitions, resources and termination. No native acceptance or new dependencies. Use D-145/D-143 exact one-use workflow after review.",
+    "scope": "D-145 M01/M02 managed PASS; M03 baseline and M04 validator source prepared; exact M04 negative/witness closure and M05 lifecycle/controller pending. Native D-144 hold.",
+    "next_action": "Resume exact workflow-free QA source 9aa0e0bee155bac9e97ebf366b7fa59c2a920ff9 on qa/p0-12-managed-m03-m05-d145-20261130. Read M03–M05 source review; complete original exact S25-B–G negatives, independent valid witness, per-unserved reason, M05 lifecycle/cancel/timeout/resource/digest/timing and adapted C2 controller, then review and prepare fresh one-use activation under D-145/D-143. No repeat M01/M02, no native credit.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -176,7 +176,8 @@
       "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
       "docs/engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md",
       "docs/engineering/m0/P0_D145_M01_M02_RESTORE_HOLD_RECEIPT.json",
-      "docs/engineering/m0/P0_D145_M01_M02_C2_RECEIPT.json"
+      "docs/engineering/m0/P0_D145_M01_M02_C2_RECEIPT.json",
+      "docs/engineering/m0/P0_D145_M03_M05_SOURCE_REVIEW.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -211,7 +212,8 @@
       "Owner explicitly approved D-145 entire managed reference proof after proposal at 1f567264e0c6a17e42194f06304b3810ef1081a2. Native D-144 remains held.",
       "D-145 first stage source c30a4fce31a763062a06ddd55fcad46ec6e8d5be, 208 pins, 202 unchanged main + six proof files. Independent Python canonical fixture digest expectations frozen in manifest; source generator custom SHA self-test failed and was discarded before writing, standard hashlib used. T1 3173 bytes, S25 102623 bytes, 36/2028 cells. Tiny exhaustive 326 ordered subsets/vehicle, 4 cases, S25 witness only. No baseline or independent negative validator yet. Prior reviewed SDK10.0.404/runtime10.0.15 exact tool hashes, isolated offline framework restore and empty package graph/compile item gates; bounded worker 15s. No runtime evidence before execution.",
       "D-145 first M01/M02 run46506065380 job142156507449 attempt1 terminal failure, exact 208 pins/AST/copied fixture hashes/SDK tool hashes and framework restore exit0. Empty library/target gate passed; compound RESTORE_SOURCE_GRAPH held before compile/worker, exact offending field not logged; cleanup true, 8.4575s. Disarmed 9ea9219f7b1817747d6b13df8ba8f84cb4af081c. C2 controller only: reuse D-135 DisableImplicitLibraryPacksFolder=true, separate strict source/fallback/framework dependency gates and redacted counts; 207 inherited blobs unchanged, no gate relaxation. Source 277463119f44888ad61901fbe9a658fbb0d3ce74; activation prepared not issued.",
-      "D-145 C2 run46507101037 job142160178273 attempt1 success, 208 pins, zero restore sources/fallback/dependencies, build PASS, 36/2028 cells, exhaustive T1 20km/26km/two infeasible cases, 326 ordered subsets/vehicle per case, S25 witness 24/25 jobs and60/62 cases,182400m; worker75.3281ms, peak32935936 bytes, controller16.999534s, cleanup true, zero artifacts. Disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a. M01/M02 managed reference PASS only; M03–M05 remain; native P0.12 NOT_RUN."
+      "D-145 C2 run46507101037 job142160178273 attempt1 success, 208 pins, zero restore sources/fallback/dependencies, build PASS, 36/2028 cells, exhaustive T1 20km/26km/two infeasible cases, 326 ordered subsets/vehicle per case, S25 witness 24/25 jobs and60/62 cases,182400m; worker75.3281ms, peak32935936 bytes, controller16.999534s, cleanup true, zero artifacts. Disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a. M01/M02 managed reference PASS only; M03–M05 remain; native P0.12 NOT_RUN.",
+      "M03/M04 candidate source 9aa0e0bee155bac9e97ebf366b7fa59c2a920ff9, tree 9bf62f9c097024793593c831f95271eed57bf262, 211 pins, 208 accepted C2 unchanged and three additions. M03 FIFO and globally cheapest priority insertion, 3 paired repeats without witness seeding; separate M04 Python validator candidate. Exact fixed original negative/witness and timeout/cancel/controller/M05 closure pending. No build/runtime/activation, no native points."
     ]
   },
   "operation": {

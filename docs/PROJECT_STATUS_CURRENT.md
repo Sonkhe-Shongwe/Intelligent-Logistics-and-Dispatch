@@ -130,3 +130,6 @@ D-145 [M01/M02 restore hold receipt](engineering/m0/P0_D145_M01_M02_RESTORE_HOLD
 
 
 D-145 [C2 managed reference receipt](engineering/m0/P0_D145_M01_M02_C2_RECEIPT.json), run46507101037 attempt1 success, M01/M02 managed PASS (36/2028 cells, four tiny exhaustive scenarios; S25 witness only), disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a. Native P0.12 NOT_RUN, M03–M05 pending, P0 11/20 (55%).
+
+
+D-145 [M03–M05 staged source preparation](engineering/m0/P0_D145_M03_M05_SOURCE_REVIEW.md): M03 deterministic baselines and M04 independent validator candidate source on isolated workflow-free branch; exact negative/lifecycle closure and controller pending, no build/runtime/points. P0.12 NOT_RUN, P0 11/20 (55%).
