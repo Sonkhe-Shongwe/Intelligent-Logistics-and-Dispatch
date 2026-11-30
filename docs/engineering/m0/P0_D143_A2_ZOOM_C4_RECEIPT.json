@@ -1,0 +1,67 @@
+{
+  "operation_id": "LAP-P015-A2-ZOOM-C4-D143-20261130",
+  "run_id": "46492783643",
+  "run_attempt": "1",
+  "activation_sha": "5ac69fe7ed0f30eefbd2aeb6324684e67b1e3aa6",
+  "status": "HELD",
+  "lanes": [],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.085621,
+      "status": "PASS",
+      "duration_seconds": 0.004163
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.091402
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.09668,
+      "status": "PASS",
+      "duration_seconds": 0.041678
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.138375,
+      "status": "PASS",
+      "duration_seconds": 0.45337
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.591881,
+      "status": "PASS",
+      "duration_seconds": 0.168711
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.76061,
+      "status": "PASS",
+      "duration_seconds": 0.816729
+    }
+  ],
+  "prototype_sha256": "4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e",
+  "phase": "driver_sha256",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 0,
+  "error": "DISPLAY_MODE_SHAPE",
+  "failure_phase": "driver_sha256",
+  "elapsed_seconds": 1.578969,
+  "vanished_browser_inventory_retries": [],
+  "browser_inventory_churn_retries": 0
+}
