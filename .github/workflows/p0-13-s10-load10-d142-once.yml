@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   s10-pilot-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-s10-load10-d142-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '4c6de61d34ad451db3d1144fe6670739cc7ffab1' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 45
     env:
