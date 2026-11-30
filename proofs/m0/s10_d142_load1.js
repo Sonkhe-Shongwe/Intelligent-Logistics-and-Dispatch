@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id), EPOCH="SIM-LOAD-v1:W1:R1:1";
 let conn=null,auth=false,slow=false,connecting=false,pumping=false,queued=null,buffer=[],cursor=0,seq=0,epoch="",assets=[],even=false,selected=0;
 let received=0,applied=0,duplicates=0,coalesced=0,resyncs=0,overflow=0,races=0,errors=[],denials=0,anonymous=0,csrfDenied=0,pauseVerified=0,t1steps=0,complete=false;
 const actions=[],updates=[],frames=[],visibility=[],longTasks=[],measuredActions=[],measuredUpdates=[],MAX=400000;
-let staleCursor=null,staleEpoch=null,expiredVerified=0,bufferResyncs=0,needsResync=false;
+let staleCursor=null,staleEpoch=null,expiredVerified=0,bufferResyncs=0,needsResync=false,lastAppliedAt=null;
+const updateCorrelations=new Map();
+setInterval(()=>{$("freshness").textContent=lastAppliedAt===null?"No update":"Applied "+Math.round(performance.now()-lastAppliedAt)+" ms ago";},500);
 const longTaskSupported=typeof PerformanceObserver!=="undefined"&&PerformanceObserver.supportedEntryTypes.includes("longtask");
 if(longTaskSupported){const observer=new PerformanceObserver(list=>{for(const e of list.getEntries())add(longTasks,e.duration);});observer.observe({entryTypes:["longtask"]});}
 const measured=()=>seq>60&&seq<420;
@@ -38,7 +40,7 @@ async function project(p,at){
  if(p.Cursor-cursor>64){overflow++;await subscribe("old");return;}
  await pull(p.Cursor);assets=p.Latest;seq=p.Seq;epoch=p.Epoch;complete=p.Complete;
  $("stock").textContent="Stock "+p.A+" / "+p.B;$("rate").textContent=Number(p.ActualSpeed).toFixed(1)+"x";$("queue").textContent="Backlog "+p.Backlog;render();applied++;
- await frame();const ms=performance.now()-at;add(updates,ms);if(measured())add(measuredUpdates,ms);
+ await frame();lastAppliedAt=performance.now();const ms=lastAppliedAt-at;add(updates,ms);if(measured()){add(measuredUpdates,ms);let entry=updateCorrelations.get(p.Seq);if(!entry){assert(updateCorrelations.size<360,"CORRELATION_CAP");entry={seq:p.Seq,cursor:p.Cursor,count:0,max_ms:0};updateCorrelations.set(p.Seq,entry);}assert(entry.cursor===p.Cursor,"CORRELATION_CURSOR");entry.count++;entry.max_ms=Math.max(entry.max_ms,ms);}
 }
 function onPulse(raw){
  try{
@@ -54,7 +56,7 @@ async function subscribe(requestEpoch,requestedCursor=cursor,requireFull=false){
  try{
  const r=JSON.parse(await conn.invoke("Subscribe","W1",requestEpoch,requestedCursor)),p=JSON.parse(r.Page);
  verifyAssets(p);if(requireFull)assert(r.Full&&p.Cursor-requestedCursor>64&&requestEpoch===p.Epoch,"EXPIRED_CURSOR_ORACLE");if(r.Full){cursor=0;resyncs++;}await pull(p.Cursor);if(requireFull)expiredVerified++;assets=p.Latest;seq=p.Seq;epoch=p.Epoch;complete=p.Complete;
- $("stock").textContent="Stock "+p.A+" / "+p.B;render();
+ $("stock").textContent="Stock "+p.A+" / "+p.B;render();lastAppliedAt=performance.now();
  }finally{connecting=false;}
 }
 async function pump(){
@@ -90,5 +92,5 @@ $("deny").onclick=()=>act("denial",wrong);
 $("step").onclick=()=>act("step",step);
 $("filter").onclick=()=>act("filter",()=>{even=!even;render();});
 function stats(a,full){if(!a.length||!full)return{count:a.length};let s=[...a].sort((a,b)=>a-b);return{count:s.length,p50:s[Math.ceil(.5*s.length)-1],p95:s[Math.ceil(.95*s.length)-1],max:s[s.length-1]};}
-window.proofState=(full=true)=>({auth,connection:conn?.state||"Disconnected",cursor,seq,assets:assets.length,received,applied,duplicates,coalesced,resyncs,overflow,races,buffer:buffer.length,queued_cursor:queued?.p.Cursor??cursor,slow,connecting,pumping,errors:[...errors],denials,anonymous,csrf_denied:csrfDenied,pause_verified:pauseVerified,t1steps,complete,visible:document.visibilityState,focused:document.hasFocus(),visibility:[...visibility],actions:stats(actions.map(x=>x.ms),full),interaction:stats(actions.filter(x=>x.name==="filter"||x.name==="select").map(x=>x.ms),full),measured_interaction:stats(measuredActions.map(x=>x.ms),full),measured_updates:stats(measuredUpdates,full),measured_action_trace:full?measuredActions:[],expired_verified:expiredVerified,buffer_resyncs:bufferResyncs,long_task_supported:longTaskSupported,long_tasks:stats(longTasks,full),action_names:actions.map(x=>x.name),updates:stats(updates,full),frames:stats(frames,full),frame_dropped:frameDropped,version:signalR.VERSION});
+window.proofState=(full=true)=>({auth,connection:conn?.state||"Disconnected",cursor,seq,assets:assets.length,received,applied,duplicates,coalesced,resyncs,overflow,races,buffer:buffer.length,queued_cursor:queued?.p.Cursor??cursor,slow,connecting,pumping,errors:[...errors],denials,anonymous,csrf_denied:csrfDenied,pause_verified:pauseVerified,t1steps,complete,visible:document.visibilityState,focused:document.hasFocus(),visibility:[...visibility],actions:stats(actions.map(x=>x.ms),full),interaction:stats(actions.filter(x=>x.name==="filter"||x.name==="select").map(x=>x.ms),full),measured_interaction:stats(measuredActions.map(x=>x.ms),full),measured_updates:stats(measuredUpdates,full),measured_action_trace:full?measuredActions:[],measured_update_correlations:{distinct_sequences:updateCorrelations.size,rows:full?[...updateCorrelations.values()]:[]},expired_verified:expiredVerified,buffer_resyncs:bufferResyncs,long_task_supported:longTaskSupported,long_tasks:stats(longTasks,full),action_names:actions.map(x=>x.name),updates:stats(updates,full),frames:stats(frames,full),frame_dropped:frameDropped,version:signalR.VERSION});
 window.addEventListener("unhandledrejection",e=>issue(e.reason));render();

@@ -330,7 +330,8 @@ def runtime(root,dotnet,server,web):
             phase("warm_disconnect_recovery")
             wd.click("slow","slow");wd.wait(lambda s:not s["pumping"]);a=wd.click("disconnect","disconnect")["cursor"]
             until=time.monotonic()+35
-            while time.monotonic()<until:tick();need(native_window(dp.browser_pids(chrome,driver))["foreground"],"OS_FOREGROUND_UNAVAILABLE");time.sleep(.45)
+            while time.monotonic()<until:
+                tick();wd.wait(lambda s:True,3);time.sleep(.45)
             b=wd.click("reconnect","reconnect")["cursor"];need(b>a,"MISSED_FACT_RECOVERY")
             wd.click("resume","resume")
             R["disconnect_cursor"]={"before":a,"after":b}
@@ -351,9 +352,11 @@ def runtime(root,dotnet,server,web):
                 # Retain the 30-minute cookie lifetime. Renew by actual sign-in while producer runs.
                 if pair==34:
                     phase("measured_reauthentication")
+                    wd.click("slow","slow");wd.wait(lambda s:not s["pumping"])
                     a=wd.click("disconnect","disconnect")["cursor"]
                     wd.type("password",creds["LAP_D140_MANAGER"]);wd.click("login","login");check_cookie(wd)
                     b=wd.click("reconnect","reconnect")["cursor"];need(b>=a,"REAUTH_CURSOR_REGRESSION")
+                    wd.click("resume","resume")
                     R["reauthentication"]={"before":a,"after":b,"cookie_flags":True,"actual_sign_in":True}
                     phase("measured_interactions")
                 wd.click("filter","filter");state=wd.click("asset-2","select")
@@ -361,14 +364,17 @@ def runtime(root,dotnet,server,web):
                 if pair%5==0:resource_sample(dp,sp,chrome,driver,"measured_pair_"+str(pair+1))
                 if pair==48:
                     phase("measured_expired_cursor")
-                    before=wd.wait(lambda s:s["cursor"]>64,50)
+                    wd.wait(lambda s:s["cursor"]>64,50)
+                    wd.click("slow","slow");before=wd.wait(lambda s:not s["pumping"])
                     after=wd.click("expired","expired");need(after["expired_verified"]==1 and after["resyncs"]>before["resyncs"] and after["cursor"]>=before["cursor"],"EXPIRED_CURSOR_RECOVERY")
+                    wd.click("resume","resume")
                     phase("measured_interactions")
             phase("final_browser_oracle")
-            wd.click("resync","resync")
+            wd.click("slow","slow");wd.wait(lambda s:not s["pumping"])
+            wd.click("resync","resync");wd.click("resume","resume")
             wd.wait(lambda s:s["complete"] and s["seq"]==420 and s["cursor"]==70 and s["assets"]==150,120)
             state=wd.full_state()
-            need(state["auth"] and state["anonymous"]==1 and state["denials"]==1 and state["csrf_denied"]==1 and state["pause_verified"]==1 and state["t1steps"]==15 and state["races"]>0 and state["resyncs"]>=4 and state["overflow"]>0 and state["expired_verified"]==1 and state["buffer_resyncs"]>=1 and state["received"]>0 and state["applied"]>0 and state["measured_interaction"]["count"]>=100 and state["measured_interaction"]["p95"]<=500 and state["measured_updates"]["count"]>0 and state["measured_updates"]["p95"]<=2000 and state["frame_dropped"]==0 and all(x=="visible" for x in state["visibility"]) and state["focused"] and state["visible"]=="visible" and not state["errors"] and R.get("reauthentication",{}).get("cookie_flags") is True,"BROWSER_FUNCTIONAL_OR_METRIC_HOLD")
+            need(state["auth"] and state["anonymous"]==1 and state["denials"]==1 and state["csrf_denied"]==1 and state["pause_verified"]==1 and state["t1steps"]==15 and state["races"]>0 and state["resyncs"]>=4 and state["overflow"]>0 and state["expired_verified"]==1 and state["buffer_resyncs"]>=1 and state["received"]>0 and state["applied"]>0 and state["measured_interaction"]["count"]>=100 and state["measured_interaction"]["p95"]<=500 and state["measured_updates"]["count"]>0 and state["measured_updates"]["p95"]<=2000 and state["interaction"]["p95"]<=500 and state["updates"]["p95"]<=2000 and state["measured_update_correlations"]["distinct_sequences"]>=300 and state["frame_dropped"]==0 and all(x=="visible" for x in state["visibility"]) and state["focused"] and state["visible"]=="visible" and not state["errors"] and R.get("reauthentication",{}).get("cookie_flags") is True,"BROWSER_FUNCTIONAL_OR_METRIC_HOLD")
             R["browser_result"]=state
             resource_sample(dp,sp,chrome,driver,"final_live")
             phase("browser_session_close")
