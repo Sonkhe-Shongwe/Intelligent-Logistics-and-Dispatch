@@ -490,3 +490,8 @@ Owner explicitly approved exact proposal at b86632caa9b432b44ff362c4b5a234db1d83
 
 
 D-149 A2a C4 activation published and verified e0d5315680581086fe80839e52fb57821af554e8, public repository and zero queued/in-progress/matching runs preflight. Observed [run 46523096869](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46523096869) attempt1, status in_progress. ISSUED, terminal evidence pending. P0 55%.
+
+
+## 75. D-149 C4 archive entry hold and evidence recovery
+
+[Receipt](P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_RECEIPT.json), run46523096869 job142216848022 attempt1 failure,223 pins/29 tests, 5 log chunks reconstructed and SHA256 verified for MLT and VT-PBF. Third @types/geojson7946.0.16 SHA512 and decompression passed before NONREGULAR_ENTRY; exact offending type/path not logged. 11/28 complete,12 unique archive GETs,16 untouched. Cumulative 8441876 compressed/41809920 expanded/1565 completed entries, conservative 28 slots reserved for failed archive. Disarmed d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5. [Diagnostic recommendation](P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md) requires narrow repeat approval; no speculative parser relaxation or C5. No map/header replay, no A2b/A3. P0 55%.

@@ -148,3 +148,6 @@ D-146 [publisher C2 receipt](engineering/m0/P0_D146_A0_C2_PUBLISHER_RECEIPT.json
 
 
 D-148 C3 [receipt](engineering/m0/P0_D148_A2A_C3_BUNDLED_JS_HOLD_RECEIPT.json): nine of28 archives statically inspected, header retained, style-spec bundled JS/notice review HOLD, disarmed f7023ffe42aa369390c6fed687fbd229a821b93b. [Consolidated inspection proposal D-149](engineering/m0/P0_11_A2A_CONSOLIDATED_INSPECTION_PROPOSAL.md) pending explicit revised stop-policy approval. No new run; P0.11 NOT_RUN; P0 55%.
+
+
+D-149 [C4 archive entry hold](engineering/m0/P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_RECEIPT.json): 11/28 static inspections, 12 unique archives requested, @types/geojson NONREGULAR_ENTRY (type unknown), header retained. Disarmed d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5. Narrow [diagnostic recommendation](engineering/m0/P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md), no new execution. P0.11 NOT_RUN; P0 55%.
