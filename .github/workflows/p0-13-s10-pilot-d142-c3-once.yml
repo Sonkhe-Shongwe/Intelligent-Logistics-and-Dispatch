@@ -1,0 +1,79 @@
+name: P0.13 S10 foreground browser integrated pilot D-142 corrective 3 one use
+on:
+  push:
+    branches: ['qa/p0-13-s10-pilot-d142-c3-20261130']
+    paths:
+      - 'qa/p0-13/APPROVAL_S10_PILOT_D142_C3_20261130.json'
+permissions:
+  contents: read
+jobs:
+  s10-pilot-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-13-s10-pilot-d142-c3-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '6fb5bdfc6dbe4b4152e63af03a0aa6d7f82711a2' }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '6fb5bdfc6dbe4b4152e63af03a0aa6d7f82711a2'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-13/APPROVAL_S10_PILOT_D142_C3_20261130.json') '8719a6ee6b2a5e1b93c756c44e7c7c5583443bc3'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-13-s10-pilot-d142-c3-once.yml', 'qa/p0-13/APPROVAL_S10_PILOT_D142_C3_20261130.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '6fb5bdfc6dbe4b4152e63af03a0aa6d7f82711a2'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '6fb5bdfc6dbe4b4152e63af03a0aa6d7f82711a2'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '6a4d522cf3e1713522b5eae4b71a1cee2692c615'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-13/APPROVAL_S10_PILOT_D142_C3_20261130.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P013-S10-PILOT-D142-C3-20261130' -or $m.source_sha -cne '6fb5bdfc6dbe4b4152e63af03a0aa6d7f82711a2' -or $m.source_tree -cne '6a4d522cf3e1713522b5eae4b71a1cee2692c615' -or $m.source_pins.Count -ne 197 -or $m.mode -cne 's10-pilot-d142-c3') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact integrated pilot source tree and 197 tracked blob pins verified.'
+      - name: Verified browser and server build with foreground integrated pilot
+        timeout-minutes: 13
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D142_PILOT_C3_APPROVAL: 'LAP-P013-S10-PILOT-D142-C3-20261130'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B -c "import ast,pathlib; ast.parse(pathlib.Path('proofs/m0/s10_d142_pilot_c3_ci.py').read_text(encoding='utf-8')); print('C3 Python syntax parsed')"
+          if ($LASTEXITCODE -ne 0) { throw 'C3 source syntax failed' }
+          py -3 -B proofs/m0/s10_d142_pilot_c3_ci.py
+          exit $LASTEXITCODE
