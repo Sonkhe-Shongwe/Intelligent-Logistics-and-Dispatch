@@ -1,0 +1,101 @@
+{
+  "scope": "Derived terminal GitHub job evidence; no controller JSON receipt emitted",
+  "operation_id": "LAP-P015-A2-ZOOM-D138-20261130",
+  "run_id": 46488893076,
+  "job_id": 142095773267,
+  "run_attempt": 1,
+  "activation_sha": "b2d8dace646513d4ea50d6c298719dbcd5b6c6d0",
+  "source_sha": "82d90fe1778470b7f3ca76af0f4f7428d999b742",
+  "source_tree": "fc2b24310727dacd243195ab24a5bb4a6bbcf806",
+  "conclusion": "failure",
+  "runner_labels": [
+    "windows-2025"
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Require standard hosted Windows x64",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact activation for marker",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify one-use activation",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact detached proof source",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify immutable source and every tracked blob",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual native browser zoom review (no build or acquisition)",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Post Checkout exact detached proof source",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Checkout exact activation for marker",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "actual_log_excerpt": [
+    "2026-11-30T18:51:56.6026640Z Exact A2 controller and native helpers parsed",
+    "2026-11-30T18:51:58.1156272Z Traceback (most recent call last):",
+    "2026-11-30T18:51:58.1161723Z   File \"<source>/proofs\\m0\\p015_d138_a2_zoom_ci.py\", line 6, in <module>",
+    "2026-11-30T18:51:58.1162525Z     import s10_d142_pilot_c3_ci as h",
+    "2026-11-30T18:51:58.1163179Z   File \"<source>/proofs\\m0\\s10_d142_pilot_c3_ci.py\", line 2050, in <module>",
+    "2026-11-30T18:51:58.1164215Z     MANIFEST=read_json(HERE/\"signalr_d141_manifest.json\")",
+    "2026-11-30T18:51:58.1165121Z   File \"<source>/proofs\\m0\\s10_d142_pilot_c3_ci.py\", line 1715, in read_json",
+    "2026-11-30T18:51:58.1165871Z     need(path.is_file() and path.stat().st_size<=16*M,\"JSON_OUTPUT_SIZE\")",
+    "2026-11-30T18:51:58.1166307Z     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "2026-11-30T18:51:58.1166893Z   File \"<source>/proofs\\m0\\s10_d142_pilot_c3_ci.py\", line 77, in need",
+    "2026-11-30T18:51:58.1167493Z     if not ok: raise Hold(msg)",
+    "2026-11-30T18:51:58.1167810Z                ^^^^^^^^^^^^^^^",
+    "2026-11-30T18:51:58.1168134Z s10_d142_pilot_c3_ci.Hold: JSON_OUTPUT_SIZE",
+    "2026-11-30T18:51:58.1909408Z ##[error]Process completed with exit code 1.",
+    "2026-11-30T18:51:58.2124185Z Post job cleanup."
+  ],
+  "exit_code": 1,
+  "actual_zoom_cases": 0,
+  "controller_receipt_emitted": false,
+  "browser_launch_reached": false,
+  "application_build_reached": false,
+  "external_acquisition_reached": false,
+  "owned_browser_cleanup": "NOT_APPLICABLE_BY_SOURCE_CONTROL_FLOW; no independent runtime inventory emitted",
+  "root_cause": {
+    "kind": "assistant source preparation omitted import-time inert files",
+    "first_missing": "proofs/m0/signalr_d141_manifest.json",
+    "second_missing_identified_static": "proofs/m0/s10_d142_pilot_browser_pin.json"
+  },
+  "corrected_source_only": {
+    "branch": "qa/p0-15-a2-zoom-import-closure-20261130",
+    "sha": "3950ec10e5e0350b835e3e7a1329cab5c52ed69f",
+    "tree": "9e9f5b4e71a5e3a086d9ecb3e3ca29f4e1704eed",
+    "pins": 195,
+    "added": [
+      "proofs/m0/signalr_d141_manifest.json",
+      "proofs/m0/s10_d142_pilot_browser_pin.json"
+    ],
+    "executed": false,
+    "branch_binding_still_original": true
+  },
+  "disarm_sha": "277f5cfbb8cd5617c48cc951aa442807283c1b79",
+  "disarm_workflow_blob": "0a4d6d4f134fda8432b6ea321c216f3440a17d5e",
+  "acceptance_points": 0,
+  "additional_cost": "R0 standard public runner eligibility; no account billing audit"
+}
