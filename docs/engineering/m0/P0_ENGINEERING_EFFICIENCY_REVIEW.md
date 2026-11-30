@@ -414,3 +414,8 @@ Owner explicitly approved bounded A0 only at b88c38c766b948b66147c7eb0815fc9a836
 
 
 D-146 A0 activation published and verified 5ee2bcb7b47c7134ffa53d9c19b5bbb11d9f427a, public repository and zero queued/in-progress/matching runs preflight. Observed [run 46510857085](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46510857085) attempt1, status in_progress. ISSUED, terminal evidence pending. P0 55%.
+
+
+## 64. D-146 A0 registry metadata reconciled; proposed A1
+
+[Actual receipt](P0_D146_A0_METADATA_RECEIPT.json), run46510857085 job142173464905 attempt1 success, 209 pins, 4 GET/11605 bytes/3.056293s, 3/3 exact roots with SHA512 registry declarations, no archives/binary/npm/artifacts. Official listing 489-byte HTML no dated identity/hash; data HOLD, no unverified endpoint. Disarmed a7e6e77217511d14c34727582fc12cc71c4e578c. [Proposed A1](P0_11_A1_DEPENDENCY_READINESS_PROPOSAL.md) bounded registry candidate graph and advisory metadata, not authorised. P0 55%, P0.11 NOT_RUN, native holds retained.
