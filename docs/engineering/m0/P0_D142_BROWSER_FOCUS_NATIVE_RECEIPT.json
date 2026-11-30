@@ -1,0 +1,183 @@
+{
+  "operation_id": "LAP-P013-BROWSER-FOCUS-NATIVE-D142-20261130",
+  "run_id": "46455168105",
+  "run_attempt": "1",
+  "activation_sha": "69d1101d204af006ef919d1a075ea91d4e23c030",
+  "status": "DIAGNOSTIC_REVIEW_REQUIRED",
+  "lanes": [
+    {
+      "mode": "native_port",
+      "status": "FOREGROUND_DIAGNOSTIC_PASS",
+      "readiness_samples": [
+        {
+          "elapsed_seconds": 0.040946,
+          "visible": "visible",
+          "focused": false,
+          "active_category": "BODY",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.463169,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "INPUT",
+          "probe_focused": true,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.757323,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "INPUT",
+          "probe_focused": true,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        }
+      ],
+      "ordinary_click_issued": true,
+      "baseline_browser_count": 0,
+      "driver_assigned_before_resume": true,
+      "driver_ready": true,
+      "session_created": true,
+      "browser_version": "158.0.8127.89",
+      "driver_version": "158.0.8127.88",
+      "owned_browser_process_count": 8,
+      "blank": {
+        "elapsed_seconds": 4.336486,
+        "visible": "visible",
+        "focused": false,
+        "active_category": "BODY",
+        "probe_focused": false,
+        "owned_os_foreground": true,
+        "owned_visible_windows": 1
+      },
+      "readiness_elapsed_seconds": 0.757333,
+      "native_cleanup": {
+        "active_job_processes": 0,
+        "independent_browser_counts": [
+          0,
+          0
+        ],
+        "baseline_all_browser_names_zero": true
+      },
+      "diagnostics": {
+        "bytes_observed": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "categories": []
+      },
+      "process_stopped": true,
+      "cleanup_errors": [],
+      "elapsed_seconds": 5.823052,
+      "cleanup_verified": true
+    }
+  ],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.177234,
+      "status": "PASS",
+      "duration_seconds": 0.003201
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.181856
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.187087,
+      "status": "PASS",
+      "duration_seconds": 0.038409
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.225508,
+      "status": "PASS",
+      "duration_seconds": 0.351444
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.577079,
+      "status": "PASS",
+      "duration_seconds": 0.145577
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.72267,
+      "status": "PASS",
+      "duration_seconds": 0.708822
+    },
+    {
+      "phase": "native_process_baseline",
+      "elapsed_seconds": 1.433567,
+      "status": "PASS",
+      "duration_seconds": 0.002685
+    },
+    {
+      "phase": "local_page_start",
+      "elapsed_seconds": 1.436263
+    },
+    {
+      "phase": "native_port_driver_launch",
+      "elapsed_seconds": 1.487931
+    },
+    {
+      "phase": "native_job_contained_driver_launch",
+      "elapsed_seconds": 1.48804,
+      "status": "PASS",
+      "duration_seconds": 0.002394
+    },
+    {
+      "phase": "native_port_session_create",
+      "elapsed_seconds": 1.579814
+    },
+    {
+      "phase": "native_job_browser_identity",
+      "elapsed_seconds": 5.42745,
+      "status": "PASS",
+      "duration_seconds": 0.006836
+    },
+    {
+      "phase": "blank_observation",
+      "elapsed_seconds": 5.434306
+    },
+    {
+      "phase": "local_page_navigation",
+      "elapsed_seconds": 5.772757
+    },
+    {
+      "phase": "foreground_readiness",
+      "elapsed_seconds": 5.942103
+    },
+    {
+      "phase": "cleanup",
+      "elapsed_seconds": 6.699447
+    },
+    {
+      "phase": "owned_job_and_independent_cleanup",
+      "elapsed_seconds": 6.981558,
+      "status": "PASS",
+      "duration_seconds": 0.260998
+    }
+  ],
+  "phase": "owned_job_and_independent_cleanup",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 8903021,
+  "elapsed_seconds": 7.281659
+}
