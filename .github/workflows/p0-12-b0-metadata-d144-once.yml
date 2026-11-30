@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   b0-metadata-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-12-b0-metadata-d144-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '6846cddd82c22bbb1eed18c7c4178cdc57dcb024' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
