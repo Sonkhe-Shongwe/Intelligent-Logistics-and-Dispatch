@@ -2,6 +2,8 @@
 
 ## Start here
 
+Historical snapshot: superseded for routing by the [30 November migration handoff](MIGRATION_HANDOFF_2026-11-30.md). D-125 has been consumed and reconciled; do not replay its commands.
+
 This is a dated routing snapshot, not a competing live ledger or new authority. Resolve actual main HEAD before any action; [START_HERE](../../START_HERE.md), [AGENTS](../../AGENTS.md), [live state](../../CONTINUATION_STATE.json), [protocol](PROTOCOL.md), [cloud workflow](CLOUD_ENGINEERING_WORKFLOW.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decisions](../DECISIONS.md) govern. The repository is Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch, branch main. Owner requested migration preparation only. Previous [28 November handoff](MIGRATION_HANDOFF_2026-11-28.md) is historical, including its old owner-local acquisition command; do not reissue it. Use the master continuation prompt in START_HERE without substituting remembered chat context for GitHub state.
 
 ## Verified migration baseline

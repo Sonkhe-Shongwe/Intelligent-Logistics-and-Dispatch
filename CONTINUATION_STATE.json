@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-MIGRATION-20261130-D142-LOAD1-RECONCILED",
-    "parent_sha": "81ff2c30103ce58ce76fef8dee479bc0d61aab50",
+    "id": "LAP-MIGRATION-20261130-FINAL",
+    "parent_sha": "e4b7c6d67189d71be12eeff9e39f9f717f873fab",
     "date": "2026-11-30",
-    "scope": "Documentation audit, sustained 1x terminal reconciliation and migration",
+    "scope": "Final risk/source register and historical handoff alignment; no execution",
     "state": "RECONCILED"
   },
   "phase": {
