@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D141-SPLIT-TRANSPORT-PASS-20261130",
-    "parent_sha": "3ec09eb0a414bed4faeddf223e878e53c5ed6b2d",
+    "id": "LAP-D142-S10-INTEGRATED-PROPOSAL-20261130",
+    "parent_sha": "dab6bb9d33fd0b352b73d6a3b6e4127a65b89931",
     "date": "2026-11-30",
-    "scope": "D-141 seven bounded S09 actual authenticated transport cases pass; terminal receipt and disarm verified; integrated S10 held",
+    "scope": "D-141 successful S09 reconciled; exact S10 integrated browser/load plan proposed with original durations and gates",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "REVIEW",
-    "scope": "D-141 S09 bounded actual authenticated split transport 7/7 passed, both builds and locks verified; S10 integrated load/UI remains outstanding. P0.13 PARTIAL; P0 9/20.",
-    "next_action": "Review exact S10 integrated transport/UI workload requirements and prepare proportionate joint proof proposal with original 1/10/60x durations and independent oracles. D-141 permits material corrections inside authorised scopes, not expansion into new workload/runner duration or B–E. Do not replay S09. Preserve D-127 60x wall qualification and D-139 actual zoom hold.",
+    "scope": "D-142 conditional new S10 integrated browser/load scope proposed; S09 actual 7/7 PASS, integrated S10 0/3; P0 9/20.",
+    "next_action": "Owner approve D-142 section 17 integrated S10 preparation/static candidate closure/pilot/three bounded joint lanes at this checkpoint. D-141 corrective authority then applies; no new browser dependency execution until exact rights/security/integrity gates. No S09 replay; A2 true zoom separate authorised scope.",
     "read": [
       "docs/engineering/m0/P0_D141_SPLIT_TRANSPORT_RECEIPT.json",
       "docs/engineering/m0/P0_D140_SPLIT_TRANSPORT_RECEIPT.json",
@@ -188,9 +188,9 @@
       "docs/SOURCE_REGISTER.md"
     ],
     "after": [
-      "D-141 actual split transport 7/7 PASS with snapshot/live race and exact independent 13-fact digest; consumed/disarmed.",
-      "S10 joint load/UI, full 60x minimum duration, physical and P0.15 actual zoom outstanding.",
-      "Standing D-141 authority for material in-scope corrections; no new workload or M1 inferred."
+      "D-141 S09 7/7 actual PASS, terminal receipt published and disarmed.",
+      "D-142 proposal only; browser dependency closure and integrated workload not executed; D-127 duration qualification retained.",
+      "P0.15 actual browser zoom, B/C/E and physical checks held; no M1."
     ]
   },
   "operation": {
