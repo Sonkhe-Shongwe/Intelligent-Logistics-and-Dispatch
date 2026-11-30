@@ -1,7 +1,7 @@
 """D-148 A2a: bounded static inspection and exact header only; never install or execute package code."""
 import os,sys,io,json,re,hashlib,base64,ssl,http.client,subprocess,time,urllib.parse,gzip,tarfile,struct
-OP="LAP-P011-D148-A2A-20261130"
-BRANCH="qa/p0-11-map-static-d148-a2a-20261130"
+OP="LAP-P011-D148-A2A-C2-20261130"
+BRANCH="qa/p0-11-map-static-d148-a2a-c2-20261130"
 M=1024*1024; C=16*M; CT=64*M; E=64*M; ET=128*M; START=time.monotonic()
 R={"operation_id":OP,"activation_sha":os.getenv("GITHUB_SHA"),"run_id":os.getenv("GITHUB_RUN_ID"),"run_attempt":os.getenv("GITHUB_RUN_ATTEMPT"),"status":"HELD","requests":[],"packages":[],"compressed_bytes":0,"expanded_bytes":0,"entry_count":0,"npm_invocations":0,"package_execution":0,"map_tile_requests":0,"temporary_disk_bytes":0,"header_status":"NOT_RUN","package_status":"NOT_RUN"}
 class Hold(Exception):pass
@@ -222,15 +222,20 @@ def selftest():
 def main():
     need(sys.platform=="win32" and os.getenv("GITHUB_ACTIONS")=="true" and os.getenv("RUNNER_ENVIRONMENT")=="github-hosted" and os.getenv("RUNNER_OS")=="Windows" and os.getenv("RUNNER_ARCH")=="X64" and os.getenv("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.getenv("GITHUB_EVENT_NAME")=="push" and os.getenv("GITHUB_REF")=="refs/heads/"+BRANCH and R["run_attempt"]=="1" and os.getenv("LAP_PUBLIC_PILOT")=="true" and os.getenv("LAP_D148_APPROVAL")==OP,"APPROVAL_RUNNER")
     validate_fixture();selftest()
-    # Independent header first: short exact read before potential static rights/security hold.
-    try:
-        data,row=fetch("header",0,127);R["header"]=header(data);R["header"]["etag"]=row["etag"];R["header_status"]="HEADER_REVIEW_REQUIRED"
-    except Hold as e:R["header_status"]="HELD";R["header_error"]=str(e)
-    if R.get("unobserved_bytes_upper_bound"):raise Hold("UNOBSERVED_TRANSFER")
-    for i,n in enumerate(N):
+    # Exact previously verified header and archive are evidence only; no repeat requests.
+    with open(os.path.join(os.path.dirname(__file__),"prior_a2a.json"),"rb") as stream: prior=strict(stream.read(2*M))
+    previous=prior["prior"];first=previous["packages"][0]
+    need(previous["run_id"]=="46517223992" and previous["activation_sha"]=="03af8df5de56ebb496e5a1ee7a6929a604beac86" and previous["error"]=="STATIC_RIGHTS_OR_BUNDLING","PRIOR_IDENTITY")
+    need(previous["header_status"]=="HEADER_REVIEW_REQUIRED" and previous["header"]["sha256"]=="5c7e17d6e6f0963610ae1b1832a5bcf1f3836bfa7b0484f158d331ff155e4389" and previous["header"]["etag"]=='"342cee8857db18aecce3d8b0f3da972c-522"',"PRIOR_HEADER")
+    need(first["name"]==N[0]["name"]=="@protomaps/basemaps" and first["version"]==N[0]["version"]=="5.7.2" and first["sha512"]==N[0]["integrity"] and first["manifest_sha256"]==prior["source_manifest_sha256"]=="00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d" and not first["notices"] and first["bundled_binary_total"]==0,"PRIOR_PACKAGE")
+    need(prior["source_commit"]=="42ffaaa4a85a41bfcb23e43cc0f5b492a5eca123" and prior["source_license_blob"]=="8441b0881b14c8c2f0184f50ca8ec2f138d9438e","PUBLISHER_NOTICE_ID")
+    R.update(header=previous["header"],header_status="HEADER_REVIEW_REQUIRED",header_reused_run_id=46517223992,reused_package=first,external_notice_review={"source_commit":prior["source_commit"],"manifest_blob":prior["source_manifest_blob"],"manifest_sha256":prior["source_manifest_sha256"],"license_blob":prior["source_license_blob"],"data_license_blob":prior["source_data_license_blob"],"example_blob":prior["source_example_blob"],"disposition":"STATIC_INSPECTION_ONLY_PUBLISHER_NOTICE_IDENTIFIED_NO_REDISTRIBUTION_CLEARANCE"},prior_compressed_bytes=previous["compressed_bytes"],prior_expanded_bytes=previous["expanded_bytes"],prior_entry_count=previous["entry_count"])
+    for i,n in enumerate(N[1:],1):
         R["current_package"]=n["name"]+"@"+n["version"]
-        data,row=fetch("package",i,min(C,CT-R["compressed_bytes"]))
-        result=inspect_static(data,n,min(E,ET-R["expanded_bytes"]),min(5000,15000-R["entry_count"]));R["packages"].append(result)
+        ccap=min(C,CT-R["compressed_bytes"]-R["prior_compressed_bytes"]);ecap=min(E,ET-R["expanded_bytes"]-R["prior_expanded_bytes"]);ncap=min(5000,15000-R["entry_count"]-R["prior_entry_count"])
+        need(ccap>0 and ecap>0 and ncap>0,"COMBINED_CAP")
+        data,row=fetch("package",i,ccap)
+        result=inspect_static(data,n,ecap,ncap);R["packages"].append(result)
         need(result["review"]!="HOLD_RIGHTS_OR_BUNDLING","STATIC_RIGHTS_OR_BUNDLING")
     R["package_status"]="STATIC_REVIEW_REQUIRED";R["status"]="A2A_REVIEW_REQUIRED" if R["header_status"]=="HEADER_REVIEW_REQUIRED" else "HELD"
 if __name__=="__main__" and len(sys.argv)==5 and sys.argv[1]=="--fetch":
