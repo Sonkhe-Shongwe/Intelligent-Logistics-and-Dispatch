@@ -1,7 +1,7 @@
 """D-147 A1 exact registry candidate graph; no packages downloaded or executed."""
 import os,sys,json,re,hashlib,base64,ssl,http.client,urllib.parse,subprocess,time,collections
-OP="LAP-P011-D147-A1-20261130"
-BRANCH="qa/p0-11-map-metadata-d147-a1-20261130"
+OP="LAP-P011-D147-A1-C2-20261130"
+BRANCH="qa/p0-11-map-metadata-d147-a1-c2-20261130"
 ROOTS=json.loads(r'''[{"name":"maplibre-gl","version":"6.20.0","integrity":"sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==","dependencies":{"pbf":"^5.2.0","earcut":"^3.2.4","kdbush":"^4.1.0","bidi-js":"^1.1.0","potpack":"^2.1.0","zustand":"^5.1.0","gl-matrix":"^3.4.4","tinyqueue":"^3.0.0","quickselect":"^3.0.0","@maplibre/mlt":"^1.3.0","murmurhash-js":"^1.0.0","@types/geojson":"^7946.0.16","@mapbox/tiny-sdf":"^2.3.0","@maplibre/vt-pbf":"^4.3.3","@mapbox/unitbezier":"^1.0.0","@mapbox/vector-tile":"^3.0.0","@maplibre/geojson-vt":"^7.0.1","@mapbox/point-geometry":"^1.1.0","@maplibre/maplibre-gl-style-spec":"^26.11.0"}},{"name":"pmtiles","version":"4.5.0","integrity":"sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==","dependencies":{"fflate":"^0.8.2"}},{"name":"@protomaps/basemaps","version":"5.7.2","integrity":"sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==","dependencies":{}}]''')
 LIMIT=2*1024*1024; TOTAL=32*1024*1024; START=time.monotonic()
 AUDIT="/-/npm/v1/security/advisories/bulk"
@@ -83,10 +83,13 @@ def owned(method,path,budget,payload,kind):
         response=conn.getresponse();row["status"]=response.status
         need(response.status==200,"HTTP_STATUS:"+str(response.status))
         ct=response.getheader("Content-Type","").split(";")[0].strip().lower();row["content_type"]=ct
-        need(ct in ("application/json","application/vnd.npm.install-v1+json"),"CONTENT_TYPE")
+        need(ct in ("application/json","application/vnd.npm.install-v1+json") or (method=="POST" and path==AUDIT and kind=="advisory" and ct==""),"CONTENT_TYPE")
+        row["missing_content_type_advisory_only"]=ct==""
         need(response.getheader("Content-Encoding","identity").lower()=="identity","ENCODING")
         cap=min(LIMIT,budget);cl=response.getheader("Content-Length")
         if cl is not None:need(cl.isdigit() and int(cl)<=cap,"CONTENT_LENGTH")
+        row["declared_content_length"]=int(cl) if cl is not None else None
+        row["transfer_encoding"]=response.getheader("Transfer-Encoding")
         data=bytearray()
         while True:
             left=cap-len(data)
@@ -112,7 +115,18 @@ def fetch(method,path,kind,payload=None):
     need(len(p.stdout)<=3*1024*1024,"CHILD_OUTPUT_CAP");result=json.loads(p.stdout);row.update(result["row"]);R["decoded_bytes"]+=row["bytes"]
     need(R["decoded_bytes"]<=TOTAL,"TOTAL_CAP");need(p.returncode==0 and result.get("ok"),result.get("error","FETCH_CHILD"))
     data=base64.b64decode(result["data"],validate=True);need(len(data)==row["bytes"] and digest(data)==row["sha256"],"BODY_HASH")
-    return json.loads(data),row["sha256"]
+    need(bool(data),"EMPTY_RESPONSE_BODY")
+    try:
+        def unique_pairs(pairs):
+            result={}
+            for k,v in pairs:
+                need(k not in result,"DUPLICATE_JSON_KEY")
+                result[k]=v
+            return result
+        value=json.loads(data.decode("utf-8",errors="strict"),object_pairs_hook=unique_pairs,parse_constant=lambda x:(_ for _ in ()).throw(Hold("NONFINITE_JSON")))
+    except (UnicodeError,json.JSONDecodeError):raise Hold("INVALID_JSON") from None
+    row["strict_json_parsed"]=True
+    return value,row["sha256"]
 def mapping(p,key):
     d=p.get(key) or {};need(isinstance(d,dict),"MANIFEST_"+key);return d
 def manifest(n,v):
@@ -129,54 +143,41 @@ def manifest(n,v):
 def main():
     need(sys.platform=="win32" and os.getenv("GITHUB_ACTIONS")=="true" and os.getenv("RUNNER_ENVIRONMENT")=="github-hosted" and os.getenv("RUNNER_OS")=="Windows" and os.getenv("RUNNER_ARCH")=="X64" and os.getenv("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.getenv("GITHUB_EVENT_NAME")=="push" and os.getenv("GITHUB_REF")=="refs/heads/"+BRANCH and R["run_attempt"]=="1" and os.getenv("LAP_PUBLIC_PILOT")=="true" and os.getenv("LAP_D147_APPROVAL")==OP,"APPROVAL_RUNNER")
     semver_selftest()
-    names=set();nodes={};packuments={};queue=collections.deque();roots={x["name"]:x for x in ROOTS};constraints=[]
-    def add(n,v):
-        need(name_ok(n) and version(v) is not None,"NODE_ID");names.add(n);need(len(names)<=64,"NAME_CAP")
-        key=n+"@"+v
-        if key in nodes:return key
-        need(len(nodes)<96,"NODE_CAP")
-        x=manifest(n,v);nodes[key]=x;R["nodes"].append(x)
-        # No unsupported install semantics quietly ignored. Record evidence before holding.
-        need(not x["optionalDependencies"] and not x["bundledDependencies"] and not x["os"] and not x["cpu"] and not x["libc"],"UNSUPPORTED_INSTALL_CONSTRAINT:"+key)
-        for k,s in x["peerDependencies"].items():
-            need(name_ok(k) and isinstance(s,str) and x["peerDependenciesMeta"].get(k,{}).get("optional") is True,"REQUIRED_PEER:"+key+":"+k)
-            constraints.append({"node":key,"name":k,"range":s,"kind":"optional_peer_not_selected"})
-        queue.append(key);return key
-    for n,x in sorted(roots.items()):
-        key=add(n,x["version"]);need(nodes[key]["integrity"]==x["integrity"] and nodes[key]["dependencies"]==x["dependencies"],"A0_ROOT_DRIFT")
-    while queue:
-        key=queue.popleft()
-        for n,s in sorted(nodes[key]["dependencies"].items()):
-            # Validate all range clauses before version selection.
-            satisfies((0,0,0),s)
-            names.add(n);need(len(names)<=64,"NAME_CAP")
-            if n in roots:
-                v=roots[n]["version"];need(satisfies(version(v),s),"ROOT_CONFLICT")
-            else:
-                if n not in packuments:
-                    p,h=fetch("GET",path_for(n),"packument");need(p.get("name")==n and isinstance(p.get("versions"),dict),"PACKUMENT_IDENTITY")
-                    packuments[n]=[v for v in p["versions"] if version(v) is not None]
-                choices=[v for v in packuments[n] if satisfies(version(v),s)]
-                need(bool(choices),"NO_STABLE_MATCH:"+n+":"+s);v=max(choices,key=version)
-            child=add(n,v);R["edges"].append({"from":key,"to":child,"name":n,"range":s})
-    # Optional peers may only be absent or compatible with every selected version; do not claim npm placement.
+    # Reuse the exact completed graph from the reconciled failed operation; no registry GET replay.
+    frozen_path=os.path.join(os.path.dirname(__file__),"frozen_a1_graph.json")
+    with open(frozen_path,"rb") as stream:
+        raw=stream.read(2*1024*1024)
+    frozen=json.loads(raw)
+    nodes={n["name"]+"@"+n["version"]:n for n in frozen["nodes"]}
+    edges=frozen["edges"];constraints=frozen["peer_constraints"]
+    need(len(nodes)==len(frozen["nodes"])==28 and len(edges)==36,"FROZEN_GRAPH_SHAPE")
+    need(frozen["prior_run_id"]==46512369327 and frozen["prior_job_id"]==142178792078,"FROZEN_RECEIPT_ID")
+    expected="18ba83ca101bae1a0b0e48153f66d9b07cb1262788f08e4430227be2e0119d3d"
+    actual=digest(canon({"nodes":sorted(nodes.values(),key=lambda x:(x["name"],x["version"])),"edges":sorted(edges,key=lambda x:(x["from"],x["to"],x["range"])),"peer_constraints":constraints}))
+    need(actual==frozen["graph_digest"]==expected,"FROZEN_GRAPH_DIGEST")
+    for root in ROOTS:
+        n=nodes[root["name"]+"@"+root["version"]]
+        need(n["integrity"]==root["integrity"] and n["dependencies"]==root["dependencies"],"FROZEN_ROOT_DRIFT")
+    expected_edges={(k,n,s) for k,x in nodes.items() for n,s in x["dependencies"].items()}
+    need(len(edges)==len(expected_edges) and {(e["from"],e["name"],e["range"]) for e in edges}==expected_edges,"FROZEN_EDGE_COVERAGE")
+    for e in edges:
+        need(e["from"] in nodes and e["to"] in nodes and nodes[e["to"]]["name"]==e["name"] and satisfies(version(nodes[e["to"]]["version"]),e["range"]),"FROZEN_EDGE_CONSTRAINT")
     for x in constraints:
-        present=[n for n in nodes.values() if n["name"]==x["name"]]
-        need(all(satisfies(version(n["version"]),x["range"]) for n in present),"OPTIONAL_PEER_CONFLICT")
-        x["present_versions"]=[n["version"] for n in present]
-    R["peer_constraints"]=constraints
-    R["graph_digest"]=digest(canon({"nodes":sorted(nodes.values(),key=lambda x:(x["name"],x["version"])),"edges":sorted(R["edges"],key=lambda x:(x["from"],x["to"],x["range"])),"peer_constraints":constraints}))
-    R["unique_names"]=len(names);R["versioned_nodes"]=len(nodes);R["graph_status"]="CANDIDATE_COMPLETE_NOT_NPM_LOCK"
+        need(x["node"] in nodes and nodes[x["node"]]["peerDependencies"].get(x["name"])==x["range"] and nodes[x["node"]]["peerDependenciesMeta"][x["name"]]["optional"] is True,"FROZEN_PEER")
+        present=[n["version"] for n in nodes.values() if n["name"]==x["name"]]
+        need(present==x["present_versions"] and all(satisfies(version(v),x["range"]) for v in present),"FROZEN_PEER_CONSTRAINT")
+    R.update(nodes=frozen["nodes"],edges=edges,peer_constraints=constraints,graph_digest=actual,unique_names=len({n["name"] for n in nodes.values()}),versioned_nodes=len(nodes),graph_status="CANDIDATE_COMPLETE_NOT_NPM_LOCK",frozen_graph_sha256=digest(raw),reused_run_id=46512369327)
     payload={}
     for n in nodes.values():payload.setdefault(n["name"],[]).append(n["version"])
     payload={k:sorted(set(v),key=version) for k,v in sorted(payload.items())}
     R["advisory_request_sha256"]=digest(canon(payload))
+    need(R["advisory_request_sha256"]==frozen["advisory_request_sha256"]=="34a50fe45c007c6a12ed22eb8485b1e3d56d7c3034bce90e6e6836e0ef485bc6","FROZEN_ADVISORY_PAYLOAD")
     a,h=fetch("POST",AUDIT,"advisory",payload);need(isinstance(a,dict) and set(a)<=set(payload),"ADVISORY_SHAPE")
     matches=[]
     for n,items in sorted(a.items()):
-        need(isinstance(items,list),"ADVISORY_ITEMS")
+        need(isinstance(items,list) and len(items)>0,"ADVISORY_ITEMS")
         for x in items:
-            need(isinstance(x,dict) and isinstance(x.get("vulnerable_versions"),str),"ADVISORY_ITEM")
+            need(isinstance(x,dict) and x.get("name")==n and isinstance(x.get("id"),int) and isinstance(x.get("vulnerable_versions"),str) and bool(x["vulnerable_versions"].strip()) and isinstance(x.get("url"),str) and isinstance(x.get("title"),str) and isinstance(x.get("severity"),str),"ADVISORY_ITEM")
             row={k:x.get(k) for k in ("id","name","title","url","severity","vulnerable_versions","cwe","cvss")}
             row["package"]=n;row["matching_versions"]=[v for v in payload[n] if satisfies(version(v),x["vulnerable_versions"])]
             matches.append(row)
