@@ -6,7 +6,7 @@
 
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
-| P0 | M0 feasibility/design | 10/20 (50%) | ACTIVE, M0 authorised |
+| P0 | M0 feasibility/design | 11/20 (55%) | ACTIVE, M0 authorised |
 | P1 | M1 application foundation | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
@@ -36,13 +36,13 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.12 | Native OR-Tools candidate tiny oracle and small 25/12 baseline comparison; independent validator zero hard violations | NOT_RUN | G17-07; same demand/service and explicit unserved | 0 |
 | P0.13 | Disposable simulation scheduler/checkpoint proof, ordering/idempotency/reconnect and deterministic restart | PASS | [Combined S01–10 acceptance review](engineering/m0/P0_13_SIMULATION_ACCEPTANCE_REVIEW.md); D-122 S01–08, D-124 full pace, D-141 S09 7/7, D-142 sustained 1x/10x/60x 3/3; [60x receipt](engineering/m0/P0_D142_S10_LOAD60_RECEIPT.json), historical failure and D-127 timing qualification preserved; bounded disposable proof only | 5 |
 | P0.14 | Physical Windows joint proof workload resource/latency receipt, headroom and paging; honest scale limits | NOT_RUN | G17-09; inventory alone earns no credit here | 0 |
-| P0.15 | Two or three coherent visual directions rendered on identical fictional data, representative login/map/dispatch/roster and review | PARTIAL | [Preserved schematic HTML](engineering/m0/design_exploration.html); [D-138 actual render receipt](engineering/m0/P0_D138_A2_RENDER_RECEIPT.json); D-139 owner prefers B Precision; [A2 actual zoom import hold](engineering/m0/P0_D138_A2_ZOOM_IMPORT_HOLD_RECEIPT.json), zero cases; [C2 native identity hold](engineering/m0/P0_D143_A2_ZOOM_C2_RECEIPT.json), [C3 viewport hold](engineering/m0/P0_D143_A2_ZOOM_C3_RECEIPT.json), [C4 display mode hold](engineering/m0/P0_D143_A2_ZOOM_C4_RECEIPT.json), [diagnosis](engineering/m0/P0_D143_A2_ZOOM_ROOT_CAUSE_REVIEW.md) | 0 |
+| P0.15 | Two or three coherent visual directions rendered on identical fictional data, representative login/map/dispatch/roster and review | PASS | [Combined original A2 acceptance](engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md); D-138 16 desktop renders/16 reflow, D-139 preference Precision, [C5 genuine zoom](engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json) available width only, terminal exact-width hold retained | 5 |
 | P0.16 | Bounded representative fictional portrait/livery sample, manifest linkage, optimisation, quality and rights review | NOT_RUN | G18-04; no images generated | 0 |
 | P0.17 | Exact proposed dependency, asset/data and own-code rights/security/version inventory with unresolved items explicitly held | OPEN | B16/DA-09/10; no redistribution clearance | 0 |
 | P0.18 | R0 hosted feasibility disposition: current free terms/quotas and measured bounded profile if authorised, or explicitly approved local-only defer with evidence of constraint | OPEN | G17-10/11, G18-03; Neon allowance unresolved; no host provisioned | 0 |
 | P0.19 | Local proof launch/restart/offline after prerequisites prepared; recovery and no external mandatory identity; PWA scope/degraded behaviour documented | NOT_RUN | G17-01, G18-01 applicable proof; hosted PWA not implied | 0 |
 | P0.20 | Final decision-ready proof packet: exact receipts, outstanding risks, selected candidate recommendation, scope/role/design/asset and M1 acceptance plan | OPEN | Requires preceding evidence; owner signoff remains separate | 0 |
-| **Total** | **10/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **50/100** |
+| **Total** | **11/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **55/100** |
 
 ## P0 package progress
 
@@ -53,14 +53,14 @@ These are projections of the same acceptance rows, not additional credits or sou
 | P0-A | Environment and local workflow | M0.1–M0.2 | P0.01–05 | 5/5 | ACCEPTANCE COMPLETE | [Acceptance report](engineering/m0/P0_A_ACCEPTANCE_REPORT.md); owner accepted |
 | P0-B | Data and identity | M0.3–M0.4 | P0.06–09 | 4/4 | ACCEPTANCE COMPLETE | [D-118 actual SQLite Identity](engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md); historical D-110 retained, owner accepted restored package D-119 |
 | P0-C | Geospatial, solver and simulation proof | M0.5 | P0.10–14 | 1/5 | ACTIVE | D-114 revised read-only preparation; P0.10 held, [P0.11 review](engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md), [P0.12 review](engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md), [P0.13 review](engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md), initial reviews complete; [P0.13 partial source](engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md) D-122 ten partial diagnostics PASS_SLICE; D-123 remaining-scope DB source prepared, D-124 S02-FULL actual pacing evidenced; D-125 load-1 actual sustained DB-only slice evidenced, consumed/disarmed; D-126 load-10 actual sustained DB-only slice evidenced, consumed/disarmed; D-127 load-60 successful DB-only diagnostic with timing qualification, consumed/disarmed; D-141 bounded S09 actual transport 7/7 PASS; S10 sustained 3/3; P0.13 PASS, routing/map/solver and physical separate |
-| P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 0/2 | PARTIAL | D-138 two static directions rendered at both target sizes, [receipt](engineering/m0/P0_D138_A2_RENDER_RECEIPT.json); D-139 owner prefers B Precision; C4 display mode hold, C5 read-only correction prepared; sample pending |
+| P0-D | Visual and synthetic population | M0.6–M0.7 | P0.15–16 | 1/2 | PARTIAL | D-138 two static directions rendered at both target sizes, [receipt](engineering/m0/P0_D138_A2_RENDER_RECEIPT.json); D-139 owner prefers B Precision; P0.15 combined original A2 PASS; P0.16 sample pending |
 | P0-E | Rights, delivery and final feasibility | M0.8–M0.9 | P0.17–20 | 0/4 | OPEN | R0/rights/decision packet pending |
 
-Historical M0 work-package inventory: 4/9 historically completed at bounded engineering package scope (M0.1–M0.4 owner accepted); current candidate M0.4 restored by D-118, so 4/9 currently complete at bounded engineering scope (44.4%), M0.5 preparation active, M0.6 partial; owner accepted restored package D-119. Work-package count is not acceptance (50%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
+Historical M0 work-package inventory: 4/9 historically completed at bounded engineering package scope (M0.1–M0.4 owner accepted); current candidate M0.4 restored by D-118, so 4/9 currently complete at bounded engineering scope (44.4%), M0.5 preparation active, M0.6 partial; owner accepted restored package D-119. Work-package count is not acceptance (55%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
 
 ## Current work
 
-P0-A/B accepted at bounded scope; P0-C active. Routing held; map/solver preparatory. P0.13 PASS at bounded disposable scope: S09 7/7, sustained 1x/10x/60x 3/3. No sustained lane replay needed. P0.14/19 physical/local separate; P0.15 B Precision preferred, C4 display mode validation held before browser launch; C5 read-only diagnostics and independent zoom prepared. P0-E open. No M1 or production approval. [Live state](../CONTINUATION_STATE.json) owns next action. Historical details preserved in [pre-migration revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/81ff2c30103ce58ce76fef8dee479bc0d61aab50/docs/PROJECT_STATUS_CURRENT.md) and [engineering review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md).
+P0-A/B accepted at bounded scope; P0-C active. Routing held; map/solver preparatory. P0.13 PASS at bounded disposable scope: S09 7/7, sustained 1x/10x/60x 3/3. No sustained lane replay needed. P0.14/19 physical/local separate; P0.15 combined original A2 PASS, B Precision preferred; C5 exact-width gate held, genuine zoom at available width evidenced. P0.12 Batch B read-only preparation next, execution not authorised. P0-E open. No M1 or production approval. [Live state](../CONTINUATION_STATE.json) owns next action. Historical details preserved in [pre-migration revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/81ff2c30103ce58ce76fef8dee479bc0d61aab50/docs/PROJECT_STATUS_CURRENT.md) and [engineering review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md).
 
 ## Required reporting at every substantive checkpoint
 
@@ -121,3 +121,6 @@ D-143 A2 C3 [receipt](engineering/m0/P0_D143_A2_ZOOM_C3_RECEIPT.json), actual lo
 
 
 D-143 A2 C4 [receipt](engineering/m0/P0_D143_A2_ZOOM_C4_RECEIPT.json), DISPLAY_MODE_SHAPE before browser launch, zero zoom cases, no display change attempted. Disarmed cf28d600990979cc2da406e359e46e1a95407d0a. C5 read-only correction prepared, width gate retained. P0.15 PARTIAL, P0 10/20 (50%).
+
+
+D-143 A2 C5 [receipt](engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json), run46493899427 terminal exact-width HOLD; 32 available-width native zoom/layout/control observations. Disarmed 33751f75c0c683dd7de4aad7497e5545d0a7feee. [Combined original A2 acceptance](engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md) PASS at bounded scope, P0 11/20 (55%), P0-D1/2. No exact-width native zoom or production approval claimed.

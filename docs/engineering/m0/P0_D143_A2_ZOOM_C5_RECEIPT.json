@@ -1,0 +1,2791 @@
+{
+  "operation_id": "LAP-P015-A2-ZOOM-C5-D143-20261130",
+  "run_id": "46493899427",
+  "run_attempt": "1",
+  "activation_sha": "c7ef047f6ffc581e6fb9080eab752f894c04f9ae",
+  "status": "HELD",
+  "lanes": [
+    {
+      "mode": "native_port",
+      "status": "FOREGROUND_DIAGNOSTIC_PASS",
+      "readiness_samples": [
+        {
+          "elapsed_seconds": 0.045322,
+          "visible": "visible",
+          "focused": false,
+          "active_category": "BODY",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.465385,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "BUTTON",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        },
+        {
+          "elapsed_seconds": 0.749728,
+          "visible": "visible",
+          "focused": true,
+          "active_category": "BUTTON",
+          "probe_focused": false,
+          "owned_os_foreground": true,
+          "owned_visible_windows": 1
+        }
+      ],
+      "ordinary_click_issued": true,
+      "baseline_browser_count": 0,
+      "driver_assigned_before_resume": true,
+      "driver_ready": true,
+      "session_created": true,
+      "browser_version": "158.0.8127.89",
+      "driver_version": "158.0.8127.88",
+      "owned_browser_process_count": 8,
+      "blank": {
+        "elapsed_seconds": 5.499699,
+        "visible": "visible",
+        "focused": false,
+        "active_category": "BODY",
+        "probe_focused": false,
+        "owned_os_foreground": true,
+        "owned_visible_windows": 1
+      },
+      "readiness_elapsed_seconds": 0.749737,
+      "zoom_cases": [
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "login",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              1013,
+              1054
+            ],
+            "scroll_regions": [],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "map",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              1013,
+              1474
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "dispatch",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              1013,
+              1239
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "roster",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              1013,
+              947
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "login",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              1013,
+              1059
+            ],
+            "scroll_regions": [],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "map",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              1013,
+              1479
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "dispatch",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              1013,
+              1244
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "roster",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              1013,
+              952
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "login",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              507,
+              1127
+            ],
+            "scroll_regions": [],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "map",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              507,
+              1668
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 489,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "dispatch",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              507,
+              1494
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 443,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 495,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "roster",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              507,
+              1149
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 550,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 517,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "login",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              507,
+              1148
+            ],
+            "scroll_regions": [],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "map",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              507,
+              1672
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 489,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "dispatch",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              507,
+              1457
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 443,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 495,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "roster",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              507,
+              1153
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 550,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 517,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "login",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              1013,
+              1054
+            ],
+            "scroll_regions": [],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "map",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              1013,
+              1474
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "dispatch",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              1013,
+              1239
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "roster",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              1013,
+              947
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "login",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              1013,
+              1059
+            ],
+            "scroll_regions": [],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "map",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              1013,
+              1479
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "dispatch",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              1013,
+              1244
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 100,
+          "screen": "roster",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              1013,
+              952
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "login",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              507,
+              1127
+            ],
+            "scroll_regions": [],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "map",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              507,
+              1668
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 489,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "dispatch",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              507,
+              1494
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 443,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 495,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "roster",
+          "theme": "warm",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              507,
+              1149
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 550,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 517,
+                "width": 477
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "login",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 7,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "login"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "login",
+            "scroll": [
+              507,
+              1148
+            ],
+            "scroll_regions": [],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "map",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "map",
+            "scroll": [
+              507,
+              1672
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 489,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "dispatch",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "dispatch"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "dispatch",
+            "scroll": [
+              507,
+              1457
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 443,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 495,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "actual_baseline": [
+            1028,
+            637
+          ],
+          "exact_width_gate": false,
+          "zoom_percent": 200,
+          "screen": "roster",
+          "theme": "cool",
+          "metrics": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              506,
+              318
+            ],
+            "css_zoom": "1",
+            "dpr": 2,
+            "focused": true,
+            "inner": [
+              514,
+              318
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              507,
+              1153
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 550,
+                "width": 443
+              },
+              {
+                "overflow": "auto",
+                "scroll": 517,
+                "width": 477
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          }
+        }
+      ],
+      "zoom_steps": [
+        {
+          "requested_width": 1366,
+          "ratio": 1.100000023841858,
+          "inner": [
+            935,
+            579
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1366,
+          "ratio": 1.25,
+          "inner": [
+            822,
+            510
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1366,
+          "ratio": 1.5,
+          "inner": [
+            685,
+            425
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1366,
+          "ratio": 1.75,
+          "inner": [
+            587,
+            364
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1366,
+          "ratio": 2,
+          "inner": [
+            514,
+            318
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1920,
+          "ratio": 1.100000023841858,
+          "inner": [
+            935,
+            579
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1920,
+          "ratio": 1.25,
+          "inner": [
+            822,
+            510
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1920,
+          "ratio": 1.5,
+          "inner": [
+            685,
+            425
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1920,
+          "ratio": 1.75,
+          "inner": [
+            587,
+            364
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        },
+        {
+          "requested_width": 1920,
+          "ratio": 2,
+          "inner": [
+            514,
+            318
+          ],
+          "outer": [
+            1044,
+            788
+          ]
+        }
+      ],
+      "viewports": [
+        {
+          "requested": [
+            1366,
+            768
+          ],
+          "actual": [
+            1028,
+            637
+          ],
+          "outer": [
+            1044,
+            788
+          ],
+          "dpr": 1
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1028,
+            637
+          ],
+          "outer": [
+            1044,
+            788
+          ],
+          "dpr": 1
+        }
+      ],
+      "resize_diagnostics": [
+        {
+          "requested_viewport": [
+            1366,
+            768
+          ],
+          "baseline": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              617
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              617
+            ],
+            "local": true,
+            "nav_selected": [
+              "map"
+            ],
+            "outer": [
+              1044,
+              768
+            ],
+            "screen": "map",
+            "scroll": [
+              1013,
+              1474
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "warm",
+            "theme_selected": [
+              "warm"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          },
+          "requested_rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1382,
+            "height": 919
+          },
+          "returned_rect": {
+            "height": 788,
+            "width": 1044,
+            "x": 0,
+            "y": 0
+          },
+          "samples": [
+            [
+              [
+                1028,
+                637
+              ],
+              [
+                1044,
+                788
+              ],
+              1
+            ],
+            [
+              [
+                1028,
+                637
+              ],
+              [
+                1044,
+                788
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "requested_viewport": [
+            1920,
+            1080
+          ],
+          "baseline": {
+            "bad_buttons": 0,
+            "body_zoom": "1",
+            "button_count": 6,
+            "client": [
+              1013,
+              637
+            ],
+            "css_zoom": "1",
+            "dpr": 1,
+            "focused": true,
+            "inner": [
+              1028,
+              637
+            ],
+            "local": true,
+            "nav_selected": [
+              "roster"
+            ],
+            "outer": [
+              1044,
+              788
+            ],
+            "screen": "roster",
+            "scroll": [
+              1013,
+              952
+            ],
+            "scroll_regions": [
+              {
+                "overflow": "auto",
+                "scroll": 766,
+                "width": 766
+              },
+              {
+                "overflow": "auto",
+                "scroll": 800,
+                "width": 800
+              }
+            ],
+            "theme": "cool",
+            "theme_selected": [
+              "cool"
+            ],
+            "title": "LaPioché Logistique | Design review",
+            "viewport_scale": 1,
+            "visible": "visible"
+          },
+          "requested_rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1936,
+            "height": 1231
+          },
+          "returned_rect": {
+            "height": 788,
+            "width": 1044,
+            "x": 0,
+            "y": 0
+          },
+          "samples": [
+            [
+              [
+                1028,
+                637
+              ],
+              [
+                1044,
+                788
+              ],
+              1
+            ],
+            [
+              [
+                1028,
+                637
+              ],
+              [
+                1044,
+                788
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "exact_width_holds": [
+        {
+          "requested": 1366,
+          "actual": 1028
+        },
+        {
+          "requested": 1920,
+          "actual": 1028
+        }
+      ],
+      "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE",
+      "primary_failure_phase": "actual_browser_zoom",
+      "native_cleanup": {
+        "active_job_processes": 0,
+        "independent_browser_counts": [
+          0,
+          0
+        ],
+        "baseline_all_browser_names_zero": true
+      },
+      "diagnostics": {
+        "bytes_observed": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "categories": []
+      },
+      "process_stopped": true,
+      "cleanup_errors": [],
+      "elapsed_seconds": 21.380903,
+      "cleanup_verified": true
+    }
+  ],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.077811,
+      "status": "PASS",
+      "duration_seconds": 0.006109
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.085486
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.09207,
+      "status": "PASS",
+      "duration_seconds": 0.041877
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.13396,
+      "status": "PASS",
+      "duration_seconds": 0.664515
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.798643,
+      "status": "PASS",
+      "duration_seconds": 0.180829
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.979488,
+      "status": "PASS",
+      "duration_seconds": 0.955207
+    },
+    {
+      "phase": "read_only_display_preflight",
+      "elapsed_seconds": 1.934712
+    },
+    {
+      "phase": "native_process_baseline",
+      "elapsed_seconds": 1.939585,
+      "status": "PASS",
+      "duration_seconds": 0.003247
+    },
+    {
+      "phase": "local_page_start",
+      "elapsed_seconds": 1.942847
+    },
+    {
+      "phase": "native_port_driver_launch",
+      "elapsed_seconds": 1.998262
+    },
+    {
+      "phase": "native_job_contained_driver_launch",
+      "elapsed_seconds": 1.998311,
+      "status": "PASS",
+      "duration_seconds": 0.002628
+    },
+    {
+      "phase": "native_port_session_create",
+      "elapsed_seconds": 2.100958
+    },
+    {
+      "phase": "native_job_browser_identity",
+      "elapsed_seconds": 7.131669,
+      "status": "PASS",
+      "duration_seconds": 0.009842
+    },
+    {
+      "phase": "blank_observation",
+      "elapsed_seconds": 7.141536
+    },
+    {
+      "phase": "local_page_navigation",
+      "elapsed_seconds": 7.442553
+    },
+    {
+      "phase": "foreground_readiness",
+      "elapsed_seconds": 7.682814
+    },
+    {
+      "phase": "actual_browser_zoom",
+      "elapsed_seconds": 8.432563
+    },
+    {
+      "phase": "cleanup",
+      "elapsed_seconds": 22.821161
+    },
+    {
+      "phase": "owned_job_and_independent_cleanup",
+      "elapsed_seconds": 23.057798,
+      "status": "PASS",
+      "duration_seconds": 0.261489
+    }
+  ],
+  "prototype_sha256": "4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e",
+  "phase": "owned_job_and_independent_cleanup",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "display": {
+    "before": {
+      "mode_query": {
+        "index": 4294967295,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1024,
+        "height": 768,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 544997536,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      "screen_system_metrics": [
+        1024,
+        768
+      ],
+      "workarea": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "workarea_query_success": true,
+      "workarea_last_error": 0,
+      "monitor_count": 1
+    },
+    "modes": [
+      {
+        "index": 0,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 640,
+        "height": 480,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 1,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 800,
+        "height": 600,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 2,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1024,
+        "height": 768,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 3,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1152,
+        "height": 864,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 4,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1280,
+        "height": 720,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 5,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1280,
+        "height": 800,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 6,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1280,
+        "height": 1024,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 7,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1366,
+        "height": 768,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 8,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1440,
+        "height": 900,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 9,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1600,
+        "height": 900,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 10,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1600,
+        "height": 1200,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 11,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1680,
+        "height": 1050,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      {
+        "index": 12,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1920,
+        "height": 1080,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 8126592,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      }
+    ],
+    "change_attempted": false,
+    "decision": "READ_ONLY_NO_MODE_CHANGE",
+    "mode_enumeration_complete": true,
+    "enumeration_end": {
+      "index": 13,
+      "success": false,
+      "win32_last_error": 0
+    },
+    "valid_target_candidates": [],
+    "after_cleanup": {
+      "mode_query": {
+        "index": 4294967295,
+        "success": true,
+        "win32_last_error": 0,
+        "size": 188,
+        "extra": 0,
+        "width": 1024,
+        "height": 768,
+        "bpp": 32,
+        "frequency": 64,
+        "orientation": 0,
+        "flags": 0,
+        "fields": 544997536,
+        "x": 0,
+        "y": 0,
+        "c4_shape_checks": {
+          "public_size_220": false,
+          "no_private_tail_reported": true,
+          "positive_width": true,
+          "positive_height": true
+        },
+        "c4_shape_valid": false
+      },
+      "screen_system_metrics": [
+        1024,
+        768
+      ],
+      "workarea": [
+        0,
+        0,
+        1024,
+        720
+      ],
+      "workarea_query_success": true,
+      "workarea_last_error": 0,
+      "monitor_count": 1
+    },
+    "display_unchanged_observed": true,
+    "restoration_required": false
+  },
+  "primary_failure": {
+    "phase": "actual_browser_zoom",
+    "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE"
+  },
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 8911465,
+  "error": "REQUESTED_DESKTOP_WIDTH_UNAVAILABLE",
+  "failure_phase": "actual_browser_zoom",
+  "elapsed_seconds": 23.352942,
+  "vanished_browser_inventory_retries": [],
+  "browser_inventory_churn_retries": 0
+}
