@@ -1,0 +1,81 @@
+name: P0.15 D-143 A2 corrective browser zoom one use
+on:
+  push:
+    branches: ['qa/p0-15-a2-zoom-c5-d143-20261130']
+    paths:
+      - 'qa/p0-15/APPROVAL_A2_ZOOM_C5_D143_20261130.json'
+permissions:
+  contents: read
+jobs:
+  a2-zoom-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-15-a2-zoom-c5-d143-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == 'cd43a49e0c2281720af9b4b2064feb85c593de2e' }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') 'cd43a49e0c2281720af9b4b2064feb85c593de2e'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-15/APPROVAL_A2_ZOOM_C5_D143_20261130.json') '0646f72f54772df04bc12ab2ad22a2de1bef578e'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-15-a2-zoom-c5-d143-once.yml', 'qa/p0-15/APPROVAL_A2_ZOOM_C5_D143_20261130.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'cd43a49e0c2281720af9b4b2064feb85c593de2e'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) 'cd43a49e0c2281720af9b4b2064feb85c593de2e'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '5e88d6459e434c5f76cfd10d4b81fefce51f13da'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-15/APPROVAL_A2_ZOOM_C5_D143_20261130.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P015-A2-ZOOM-C5-D143-20261130' -or $m.source_sha -cne 'cd43a49e0c2281720af9b4b2064feb85c593de2e' -or $m.source_tree -cne '5e88d6459e434c5f76cfd10d4b81fefce51f13da' -or $m.source_pins.Count -ne 195 -or $m.mode -cne 'a2-zoom-c5-d143') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact A2 zoom source tree and 195 tracked blob pins verified.'
+      - name: Actual native browser zoom review (no build or acquisition)
+        timeout-minutes: 8
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D143_A2_ZOOM_C5_APPROVAL: 'LAP-P015-A2-ZOOM-C5-D143-20261130'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B -c "import ast,pathlib; [ast.parse(pathlib.Path(x).read_text(encoding='utf-8')) for x in ('proofs/m0/p015_d138_a2_zoom_ci.py','proofs/m0/s10_d142_native_job.py','proofs/m0/s10_d142_pilot_c3_ci.py')]; print('Exact A2 controller and native helpers parsed')"
+          if ($LASTEXITCODE -ne 0) { throw 'A2 source syntax failed' }
+          py -3 -B -c "import sys; sys.path.insert(0,'proofs/m0'); import p015_d138_a2_zoom_ci as p; assert len(p.h.MANIFEST['packages']) == 27 and p.h.BROWSER_PIN['version'] == '10.0.11'; print('Actual controller import and inert metadata closure passed')"
+          if ($LASTEXITCODE -ne 0) { throw 'A2 import closure failed before launch' }
+          py -3 -B proofs/m0/p015_d138_a2_zoom_ci.py
+          exit $LASTEXITCODE
