@@ -2276,7 +2276,7 @@ def browser_download(root):
     selected={};names=set()
     with tarfile.open(fileobj=io.BytesIO(expanded),mode="r:") as tar:
         for m in tar:
-            name=m.name;need(name.casefold() not in names and len(names)<10000 and name.startswith("package/") and all(x not in ("",".","..") for x in name.split("/")) and "\\" not in name and ":" not in name and (m.isfile() or m.isdir()),"BROWSER_TAR")
+            name=m.name;need(name.casefold() not in names and len(names)<10000 and name.split("/")[0]=="package" and all(x not in ("",".","..") for x in name.split("/")) and "\\" not in name and ":" not in name and (m.isfile() or m.isdir()),"BROWSER_TAR")
             names.add(name.casefold())
             if name in (pin["bundle"],pin["notice_path"]):
                 need(m.isfile() and m.size<=4*M,"BROWSER_MEMBER")
@@ -2321,7 +2321,9 @@ class Driver:
         while time.monotonic()<until:
             sample(self.root);s=self.state()
             if s is not None:
-                need(isinstance(s,dict) and not s.get("errors"),"BROWSER_ASSERTION")
+                need(isinstance(s,dict),"BROWSER_STATE_SHAPE")
+                R["browser_last_state"]=s
+                need(not s.get("errors"),"BROWSER_ASSERTION")
                 need(s.get("visible")=="visible" and s.get("focused") is True,"FOREGROUND_UNAVAILABLE")
                 if predicate(s):return s
             time.sleep(.1)
@@ -2337,6 +2339,35 @@ def driver_cleanup(p):
         subprocess.run([str(exe),"/PID",str(p.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,check=False)
         if p.poll() is None:p.kill()
         p.wait(timeout=10)
+def resource_sample(env,label):
+    deadline()
+    # Scoped process tree by owned PIDs plus the unique profile directory; output numbers only.
+    shell=pathlib.Path(os.environ["SystemRoot"])/"System32"/"WindowsPowerShell"/"v1.0"/"powershell.exe"
+    script=r"""$ErrorActionPreference='Stop'
+$server=[int]$env:LAP_SERVER_PID;$driver=[int]$env:LAP_DRIVER_PID
+$all=@(Get-CimInstance Win32_Process)
+$owned=@($driver)
+$owned+=@($all | Where-Object {$_.Name -eq 'chrome.exe' -and $_.CommandLine -and $_.CommandLine.Contains($env:LAP_PROFILE)} | ForEach-Object {[int]$_.ProcessId})
+do {$old=$owned.Count; $owned=@(($owned+@($all | Where-Object {$owned -contains [int]$_.ParentProcessId} | ForEach-Object {[int]$_.ProcessId}))|Sort-Object -Unique)} while($owned.Count -ne $old)
+$rows=@()
+foreach($id in @($owned+$server|Sort-Object -Unique)){
+  $p=Get-Process -Id $id -ErrorAction SilentlyContinue
+  if($p){$family=if($id -eq $server){'server'}elseif($id -eq $driver){'driver'}else{'browser_tree'}; $rows+=@{family=$family;cpu_seconds=[double]$p.CPU;working_set=[long]$p.WorkingSet64;private_bytes=[long]$p.PrivateMemorySize64}}
+}
+ConvertTo-Json -InputObject @($rows) -Compress
+"""
+    # Avoid automatic PowerShell $PID/$id ambiguity by using a non-reserved variable.
+    p=subprocess.run([str(shell),"-NoProfile","-NonInteractive","-Command",script],env=env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=15,check=False)
+    need(p.returncode==0 and len(p.stdout)<=M,"RESOURCE_SAMPLE")
+    rows=json.loads(p.stdout,object_pairs_hook=unique);need(isinstance(rows,list) and len(rows)<=128,"RESOURCE_ROWS")
+    grouped={}
+    for row in rows:
+        family=row["family"];need(family in ("server","driver","browser_tree") and all(isinstance(row[k],(int,float)) and row[k]>=0 for k in ("cpu_seconds","working_set","private_bytes")),"RESOURCE_ROW")
+        g=grouped.setdefault(family,{"processes":0,"cpu_seconds":0,"working_set":0,"private_bytes":0})
+        g["processes"]+=1
+        for k in ("cpu_seconds","working_set","private_bytes"):g[k]+=row[k]
+    need(set(grouped)=={"server","driver","browser_tree"},"RESOURCE_FAMILIES")
+    R.setdefault("resource_samples",[]).append({"label":label,"families":grouped})
 def runtime(root,dotnet,server,web):
     start=time.monotonic();sr=root/"server";se,sbin=server
     creds={"LAP_D140_MANAGER":"Aa9!"+secrets.token_hex(24),"LAP_D140_DISPATCHER":"Aa9!"+secrets.token_hex(24)};se.update(creds)
@@ -2370,7 +2401,7 @@ def runtime(root,dotnet,server,web):
                 except urllib.error.URLError:pass
                 tick()
             args=["--user-data-dir="+str(profile),"--ignore-certificate-errors-spki-list="+rd["spki"],"--window-size=1366,768","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-default-apps","--disable-component-update","--disable-sync","--proxy-server=direct://","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]
-            caps=wd.request("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","acceptInsecureCerts":False,"goog:chromeOptions":{"binary":str(chrome),"args":args,"excludeSwitches":["enable-logging"]}}}})
+            caps=wd.request("POST","/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","acceptInsecureCerts":False,"goog:chromeOptions":{"binary":str(chrome),"args":args,"excludeSwitches":["enable-logging"],"prefs":{"credentials_enable_service":False,"profile.password_manager_enabled":False}}}}})
             wd.sid=caps["sessionId"];need(re.fullmatch(r"[A-Za-z0-9-]+",wd.sid),"SESSION_ID")
             c=caps["capabilities"];browser=c["browserVersion"];actualDriver=c["chrome"]["chromedriverVersion"].split(" ")[0]
             need(c["browserName"]=="chrome" and c["acceptInsecureCerts"] is False and browser.split(".")[0]==actualDriver.split(".")[0] and actualDriver==match[1],"BROWSER_DRIVER_MATCH")
@@ -2379,6 +2410,8 @@ def runtime(root,dotnet,server,web):
             state=wd.wait(lambda s:s.get("version")=="10.0.11",30)
             need(wd.session("GET","/url")==rd["url"],"EXACT_BROWSER_ORIGIN")
             R["browser_foreground"]=True
+            denv.update(LAP_DRIVER_PID=str(dp.pid),LAP_SERVER_PID=str(sp.pid))
+            resource_sample(denv,"before_load")
             wd.click("anonymous","anonymous")
             wd.type("user","manager-proof");wd.type("password",creds["LAP_D140_MANAGER"])
             wd.click("login","login")
@@ -2404,17 +2437,19 @@ def runtime(root,dotnet,server,web):
             for i in range(10):wd.click("filter","filter");wd.click("asset-2","select")
             slowState=wd.wait(lambda s:s["queued_cursor"]-s["cursor"]>64,50)
             R["slow_gap"]={"from":slowState["cursor"],"to":slowState["queued_cursor"],"buffer":slowState["buffer"]}
+            resource_sample(denv,"slow_consumer")
             wd.click("resume","resume");wd.wait(lambda s:s["resyncs"]>before and s["cursor"]>=slowState["queued_cursor"],20)
             wd.click("resync","resync")
             state=wd.wait(lambda s:s["complete"] and s["seq"]==1020 and s["cursor"]==170 and s["assets"]==150,60)
             need(state["auth"] and state["anonymous"]==1 and state["denials"]==1 and state["csrf_denied"]==1 and state["pause_verified"]==1 and state["t1steps"]==15 and state["races"]>0 and state["resyncs"]>=3 and state["overflow"]>0 and state["received"]>0 and state["applied"]>0 and state["interaction"]["count"]>=26 and state["interaction"]["p95"]<=500 and state["updates"]["count"]>0 and state["updates"]["p95"]<=2000 and state["frame_dropped"]==0 and all(x=="visible" for x in state["visibility"]),"BROWSER_FUNCTIONAL_OR_METRIC_HOLD")
             R["browser_result"]=state
+            resource_sample(denv,"final_live")
             wd.session("DELETE","");wd.sid=None
             sp.stdin.write(b"STOP\n");sp.stdin.flush();sp.stdin.close()
             while sp.poll() is None:tick()
             s=process_receipt(sp,sout,"server_process")
-            j=s["joint"];t1=s["t1"]
-            need(sp.returncode==0 and s["status"]=="PASS" and s["loaded_native_sha256"]==MANIFEST["native_sha256"] and s["pulse_count"]>0 and j["warm_wall_seconds"]>=5 and j["measured_wall_seconds"]>=80 and j["warm_batches"]==60 and j["measured_batches"]==960 and j["measured_samples"]==144000 and j["cursor"]==170 and j["seq"]==1020 and j["latest_rows"]==150 and j["retained_rows"]==1800 and j["digest"]==j["restored_digest"] and j["continued_digest"]==j["restored_continued_digest"] and t1["facts"]==13 and t1["steps"]==15 and t1["digest"]==t1["independent_digest"],"SERVER_JOINT_ORACLE")
+            j=s["joint"];t1=s["t1"];con=s["continuation"]
+            need(sp.returncode==0 and s["status"]=="PASS" and s["loaded_native_sha256"]==MANIFEST["native_sha256"] and s["pulse_count"]>0 and j["warm_wall_seconds"]>=5 and j["measured_wall_seconds"]>=80 and j["warm_batches"]==60 and j["measured_batches"]==960 and j["measured_samples"]==144000 and j["cursor"]==170 and j["seq"]==1020 and j["latest_rows"]==150 and j["retained_rows"]==1800 and j["digest"]==j["restored_digest"] and con["original_digest"]==con["restored_digest"] and con["seq"]==1026 and con["cursor"]==171 and con["backup_sha256"]==j["backup_sha256"] and t1["facts"]==13 and t1["steps"]==15 and t1["digest"]==t1["independent_digest"],"SERVER_JOINT_ORACLE")
             R["status"]="S10_PILOT_REVIEW_REQUIRED"
     finally:
         if wd is not None and wd.sid is not None:

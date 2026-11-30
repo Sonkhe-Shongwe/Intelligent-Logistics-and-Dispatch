@@ -404,7 +404,7 @@ CREATE TABLE latest(asset INTEGER PRIMARY KEY,tick INTEGER NOT NULL);");
         Require(values.Count>0,"No measurements");var sorted=values.OrderBy(x=>x).ToArray();
         return sorted[(int)Math.Ceiling(sorted.Length*.95)-1];
     }
-    const int LoadAssets=150,RecentBatches=12,WarmWall=300,MeasureWall=1800;
+    const int LoadAssets=150,RecentBatches=12;
     const string LoadEpoch="SIM-LOAD-v1:W1:R1:1";
     sealed record LoadAsset(int Asset,int Seq,int Tick,int X,int Y);
     sealed record LoadFact(int Cursor,int Tick,int Delta,int A,int B);
@@ -475,7 +475,7 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
     // D-142 pilot: same SIM-LOAD-v1 schema, writes and independent oracle.
     // Short pilot durations are not sustained acceptance. No virtual-clock shortcut.
     public const string JointEpoch=LoadEpoch;
-    static string jointRoot="",jointFile="",t1File="";
+    static string jointRoot="",jointFile="",t1File="",jointBackup="",jointRestored="",jointBackupHash="";static int jointFinalSeq=0;
     static Task<object>? jointTask;
     static readonly object NoticeLock=new();
     static readonly Queue<int> Notices=new(64);
@@ -587,18 +587,25 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
         string backupHash=FileHash(backup);File.Copy(backup,restored,false);
         using var reopened=Open(restored);LoadIntegrity(reopened);var recovered=LoadCapture(reopened);LoadOracle(recovered,total);
         Require(Hash(Json(recovered))==digest,"Backup digest");
-        // Continue on two isolated copies, not the measured/live store.
-        string independent=Path.Combine(jointRoot,"joint-continuation.db");File.Copy(backup,independent,false);
-        using var originalContinuation=Open(independent);
-        for(int n=total+1;n<=total+6;n++){LoadBatch(originalContinuation,n,null,null);LoadBatch(reopened,n,null,null);}
-        var continued=LoadCapture(originalContinuation);var restoredContinued=LoadCapture(reopened);
-        LoadOracle(continued,total+6);LoadOracle(restoredContinued,total+6);
-        string continuation=Hash(Json(continued));Require(continuation==Hash(Json(restoredContinued))&&FileHash(backup)==backupHash,"Continuation oracle");
+        jointBackup=backup;jointRestored=restored;jointBackupHash=backupHash;jointFinalSeq=total;
         using var proc=Process.GetCurrentProcess();
         return new{speed,warm_wall_seconds=warmAt,measured_wall_seconds=measuredAt,warm_batches=warm,measured_batches=measure,measured_samples=(long)measure*LoadAssets,requested_rate=30*speed,actual_rate=(long)measure*LoadAssets/measuredAt,actual_speed=measure*5/measuredAt,max_lag_ms=maxLag*1000,max_due_batches=maxBacklog,max_batch_ms=maxBatchMs,
-        telemetry_p95_ms=P95(tele),business_p95_ms=P95(business),reader_p95_ms=P95(reads),reader_samples=reads.Count,business_groups=business.Count,wal_sampled_max_bytes=walMax,checkpoint_busy=checkpointBusy,checkpoint_samples=checkpoints,busy_locked_exceptions=0,retained_rows=snap.Recent.Length,latest_rows=snap.Latest.Length,lifetime_samples=(long)total*LoadAssets,expired_samples=(long)total*LoadAssets-snap.Recent.Length,cursor=snap.Cursor,seq=snap.Seq,stock_a=snap.A,stock_b=snap.B,digest,restored_digest=Hash(Json(recovered)),continued_digest=continuation,restored_continued_digest=Hash(Json(restoredContinued)),backup_sha256=backupHash,notice_count=noticeCount,server_notice_overflow=noticeOverflow,server_peak_working_set=proc.PeakWorkingSet64,server_private_bytes=proc.PrivateMemorySize64,server_cpu_ms=proc.TotalProcessorTime.TotalMilliseconds,scope="Short joint pilot only; not sustained S10"};
+        telemetry_p95_ms=P95(tele),business_p95_ms=P95(business),reader_p95_ms=P95(reads),reader_samples=reads.Count,business_groups=business.Count,wal_sampled_max_bytes=walMax,checkpoint_busy=checkpointBusy,checkpoint_samples=checkpoints,busy_locked_exceptions=0,retained_rows=snap.Recent.Length,latest_rows=snap.Latest.Length,lifetime_samples=(long)total*LoadAssets,expired_samples=(long)total*LoadAssets-snap.Recent.Length,cursor=snap.Cursor,seq=snap.Seq,stock_a=snap.A,stock_b=snap.B,digest,restored_digest=Hash(Json(recovered)),backup_sha256=backupHash,notice_count=noticeCount,server_notice_overflow=noticeOverflow,server_peak_working_set=proc.PeakWorkingSet64,server_private_bytes=proc.PrivateMemorySize64,server_cpu_ms=proc.TotalProcessorTime.TotalMilliseconds,scope="Short joint pilot only; not sustained S10"};
     }
 
+    public static object JointContinuation(){
+        // Called only after browser verified final measured state and publisher stopped.
+        Require(JointFinished&&jointFinalSeq>0,"Continuation precondition");
+        using var c=Open(jointFile);using var reopened=Open(jointRestored);
+        var original=LoadCapture(c);var restored=LoadCapture(reopened);
+        LoadOracle(original,jointFinalSeq);LoadOracle(restored,jointFinalSeq);
+        Require(Hash(Json(original))==Hash(Json(restored)),"Pre-continuation equality");
+        for(int n=jointFinalSeq+1;n<=jointFinalSeq+6;n++){LoadBatch(c,n,null,null);LoadBatch(reopened,n,null,null);}
+        var a=LoadCapture(c);var b=LoadCapture(reopened);
+        LoadOracle(a,jointFinalSeq+6);LoadOracle(b,jointFinalSeq+6);
+        string d=Hash(Json(a));Require(d==Hash(Json(b))&&FileHash(jointBackup)==jointBackupHash,"Original/restored continuation and untouched backup");
+        return new{original_digest=d,restored_digest=Hash(Json(b)),seq=a.Seq,cursor=a.Cursor,backup_sha256=jointBackupHash};
+    }
     public static int HistoricalMainDisabled(string[] args) {
         var timer=Stopwatch.StartNew();string status="FAIL";string? error=null;
         try {

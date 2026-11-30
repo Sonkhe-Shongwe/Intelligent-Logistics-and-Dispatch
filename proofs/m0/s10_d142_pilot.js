@@ -6,7 +6,7 @@ const actions=[],updates=[],frames=[],visibility=[],MAX=100000;
 const rows=[],dots=[];
 function assert(ok,code){if(!ok)throw new Error(code);}
 function add(a,n){assert(a.length<MAX,"METRIC_CAP");a.push(n);}
-function issue(e){errors.push(String(e.message||e).slice(0,120));$("error").textContent=errors[errors.length-1];}
+function issue(e){const m=String(e?.message||e);errors.push(/^[A-Z0-9_]{1,80}$/.test(m)?m:"BROWSER_OPERATION_ERROR");$("error").textContent=errors[errors.length-1];}
 function frame(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));}
 let frameDropped=0,lastFrame=performance.now();function sampleFrame(t){if(frames.length<MAX)add(frames,t-lastFrame);else frameDropped++;lastFrame=t;requestAnimationFrame(sampleFrame);}requestAnimationFrame(sampleFrame);
 document.addEventListener("visibilitychange",()=>visibility.push(document.visibilityState));
@@ -65,10 +65,10 @@ async function connect(requestEpoch=epoch){
  $("connection").textContent="LIVE";await subscribe(requestEpoch);await pump();
 }
 async function disconnect(){if(conn)await conn.stop();$("connection").textContent="OFFLINE";queued=null;buffer=[];}
-async function anonymousTest(){let c=new signalR.HubConnectionBuilder().withUrl("/joint",{transport:signalR.HttpTransportType.WebSockets}).configureLogging(signalR.LogLevel.None).build();let denied=false;try{await c.start();}catch(_){denied=true;}finally{await c.stop();}assert(denied,"ANONYMOUS");anonymous++;}
+async function anonymousTest(){const r=await fetch("/joint/negotiate?negotiateVersion=1",{method:"POST",cache:"no-store"});assert(r.status===401,"ANONYMOUS_HTTP");let c=new signalR.HubConnectionBuilder().withUrl("/joint",{transport:signalR.HttpTransportType.WebSockets}).configureLogging(signalR.LogLevel.None).build();let denied=false;try{await c.start();}catch(_){denied=true;}finally{await c.stop();}assert(denied,"ANONYMOUS");anonymous++;}
 async function csrfTest(){let r=await fetch("/proof/start",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});assert(r.status===400,"CSRF_DENIAL");csrfDenied++;}
 async function pause(){const a=await(await fetch("/proof/t1",{cache:"no-store"})).json();await new Promise(r=>setTimeout(r,1000));const b=await(await fetch("/proof/t1",{cache:"no-store"})).json();assert(a.Digest===b.Digest&&a.Steps===b.Steps,"T1_PAUSE");pauseVerified++;}
-async function wrong(){let denied=false;try{await conn.invoke("Subscribe","W2",epoch,cursor);}catch(_){denied=true;}assert(denied,"WRONG_SCOPE");denials++;}
+async function wrong(){let denied=false;try{await conn.invoke("Subscribe","W2",epoch,cursor);}catch(e){denied=String(e.message||e).includes("SCOPE");}assert(denied&&conn.state==="Connected","WRONG_SCOPE");denials++;}
 async function step(){const r=await post("/proof/step");assert(r.ok,"T1_STEP");const p=await r.json();assert(p.Steps===t1steps+1,"T1_ORDER");t1steps=p.Steps;$("t1").textContent="T1 "+t1steps+"/15 "+p.Id;}
 $("login").onclick=()=>act("login",login);
 $("anonymous").onclick=()=>act("anonymous",anonymousTest);

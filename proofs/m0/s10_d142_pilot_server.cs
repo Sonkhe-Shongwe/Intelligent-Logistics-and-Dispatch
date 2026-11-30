@@ -79,7 +79,7 @@ static class Proof {
     static string Password()=> "Aa9!"+Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
     static readonly string managerPassword=Environment.GetEnvironmentVariable("LAP_D140_MANAGER")??throw new InvalidOperationException("Missing synthetic credential"),dispatcherPassword=Environment.GetEnvironmentVariable("LAP_D140_DISPATCHER")??throw new InvalidOperationException("Missing synthetic credential"),adminPassword=Password(),lockedPassword=Password();
     static bool cookieFlags=false;
-    static string webRoot=""; static object? jointResult,t1Result; static int pulseCount=0; static long pulseBytes=0;
+    static string webRoot=""; static object? jointResult,t1Result,continuationResult; static int pulseCount=0; static long pulseBytes=0;
     static bool temporaryUserKeyImport=false;
     static object SafeException(Exception e){
         var chain=new List<object>();
@@ -312,11 +312,12 @@ static class Proof {
                 jointResult=await SimulationProof.JointResult();t1Result=SimulationProof.JointT1Verify();
                 VerifyStore(false);Check(await Count()==0,"No identity business mutation");
                 Check(pulseCount>0,"Actual publish");
-                Cases.Add(new{id="PILOT_DURABLE_ORACLES",status="PASS"});
             }finally{
                 publisherStop.Cancel();
                 try{await publisher;}catch(OperationCanceledException) when(publisherStop.IsCancellationRequested){}
             }
+            continuationResult=SimulationProof.JointContinuation();
+            Cases.Add(new{id="PILOT_DURABLE_ORACLES",status="PASS"});
         } catch(Exception e) {
             if(Cases.Count==0||Cases.All(x=>(string?)x.GetType().GetProperty("status")?.GetValue(x)=="PASS"))Cases.Add(new{id="PRECONDITION",status="FAIL",error_type=e.GetType().Name,assertion=e is ProofFailure?e.Message:null,exception_chain=SafeException(e)});
         } finally {
@@ -324,7 +325,7 @@ static class Proof {
             cert?.Dispose();
         }
         bool ok=Cases.Count==1&&Cases.All(x=>(string?)x.GetType().GetProperty("status")?.GetValue(x)=="PASS");
-        Console.WriteLine(JsonSerializer.Serialize(new{status=ok?"PASS":"FAIL",cases=Cases,elapsed_ms=sw.Elapsed.TotalMilliseconds,framework=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,identity_assembly=typeof(UserManager<IdentityUser>).Assembly.GetName().Version?.ToString(),provider_assembly=typeof(SqliteConnection).Assembly.GetName().Version?.ToString(),native_version=nativeVersion,native_source_id=nativeSource,loaded_native_sha256=nativeHash,cookie_flags=cookieFlags,temporary_user_key_import=temporaryUserKeyImport,joint=jointResult,t1=t1Result,pulse_count=pulseCount,pulse_bytes=pulseBytes,scope="D-142 short functional pilot; no sustained S10 credit"}));
+        Console.WriteLine(JsonSerializer.Serialize(new{status=ok?"PASS":"FAIL",cases=Cases,elapsed_ms=sw.Elapsed.TotalMilliseconds,framework=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,identity_assembly=typeof(UserManager<IdentityUser>).Assembly.GetName().Version?.ToString(),provider_assembly=typeof(SqliteConnection).Assembly.GetName().Version?.ToString(),native_version=nativeVersion,native_source_id=nativeSource,loaded_native_sha256=nativeHash,cookie_flags=cookieFlags,temporary_user_key_import=temporaryUserKeyImport,joint=jointResult,t1=t1Result,continuation=continuationResult,pulse_count=pulseCount,pulse_bytes=pulseBytes,scope="D-142 short functional pilot; no sustained S10 credit"}));
         return ok?0:1;
     }
 }
