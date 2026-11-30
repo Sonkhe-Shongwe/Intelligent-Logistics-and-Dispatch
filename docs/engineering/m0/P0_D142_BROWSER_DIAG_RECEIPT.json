@@ -1,0 +1,22 @@
+{
+  "operation_id": "LAP-P013-BROWSER-DIAG-D142-20261130",
+  "run_id": "46446737451",
+  "run_attempt": "1",
+  "activation_sha": "d97d4ed92283691796faef37b33de99415445bdc",
+  "status": "HELD",
+  "lanes": [],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 0,
+  "error": "TimeoutExpired",
+  "elapsed_seconds": 20.253276
+}
