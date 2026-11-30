@@ -5,8 +5,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import threading
 import s10_d142_pilot_c3_ci as h
 from s10_d142_native_job import Native, OwnedJob, FileDiagnostics
-OP="LAP-P015-A2-ZOOM-D138-20261130"
-BRANCH="refs/heads/qa/p0-15-a2-zoom-d138-20261130"
+OP="LAP-P015-A2-ZOOM-C2-D143-20261130"
+BRANCH="refs/heads/qa/p0-15-a2-zoom-c2-d143-20261130"
 R={"operation_id":OP,"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),"activation_sha":os.environ.get("GITHUB_SHA"),"status":"HELD","lanes":[],"external_requests_issued":0,"application_build":False,"artifact_upload":False,"persistent_cache":False}
 def need(ok,msg):h.need(ok,msg)
 R["trace"]=[]
@@ -270,7 +270,7 @@ def run_lane(root,chrome,driver,mode):
     need(row["cleanup_verified"],"LANE_CLEANUP_HOLD")
     need(row["status"]=="A2_ZOOM_PASS",row.get("error","ZOOM_NOT_ESTABLISHED"))
 def main():
-    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D138_A2_ZOOM_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D143_A2_ZOOM_C2_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     need(shutil.disk_usage(os.environ["RUNNER_TEMP"]).free>=2*1024**3,"SCRATCH_MINIMUM")
     need(h.hashlib.sha256(PAGE).hexdigest()=="4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e","EXACT_DESIGN_HASH")
     R["prototype_sha256"]=h.hashlib.sha256(PAGE).hexdigest();step("desktop_preflight",h.desktop_preflight);R["desktop_preflight"]=h.R["desktop_preflight"]
@@ -296,5 +296,5 @@ if __name__=="__main__":
     except Exception as e:R["status"]="HELD";R["error"]=h.safe_error(e);R["failure_phase"]=R.get("primary_failure",{}).get("phase",R.get("phase"))
     finally:
         R["elapsed_seconds"]=round(time.monotonic()-h.START,6)
-        print("LAP_D138_A2_ZOOM_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D143_A2_ZOOM_C2_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="A2_ZOOM_REVIEW_REQUIRED" and R.get("cleanup") and any(x["status"]=="A2_ZOOM_PASS" for x in R["lanes"]) else 1)
