@@ -1,0 +1,79 @@
+name: P0.12 D-144 B0 metadata-only one use
+on:
+  push:
+    branches: ['qa/p0-12-b0-metadata-d144-20261130']
+    paths:
+      - 'qa/p0-12/APPROVAL_B0_METADATA_D144_20261130.json'
+permissions:
+  contents: read
+jobs:
+  b0-metadata-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-12-b0-metadata-d144-20261130' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '6846cddd82c22bbb1eed18c7c4178cdc57dcb024' }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '6846cddd82c22bbb1eed18c7c4178cdc57dcb024'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-12/APPROVAL_B0_METADATA_D144_20261130.json') 'd127d0cb3f428f3a1fff9761e304ffc857d9f930'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-12-b0-metadata-d144-once.yml', 'qa/p0-12/APPROVAL_B0_METADATA_D144_20261130.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '6846cddd82c22bbb1eed18c7c4178cdc57dcb024'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '6846cddd82c22bbb1eed18c7c4178cdc57dcb024'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '809e243e43a2f54764fff0e7152bb4b7a74e962c'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-12/APPROVAL_B0_METADATA_D144_20261130.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P012-B0-METADATA-D144-20261130' -or $m.source_sha -cne '6846cddd82c22bbb1eed18c7c4178cdc57dcb024' -or $m.source_tree -cne '809e243e43a2f54764fff0e7152bb4b7a74e962c' -or $m.source_pins.Count -ne 199 -or $m.mode -cne 'b0-metadata-d144') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact B0 metadata source tree and 199 tracked blob pins verified.'
+      - name: Exact NuGet metadata and advisory collection (no archive)
+        timeout-minutes: 8
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D144_B0_APPROVAL: 'LAP-P012-B0-METADATA-D144-20261130'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B -c "import ast,pathlib; ast.parse(pathlib.Path('proofs/m0/p012_d144_b0_metadata.py').read_text(encoding='utf-8')); print('B0 source syntax passed')"
+          if ($LASTEXITCODE -ne 0) { throw 'B0 syntax failed' }
+          py -3 -B proofs/m0/p012_d144_b0_metadata.py
+          exit $LASTEXITCODE
