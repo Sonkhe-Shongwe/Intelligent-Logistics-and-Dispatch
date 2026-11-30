@@ -445,3 +445,6 @@ D-147 A1 C2 activation published and verified 4f5c53a80e2cf03d7876b10173c63d6745
 ## 68. A1 targeted independent review and D-146 A0 C2 publisher metadata correction
 
 [Readiness review](P0_11_A1_SECURITY_AND_PUBLISHER_PROVENANCE_REVIEW.md). Official publisher Builds.tsx exact source directly establishes JSON endpoint previously excluded as unverified; direct browser fetch unavailable. A0 correction one exact GET, no registry replay, strict 2MiB/20s, no archive/assets. Targeted MapLibre/minimist advisories outside candidate versions, licence declarations permissive, 42,889,156 declared unpacked bytes across27 of28 nodes, full notice/security/lock closure pending. Source a961c3719d780a96c636da0521dc3bf4bff33b94, activation b9cb4c3fde4d28dcd0d92170f5fbde531d04b81d PREPARED. D-146/D-143 existing authority only, A2/A3 held, P0 55%.
+
+
+D-146 A0 C2 activation published and verified b9cb4c3fde4d28dcd0d92170f5fbde531d04b81d, public repository and zero queued/in-progress/matching runs preflight. Observed [run 46515277111](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46515277111) attempt1, status in_progress. ISSUED, terminal evidence pending. P0 55%.
