@@ -1,7 +1,7 @@
 """D-148 A2a: bounded static inspection and exact header only; never install or execute package code."""
 import os,sys,io,json,re,hashlib,base64,ssl,http.client,subprocess,time,urllib.parse,gzip,tarfile,struct
-OP="LAP-P011-D148-A2A-C2-20261130"
-BRANCH="qa/p0-11-map-static-d148-a2a-c2-20261130"
+OP="LAP-P011-D148-A2A-C3-20261130"
+BRANCH="qa/p0-11-map-static-d148-a2a-c3-20261130"
 M=1024*1024; C=16*M; CT=64*M; E=64*M; ET=128*M; START=time.monotonic()
 R={"operation_id":OP,"activation_sha":os.getenv("GITHUB_SHA"),"run_id":os.getenv("GITHUB_RUN_ID"),"run_attempt":os.getenv("GITHUB_RUN_ATTEMPT"),"status":"HELD","requests":[],"packages":[],"compressed_bytes":0,"expanded_bytes":0,"entry_count":0,"npm_invocations":0,"package_execution":0,"map_tile_requests":0,"temporary_disk_bytes":0,"header_status":"NOT_RUN","package_status":"NOT_RUN"}
 class Hold(Exception):pass
@@ -230,7 +230,18 @@ def main():
     need(first["name"]==N[0]["name"]=="@protomaps/basemaps" and first["version"]==N[0]["version"]=="5.7.2" and first["sha512"]==N[0]["integrity"] and first["manifest_sha256"]==prior["source_manifest_sha256"]=="00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d" and not first["notices"] and first["bundled_binary_total"]==0,"PRIOR_PACKAGE")
     need(prior["source_commit"]=="42ffaaa4a85a41bfcb23e43cc0f5b492a5eca123" and prior["source_license_blob"]=="8441b0881b14c8c2f0184f50ca8ec2f138d9438e","PUBLISHER_NOTICE_ID")
     R.update(header=previous["header"],header_status="HEADER_REVIEW_REQUIRED",header_reused_run_id=46517223992,reused_package=first,external_notice_review={"source_commit":prior["source_commit"],"manifest_blob":prior["source_manifest_blob"],"manifest_sha256":prior["source_manifest_sha256"],"license_blob":prior["source_license_blob"],"data_license_blob":prior["source_data_license_blob"],"example_blob":prior["source_example_blob"],"disposition":"STATIC_INSPECTION_ONLY_PUBLISHER_NOTICE_IDENTIFIED_NO_REDISTRIBUTION_CLEARANCE"},prior_compressed_bytes=previous["compressed_bytes"],prior_expanded_bytes=previous["expanded_bytes"],prior_entry_count=previous["entry_count"])
-    for i,n in enumerate(N[1:],1):
+    # Reuse C2 inspected archives, bind missing PMTiles notice to exact publisher manifest.
+    with open(os.path.join(os.path.dirname(__file__),"prior_a2a_c2.json"),"rb") as stream: c2=strict(stream.read(2*M))
+    prev=c2["prior"];ml,pm=prev["packages"]
+    need(prev["run_id"]=="46519688556" and prev["activation_sha"]=="0bc41c824e8c57789aeeba7d6d92bddc3a041b5c" and prev["error"]=="STATIC_RIGHTS_OR_BUNDLING","C2_IDENTITY")
+    need(prev["header"]==R["header"] and prev["reused_package"]==first and prev["external_notice_review"]==R["external_notice_review"],"C2_PRIOR_BINDING")
+    need(ml["name"]==N[1]["name"]=="maplibre-gl" and ml["version"]==N[1]["version"]=="6.20.0" and ml["sha512"]==N[1]["integrity"] and ml["review"]=="STATIC_REVIEW_REQUIRED" and len(ml["notices"])>0 and ml["bundled_binary_total"]==0,"C2_MAPLIBRE")
+    need(pm["name"]==N[2]["name"]=="pmtiles" and pm["version"]==N[2]["version"]=="4.5.0" and pm["sha512"]==N[2]["integrity"] and pm["manifest_sha256"]==c2["source_manifest_sha256"]=="5c1f63156b0f76dcda943273176ebbd77ebef73b138602c53ddba22e06c708e4" and not pm["notices"] and pm["bundled_binary_total"]==0,"C2_PMTILES")
+    need(c2["source_commit"]=="aec8fa1341222fdddb3318e9ffa8e18e19b312f7" and c2["source_license_blob"]=="ec3d69a55220793cb4b2074ebe202df25f9cb417","C2_PUBLISHER_NOTICE")
+    need(prev["compressed_bytes"]==sum(x["compressed"] for x in (ml,pm)) and prev["expanded_bytes"]==sum(x["expanded"] for x in (ml,pm)) and prev["entry_count"]==sum(x["entries"] for x in (ml,pm)),"C2_CAP_BINDING")
+    R["prior_compressed_bytes"]+=prev["compressed_bytes"];R["prior_expanded_bytes"]+=prev["expanded_bytes"];R["prior_entry_count"]+=prev["entry_count"]
+    R.update(reused_packages=[first,ml,pm],reused_c2_run_id=46519688556,pmtiles_external_notice_review={"source_commit":c2["source_commit"],"manifest_blob":c2["source_manifest_blob"],"manifest_sha256":c2["source_manifest_sha256"],"license_blob":c2["source_license_blob"],"disposition":"STATIC_INSPECTION_ONLY_PUBLISHER_NOTICE_IDENTIFIED_NO_REDISTRIBUTION_CLEARANCE"})
+    for i,n in enumerate(N[3:],3):
         R["current_package"]=n["name"]+"@"+n["version"]
         ccap=min(C,CT-R["compressed_bytes"]-R["prior_compressed_bytes"]);ecap=min(E,ET-R["expanded_bytes"]-R["prior_expanded_bytes"]);ncap=min(5000,15000-R["entry_count"]-R["prior_entry_count"])
         need(ccap>0 and ecap>0 and ncap>0,"COMBINED_CAP")
