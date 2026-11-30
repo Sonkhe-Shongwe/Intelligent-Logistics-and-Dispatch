@@ -77,3 +77,5 @@ D-141 standing corrective authority replaces aggregate retry ceiling for authori
 D-142 approved conditional integrated S10 browser/load completion in [section 17](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md#17-d-142-conditional-s10-integrated-simulationbrowser-proof-proposed-not-yet-approved). Functional progress: S09 7/7, DB-only three speed lanes observed (60x duration qualification), integrated S10 0/3; no acceptance change.
 
 D-142 [static browser dependency receipt](engineering/m0/P0_D142_BROWSER_STATIC_RECEIPT.json), run 46331471192 success, exact @microsoft/signalr 10.0.11 browser-only candidate reviewed; 10.0.15 unavailable; no installed Node graph or browser execution. D-142 pilot and 3 sustained lanes remain; no acceptance change.
+
+D-142 [first pilot receipt](engineering/m0/P0_D142_S10_PILOT_RECEIPT.json): server build passed, browser/runtime timeout unlocalised; no functional pilot or sustained lane accepted. Corrective authority retained.
