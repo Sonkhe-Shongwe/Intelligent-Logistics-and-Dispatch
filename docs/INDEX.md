@@ -180,3 +180,5 @@ Further research results, specifications, architecture decisions, design and val
 - [A2 C3 viewport failure root-cause review](engineering/m0/P0_D143_A2_ZOOM_ROOT_CAUSE_REVIEW.md): actual receipt, prior failure progression and discriminating next correction.
 
 - [P0.15 original A2 combined visual acceptance](engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md): exact desktop renders and actual available-width zoom, C5 terminal hold retained.
+
+- [P0.12 Batch B readiness proposal](engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md): staged metadata, static acquisition and native proof proposal; not approved.

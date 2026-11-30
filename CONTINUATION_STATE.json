@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P015-D143-COMBINED-ACCEPTED-20261130",
-    "parent_sha": "d8eaf941a5fe5594f8391447713a44e900e74cf2",
+    "id": "LAP-P012-BATCH-B-READINESS-20261130",
+    "parent_sha": "7ad251a99b7e444d25a80a79af9d89f111e92183",
     "date": "2026-11-30",
-    "scope": "C5 terminal width hold reconciled and disarmed; combined original D-138 A2 visual feasibility accepted, P0 11/20 (55%); Batch B read-only preparation next",
+    "scope": "Read-only P0.12 solver readiness proposal, upstream eligibility wrapper defect reviewed, acquisition/execution held",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.15 accepted at original static visual feasibility scope; P0.12 Batch B read-only preparation next under D-114/116, no acquisition or runtime authority.",
-    "next_action": "Verify combined P0.15 acceptance and C5 disarm. Read P0_C_SOLVER_CANDIDATE_REVIEW.md and G17-07, original D-114/116 and engineering review Batch B. Prepare proportionate exact native OR-Tools metadata/lock, rights/security and fixture/oracle plan; recommend bounded staged acquisition/execution authority for owner approval. No archive acquisition/install/build/CI until approved; D-143 only corrections within authorised scopes. No further visual hosted display experiments absent material regression or explicitly required later milestone.",
+    "scope": "P0.12 Batch B native OR-Tools feasibility, read-only preparation complete for conditional staged proposal; metadata, security/rights and runtime remain held.",
+    "next_action": "Owner decision on conditional B0–B2 proposal in docs/engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md. On explicit approval, verify exact live state and perform B0 metadata-only closure first, no archive acquisition until exact graph/security gates; B1 static archive/rights/security review then B2 conditional locked native proof. No new IDs, cost, production/M1 or unreviewed build imports. D-143 material corrections within approved scope. If not approved, no CI/acquisition.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -169,7 +169,8 @@
       "docs/engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json",
       "docs/engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md",
       "docs/engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md",
-      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md"
+      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
+      "docs/engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -195,7 +196,8 @@
       "C3 run 46491187450 job142103904129 terminal failure, one independently vanished PID Win32 5 recheck and complete inventory passed; local exact prototype loaded and foreground readiness passed; first actual viewport1028x637 vs requested1366x768, outer1044x788, DPR1, width gate before zoom, zero cases/steps. 8.288056s, independent cleanup [0,0], disarmed b22d81a98f9873bd327d2994047384ca6faa8fb5. Root cause of size constraint unconfirmed; next capture actual display/work-area/returned rect, no unchanged replay.",
       "C4 controller only modified, source 1b432f61ab7b7065ef4954f12a19092f8c08a1d9, tree 874129b710e2622cd5a53335665860be6097b7a2, 195 pins (194 unchanged). Documented EnumDisplaySettingsW/ChangeDisplaySettingsW/SPI_GETWORKAREA; single-monitor supported mode only, same colour/frequency/orientation/flags, CDS_TEST before zero-flag temporary change, original restoration in finally. Native screen/workarea, requested/returned rect and stabilisation samples, actual available-width zoom rows labelled exact_width_gate=false and terminal hold retained. Original 32 width-gated cases and ownership/cleanup unchanged. No new dependency or policy change.",
       "C4 run46492783643 job142109529951 terminal failure DISPLAY_MODE_SHAPE before browser startup, 1.578969s. ABI passed, EnumDisplaySettingsW returned success but compound shape predicate failed; individual fields not logged. No display change attempted, zero browser cases, temp cleanup true, no independent browser cleanup receipt because no browser lane. Disarmed cf28d600990979cc2da406e359e46e1a95407d0a. C5 exact source cd43a49e0c2281720af9b4b2064feb85c593de2e 195 pins, one controller changed: read-only mode metadata + native metrics, individual shape predicates and query results, remove all display mutation calls, independently proceed to native zoom, width gate retained. No unchanged retry.",
-      "C5 run46493899427 job142113481195 failure exact-width gate only; actual screen1024x768, content1028x637, actual zoom514x318, 32 layout/control observations (16 distinct twice), both real native zoom/reset cycles passed, mode size188 diagnosed, display unchanged, cleanup [0,0]. Disarmed 33751f75c0c683dd7de4aad7497e5545d0a7feee. Combined exact prior 16 desktop renders/16 reflow/keyboard/contrast/motion and D-139 preference meet original A2; P0.15 PASS at bounded original scope, C5 terminal failure retained, no native exact-width pass. P0 11/20 (55%)."
+      "C5 run46493899427 job142113481195 failure exact-width gate only; actual screen1024x768, content1028x637, actual zoom514x318, 32 layout/control observations (16 distinct twice), both real native zoom/reset cycles passed, mode size188 diagnosed, display unchanged, cleanup [0,0]. Disarmed 33751f75c0c683dd7de4aad7497e5545d0a7feee. Combined exact prior 16 desktop renders/16 reflow/keyboard/contrast/motion and D-139 preference meet original A2; P0.15 PASS at bounded original scope, C5 terminal failure retained, no native exact-width pass. P0 11/20 (55%).",
+      "P0.12 read-only preparation at 7ad251a99b7e444d25a80a79af9d89f111e92183: v9.15 known C# SetAllowedVehiclesForIndex issue #4982, proposed VehicleVar domain removal and profile-specific reified forbidden arc constraints, actual binding unproven; direct NuGet registration metadata inaccessible, exact hashes/lock/managed Protobuf and native composition unresolved. Staged B0/B1/B2 proposed under R0, original T1/S25 and independent validation retained; no execution or points."
     ]
   },
   "operation": {
