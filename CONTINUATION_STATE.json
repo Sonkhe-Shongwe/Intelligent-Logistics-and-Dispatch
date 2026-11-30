@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P012-D145-MANAGED-COMPLETE-20261130",
-    "parent_sha": "6caa0e8fbbb7cda2313436f1cb6bffa9640367fc",
+    "id": "LAP-P011-D146-PROPOSED-20261130",
+    "parent_sha": "53008e0c40be8a0b8289808651aabdc2bad5fb05",
     "date": "2026-11-30",
-    "scope": "D-145 M03–M05 terminal receipt reviewed, disarmed; managed reference proof complete",
+    "scope": "Read-only P0.11 metadata readiness and bounded A0 proposal, awaiting approval",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "D-145 managed proof complete at bounded synthetic scope. Native P0.12 D-144 hold; return to P0.11 read-only metadata and acquisition readiness under D-114/D-116.",
-    "next_action": "Review P0.11 exact package/asset metadata gaps and prepare a bounded staged metadata-only proposal if material progress possible; no new acquisition, CI, map data or runtime without applicable explicit approval. Keep native D-144 and routing P0.10 holds. Do not repeat D-145.",
+    "status": "BLOCKED",
+    "scope": "P0.11 offline map metadata readiness A0 proposed; D-145 complete; native P0.10/P0.12 held.",
+    "next_action": "Owner approval of proposed D-146 A0 metadata-only CI at docs/engineering/m0/P0_11_METADATA_READINESS_PROPOSAL.md required. If approved prepare exact source and one-use activation within A0 limits; no A1–A3 authority. No repeat D-145, no new native points.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -180,7 +180,8 @@
       "docs/engineering/m0/P0_D145_M03_M05_SOURCE_REVIEW.md",
       "docs/engineering/m0/P0_D145_M03_M05_RECEIPT.json",
       "docs/engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md",
-      "docs/engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md"
+      "docs/engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md",
+      "docs/engineering/m0/P0_11_METADATA_READINESS_PROPOSAL.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -218,7 +219,8 @@
       "D-145 C2 run46507101037 job142160178273 attempt1 success, 208 pins, zero restore sources/fallback/dependencies, build PASS, 36/2028 cells, exhaustive T1 20km/26km/two infeasible cases, 326 ordered subsets/vehicle per case, S25 witness 24/25 jobs and60/62 cases,182400m; worker75.3281ms, peak32935936 bytes, controller16.999534s, cleanup true, zero artifacts. Disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a. M01/M02 managed reference PASS only; M03–M05 remain; native P0.12 NOT_RUN.",
       "M03/M04 candidate source 9aa0e0bee155bac9e97ebf366b7fa59c2a920ff9, tree 9bf62f9c097024793593c831f95271eed57bf262, 211 pins, 208 accepted C2 unchanged and three additions. M03 FIFO and globally cheapest priority insertion, 3 paired repeats without witness seeding; separate M04 Python validator candidate. Exact fixed original negative/witness and timeout/cancel/controller/M05 closure pending. No build/runtime/activation, no native points.",
       "M03–M05 source 92c23245d2df5eb06fc33d5d2e9ed2c5ba6e88f6, tree 6de4e798bd10bcdbcfd2e4699dbb045862bc1b81, 212 pins, four new files and 208 accepted C2 unchanged. Exact S25-B–G source, independent fixed witness, 3 pairs, stable digest, bounded process termination probes, resource/timing. Source-only; activation cd72e09b42893ffb477a90b5cb35b9f21624a647 PREPARED.",
-      "D-145 M03–M05 run46509174994 job142167542452 terminal success; 212 pins, six independent plans zero violations, cheapest89400m vs FIFO154700m equal24/25,60/62, 30/30 negative rejections, 3 mandatory escalation cases, 4 direct termination probes, 280.7182ms benchmark, cleanup true, zero artifacts. Disarmed d6eaf1940374e90d4500c39dd87253ecac61d596. Managed M01–M05 PASS only, native P0.12 NOT_RUN, P0 55%."
+      "D-145 M03–M05 run46509174994 job142167542452 terminal success; 212 pins, six independent plans zero violations, cheapest89400m vs FIFO154700m equal24/25,60/62, 30/30 negative rejections, 3 mandatory escalation cases, 4 direct termination probes, 280.7182ms benchmark, cleanup true, zero artifacts. Disarmed d6eaf1940374e90d4500c39dd87253ecac61d596. Managed M01–M05 PASS only, native P0.12 NOT_RUN, P0 55%.",
+      "P0.11 read-only metadata review: npm root versions 6.20.0/4.5.0 indexed, registry direct version JSON unavailable, publisher build listing unreadable, candidate JSON source unverified. D-146 A0 bounded metadata-only CI proposed, no execution/acquisition/points."
     ]
   },
   "operation": {

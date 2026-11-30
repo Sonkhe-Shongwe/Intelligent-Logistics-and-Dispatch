@@ -401,3 +401,8 @@ M03–M05 activation published and verified cd72e09b42893ffb477a90b5cb35b9f21624
 ## 61. D-145 managed reference proof complete
 
 [Combined acceptance](P0_D145_MANAGED_ACCEPTANCE_REVIEW.md), [M03–M05 terminal receipt](P0_D145_M03_M05_RECEIPT.json), run46509174994 job142167542452 attempt1 success, 212 pins and strict offline build, 6/6 validated plans, 30 negative rejections, 3 mandatory escalation cases, 4 direct termination probes, cheapest89400m vs FIFO154700m, equal 24/25 and60/62; 280.7182ms benchmark and cleanup. Disarmed d6eaf1940374e90d4500c39dd87253ecac61d596. Managed 5/5 PASS, native P0.12 NOT_RUN, P0 55%. Next read-only P0.11 readiness, no new CI authority.
+
+
+## 62. P0.11 read-only metadata readiness
+
+[Proposed D-146 A0](P0_11_METADATA_READINESS_PROPOSAL.md), exact root candidate versions confirmed by npm indexed pages, direct registry version JSON unavailable; publisher daily-build listing unreadable and third-party-surfaced JSON endpoint unverified. No package/archive/data acquisition. Propose bounded metadata-only CI, NOT APPROVED. Native P0.10/P0.12 holds unchanged; P0 55%. Await exact A0 approval before activation; no later-stage authority.
