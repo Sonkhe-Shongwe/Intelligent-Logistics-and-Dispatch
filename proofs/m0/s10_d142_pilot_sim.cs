@@ -489,7 +489,7 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
         t1File=Fresh(root,"t1-joint");using var t=Open(t1File);t1Fence=Fence(t);
     }
     public static void JointStart() {
-        lock(NoticeLock){Require(jointTask==null,"Start once");jointTask=Task.Run(()=>JointRun(60,5,40));}
+        lock(NoticeLock){Require(jointTask==null,"Start once");jointTask=Task.Run(()=>JointRun(60,5,80));}
     }
     public static bool JointStarted=>jointTask!=null;
     public static bool JointFinished=>jointTask?.IsCompletedSuccessfully==true;
@@ -536,7 +536,7 @@ ON CONFLICT(asset,slot) DO UPDATE SET seq=excluded.seq,tick=excluded.tick,x=excl
         Require(jointTask!=null,"No workload");return await jointTask!;
     }
     static object JointRun(int speed,int warmWall,int measureWall) {
-        Require(speed==60&&warmWall==5&&measureWall==40,"Pilot literal envelope");
+        Require(speed==60&&warmWall==5&&measureWall==80,"Pilot literal envelope");
         int warm=warmWall*speed/5,measure=measureWall*speed/5,total=warm+measure;
         var tele=new List<double>(measure);var business=new List<double>(measure/6+1);var reads=new List<double>(100);
         using var c=Open(jointFile);using var stop=new CancellationTokenSource();

@@ -1,14 +1,14 @@
 "use strict";
 const $=id=>document.getElementById(id), EPOCH="SIM-LOAD-v1:W1:R1:1";
 let conn=null,auth=false,slow=false,connecting=false,pumping=false,queued=null,buffer=[],cursor=0,seq=0,epoch="",assets=[],even=false,selected=0;
-let received=0,applied=0,duplicates=0,coalesced=0,resyncs=0,overflow=0,races=0,errors=[],denials=0,anonymous=0,t1steps=0,complete=false;
-const actions=[],updates=[],frames=[],visibility=[],MAX=10000;
+let received=0,applied=0,duplicates=0,coalesced=0,resyncs=0,overflow=0,races=0,errors=[],denials=0,anonymous=0,csrfDenied=0,pauseVerified=0,t1steps=0,complete=false;
+const actions=[],updates=[],frames=[],visibility=[],MAX=100000;
 const rows=[],dots=[];
 function assert(ok,code){if(!ok)throw new Error(code);}
 function add(a,n){assert(a.length<MAX,"METRIC_CAP");a.push(n);}
 function issue(e){errors.push(String(e.message||e).slice(0,120));$("error").textContent=errors[errors.length-1];}
 function frame(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));}
-let lastFrame=performance.now();function sampleFrame(t){if(frames.length<MAX)add(frames,t-lastFrame);lastFrame=t;requestAnimationFrame(sampleFrame);}requestAnimationFrame(sampleFrame);
+let frameDropped=0,lastFrame=performance.now();function sampleFrame(t){if(frames.length<MAX)add(frames,t-lastFrame);else frameDropped++;lastFrame=t;requestAnimationFrame(sampleFrame);}requestAnimationFrame(sampleFrame);
 document.addEventListener("visibilitychange",()=>visibility.push(document.visibilityState));
 for(let i=1;i<=150;i++){let r=document.createElement("button");r.id="asset-"+i;r.className="asset";r.textContent="Asset "+i;r.addEventListener("click",()=>act("select",()=>{selected=i;render();}));$("list").appendChild(r);rows.push(r);let d=document.createElement("div");d.className="dot";d.textContent=i;$("grid").appendChild(d);dots.push(d);}
 function render(){
@@ -65,10 +65,16 @@ async function connect(requestEpoch=epoch){
  $("connection").textContent="LIVE";await subscribe(requestEpoch);await pump();
 }
 async function disconnect(){if(conn)await conn.stop();$("connection").textContent="OFFLINE";queued=null;buffer=[];}
+async function anonymousTest(){let c=new signalR.HubConnectionBuilder().withUrl("/joint",{transport:signalR.HttpTransportType.WebSockets}).configureLogging(signalR.LogLevel.None).build();let denied=false;try{await c.start();}catch(_){denied=true;}finally{await c.stop();}assert(denied,"ANONYMOUS");anonymous++;}
+async function csrfTest(){let r=await fetch("/proof/start",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});assert(r.status===400,"CSRF_DENIAL");csrfDenied++;}
+async function pause(){const a=await(await fetch("/proof/t1",{cache:"no-store"})).json();await new Promise(r=>setTimeout(r,1000));const b=await(await fetch("/proof/t1",{cache:"no-store"})).json();assert(a.Digest===b.Digest&&a.Steps===b.Steps,"T1_PAUSE");pauseVerified++;}
 async function wrong(){let denied=false;try{await conn.invoke("Subscribe","W2",epoch,cursor);}catch(_){denied=true;}assert(denied,"WRONG_SCOPE");denials++;}
 async function step(){const r=await post("/proof/step");assert(r.ok,"T1_STEP");const p=await r.json();assert(p.Steps===t1steps+1,"T1_ORDER");t1steps=p.Steps;$("t1").textContent="T1 "+t1steps+"/15 "+p.Id;}
 $("login").onclick=()=>act("login",login);
+$("anonymous").onclick=()=>act("anonymous",anonymousTest);
 $("connect").onclick=()=>act("connect",()=>connect());
+$("csrf-deny").onclick=()=>act("csrf-denial",csrfTest);
+$("pause").onclick=()=>act("pause",pause);
 $("start").onclick=()=>act("start",async()=>{assert((await post("/proof/start")).status===204,"START");});
 $("disconnect").onclick=()=>act("disconnect",disconnect);
 $("reconnect").onclick=()=>act("reconnect",()=>connect());
@@ -79,5 +85,5 @@ $("deny").onclick=()=>act("denial",wrong);
 $("step").onclick=()=>act("step",step);
 $("filter").onclick=()=>act("filter",()=>{even=!even;render();});
 function stats(a){if(!a.length)return{count:0};let s=[...a].sort((a,b)=>a-b);return{count:s.length,p50:s[Math.ceil(.5*s.length)-1],p95:s[Math.ceil(.95*s.length)-1],max:s[s.length-1]};}
-window.proofState=()=>({auth,connection:conn?.state||"Disconnected",cursor,seq,assets:assets.length,received,applied,duplicates,coalesced,resyncs,overflow,races,buffer:buffer.length,slow,connecting,pumping,errors:[...errors],denials,anonymous,t1steps,complete,visible:document.visibilityState,focused:document.hasFocus(),visibility:[...visibility],actions:stats(actions.map(x=>x.ms)),action_names:actions.map(x=>x.name),updates:stats(updates),frames:stats(frames),version:signalR.VERSION});
+window.proofState=()=>({auth,connection:conn?.state||"Disconnected",cursor,seq,assets:assets.length,received,applied,duplicates,coalesced,resyncs,overflow,races,buffer:buffer.length,queued_cursor:queued?.p.Cursor??cursor,slow,connecting,pumping,errors:[...errors],denials,anonymous,csrf_denied:csrfDenied,pause_verified:pauseVerified,t1steps,complete,visible:document.visibilityState,focused:document.hasFocus(),visibility:[...visibility],actions:stats(actions.map(x=>x.ms)),interaction:stats(actions.filter(x=>x.name==="filter"||x.name==="select").map(x=>x.ms)),action_names:actions.map(x=>x.name),updates:stats(updates),frames:stats(frames),frame_dropped:frameDropped,version:signalR.VERSION});
 window.addEventListener("unhandledrejection",e=>issue(e.reason));render();
