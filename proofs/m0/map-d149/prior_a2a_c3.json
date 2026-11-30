@@ -1,0 +1,1518 @@
+{
+  "operation_id": "LAP-P011-D148-A2A-C3-20261130",
+  "activation_sha": "923368f485371139958c1a864caf2b45d36df1e5",
+  "run_id": "46520649669",
+  "run_attempt": "1",
+  "status": "HELD",
+  "requests": [
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz",
+      "method": "GET",
+      "bytes": 4300,
+      "elapsed_seconds": 0.54866,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "4300",
+      "sha256": "9bf202082ba414ef99d82ca466445bfeddff3631922cfa74f9b4ce5caafde038"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz",
+      "method": "GET",
+      "bytes": 5312,
+      "elapsed_seconds": 0.254507,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "5312",
+      "sha256": "df88dd624bb2c525b8449d5252cba6a7535c5b5ff7374e8423c64b6175e42ea2"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz",
+      "method": "GET",
+      "bytes": 2229,
+      "elapsed_seconds": 0.259797,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "2229",
+      "sha256": "040cdc8400a3949a2764db4a4c68e59758c8cbca94e5ccb9df58c28dd9ad1a76"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-3.0.0.tgz",
+      "method": "GET",
+      "bytes": 5008,
+      "elapsed_seconds": 0.267562,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "5008",
+      "sha256": "08f01e39d143cad5b106a7561394663b0a020d6a068acac6fa74de465739edb6"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-7.0.1.tgz",
+      "method": "GET",
+      "bytes": 145142,
+      "elapsed_seconds": 0.272033,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "145142",
+      "sha256": "ef247efc9765b447fb4fec1f86f6279ee909a6fbe85138b38fe07903ff1a17d1"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz",
+      "method": "GET",
+      "bytes": 1336724,
+      "elapsed_seconds": 0.30836,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "1336724",
+      "sha256": "7d9a594d65edc65af54fd0bb05209e3e7214a7e82007371bb4f4df8f9fac720f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "sha512": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+      "compressed": 4300,
+      "expanded": 28672,
+      "entries": 5,
+      "inventory_sha256": "17a198f1d8e048f203aab16eaa5c4c6321c39116415403d486c95a25ffb98549",
+      "manifest_sha256": "ab7723dbc5481c1a67260c592dc0ea02ffef5e41f45a0fa21e8d8d4e6850212f",
+      "license": "ISC",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 725,
+          "sha256": "0c0ede0036a425ff8b2d49341ea9aa8eccbeeae1ac4eb59874c9dd8bcf5186d3",
+          "markers": [
+            "ISC",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "index.js",
+        "exports": "./index.js",
+        "types": "index.d.ts"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [],
+      "dist_worker_total": 0,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "sha512": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+      "compressed": 5312,
+      "expanded": 18432,
+      "entries": 5,
+      "inventory_sha256": "7142521567c4d92483cbd63d523e89b41e3dff652c9f714e3d1d81d84801157a",
+      "manifest_sha256": "68058479b269ec35a82c2ef6c6dbf7010adb29db71f757137e4e286d286605d9",
+      "license": "BSD-2-Clause",
+      "notices": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 1290,
+          "sha256": "4f78063c6c0757df950aa3440cef9a2a6bd1c552c994c32237c3acc283e72ee6",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "index.js",
+        "exports": "./index.js"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/index.js",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [],
+      "dist_worker_total": 0,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "sha512": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "compressed": 2229,
+      "expanded": 9216,
+      "entries": 5,
+      "inventory_sha256": "8fcc745bf823912f5161395a3ce612ed3008ca6a6f812440066a06d47c91fb39",
+      "manifest_sha256": "fbebad71d6595c810300ab22dd210d548e2ac87b2740f8dd53199c02351b7f68",
+      "license": "BSD-2-Clause",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 1387,
+          "sha256": "f0dc305ad097eddbc66eebb79288c92d8a5043818ace81206383a4c1a3268fe3",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "index.js",
+        "exports": "./index.js",
+        "types": "index.d.ts"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [],
+      "dist_worker_total": 0,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "sha512": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+      "compressed": 5008,
+      "expanded": 22528,
+      "entries": 5,
+      "inventory_sha256": "a521f7ff73e118a736a530184ca2329214d0c154a28a3e8d8b18532d46509522",
+      "manifest_sha256": "e2a574985d771ced03b45721dd6819ac47056a872d9628dc76a93369dbd940c4",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 1500,
+          "sha256": "5b09a507df6f21d6c2112c46dcaf2927b9dbd8b580a08b542d8ec2f9191d783d",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "index.js",
+        "exports": "./index.js",
+        "types": "index.d.ts"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [],
+      "dist_worker_total": 0,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/geojson-vt",
+      "version": "7.0.1",
+      "sha512": "sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==",
+      "compressed": 145142,
+      "expanded": 636928,
+      "entries": 33,
+      "inventory_sha256": "a41cf31f1a1b94a2683bd39afe8c87d8f1c2dcf5854462bd383a9896ebc624a2",
+      "manifest_sha256": "3a3461a22bd28f013daaaa7e14d9e2ef669d55be881e506a51e6308b6ce47bf3",
+      "license": "ISC",
+      "notices": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 1909,
+          "sha256": "9eb90e1c920aeccc6d630bd48c1512683d454c669701d46ff8c4c41f922dc4f3",
+          "markers": [
+            "MIT",
+            "ISC",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "dist/geojson-vt.js",
+        "module": "dist/geojson-vt.mjs",
+        "exports": {
+          ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/geojson-vt.mjs",
+            "default": "./dist/geojson-vt.mjs"
+          }
+        }
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/dist/geojson-vt.js",
+          "present": true
+        },
+        {
+          "field": "module",
+          "path": "package/dist/geojson-vt.mjs",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/geojson-vt-dev.js",
+          "bytes": 87509,
+          "sha256": "a5eedb9558db28948eec89aaebfad5922d02f9eabbd91d2a8e23d2219f15800e",
+          "import_markers": 0,
+          "source_map_marker": false,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/geojson-vt.js",
+          "bytes": 31893,
+          "sha256": "eb3832142ad72a2ec529d4f1ff432a0923d0d8a0a8f88e48f0ccd54955e47894",
+          "import_markers": 0,
+          "source_map_marker": false,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/geojson-vt.mjs",
+          "bytes": 84539,
+          "sha256": "aa64408080631e229e95af534529630fff346ef88a41b723e9d9fc97f905ecc3",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        }
+      ],
+      "dist_worker_total": 3,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "sha512": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "compressed": 1336724,
+      "expanded": 7731712,
+      "entries": 426,
+      "inventory_sha256": "a82bd05d57b2fce8c18cfce3e1ee4cc9173af4b2e4750305c45d3a249cfccba2",
+      "manifest_sha256": "c93175a9ec26d49eb962c6e267afa14fa2c0123d492985b5a5061ba863f55437",
+      "license": "ISC",
+      "notices": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 5984,
+          "sha256": "bfd4cb919eec574e9213e1e61f880831eb5fc372d467be429fd0a8d51d1df890",
+          "markers": [
+            "MIT",
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "main": "./dist/index.cjs",
+        "module": "./dist/index.mjs",
+        "types": "./dist/index.d.ts",
+        "bin": {
+          "gl-style-migrate": "dist/gl-style-migrate.mjs",
+          "gl-style-validate": "dist/gl-style-validate.mjs",
+          "gl-style-format": "dist/gl-style-format.mjs"
+        }
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/dist/index.cjs",
+          "present": true
+        },
+        {
+          "field": "module",
+          "path": "package/dist/index.mjs",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/dist/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/deref.mjs",
+          "bytes": 1038,
+          "sha256": "5edbef9031ff6caf7f403c24b80a2cfa83598dc3a5a6c75228d21ccd22bca5dc",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/diff.mjs",
+          "bytes": 11166,
+          "sha256": "3238856f83ee2b582a98a537e369e4af658843e8c5bf238e06b1ec2588ad8c3b",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/empty.mjs",
+          "bytes": 545,
+          "sha256": "2c5668b385c8e94192e4d0cb1a158fd84729ae542bec06d55f2601da13857897",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/error/parsing_error.mjs",
+          "bytes": 308,
+          "sha256": "e112915f35bde6081a1fe25a20fc91ef95c7ce7c241077e483c34b146163b1cb",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/error/validation_error.mjs",
+          "bytes": 428,
+          "sha256": "2441a6ae0e7d184c6242811b994b1b92e9c97b7b187c1c41da88836b0bf9d28b",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/compound_expression.mjs",
+          "bytes": 15446,
+          "sha256": "a5bcfe18f21c1699f7e61adfe3febb5eaf54f7c5e4f60dba41c3536ae2338105",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/assertion.mjs",
+          "bytes": 2201,
+          "sha256": "d98831bc1591ed9b4390d41338d5aeed2b73eae6be73a8776302548a622e3a24",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/at.mjs",
+          "bytes": 1319,
+          "sha256": "f3057b6f149eab960eea5a597dd07fe0ed473be1f33c45c98beb48d1f9e5ebd0",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/case.mjs",
+          "bytes": 1624,
+          "sha256": "2c992cddbf8d6442e42e4ef4407380e34d305f5a685c6278dd1fcff18584e415",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/coalesce.mjs",
+          "bytes": 1651,
+          "sha256": "20ee116dad928ea0d506a8716ee8652fd9b7d851003c6794b3ea1c6f13157629",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/coercion.mjs",
+          "bytes": 5197,
+          "sha256": "41dc04c8d300975a374e6738b5b438ea3af879b6a08e37b3a00e280dd103cb81",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/collator.mjs",
+          "bytes": 1651,
+          "sha256": "424a525d1a6062cbb055804645c7af93741452b800a6123f93dbd9746aca04a8",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/comparison.mjs",
+          "bytes": 5094,
+          "sha256": "641e3b1e0bcd116eec0f46a9f07ab447d48f5d20cede1fc06cb7e53452243d63",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/distance.mjs",
+          "bytes": 14373,
+          "sha256": "146ba92df6919e1a683856dfdf379b44cc3c8f58e64a5d6f0cb3240ecb5a7054",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/format.mjs",
+          "bytes": 3677,
+          "sha256": "089565e9ef481b8b04c07a1f8249808e1e5722331171a51d21cc0e04eb07fe00",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/global_state.mjs",
+          "bytes": 984,
+          "sha256": "eff840fb729cc0cd81c2156b22cabccd44f1c4e0622b4062a25d828441174053",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/image.mjs",
+          "bytes": 951,
+          "sha256": "eb0749c6f23d37c45d61708adb01383b7589666dcd113a0671e420e6dd5710d1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/in.mjs",
+          "bytes": 1805,
+          "sha256": "da94cef68828dda310d66c26fe6dc9ee632fd17dcd1ceed664714c7ffbe998cd",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/index.mjs",
+          "bytes": 2055,
+          "sha256": "e20ad5e3e1051c1bd45ab78371c5cca8e7a8af5df4a2110dd9427fd9b729509b",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/index_of.mjs",
+          "bytes": 2389,
+          "sha256": "5aa776f3dd8e8aeb36ecd962200208b897b24b88b7848ad8101f8deeb7a7dc19",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/interpolate.mjs",
+          "bytes": 9506,
+          "sha256": "4744a5100a583ba33eb4b843090bbd156986c31fac66a7cc1e761ca8fe6119ae",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/length.mjs",
+          "bytes": 1230,
+          "sha256": "bf2f827af6769ad6aba2809b4aa03424f66517c673cf3c642bfb3b03887332ac",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/let.mjs",
+          "bytes": 1220,
+          "sha256": "dd79a684128cd36ce501a7f3a4ba0910f7dc0827e06c86e69f2c4320c3d108ea",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/literal.mjs",
+          "bytes": 898,
+          "sha256": "5b73a1393a56bcf0f3487eb3a1a62f3a8ff66c80a2a08da70525bee1e317d141",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/match.mjs",
+          "bytes": 2857,
+          "sha256": "933e5b3419e069607b2b9c7c0bf513ed86fb6795b2883bc8c06ce5f8ac844de3",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/number_format.mjs",
+          "bytes": 2757,
+          "sha256": "a59a0e205b76d719b8c09d3e07e3e5462d60c4029c3b1a836bf2a157c58df46e",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/semiliteral.mjs",
+          "bytes": 1453,
+          "sha256": "26be9c38e9293aac35d8a8b1b9cf485256a64736debe1765ce7cad76ac884f98",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/slice.mjs",
+          "bytes": 1981,
+          "sha256": "a333aac6be084f700914d8695f9ba77901c26c3c53a6cbcb0f99106dbf392d80",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/step.mjs",
+          "bytes": 2382,
+          "sha256": "874d1f4adf0f53b026db124d0255c3ba1c8caa1b16535cf1314dd37a2ffe7fb0",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/var.mjs",
+          "bytes": 793,
+          "sha256": "a809e24473f906d3cbe17d5ba7548e0de41b6024d22e91bb9e091d670763c976",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/definitions/within.mjs",
+          "bytes": 6028,
+          "sha256": "28f3f8a946f39c255d7f637d0078ba42fbe4d61a8731e6abbe1ce1b3c5e371bf",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/evaluation_context.mjs",
+          "bytes": 1144,
+          "sha256": "4a2c03bf7b463106698ee03215a9b165e503c9344ee4fe82eaf6b59ea7f4f4a4",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/index.mjs",
+          "bytes": 16874,
+          "sha256": "db04f83bad95458bf2364923d9abec429e8ca45dc5d66738e296332489079cc0",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/parsing_context.mjs",
+          "bytes": 5815,
+          "sha256": "ebc49b53f2dc73bb5765ec76d1dbaf6973aa295904b7749b2f3caf152b43c96d",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/parsing_error.mjs",
+          "bytes": 261,
+          "sha256": "6f9a020a504e4d1dc5c3a5c047d2f824d6b2d4d7f839f64166a2ac1a8bc528f2",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/runtime_error.mjs",
+          "bytes": 286,
+          "sha256": "56b08fdfa5c80c049b7cba079587da6d5e559fa4033124788bc9e163d1de96d4",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/scope.mjs",
+          "bytes": 631,
+          "sha256": "0322b658085cec6ae054d335657a7a844b89414f91996b22a44e8d85edfe7d2e",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/stops.mjs",
+          "bytes": 898,
+          "sha256": "2cfd1d79ba6610fdca21c880e2c94fe8060ef4fab857d766cf649ee411002277",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types.mjs",
+          "bytes": 3716,
+          "sha256": "8aef80c7c0a9a0e2e6e5bfaee4fb76aba105b6b14cae8ac2a659fbaf288e9b8d",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/collator.mjs",
+          "bytes": 656,
+          "sha256": "fff9bcf3af224af495a856e0edcb870942dcf26cd35d295dc41e11ab46ee79b8",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/color.mjs",
+          "bytes": 8836,
+          "sha256": "dcb79122b64c81444a81e5a52fd72cfd5909518b8e6ce99f0e03a55b17f82139",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/color_array.mjs",
+          "bytes": 1479,
+          "sha256": "51a143c461066e095f85bbba5d58696b59dc66479d58194f68118978ba4756f1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/color_spaces.mjs",
+          "bytes": 6384,
+          "sha256": "48f77138c7190af194d7c0f41ae8a58dd603dd1bc15ed3660269664bba859e74",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/formatted.mjs",
+          "bytes": 1123,
+          "sha256": "be5d44159e0709d7bdc90aca7bcb32f1a97e4b70916e733a26842861eb96de22",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/number_array.mjs",
+          "bytes": 1034,
+          "sha256": "c92229d11b4e9cdff734317c88cd9390f03ebf6d9008f5048035bf685498f666",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/padding.mjs",
+          "bytes": 1417,
+          "sha256": "d0b1863b8f921467137ad624a9e80848478ac972e9f65a364026fd527973b5fb",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/parse_css_color.mjs",
+          "bytes": 13169,
+          "sha256": "f734c38fa8b38991739687b33ff4ebfed45fca9d3f3c3f24b95c1ff274b705c2",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/projection_definition.mjs",
+          "bytes": 1141,
+          "sha256": "556c47e0d638dae6bf1adf1e346d6e15cbd66f40883781af65f85b50555c531c",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/resolved_image.mjs",
+          "bytes": 407,
+          "sha256": "21f4eff5806b5edebe0e2eb41ab8e7cc7c41744b724bbff832aeabff30c1992d",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/types/variable_anchor_offset_collection.mjs",
+          "bytes": 2254,
+          "sha256": "b851aa181de9b6641f26875e9fe82b7ea68ed8dd2a73cc0c4367c3bc39394a5e",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/values.mjs",
+          "bytes": 3879,
+          "sha256": "74431b7cc9be4a89eb4571ddeadb6a6085d169a0b99725a12846eeb16cf5ffb1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/expression/visibility.mjs",
+          "bytes": 2001,
+          "sha256": "cfd290bbf63d10d450184bd93f6789df9229bb54825c1975e63468623c5913b1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/feature_filter/convert.mjs",
+          "bytes": 3584,
+          "sha256": "700b628d7c39b4f89f1f9b25d391432079fdfb5e04a11e46ba381920ff8bf5ee",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/feature_filter/index.mjs",
+          "bytes": 8288,
+          "sha256": "a400e4b083d7a98dcc20b04c2a1fc88c1d769520259ac8449bec7923cb53e587",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/format.mjs",
+          "bytes": 1795,
+          "sha256": "e59007890b8fa145a40b92d24c88658049c19004fa7a4f6a673da65481b13a4e",
+          "import_markers": 2,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/function/convert.mjs",
+          "bytes": 6923,
+          "sha256": "bf769016e3564c61f4ca224b20abd4928b943b11a5b75ff44f4303b1a85c2349",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/function/index.mjs",
+          "bytes": 9517,
+          "sha256": "25a4d4712387c94b397565e372e27f5944df3ff1c5ff4585efe937af4365c8a1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-format.cjs",
+          "bytes": 65675,
+          "sha256": "f92ae5a93d40215b76798d80fe0b185cd652cb22a7296397977aad896fa04728",
+          "import_markers": 3,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-format.mjs",
+          "bytes": 65654,
+          "sha256": "605d22361349a24491786bcb1192050ea864236ef7e57cd6be22b1c066b93937",
+          "import_markers": 2,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-migrate.cjs",
+          "bytes": 211048,
+          "sha256": "a74897fefc3ce91a79704ab6c26d2a609db619dcd6ac56315dad28e302d754fc",
+          "import_markers": 5,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-migrate.mjs",
+          "bytes": 211027,
+          "sha256": "9eb90e490cd1c23ceec3217e09fa428f55d09b4e32cb31c95eca4784053cb50d",
+          "import_markers": 4,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-validate.cjs",
+          "bytes": 294966,
+          "sha256": "65e7a252aca5b6ec29b1026edf5cabbec85c168c92b32cf86e9cce52cdb3f805",
+          "import_markers": 5,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/gl-style-validate.mjs",
+          "bytes": 295097,
+          "sha256": "1262138f9d1febfc14bdf645554a75846428fe1be1b0fceb203e23790c59bb31",
+          "import_markers": 2,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/group_by_layout.mjs",
+          "bytes": 1773,
+          "sha256": "8aba68059027b96c42e6ed6c95da0d4caf14a36928890522c408279d54d1ca4a",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/index.cjs",
+          "bytes": 335753,
+          "sha256": "d5c2301fb4f13c5a9df9eebe4d8e9348c2c101f67f2ce122f2ab1555f4999014",
+          "import_markers": 5,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/index.mjs",
+          "bytes": 3909,
+          "sha256": "0615c047de1ed23e1f150e12e3d36efbb997e34971b1ed2154fdff215f3eab3f",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/migrate.mjs",
+          "bytes": 1109,
+          "sha256": "8b89cbc5df72d890062d2682eadb70dccf4ad4d790134c8301ea0be0241c68f2",
+          "import_markers": 2,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/migrate/expressions.mjs",
+          "bytes": 1208,
+          "sha256": "3861e5af6746a6ccc52e64a2a75fb6f75029ab99bbeddb3e4b833e3b68205dd7",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/migrate/migrate_colors.mjs",
+          "bytes": 1576,
+          "sha256": "bd2af98a09155e5577b4d7fc562b9ede42f0dbc9f32377bbaf68f9703c35a1bd",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/migrate/v8.mjs",
+          "bytes": 3218,
+          "sha256": "dcaf95c02066ed6e4c832ae1fc0d65143baf835813e2b2567a3f8b272ae10843",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs",
+          "bytes": 937,
+          "sha256": "4283cd555af5d3e0a0f92a291d6ff4b5ff6f1c36ce65f5f13a955ff77e3a1969",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+          "bytes": 1974,
+          "sha256": "f72ad3be26ba449380098af5f8d4fc1a8cf032d6b0a601c5127be79bdb6f6fb3",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/node_modules/quickselect/index.mjs",
+          "bytes": 1848,
+          "sha256": "03f57be880893dc9088e3a4a3b62b9d6b57728e085f41328872edd1e4f12aaf8",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/node_modules/tinyqueue/index.mjs",
+          "bytes": 1381,
+          "sha256": "4e76959695edfcf5bd68011f6eb9f3472d7bbf3d354d1b2feb0e7f543edca4a0",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/reference/latest.mjs",
+          "bytes": 149,
+          "sha256": "a9dcadf213e30f1b24824f0c82e63fd619ea43fa7d586f169949c74f56825363",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/reference/v8.json.mjs",
+          "bytes": 53928,
+          "sha256": "4bb3ed220c1081812dd4095775c25c95829b63ff2773eef29a625047cd05fd56",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/util/cheap_ruler.mjs",
+          "bytes": 2409,
+          "sha256": "dbaf15f876250fd05dda05c5fdc8f8d8b884b1f05d03db58ed7e52873fdfe2f6",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/util/classify_rings.mjs",
+          "bytes": 1697,
+          "sha256": "65701d25e246be3302299736e5c32232872b0b25ddf56290f2ab94ac73b8471e",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/util/deep_equal.mjs",
+          "bytes": 639,
+          "sha256": "d5300b66d2fd586d21019fc6b85a9bc7051a3bd179aff0f8f0589ad581390cd4",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/util/geojson.mjs",
+          "bytes": 2211,
+          "sha256": "63708ee37f8fb9c0f716eca25471aeb30ef5d87c5820cde85cb39af65081aac4",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        }
+      ],
+      "dist_worker_total": 125,
+      "bundled_binary_flags": [
+        {
+          "path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs",
+          "sha256": "4283cd555af5d3e0a0f92a291d6ff4b5ff6f1c36ce65f5f13a955ff77e3a1969",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs.map",
+          "sha256": "030c41a4280a0b2f9b860e50834f2d418a62f636f923954cf67b3dde0c65b419",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+          "sha256": "f72ad3be26ba449380098af5f8d4fc1a8cf032d6b0a601c5127be79bdb6f6fb3",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs.map",
+          "sha256": "7bcf51c5fd4bad7d41cd83f9d4aaceb6a2c0186b6b74d0691ed91314ae4a4453",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/quickselect/index.mjs",
+          "sha256": "03f57be880893dc9088e3a4a3b62b9d6b57728e085f41328872edd1e4f12aaf8",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/quickselect/index.mjs.map",
+          "sha256": "0b54eae321008bed6124e36b0a28873f0edbbaf7e1fed9067c009ff198600ffc",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/tinyqueue/index.mjs",
+          "sha256": "4e76959695edfcf5bd68011f6eb9f3472d7bbf3d354d1b2feb0e7f543edca4a0",
+          "reason": "bundled_or_binary_review"
+        },
+        {
+          "path": "package/dist/node_modules/tinyqueue/index.mjs.map",
+          "sha256": "a7ec3799f3352b935ef6cff03d90367c2572f98e61c874d3e35d847608aaffa0",
+          "reason": "bundled_or_binary_review"
+        }
+      ],
+      "bundled_binary_total": 8,
+      "lifecycle_scripts": [
+        "prepare"
+      ],
+      "review": "HOLD_RIGHTS_OR_BUNDLING"
+    }
+  ],
+  "compressed_bytes": 1498715,
+  "expanded_bytes": 8447488,
+  "entry_count": 479,
+  "npm_invocations": 0,
+  "package_execution": 0,
+  "map_tile_requests": 0,
+  "temporary_disk_bytes": 0,
+  "header_status": "HEADER_REVIEW_REQUIRED",
+  "package_status": "NOT_RUN",
+  "selftests": [
+    "valid_tar",
+    "hash",
+    "compressed_cap",
+    "expanded_cap",
+    "path",
+    "duplicate",
+    "link",
+    "manifest",
+    "valid_range",
+    "full_response",
+    "wrong_total",
+    "weak_etag",
+    "truncated",
+    "magic",
+    "valid_header",
+    "bad_offset"
+  ],
+  "header": {
+    "root_offset": 127,
+    "root_length": 15560,
+    "metadata_offset": 139595245648,
+    "metadata_length": 1179,
+    "leaf_offset": 139595246827,
+    "leaf_length": 354270633,
+    "tile_offset": 16384,
+    "tile_length": 139595229264,
+    "addressed_tiles": 1431655765,
+    "tile_entries": 179002842,
+    "tile_contents": 137059214,
+    "clustered": true,
+    "internal_compression": 2,
+    "tile_compression": 2,
+    "tile_type": 1,
+    "minzoom": 0,
+    "maxzoom": 15,
+    "bounds_e7": [
+      -1800000000,
+      -850511287,
+      1800000000,
+      850511287
+    ],
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "5c7e17d6e6f0963610ae1b1832a5bcf1f3836bfa7b0484f158d331ff155e4389",
+    "etag": "\"342cee8857db18aecce3d8b0f3da972c-522\""
+  },
+  "header_reused_run_id": 46517223992,
+  "reused_package": {
+    "name": "@protomaps/basemaps",
+    "version": "5.7.2",
+    "sha512": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+    "compressed": 59103,
+    "expanded": 455680,
+    "entries": 16,
+    "inventory_sha256": "5747e20b26f1b3d3d76dc2a51b269710a8cca1773f55c0dc74210464ca8ed8f8",
+    "manifest_sha256": "00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d",
+    "license": "BSD-3-Clause",
+    "notices": [],
+    "entrypoints": {
+      "main": "dist/cjs/index.cjs",
+      "module": "dist/esm/index.js",
+      "exports": {
+        "./package.json": "./package.json",
+        ".": {
+          "import": {
+            "types": "./dist/esm/index.d.ts",
+            "default": "./dist/esm/index.js"
+          },
+          "require": {
+            "types": "./dist/cjs/index.d.cts",
+            "default": "./dist/cjs/index.cjs"
+          }
+        }
+      },
+      "types": "dist/esm/index.d.ts",
+      "bin": {
+        "generate_style": "./src/cli.ts"
+      }
+    },
+    "direct_entrypoints": [
+      {
+        "field": "main",
+        "path": "package/dist/cjs/index.cjs",
+        "present": true
+      },
+      {
+        "field": "module",
+        "path": "package/dist/esm/index.js",
+        "present": true
+      },
+      {
+        "field": "types",
+        "path": "package/dist/esm/index.d.ts",
+        "present": true
+      }
+    ],
+    "dist_worker_inventory": [
+      {
+        "path": "package/dist/basemaps.js",
+        "bytes": 38680,
+        "sha256": "551864f01da1bfe3005e99987197f22f56d0c35f9a10fa1727a889e2434af16d",
+        "import_markers": 0,
+        "source_map_marker": true,
+        "licence_marker": false
+      },
+      {
+        "path": "package/dist/cjs/index.cjs",
+        "bytes": 38438,
+        "sha256": "21bc02e59536a61e78f0cbb92a845e1c5d3ef18dc1e20be2b2ac2351b17e7780",
+        "import_markers": 0,
+        "source_map_marker": true,
+        "licence_marker": false
+      },
+      {
+        "path": "package/dist/esm/index.js",
+        "bytes": 38226,
+        "sha256": "9d6ee63bee82fd4af79bedaaab538f904341b35fbc1f6254b86166aa4ee24cf1",
+        "import_markers": 0,
+        "source_map_marker": true,
+        "licence_marker": false
+      }
+    ],
+    "dist_worker_total": 3,
+    "bundled_binary_flags": [],
+    "bundled_binary_total": 0,
+    "lifecycle_scripts": [],
+    "review": "HOLD_RIGHTS_OR_BUNDLING"
+  },
+  "external_notice_review": {
+    "source_commit": "42ffaaa4a85a41bfcb23e43cc0f5b492a5eca123",
+    "manifest_blob": "c282bda6b0147bb450cebb17264e724fd1ab00de",
+    "manifest_sha256": "00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d",
+    "license_blob": "8441b0881b14c8c2f0184f50ca8ec2f138d9438e",
+    "data_license_blob": "f25cd4db590792c46ac21c38049d9faa5d465e60",
+    "example_blob": "71490e55546e0979ee003a2d61c2b784c7c8aaee",
+    "disposition": "STATIC_INSPECTION_ONLY_PUBLISHER_NOTICE_IDENTIFIED_NO_REDISTRIBUTION_CLEARANCE"
+  },
+  "prior_compressed_bytes": 6715302,
+  "prior_expanded_bytes": 31854592,
+  "prior_entry_count": 815,
+  "reused_packages": [
+    {
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "sha512": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+      "compressed": 59103,
+      "expanded": 455680,
+      "entries": 16,
+      "inventory_sha256": "5747e20b26f1b3d3d76dc2a51b269710a8cca1773f55c0dc74210464ca8ed8f8",
+      "manifest_sha256": "00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d",
+      "license": "BSD-3-Clause",
+      "notices": [],
+      "entrypoints": {
+        "main": "dist/cjs/index.cjs",
+        "module": "dist/esm/index.js",
+        "exports": {
+          "./package.json": "./package.json",
+          ".": {
+            "import": {
+              "types": "./dist/esm/index.d.ts",
+              "default": "./dist/esm/index.js"
+            },
+            "require": {
+              "types": "./dist/cjs/index.d.cts",
+              "default": "./dist/cjs/index.cjs"
+            }
+          }
+        },
+        "types": "dist/esm/index.d.ts",
+        "bin": {
+          "generate_style": "./src/cli.ts"
+        }
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/dist/cjs/index.cjs",
+          "present": true
+        },
+        {
+          "field": "module",
+          "path": "package/dist/esm/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/dist/esm/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/basemaps.js",
+          "bytes": 38680,
+          "sha256": "551864f01da1bfe3005e99987197f22f56d0c35f9a10fa1727a889e2434af16d",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/cjs/index.cjs",
+          "bytes": 38438,
+          "sha256": "21bc02e59536a61e78f0cbb92a845e1c5d3ef18dc1e20be2b2ac2351b17e7780",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/esm/index.js",
+          "bytes": 38226,
+          "sha256": "9d6ee63bee82fd4af79bedaaab538f904341b35fbc1f6254b86166aa4ee24cf1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        }
+      ],
+      "dist_worker_total": 3,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "HOLD_RIGHTS_OR_BUNDLING"
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "sha512": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "compressed": 6560075,
+      "expanded": 31007232,
+      "entries": 787,
+      "inventory_sha256": "62bbac8336b1d36e5ea316cdfde4df03ca608d85b9d6717147e9f65fd0f0a6f1",
+      "manifest_sha256": "53371e081e0fae6eb4b0ca40e54cd2df1ec0bb3351b7aa5cf01eb83045d1b0df",
+      "license": "BSD-3-Clause",
+      "notices": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 5984,
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+          "markers": [
+            "MIT",
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoints": {
+        "module": "dist/maplibre-gl.mjs",
+        "exports": {
+          ".": {
+            "types": "./dist/maplibre-gl.d.ts",
+            "import": "./dist/maplibre-gl.mjs"
+          },
+          "./dist/*": "./dist/*",
+          "./package.json": "./package.json"
+        },
+        "types": "dist/maplibre-gl.d.ts",
+        "style": "dist/maplibre-gl.css"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "module",
+          "path": "package/dist/maplibre-gl.mjs",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/dist/maplibre-gl.d.ts",
+          "present": true
+        },
+        {
+          "field": "style",
+          "path": "package/dist/maplibre-gl.css",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/maplibre-gl-dev.mjs",
+          "bytes": 2570832,
+          "sha256": "257d2753e898a18a1d7943a2fa73f80acc542f49731aec7e48c39ad4f4fb8e27",
+          "import_markers": 1,
+          "source_map_marker": true,
+          "licence_marker": true
+        },
+        {
+          "path": "package/dist/maplibre-gl-shared-dev.mjs",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "import_markers": 0,
+          "source_map_marker": false,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/maplibre-gl-shared.mjs",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "import_markers": 0,
+          "source_map_marker": false,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/maplibre-gl-worker-dev.mjs",
+          "bytes": 1314704,
+          "sha256": "8c032d940d1882dbc06bf821a4b2aaff1d3cf74efec8e28c4eef1d4b7d88345f",
+          "import_markers": 5,
+          "source_map_marker": true,
+          "licence_marker": true
+        },
+        {
+          "path": "package/dist/maplibre-gl-worker.mjs",
+          "bytes": 556631,
+          "sha256": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598",
+          "import_markers": 2,
+          "source_map_marker": true,
+          "licence_marker": true
+        },
+        {
+          "path": "package/dist/maplibre-gl.css",
+          "bytes": 71596,
+          "sha256": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20",
+          "import_markers": 0,
+          "source_map_marker": false,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/maplibre-gl.mjs",
+          "bytes": 1120720,
+          "sha256": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": true
+        }
+      ],
+      "dist_worker_total": 7,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [
+        "prepare"
+      ],
+      "review": "STATIC_REVIEW_REQUIRED"
+    },
+    {
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "sha512": "sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==",
+      "compressed": 96124,
+      "expanded": 391680,
+      "entries": 12,
+      "inventory_sha256": "054ba2d8b29921d9a8903f43fc6bd5b002924e4fd54831d12e043f7cc1f2c764",
+      "manifest_sha256": "5c1f63156b0f76dcda943273176ebbd77ebef73b138602c53ddba22e06c708e4",
+      "license": "BSD-3-Clause",
+      "notices": [],
+      "entrypoints": {
+        "main": "dist/cjs/index.cjs",
+        "module": "dist/esm/index.js",
+        "exports": {
+          "./package.json": "./package.json",
+          ".": {
+            "import": {
+              "types": "./dist/esm/index.d.ts",
+              "default": "./dist/esm/index.js"
+            },
+            "require": {
+              "types": "./dist/cjs/index.d.cts",
+              "default": "./dist/cjs/index.cjs"
+            }
+          }
+        },
+        "types": "dist/esm/index.d.ts"
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/dist/cjs/index.cjs",
+          "present": true
+        },
+        {
+          "field": "module",
+          "path": "package/dist/esm/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/dist/esm/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/cjs/index.cjs",
+          "bytes": 15109,
+          "sha256": "1a0f4176fcedc62e7466c38db0a41dd06b0e929290e07e4774daf2ad7457d1a8",
+          "import_markers": 1,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/esm/index.js",
+          "bytes": 14882,
+          "sha256": "751d3f5250d565db7f9ee6bf5ba58ba471cac586cce88f0e3a3834da407f402b",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/pmtiles.js",
+          "bytes": 20229,
+          "sha256": "caf981bc46f6327ee7e65d5dc964d89d38a69f60edca2bd4c5c890c21b554c6c",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        }
+      ],
+      "dist_worker_total": 3,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "HOLD_RIGHTS_OR_BUNDLING"
+    }
+  ],
+  "reused_c2_run_id": 46519688556,
+  "pmtiles_external_notice_review": {
+    "source_commit": "aec8fa1341222fdddb3318e9ffa8e18e19b312f7",
+    "manifest_blob": "1b6519d9ef11ead211f7988354e2052ba2fcc208",
+    "manifest_sha256": "5c1f63156b0f76dcda943273176ebbd77ebef73b138602c53ddba22e06c708e4",
+    "license_blob": "ec3d69a55220793cb4b2074ebe202df25f9cb417",
+    "disposition": "STATIC_INSPECTION_ONLY_PUBLISHER_NOTICE_IDENTIFIED_NO_REDISTRIBUTION_CLEARANCE"
+  },
+  "current_package": "@maplibre/maplibre-gl-style-spec@26.11.0",
+  "error": "STATIC_RIGHTS_OR_BUNDLING",
+  "elapsed_seconds": 2.029289,
+  "cleanup": true,
+  "job_id": 142208177254,
+  "source_sha": "fd78dfb748d79dc1e26ab9802b528fa69983515a",
+  "source_tree": "27ad597ca50d4b68eb51cc3737404439a220c1a4",
+  "disarm_sha": "f7023ffe42aa369390c6fed687fbd229a821b93b",
+  "run_conclusion": "failure",
+  "review": "16/16 synthetic tests, 219 source pins, header and prior three packages reused, six additional exact archives inspected; five static without flags, style-spec contains licence and eight JS/source-map files under dist/node_modules (four named dependencies), no native extension flagged. Generic STATIC_RIGHTS_OR_BUNDLING stop. Total nine verified archive integrity/manifest inspections; six without flags, two external notice evidence only, one bundle/notice review. No release clearance. Remaining nineteen not acquired."
+}
