@@ -198,3 +198,8 @@ Do not record unapproved proposals as commitments. For subsequent decisions incl
 ## D-146 | P0.11 A0 metadata-only CI (APPROVED)
 
 30 November 2026. Owner: “I approve D-146 A0 metadata-only CI execution within the documented limits, R0 and existing security safeguards. Proceed.” Exact proposal at b88c38c766b948b66147c7eb0815fc9a83623784: [P0.11 metadata readiness](engineering/m0/P0_11_METADATA_READINESS_PROPOSAL.md). A0 only; one standard public Windows x64 job, 10-minute job/8-minute step, stdlib Python, maximum 8 metadata GET, 2MiB per response/8MiB total, 20s/request, no unverified endpoint or archive/binary/asset request, npm install/restore/build, secrets, production, M1, spending or later A1–A3 authority. D-143 material corrections within scope. No P0.11 points from metadata. Preserve P0.10 and P0.12 native holds.
+
+
+## D-147 | P0.11 A1 dependency and advisory metadata (APPROVED)
+
+30 November 2026. Owner: “I approve D-147 A1 dependency graph and advisory metadata execution within the documented limits, R0 and existing security safeguards. Proceed.” Exact proposal at fbcf6711200df094ccd8a2c1f3c492985091eea8: [A1 readiness](engineering/m0/P0_11_A1_DEPENDENCY_READINESS_PROPOSAL.md). A1 only, 64 names/96 versioned nodes/100 metadata GET and at most one verified advisory metadata POST, 2MiB response/32MiB aggregate/20s request/400s controller, standard public Windows x64 10min job/8min step logs-only. No package bytes, installation, execution of package code, npm lock generation, map data, A2/A3, production, M1 or paid use. D-143 material corrections within scope; no P0.11 points. Native holds unchanged.
