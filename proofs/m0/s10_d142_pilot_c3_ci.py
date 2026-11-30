@@ -2371,7 +2371,7 @@ def browser_native_preflight(root,env):
     need(chrome.is_file(),"PREINSTALLED_BROWSER");no_link(chrome)
     native["LAP_CHROME"]=str(chrome)
     version=native_shell(native,"$ErrorActionPreference='Stop'; (Get-Item -LiteralPath $env:LAP_CHROME).VersionInfo.ProductVersion",20)
-    need(re.fullmatch(r"[0-9]+(?:\\.[0-9]+){3}",version) is not None,"INSTALLED_CHROME_VERSION")
+    need(re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}",version) is not None,"INSTALLED_CHROME_VERSION")
     row=profile_count(native)
     R["browser_native_preflight"]={"installed_browser_version":version,"profile_query":row}
     need(row=={"matching":0,"unknown":0},"PROFILE_PREFLIGHT_HOLD")
