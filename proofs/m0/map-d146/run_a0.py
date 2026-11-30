@@ -1,5 +1,5 @@
 """D-146 A0: only exact public metadata, no archive or binary requests."""
-import os, sys, json, hashlib, base64, re, time, ssl, http.client, urllib.parse, html.parser
+import os, sys, json, hashlib, base64, re, time, ssl, http.client, urllib.parse, html.parser, subprocess
 OP="LAP-P011-D146-A0-20261130"
 BRANCH="qa/p0-11-map-metadata-d146-a0-20261130"
 LIMIT=2*1024*1024
@@ -14,7 +14,7 @@ class Hold(Exception): pass
 def need(b,c):
     if not b: raise Hold(c)
 def digest(b): return hashlib.sha256(b).hexdigest()
-def fetch(url):
+def fetch_owned(url):
     need(url in URLS and len(R["requests"])<8,"REQUEST_SCOPE")
     u=urllib.parse.urlsplit(url)
     need(u.scheme=="https" and not u.username and not u.password and not u.query and not u.fragment and u.port is None,"URL_SCOPE")
@@ -49,6 +49,27 @@ def fetch(url):
     finally:
         conn.close()
         row["elapsed_seconds"]=round(20-(deadline-time.monotonic()),6)
+def fetch(url):
+    need(url in URLS and len(R["requests"])<8,"REQUEST_SCOPE")
+    t=time.monotonic()
+    row={"url":url,"method":"GET","bytes":0};R["requests"].append(row)
+    # Separate owned child makes the absolute request timeout enforceable even during DNS/TLS/header reads.
+    try:
+        child=subprocess.run([sys.executable,"-B",__file__,"--owned-fetch",url,str(TOTAL-R["decoded_bytes"])],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=20,check=False)
+    except subprocess.TimeoutExpired:
+        row["timeout"]=True;row["elapsed_seconds"]=round(time.monotonic()-t,6)
+        # Unknown partial bytes: stop all later requests, conservatively charge remaining allowance.
+        R["decoded_bytes_upper_bound"]=TOTAL
+        raise Hold("REQUEST_DEADLINE")
+    need(len(child.stdout)<=3*1024*1024,"CHILD_OUTPUT_CAP")
+    result=json.loads(child.stdout)
+    observed=result["row"];row.update(observed);row["elapsed_seconds"]=round(time.monotonic()-t,6)
+    R["decoded_bytes"]+=row.get("bytes",0)
+    need(R["decoded_bytes"]<=TOTAL,"TOTAL_BYTE_CAP")
+    need(child.returncode==0 and result.get("ok"),result.get("error","OWNED_FETCH"))
+    data=base64.b64decode(result["data"],validate=True)
+    need(len(data)==row["bytes"] and digest(data)==row["sha256"],"CHILD_BODY_HASH")
+    return data,result["kind"]
 def package(name,version):
     url="https://registry.npmjs.org/"+urllib.parse.quote(name,safe="@")+"/"+version
     body,_=fetch(url);p=json.loads(body)
@@ -100,6 +121,18 @@ def main():
     except (Hold, OSError, ValueError, http.client.HTTPException) as e:
         R["publisher_listing"]={"status":"HELD","error":str(e) if isinstance(e,Hold) else type(e).__name__}
     R["status"]="A0_REVIEW_REQUIRED"
+if __name__=="__main__" and len(sys.argv)==4 and sys.argv[1]=="--owned-fetch":
+    result={"ok":False}
+    try:
+        budget=int(sys.argv[3]);need(0<=budget<=TOTAL,"CHILD_BUDGET")
+        R["decoded_bytes"]=TOTAL-budget
+        data,kind=fetch_owned(sys.argv[2])
+        result.update(ok=True,data=base64.b64encode(data).decode("ascii"),kind=kind)
+    except Hold as e:result["error"]=str(e)
+    except Exception as e:result["error"]="FETCH_"+type(e).__name__
+    result["row"]=R["requests"][0] if R["requests"] else {"bytes":0}
+    print(json.dumps(result,separators=(",",":")),flush=True)
+    sys.exit(0 if result["ok"] else 1)
 if __name__=="__main__":
     try:main()
     except Hold as e:R["error"]=str(e)
