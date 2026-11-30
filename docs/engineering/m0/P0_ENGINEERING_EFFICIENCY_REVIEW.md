@@ -435,3 +435,8 @@ D-147 A1 activation published and verified c450bfa64d2e796fc4463bb9937668c9be990
 
 
 D-147 A1 C2 activation published and verified 4f5c53a80e2cf03d7876b10173c63d67454ca5d3, public repository and zero queued/in-progress/matching runs preflight. Observed [run 46513271243](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46513271243) attempt1, status in_progress. ISSUED, terminal evidence pending. P0 55%.
+
+
+## 67. D-147 A1 C2 reconciled; status review requested
+
+[Actual C2 receipt](P0_D147_A1_C2_ADVISORY_RECEIPT.json), run46513271243 job142181980030 attempt1 success, 212 pins, 18 range tests, frozen graph 28 nodes/36 edges, same digest and payload, zero GET replay, one POST HTTP200 blank content-type, 2-byte chunked strict JSON empty object; no returned matches, not blanket security clearance. 0.928811s controller, no archive/npm/artifacts. Disarmed 6005c218dcf7ecc879026ea202de8bd1a05e0e7c. Candidate graph metadata proof complete, no npm lock or archive integrity, no regional data identity, native holds retained. P0 55%. Owner requests status before further work; no new execution or approval inferred.
