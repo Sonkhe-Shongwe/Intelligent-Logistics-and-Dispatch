@@ -1,0 +1,185 @@
+{
+  "operation_id": "LAP-P011-D148-A2A-20261130",
+  "activation_sha": "03af8df5de56ebb496e5a1ee7a6929a604beac86",
+  "run_id": "46517223992",
+  "run_attempt": "1",
+  "status": "HELD",
+  "requests": [
+    {
+      "kind": "header",
+      "url": "https://build.protomaps.com/20261130.pmtiles",
+      "method": "GET",
+      "bytes": 127,
+      "elapsed_seconds": 0.737541,
+      "status": 206,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "127",
+      "etag": "\"342cee8857db18aecce3d8b0f3da972c-522\"",
+      "content_range": "bytes 0-126/139949517460",
+      "sha256": "5c7e17d6e6f0963610ae1b1832a5bcf1f3836bfa7b0484f158d331ff155e4389"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+      "method": "GET",
+      "bytes": 59103,
+      "elapsed_seconds": 0.237227,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "59103",
+      "sha256": "2d5d41b29cdd2364f7092ad439bd9d170b4f38cbec8858cefbe84d0f98125ce6"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "sha512": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+      "compressed": 59103,
+      "expanded": 455680,
+      "entries": 16,
+      "inventory_sha256": "5747e20b26f1b3d3d76dc2a51b269710a8cca1773f55c0dc74210464ca8ed8f8",
+      "manifest_sha256": "00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d",
+      "license": "BSD-3-Clause",
+      "notices": [],
+      "entrypoints": {
+        "main": "dist/cjs/index.cjs",
+        "module": "dist/esm/index.js",
+        "exports": {
+          "./package.json": "./package.json",
+          ".": {
+            "import": {
+              "types": "./dist/esm/index.d.ts",
+              "default": "./dist/esm/index.js"
+            },
+            "require": {
+              "types": "./dist/cjs/index.d.cts",
+              "default": "./dist/cjs/index.cjs"
+            }
+          }
+        },
+        "types": "dist/esm/index.d.ts",
+        "bin": {
+          "generate_style": "./src/cli.ts"
+        }
+      },
+      "direct_entrypoints": [
+        {
+          "field": "main",
+          "path": "package/dist/cjs/index.cjs",
+          "present": true
+        },
+        {
+          "field": "module",
+          "path": "package/dist/esm/index.js",
+          "present": true
+        },
+        {
+          "field": "types",
+          "path": "package/dist/esm/index.d.ts",
+          "present": true
+        }
+      ],
+      "dist_worker_inventory": [
+        {
+          "path": "package/dist/basemaps.js",
+          "bytes": 38680,
+          "sha256": "551864f01da1bfe3005e99987197f22f56d0c35f9a10fa1727a889e2434af16d",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/cjs/index.cjs",
+          "bytes": 38438,
+          "sha256": "21bc02e59536a61e78f0cbb92a845e1c5d3ef18dc1e20be2b2ac2351b17e7780",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        },
+        {
+          "path": "package/dist/esm/index.js",
+          "bytes": 38226,
+          "sha256": "9d6ee63bee82fd4af79bedaaab538f904341b35fbc1f6254b86166aa4ee24cf1",
+          "import_markers": 0,
+          "source_map_marker": true,
+          "licence_marker": false
+        }
+      ],
+      "dist_worker_total": 3,
+      "bundled_binary_flags": [],
+      "bundled_binary_total": 0,
+      "lifecycle_scripts": [],
+      "review": "HOLD_RIGHTS_OR_BUNDLING"
+    }
+  ],
+  "compressed_bytes": 59103,
+  "expanded_bytes": 455680,
+  "entry_count": 16,
+  "npm_invocations": 0,
+  "package_execution": 0,
+  "map_tile_requests": 0,
+  "temporary_disk_bytes": 0,
+  "header_status": "HEADER_REVIEW_REQUIRED",
+  "package_status": "NOT_RUN",
+  "selftests": [
+    "valid_tar",
+    "hash",
+    "compressed_cap",
+    "expanded_cap",
+    "path",
+    "duplicate",
+    "link",
+    "manifest",
+    "valid_range",
+    "full_response",
+    "wrong_total",
+    "weak_etag",
+    "truncated",
+    "magic",
+    "valid_header",
+    "bad_offset"
+  ],
+  "header": {
+    "root_offset": 127,
+    "root_length": 15560,
+    "metadata_offset": 139595245648,
+    "metadata_length": 1179,
+    "leaf_offset": 139595246827,
+    "leaf_length": 354270633,
+    "tile_offset": 16384,
+    "tile_length": 139595229264,
+    "addressed_tiles": 1431655765,
+    "tile_entries": 179002842,
+    "tile_contents": 137059214,
+    "clustered": true,
+    "internal_compression": 2,
+    "tile_compression": 2,
+    "tile_type": 1,
+    "minzoom": 0,
+    "maxzoom": 15,
+    "bounds_e7": [
+      -1800000000,
+      -850511287,
+      1800000000,
+      850511287
+    ],
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "5c7e17d6e6f0963610ae1b1832a5bcf1f3836bfa7b0484f158d331ff155e4389",
+    "etag": "\"342cee8857db18aecce3d8b0f3da972c-522\""
+  },
+  "current_package": "@protomaps/basemaps@5.7.2",
+  "error": "STATIC_RIGHTS_OR_BUNDLING",
+  "elapsed_seconds": 1.005487,
+  "cleanup": true,
+  "job_id": 142195997554,
+  "source_sha": "131013670c0ba45d2cce701f3370eb3347b7fee8",
+  "source_tree": "68a3af303409e4555e57425fd6b48174d9314ba5",
+  "disarm_sha": "2cc38b5373e81e9110bb69cc5f310b68a10b211c",
+  "run_conclusion": "failure",
+  "review": "16/16 selftests; exact 127-byte header 206 strong ETag and source size PASS; first archive SHA512/manifest/static inventory PASS; no recognised licence notice file, zero binary flags, rights HOLD. No other package acquired. Official publisher source manifest SHA256 identical to inspected archive manifest, source LICENSE.md and LICENSE_DATA.md pinned, permits continued static inspection only, not redistribution clearance. No replay."
+}
