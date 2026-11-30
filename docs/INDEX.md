@@ -102,7 +102,8 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B restore administrator guard failure receipt](engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) (no provider restore attempted; historical recovery; current exception in restore-only plan).
 
 ## Migration and continuity
-- [Migration handoff, 29 November 2026](continuation/MIGRATION_HANDOFF_2026-11-29.md) (D-125 issued, exact recovery path, latest dated snapshot; live state owns subsequent changes).
+- [30 November migration handoff](continuation/MIGRATION_HANDOFF_2026-11-30.md), [document audit](engineering/m0/DOCUMENTATION_AUDIT_2026-11-30.md): latest dated snapshot; live state governs.
+- [Migration handoff, 29 November 2026](continuation/MIGRATION_HANDOFF_2026-11-29.md) (D-125 issued, exact recovery path, historical snapshot; D-125 consumed, do not replay).
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (historical; do not repeat its pending acquisition instruction).
 - [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).
 
@@ -138,7 +139,7 @@ Further research results, specifications, architecture decisions, design and val
 
 ## Current P0-B closure and P0-C evidence
 
-- [PostgreSQL terminal runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json) and [incremental stages](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json); [provider comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md), D-109 conditional primary PostgreSQL 18 / patched SQLite fallback.
+- [PostgreSQL terminal runtime receipt](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json) and [incremental stages](engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json); [provider comparison](engineering/m0/P0_B_PROVIDER_COMPARISON.md), Historical D-109 direction superseded by D-115 conditional SQLite.
 - [Identity first proof receipt](engineering/m0/P0_B_IDENTITY_FIRST_RECEIPT.json), [stages](engineering/m0/P0_B_IDENTITY_FIRST_STAGES.json); [Identity TLS terminal receipt](engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json), [stages](engineering/m0/P0_B_IDENTITY_TLS_STAGES.json), [proof reconciliation](engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md). P0-B owner accepted under D-110.
 - [P0-C proof plan](engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md) (original acceptance and order retained).
 - [Routing candidate review](engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md), [Windows static review](engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md), [receipt](engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json), [events](engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json).
@@ -169,3 +170,7 @@ Further research results, specifications, architecture decisions, design and val
 - [D-123 P0.13 remaining-scope source/design review](engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md) (actual D-122 evidence accepted, full-pace and sustained DB-only source, transport/UI held, separate exact execution proposal).
 
 - [D-124 actual full-pace receipt](engineering/m0/P0_C_SIMULATION_D124_FULL_PACE_RECEIPT.json) ([review and next proposal](engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md#8-d-124-terminal-reconciliation-and-next-exact-load-1-proposal), 1/10/60x complete T1, disarmed, zero points).
+
+## D-141/D-142 evidence
+
+- [Engineering review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md), [S09 actual transport](engineering/m0/P0_D141_SPLIT_TRANSPORT_RECEIPT.json), [browser failure-chain review](engineering/m0/P0_D142_BROWSER_FAILURE_ROOT_CAUSE_REVIEW.md), [C4 short pilot](engineering/m0/P0_D142_S10_PILOT_C4_RECEIPT.json), [sustained 1x PASS](engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json). 10x/60x pending; live state owns routing.
