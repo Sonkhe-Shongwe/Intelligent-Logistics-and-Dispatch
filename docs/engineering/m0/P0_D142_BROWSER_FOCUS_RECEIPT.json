@@ -1,0 +1,78 @@
+{
+  "operation_id": "LAP-P013-BROWSER-FOCUS-D142-20261130",
+  "run_id": "46451469050",
+  "run_attempt": "1",
+  "activation_sha": "8ac99f209b61e8ce97a8feb04ef23ab2e33c9926",
+  "status": "HELD",
+  "lanes": [
+    {
+      "mode": "native_port",
+      "status": "HELD",
+      "readiness_samples": [],
+      "ordinary_click_issued": false
+    }
+  ],
+  "external_requests_issued": 0,
+  "application_build": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "trace": [
+    {
+      "phase": "desktop_preflight",
+      "elapsed_seconds": 0.209705,
+      "status": "PASS",
+      "duration_seconds": 0.004977
+    },
+    {
+      "phase": "preflight_paths",
+      "elapsed_seconds": 0.216203
+    },
+    {
+      "phase": "native_browser_file_version",
+      "elapsed_seconds": 0.218127,
+      "status": "PASS",
+      "duration_seconds": 0.040726
+    },
+    {
+      "phase": "driver_version",
+      "elapsed_seconds": 0.258866,
+      "status": "PASS",
+      "duration_seconds": 0.455932
+    },
+    {
+      "phase": "browser_sha256",
+      "elapsed_seconds": 0.714923,
+      "status": "PASS",
+      "duration_seconds": 0.178415
+    },
+    {
+      "phase": "driver_sha256",
+      "elapsed_seconds": 0.893354,
+      "status": "PASS",
+      "duration_seconds": 0.85938
+    },
+    {
+      "phase": "native_port_profile_baseline",
+      "elapsed_seconds": 1.754765,
+      "status": "HELD",
+      "duration_seconds": 25.047663,
+      "error": "TimeoutExpired"
+    }
+  ],
+  "phase": "native_port_profile_baseline",
+  "desktop_preflight": {
+    "session_id": 2,
+    "visible_window_station": true,
+    "input_desktop_open": true,
+    "same_input_desktop": true
+  },
+  "installed_browser_version": "158.0.8127.89",
+  "driver_version": "158.0.8127.88",
+  "browser_sha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+  "driver_sha256": "b690a6bc9e6ff1e77a4933a4f060c7a99be093cc0c2add1f5d30ec6edba803d2",
+  "cleanup": true,
+  "peak_sampled_temp_bytes": 0,
+  "error": "TimeoutExpired",
+  "failure_phase": "native_port_profile_baseline",
+  "elapsed_seconds": 26.805028
+}
