@@ -1,0 +1,454 @@
+{
+  "operation_id": "LAP-P012-B0-METADATA-C2-D144-20261130",
+  "run_id": "46497968122",
+  "run_attempt": "1",
+  "activation_sha": "37b333c3bf50c6c103f71e11ada7e37649d24a35",
+  "status": "B0_METADATA_REVIEW_REQUIRED",
+  "phase": "receipt_review",
+  "candidate_pins": {
+    "google.ortools": "9.15.6755",
+    "google.ortools.runtime.win-x64": "9.15.6755",
+    "google.ortools.runtime.linux-x64": "9.15.6755",
+    "google.ortools.runtime.linux-arm64": "9.15.6755",
+    "google.ortools.runtime.osx-x64": "9.15.6755",
+    "google.ortools.runtime.osx-arm64": "9.15.6755",
+    "google.protobuf": "3.36.2"
+  },
+  "requests": [
+    {
+      "kind": "service",
+      "url": "https://api.nuget.org/v3/index.json",
+      "http_status": 200,
+      "wire_bytes": 1262,
+      "decoded_bytes": 9431,
+      "sha256": "5e763505b0587d013ddda3ddb24e80d3c6590ac6ce60916d4278fb9df018e07f"
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 346,
+      "decoded_bytes": 753,
+      "sha256": "813bd252b49f4c115a4601f966610142b0fb321781e58be7fe582c67dd263f71"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.40.53/google.ortools.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 2078,
+      "decoded_bytes": 17334,
+      "sha256": "5bdac8f8c17659ad72d6028d55f94de4fbccf3150d214f223b49709cda79fa5f"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools/9.15.6755/google.ortools.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools.runtime.win-x64/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 361,
+      "decoded_bytes": 834,
+      "sha256": "891a05ab6d30799d2b0dfa494dcadf8742aaae0e84e736b8aeffdd96fe34b3bb"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.37.56/google.ortools.runtime.win-x64.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 1483,
+      "decoded_bytes": 7973,
+      "sha256": "11436b6e78e048825bc7dab55c29d71fc910948e7868eaf33a4fc6d38e61e246"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.win-x64/9.15.6755/google.ortools.runtime.win-x64.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools.runtime.linux-x64/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 360,
+      "decoded_bytes": 843,
+      "sha256": "767d4c11fb1be09985bb55f84f66fab43b791fab339aa67c69f6e79dcda793eb"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.39.15/google.ortools.runtime.linux-x64.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 3900,
+      "decoded_bytes": 46052,
+      "sha256": "5c5d816816cd6793eb6be2f5fbbf8659f92baeaef37928e13cf067764071194b"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-x64/9.15.6755/google.ortools.runtime.linux-x64.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools.runtime.linux-arm64/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 362,
+      "decoded_bytes": 853,
+      "sha256": "88f1bd3ffe25902935223a693e917e04ce5c3f8b4a6509efe5fdebbdf59cee2e"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.40.01/google.ortools.runtime.linux-arm64.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 3898,
+      "decoded_bytes": 46758,
+      "sha256": "8bcbda9c0d4fedcf86e430efe0802ae6256477ff8ec2939d0a51b45060007836"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-arm64/9.15.6755/google.ortools.runtime.linux-arm64.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools.runtime.osx-x64/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 360,
+      "decoded_bytes": 834,
+      "sha256": "71dce8b593ceea7fed4584b78e42d2d407c2ee3cbae3dc5a9b3d80b8e3070453"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.38.35/google.ortools.runtime.osx-x64.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 3893,
+      "decoded_bytes": 46318,
+      "sha256": "24dda9cd0e1ec37491a971ae6f96c17aca8be409b6a9aa748fae75e44d78fa67"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-x64/9.15.6755/google.ortools.runtime.osx-x64.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.ortools.runtime.osx-arm64/9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 360,
+      "decoded_bytes": 843,
+      "sha256": "f99697950701ecb17f2293d6862218d721849bc0e9fd802bdb9e37b7cba4cb24"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.39.15/google.ortools.runtime.osx-arm64.9.15.6755.json",
+      "http_status": 200,
+      "wire_bytes": 3919,
+      "decoded_bytes": 46959,
+      "sha256": "add0b860b19e85de58bf13ad99242cbacc8e694810dc45ee182b08d388d6b46c"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-arm64/9.15.6755/google.ortools.runtime.osx-arm64.9.15.6755.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "registration",
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/google.protobuf/3.36.2.json",
+      "http_status": 200,
+      "wire_bytes": 343,
+      "decoded_bytes": 745,
+      "sha256": "a9ad646f1d2bb33ba517356e47bd0fdee201011897cfad976781fba6f3113ae8"
+    },
+    {
+      "kind": "catalog",
+      "url": "https://api.nuget.org/v3/catalog0/data/2026.09.17.20.09.39/google.protobuf.3.36.2.json",
+      "http_status": 200,
+      "wire_bytes": 1475,
+      "decoded_bytes": 8650,
+      "sha256": "e1d2adee774f43cc832d82da5f7bc91cc25fa567a5d92a2338290f8b389546c1"
+    },
+    {
+      "kind": "hash",
+      "url": "https://api.nuget.org/v3-flatcontainer/google.protobuf/3.36.2/google.protobuf.3.36.2.nupkg.sha512",
+      "http_status": 404
+    },
+    {
+      "kind": "advisory_index",
+      "url": "https://api.nuget.org/v3/vulnerabilities/index.json",
+      "http_status": 200,
+      "wire_bytes": 264,
+      "decoded_bytes": 505,
+      "sha256": "a1f5be07d526962be4e3eef529008ebc8b9b4a3ee05683ec398f24b3a2a9429c"
+    },
+    {
+      "kind": "advisory_page",
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json",
+      "http_status": 200,
+      "wire_bytes": 42822,
+      "decoded_bytes": 842803,
+      "sha256": "1eb8e70c6f384340d6033fc3c48fd9e5dbc5750d1dcd00d1463df4385637ae9a"
+    },
+    {
+      "kind": "advisory_page",
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/2026.11.30.11.35.26/vulnerability.update.json",
+      "http_status": 200,
+      "wire_bytes": 127,
+      "decoded_bytes": 110,
+      "sha256": "4bea167a58dcd05bff4210a96618a9b284267c77f9159655582fb6879ee8d302"
+    }
+  ],
+  "packages": {
+    "google.ortools": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.40.53/google.ortools.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools/9.15.6755/google.ortools.9.15.6755.nupkg",
+      "catalog_sha512": "oq6w3El1YwL1ic6Mk++XUdXxdmrHNSDcCxJoEKfoCuHcZjKJVcZrKWuGnRC2JYuTMGRBODs+Md+qlemaN/sDCQ==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 1472525,
+      "published": "2026-01-12T15:36:47.93Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": ".NETFramework4.6.2",
+          "dependencies": [
+            {
+              "id": "Google.OrTools.runtime.linux-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.linux-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.win-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.Protobuf",
+              "range": "[3.33.1, )"
+            }
+          ]
+        },
+        {
+          "tfm": "net8.0",
+          "dependencies": [
+            {
+              "id": "Google.OrTools.runtime.linux-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.linux-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.win-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.Protobuf",
+              "range": "[3.33.1, )"
+            }
+          ]
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.ortools.runtime.win-x64": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.37.56/google.ortools.runtime.win-x64.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.win-x64/9.15.6755/google.ortools.runtime.win-x64.9.15.6755.nupkg",
+      "catalog_sha512": "/pqiWcsVC8UMDpbCp1Be3BLwLVv88Wy54yPTREp/iw0Lba3Le9W1AXgPVfgNFtJMR/rOnPRF8ixnmPmeY2yXDw==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 20991149,
+      "published": "2026-01-12T15:34:48.613Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": ".NETFramework4.6.2",
+          "dependencies": []
+        },
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.ortools.runtime.linux-x64": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.39.15/google.ortools.runtime.linux-x64.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-x64/9.15.6755/google.ortools.runtime.linux-x64.9.15.6755.nupkg",
+      "catalog_sha512": "3qberDaqRROr8OSuVY7HIhTH9Q4C44kI7IX4mOL9ZJrRMQ1dV7XZAkiBHDi3KXqN8FJVrbg8YAPqO42xg+Gyvg==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 26444364,
+      "published": "2026-01-12T15:36:25.81Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.ortools.runtime.linux-arm64": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.40.01/google.ortools.runtime.linux-arm64.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-arm64/9.15.6755/google.ortools.runtime.linux-arm64.9.15.6755.nupkg",
+      "catalog_sha512": "zKQM5brwFftB0dm/TfwBRHudImfB9s+LfCWGyjkuD4GpwOMUEjcgoWHJd7XlpMiWuLIbO1NWpXRZhkLBMxrUcg==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 24598602,
+      "published": "2026-01-12T15:36:01.83Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.ortools.runtime.osx-x64": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.38.35/google.ortools.runtime.osx-x64.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-x64/9.15.6755/google.ortools.runtime.osx-x64.9.15.6755.nupkg",
+      "catalog_sha512": "1Df8btVnZ//3CeJ5pOzXJlVwgAThq/9poaam5OVvn93MAHyokOvFb2FXt+8e/0wLYQdIiS1EOFhXQP9rwzRPTw==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 21329390,
+      "published": "2026-01-12T15:35:11.993Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.ortools.runtime.osx-arm64": {
+      "version": "9.15.6755",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.01.12.15.39.15/google.ortools.runtime.osx-arm64.9.15.6755.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-arm64/9.15.6755/google.ortools.runtime.osx-arm64.9.15.6755.nupkg",
+      "catalog_sha512": "5JkyGjL74p5bBG1in6ZIKMmi6SxM/QP4MS0+JvhCDi5tkQMKmz7vLpLy8MpSffN7SCXNUsAyWiD16nLZv+VTXQ==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 19784186,
+      "published": "2026-01-12T15:35:40.47Z",
+      "license_expression": "Apache-2.0",
+      "license_url": "https://licenses.nuget.org/Apache-2.0",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    },
+    "google.protobuf": {
+      "version": "3.36.2",
+      "catalog_url": "https://api.nuget.org/v3/catalog0/data/2026.09.17.20.09.39/google.protobuf.3.36.2.json",
+      "package_content_url": "https://api.nuget.org/v3-flatcontainer/google.protobuf/3.36.2/google.protobuf.3.36.2.nupkg",
+      "catalog_sha512": "EmqX4khA/D63NGBn4GYxc6wJjrCeJqx6dbk6rFBudIR987jsq5r1YGRWRrLwyy7qDu4y1/5To/pdDbWwEgekpA==",
+      "flat_sidecar_sha512": null,
+      "hashes_equal_if_both": null,
+      "package_size": 727637,
+      "published": "2026-09-17T20:04:51.7Z",
+      "license_expression": "BSD-3-Clause",
+      "license_url": "https://licenses.nuget.org/BSD-3-Clause",
+      "require_license_acceptance": null,
+      "dependency_groups": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        },
+        {
+          "tfm": ".NETStandard2.0",
+          "dependencies": [
+            {
+              "id": "System.Memory",
+              "range": "[4.5.3, )"
+            },
+            {
+              "id": "System.Runtime.CompilerServices.Unsafe",
+              "range": "[4.5.2, )"
+            }
+          ]
+        }
+      ],
+      "catalog_vulnerabilities": [],
+      "package_types": []
+    }
+  },
+  "vulnerability_pages": [
+    {
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json",
+      "name": "base",
+      "updated": "2026-11-20T05:34:20.7684268Z",
+      "package_keys": 666
+    },
+    {
+      "url": "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/2026.11.30.11.35.26/vulnerability.update.json",
+      "name": "update",
+      "updated": "2026-11-30T11:35:26.8615154Z",
+      "package_keys": 1
+    }
+  ],
+  "matched_advisory_ranges": {
+    "google.protobuf": [
+      {
+        "url": "https://github.com/advisories/GHSA-jwvw-v7c5-m82h",
+        "severity": 2,
+        "versions": "(, 3.4.0)"
+      }
+    ]
+  },
+  "archive_gets": 0,
+  "restore": false,
+  "build": false,
+  "native_execution": false,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "decoded_bytes": 1078598,
+  "advertised_page_urls": [
+    "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json",
+    "https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/2026.11.30.11.35.26/vulnerability.update.json"
+  ],
+  "elapsed_seconds": 2.149951,
+  "cleanup": "NO_TEMP_FILES_OR_ARCHIVES_CREATED"
+}
