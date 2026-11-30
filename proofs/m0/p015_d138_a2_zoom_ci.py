@@ -5,8 +5,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import threading
 import s10_d142_pilot_c3_ci as h
 from s10_d142_native_job import Native, OwnedJob, FileDiagnostics
-OP="LAP-P015-A2-ZOOM-C3-D143-20261130"
-BRANCH="refs/heads/qa/p0-15-a2-zoom-c3-d143-20261130"
+OP="LAP-P015-A2-ZOOM-C4-D143-20261130"
+BRANCH="refs/heads/qa/p0-15-a2-zoom-c4-d143-20261130"
 R={"operation_id":OP,"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),"activation_sha":os.environ.get("GITHUB_SHA"),"status":"HELD","lanes":[],"external_requests_issued":0,"application_build":False,"artifact_upload":False,"persistent_cache":False}
 def need(ok,msg):h.need(ok,msg)
 R["trace"]=[]
@@ -99,6 +99,85 @@ def observation(wd,pids,origin,started):
     active=state["active"] if state["active"] in ("BODY","HTML","INPUT","BUTTON","NONE") else "OTHER"
     return {"elapsed_seconds":round(time.monotonic()-started,6),"visible":state["visible"],"focused":state["focused"],"active_category":active,"probe_focused":state["probe"],"owned_os_foreground":before["foreground"] and after["foreground"],"owned_visible_windows":min(before["count"],after["count"])}
 
+
+class DisplayMode(ctypes.Structure):
+    # Public DEVMODEW display branch, not private driver data.
+    _fields_=[("device",wintypes.WCHAR*32),("spec",wintypes.WORD),("driver",wintypes.WORD),
+      ("size",wintypes.WORD),("extra",wintypes.WORD),("fields",wintypes.DWORD),
+      ("x",wintypes.LONG),("y",wintypes.LONG),("orientation",wintypes.DWORD),("fixed",wintypes.DWORD),
+      ("printer",wintypes.SHORT*5),("form",wintypes.WCHAR*32),("logpixels",wintypes.WORD),
+      ("bpp",wintypes.DWORD),("width",wintypes.DWORD),("height",wintypes.DWORD),
+      ("flags",wintypes.DWORD),("frequency",wintypes.DWORD),("tail",wintypes.DWORD*8)]
+class Display:
+    def __init__(self):
+        need(ctypes.sizeof(DisplayMode)==220 and DisplayMode.width.offset==172 and DisplayMode.height.offset==176,"DEVMODE_ABI")
+        self.u=ctypes.WinDLL("user32",use_last_error=True)
+        self.u.EnumDisplaySettingsW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,ctypes.POINTER(DisplayMode)]
+        self.u.EnumDisplaySettingsW.restype=wintypes.BOOL
+        self.u.ChangeDisplaySettingsW.argtypes=[ctypes.POINTER(DisplayMode),wintypes.DWORD]
+        self.u.ChangeDisplaySettingsW.restype=wintypes.LONG
+        self.u.GetSystemMetrics.argtypes=[ctypes.c_int];self.u.GetSystemMetrics.restype=ctypes.c_int
+        self.u.SystemParametersInfoW.argtypes=[wintypes.UINT,wintypes.UINT,ctypes.c_void_p,wintypes.UINT]
+        self.u.SystemParametersInfoW.restype=wintypes.BOOL
+        self.original=self.mode(0xffffffff);need(self.original is not None,"CURRENT_DISPLAY_MODE")
+        self.changed=False
+    def mode(self,i):
+        m=DisplayMode();m.size=ctypes.sizeof(m);m.extra=0
+        if not self.u.EnumDisplaySettingsW(None,i,ctypes.byref(m)):return None
+        need(m.size==220 and m.extra==0 and m.width>0 and m.height>0,"DISPLAY_MODE_SHAPE")
+        return m
+    @staticmethod
+    def info(m):
+        return {k:int(getattr(m,k)) for k in ("width","height","bpp","frequency","orientation","flags","fields","x","y")}
+    def snapshot(self):
+        rect=wintypes.RECT()
+        need(self.u.SystemParametersInfoW(0x30,0,ctypes.byref(rect),0),"DISPLAY_WORKAREA")
+        m=self.mode(0xffffffff);need(m is not None,"CURRENT_DISPLAY_MODE")
+        return {"mode":self.info(m),"screen_system_metrics":[self.u.GetSystemMetrics(0),self.u.GetSystemMetrics(1)],"workarea":[rect.left,rect.top,rect.right,rect.bottom],"monitor_count":self.u.GetSystemMetrics(80)}
+    def prepare(self):
+        R["display"]={"before":self.snapshot(),"modes":[],"change_attempted":False,"restored":False}
+        d=R["display"]
+        choices=[]
+        for i in range(256):
+            m=self.mode(i)
+            if m is None:break
+            d["modes"].append(self.info(m))
+            if m.bpp==self.original.bpp and m.orientation==self.original.orientation and m.flags==self.original.flags and m.frequency==self.original.frequency and 1920<=m.width<=2560 and 1080<=m.height<=1600 and (m.fields&0x00180000)==0x00180000:
+                choices.append(m)
+        else:raise h.Hold("DISPLAY_MODE_ENUMERATION_CAP")
+        if d["before"]["monitor_count"]!=1:
+            d["decision"]="NO_CHANGE_MULTIMONITOR";return
+        if self.original.width>=1940 and self.original.height>=1240:
+            d["decision"]="CURRENT_MODE_SUFFICIENT_CANDIDATE";return
+        if not choices:
+            d["decision"]="NO_SUPPORTED_TARGET_MODE";return
+        # Prefer room for browser chrome, then largest available width; preserve refresh/colour/orientation.
+        m=sorted(choices,key=lambda x:(not(x.width>=1940 and x.height>=1240),-x.width,-x.height))[0]
+        d["selected"]=self.info(m)
+        if self.info(m)==self.info(self.original):
+            d["decision"]="CURRENT_MODE_ALREADY_SELECTED";return
+        test=self.u.ChangeDisplaySettingsW(ctypes.byref(m),2);d["cds_test"]=test
+        if test!=0:
+            d["decision"]="SUPPORTED_MODE_TEST_REJECTED";return
+        # Zero flags is dynamic, no registry writes. Mark attempt before call, restore even if later checks fail.
+        d["change_attempted"]=True;self.changed=True
+        result=self.u.ChangeDisplaySettingsW(ctypes.byref(m),0);d["change_result"]=result
+        if result!=0:
+            d["decision"]="TEMPORARY_CHANGE_REJECTED";return
+        time.sleep(1);d["after_change"]=self.snapshot()
+        d["decision"]="TEMPORARY_MODE_APPLIED"
+        need(d["after_change"]["mode"]["width"]==m.width and d["after_change"]["mode"]["height"]==m.height,"DISPLAY_CHANGE_NOT_CONFIRMED")
+    def restore(self):
+        d=R.get("display")
+        if d is None:return
+        if self.changed:
+            # Restore exact original enumerated mode, not guessed registry defaults.
+            d["restore_result"]=self.u.ChangeDisplaySettingsW(ctypes.byref(self.original),0)
+            time.sleep(.5)
+        d["after_cleanup"]=self.snapshot()
+        d["restored"]=(d["after_cleanup"]["mode"]==d["before"]["mode"] and d["after_cleanup"]["monitor_count"]==d["before"]["monitor_count"] and (not self.changed or d["restore_result"]==0))
+        need(d["restored"],"DISPLAY_RESTORE_HOLD")
+
 def native_shortcut(pids,key):
     # Browser chrome keyboard input, not DOM events, CSS zoom or device emulation.
     need(native_window(pids)["foreground"],"OWNED_FOREGROUND_BEFORE_KEY")
@@ -123,7 +202,7 @@ def click_selector(wd,selector):
     need(isinstance(key,str) and re.fullmatch(r"[A-Za-z0-9.:-]+",key),"ELEMENT_KEY")
     wd.session("POST","/element/"+key+"/click",{})
 def zoom_review(wd,p,chrome,driver,origin,row):
-    row["zoom_cases"]=[];row["zoom_steps"]=[];row["viewports"]=[]
+    row["zoom_cases"]=[];row["zoom_steps"]=[];row["viewports"]=[];row["resize_diagnostics"]=[];row["exact_width_holds"]=[]
     pids=lambda:p.browser_pids(chrome,driver)
     # Two requested sizes; actual viewport is recorded and checked, not inferred from setWindowRect.
     for width,height in ((1366,768),(1920,1080)):
@@ -132,14 +211,25 @@ def zoom_review(wd,p,chrome,driver,origin,row):
         # Window rect is real browser resize; no device metrics override.
         base=metrics(wd,origin)
         ow=width+base["outer"][0]-base["inner"][0];oh=height+base["outer"][1]-base["inner"][1]
-        wd.session("POST","/window/rect",{"x":0,"y":0,"width":ow,"height":oh})
-        time.sleep(.3)
+        requested={"x":0,"y":0,"width":ow,"height":oh}
+        returned=wd.session("POST","/window/rect",requested)
+        rd={"requested_viewport":[width,height],"baseline":base,"requested_rect":requested,"returned_rect":returned,"samples":[]}
+        row["resize_diagnostics"].append(rd)
+        last=None
+        for attempt in range(8):
+            time.sleep(.25)
+            observed=metrics(wd,origin)
+            geometry=[observed["inner"],observed["outer"],observed["dpr"]]
+            rd["samples"].append(geometry)
+            if geometry==last:break
+            last=geometry
         click_selector(wd,"#warm")
         base=metrics(wd,origin);need(base["focused"] and native_window(pids())["foreground"],"ZOOM_FOREGROUND")
         # The hosted display may clamp height; prior A2 rendered both exact sizes.
         # Do not claim exact dimensions unless measured. Width must be representative and distinct.
         row["viewports"].append({"requested":[width,height],"actual":base["inner"],"outer":base["outer"],"dpr":base["dpr"]})
-        need(abs(base["inner"][0]-width)<=24,"REQUESTED_DESKTOP_WIDTH_UNAVAILABLE")
+        exact=abs(base["inner"][0]-width)<=24
+        if not exact:row["exact_width_holds"].append({"requested":width,"actual":base["inner"][0]})
         for level in (100,200):
             if level==200:
                 for attempt in range(6):
@@ -160,13 +250,14 @@ def zoom_review(wd,p,chrome,driver,origin,row):
                     need(st["focused"] and native_window(pids())["foreground"],"CASE_FOREGROUND")
                     need(st["screen"]==screen and st["theme"]==theme and st["nav_selected"]==[screen] and st["theme_selected"]==[theme],"SCREEN_THEME_SELECTION")
                     need(abs(st["dpr"]/base["dpr"]-level/100)<.025 and st["inner"]==now["inner"],"CASE_ZOOM_CHANGED")
-                    row["zoom_cases"].append({"requested_viewport":[width,height],"zoom_percent":level,"screen":screen,"theme":theme,"metrics":st})
+                    row["zoom_cases"].append({"requested_viewport":[width,height],"actual_baseline":base["inner"],"exact_width_gate":exact,"zoom_percent":level,"screen":screen,"theme":theme,"metrics":st})
                     need(st["scroll"][0]<=st["client"][0]+2 and st["bad_buttons"]==0 and st["button_count"]>=6,"ZOOM_LAYOUT_OVERFLOW_OR_CONTROL_CLIPPING")
                     need(all(x["scroll"]<=x["width"]+2 or x["overflow"] in ("auto","scroll") for x in st["scroll_regions"]),"SCROLL_REGION_CLIPPING")
         native_shortcut(pids(),0x30)
         reset=metrics(wd,origin)
         need(abs(reset["dpr"]/base["dpr"]-1)<.025 and abs(reset["inner"][0]-base["inner"][0])<=2,"BROWSER_ZOOM_RESET")
     need(len(row["zoom_cases"])==32,"ALL_ZOOM_CASES")
+    need(not row["exact_width_holds"],"REQUESTED_DESKTOP_WIDTH_UNAVAILABLE")
 
 def run_lane(root,chrome,driver,mode):
     row={"mode":mode,"status":"HELD","readiness_samples":[],"ordinary_click_issued":False};R["lanes"].append(row)
@@ -270,7 +361,7 @@ def run_lane(root,chrome,driver,mode):
     need(row["cleanup_verified"],"LANE_CLEANUP_HOLD")
     need(row["status"]=="A2_ZOOM_PASS",row.get("error","ZOOM_NOT_ESTABLISHED"))
 def main():
-    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D143_A2_ZOOM_C3_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
+    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")==BRANCH and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D143_A2_ZOOM_C4_APPROVAL")==OP,"APPROVAL_RUNNER_GATE")
     need(shutil.disk_usage(os.environ["RUNNER_TEMP"]).free>=2*1024**3,"SCRATCH_MINIMUM")
     need(h.hashlib.sha256(PAGE).hexdigest()=="4f83d8961cfa64d2b3cd4c613d8d3744f930fe373784b6121f3848313b8ac48e","EXACT_DESIGN_HASH")
     R["prototype_sha256"]=h.hashlib.sha256(PAGE).hexdigest();step("desktop_preflight",h.desktop_preflight);R["desktop_preflight"]=h.R["desktop_preflight"]
@@ -287,7 +378,11 @@ def main():
             match=re.fullmatch(r"ChromeDriver ([0-9.]+)(?: .*)?",dv)
             need(re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}",bv) and match and bv.split(".")[:3]==match[1].split(".")[:3],"BROWSER_DRIVER_BUILD_MATCH")
             R.update(installed_browser_version=bv,driver_version=match[1],browser_sha256=step("browser_sha256",lambda:h.file_digest(chrome)),driver_sha256=step("driver_sha256",lambda:h.file_digest(driver)))
-            run_lane(root,chrome,driver,"native_port")
+            display=Display()
+            try:
+                display.prepare()
+                run_lane(root,chrome,driver,"native_port")
+            finally:display.restore()
             R["status"]="A2_ZOOM_REVIEW_REQUIRED"
     finally:
         h.SAMPLE_ROOT=None;R["cleanup"]=root is None or not root.exists();R["peak_sampled_temp_bytes"]=h.R["peak_observed_temporary_bytes"]
@@ -298,5 +393,5 @@ if __name__=="__main__":
         R["elapsed_seconds"]=round(time.monotonic()-h.START,6)
         R["vanished_browser_inventory_retries"]=h.R.get("vanished_browser_inventory_retries",[])
         R["browser_inventory_churn_retries"]=h.R.get("browser_inventory_churn_retries",0)
-        print("LAP_D143_A2_ZOOM_C3_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
+        print("LAP_D143_A2_ZOOM_C4_RECEIPT "+json.dumps(R,separators=(",",":"),ensure_ascii=True),flush=True)
     sys.exit(0 if R["status"]=="A2_ZOOM_REVIEW_REQUIRED" and R.get("cleanup") and any(x["status"]=="A2_ZOOM_PASS" for x in R["lanes"]) else 1)
