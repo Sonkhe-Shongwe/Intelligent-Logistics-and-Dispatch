@@ -103,19 +103,41 @@ class OwnedJob:
         self.api.check(self.api.QueryInformationJobObject(self.handle,1,C.byref(v),C.sizeof(v),None),"JOB_ACCOUNTING")
         return int(v.active)
     def browser_pids(self,chrome,driver):
-        rows=self.api.snapshot();need(rows.get(self.pid)=="chromedriver.exe","DRIVER_SNAPSHOT_IDENTITY")
-        need(1<=len(rows)<=128,"BROWSER_PROCESS_COUNT")
-        out=set()
-        for pid,name in rows.items():
-            proc=self.api.OpenProcess(0x1000,False,pid);self.api.check(proc,"PROCESS_OPEN_IDENTITY")
-            try:
-                need(self.api.member(proc,self.handle),"UNOWNED_BROWSER_PROCESS")
-                expected=chrome if name=="chrome.exe" else driver
-                need(self.api.image(proc)==os.path.normcase(os.path.normpath(str(expected))),"BROWSER_IMAGE_MISMATCH")
-                if name=="chrome.exe":out.add(pid)
-            finally:self.api.CloseHandle(proc)
-        need(out and self.active()>=len(rows),"CHROME_JOB_DESCENDANTS")
-        return out
+        # A Chrome child may exit between the Toolhelp snapshot and image query.
+        # Retry a complete inventory only if the failing PID is independently absent.
+        # Never accept a live inaccessible/unowned process or a mismatched image.
+        for attempt in range(4):
+            rows=self.api.snapshot();need(rows.get(self.pid)=="chromedriver.exe","DRIVER_SNAPSHOT_IDENTITY")
+            need(1<=len(rows)<=128,"BROWSER_PROCESS_COUNT")
+            out=set();retry=False
+            for pid,name in rows.items():
+                proc=None
+                try:
+                    proc=self.api.OpenProcess(0x1000,False,pid);self.api.check(proc,"PROCESS_OPEN_IDENTITY")
+                    need(self.api.member(proc,self.handle),"UNOWNED_BROWSER_PROCESS")
+                    expected=chrome if name=="chrome.exe" else driver
+                    need(self.api.image(proc)==os.path.normcase(os.path.normpath(str(expected))),"BROWSER_IMAGE_MISMATCH")
+                    if name=="chrome.exe":out.add(pid)
+                except h.Hold as e:
+                    transient=str(e) in ("PROCESS_IMAGE_IDENTITY_WIN32_5","PROCESS_OPEN_IDENTITY_WIN32_5","PROCESS_OPEN_IDENTITY_WIN32_87")
+                    fresh=self.api.snapshot()
+                    if not transient or pid==self.pid or pid in fresh or attempt==3:raise
+                    h.R.setdefault("vanished_browser_inventory_retries",[]).append({"reason":str(e),"attempt":attempt+1,"fresh_count":len(fresh)})
+                    need(len(h.R["vanished_browser_inventory_retries"])<=32,"INVENTORY_RETRY_CAP")
+                    retry=True;break
+                finally:
+                    if proc:self.api.CloseHandle(proc)
+            if retry:
+                time.sleep(.1);continue
+            fresh=self.api.snapshot()
+            if fresh!=rows and attempt<3:
+                h.R.setdefault("browser_inventory_churn_retries",0)
+                h.R["browser_inventory_churn_retries"]+=1
+                need(h.R["browser_inventory_churn_retries"]<=64,"INVENTORY_CHURN_CAP")
+                time.sleep(.1);continue
+            need(fresh==rows and out and self.active()>=len(rows),"CHROME_JOB_DESCENDANTS")
+            return out
+        raise h.Hold("BROWSER_INVENTORY_STABILITY")
     def cleanup(self):
         a=self.api
         try:
