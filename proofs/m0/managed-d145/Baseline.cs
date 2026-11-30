@@ -3,8 +3,8 @@ using System.Security.Cryptography;
 using System.Text.Json;
 
 // M03 source-only candidate; frozen synthetic base fixture, no witness input.
-record BaselineRoute(int Vehicle,int Profile,int[] Nodes,int Metres,int End,int Cases,int Mass,int Volume,int Pallets);
-record BaselinePlan(string Method,string Fixture,string MatrixRevision,string Snapshot,string Rules,string Cost,string Lot,
+record BaselineRoute(int Vehicle,int Profile,int Start,int Return,int[] Nodes,int Metres,int End,int Cases,int Mass,int Volume,int Pallets);
+record BaselinePlan(string Method,string Fixture,string MatrixRevision,string Snapshot,string Rules,string Cost,string Lot,string Lock,
     string Status,BaselineRoute[] Routes,string[] Unserved,int Mandatory,int High,int Normal,int Cases,int Metres,
     long Evaluations,double FirstFeasibleMs,double SearchMs);
 static class Baseline {
@@ -30,7 +30,7 @@ static class Baseline {
    t=checked(t+j.Service);prev=n;
   }
   if(prev!=0){var a=Arc(f,vehicle.Profile,prev,0);if(a.Status!="VALID"||a.Metres is not int dm||a.Seconds is not int dt||dm<0||dt<0)return null;checked{m+=dm;t+=dt;}}
-  return t<=vehicle.ShiftEnd?new(v,vehicle.Profile,nodes,m,t,q,kg,l,pal):null;
+  return t<=vehicle.ShiftEnd?new(v,vehicle.Profile,0,0,nodes,m,t,q,kg,l,pal):null;
  }
  static int[] Insert(int[] route,int index,int node)=>route.Take(index).Append(node).Concat(route.Skip(index)).ToArray();
  static int Tier(Job j)=>j.Tier switch{"mandatory"=>0,"high"=>1,"normal"=>2,_=>throw new InvalidOperationException("BASELINE_TIER")};
@@ -52,7 +52,15 @@ static class Baseline {
        Need(++eval<=MaxEvaluations&&watch.Elapsed.TotalSeconds<=5,"BASELINE_SEARCH_BOUND");
        var proposed=RouteFor(f,v,Insert(routes[v].Nodes,pos,j.Node));if(proposed is null)continue;
        var key=(proposed.Metres-routes[v].Metres,v,pos,j.Id);
-       if(chosen is null||key.Item1<best.delta||(key.Item1==best.delta&&(v<best.vehicle||(v==best.vehicle&&(pos<best.pos||(pos==best.pos&&StringComparer.Ordinal.Compare(j.Id,best.id)<0)))))){best=key;chosen=j;candidate=proposed;}
+       bool better=chosen is null||key.Item1<best.delta;
+       if(!better&&key.Item1==best.delta){
+        if(v<best.vehicle)better=true;
+        else if(v==best.vehicle){
+         if(pos<best.pos)better=true;
+         else if(pos==best.pos&&StringComparer.Ordinal.Compare(j.Id,best.id)<0)better=true;
+        }
+       }
+       if(better){best=key;chosen=j;candidate=proposed;}
        if(method=="FIFO"&&chosen is not null)break;
       }
       if(method=="FIFO"&&chosen is not null)break;
@@ -67,7 +75,7 @@ static class Baseline {
   var served=routes.SelectMany(r=>r.Nodes).Select(n=>f.Jobs[n-1]).ToArray();
   int mandatory=served.Count(j=>Tier(j)==0),high=served.Count(j=>Tier(j)==1),normal=served.Count(j=>Tier(j)==2);
   watch.Stop();Need(watch.Elapsed.TotalSeconds<=5,"BASELINE_SEARCH_BOUND");
-  return new(method,f.Id,f.MatrixRevision,f.Snapshot,f.Rules,f.Cost,f.Lot,mandatory==mandatoryTotal?"CANDIDATE_REVIEW_REQUIRED":"NO_USABLE_INCUMBENT",routes,skipped.Select(j=>j.Id).Order(StringComparer.Ordinal).ToArray(),mandatory,high,normal,stock,routes.Sum(r=>r.Metres),eval,first,watch.Elapsed.TotalMilliseconds);
+  return new(method,f.Id,f.MatrixRevision,f.Snapshot,f.Rules,f.Cost,f.Lot,"LOCK-S25-v1",mandatory==mandatoryTotal?"CANDIDATE_REVIEW_REQUIRED":"NO_USABLE_INCUMBENT",routes,skipped.Select(j=>j.Id).OrderBy(x=>x,StringComparer.Ordinal).ToArray(),mandatory,high,normal,stock,routes.Sum(r=>r.Metres),eval,first,watch.Elapsed.TotalMilliseconds);
  }
  public static int Main(){
   try{
