@@ -1,0 +1,378 @@
+{
+  "operation_id": "LAP-P012-M01-M02-D145-C2-20261130",
+  "activation_sha": "f8a64295fb34eedda7cb5afb532bbc7311ca95e8",
+  "run_id": "46507101037",
+  "run_attempt": "1",
+  "status": "M01_M02_REVIEW_REQUIRED",
+  "phase": "review_required",
+  "commands": [
+    {
+      "name": "sdk_version",
+      "exit": 0,
+      "seconds": 2.561729,
+      "output_sha256": "a391a16c2e43840573b47a7c336fc376a5f58e13cfafb1930a338034912d6dc7",
+      "tail": null
+    },
+    {
+      "name": "runtime_inventory",
+      "exit": 0,
+      "seconds": 0.388972,
+      "output_sha256": "eb3c76e215579818337e23177b1db1f1a06e0ba5024c1d436d3d5d3ccea58c2b",
+      "tail": null
+    },
+    {
+      "name": "restore",
+      "exit": 0,
+      "seconds": 7.218425,
+      "output_sha256": "d9fb7070f94c655a3b36a3dc6a071c1c883f47a85216104d9c272c2f30fae556",
+      "tail": null
+    },
+    {
+      "name": "compile_items",
+      "exit": 0,
+      "seconds": 0.630672,
+      "output_sha256": "e686fc212e029b34e674e11319ddb6f8379101178cff9b41d44525734d2a4111",
+      "tail": null
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "seconds": 5.867486,
+      "output_sha256": "8f8d9377ea8a5c373c63aa984c6aab930d8b87d5f41678c2dadbca5a1ca7c548",
+      "tail": null
+    },
+    {
+      "name": "worker",
+      "exit": 0,
+      "seconds": 0.152079,
+      "output_sha256": "b48fa27fdfb85f1e677144c19bf02dc44114a86a20302115c956a07d91458183",
+      "tail": null
+    }
+  ],
+  "external_packages": 0,
+  "native_ortools": false,
+  "persistent_cache": false,
+  "artifact_upload": false,
+  "source_sha256": {
+    "Program.cs": "7e5b6bac6876068f03e64cbe8daa58173e8633b1ab78c22d8ebd29dc8e578d9b",
+    "Oracle.csproj": "fcd7963adca3e34364decb2c0787a9024b8f699dab69866e5654dd82d7fe4e38",
+    "T1.json": "9ac88d2992c6d5fb9693355574db17bd253214fa1f73b4b05bfb00ee3ebf4919",
+    "S25.json": "a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",
+    "fixture-manifest.json": "497f78a92bde9c80b9a2fb1c51210183c737ee58502ce0ebac031117f7474193"
+  },
+  "toolchain_hashes": {
+    "dotnet.exe": "0a1b7ca731245de1f267a9c3c4d1ef8705e0821923fcdd6e0d61c31132f51240",
+    "sdk/10.0.404/MSBuild.dll": "3043cc9392f816045580bd0d80ab54576623e8316c7108510c10c6c9aaac4a88",
+    "sdk/10.0.404/Roslyn/Microsoft.CSharp.Core.targets": "a1c9c8bc54d3443e3a3a918e7384f2a8d4593534e096c5930d0cf96fb628b8f1",
+    "sdk/10.0.404/Roslyn/bincore/csc.dll": "ba32863cd72d260295d739ed26cd1019994fef9d14e171dbfb9bfd298f7db226"
+  },
+  "sdk": "10.0.404",
+  "restore_isolation": {
+    "source_count": 0,
+    "fallback_count": 0,
+    "framework_dependency_counts": {
+      "net10.0": 0
+    },
+    "source_kinds": []
+  },
+  "assets_sha256": "1ce281af6310e265e53854838fe831fa3f312915f53a4e3e2dca1126d59e2f72",
+  "external_graph_empty": true,
+  "compile_inputs": [
+    "Program.cs"
+  ],
+  "worker_sha256": "f2869c64ccb46c7dda42649da5682c43074229f3cb6a450c10b43c7327b97821",
+  "worker": {
+    "status": "M01_M02_REVIEW_REQUIRED",
+    "runtime": "10.0.15",
+    "fixture_hashes_verified": true,
+    "tiny_cells": 36,
+    "small_cells": 2028,
+    "prep_ms": 63.6063,
+    "oracle": [
+      {
+        "id": "base",
+        "ordered_subsets_per_vehicle": 326,
+        "evaluated_routes": 652,
+        "eligible_route_counts": [
+          5,
+          5
+        ],
+        "paired_feasible_route_checks": 25,
+        "full_mandatory_feasible_pairs": 4,
+        "status": "OPTIMAL_EXHAUSTIVE",
+        "metres": 20000,
+        "routes": [
+          {
+            "Nodes": [
+              1,
+              2
+            ],
+            "Mask": 3,
+            "Metres": 11000,
+            "End": 780,
+            "Cases": 7,
+            "High": 0,
+            "Normal": 0
+          },
+          {
+            "Nodes": [
+              3,
+              4
+            ],
+            "Mask": 12,
+            "Metres": 9000,
+            "End": 660,
+            "Cases": 3,
+            "High": 0,
+            "Normal": 0
+          }
+        ],
+        "unserved": [
+          "E"
+        ],
+        "search_ms": 5.3354
+      },
+      {
+        "id": "blocked_AB",
+        "ordered_subsets_per_vehicle": 326,
+        "evaluated_routes": 652,
+        "eligible_route_counts": [
+          4,
+          5
+        ],
+        "paired_feasible_route_checks": 20,
+        "full_mandatory_feasible_pairs": 2,
+        "status": "OPTIMAL_EXHAUSTIVE",
+        "metres": 26000,
+        "routes": [
+          {
+            "Nodes": [
+              2,
+              1
+            ],
+            "Mask": 3,
+            "Metres": 17000,
+            "End": 1140,
+            "Cases": 7,
+            "High": 0,
+            "Normal": 0
+          },
+          {
+            "Nodes": [
+              3,
+              4
+            ],
+            "Mask": 12,
+            "Metres": 9000,
+            "End": 660,
+            "Cases": 3,
+            "High": 0,
+            "Normal": 0
+          }
+        ],
+        "unserved": [
+          "E"
+        ],
+        "search_ms": 0.2074
+      },
+      {
+        "id": "truck_capacity_six",
+        "ordered_subsets_per_vehicle": 326,
+        "evaluated_routes": 652,
+        "eligible_route_counts": [
+          3,
+          5
+        ],
+        "paired_feasible_route_checks": 15,
+        "full_mandatory_feasible_pairs": 0,
+        "status": "INFEASIBLE_FINITE_FIXTURE",
+        "metres": null,
+        "routes": null,
+        "unserved": null,
+        "search_ms": 0.1754
+      },
+      {
+        "id": "blocked_both_orders",
+        "ordered_subsets_per_vehicle": 326,
+        "evaluated_routes": 652,
+        "eligible_route_counts": [
+          3,
+          5
+        ],
+        "paired_feasible_route_checks": 15,
+        "full_mandatory_feasible_pairs": 0,
+        "status": "INFEASIBLE_FINITE_FIXTURE",
+        "metres": null,
+        "routes": null,
+        "unserved": null,
+        "search_ms": 0.1626
+      }
+    ],
+    "witness": {
+      "served": 24,
+      "cases": 60,
+      "unserved": [
+        "J25"
+      ],
+      "metres": 182400,
+      "routes": [
+        {
+          "Nodes": [
+            1,
+            2
+          ],
+          "Mask": 3,
+          "Metres": 13500,
+          "End": 1770,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 0
+        },
+        {
+          "Nodes": [
+            3,
+            4
+          ],
+          "Mask": 12,
+          "Metres": 16700,
+          "End": 2090,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 0
+        },
+        {
+          "Nodes": [
+            5,
+            6
+          ],
+          "Mask": 48,
+          "Metres": 19900,
+          "End": 2410,
+          "Cases": 5,
+          "High": 1,
+          "Normal": 0
+        },
+        {
+          "Nodes": [
+            7,
+            8
+          ],
+          "Mask": 192,
+          "Metres": 15100,
+          "End": 1930,
+          "Cases": 5,
+          "High": 2,
+          "Normal": 0
+        },
+        {
+          "Nodes": [
+            9,
+            10
+          ],
+          "Mask": 768,
+          "Metres": 12400,
+          "End": 1660,
+          "Cases": 5,
+          "High": 2,
+          "Normal": 0
+        },
+        {
+          "Nodes": [
+            11,
+            12
+          ],
+          "Mask": 3072,
+          "Metres": 15600,
+          "End": 1980,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            13,
+            14
+          ],
+          "Mask": 12288,
+          "Metres": 18800,
+          "End": 2300,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            15,
+            16
+          ],
+          "Mask": 49152,
+          "Metres": 14000,
+          "End": 1820,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            17,
+            18
+          ],
+          "Mask": 196608,
+          "Metres": 11300,
+          "End": 1550,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            19,
+            20
+          ],
+          "Mask": 786432,
+          "Metres": 14500,
+          "End": 1870,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            21,
+            22
+          ],
+          "Mask": 3145728,
+          "Metres": 17700,
+          "End": 2190,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        },
+        {
+          "Nodes": [
+            23,
+            24
+          ],
+          "Mask": 12582912,
+          "Metres": 12900,
+          "End": 1710,
+          "Cases": 5,
+          "High": 0,
+          "Normal": 2
+        }
+      ]
+    },
+    "elapsed_ms": 75.3281,
+    "allocated_bytes": 1148976,
+    "peak_working_set_bytes": 32935936,
+    "cpu_ms": 125
+  },
+  "cleanup": true,
+  "elapsed_seconds": 16.999534,
+  "job_id": 142160178273,
+  "source_sha": "277463119f44888ad61901fbe9a658fbb0d3ce74",
+  "source_tree": "a238c59430922340f682cf909b74d6e656b45a85",
+  "disarm_sha": "7f067046c528fd2476e2e1035dd78d741c5f171a",
+  "run_conclusion": "success",
+  "review": "M01/M02 PASS at managed synthetic reference scope; S25 witness only, independent validator and baseline not run. No P0.12 native acceptance. No artifacts observed. Source isolation zero after correction; exact prior offending field unobserved."
+}

@@ -378,3 +378,8 @@ Managed M01/M02 activation published non-force and verified at a0c907076ab06b4f2
 
 
 C2 activation published non-force and verified at f8a64295fb34eedda7cb5afb532bbc7311ca95e8. Public repository, zero queued/in-progress/matching runs at preflight. Observed [run 46507101037](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46507101037) attempt1, status in_progress. ISSUED, terminal evidence not reconciled. No acceptance change.
+
+
+## 58. D-145 C2 managed M01/M02 acceptance
+
+[Actual terminal receipt](P0_D145_M01_M02_C2_RECEIPT.json), run46507101037 job142160178273 attempt1 success, 208 source pins, AST, exact SDK/toolchain, empty external graph and zero restore sources/fallback/framework package dependencies, build and worker exit0. Actual 36/2028 matrix cells, exhaustive 326 ordered subsets/vehicle each case, T1 base20000m, blocked AB26000m, capacity6 and blocked both finite-fixture infeasible. S25 witness 24/25 jobs,60/62 cases,182400m, J25 unknown; not baseline or global distance optimum. Worker75.3281ms, peak working set32935936 bytes, controller16.999534s; temp cleanup true, zero artifacts. Disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a to exact source tree. M01/M02 PASS managed reference scope only; M03–M05 pending. D-144 native hold, P0.12 NOT_RUN, P0 11/20 (55%). No new dependency, no M1.

@@ -127,3 +127,6 @@ D-143 A2 C5 [receipt](engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json), run464938
 
 
 D-145 [M01/M02 restore hold receipt](engineering/m0/P0_D145_M01_M02_RESTORE_HOLD_RECEIPT.json), run46506065380 attempt1, framework restore exit0 but isolation guard HELD before compiler/oracle. Disarmed 9ea9219f7b1817747d6b13df8ba8f84cb4af081c; C2 source correction prepared, not issued. P0.12 native NOT_RUN, P0 11/20 (55%), no managed stage credit.
+
+
+D-145 [C2 managed reference receipt](engineering/m0/P0_D145_M01_M02_C2_RECEIPT.json), run46507101037 attempt1 success, M01/M02 managed PASS (36/2028 cells, four tiny exhaustive scenarios; S25 witness only), disarmed 7f067046c528fd2476e2e1035dd78d741c5f171a. Native P0.12 NOT_RUN, M03–M05 pending, P0 11/20 (55%).
