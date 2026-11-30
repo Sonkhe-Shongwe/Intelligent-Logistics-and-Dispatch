@@ -1,5 +1,5 @@
 import os,sys,subprocess,pathlib,json,hashlib,tempfile,time,shutil
-OP="LAP-P012-M01-M02-D145-20261130"
+OP="LAP-P012-M01-M02-D145-C2-20261130"
 R={"operation_id":OP,"activation_sha":os.environ.get("GITHUB_SHA"),"run_id":os.environ.get("GITHUB_RUN_ID"),"run_attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),"status":"HELD","phase":"gate","commands":[],"external_packages":0,"native_ortools":False,"persistent_cache":False,"artifact_upload":False}
 START=time.monotonic()
 class Hold(Exception):pass
@@ -20,7 +20,7 @@ def cmd(dotnet,args,cwd,env,name,limit):
     need(p.returncode==0,"COMMAND_"+name)
     return out
 def main(root):
-    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-12-managed-m01-m02-d145-20261130" and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D145_APPROVAL")==OP,"APPROVAL_RUNNER")
+    need(sys.platform=="win32" and os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("RUNNER_OS")=="Windows" and os.environ.get("RUNNER_ARCH")=="X64" and os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch" and os.environ.get("GITHUB_EVENT_NAME")=="push" and R["run_attempt"]=="1" and os.environ.get("GITHUB_REF")=="refs/heads/qa/p0-12-managed-m01-m02-d145-c2-20261130" and os.environ.get("LAP_PUBLIC_PILOT")=="true" and os.environ.get("LAP_D145_APPROVAL")==OP,"APPROVAL_RUNNER")
     source=pathlib.Path(__file__).resolve().parent
     R["phase"]="copy_immutable_inputs"
     names=["Program.cs","Oracle.csproj","T1.json","S25.json","fixture-manifest.json"]
@@ -50,12 +50,18 @@ def main(root):
     runtimes=cmd(dotnet,["--list-runtimes"],root,env,"runtime_inventory",15)
     need(any(l.startswith("Microsoft.NETCore.App 10.0.15 [") for l in runtimes.splitlines()),"RUNTIME_MISSING")
     R["phase"]="offline_framework_restore"
-    props=["-p:ImportDirectoryBuildProps=false","-p:ImportDirectoryBuildTargets=false","-p:RestoreAdditionalProjectSources=","-p:RestoreFallbackFolders=","-p:NuGetAudit=false","-p:UseSharedCompilation=false","-p:RestoreIgnoreFailedSources=false"]
+    props=["-p:ImportDirectoryBuildProps=false","-p:ImportDirectoryBuildTargets=false","-p:RestoreAdditionalProjectSources=","-p:RestoreFallbackFolders=","-p:DisableImplicitLibraryPacksFolder=true","-p:NuGetAudit=false","-p:UseSharedCompilation=false","-p:RestoreIgnoreFailedSources=false"]
     cmd(dotnet,["restore","Oracle.csproj","--configfile",str(root/"NuGet.Config"),"--no-http-cache","--disable-parallel","--disable-build-servers",*props],root,env,"restore",60)
     assets=json.loads((root/"obj"/"project.assets.json").read_text(encoding="utf-8-sig"))
     need(assets.get("libraries")=={} and all(x=={} for x in assets["targets"].values()),"EXTERNAL_PACKAGE_GRAPH")
     restore=assets["project"]["restore"]
-    need(not restore.get("sources") and not restore.get("fallbackFolders") and all(not x.get("dependencies") for x in assets["project"]["frameworks"].values()),"RESTORE_SOURCE_GRAPH")
+    sources=restore.get("sources") or {}
+    fallback=restore.get("fallbackFolders") or []
+    frameworks=assets["project"]["frameworks"]
+    R["restore_isolation"]={"source_count":len(sources),"fallback_count":len(fallback),"framework_dependency_counts":{k:len(v.get("dependencies") or {}) for k,v in frameworks.items()},"source_kinds":["local_path" if pathlib.Path(x).is_absolute() else "other" for x in sources]}
+    need(not sources,"RESTORE_SOURCES_NOT_EMPTY")
+    need(not fallback,"RESTORE_FALLBACK_NOT_EMPTY")
+    need(all(not x.get("dependencies") for x in frameworks.values()),"RESTORE_FRAMEWORK_DEPENDENCIES")
     need(not list((root/"packages").rglob("*.nupkg")),"PACKAGE_ARCHIVE_FOUND")
     R["assets_sha256"]=sha(root/"obj"/"project.assets.json");R["external_graph_empty"]=True
     R["phase"]="compile_inputs"
