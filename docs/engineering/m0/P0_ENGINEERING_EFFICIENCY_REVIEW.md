@@ -396,3 +396,8 @@ C2 activation published non-force and verified at f8a64295fb34eedda7cb5afb532bbc
 
 
 M03–M05 activation published and verified cd72e09b42893ffb477a90b5cb35b9f21624a647, public repository, zero queued/in-progress/matching runs preflight. Observed [run 46509174994](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46509174994) attempt1, status in_progress. ISSUED; terminal evidence pending, P0 unchanged.
+
+
+## 61. D-145 managed reference proof complete
+
+[Combined acceptance](P0_D145_MANAGED_ACCEPTANCE_REVIEW.md), [M03–M05 terminal receipt](P0_D145_M03_M05_RECEIPT.json), run46509174994 job142167542452 attempt1 success, 212 pins and strict offline build, 6/6 validated plans, 30 negative rejections, 3 mandatory escalation cases, 4 direct termination probes, cheapest89400m vs FIFO154700m, equal 24/25 and60/62; 280.7182ms benchmark and cleanup. Disarmed d6eaf1940374e90d4500c39dd87253ecac61d596. Managed 5/5 PASS, native P0.12 NOT_RUN, P0 55%. Next read-only P0.11 readiness, no new CI authority.

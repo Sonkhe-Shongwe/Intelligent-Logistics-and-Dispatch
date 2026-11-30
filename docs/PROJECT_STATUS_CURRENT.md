@@ -133,3 +133,6 @@ D-145 [C2 managed reference receipt](engineering/m0/P0_D145_M01_M02_C2_RECEIPT.j
 
 
 D-145 [M03–M05 staged source preparation](engineering/m0/P0_D145_M03_M05_SOURCE_REVIEW.md): M03 deterministic baselines and M04 independent validator candidate source on isolated workflow-free branch; exact negative/lifecycle closure and controller pending, no build/runtime/points. P0.12 NOT_RUN, P0 11/20 (55%).
+
+
+D-145 [managed acceptance review](engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md): all five managed stages PASS at bounded synthetic scope; [M03–M05 receipt](engineering/m0/P0_D145_M03_M05_RECEIPT.json) run46509174994 attempt1, 6/6 plans zero violations, 30/30 negative rejections, 3 mandatory failures, four direct termination probes, cheapest89400m vs FIFO154700m equal service. Disarmed d6eaf1940374e90d4500c39dd87253ecac61d596. Native P0.12 NOT_RUN, P0 11/20 (55%).

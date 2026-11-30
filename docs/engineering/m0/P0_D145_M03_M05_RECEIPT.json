@@ -1,0 +1,2370 @@
+{
+  "operation_id": "LAP-P012-M03-M05-D145-20261130",
+  "activation_sha": "cd72e09b42893ffb477a90b5cb35b9f21624a647",
+  "run_id": "46509174994",
+  "run_attempt": "1",
+  "status": "M03_M05_REVIEW_REQUIRED",
+  "phase": "review_required",
+  "commands": [
+    {
+      "name": "sdk_version",
+      "exit": 0,
+      "seconds": 2.215238,
+      "output_sha256": "a391a16c2e43840573b47a7c336fc376a5f58e13cfafb1930a338034912d6dc7",
+      "tail": null
+    },
+    {
+      "name": "runtime_inventory",
+      "exit": 0,
+      "seconds": 0.369673,
+      "output_sha256": "eb3c76e215579818337e23177b1db1f1a06e0ba5024c1d436d3d5d3ccea58c2b",
+      "tail": null
+    },
+    {
+      "name": "restore",
+      "exit": 0,
+      "seconds": 4.056294,
+      "output_sha256": "cb56cb800437818b88e05290a7e42d2a06f6039e976ec03a69d4b0211bbbe506",
+      "tail": null
+    },
+    {
+      "name": "compile_items",
+      "exit": 0,
+      "seconds": 0.601389,
+      "output_sha256": "ec7e13082e393ebcc942d72281087c22f678b9bb5eb0ed757f2164bb03837aae",
+      "tail": null
+    },
+    {
+      "name": "build",
+      "exit": 0,
+      "seconds": 5.804422,
+      "output_sha256": "db87857ceadef0dc5985a6dd86853ae5b7335ded047b5c745263454febd164b2",
+      "tail": null
+    },
+    {
+      "name": "worker",
+      "exit": 0,
+      "seconds": 0.194848,
+      "output_sha256": "62afd7cf9aaaaff761ed5236aa67ad1f58a003263e40d16d05cc3708a5bb0985",
+      "tail": null
+    }
+  ],
+  "external_packages": 0,
+  "native_ortools": false,
+  "persistent_cache": false,
+  "artifact_upload": false,
+  "source_sha256": {
+    "Program.cs": "7e5b6bac6876068f03e64cbe8daa58173e8633b1ab78c22d8ebd29dc8e578d9b",
+    "Baseline.cs": "f6e098ae58fc3db13d4aaaad59bd816a3455a69672ada0ee8529c938570ef444",
+    "Baseline.csproj": "e468dbcf1ef9854674be16b974e19f51c6a44911997dafd89d13b742ba7d9432",
+    "T1.json": "9ac88d2992c6d5fb9693355574db17bd253214fa1f73b4b05bfb00ee3ebf4919",
+    "S25.json": "a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",
+    "fixture-manifest.json": "497f78a92bde9c80b9a2fb1c51210183c737ee58502ce0ebac031117f7474193",
+    "independent_validator.py": "4899d801a398f85e44de4b51c1540d72bed95b478ba0bfa4c27a46a4966097cd"
+  },
+  "toolchain_hashes": {
+    "dotnet.exe": "0a1b7ca731245de1f267a9c3c4d1ef8705e0821923fcdd6e0d61c31132f51240",
+    "sdk/10.0.404/MSBuild.dll": "3043cc9392f816045580bd0d80ab54576623e8316c7108510c10c6c9aaac4a88",
+    "sdk/10.0.404/Roslyn/Microsoft.CSharp.Core.targets": "a1c9c8bc54d3443e3a3a918e7384f2a8d4593534e096c5930d0cf96fb628b8f1",
+    "sdk/10.0.404/Roslyn/bincore/csc.dll": "ba32863cd72d260295d739ed26cd1019994fef9d14e171dbfb9bfd298f7db226"
+  },
+  "sdk": "10.0.404",
+  "restore_isolation": {
+    "source_count": 0,
+    "fallback_count": 0,
+    "framework_dependency_counts": {
+      "net10.0": 0
+    },
+    "source_kinds": []
+  },
+  "assets_sha256": "3346f496c792237ed050ed4c3210a28f5aa03ed55360bb640fb936c6e2241c4b",
+  "external_graph_empty": true,
+  "compile_inputs": [
+    "Baseline.cs",
+    "Program.cs"
+  ],
+  "worker_sha256": "afec2312cf49435aab738bc0cb33173c411e94056eae0104f6ba51079b35b269",
+  "host_before": {
+    "logical_cpus": 4,
+    "physical_total_bytes": 17174360064,
+    "physical_available_bytes": 14370787328,
+    "load_percent": 16
+  },
+  "worker": {
+    "status": "M03_REVIEW_REQUIRED",
+    "runtime": "10.0.15",
+    "fixture_sha256": "a5398b975afd259cb0886f4394d670c517c5c34346eba16e9e478ae7011f5e57",
+    "prep_ms": 68.1577,
+    "pairs": [
+      [
+        {
+          "Method": "FIFO",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                4,
+                2,
+                1
+              ],
+              "Metres": 26100,
+              "End": 3390,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                6,
+                3
+              ],
+              "Metres": 22400,
+              "End": 2840,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                21,
+                17,
+                7
+              ],
+              "Metres": 28800,
+              "End": 3480,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                23,
+                19
+              ],
+              "Metres": 10700,
+              "End": 1490,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                12,
+                11,
+                13,
+                10,
+                9
+              ],
+              "Metres": 24400,
+              "End": 3400,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                22,
+                20,
+                18
+              ],
+              "Metres": 26700,
+              "End": 3450,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 154700,
+          "Evaluations": 144,
+          "FirstFeasibleMs": 16.3872,
+          "SearchMs": 18.694
+        },
+        {
+          "Method": "CHEAPEST",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                2,
+                4,
+                1
+              ],
+              "Metres": 18100,
+              "End": 2590,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                3,
+                6
+              ],
+              "Metres": 14400,
+              "End": 2040,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                7,
+                12,
+                10,
+                13,
+                9
+              ],
+              "Metres": 13200,
+              "End": 2280,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                20,
+                11,
+                19,
+                22,
+                23
+              ],
+              "Metres": 12600,
+              "End": 2220,
+              "Cases": 16,
+              "Mass": 1600,
+              "Volume": 3200,
+              "Pallets": 16
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                21,
+                17,
+                18
+              ],
+              "Metres": 15500,
+              "End": 2330,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 89400,
+          "Evaluations": 1864,
+          "FirstFeasibleMs": 0.4331,
+          "SearchMs": 2.8683
+        }
+      ],
+      [
+        {
+          "Method": "CHEAPEST",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                2,
+                4,
+                1
+              ],
+              "Metres": 18100,
+              "End": 2590,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                3,
+                6
+              ],
+              "Metres": 14400,
+              "End": 2040,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                7,
+                12,
+                10,
+                13,
+                9
+              ],
+              "Metres": 13200,
+              "End": 2280,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                20,
+                11,
+                19,
+                22,
+                23
+              ],
+              "Metres": 12600,
+              "End": 2220,
+              "Cases": 16,
+              "Mass": 1600,
+              "Volume": 3200,
+              "Pallets": 16
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                21,
+                17,
+                18
+              ],
+              "Metres": 15500,
+              "End": 2330,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 89400,
+          "Evaluations": 1864,
+          "FirstFeasibleMs": 0.1557,
+          "SearchMs": 2.5103
+        },
+        {
+          "Method": "FIFO",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                4,
+                2,
+                1
+              ],
+              "Metres": 26100,
+              "End": 3390,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                6,
+                3
+              ],
+              "Metres": 22400,
+              "End": 2840,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                21,
+                17,
+                7
+              ],
+              "Metres": 28800,
+              "End": 3480,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                23,
+                19
+              ],
+              "Metres": 10700,
+              "End": 1490,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                12,
+                11,
+                13,
+                10,
+                9
+              ],
+              "Metres": 24400,
+              "End": 3400,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                22,
+                20,
+                18
+              ],
+              "Metres": 26700,
+              "End": 3450,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 154700,
+          "Evaluations": 144,
+          "FirstFeasibleMs": 0.049,
+          "SearchMs": 0.2998
+        }
+      ],
+      [
+        {
+          "Method": "FIFO",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                4,
+                2,
+                1
+              ],
+              "Metres": 26100,
+              "End": 3390,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                6,
+                3
+              ],
+              "Metres": 22400,
+              "End": 2840,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                21,
+                17,
+                7
+              ],
+              "Metres": 28800,
+              "End": 3480,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                23,
+                19
+              ],
+              "Metres": 10700,
+              "End": 1490,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                12,
+                11,
+                13,
+                10,
+                9
+              ],
+              "Metres": 24400,
+              "End": 3400,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                22,
+                20,
+                18
+              ],
+              "Metres": 26700,
+              "End": 3450,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 154700,
+          "Evaluations": 144,
+          "FirstFeasibleMs": 0.0352,
+          "SearchMs": 0.2843
+        },
+        {
+          "Method": "CHEAPEST",
+          "Fixture": "LAP-S25-v1",
+          "MatrixRevision": "MATRIX-S25-v1",
+          "Snapshot": "S25-v1",
+          "Rules": "RULE-S25-v1",
+          "Cost": "DISTANCE-M-v1",
+          "Lot": "SYNTHETIC-LOT-01",
+          "Lock": "LOCK-S25-v1",
+          "Status": "CANDIDATE_REVIEW_REQUIRED",
+          "Routes": [
+            {
+              "Vehicle": 0,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                5,
+                2,
+                4,
+                1
+              ],
+              "Metres": 18100,
+              "End": 2590,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 1,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                8,
+                3,
+                6
+              ],
+              "Metres": 14400,
+              "End": 2040,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 2,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 3,
+              "Profile": 1,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 4,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                7,
+                12,
+                10,
+                13,
+                9
+              ],
+              "Metres": 13200,
+              "End": 2280,
+              "Cases": 12,
+              "Mass": 1200,
+              "Volume": 2400,
+              "Pallets": 12
+            },
+            {
+              "Vehicle": 5,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                16,
+                15,
+                14
+              ],
+              "Metres": 15600,
+              "End": 2160,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 6,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 7,
+              "Profile": 2,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 8,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                20,
+                11,
+                19,
+                22,
+                23
+              ],
+              "Metres": 12600,
+              "End": 2220,
+              "Cases": 16,
+              "Mass": 1600,
+              "Volume": 3200,
+              "Pallets": 16
+            },
+            {
+              "Vehicle": 9,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [
+                24,
+                21,
+                17,
+                18
+              ],
+              "Metres": 15500,
+              "End": 2330,
+              "Cases": 8,
+              "Mass": 800,
+              "Volume": 1600,
+              "Pallets": 8
+            },
+            {
+              "Vehicle": 10,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            },
+            {
+              "Vehicle": 11,
+              "Profile": 3,
+              "Start": 0,
+              "Return": 0,
+              "Nodes": [],
+              "Metres": 0,
+              "End": 0,
+              "Cases": 0,
+              "Mass": 0,
+              "Volume": 0,
+              "Pallets": 0
+            }
+          ],
+          "Unserved": [
+            "J25"
+          ],
+          "Mandatory": 5,
+          "High": 5,
+          "Normal": 14,
+          "Cases": 60,
+          "Metres": 89400,
+          "Evaluations": 1864,
+          "FirstFeasibleMs": 0.1469,
+          "SearchMs": 2.6393
+        }
+      ]
+    ],
+    "negatives": [
+      {
+        "Method": "CHEAPEST",
+        "Fixture": "LAP-S25-v1",
+        "MatrixRevision": "MATRIX-S25-v1",
+        "Snapshot": "S25-v1",
+        "Rules": "RULE-S25-v1",
+        "Cost": "DISTANCE-M-v1",
+        "Lot": "SYNTHETIC-LOT-01",
+        "Lock": "LOCK-S25-v1",
+        "Status": "NO_USABLE_INCUMBENT",
+        "Routes": [
+          {
+            "Vehicle": 0,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [
+              5,
+              2,
+              4,
+              1
+            ],
+            "Metres": 18100,
+            "End": 2590,
+            "Cases": 8,
+            "Mass": 800,
+            "Volume": 1600,
+            "Pallets": 8
+          },
+          {
+            "Vehicle": 1,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 2,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 3,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 4,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 5,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 6,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 7,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 8,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 9,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 10,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 11,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          }
+        ],
+        "Unserved": [
+          "J03",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J18",
+          "J19",
+          "J20",
+          "J21",
+          "J22",
+          "J23",
+          "J24",
+          "J25"
+        ],
+        "Mandatory": 4,
+        "High": 0,
+        "Normal": 0,
+        "Cases": 8,
+        "Metres": 18100,
+        "Evaluations": 70,
+        "FirstFeasibleMs": -1,
+        "SearchMs": 0.1875
+      },
+      {
+        "Method": "CHEAPEST",
+        "Fixture": "LAP-S25-v1",
+        "MatrixRevision": "MATRIX-S25-v1",
+        "Snapshot": "S25-v1",
+        "Rules": "RULE-S25-v1",
+        "Cost": "DISTANCE-M-v1",
+        "Lot": "SYNTHETIC-LOT-01",
+        "Lock": "LOCK-S25-v1",
+        "Status": "NO_USABLE_INCUMBENT",
+        "Routes": [
+          {
+            "Vehicle": 0,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [
+              5,
+              2,
+              4,
+              1
+            ],
+            "Metres": 18100,
+            "End": 2590,
+            "Cases": 8,
+            "Mass": 800,
+            "Volume": 1600,
+            "Pallets": 8
+          },
+          {
+            "Vehicle": 1,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 2,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 3,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 4,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 5,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 6,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 7,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 8,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 9,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 10,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 11,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          }
+        ],
+        "Unserved": [
+          "J03",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J18",
+          "J19",
+          "J20",
+          "J21",
+          "J22",
+          "J23",
+          "J24",
+          "J25"
+        ],
+        "Mandatory": 4,
+        "High": 0,
+        "Normal": 0,
+        "Cases": 8,
+        "Metres": 18100,
+        "Evaluations": 108,
+        "FirstFeasibleMs": -1,
+        "SearchMs": 0.166
+      },
+      {
+        "Method": "CHEAPEST",
+        "Fixture": "LAP-S25-v1",
+        "MatrixRevision": "MATRIX-S25-v1",
+        "Snapshot": "S25-v1",
+        "Rules": "RULE-S25-v1",
+        "Cost": "DISTANCE-M-v1",
+        "Lot": "SYNTHETIC-LOT-01",
+        "Lock": "LOCK-S25-v1",
+        "Status": "NO_USABLE_INCUMBENT",
+        "Routes": [
+          {
+            "Vehicle": 0,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [
+              3,
+              4,
+              1
+            ],
+            "Metres": 13200,
+            "End": 1920,
+            "Cases": 7,
+            "Mass": 700,
+            "Volume": 1400,
+            "Pallets": 7
+          },
+          {
+            "Vehicle": 1,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [
+              5
+            ],
+            "Metres": 9400,
+            "End": 1180,
+            "Cases": 2,
+            "Mass": 200,
+            "Volume": 400,
+            "Pallets": 2
+          },
+          {
+            "Vehicle": 2,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 3,
+            "Profile": 1,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 4,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 5,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 6,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 7,
+            "Profile": 2,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 8,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 9,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 10,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          },
+          {
+            "Vehicle": 11,
+            "Profile": 3,
+            "Start": 0,
+            "Return": 0,
+            "Nodes": [],
+            "Metres": 0,
+            "End": 0,
+            "Cases": 0,
+            "Mass": 0,
+            "Volume": 0,
+            "Pallets": 0
+          }
+        ],
+        "Unserved": [
+          "J02",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J18",
+          "J19",
+          "J20",
+          "J21",
+          "J22",
+          "J23",
+          "J24",
+          "J25"
+        ],
+        "Mandatory": 4,
+        "High": 0,
+        "Normal": 0,
+        "Cases": 9,
+        "Metres": 22600,
+        "Evaluations": 112,
+        "FirstFeasibleMs": -1,
+        "SearchMs": 0.1349
+      }
+    ],
+    "elapsed_ms": 101.4974,
+    "allocated_bytes": 3867112,
+    "peak_working_set_bytes": 34504704,
+    "cpu_ms": 203.125
+  },
+  "baseline_validation": [
+    {
+      "pair": 1,
+      "method": "FIFO",
+      "validation_ms": 0.26500000001306034,
+      "plan_sha256": "318876f2a5161d717d85c442664016443e18f608732f57c18253f6421de6e7ad",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 154700,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    },
+    {
+      "pair": 1,
+      "method": "CHEAPEST",
+      "validation_ms": 0.19029999998565472,
+      "plan_sha256": "45f9a6476437dc1cd73b1ceb1fcf4c33e2f31a521edbbf39be8957f1bf7c14a1",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 89400,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    },
+    {
+      "pair": 2,
+      "method": "CHEAPEST",
+      "validation_ms": 0.18499999998766725,
+      "plan_sha256": "45f9a6476437dc1cd73b1ceb1fcf4c33e2f31a521edbbf39be8957f1bf7c14a1",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 89400,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    },
+    {
+      "pair": 2,
+      "method": "FIFO",
+      "validation_ms": 0.17739999998411804,
+      "plan_sha256": "318876f2a5161d717d85c442664016443e18f608732f57c18253f6421de6e7ad",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 154700,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    },
+    {
+      "pair": 3,
+      "method": "FIFO",
+      "validation_ms": 0.17239999999674183,
+      "plan_sha256": "318876f2a5161d717d85c442664016443e18f608732f57c18253f6421de6e7ad",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 154700,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    },
+    {
+      "pair": 3,
+      "method": "CHEAPEST",
+      "validation_ms": 0.16700000000469117,
+      "plan_sha256": "45f9a6476437dc1cd73b1ceb1fcf4c33e2f31a521edbbf39be8957f1bf7c14a1",
+      "validation": {
+        "hard_violations": 0,
+        "served": 24,
+        "cases": 60,
+        "metres": 89400,
+        "tiers": {
+          "mandatory": 5,
+          "high": 5,
+          "normal": 14
+        },
+        "unserved": [
+          "J25"
+        ]
+      },
+      "unserved_reasons": {
+        "J25": "UNKNOWN_INBOUND_TRAVEL"
+      }
+    }
+  ],
+  "search_summary_ms": {
+    "FIFO": {
+      "median": 0.2998,
+      "min": 0.2843,
+      "max": 18.694
+    },
+    "CHEAPEST": {
+      "median": 2.6393,
+      "min": 2.5103,
+      "max": 2.8683
+    }
+  },
+  "witness_validation": {
+    "hard_violations": 0,
+    "served": 24,
+    "cases": 60,
+    "metres": 182400,
+    "tiers": {
+      "mandatory": 5,
+      "high": 5,
+      "normal": 14
+    },
+    "unserved": [
+      "J25"
+    ]
+  },
+  "negative_validation": [
+    {
+      "case": "empty_eligibility",
+      "expected": "ELIGIBILITY",
+      "actual": "ELIGIBILITY"
+    },
+    {
+      "case": "stock_10",
+      "expected": "STOCK",
+      "actual": "STOCK"
+    },
+    {
+      "case": "mass_cap",
+      "expected": "CAPACITY_MASS",
+      "actual": "CAPACITY_MASS"
+    },
+    {
+      "case": "volume_cap",
+      "expected": "CAPACITY_VOLUME",
+      "actual": "CAPACITY_VOLUME"
+    },
+    {
+      "case": "pallet_cap",
+      "expected": "CAPACITY_PALLETS",
+      "actual": "CAPACITY_PALLETS"
+    },
+    {
+      "case": "shared_driver",
+      "expected": "RESOURCE_OVERLAP",
+      "actual": "RESOURCE_OVERLAP"
+    },
+    {
+      "case": "stale_Snapshot",
+      "expected": "STALE_SNAPSHOT",
+      "actual": "STALE_SNAPSHOT"
+    },
+    {
+      "case": "stale_MatrixRevision",
+      "expected": "STALE_MATRIXREVISION",
+      "actual": "STALE_MATRIXREVISION"
+    },
+    {
+      "case": "stale_Rules",
+      "expected": "STALE_RULES",
+      "actual": "STALE_RULES"
+    },
+    {
+      "case": "stale_Cost",
+      "expected": "STALE_COST",
+      "actual": "STALE_COST"
+    },
+    {
+      "case": "stale_Lot",
+      "expected": "STALE_LOT",
+      "actual": "STALE_LOT"
+    },
+    {
+      "case": "stale_lock",
+      "expected": "STALE_LOCK",
+      "actual": "STALE_LOCK"
+    },
+    {
+      "case": "arc_UNKNOWN",
+      "expected": "ARC_UNKNOWN",
+      "actual": "ARC_UNKNOWN"
+    },
+    {
+      "case": "arc_UNREACHABLE",
+      "expected": "ARC_UNREACHABLE",
+      "actual": "ARC_UNREACHABLE"
+    },
+    {
+      "case": "arc_UNSUPPORTED",
+      "expected": "ARC_UNSUPPORTED",
+      "actual": "ARC_UNSUPPORTED"
+    },
+    {
+      "case": "wrong_profile",
+      "expected": "PROFILE",
+      "actual": "PROFILE"
+    },
+    {
+      "case": "duplicate_visit",
+      "expected": "DUPLICATE_JOB",
+      "actual": "DUPLICATE_JOB"
+    },
+    {
+      "case": "incorrect_depot",
+      "expected": "DEPOT",
+      "actual": "DEPOT"
+    },
+    {
+      "case": "late_service",
+      "expected": "LATE_SERVICE",
+      "actual": "LATE_SERVICE"
+    },
+    {
+      "case": "late_return",
+      "expected": "LATE_RETURN",
+      "actual": "LATE_RETURN"
+    },
+    {
+      "case": "quantity_tamper",
+      "expected": "ROUTE_CLAIM_CASES",
+      "actual": "ROUTE_CLAIM_CASES"
+    },
+    {
+      "case": "cost_tamper",
+      "expected": "OBJECTIVE_METRES",
+      "actual": "OBJECTIVE_METRES"
+    },
+    {
+      "case": "unserved_tamper",
+      "expected": "UNSERVED_PARTITION",
+      "actual": "UNSERVED_PARTITION"
+    },
+    {
+      "case": "qualification",
+      "expected": "QUALIFICATION",
+      "actual": "QUALIFICATION"
+    }
+  ],
+  "exact_negative_validation": [
+    {
+      "case": "S25-B_J03",
+      "expected": "ELIGIBILITY",
+      "actual": "ELIGIBILITY"
+    },
+    {
+      "case": "S25-C_stock10",
+      "expected": "STOCK",
+      "actual": "STOCK"
+    },
+    {
+      "case": "S25-D_J02_mass",
+      "expected": "CAPACITY_MASS",
+      "actual": "CAPACITY_MASS"
+    },
+    {
+      "case": "S25-E_shared_driver",
+      "expected": "RESOURCE_OVERLAP",
+      "actual": "RESOURCE_OVERLAP"
+    },
+    {
+      "case": "S25-F_cycle",
+      "expected": "DUPLICATE_JOB",
+      "actual": "DUPLICATE_JOB"
+    },
+    {
+      "case": "S25-F_invalid_status",
+      "expected": "NO_USABLE_INCUMBENT",
+      "actual": "NO_USABLE_INCUMBENT"
+    }
+  ],
+  "benchmark_end_to_end_ms": 280.7181999999955,
+  "lifecycle": [
+    {
+      "event": "CANCELLED",
+      "validated_incumbent": false,
+      "disposition": "NO_USABLE_INCUMBENT",
+      "incumbent_sha256": null,
+      "worker_ready": true,
+      "worker_exit": 1,
+      "worker_exited": true,
+      "elapsed_seconds": 0.096981
+    },
+    {
+      "event": "CANCELLED",
+      "validated_incumbent": true,
+      "disposition": "RETAIN_VALIDATED_INCUMBENT",
+      "incumbent_sha256": "45f9a6476437dc1cd73b1ceb1fcf4c33e2f31a521edbbf39be8957f1bf7c14a1",
+      "worker_ready": true,
+      "worker_exit": 1,
+      "worker_exited": true,
+      "elapsed_seconds": 0.088204
+    },
+    {
+      "event": "TIMEOUT",
+      "validated_incumbent": false,
+      "disposition": "NO_USABLE_INCUMBENT",
+      "incumbent_sha256": null,
+      "worker_ready": true,
+      "worker_exit": 1,
+      "worker_exited": true,
+      "elapsed_seconds": 0.345289
+    },
+    {
+      "event": "TIMEOUT",
+      "validated_incumbent": true,
+      "disposition": "RETAIN_VALIDATED_INCUMBENT",
+      "incumbent_sha256": "45f9a6476437dc1cd73b1ceb1fcf4c33e2f31a521edbbf39be8957f1bf7c14a1",
+      "worker_ready": true,
+      "worker_exit": 1,
+      "worker_exited": true,
+      "elapsed_seconds": 0.344669
+    }
+  ],
+  "host_after": {
+    "logical_cpus": 4,
+    "physical_total_bytes": 17174360064,
+    "physical_available_bytes": 14353526784,
+    "load_percent": 16
+  },
+  "output_digest": "f2ac8b8ce0b536f241823b7ec55782dbf7654f4da160eeda131f06ca5d31635f",
+  "cleanup": true,
+  "elapsed_seconds": 14.323428,
+  "job_id": 142167542452,
+  "source_sha": "92c23245d2df5eb06fc33d5d2e9ed2c5ba6e88f6",
+  "source_tree": "6de4e798bd10bcdbcfd2e4699dbb045862bc1b81",
+  "disarm_sha": "d6eaf1940374e90d4500c39dd87253ecac61d596",
+  "run_conclusion": "success",
+  "review": "M03–M05 PASS at bounded managed reference scope. Cheapest insertion is strongest measured baseline, 89400m vs FIFO154700m, equal service; no global optimality or commercial saving claim. Lifecycle is direct owned sleep-worker cancellation/deadline, not native search cancellation. Hosted resource evidence only; no native P0.12 acceptance."
+}
