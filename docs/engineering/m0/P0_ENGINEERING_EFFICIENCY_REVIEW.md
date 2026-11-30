@@ -388,3 +388,8 @@ C2 activation published non-force and verified at f8a64295fb34eedda7cb5afb532bbc
 ## 59. D-145 M03/M04 staged source preparation
 
 [Source review](P0_D145_M03_M05_SOURCE_REVIEW.md), isolated qa/p0-12-managed-m03-m05-d145-20261130 source 9aa0e0bee155bac9e97ebf366b7fa59c2a920ff9, tree 9bf62f9c097024793593c831f95271eed57bf262, 211 blobs (208 accepted C2 unchanged, three additions). M03 FIFO/cheapest priority insertion, three paired repeats, no witness seed; M04 separately parsed independent validator and candidate rejection checks prepared. Exact original fixed negative/witness and M05 timing/resource/cancel/timeout/controller closure remain. No build/runtime or activation, no native credit; P0 11/20 (55%).
+
+
+## 60. D-145 M03–M05 prepared activation
+
+[Source review](P0_D145_M03_M05_SOURCE_REVIEW.md), source 92c23245d2df5eb06fc33d5d2e9ed2c5ba6e88f6, 212 pins, exact one-use activation cd72e09b42893ffb477a90b5cb35b9f21624a647, tree d09ffab5a6db52440ac3fac2cbfad4b6a88f6049. Exact negative and witness closure source, independent validation, repeated baseline/digests, bounded lifecycle probes, resource/timing receipt. PREPARED only, no build/runtime observed. D-145/D-143, R0, native D-144 hold, P0 55%.
