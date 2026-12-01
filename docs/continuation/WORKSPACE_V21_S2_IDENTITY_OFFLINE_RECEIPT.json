@@ -1,0 +1,37 @@
+{
+  "operation_id": "LAP-WORKSPACE-V21-S2-IDENTITY-OFFLINE-20261201",
+  "run_id": 46683688737,
+  "job_id": 142771683304,
+  "attempt": 1,
+  "source_sha": "50be6667a49a97a9196ed11340f11d450362df4a",
+  "source_tree": "27469420fe3acaf1f2b0de05277902ba76561fe3",
+  "activation_sha": "3fcc9b1be2a1286128d8bb360a176a1f78aed1da",
+  "disarm_sha": "dad9692e2bb6aab2951384e225612db28b9ee237",
+  "conclusion": "success",
+  "source_pins": 276,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 8,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 5,
+  "legacy_workspace_seconds": 7.652,
+  "legacy_s2_seconds": 0.109,
+  "v21_diagnostic_seconds": 25.284,
+  "reusable_s2_seconds": 0.48,
+  "s2_proof_selftests": 43,
+  "reusable_s2_test_groups": [
+    "test_fixed_child_and_input",
+    "test_manifest_scope",
+    "test_predecessor_state_hold",
+    "test_proof_identity_parser",
+    "test_raw_binding"
+  ],
+  "scope": "One standard public Windows x64 job, max10min/5min offline tests; disposable Git fixtures and mocks, no actual provider/advisory/archive/browser launch, owner device or remote write from runner",
+  "limitations": [
+    "Reusable S2 tests mock child execution and test predecessor hold, not a full positive live predecessor roundtrip",
+    "No physical reusable S2 execution or provider traffic",
+    "Guided interface not yet implemented",
+    "No new P0 acceptance"
+  ]
+}
