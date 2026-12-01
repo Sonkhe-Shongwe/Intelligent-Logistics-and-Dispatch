@@ -28,6 +28,7 @@ def field(v):
 def safe_name(name, directory=False):
     if directory and name.endswith("/"): name=name[:-1]
     parts=name.split("/")
+    need(len(name)<=512 and all(not re.fullmatch(r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?",p) for p in parts),"RESERVED_OR_LONG_PATH")
     need(all(p not in ("",".","..") and not p.endswith((" ",".")) and not re.search(r'[\x00-\x1f\x7f\\:*?"<>|]',p) for p in parts),"UNSAFE_PATH")
     return name
 
@@ -104,6 +105,7 @@ def selftest():
     check("checksum",bytes(bad),"CHECKSUM")
     check("entry_cap",fixture([("package/a",b"0"),("package/b",b"0")]),"ENTRY_CAP",1)
     check("alignment",b"x","ALIGNMENT_OR_CAP")
+    check("reserved",fixture([("package/CON.txt",b"0")]),"RESERVED_OR_LONG_PATH")
     check("file_ancestor",fixture([("package/a",b"0"),("package/a/b",b"0")]),"FILE_ANCESTOR")
     check("file_descendant",fixture([("package/a/b",b"0"),("package/a",b"0")]),"FILE_DESCENDANT")
     return results
