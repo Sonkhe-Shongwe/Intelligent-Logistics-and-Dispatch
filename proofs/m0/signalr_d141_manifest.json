@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "operation": "LAP-P013-SIGNALR-SPLIT-D141-20261130",
+  "source_base": "0499100563cb6387e9b2ca96eb6b9871ceac6f42",
+  "prior_auth_blob": "10c4685e92d2fb354b60ca277b810f8c79462582",
+  "prior_simulation_blob": "eeef6677ebc0198943ea9f8259a9e34f405ee5ae",
+  "prior_lock_blobs": [
+    "914b02a5e07b4ad73a883809ca7ea3318b213369",
+    "fffd0e3cc6d71dd4da5e19a23c76ddb85b1f9338"
+  ],
+  "prior_receipts": [
+    "88ae3e7966bd10994535800fa2731bfa66089e36",
+    "647e0f8564efe2e512037e7f7ccb987c602adae9"
+  ],
+  "packages": {
+    "microsoft.aspnetcore.identity.entityframeworkcore": {
+      "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "version": "10.0.15",
+      "bytes": 96814,
+      "sha512": "1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==",
+      "sha256": null,
+      "signed": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g==",
+      "prior": "D-118"
+    },
+    "microsoft.entityframeworkcore": {
+      "id": "Microsoft.EntityFrameworkCore",
+      "version": "10.0.15",
+      "bytes": 1428052,
+      "sha512": "Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==",
+      "sha256": null,
+      "signed": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw==",
+      "prior": "D-118"
+    },
+    "microsoft.entityframeworkcore.relational": {
+      "id": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "10.0.15",
+      "bytes": 1043731,
+      "sha512": "ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==",
+      "sha256": null,
+      "signed": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
+      "prior": "D-118"
+    },
+    "microsoft.entityframeworkcore.sqlite.core": {
+      "id": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "version": "10.0.15",
+      "bytes": 185880,
+      "sha512": "3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==",
+      "sha256": null,
+      "signed": "+StxCQ7r+6JOt37kltnnJo07Ik7KZEPYCNRWgOM0x2Cy4fKYaE8kB3YOwJF//4uIXZdkzvNgtE+6V6HsLZcQMQ==",
+      "prior": "D-118"
+    },
+    "sqlite": {
+      "id": "SQLite",
+      "version": "3.54.1",
+      "bytes": 27581786,
+      "sha512": "rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==",
+      "sha256": null,
+      "signed": "PVpXeQFwnsQ1vXFEiZR3JYYdzmsPLtxObig62uHVfeVOVX8hAemTpr3bRC1n+eVvrohV2BQ/fuQpXaj59uVnHw==",
+      "prior": "D-118"
+    },
+    "sqlitepclraw.bundle_e_sqlite3": {
+      "id": "SQLitePCLRaw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 16152,
+      "sha512": "EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==",
+      "sha256": null,
+      "signed": "SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ==",
+      "prior": "D-118"
+    },
+    "microsoft.data.sqlite.core": {
+      "id": "Microsoft.Data.Sqlite.Core",
+      "version": "10.0.15",
+      "bytes": 208451,
+      "sha512": "eGkeotCCTox6XLG5s42KtschJlxmTJnPPzlmdvI8oc8Q4b4eL4Yku8Q39BtzQ04+etzaW34YbdqVsTL5y5zbGA==",
+      "sha256": null,
+      "signed": "mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A==",
+      "prior": "D-118"
+    },
+    "microsoft.entityframeworkcore.abstractions": {
+      "id": "Microsoft.EntityFrameworkCore.Abstractions",
+      "version": "10.0.15",
+      "bytes": 54046,
+      "sha512": "oRyWy9Ei2lvt5IILzYbzLrP4xAn6p5GCs3M+bC8l/D4MkxxtUw8+Y6xt9neNW47dAXBT+QRPc+nXDvTm1YlJPA==",
+      "sha256": null,
+      "signed": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ==",
+      "prior": "D-118"
+    },
+    "microsoft.entityframeworkcore.analyzers": {
+      "id": "Microsoft.EntityFrameworkCore.Analyzers",
+      "version": "10.0.15",
+      "bytes": 52002,
+      "sha512": "R4O1gQkeRva4PBso1KutuZkj6nD++72xFG5xBCJpCjcZiMLrrp+PCdh//2W3VE+oj1XhS8BVU5taQEmWUEynWw==",
+      "sha256": null,
+      "signed": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA==",
+      "prior": "D-118"
+    },
+    "microsoft.extensions.dependencymodel": {
+      "id": "Microsoft.Extensions.DependencyModel",
+      "version": "10.0.15",
+      "bytes": 269162,
+      "sha512": "HTnr+2XqwxY4/MGJk0QsyeyYySiB3xZDBGT5sEDFyu32SlM/AdkQlCZlE61VDFtMTs7xi+5JTq51BTkeePuBDw==",
+      "sha256": null,
+      "signed": "087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw==",
+      "prior": "D-118"
+    },
+    "sqlitepclraw.config.e_sqlite3": {
+      "id": "SQLitePCLRaw.config.e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 31081,
+      "sha512": "CiXpXuMj3f64/JINJlUbSv7YVKPZ3agzw1BzMasgQ+DJ8W1iwhAFYDc6/CDlTT9p9Cq91tpude99zA6oYbWvEg==",
+      "sha256": null,
+      "signed": "aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q==",
+      "prior": "D-118"
+    },
+    "sqlitepclraw.core": {
+      "id": "SQLitePCLRaw.core",
+      "version": "3.0.5",
+      "bytes": 58944,
+      "sha512": "JCCdZVJ+D4K7ThUbYQGV05y0cyiRzh8OK6CWU3HaOB8eY2zZJWrn3Ft2xgTjbTO3ymOv3gnmqKQKmy/LXwGqAw==",
+      "sha256": null,
+      "signed": "k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ==",
+      "prior": "D-118"
+    },
+    "sqlitepclraw.provider.e_sqlite3": {
+      "id": "SQLitePCLRaw.provider.e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 78260,
+      "sha512": "cW7pWhJGlc5bLiyDRQnmaZFYW1rRhDtMxtE1/geN/i0uhnoug5eN7wm4aRgzNwgDJR95JTflkgNFUFSsJPgsyQ==",
+      "sha256": null,
+      "signed": "um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
+      "prior": "D-118"
+    },
+    "microsoft.aspnetcore.connections.abstractions": {
+      "id": "Microsoft.AspNetCore.Connections.Abstractions",
+      "version": "10.0.15",
+      "bytes": 163559,
+      "sha512": "AH8gDY8s0/9G0JLwHYIUDCnUPTt93rpS7nziSGc5Vn9XRWS23kiGXCyegcw9XA6NT1WzAJjYEnDoBm3u8DH92Q==",
+      "sha256": "7b57eec623ed79ca798f5f203b084b135498b31116ae0b96cb70e6eb414d47f2",
+      "signed": "gdR+wQ8UudWmp0zMxPYCQatkM6W8zkPQJQe/UpC2r4AQfJaB8CEKDVSnfqU6bdF4qhWtNHC9Qf0TCbWAaVCOCQ==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.http.connections.client": {
+      "id": "Microsoft.AspNetCore.Http.Connections.Client",
+      "version": "10.0.15",
+      "bytes": 252142,
+      "sha512": "G320kt/3mQ1qQRnfqE5aRas2Rn0JlIH0ZEYoa8QZOPt9ByJQQm94f8GKAu43h2TH33cKn0HzwBoVxZHT4pQjlw==",
+      "sha256": "2731f9493222445b337d9491c488a07adffdce021beea35bfb2cc593e70f151d",
+      "signed": "TxR1UiKDHUrKzVmiPrlF5QWROgk1GqmIAxUioZi1QaLi5fAhAgcjbs1odpoKDSfv8RxJXTPmAoQLgObZwighlg==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.http.connections.common": {
+      "id": "Microsoft.AspNetCore.Http.Connections.Common",
+      "version": "10.0.15",
+      "bytes": 93036,
+      "sha512": "wys821fC0VZOn87i7F2CLi/sjCjYiN6ogzzR9shR4V5xFfVvfrfII+fjQKvUdRKPIXpoeW8aC0IRr+QK/2VryQ==",
+      "sha256": "2af33129eba09a017f8e99140010ed73d13aa41a47b9c8f3a48db7de3fcb03f7",
+      "signed": "lERai3qk54hE7DztFoIMZ9d3E2SJbPwIZcmS+pciOxjHA+X7lW4nQ9+DZHhq8YZuK6DlXEzWzwSuzcinWS4tXA==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.signalr.client": {
+      "id": "Microsoft.AspNetCore.SignalR.Client",
+      "version": "10.0.15",
+      "bytes": 82786,
+      "sha512": "q3+vj+ftYYvtsC2xZndOq/6ooMaM6XKzllPYoFpdvlssfgUtyMa0IpERdSyfhB1fGH/4KB904cyOFuIbqrgd4w==",
+      "sha256": "71ed60c5c46cdb165388494c9314f59f28c6ea6c408c53a117d1e37eec321a60",
+      "signed": "mmv6w8Gt10Nqd7kz29V0IqnzrcYUeokmt1nufabfOth50LXYB2KNCzqCAfP9GO+iDc3iRuReX418uAnJjuma/A==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.signalr.client.core": {
+      "id": "Microsoft.AspNetCore.SignalR.Client.Core",
+      "version": "10.0.15",
+      "bytes": 404405,
+      "sha512": "tzBRppA3hzLjD4keg/jmfykksX7ns/IDgKEJSSK2UR3yrFTj+xv0O34cpCJvGoBcCHkJikkPIoN0Audo0tsmlg==",
+      "sha256": "2817b0e05b2743957b2c4f9588e2dbdbf1807baa798858bb6ec1244877ba92c7",
+      "signed": "z19Lex/ADfsq2XiJoFV1RkVqgmk3P4HTEzDdQmWHxf0Tv5jhzMZXrIxUIure193M1b0mgsQoLbK3bivcQkqKvw==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.signalr.common": {
+      "id": "Microsoft.AspNetCore.SignalR.Common",
+      "version": "10.0.15",
+      "bytes": 122999,
+      "sha512": "sOpe0oYuoVwCJKTLaEpwtL4mrqP9b205SjkUkPnTzbrGGDSrtI40p9qP79D06xf8HDERpdGC80v+tSP8b8DB+Q==",
+      "sha256": "32deda57bd249cabceed995ba58c9eb986f90eb917a35275a0dd5f512e7ea317",
+      "signed": "YJ7JXv0P2NZ72ZrYQ40DI2nPDvSeoVFe51Mgm50sckjF+2IwAgSbEGj+Ekz/ojymkKSNY6jB1Kn4AlQePqNwWg==",
+      "prior": "D-135"
+    },
+    "microsoft.aspnetcore.signalr.protocols.json": {
+      "id": "Microsoft.AspNetCore.SignalR.Protocols.Json",
+      "version": "10.0.15",
+      "bytes": 113014,
+      "sha512": "2nVVw0KW0u2Jra6NADKSOPkHAWgNOtuKGTjBysxjHCZkolGbD92MptrbXUNjbGbtANYW5i6zIbGoE5fgdp3gwQ==",
+      "sha256": "6988bd14d0b82ee6a0c7c471c089b3bc84823fbff7029be9bc8a76852d7313f4",
+      "signed": "FrNeCUyhsOQ0qV+s+pWU17MIlVTPU0qMp/c/Bn3zCRkoPoH05QfF3fsR+narKVke4pi5lMs3myEFH8IUZ0M9Mw==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.dependencyinjection": {
+      "id": "Microsoft.Extensions.DependencyInjection",
+      "version": "10.0.15",
+      "bytes": 349626,
+      "sha512": "ksorDyXnMansZdnvkdQ7tVT355WZu5i4TbBZ/dmzB9RMNi5vvu+fpPZmWnQPOpx2NZCpYQ72WLKbqSngmnexVQ==",
+      "sha256": "dab1222fd1f7854869ed0c7302f85456c333370115223ab8224b2f5d2bfb6218",
+      "signed": "7DUIgHeJpBs1RG0hYwWDOImXP03+uPrV5KtyUPxrZsiWadlg95aYijNKCZ2j2UmufQAmN6XEQfx4B/J6TuE7lg==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.dependencyinjection.abstractions": {
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "10.0.15",
+      "bytes": 283999,
+      "sha512": "/BgAnpJqGZShUhmN819eO638XinCiSfAhd6msE/Wa3Hp18bj+9YpV7PQiZRXtUYlEWy+fuR8dKCGDxuTtmG1Tw==",
+      "sha256": "0192135c4c8cf40f6287c64e482e0d0c0e5ee2893ae1624e79f91c034e7b06e2",
+      "signed": "KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.features": {
+      "id": "Microsoft.Extensions.Features",
+      "version": "10.0.15",
+      "bytes": 91974,
+      "sha512": "sdv7FxQV5lsHPGVMraMWMYz4KeXqMiNgkDwYZ4rNKaZLNN80+HNVZEa/vibLchk1lW7NPsChh9zoSK6AXjwA6Q==",
+      "sha256": "94064ccd354f4b36bdeddcd9a320e49521d5c72334d78e23784ea0deda31207f",
+      "signed": "IJmW3kUfW834XV01Q08fluFhKRfxCw21eyIiF3PCtF3THHSjj8AOOroGCORr0mW0JMH0E389UNdGyssxLcgsKg==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.logging": {
+      "id": "Microsoft.Extensions.Logging",
+      "version": "10.0.15",
+      "bytes": 228236,
+      "sha512": "pImcV5GyMudgKp/86Oh/hHSF/gEFZsY+QLU4hBcpCNORw4cykfUiKcNJL2BN/QEE+dLhwSC+kazdhEpTlIranw==",
+      "sha256": "35248b4aa3017ab98ec3bc7ef63ab4029c7ea208fd5833dc7d6ec01b78f07f04",
+      "signed": "Vya6t+hqCLeoZsbsJo5FzrEoOTK7syIeuaxLl3F8QagD3sXVxAQgmVEq5+jaA4gQ4yreg27fZ8gJH96bWtxoBQ==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.logging.abstractions": {
+      "id": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "10.0.15",
+      "bytes": 807959,
+      "sha512": "BxDcU6n0HWlprUFwWrpkNocsSmojQT9hb+mwDqKdk3CtwTuynGPM0zmRLoWXrE7Z/6QYK5TAVcGLPRp/qukYBg==",
+      "sha256": "e4f897f294eaf318276f6e5d16fbd5b9fc5465d9b088007416beef94062f098b",
+      "signed": "s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.options": {
+      "id": "Microsoft.Extensions.Options",
+      "version": "10.0.15",
+      "bytes": 491672,
+      "sha512": "SoCO6AnicoTxVNgs3n10QZh4t9aXzHPdkzytW6yLng53y6WVeP81JVlmmBlXVBhgE0Qpx2mz3aEMUewKsSMQWw==",
+      "sha256": "f0987e03909500400b6e916daefec5b1efe934a26ec6bf5f060a918d56b4fa63",
+      "signed": "vF3ghTChyyX3BDqRFUurk+fn8vZySFmWHm4vIeeOQbBrjnPqWrr5ceyCb1jrGpMasYdcK9IuJskLVQZWBfNxCg==",
+      "prior": "D-135"
+    },
+    "microsoft.extensions.primitives": {
+      "id": "Microsoft.Extensions.Primitives",
+      "version": "10.0.15",
+      "bytes": 207121,
+      "sha512": "M4UJKPQVXS4uIIf7g3cEyPTSau0hKWp6wXdFOoZ9i7+wiAcfieAjveY0qk1JY03c3Opxj3r+iLRzTKdfXLAAsw==",
+      "sha256": "5be133916801ba62ce03dde9367b7a88e0bebf99f844b598fd22b4f6f360f6c5",
+      "signed": "NjzLiZ1/bYx8VwLqHxNnCfDTQQbCY7P1dwT7JM5FiANiaSfI6UKHi0/sla+jyRbOIbPAMJkhWQ/9pH3tMf+IrQ==",
+      "prior": "D-135"
+    }
+  },
+  "reviewed_imports": {
+    "microsoft.entityframeworkcore/10.0.15/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props": "53aa2060a8bdc73506ff9cec8670f83b31a421c55d1f9578ef50a61e09d24954",
+    "sqlite/3.54.1/buildTransitive/net9.0/SQLite.targets": "9c4fd2ab19c6daa7767c5d2f58c0c6eeec33f883ed068c29c94bdc3a2969c226"
+  },
+  "signalr_dlls": {
+    "microsoft.aspnetcore.connections.abstractions": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Connections.Abstractions.dll",
+        "bytes": 43344,
+        "sha256": "ecd4b44008553830f54bea1293e6ba3ecfef28275c01a9f562fd63ac6c361d4d",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.http.connections.client": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Http.Connections.Client.dll",
+        "bytes": 116520,
+        "sha256": "01e1e412a4db4243003b25225d66a3d258b05cfbfcdfa1bbe0db3285f4363548",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.http.connections.common": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.Http.Connections.Common.dll",
+        "bytes": 28968,
+        "sha256": "63847ce2fa9a9f70ed7cdcb89205d30b847862d8ba28f8674893f2680b20700d",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.signalr.client": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.dll",
+        "bytes": 20776,
+        "sha256": "e43bf73704bb62c36d7b6271637641fc175226d7f2128625108836cf3f04ddd1",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.signalr.client.core": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+        "bytes": 211240,
+        "sha256": "e82e983306e23bbf6a9fccf0f368b7574d1e08f48e969f17c84318314f7e1d3b",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.signalr.common": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Common.dll",
+        "bytes": 42792,
+        "sha256": "e2fdb6382db77c5c7b9c6b375a73b8c5a3c6465e959517a67a6dbbc4eddfe6f4",
+        "verified": true
+      }
+    ],
+    "microsoft.aspnetcore.signalr.protocols.json": [
+      {
+        "path": "lib/net10.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+        "bytes": 38184,
+        "sha256": "5880de723a57a937679f22da0ba007a34dc678cea68ad970e1f7054403d76cf2",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.dependencyinjection": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll",
+        "bytes": 95528,
+        "sha256": "f89a743daecfae9bae17de7d21cd13b886dc7e969a4ae6b174a308ad57e1af71",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.dependencyinjection.abstractions": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "bytes": 65872,
+        "sha256": "16089974a0a87a0cffffa6a0c778314c21776ca4093ed098bb866c65bd2e75eb",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.features": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Features.dll",
+        "bytes": 26448,
+        "sha256": "6af47f8efc3ae4abd455ac22d62a371201b0bea5623c11a011c55eb191625743",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.logging": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Logging.dll",
+        "bytes": 51496,
+        "sha256": "bdd49b25d0fdfe6561dc60332886dd5526bb9620fd73e08d1d9d3dcddfc96551",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.logging.abstractions": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll",
+        "bytes": 66856,
+        "sha256": "7bccdf600978551f2dda2031b07e57ca8500c6a511685cdde2f3fe92d015d0cc",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.options": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Options.dll",
+        "bytes": 65320,
+        "sha256": "9efeba66804be6ee5b32e0c0c76cc04f0b98168d44f9441a92541809e6e45271",
+        "verified": true
+      }
+    ],
+    "microsoft.extensions.primitives": [
+      {
+        "path": "lib/net10.0/Microsoft.Extensions.Primitives.dll",
+        "bytes": 44880,
+        "sha256": "f3b14a9f611092703746f1f5122878582c798094238ce423a56dcc4662c97c46",
+        "verified": true
+      }
+    ]
+  },
+  "native_sha256": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f",
+  "split": {
+    "server": {
+      "lock": "sqlite_restore_observed_lock.json",
+      "sha256": "25d9f9dd050ee96dd691f2e3d0538b254c1e308420dfefa957f1139853479e4e",
+      "packages": [
+        "microsoft.aspnetcore.identity.entityframeworkcore",
+        "microsoft.entityframeworkcore",
+        "microsoft.entityframeworkcore.relational",
+        "microsoft.entityframeworkcore.sqlite.core",
+        "sqlite",
+        "sqlitepclraw.bundle_e_sqlite3",
+        "microsoft.data.sqlite.core",
+        "microsoft.entityframeworkcore.abstractions",
+        "microsoft.entityframeworkcore.analyzers",
+        "microsoft.extensions.dependencymodel",
+        "sqlitepclraw.config.e_sqlite3",
+        "sqlitepclraw.core",
+        "sqlitepclraw.provider.e_sqlite3"
+      ]
+    },
+    "client": {
+      "lock": "signalr_d132_candidate_lock.json",
+      "sha256": "0bc591b4d6f43ca7730183a76861fa31798dc9c335a325d1ed3de5a9dcf1dc11",
+      "packages": [
+        "microsoft.aspnetcore.connections.abstractions",
+        "microsoft.aspnetcore.http.connections.client",
+        "microsoft.aspnetcore.http.connections.common",
+        "microsoft.aspnetcore.signalr.client",
+        "microsoft.aspnetcore.signalr.client.core",
+        "microsoft.aspnetcore.signalr.common",
+        "microsoft.aspnetcore.signalr.protocols.json",
+        "microsoft.extensions.dependencyinjection",
+        "microsoft.extensions.dependencyinjection.abstractions",
+        "microsoft.extensions.features",
+        "microsoft.extensions.logging",
+        "microsoft.extensions.logging.abstractions",
+        "microsoft.extensions.options",
+        "microsoft.extensions.primitives"
+      ]
+    }
+  }
+}
