@@ -13,3 +13,21 @@ Source preparation changes only workspace controller, new offline test file and 
 [Receipt](WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json), [GitHub Actions run](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46679191784), job 142755480240 attempt 1 SUCCESS. Exact source e5759a3473735891bb10255055fb8eb34b281726, tree 6aade49a1f263691016caa85f15bc138d836e44f; 274 pins. Seven legacy workspace, eight S2 adapter and seven V2.1 unittest groups passed, as did 43 S2 proof cases. V2.1 tests exercised same-source consecutive manifest-only identities, expiry and invalid manifest holds, previous receipt identity, preservation of the unchanged owner fixture checkout, interrupted journal, and lost push response recovered by remote readback without re-execution. No actual owner-device or provider execution. One-use CI disarmed at 27fded84b48427d86e4cfecc0f8df255ce2b6b56, exact source tree restored.
 
 Stage 1 is OFFLINE_VERIFIED, not physical certification. The new reusable adapter currently covers the diagnostic only; S2 remains unchanged, consumed and suspended. The next gate is a separately requested benign physical pilot using a reviewed launcher sync, followed by a manifest-only task with the same launcher and no extra sync. No automatic unknown-outcome replay, no unattended agent, no additional service cost, no P0 acceptance credit.
+
+## Physical pilot leg 1: diagnostic02 READY
+
+Owner requested continuation. Exact verified stage1 source e5759a3473735891bb10255055fb8eb34b281726, tree 6aade49a1f263691016caa85f15bc138d836e44f, launcher 5ce9caf4b33e6e82e9a65860670885d92bfb0f99; [prior physical diagnostic01 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/987e994578bfac396588738aa281552d171c4ce2) reverified at exact remote ref, historical manifest ancestor and one added receipt path. New [active manifest](../../workspace/ACTIVE_TASK.json) uses diagnostic-v2, no provider traffic, expiry 2026-12-03T15:31:41Z; diagnostic02 ref absent at preparation. S2 remains suspended and task04 consumed.
+
+Run from existing repository in Administrator PowerShell, separately:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful return to prompt:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Expected WORKSPACE_RECEIPT_PUBLISHED (or verified WORKSPACE_ALREADY_PUBLISHED); then tell ChatGPT next. No START, browser or manual Git push. On WORKSPACE_STOP preserve journal and report short code; no replay. Independently verify receipt identity/source/parent/content and record leg1 before issuing diagnostic03 with identical source/launcher and no sync. Physical leg2 pending. P0 55%, R0.

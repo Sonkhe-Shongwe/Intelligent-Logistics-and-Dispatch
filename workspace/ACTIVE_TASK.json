@@ -1,24 +1,26 @@
 {
-  "schema": 1,
-  "id": "D158-S2-WORKSPACE-04",
-  "status": "RECONCILED",
-  "authority": "D-158/D-159",
-  "adapter": "s2-existing-browser-v2",
-  "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
-  "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
-  "runner_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
-  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
-  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+  "schema": 2,
+  "id": "D159-LOCAL-DIAGNOSTIC-02",
+  "status": "READY",
+  "authority": "D-159",
+  "adapter": "diagnostic-v2",
+  "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
+  "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
+  "runner_blob": "5ce9caf4b33e6e82e9a65860670885d92bfb0f99",
+  "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-02",
+  "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-02.json",
   "publish": true,
-  "network_scope": "github+npm+openfreemap-bounded",
+  "network_scope": "github-only",
   "s2_suspended": true,
-  "pins": {
-    "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
-    "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
-    "proofs/m0/map-s2/proof.css": "501a209a54028e8406f9c81bbc74f35ef9a90ac8",
-    "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
-    "proofs/m0/map-s2/run_s2.py": "8fed2fa31f45a516de4cc95abdc5e594e6b6352e",
-    "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
-    "scripts/workspace_s2.py": "ca9c10b8bad38c0520b66833f5a709ab487d06bf"
+  "issued_at": "2026-12-01T15:31:41Z",
+  "expires_at": "2026-12-03T15:31:41Z",
+  "limits": {
+    "execution": "foreground",
+    "provider_requests": 0,
+    "manual_interaction": false
+  },
+  "predecessor": {
+    "id": "D159-LOCAL-DIAGNOSTIC-01",
+    "commit": "987e994578bfac396588738aa281552d171c4ce2"
   }
 }

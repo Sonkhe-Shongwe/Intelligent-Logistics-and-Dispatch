@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-STAGE1-OFFLINE-VERIFIED",
-    "parent_sha": "d880946c395a705aec52f17f28639334ea0d0e82",
+    "id": "LAP-WORKSPACE-V21-PHYSICAL-PILOT02-READY",
+    "parent_sha": "a5c4d321825422082804fef38de326bd5bc2241c",
     "date": "2026-12-01",
-    "scope": "Reconcile verified V2.1 foundation offline and disarm; existing consumed S2 task remains suspended",
+    "scope": "Fresh benign diagnostic-only V2.1 physical pilot first leg; exact offline verified launcher; S2 suspended",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "BLOCKED",
-    "scope": "D-158 actual target online rendering proved, interactive acceptance incomplete; task04 consumed",
-    "next_action": "Workspace V2.1 stage1 offline PASS; next separately requested benign physical pilot to verify trusted launcher sync and manifest-only subsequent task without changing local checkout. Only then extend S2 adapter to manifest-driven identity and guided acceptance. Task04 consumed/suspended; no task05 or new provider execution. P0 55%, R0.",
+    "status": "IN_PROGRESS",
+    "scope": "Workspace V2.1 physical pilot first leg, benign fixed diagnostic; preserve S2 task04 consumed and suspended",
+    "next_action": "D159-LOCAL-DIAGNOSTIC-02 READY/REQUESTED, expires 2026-12-03T15:31:41Z. Owner separately runs py -3 scripts/repo_flow.py sync once, confirms successful sync, then py -3 -B scripts/workspace.py run. Retrieve and independently review exact receipt before preparing diagnostic03 against the identical source and launcher, with no second sync. No START, browser, npm, provider, new credentials or S2 execution. No replay or P0 credit. R0.",
     "read": [
       "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
       "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json",
@@ -306,21 +306,20 @@
       "Task04 offline run46670005448/job142722319212 attempt1 SUCCESS: 270 source pins, Python/JS syntax, 7+8 workspace groups, 43 proof selftests (36 policy + 7 loopback HTTP). Disarmed 417e6d5f101898455135249c5219693005ee3068 exact source tree restored. Task04 READY/REQUESTED, task03 consumed. Original consent gate unchanged, separate commands. No owner/provider execution or acceptance points.",
       "Task04 actual physical owner receipt independently retrieved, exact source parent/one-path addition/manifest binding and terminal raw SHA matched. Structural sync 271 files/1537 links/106 requirements; 43 offline checks PASS, explicit START received, fresh 27-identity advisory response empty, exact package/five hashes, ordinary Chrome WebGL2 and visible attribution, approved canonical style hash validated with backup_alias_normalised, actual primary TileJSON and raster/vector/glyph/sprite rendering. 33 HTTP200 provider requests, 3138569 bytes, 98.3s; zero browser errors and session_held false, cleanup true. Initial Gauteng parity true; national, Cape and Durban rendered with timings 4848.1/974.3/940.7ms (initial Gauteng 4911.7ms), only Durban owner-confirmed; screenshots show national/Cape/Durban geography and attribution but are not a substitute for missing recorded confirmations. Browser finished with zero of 100 measured Gauteng interactions, no keyboard/pointer, no return Gauteng, no blocked local interaction or reconnect. BROWSER_EVIDENCE_INCOMPLETE, not a provider/render failure. Task04 consumed. P0.11 remains PARTIAL; P0 11/20, 55%. Do not combine partial observations into a full session PASS or claim road coverage/real outage. No new provider execution authorised by this receipt.",
       "Workspace V2.1 stage1 candidate prepared; task04 remains consumed/suspended, no task05. Dedicated V2.1 diagnostic manifest schema, predecessor receipt verification, unchanged trusted runner and prior receipt constraints, new offline fixture tests. Source-only; no acceptance.",
-      "V2.1 stage1 offline verified run46679191784/job142755480240 attempt1; 274 source pins, Python/JS existing syntax checks, 7 legacy + 8 S2 + 7 V2.1 unittest groups, 43 S2 selftests PASS. Disarm 27fded84b48427d86e4cfecc0f8df255ce2b6b56 restores exact source tree. Reusable diagnostic IDs and data-only task sequence verified on disposable Git fixtures, not owner device; S2 adapter not migrated; original task04 unchanged. No new acceptance."
+      "V2.1 stage1 offline verified run46679191784/job142755480240 attempt1; 274 source pins, Python/JS existing syntax checks, 7 legacy + 8 S2 + 7 V2.1 unittest groups, 43 S2 selftests PASS. Disarm 27fded84b48427d86e4cfecc0f8df255ce2b6b56 restores exact source tree. Reusable diagnostic IDs and data-only task sequence verified on disposable Git fixtures, not owner device; S2 adapter not migrated; original task04 unchanged. No new acceptance.",
+      "Owner requested next, authorising the benign physical pilot continuation. Prior diagnostic01 verified at exact remote receipt ref 987e994578bfac396588738aa281552d171c4ce2, historical manifest ancestor of live main, exact one-path receipt addition; diagnostic02 receipt ref absent. Stage1 source and live runner blob match 5ce9caf4b33e6e82e9a65860670885d92bfb0f99. New schema2 diagnostic02 READY for 48 hours, exact predecessor and GitHub-only scope; S2 task04 remains consumed/suspended. No physical execution yet."
     ],
     "owner_local": {
-      "id": "D158-S2-WORKSPACE-04",
-      "status": "RECEIVED",
-      "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
-      "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+      "id": "D159-LOCAL-DIAGNOSTIC-02",
+      "status": "REQUESTED",
+      "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
+      "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
       "script": "scripts/workspace.py",
-      "script_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
+      "script_blob": "5ce9caf4b33e6e82e9a65860670885d92bfb0f99",
       "manifest": "workspace/ACTIVE_TASK.json",
-      "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-04.json",
-      "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
-      "recovery": "Check actual isolated receipt and local journal before any repeat; never replay consumed tasks. Separate PowerShell commands; manual START remains required.",
-      "receipt_commit": "340b2074cdeb49965869e2d0e7d328f260d18b92",
-      "review": "HELD"
+      "expected_receipt": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-02.json",
+      "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-02",
+      "recovery": "Read isolated receipt ref and review local journal before retry; unknown outcome or expired manifest holds. Do not delete locks or repeat execution. Report short code if held."
     }
   },
   "operation": {
@@ -368,15 +367,15 @@
   },
   "workspace": {
     "version": 2,
-    "status": "RECONCILED",
-    "active_task": "D158-S2-WORKSPACE-04",
+    "status": "READY",
+    "active_task": "D159-LOCAL-DIAGNOSTIC-02",
     "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
-    "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
-    "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
-    "runner_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
-    "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
-    "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+    "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
+    "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
+    "runner_blob": "5ce9caf4b33e6e82e9a65860670885d92bfb0f99",
+    "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-02",
+    "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-02.json",
     "suspended_task": {
       "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
       "scope": "D-155 read-only online basemap/routing and retained provenance readiness; no new execution",
@@ -735,12 +734,43 @@
       "status": "OFFLINE_VERIFIED",
       "stage": "V21-01",
       "document": "docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md",
-      "physical_pilot": "NOT_RUN",
+      "physical_pilot": "LEG1_REQUESTED",
       "s2_migration": "NOT_STARTED",
       "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
       "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
       "receipt": "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
-      "run_id": 46679191784
-    }
+      "run_id": 46679191784,
+      "pilot_task": "D159-LOCAL-DIAGNOSTIC-02",
+      "pilot_expires_at": "2026-12-03T15:31:41Z",
+      "prior_s2_manifest": {
+        "schema": 1,
+        "id": "D158-S2-WORKSPACE-04",
+        "status": "RECONCILED",
+        "authority": "D-158/D-159",
+        "adapter": "s2-existing-browser-v2",
+        "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
+        "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+        "runner_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
+        "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+        "publish": true,
+        "network_scope": "github+npm+openfreemap-bounded",
+        "s2_suspended": true,
+        "pins": {
+          "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
+          "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
+          "proofs/m0/map-s2/proof.css": "501a209a54028e8406f9c81bbc74f35ef9a90ac8",
+          "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
+          "proofs/m0/map-s2/run_s2.py": "8fed2fa31f45a516de4cc95abdc5e594e6b6352e",
+          "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
+          "scripts/workspace_s2.py": "ca9c10b8bad38c0520b66833f5a709ab487d06bf"
+        }
+      }
+    },
+    "diagnostic_predecessor": {
+      "id": "D159-LOCAL-DIAGNOSTIC-01",
+      "commit": "987e994578bfac396588738aa281552d171c4ce2"
+    },
+    "diagnostic_predecessor_reconciled": true
   }
 }
