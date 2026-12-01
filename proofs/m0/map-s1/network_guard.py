@@ -7,7 +7,14 @@ def need(ok,reason):
     if not ok:raise RuntimeError(reason)
 def digest(value):return hashlib.sha256(value.encode("utf-8",errors="replace")).hexdigest()
 def classify(url,origin):
-    if not isinstance(url,str) or len(url)>16384:return "unknown"
+    if not isinstance(url,str):return "unknown"
+    # data: image bodies are inline bytes, not network addresses; the driver already
+    # bounds the entire JSON response to 1 MiB. Do not decode the payload.
+    if url.startswith("data:") and url!="data:,":
+        if len(url)>1024**2:return "unknown"
+        header,sep,_=url.partition(",")
+        return "data" if sep and len(header)<=128 and re.fullmatch(r"data:image/(?:png|jpeg|gif|webp|svg\+xml|bmp|avif|x-icon|vnd\.microsoft\.icon)(?:;[A-Za-z0-9_+=.-]+)*",header,re.I) else "unknown"
+    if len(url)>16384:return "unknown"
     if url==PROBE or url==PROBE+"favicon.ico":return "synthetic_deny_probe"
     if url in ("about:blank","data:,"):return "blank"
     p=urllib.parse.urlsplit(url)
@@ -17,14 +24,13 @@ def classify(url,origin):
         return "external_http"
     if p.scheme=="blob":
         return "local_blob" if re.fullmatch(re.escape("blob:"+origin+"/")+r"[0-9a-fA-F-]{36}",url) else "unknown_blob"
-    if p.scheme=="data":return "data"
     if p.scheme in ("chrome","chrome-untrusted","chrome-error") and not p.username and not p.password:
         return "browser_internal"
     return "unknown"
 def safe_url(url,origin):
     c=classify(url,origin)
     p=urllib.parse.urlsplit(url)
-    out={"classification":c,"scheme":p.scheme[:24],"url_sha256":digest(url)}
+    out={"classification":c,"scheme":p.scheme[:24],"url_sha256":digest(url),"url_characters":len(url)}
     if c=="local_fixture":out["path"]=url[len(origin):]
     elif c=="synthetic_deny_probe":out["path"]="/synthetic-deny-probe"
     elif c=="browser_internal":out["internal_origin_sha256"]=digest(p.netloc)
@@ -81,7 +87,7 @@ def ledger(rows,origin,stage):
         if method=="Network.responseReceived":event["status"]=obj.get("status")
         else:event["initiator"]=str(p.get("initiator",{}).get("type",""))[:32]
         c=event["classification"]
-        permitted=c in ("local_fixture","local_blob","data","blank","browser_internal")
+        permitted=c in ("local_fixture","local_blob","blank","browser_internal") or (c=="data" and event["type"]=="Image")
         if stage=="preflight" and c=="synthetic_deny_probe":permitted=method!="Network.responseReceived" or event["status"]==403
         if not permitted:unexpected.append(event)
         if len(out)<512:out.append(event)
@@ -90,5 +96,12 @@ def ledger(rows,origin,stage):
 def tests():
     o="http://127.0.0.1:54321"
     pairs=[(o+"/proof.mjs","local_fixture"),(o+"/other","unknown_local_path"),(o+"/proof.mjs?x=1","unknown_local_path"),(o+".evil/proof.mjs","external_http"),("https://tiles.openfreemap.org/styles/liberty","external_http"),(PROBE,"synthetic_deny_probe"),("chrome://newtab/","browser_internal"),("about:blank","blank"),("data:,","blank"),("blob:"+o+"/12345678-1234-1234-1234-123456789abc","local_blob"),("blob:https://example.invalid/12345678-1234-1234-1234-123456789abc","unknown_blob"),("file:///tmp/private","unknown"),("chrome-extension://example/test","unknown")]
+    pairs.extend([("data:image/png;base64,"+"A"*32768,"data"),("data:image/svg+xml;charset=utf-8,%3Csvg%3E","data"),("data:image/png;base64,"+"A"*(1024**2),"unknown"),("data:text/html,"+"A"*32768,"unknown"),("data:image/png","unknown"),("https://example.invalid/"+"A"*32768,"unknown")])
     for u,c in pairs:need(classify(u,o)==c,"NETWORK_CLASSIFICATION_TEST")
-    return len(pairs)
+    def synthetic(url,kind):
+        return {"message":json.dumps({"message":{"method":"Network.requestWillBeSent","params":{"request":{"url":url},"type":kind}}})}
+    inline="data:image/png;base64,"+"A"*32768
+    need(not ledger([synthetic(inline,"Image")],o,"preflight")["unexpected"],"INLINE_IMAGE_LEDGER")
+    need(len(ledger([synthetic(inline,"Script")],o,"fixture")["unexpected"])==1,"INLINE_SCRIPT_LEDGER")
+    need(len(ledger([synthetic("https://example.invalid/a","Image")],o,"fixture")["unexpected"])==1,"EXTERNAL_IMAGE_LEDGER")
+    return len(pairs)+3

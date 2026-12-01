@@ -118,14 +118,7 @@ def main():
             match=re.fullmatch(r'ChromeDriver ([0-9.]+)(?: .*)?',dv);need(match and bv.split('.')[:3]==match[1].split('.')[:3],'BROWSER_VERSION')
             R.update(browser_version=bv,driver_version=match[1],browser_sha256=h.file_digest(chrome),driver_sha256=h.file_digest(driver))
             api=Native();need(not api.snapshot(),'BROWSER_BASELINE')
-            phase('fresh_advisory');advisory()
-            phase('exact_archive');web=root/'web';web.mkdir();archive(web)
             contents={}
-            for name in ('index.html','proof.css','proof.mjs'):
-                b=(HERE/name).read_bytes();contents['/'+name]=b
-            for name in ('maplibre-gl.mjs','maplibre-gl-worker.mjs','maplibre-gl-shared.mjs','maplibre-gl.css'):
-                contents['/'+name]=(web/name).read_bytes()
-            R['fixture_hashes']={k:sha(v) for k,v in contents.items()}
             class Handler(BaseHTTPRequestHandler):
                 def log_message(self,*a):pass
                 def do_GET(self):
@@ -168,7 +161,17 @@ def main():
                 need(any(x['synthetic_probe'] for x in proxy.snapshot()['denied']),'PROXY_PROBE_NOT_DENIED')
                 pre=net.ledger(wd.session('POST','/log',{'type':'performance'}),origin,'preflight');R['preflight_network']=pre
                 need(not pre['unexpected'],'PREFLIGHT_NETWORK_HOLD')
+                need(any(x['classification']=='synthetic_deny_probe' and x['event']=='response' and x.get('status')==403 for x in pre['events']),'PROXY_RESPONSE_NOT_403')
+                preproxy=proxy.snapshot()
+                need(preproxy['forwarded']==0 and not preproxy['cap_hit'],'PREFLIGHT_PROXY_CAP')
                 R['deny_proxy_preflight']=True
+                phase('fresh_advisory');advisory()
+                phase('exact_archive');web=root/'web';web.mkdir();archive(web)
+                for name in ('index.html','proof.css','proof.mjs'):
+                    b=(HERE/name).read_bytes();contents['/'+name]=b
+                for name in ('maplibre-gl.mjs','maplibre-gl-worker.mjs','maplibre-gl-shared.mjs','maplibre-gl.css'):
+                    contents['/'+name]=(web/name).read_bytes()
+                R['fixture_hashes']={k:sha(v) for k,v in contents.items()}
                 phase('actual_map_navigation');R['package_execution']=True;wd.session('POST','/url',{'url':url})
                 need(wd.session('GET','/url')==url,'LOCAL_URL')
                 phase('initial_map_state')
@@ -235,6 +238,7 @@ def main():
                             R['deny_proxy_final']=proxy.snapshot();proxy.close()
                         http.shutdown();thread.join(timeout=3);http.server_close()
                     need(not thread.is_alive(),'HTTP_CLEANUP')
+                    if proxy:need(R['deny_proxy_final']['forwarded']==0 and not R['deny_proxy_final']['cap_hit'],'FINAL_PROXY_GATE')
     finally:R['cleanup']=root is None or not root.exists()
 if __name__=='__main__':
     try:
