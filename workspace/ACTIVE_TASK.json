@@ -1,26 +1,26 @@
 {
   "schema": 2,
-  "id": "D159-LOCAL-DIAGNOSTIC-02",
+  "id": "D159-LOCAL-DIAGNOSTIC-03",
   "status": "READY",
   "authority": "D-159",
   "adapter": "diagnostic-v2",
   "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
   "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
   "runner_blob": "5ce9caf4b33e6e82e9a65860670885d92bfb0f99",
-  "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-02",
-  "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-02.json",
+  "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-03",
+  "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-03.json",
   "publish": true,
   "network_scope": "github-only",
   "s2_suspended": true,
-  "issued_at": "2026-12-01T15:31:41Z",
-  "expires_at": "2026-12-03T15:31:41Z",
+  "issued_at": "2026-12-01T15:38:55Z",
+  "expires_at": "2026-12-03T15:38:55Z",
   "limits": {
     "execution": "foreground",
     "provider_requests": 0,
     "manual_interaction": false
   },
   "predecessor": {
-    "id": "D159-LOCAL-DIAGNOSTIC-01",
-    "commit": "987e994578bfac396588738aa281552d171c4ce2"
+    "id": "D159-LOCAL-DIAGNOSTIC-02",
+    "commit": "49fe6149621a0e82ce37ecaa2bfe5cc0b4f9c096"
   }
 }

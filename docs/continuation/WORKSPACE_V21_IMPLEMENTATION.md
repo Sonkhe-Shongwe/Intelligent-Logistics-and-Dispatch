@@ -31,3 +31,15 @@ py -3 -B scripts/workspace.py run
 ```
 
 Expected WORKSPACE_RECEIPT_PUBLISHED (or verified WORKSPACE_ALREADY_PUBLISHED); then tell ChatGPT next. No START, browser or manual Git push. On WORKSPACE_STOP preserve journal and report short code; no replay. Independently verify receipt identity/source/parent/content and record leg1 before issuing diagnostic03 with identical source/launcher and no sync. Physical leg2 pending. P0 55%, R0.
+
+## Physical pilot leg 1 PASS and leg 2 READY
+
+[Actual diagnostic02 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/49fe6149621a0e82ce37ecaa2bfe5cc0b4f9c096) independently retrieved and reviewed: exact parent e5759a3473735891bb10255055fb8eb34b281726, sole added receipt path, manifest HEAD 081845308b3cd17459c78280a928c95f15845ae2, exact runner 5ce9caf4b33e6e82e9a65860670885d92bfb0f99. Physical Windows x64 Python 3.12.3, Git 2.55.0, clean main, no S2 or private data per receipt. Automatic publication PASS, task02 consumed.
+
+Diagnostic03 now uses the same source/tree/runner, new ID and derived receipt destination, predecessor02 exactly verified, expiry 2026-12-03T15:38:55Z. No executable changes or new CI. In the existing repository in Administrator PowerShell, **do not sync**, run only:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Expected WORKSPACE_RECEIPT_PUBLISHED. Reply next; no screenshot required for receipt retrieval. The actual receipt does not include local HEAD, so the no-sync claim requires owner confirmation or separate bounded evidence; do not claim independently measured checkout identity from clean-main alone. If held, preserve journal; no retry. S2 suspended, no provider traffic, P0 55%, R0.
