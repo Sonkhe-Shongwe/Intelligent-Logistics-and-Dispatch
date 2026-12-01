@@ -43,3 +43,7 @@ py -3 -B scripts/workspace.py run
 ```
 
 Expected WORKSPACE_RECEIPT_PUBLISHED. Reply next; no screenshot required for receipt retrieval. The actual receipt does not include local HEAD, so the no-sync claim requires owner confirmation or separate bounded evidence; do not claim independently measured checkout identity from clean-main alone. If held, preserve journal; no retry. S2 suspended, no provider traffic, P0 55%, R0.
+
+## Physical pilot leg 2 PASS
+
+[Actual diagnostic03 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/c8563abf6e3d50236210c4910d16eac46074a24f) verified at exact remote ref, parent e5759a3473735891bb10255055fb8eb34b281726, one added receipt path, manifest c824d632e638398a7462213762717d694d25c449, runner 5ce9caf4b33e6e82e9a65860670885d92bfb0f99; same immutable source/tree/runner as diagnostic02. Windows x64 Python 3.12.3, Git 2.55.0, clean main, no S2/private data per receipt. Owner replied next under the explicit no-sync condition; no manual sync is owner-confirmed, not independently measured local HEAD. No source changes or CI between legs. Both benign diagnostic legs PASS, task03 consumed. S2 adapter migration and actual S2 execution remain separate. No new acceptance, P0 55%, R0.

@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "D159-LOCAL-DIAGNOSTIC-03",
-  "status": "READY",
+  "status": "RECONCILED",
   "authority": "D-159",
   "adapter": "diagnostic-v2",
   "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
