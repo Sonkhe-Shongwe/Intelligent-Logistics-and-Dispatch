@@ -70,6 +70,8 @@ D-157 S1 approved; isolated exact source 08d364a194fec250a0c9dd7882b091fcc0fc5d4
 
 D-157 first attempt terminal failure: [receipt](engineering/m0/P0_D157_S1_MAP_RUNTIME_RECEIPT.json), fresh advisory/archives/owned browser PASS, initial map verification DRIVER_HTTP_500; no parity or complete network evidence. Consumed/disarmed, material correction required. P0 55% unchanged.
 
+D-157 C2 [actual receipt](engineering/m0/P0_D157_S1_C2_MAP_RUNTIME_RECEIPT.json): hosted WebGL2, 150/100 parity, 100 interactions p95 23.9ms, keyboard/map selection/outage recovery passed; overall HELD on network ledger, rejected URL identity/response absent. Consumed/disarmed. P0.11 NOT_RUN for full gate, P0 55% unchanged.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
