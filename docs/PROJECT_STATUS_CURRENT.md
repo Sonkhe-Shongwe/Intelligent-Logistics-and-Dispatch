@@ -62,6 +62,8 @@ Historical M0 work-package inventory: 4/9 historically completed at bounded engi
 
 P0-A/B accepted; P0-C active. D-154 completed 173 regressions, two archive inspections, 129 source maps, 2442 source references, 34 verified chunks. Prior28 static/30 advisory identities retained; no replay or clearance. P0.13 simulation and P0.15 visual bounded PASS, Precision preferred. Native OR-Tools hold and managed M01–05 reference evidence retained. Next read-only provider/terms/provenance review and exact online map proof proposal. Offline graph/PMTiles extraction deferred; no new service probe, acquisition, CI, provisioning, execution or M1. Physical P0.14/19 remain. [D-155 directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) and [audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md). P0 11/20 =55%, previous55%, delta0; all20 checks preserved, seven previously unpassed interpretations revised. Research19/19; historical work packages4/9; P1–P6 not started. No production percentage.
 
+Read-only online readiness continuation: [staged P0.11 proposal](engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md), 25-node renderer subgraph, exact publisher Liberty source and retained D-154 evidence; rights/notice/executable closure held, current HeiGIT plan/terms unverified. No approval or execution, no score change.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 

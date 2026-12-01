@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D155-ARCHITECTURE-DOCUMENTATION-REBASELINE",
-    "parent_sha": "27d8df1fced40d55df6c21f4bf709312ccaa2b90",
+    "id": "LAP-D155-ONLINE-MAP-READINESS-PROPOSAL",
+    "parent_sha": "82a6579e7d755e0123ebebef2306728d9c24c1c2",
     "date": "2026-12-01",
-    "scope": "Owner-directed internet-enabled local-first and hard no-billing rebaseline; current documentation remediation and historical evidence preservation; no execution",
+    "scope": "Read-only OpenFreeMap publisher style/terms, D-154 retained provenance disposition, P0.10 documented limitations and conditional staged P0.11 proof proposal; no execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "READY",
+    "status": "REVIEW",
     "scope": "D-155 read-only online basemap/routing and retained provenance readiness; no new execution",
-    "next_action": "Complete read-only OpenFreeMap official style/resource/terms review and retained D-154 provenance/notice disposition; prepare a single exact staged P0.11 online map runtime proposal with no-billing, outage, security and actual representative map gates. Parallel read-only P0.10 HeiGIT current Standard terms/quota/HGV/matrix/reuse review; retain P0.12 security hold. No accounts, actual service probes, downloads, builds, CI, deployment, owner-device or M1 without applicable approval.",
+    "next_action": "Owner review of conditional staged P0.11 online map proof proposal; S0 notice/rights/executable closure held, no runtime or activation before independent clearance and explicit approval. P0.10 current HeiGIT no-billing terms/quota/HGV/matrix/reuse verification remains held; request redacted current terms/plan evidence only, no account or API request. P0.12 native security hold retained.",
     "read": [
+      "docs/engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
       "docs/specification/SYSTEM_DESIGN.md",
@@ -226,7 +227,8 @@
       "D-153 run46597138674 job142468957223 attempt1 terminal failure; 231 pins/AST/119 inherited+33 new named offline checks passed, exact mlt1.3.0/pbf5.2.0 metadata 7280 bytes, union30 POST response2 bytes no matches. MapLibre one exact6560075-byte GET, expanded31007232/787 regular entries, integrity/manifest/full magic/inventory and publisher notice exact hash verified (8 chunks/95076 bytes independently reconstructed); MAP_SOURCE_NESTED at first dev map source index70 hash f0432757a9ea7b0a3f88903bff559e326ace1ff9c6c1b9f360027a9eba8f7bf3; no complete provenance record or style-spec transfer. Cumulative15486063/75389440/2675. No new clearance/points, 28/28 prior static records retained. Consumed/disarmed 72941bc722984bc15bd99ffcd00f353667572ca5.",
       "D-154 read-only root cause: 2100 bounded candidate paths, unique SHA256 match ../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs at D-153 map index70. Four exact prior style-spec transformed labels/lock identities and hashes frozen; source content not verified. Proposed bounded independent inert diagnostic enumeration, strict hard gate, no metadata/advisory replay, one MapLibre repeat and conditional style-spec. Both projected charges within existing caps. No implementation/CI/acquisition/points; approval required.",
       "D-154 run46598956712 job142475020988 attempt1 SUCCESS, 234 pins, 119+54 offline named checks. Two exact archive GET, no metadata/advisory replay, 4 stage records/34 chunks independently hash/length/index verified, 1213 regular entries, 129 source maps and 2442 source references. Exact recovered nested label and transformed hash matched. Zero diagnostic holds; source maps do not prove complete build attestation. Cumulative23382862/114128384/3888, no clearance or points. Disarmed532b5b97224bf0b26b0bb92ab4687a6b6dc49d64. Prior28 static/30 advisory preserved; P0 55%.",
-      "D-155 document rebaseline: online map/routing candidates, hard no-billing, full offline geography/graph deferred; 20 original check IDs/weights retained, 7 unpassed interpretations revised, 11 unchanged PASS=55%, P0-C20%, 106 original requirements/AT rows, research19/19, P1–P6 unauthorised. D-154 operation unchanged, 28/30/2 evidence preserved. HeiGIT legacy hostname removed 24 Nov2026; current account terms/entitlement unverified. Scoped references streamlined; original list and history preserved in immutable baseline and audit. No runtime or new acquisition."
+      "D-155 document rebaseline: online map/routing candidates, hard no-billing, full offline geography/graph deferred; 20 original check IDs/weights retained, 7 unpassed interpretations revised, 11 unchanged PASS=55%, P0-C20%, 106 original requirements/AT rows, research19/19, P1–P6 unauthorised. D-154 operation unchanged, 28/30/2 evidence preserved. HeiGIT legacy hostname removed 24 Nov2026; current account terms/entitlement unverified. Scoped references streamlined; original list and history preserved in immutable baseline and audit. No runtime or new acquisition.",
+      "D-155 read-only online review: D-154 disarm verified, 25-node/35-edge MapLibre-only graph (three offline dependencies excluded), two possible older embedded identities, no final clearance. Pinned publisher Liberty v8 source 006ea5796803ba2df4330888836cb0a8f17473b4, 111 layers, exact style/licence blobs, public no-payment terms reviewed; live resources NOT_RUN. Style Spec notice and executable closure held. HeiGIT plans unreadable, current ToS/entitlement/reuse not verified. Conditional S0–S2 proposed only, no new transfers, source, CI or points."
     ]
   },
   "operation": {
