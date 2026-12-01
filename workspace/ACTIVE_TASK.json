@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "D158-S2-WORKSPACE-09",
-  "status": "READY",
+  "status": "RECONCILED",
   "authority": "D-158/D-159",
   "adapter": "s2-split-browser-v4",
   "source_sha": "a9a9bcaf13bb84dae1be92df91ecb51c29b86acd",
@@ -11,7 +11,7 @@
   "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-09.json",
   "publish": true,
   "network_scope": "github+npm+openfreemap-bounded",
-  "s2_suspended": false,
+  "s2_suspended": true,
   "pins": {
     "scripts/workspace_s2.py": "9671b689716d84168e3b6d43c09a7d4587a852eb",
     "proofs/m0/map-s2/index.html": "377172d42343aae12c91437489b6157c5045133d",
