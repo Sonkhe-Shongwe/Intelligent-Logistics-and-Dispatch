@@ -1,0 +1,52 @@
+{
+  "operation": {
+    "state": "RECONCILED",
+    "id": "LAP-D160-ADMIN-S2-OFFLINE-20261201",
+    "authority": "D-160 mandatory Administrator PowerShell; D-158/D-159 bounded offline correction",
+    "branch": "qa/workspace-s2-admin-d158-20261201",
+    "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
+    "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
+    "expected_parent_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
+    "activation_sha": "86782a46f6cdf91551748901aeea14c580941049",
+    "activation_tree": "37bd228cc262c43b8765c0e1d7ced5de9035c698",
+    "marker_path": "qa/workspace/APPROVAL_ADMIN_S2_20261201.json",
+    "marker_blob": "9d76185f029a9c7def6254cc2befe15e89a41bc6",
+    "workflow_path": ".github/workflows/workspace-s2-admin-once.yml",
+    "workflow_blob": "1e91616f06d9d33c8c3a1d77c1579b49f795515e",
+    "source_pins": {
+      "count": 261
+    },
+    "scope": "One standard public Windows x64 job max10min/5min tests; exact pins, syntax, existing 14 regressions, 28 policy cases, two native token tests; no provider/advisory/archive request, browser or S2 execution",
+    "expected_evidence": "LAP_D160_ADMIN_S2_OFFLINE_PASS, test logs, exact run/job and disarm",
+    "recovery": "Reconcile matching first attempt, disarm. No local launch until reviewed.",
+    "previous_operation": {
+      "id": "LAP-D158-D159-S2-ADAPTER-OFFLINE-20261201",
+      "state": "RECONCILED",
+      "run_id": 46650477949,
+      "receipt": "docs/continuation/D158_S2_WORKSPACE_OFFLINE_RECEIPT.json",
+      "disarm_sha": "ee061e0f392b335303b3224ae0c6bf6174510cd1",
+      "conclusion": "success"
+    },
+    "run_id": 46652399198,
+    "job_id": 142659758676,
+    "run_attempt": 1,
+    "run_url": "https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46652399198",
+    "observed_status": "completed",
+    "conclusion": "failure",
+    "receipt": "docs/continuation/D160_ADMIN_OFFLINE_C1_RECEIPT.json",
+    "disarm_sha": "790815018fb1105052df53970adaa9b4a22b642d",
+    "result": "Exact source-binding gate failed before any tests: global count replacement altered tree literal c225752... to c226152...; actual source/marker unchanged. No S2 or provider calls."
+  },
+  "verified": {
+    "run_id": 46652399198,
+    "job_id": 142659758676,
+    "attempt": 1,
+    "conclusion": "failure",
+    "failed_step": 6,
+    "failed_step_name": "Verify immutable source and every tracked blob",
+    "tests_executed": false,
+    "expected_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
+    "incorrect_workflow_literal": "c226152d8a415e1a8e69297ad5e111f42a0cb95a",
+    "disarm_sha": "790815018fb1105052df53970adaa9b4a22b642d"
+  }
+}
