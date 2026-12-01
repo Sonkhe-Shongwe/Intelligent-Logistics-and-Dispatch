@@ -1,0 +1,30 @@
+{
+  "operation_id": "LAP-WORKSPACE-V21-GUIDED-S2-OFFLINE-20261201",
+  "run_id": 46685446945,
+  "job_id": 142778041303,
+  "attempt": 1,
+  "source_sha": "a44fccfc43fcdf4d8b3bc93ac4e09a3ead527ae2",
+  "source_tree": "650f4c1f8f5b63d3f744cc13a23b84bfd8e77b4e",
+  "activation_sha": "5c63dc171faf413801ee1863f0031b48c907bef5",
+  "disarm_sha": "49531fabda58a9e78c817f179a361e8fda5eb565",
+  "conclusion": "success",
+  "source_pins": 278,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 8,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 6,
+  "legacy_workspace_seconds": 5.427,
+  "legacy_s2_seconds": 0.101,
+  "v21_diagnostic_seconds": 17.159,
+  "reusable_s2_seconds": 2.694,
+  "guided_state_sequence": "PASS",
+  "s2_proof_selftests": 43,
+  "scope": "One standard public Windows x64 job, max10min/5min offline tests; disposable Git fixtures, mocks and pure guide sequence, no actual provider/advisory/archive/browser launch, owner device or remote write from runner",
+  "limitations": [
+    "Pure guide state test and mocked adapter, not actual browser UI or physical S2",
+    "Positive schema2 historical predecessor fixture, not actual legacy task04 transition",
+    "No provider traffic or new P0 acceptance"
+  ]
+}
