@@ -349,9 +349,10 @@ def server_tests():
 
 def run():
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
-    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_03_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
+    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_04_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
     print('Use your existing everyday Chrome or Edge browser, not a browser started as Administrator.',flush=True)
+    print('Type START and press Enter only if you agree and are ready. Any other input stops without acquisition.',flush=True)
     need(input('Read provider terms/privacy and confirm ordinary browser use? Type START: ').strip()=='START','OWNER_STOP')
     R['owner_browser_confirmed']=True
     need(shutil.disk_usage(tempfile.gettempdir()).free>=512*M,'TEMP_DISK_MINIMUM')
@@ -391,7 +392,7 @@ def main():
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
     except Exception as e:R['errors'].append(str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__);R['status']='HELD'
-    out=pathlib.Path.cwd()/'S2_D158_BROWSER_03_RECEIPT.json'
+    out=pathlib.Path.cwd()/'S2_D158_BROWSER_04_RECEIPT.json'
     # Do not overwrite an earlier receipt.
     if out.exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)

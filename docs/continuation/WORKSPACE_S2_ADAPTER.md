@@ -122,3 +122,7 @@ Expected for ordinary interactive input: True (console stream), count 5 and elap
 Owner supplied actual Administrator PowerShell screenshot of the single-line parent/child Python input diagnostic: child isatty True, manual CHECK accepted with stripped length 5, elapsed 11.34s. PASS for the tested invocation; no EOF or unexpected immediate blank input observed. Does not reproduce original multiline PowerShell command or actual S2 child startup, and does not establish historical cause. Original task03 remains consumed, no package/provider or browser execution. Recommend separate sync and run commands at independent prompts for any fresh explicitly authorised task; retain manual START consent, no automatic consent or replay.
 
 This diagnostic is not provider consent. Task03 remains reconciled and suspended. No new source changes, CI or provider execution; no P0 acceptance increment. R0.
+
+### Task04 source preparation (owner explicitly authorised)
+
+Fresh task identity after task03 pre-consent stop and actual single-line console diagnostic PASS. Prior task03 receipt exact remote identity required. Original map style correction, manual START gate, provider scope, browser architecture and all existing caps retained. Clarified prompt: anything other than START stops without acquisition. Separate Administrator PowerShell sync and run commands, at distinct prompts. Source-only preparation, manifest remains reconciled/suspended until offline gate passes. No provider traffic or acceptance. R0.
