@@ -1,0 +1,37 @@
+{
+  "operation_id": "LAP-WORKSPACE-OFFLINE-V21-ARCHIVE-DEADLINE-20261201",
+  "run_id": 46713830224,
+  "job_id": 142880329152,
+  "attempt": 1,
+  "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
+  "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
+  "activation_sha": "73a9fb637a9307d2e56892b60020f7a59ea19061",
+  "disarm_sha": "7d5e1901864f6595bb2cbd055af51d31e7f63902",
+  "conclusion": "success",
+  "source_pins": 288,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 10,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 7,
+  "ci_renderer_groups": 4,
+  "guided_state_sequence": "PASS",
+  "actual_activation_renderer_match": "PASS",
+  "s2_proof_selftests": 74,
+  "archive_deadline_mock_cases": 11,
+  "archive_deadline_telemetry": "PASS",
+  "scope": "One standard public hosted Windows x64 job, max10min/5min offline tests; fixed suite, disposable Git fixtures and mocks; no live provider, browser or owner-device execution",
+  "limits": {
+    "archive_seconds": 120,
+    "advisory_seconds": 20,
+    "provider_seconds": 20,
+    "browser_seconds": 600,
+    "child_seconds": 900
+  },
+  "limitations": [
+    "Mocked acquisition and clock, not physical download",
+    "No package/provider traffic or physical browser benchmark",
+    "No new P0 acceptance"
+  ]
+}
