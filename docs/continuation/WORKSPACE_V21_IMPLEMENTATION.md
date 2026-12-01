@@ -101,3 +101,21 @@ Owner personally reads current [terms](https://openfreemap.org/tos/) and [privac
 ## Split refinement offline verified
 
 [D-161 split method](WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md), [offline receipt](WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json): 284 pins, 33 groups, 55 checks, guide and renderer byte match PASS. Task05 timeout reconciled, S2 suspended; physical split integration pending. Historical 100-manual-interaction method superseded; do not replay.
+
+## Task06 physical split READY
+
+Owner explicitly authorises one bounded R0 physical split-verification session under D-158/159/160/161, with all existing limits, consent, security and acceptance requirements preserved. Source `325ee15b4bb278bb4c2fc3833b39af48d76bfd88`, tree `ede4a59163d0189fd844e3d28023d1a7cd26dd7f`, runner `4fa5ab7d00bc39f0e009f1d226d15ba54817b56e`; seven proof/adapter pins in [manifest](../../workspace/ACTIVE_TASK.json). Actual offline run 46693573835/job142807294733 success and disarm to exact source tree confirmed; prior task05 held receipt consumed and independently checked, task06 receipt ref absent before activation. Main/source have no workflow paths; no new CI or executable changes. Expires 2026-12-03T17:22:25Z.
+
+In the existing repository in Administrator PowerShell, run separately:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful return:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Review [provider terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org/privacy/) personally; type START only if consenting. Open the actual printed localhost URL in an existing ordinary browser (never elevated); keep tab visible while local 100-action benchmark runs. After local gate passes, manually Start online; follow guide for initial Gauteng confirmation, actual live keyboard, pointer, filter, national/Cape Town/Durban and return Gauteng geography/attribution, blocked local interaction and single reconnect. Finish only when guide allows; on error Stop and save evidence, preserve journal, no retry. Original 600s/128 requests/32MiB aggregate/4MiB each/20s each; zero automated provider traffic, no installs or billing. Expected WORKSPACE_RECEIPT_PUBLISHED or verified WORKSPACE_ALREADY_PUBLISHED; report next or short WORKSPACE_STOP code. Review actual isolated receipt independently before awarding points. No physical execution or P0 credit yet; P0 55%.
