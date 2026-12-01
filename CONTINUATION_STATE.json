@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-D163-TARGETED-RECOVERY-SOURCE",
-    "parent_sha": "f081a46e7d718c02b24c93b5e58df3631841febc",
+    "id": "LAP-WORKSPACE-V21-D163-REGRESSION-PREPARED",
+    "parent_sha": "49148d1c0f0ac9324bda7084b2254e519d425f01",
     "date": "2026-12-01",
-    "scope": "D-163 recovery-only source preparation and evidence combination rules; offline regression not yet run",
+    "scope": "Targeted recovery loopback, guide and strict projection regression prepared; no execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "READY",
     "scope": "P0.11 D-163 targeted recovery candidate; full offline regression pending",
-    "next_action": "Review exact candidate and add targeted recovery loopback and receipt regression coverage before one bounded fixed offline Windows CI under D-159/D-163. No task09 READY before offline pass and separate fresh explicit authority. P0 55%.",
+    "next_action": "Execute one bounded fixed offline Windows CI under D-159/D-163 with exact source, 101 proof cases and 36 unit test groups, guide and renderer, terminal review/disarm. No task09 READY or physical authority before verified pass. P0 55%.",
     "read": [
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md",
       "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
@@ -191,7 +191,8 @@
       "D-162 archive-only deadline offline run46713830224/job142880329152 attempt1 terminal success independently verified: 288 source pins, 7+10+7+7+4 unittest groups, guide, actual renderer match, 74 proof cases incl 11 new deadline checks and archive telemetry projection; disarmed 7d5e1901864f6595bb2cbd055af51d31e7f63902 exact source tree. No physical acquisition/benchmark/provider execution or acceptance; task07 consumed, task08 requires fresh explicit authority.",
       "Owner explicitly authorised task08. Task07 HELD receipt ref, exact parent, sole added path, historical READY manifest and blob independently checked; prior02/03 refs unchanged, task08 receipt ref absent. D-162 source ancestor of main and all eight input/runner blobs match; exact CI disarm tree, no workflows on main/source. 288 pins, 35 groups, 74 proof cases verified in run46713830224. Manifest-only activation with 48h validity; no new CI, actual device or provider execution, or P0 credit.",
       "Task08 actual owner-local HELD independently verified: exact source parent, sole receipt path, live receipt ref, manifest/source/runner binding and screenshot raw SHA256 match. Owner structural sync PASS 289 files/1601 links/106 requirements; 74 offline checks PASS, START, fresh advisory empty 27 identities, exact MapLibre 6560075 bytes and pinned SHA256 in 2750ms, five asset hashes, fixture CSP, target WebGL2. Zero provider requests in local phase; 100 local samples 50 list/50 filter, exact initial parity and local complete, p95 34.8ms <=500ms. 33 provider HTTP200/3069066 charged bytes; TileJSON attribution verified; 3 live samples filter/keyboard/pointer, five confirmed visits initial Gauteng/national/Cape/Durban/return Gauteng with attribution and Gauteng parity. Sequence26 accepted in blocked phase, blockedParity/staleShown true, blockedInteraction false, reconnectParity/reconnected false; screenshots show selection change asset2 and snapshot hold but no accepted subsequent snapshot. Session 600.01s, SESSION_TIMEOUT, browser null, session_held false, cleanup true, child exit1. Source gates all POST including snapshot/finish on <600s; POST exception path returns 400 without reason. Deadline expiry is confirmed terminal failure and plausible snapshot rejection cause, exact rejected POST reason not retained; screenshots alone not proof of full recovery or final acceptance. Task08 consumed/suspended, no replay. P0 55%.",
-      "Owner 'okay next' after recommendation for targeted recovery and explicit evidence-combination policy change; interpreted narrowly as assent to D-163 source preparation and fixed offline regression for two-session review, not a new physical/provider execution. Preserve Task08 immutable HELD receipt e4358602a4708f620565696cb34c32925b2ac79b and qualifying measured/visible evidence only. Task09 distinct targeted-gauteng-recovery-v1 protocol, exact ID, fresh advisory/archive, automated 100 local list/filter baseline and zero local provider calls retained, manual initial Gauteng confirmation, block, one trusted local operation, single reconnect and confirmed restored Gauteng, final exact parity and complete recovery receipt. No regional tour or duplicate live input spot checks. Do not transplant past samples, visits or flags into new receipt. Combined P0.11 review only if both independently verified receipts bind exact source and reviewed compatible unchanged fixture/data/overlay/provider policy/dependency pins, actual target environment and qualifying evidence, and new recovery gate completes within limits. No automatic acceptance. Countdown from loopback server, conservative client time, no new activity in last 45s, automatic local-only HELD save at 30s if still incomplete, no extension beyond 600s; safe POST rejection codes and existing atomic snapshots. Actual timer/GUI/Windows IO remains unverified. No new traffic, cache, retry, installation, paid use or M1. Task08 stays consumed, no task09 activation or P0 points."
+      "Owner 'okay next' after recommendation for targeted recovery and explicit evidence-combination policy change; interpreted narrowly as assent to D-163 source preparation and fixed offline regression for two-session review, not a new physical/provider execution. Preserve Task08 immutable HELD receipt e4358602a4708f620565696cb34c32925b2ac79b and qualifying measured/visible evidence only. Task09 distinct targeted-gauteng-recovery-v1 protocol, exact ID, fresh advisory/archive, automated 100 local list/filter baseline and zero local provider calls retained, manual initial Gauteng confirmation, block, one trusted local operation, single reconnect and confirmed restored Gauteng, final exact parity and complete recovery receipt. No regional tour or duplicate live input spot checks. Do not transplant past samples, visits or flags into new receipt. Combined P0.11 review only if both independently verified receipts bind exact source and reviewed compatible unchanged fixture/data/overlay/provider policy/dependency pins, actual target environment and qualifying evidence, and new recovery gate completes within limits. No automatic acceptance. Countdown from loopback server, conservative client time, no new activity in last 45s, automatic local-only HELD save at 30s if still incomplete, no extension beyond 600s; safe POST rejection codes and existing atomic snapshots. Actual timer/GUI/Windows IO remains unverified. No new traffic, cache, retry, installation, paid use or M1. Task08 stays consumed, no task09 activation or P0 points.",
+      "D-163 added real loopback synthetic recovery transition and final submission tests, rejection and IO privacy diagnostics, local-only reserve/timeout gates, recovery receipt positive and negatives; retains actual blocked selected/filter state through reconnect. Clock readiness gates local benchmark and manual Start. Expected 101 proof cases and 36 unittest groups; source-only, no actual execution."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-08",
@@ -797,7 +798,7 @@
       },
       "integrated_receipt": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c",
       "owner_burden": "REPORTED_TAXING",
-      "automation_next": "TARGETED_RECOVERY_OFFLINE_REGRESSION_PREPARATION",
+      "automation_next": "D163_TARGETED_RECOVERY_OFFLINE_PENDING",
       "split_source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
       "split_source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
       "split_offline_receipt": "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
@@ -838,9 +839,11 @@
       "session_correction": {
         "status": "SOURCE_PREPARED",
         "scope": "Task09 recovery-only protocol; timer/save reserve; diagnostic codes; exact separate evidence",
-        "full_suite": "NOT_RUN",
+        "full_suite": "PREPARED_NOT_RUN",
         "no_cap_change": true,
-        "no_new_physical_authority": true
+        "no_new_physical_authority": true,
+        "expected_proof_cases": 101,
+        "expected_unittest_groups": 36
       }
     },
     "diagnostic_predecessor": {

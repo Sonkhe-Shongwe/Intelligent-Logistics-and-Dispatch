@@ -186,6 +186,10 @@ def sanitise(raw,operation=LEGACY_OPERATION):
             o[key]={k:dig(v) for k,v in raw[key].items()}
     if raw.get("unknown_resource") is not None:
         u=raw["unknown_resource"];o["unknown_resource"]={"sha256":dig(u["sha256"]),"characters":integer(u["characters"],0,65536)}
+    if o.get("split_protocol")==RECOVERY_PROTOCOL and o["status"]=="REVIEW_REQUIRED":
+        need(o["cleanup"] and o["owner_browser_confirmed"] and o["fixture_csp"] and not o["errors"] and o.get("blocked") is True and o.get("reconnected") is True and o.get("browser_evidence_complete") is True and o.get("tilejson_attribution_verified") is True and o.get("session_held") is False and o.get("session_seconds",600)<600 and o["browser"]["webgl2"] and o.get("advisory_identities")==27 and len(o["acquisition"])==2,"RECOVERY_REVIEW_GATE")
+        a=o["acquisition"]
+        need(a[0]["url"]=="https://registry.npmjs.org/-/npm/v1/security/advisories/bulk" and a[0].get("status")==200 and a[0].get("sha256")=="44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a" and a[1]["url"]=="https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz" and a[1].get("status")==200 and a[1]["bytes"]==6560075 and a[1].get("sha256")=="6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451" and a[1].get("ms",120001)<=120000 and bool(o.get("asset_hashes")) and bool(o.get("local_hashes")) and bool(o["provider"]) and all(x.get("status")==200 for x in o["provider"]),"RECOVERY_ACQUISITION_GATE")
     need(raw.get("proxy") is None,"S2_NO_PROCESS_PROXY")
     o["proxy"]=None
     return o

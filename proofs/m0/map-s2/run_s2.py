@@ -599,6 +599,71 @@ def split_server_tests():
             h.shutdown();h.server_close();thread.join(3);R.clear();R.update(snapshot)
             need(not thread.is_alive(),"SPLIT_TEST")
 
+def recovery_server_tests():
+    # Synthetic payloads over real loopback. No external calls or browser execution.
+    from unittest.mock import patch
+    from copy import deepcopy
+    original=deepcopy(R)
+    with tempfile.TemporaryDirectory(prefix="lap-recovery-test-") as tmp:
+        path=pathlib.Path(tmp)/"partial.json";s=Session(split=True,snapshot_path=path,recovery=True);s.start=time.monotonic()
+        R["provider"]=[];R["provider_forwarded_bytes"]=0;R["errors"]=[];R["browser"]=None
+        h=create_server({},s);thread=threading.Thread(target=h.serve_forever,kwargs={"poll_interval":0.05});thread.start()
+        def call(method,route,d=None,origin=None,site="same-origin"):
+            conn=http.client.HTTPConnection("127.0.0.1",h.server_port,timeout=3)
+            try:
+                conn.request(method,route,body=None if d is None else canonical(d),headers={"Origin":origin or s.origin,"Sec-Fetch-Site":site,"Content-Type":"application/json"})
+                res=conn.getresponse();return res.status,res.read()
+            finally:conn.close()
+        def visit(tag):return {"view":"gauteng","tag":tag,"ms":25,"parity":True,"ownerConfirmed":True,"attributionVisible":True}
+        local={"initialParity":True,"webgl2":True,"complete":True,"samples":[{"kind":"list" if i%2==0 else "filter","ms":25} for i in range(100)]}
+        live={"samples":[],"visits":[],"keyboard":False,"pointer":False,"filterSeen":False,"blockedParity":False,"blockedInteraction":False,"staleShown":False,"reconnectParity":False,"reconnected":False}
+        def snap(seq,phase):return {"sequence":seq,"phase":phase,"local":deepcopy(local),"live":deepcopy(live)}
+        try:
+            with patch(__name__+".request",side_effect=AssertionError("external traffic forbidden")) as outbound:
+                code,body=call("GET","/session-clock");need(code==200 and 0<strict(body)["remaining_ms"]<=600000,"RECOVERY_TEST")
+                need(call("GET","/session-clock",site="cross-site")[0]==403,"RECOVERY_TEST")
+                need(call("POST","/snapshot",snap(1,"local"))[0]==200,"RECOVERY_TEST")
+                need(call("POST","/mode/online",{})[0]==200 and R["local_provider_requests"]==0,"RECOVERY_TEST")
+                need(call("POST","/mode/blocked",{})==(400,b"RECOVERY_BASELINE"),"RECOVERY_TEST")
+                live["visits"]=[visit("initial")]
+                need(call("POST","/snapshot",snap(2,"online"))[0]==200,"RECOVERY_TEST")
+                need(call("POST","/mode/blocked",{})[0]==200 and s.mode=="blocked","RECOVERY_TEST")
+                live.update(blockedParity=True,staleShown=True)
+                need(call("POST","/snapshot",snap(3,"blocked"))[0]==200,"RECOVERY_TEST")
+                need(call("GET","/ofm/styles/liberty")[0]==503 and outbound.call_count==0 and not s.held,"RECOVERY_TEST")
+                need(call("POST","/mode/reconnect",{})==(400,b"RECOVERY_BLOCKED_GATE"),"RECOVERY_TEST")
+                live["blockedInteraction"]=True;held=snap(4,"blocked")
+                need(call("POST","/snapshot",held)[0]==200 and strict(path.read_bytes())["evidence"]==held,"RECOVERY_TEST")
+                need(call("POST","/snapshot",held)==(400,b"SPLIT_SEQUENCE") and s.partial==held,"RECOVERY_TEST")
+                with patch("os.replace",side_effect=PermissionError("private fixture path")):
+                    need(call("POST","/snapshot",snap(5,"blocked"))==(400,b"POST_IO_ERROR"),"RECOVERY_TEST")
+                need(s.partial==held and strict(path.read_bytes())["evidence"]==held and R["errors"]==["RECOVERY_BASELINE","RECOVERY_BLOCKED_GATE","SPLIT_SEQUENCE","POST_IO_ERROR"],"RECOVERY_TEST")
+                # Clear only deliberately injected test errors and failed fixture temp.
+                path.with_suffix(".tmp").unlink();R["errors"]=[]
+                need(call("POST","/mode/reconnect",{})[0]==200 and s.reconnected and s.mode=="online","RECOVERY_TEST")
+                live.update(reconnectParity=True,reconnected=True);live["visits"].append(visit("reconnect"))
+                complete=snap(5,"online")
+                need(call("POST","/snapshot",complete)[0]==200,"RECOVERY_TEST")
+                final={"view":"gauteng","online":True,"blocked":False,"ready":True,"selected":2,"filter":False,"expected":list(range(150)),"listed":list(range(150)),"rendered":list(range(150)),"routes":list(range(100)),"selection":[2],"pressed":[2]}
+                b={"final":final,"visits":deepcopy(live["visits"]),"times":[],"measured":0,"actions":[{"kind":"list","view":"gauteng","online":False,"parity":True}],"attributionVisible":True,"errors":[],**{k:live[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")}}
+                need(recovery_complete(complete,b) and not split_complete(complete,b),"RECOVERY_TEST")
+                for mutate in ("blockedInteraction","reconnectParity","reconnected"):
+                    wrong=deepcopy(complete);wrong["live"][mutate]=False
+                    need(not recovery_complete(wrong,b),"RECOVERY_TEST")
+                wrong=deepcopy(b);wrong["final"]["rendered"].pop();need(not recovery_complete(complete,wrong),"RECOVERY_TEST")
+                wrong=deepcopy(b);wrong["actions"]=[];need(not recovery_complete(complete,wrong),"RECOVERY_TEST")
+                wrong=deepcopy(b);wrong["errors"]=["SESSION_SAVE_RESERVE"];need(not recovery_complete(complete,wrong),"RECOVERY_TEST")
+                s.start=time.monotonic()-556
+                need(call("POST","/mode/reconnect",{})==(400,b"SESSION_SAVE_RESERVE") and R["errors"]==["SESSION_SAVE_RESERVE"],"RECOVERY_TEST")
+                need(call("GET","/ofm/styles/liberty")[0]==503 and outbound.call_count==0,"RECOVERY_TEST")
+                need(call("POST","/snapshot",snap(6,"online"))[0]==200,"RECOVERY_TEST")
+                need(call("POST","/finish",b)[0]==200 and s.done and R["browser"]==b,"RECOVERY_TEST")
+                need(outbound.call_count==0,"RECOVERY_TEST")
+                return 27
+        finally:
+            h.shutdown();h.server_close();thread.join(3);R.clear();R.update(original)
+            need(not thread.is_alive(),"RECOVERY_TEST")
+
 RAW_NAME='S2_D158_WORKSPACE_RECEIPT.json'
 def task_identity(args):
     need(len(args)==2 and args[0]=='--task-id','S2_TASK_ID')
@@ -657,7 +722,7 @@ def main():
         if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
     if not offline:R['split_protocol']=RECOVERY_PROTOCOL if R['operation_id']==RECOVERY_TASK else SPLIT_PROTOCOL;R['split_evidence']=None
     try:
-        R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()+archive_deadline_tests()
+        R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()+archive_deadline_tests()+recovery_server_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'

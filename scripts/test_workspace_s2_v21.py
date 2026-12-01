@@ -95,6 +95,41 @@ class Tests(unittest.TestCase):
         partial["split_evidence"]["live"]={k:[] if k in ("samples","visits") else False for k in live}
         out=s.sanitise(partial,x["id"]);s.validate_projected(out,x["id"])
         self.assertEqual(len(out["split_evidence"]["local"]["samples"]),10)
+    def test_recovery_projection(self):
+        from copy import deepcopy
+        x=task(9);x["adapter"]=w.S2_V4
+        local={"initialParity":True,"webgl2":True,"complete":True,"samples":[{"kind":"list" if i%2==0 else "filter","ms":25} for i in range(100)]}
+        b=legacy.browser()
+        b.update(keyboard=False,pointer=False,measured=0,times=[],p95_ms=None,errors=[])
+        b["visits"]=[{"view":"gauteng","tag":tag,"ms":200,"parity":True,"ownerConfirmed":True,"attributionVisible":True} for tag in ("initial","reconnect")]
+        b["actions"]=[{"kind":"list","view":"gauteng","online":False,"parity":True}]
+        live={"samples":[],"visits":b["visits"],"keyboard":False,"pointer":False,"filterSeen":False,"blockedParity":True,"blockedInteraction":True,"staleShown":True,"reconnectParity":True,"reconnected":True}
+        evidence={"sequence":18,"phase":"online","local":local,"live":live}
+        raw={**legacy.raw(),"operation_id":x["id"],"split_protocol":s.RECOVERY_PROTOCOL,"split_evidence":evidence,"local_provider_requests":0,"status":"REVIEW_REQUIRED","browser":b,"errors":[],"cleanup":True,"owner_browser_confirmed":True,"fixture_csp":True,"blocked":True,"reconnected":True,"browser_evidence_complete":True,"tilejson_attribution_verified":True,"session_held":False,"session_seconds":50,"advisory_identities":27}
+        raw["acquisition"]=[{"url":"https://registry.npmjs.org/-/npm/v1/security/advisories/bulk","bytes":2,"status":200,"sha256":"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},{"url":"https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz","bytes":6560075,"status":200,"sha256":"6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451","ms":50000}]
+        raw["asset_hashes"]={k:"a"*64 for k in ("LICENSE.txt","maplibre-gl.mjs","maplibre-gl-worker.mjs","maplibre-gl-shared.mjs","maplibre-gl.css")}
+        raw["local_hashes"]={k:"b"*64 for k in ("/index.html","/proof.css","/proof.mjs","/maplibre-gl.mjs","/maplibre-gl-worker.mjs","/maplibre-gl-shared.mjs","/maplibre-gl.css")}
+        raw["provider"]=[{"url":s.HOST+"/styles/liberty","bytes":123,"status":200}]
+        o=s.sanitise(raw,x["id"]);s.validate_projected(o,x["id"])
+        self.assertTrue(s.recovery_complete(o["split_evidence"],o["browser"]))
+        self.assertFalse(s.split_complete(o["split_evidence"],o["browser"]))
+        for mutate in ("protocol","blocked","reconnect","visits","final","action","error","timeout","archive","cleanup"):
+            wrong=deepcopy(raw)
+            if mutate=="protocol":wrong["split_protocol"]=s.SPLIT_PROTOCOL
+            if mutate=="blocked":wrong["split_evidence"]["live"]["blockedInteraction"]=False
+            if mutate=="reconnect":wrong["browser"]["reconnectParity"]=False
+            if mutate=="visits":wrong["split_evidence"]["live"]["visits"][1]["ownerConfirmed"]=False
+            if mutate=="final":wrong["browser"]["final"]["rendered"].pop()
+            if mutate=="action":wrong["browser"]["actions"]=[]
+            if mutate=="error":wrong["errors"]=["SESSION_SAVE_RESERVE"]
+            if mutate=="timeout":wrong["session_seconds"]=600
+            if mutate=="archive":wrong["acquisition"][1]["sha256"]="a"*64
+            if mutate=="cleanup":wrong["cleanup"]=False
+            with self.subTest(mutate=mutate),self.assertRaises(w.Hold):s.sanitise(wrong,x["id"])
+        with self.assertRaises(w.Hold):s.sanitise({**raw,"operation_id":task(8)["id"]},task(8)["id"])
+        partial={**raw,"status":"HELD","errors":["SPLIT_PHASE","POST_IO_ERROR","C:/private"]}
+        projected=s.sanitise(partial,x["id"]);s.validate_projected(projected,x["id"])
+        self.assertEqual(projected["errors"],["SPLIT_PHASE","POST_IO_ERROR","UNRECOGNISED_ERROR"])
     def test_raw_binding(self):
         a,b=task(),task(6);raw={**legacy.raw(),"operation_id":a["id"]}
         out=s.sanitise(raw,s.raw_operation(a));s.validate_projected(out,s.raw_operation(a))

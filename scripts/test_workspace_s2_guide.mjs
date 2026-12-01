@@ -19,7 +19,7 @@ assert.ok(src.includes("window.confirm('Stop this session"));
 assert.ok(src.includes("if(e.isTrusted&&guide()[0]==='finish')saveEvidence()"));
 assert.ok(src.includes("await mode('online')"));
 assert.ok(src.includes("document.visibilityState!=='visible'"));
-const recovery={...s,recoveryOnly:true,saveReserve:false,finished:false,errors:[],pending:false,ready:true,online:true,blocked:false,reconnected:false,reconnectParity:false,blockedInteraction:false,visits:[{view:'gauteng',tag:'initial',ownerConfirmed:true}],keyboard:false,pointer:false,filterSeen:false};
+const recovery={...s,recoveryOnly:true,clockReady:true,saveReserve:false,finished:false,errors:[],pending:false,ready:true,online:true,blocked:false,reconnected:false,reconnectParity:false,blockedInteraction:false,visits:[{view:'gauteng',tag:'initial',ownerConfirmed:true}],keyboard:false,pointer:false,filterSeen:false};
 assert.equal(step(recovery)[0],'outage');
 recovery.online=false;recovery.blocked=true;recovery.blockedParity=true;recovery.staleShown=true;
 assert.equal(step(recovery)[0],'blocked-action');

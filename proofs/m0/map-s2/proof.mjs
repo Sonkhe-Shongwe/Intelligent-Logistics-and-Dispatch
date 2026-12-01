@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const A=Array.from({length:150},(_,i)=>({type:'Feature',id:i,properties:{id:i,active:i%2===0},geometry:{type:'Point',coordinates:[28+(i%15-7)*.025,-26+(Math.floor(i/15)-4.5)*.025]}}));
 const T=Array.from({length:100},(_,i)=>({type:'Feature',id:i,properties:{id:i},geometry:{type:'LineString',coordinates:[A[i].geometry.coordinates,A[i+15].geometry.coordinates]}}));
 const fc=features=>({type:'FeatureCollection',features});
-let saveReserve=false,clockDeadline=null;
+let saveReserve=false,clockDeadline=null,clockReady=false,clockPromise=null,blockedFacts=null;
 const recoveryOnly=true;
 let localSamples=[],liveSamples=[],localComplete=false,localInitialParity=false,autoRunning=false,autoResolve=null,filterSeen=false,snapshotSequence=0,snapshotChain=Promise.resolve(),snapshotFailed=false;
 let online=false,ready=false,filter=false,selected=null,blocked=false,reconnected=false,view='gauteng',pending=false,finished=false,errors=[],times=[],visits=[],actions=[],lastOnline=null,keyboard=false,pointer=false,blockedParity=false,reconnectParity=false,blockedInteraction=false,staleShown=false,loadingStart=0;
@@ -25,16 +25,17 @@ function guideStep(s){
   if(s.finished)return ['saved','Evidence submission','Close only this proof tab after the receipt result.'];
   if(s.errors.length)return ['held','Evidence held','Use Stop and save evidence. Do not retry this session.'];
   if(s.saveReserve&&!(s.reconnected&&s.reconnectParity&&s.online&&!s.pending&&s.ready&&s.visits.at(-1)?.ownerConfirmed))return ['held','Save evidence now','The remaining time is reserved for saving. Use Stop and save evidence.'];
+  if(s.recoveryOnly&&!s.clockReady)return ['wait','Session clock','Preparing session clock.'];
   if(s.pending||!s.ready)return ['wait','Map updating','Wait for the map to settle. Stop and save remains available.'];
-  if(!s.online&&!s.blocked&&!s.visits.length)return s.localComplete?['start','2 / 6 | Start online','Local benchmark complete. Click Start online.']:['local','1 / 6 | Automated local benchmark','The test measures 100 actual local selection/filter updates. Keep this tab visible. No provider traffic.'];
+  if(!s.online&&!s.blocked&&!s.visits.length)return s.localComplete?['start',s.recoveryOnly?'2 / 4 | Start online':'2 / 6 | Start online','Local benchmark complete. Click Start online.']:['local','1 / 6 | Automated local benchmark','The test measures 100 actual local selection/filter updates. Keep this tab visible. No provider traffic.'];
   const last=s.visits.at(-1);
   if(s.online&&last&&!last.ownerConfirmed)return ['confirm','Confirm geography','Check the visible '+s.view+' geography and attribution, then click Confirm visible geography.'];
   if(s.blocked){
     if(!s.blockedParity||!s.staleShown)return ['held','Local recovery held','Use Stop and save evidence if the local facts or stale state are incorrect.'];
-    return s.blockedInteraction?['restore','5 / 6 | Reconnect','Click Reconnect once.']:['blocked-action','5 / 6 | Local recovery','Verify stale status and retained local facts. Select one asset or toggle the filter.'];
+    return s.blockedInteraction?['restore',s.recoveryOnly?'3 / 4 | Reconnect':'5 / 6 | Reconnect','Click Reconnect once.']:['blocked-action',s.recoveryOnly?'3 / 4 | Local recovery':'5 / 6 | Local recovery','Verify stale status and retained local facts. Select one asset or toggle the filter.'];
   }
   if(s.reconnected){
-    return s.reconnectParity?['finish','6 / 6 | Save evidence','All guided steps are recorded. Click Finish and save evidence. Engineering review is still required.']:['held','Reconnect held','Use Stop and save evidence.'];
+    return s.reconnectParity?['finish',s.recoveryOnly?'4 / 4 | Save evidence':'6 / 6 | Save evidence','All guided steps are recorded. Click Finish and save evidence. Engineering review is still required.']:['held','Reconnect held','Use Stop and save evidence.'];
   }
   if(s.recoveryOnly)return ['outage','3 / 4 | Recovery check','Click Block provider. Then select one local asset or toggle the filter.'];
   if(!s.keyboard||!s.pointer||!s.filterSeen)return ['interact','2 / 6 | Live spot checks','Toggle Filter active once, use Tab and Enter on one asset, and click one blue map marker. The 100 repeated measurements are already automated.'];
@@ -45,13 +46,13 @@ function guideStep(s){
   return ['outage','5 / 6 | Test degraded mode','Click Block provider.'];
 }
 // END PURE GUIDE
-function guide(){return guideStep({recoveryOnly,saveReserve,localComplete,filterSeen,finished,errors,pending,ready,online,blocked,visits,view,times,keyboard,pointer,blockedParity,staleShown,blockedInteraction,reconnected,reconnectParity})}
+function guide(){return guideStep({recoveryOnly,saveReserve,clockReady,localComplete,filterSeen,finished,errors,pending,ready,online,blocked,visits,view,times,keyboard,pointer,blockedParity,staleShown,blockedInteraction,reconnected,reconnectParity})}
 function guideUpdate(){const [step,title,instruction]=guide();$('guide-title').textContent=title;$('guide-instruction').textContent=instruction;$('guide-checks').textContent=recoveryOnly?'Recovery only | Baseline: '+(visits.some(v=>v.tag==='initial'&&v.ownerConfirmed)?'confirmed':'pending')+' | Blocked action: '+(blockedInteraction?'recorded':'pending')+' | Reconnected: '+(visits.some(v=>v.tag==='reconnect'&&v.ownerConfirmed)?'confirmed':'pending'):'Keyboard: '+(keyboard?'recorded':'pending')+' | Map marker: '+(pointer?'recorded':'pending')+' | Filter: '+(filterSeen?'recorded':'pending')+' | Views confirmed: '+new Set(visits.filter(v=>v.ownerConfirmed).map(v=>v.view)).size+'/4';return step}
 function report(message){$('status').textContent=message;$('progress').textContent=localSamples.length+'/100 automated local interactions | '+liveSamples.length+' live spot checks';$('summary').textContent='Local '+A.length+' assets / '+T.length+' routes | '+view+' | '+(online?'online':blocked?'unavailable; last online geography stale (not displayed), local facts retained':'local');}
 function controls(){const step=guideUpdate();for(const id of ['start','national','cape','durban','gauteng','outage','restore','finish'])$(id).disabled=step!==id;confirm.disabled=step!=='confirm';const local=step==='interact'||step==='blocked-action'||(step==='local'&&autoRunning);$('filter').disabled=!local;$('stop').disabled=finished;for(const b of $('list').children)b.disabled=!local}
 function attribution(){const c=$('credit'),r=c.getBoundingClientRect(),s=getComputedStyle(c);return s.display!=='none'&&s.visibility==='visible'&&r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&c.textContent.includes('OpenStreetMap')&&c.textContent.includes('OpenMapTiles')&&c.textContent.includes('OpenFreeMap')}
 function idle(fn){map.once('idle',()=>{if(finished)return;pending=false;ready=true;try{fn()}catch(e){errors.push('idle_assertion');report('Hold: idle assertion failed')}controls()});map.triggerRepaint()}
-function changeStyle(useOnline,tag){pending=true;ready=false;controls();loadingStart=performance.now();online=useOnline;map.once('style.load',()=>{if(finished)return;try{overlay();setView('gauteng');idle(()=>{const ok=parity();if(useOnline){visits.push({view:'gauteng',tag,ms:performance.now()-loadingStart,parity:ok,ownerConfirmed:false,attributionVisible:attribution()});lastOnline=state();if(tag==='reconnect')reconnectParity=ok}else if(blocked){blockedParity=ok;staleShown=true};report(useOnline?'Online map ready. Confirm visible geography.':blocked?'Provider blocked; local facts retained.':'Local ready');checkpoint()})}catch(e){errors.push('style_overlay');pending=false;controls()}});map.setStyle(useOnline?location.origin+'/ofm/styles/liberty':localStyle(),{diff:false});}
+function changeStyle(useOnline,tag){pending=true;ready=false;controls();loadingStart=performance.now();online=useOnline;map.once('style.load',()=>{if(finished)return;try{overlay();setView('gauteng');idle(()=>{const ok=parity();if(useOnline){visits.push({view:'gauteng',tag,ms:performance.now()-loadingStart,parity:ok,ownerConfirmed:false,attributionVisible:attribution()});lastOnline=state();if(tag==='reconnect')reconnectParity=ok&&(!recoveryOnly||(blockedFacts!==null&&selected===blockedFacts.selected&&filter===blockedFacts.filter))}else if(blocked){blockedParity=ok;staleShown=true};report(useOnline?'Online map ready. Confirm visible geography.':blocked?'Provider blocked; local facts retained.':'Local ready');checkpoint()})}catch(e){errors.push('style_overlay');pending=false;controls()}});map.setStyle(useOnline?location.origin+'/ofm/styles/liberty':localStyle(),{diff:false});}
 function navigate(v){if(!online||pending)return;pending=true;controls();const t=performance.now();setView(v);idle(()=>{visits.push({view:v,tag:'view',ms:performance.now()-t,parity:v==='gauteng'?parity():null,ownerConfirmed:false,attributionVisible:attribution()});report('Confirm visible geography for '+v);checkpoint()})}
 const confirm=document.createElement('button');confirm.textContent='Confirm visible geography';confirm.onclick=e=>{const last=visits.at(-1);if(e.isTrusted&&guide()[0]==='confirm'&&last&&last.view===view&&attribution()){last.ownerConfirmed=true;last.attributionVisible=true;report('Visible geography confirmed: '+view);controls();checkpoint()}else{report('Geography confirmation requires visible map attribution.');controls()}};document.querySelector('.controls').insertBefore(confirm,$('finish'));
 function measure(kind,t){pending=true;controls();idle(()=>{
@@ -62,7 +63,7 @@ function measure(kind,t){pending=true;controls();idle(()=>{
   if(online&&view==='gauteng'&&ok&&kind==='keyboard')keyboard=true;
   if(online&&view==='gauteng'&&ok&&kind==='pointer')pointer=true;
   if(online&&view==='gauteng'&&ok&&kind==='filter')filterSeen=true;
-  if(blocked&&ok)blockedInteraction=true;
+  if(blocked&&ok){blockedInteraction=true;blockedFacts={selected,filter}}
   if(ok===false)errors.push('parity');
   if(!autoRunning)actions.push({kind,view,online,parity:ok});
   report('Selection/filter updated');
@@ -86,6 +87,8 @@ function checkpoint(){
   return snapshotChain;
 }
 async function runLocal(){
+  await clockPromise;
+  if(!clockReady)return;
   if(online||blocked||finished||autoRunning||visits.length)return;
   autoRunning=true;localInitialParity=parity();controls();
   try{
@@ -121,7 +124,7 @@ async function startClock(){
     if(!r.ok)throw Error('clock');
     const c=await r.json();
     if(!Number.isInteger(c.remaining_ms)||c.remaining_ms<0||c.remaining_ms>600000)throw Error('clock');
-    clockDeadline=started+c.remaining_ms;
+    clockDeadline=started+c.remaining_ms;clockReady=true;controls();
     const update=()=>{
       if(finished){clearInterval(timer);return}
       const seconds=Math.max(0,Math.floor((clockDeadline-performance.now())/1000));
@@ -132,7 +135,7 @@ async function startClock(){
     const timer=setInterval(update,250);update();
   }catch{errors.push('CLOCK_UNAVAILABLE');report('Session clock unavailable. Stop and save.');controls()}
 }
-await startClock();
+clockPromise=startClock();
 async function saveEvidence(){if(finished)return;finished=true;controls();await checkpoint();const sorted=times.slice().sort((a,b)=>a-b);const evidence={cap,browser:navigator.userAgent.slice(0,250),viewport:{width:innerWidth,height:innerHeight,pixelRatio:devicePixelRatio},visits,actions:actions.slice(0,500),times,measured:times.length,p95_ms:times.length===100?sorted[94]:null,keyboard,pointer,blockedParity,reconnectParity,blockedInteraction,staleShown,attributionVisible:attribution(),reconnected,errors,final:state(),visible:document.visibilityState,focused:document.hasFocus(),credit:$('credit').textContent};try{const res=await fetch('/finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(evidence)});report(res.ok?'Receipt saved. Close this proof tab.':'Receipt held: '+(await res.text()).slice(0,64)+'. Close proof tab.')}catch{report('Receipt transfer failed. Close proof window.')}}
 $('finish').onclick=e=>{if(e.isTrusted&&guide()[0]==='finish')saveEvidence()};
 $('stop').onclick=e=>{if(e.isTrusted&&!finished&&window.confirm('Stop this session and save the evidence collected so far? Incomplete evidence will be held.'))saveEvidence()};
