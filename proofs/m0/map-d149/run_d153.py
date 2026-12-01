@@ -198,7 +198,8 @@ def map_record(content,path,files,raw,n,allowed,known,table,counters):
     counters["bytes"]+=len(content);need(counters["bytes"]<=C["source_map_total_per_package"],"MAP_TOTAL")
     bounded_depth(content);d=strict(content)
     need(isinstance(d,dict) and type(d.get("version")) is int and d["version"]==3 and set(d)<={"version","file","sourceRoot","sources","sourcesContent","names","mappings","ignoreList","x_google_ignoreList"},"MAP_SHAPE")
-    src=d.get("sources");names=d.get("names");mapping=d.get("mappings");root=d.get("sourceRoot") or ""
+    src=d.get("sources");names=d.get("names");mapping=d.get("mappings");root=d.get("sourceRoot","")
+    if root is None:root=""
     need(isinstance(src,list) and isinstance(names,list) and all(isinstance(x,str) for x in names) and isinstance(mapping,str) and re.fullmatch(r"[A-Za-z0-9+/;,]*",mapping) is not None and isinstance(root,str),"MAP_FIELDS")
     counters["sources"]+=len(src);need(counters["sources"]<=C["source_entries_per_package"],"MAP_SOURCE_COUNT")
     need(all(isinstance(x,str) for x in src),"MAP_SOURCES")
@@ -259,8 +260,12 @@ def archive(data,a,history):
     actual={x[0]:x[2] for x in inv}
     for x in prior["notices"]+prior["dist_worker_inventory"]+prior["bundled_binary_flags"]:need(actual.get(x["path"])==x["sha256"],"HISTORICAL_FILE_HASH")
     need({x["path"] for x in bundles}=={x["path"] for x in prior["bundled_binary_flags"]},"BUNDLE_SET")
+    notice_link={"source_status":"PRIOR_PUBLISHER_NOTICE_REVIEW_NOT_ARCHIVE_BOUND","source_commit":"a0f70ce3c9fd8cb8371cf0d7c15cd7c375d9c","blob":"6669db787d1d39df082fce7223f48d5be67e5842","limitation":"Current source ref retrieval unavailable; earlier ISC/BSD-MIT discrepancy retained."}
+    if n["name"]=="maplibre-gl":
+        need(actual.get("package/LICENSE.txt")=="ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2","PUBLISHER_NOTICE_HASH")
+        notice_link={"source_status":"EXACT_PUBLISHER_NOTICE_SHA256_MATCH","source_commit":"0a5b073a639c4b2855901c1ba8e0bb351d768243","blob":"1e8acbb54fa7baddc844377507cc5a79353174fb","sha256":actual["package/LICENSE.txt"]}
     direct=old.direct_entrypoints(p,files,n,count,[],False)
-    emit(ident,"inventory",{"inventory":inv,"inventory_sha256":sha(canon(inv)),"magic_checked_entries":count,"notices":notices,"notice_status":notice_review(n["license"],notices),"bundle":bundles,"direct_entrypoints":direct,"manifest_sha256":a["manifest_sha256"],"static_safety":"BOUNDED_SCAN_NO_HARD_FINDING"})
+    emit(ident,"inventory",{"inventory":inv,"inventory_sha256":sha(canon(inv)),"magic_checked_entries":count,"notices":notices,"publisher_notice":notice_link,"notice_status":notice_review(n["license"],notices),"bundle":bundles,"direct_entrypoints":direct,"manifest_sha256":a["manifest_sha256"],"static_safety":"BOUNDED_SCAN_NO_HARD_FINDING"})
     R["phase"]="source_maps";table={};maps=[];counters={"bytes":0,"sources":0};allowed=set(n["dependencies"])
     # Include only transitively declared frozen identities.
     queue=list(allowed)
