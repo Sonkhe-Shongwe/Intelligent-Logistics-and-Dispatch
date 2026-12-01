@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id);
 const A=Array.from({length:150},(_,i)=>({type:'Feature',id:i,properties:{id:i,active:i%2===0},geometry:{type:'Point',coordinates:[28+(i%15-7)*.025,-26+(Math.floor(i/15)-4.5)*.025]}}));
 const T=Array.from({length:100},(_,i)=>({type:'Feature',id:i,properties:{id:i},geometry:{type:'LineString',coordinates:[A[i].geometry.coordinates,A[i+15].geometry.coordinates]}}));
 const fc=features=>({type:'FeatureCollection',features});
+let saveReserve=false,clockDeadline=null;
+const recoveryOnly=true;
 let localSamples=[],liveSamples=[],localComplete=false,localInitialParity=false,autoRunning=false,autoResolve=null,filterSeen=false,snapshotSequence=0,snapshotChain=Promise.resolve(),snapshotFailed=false;
 let online=false,ready=false,filter=false,selected=null,blocked=false,reconnected=false,view='gauteng',pending=false,finished=false,errors=[],times=[],visits=[],actions=[],lastOnline=null,keyboard=false,pointer=false,blockedParity=false,reconnectParity=false,blockedInteraction=false,staleShown=false,loadingStart=0;
 const localStyle=()=>({version:8,sources:{},layers:[{id:'base',type:'background',paint:{'background-color':'#edf3f7'}}]});
@@ -22,6 +24,7 @@ function setView(v){view=v;const bounds={gauteng:[[27.72,-26.25],[28.32,-25.65]]
 function guideStep(s){
   if(s.finished)return ['saved','Evidence submission','Close only this proof tab after the receipt result.'];
   if(s.errors.length)return ['held','Evidence held','Use Stop and save evidence. Do not retry this session.'];
+  if(s.saveReserve&&!(s.reconnected&&s.reconnectParity&&s.online&&!s.pending&&s.ready&&s.visits.at(-1)?.ownerConfirmed))return ['held','Save evidence now','The remaining time is reserved for saving. Use Stop and save evidence.'];
   if(s.pending||!s.ready)return ['wait','Map updating','Wait for the map to settle. Stop and save remains available.'];
   if(!s.online&&!s.blocked&&!s.visits.length)return s.localComplete?['start','2 / 6 | Start online','Local benchmark complete. Click Start online.']:['local','1 / 6 | Automated local benchmark','The test measures 100 actual local selection/filter updates. Keep this tab visible. No provider traffic.'];
   const last=s.visits.at(-1);
@@ -33,6 +36,7 @@ function guideStep(s){
   if(s.reconnected){
     return s.reconnectParity?['finish','6 / 6 | Save evidence','All guided steps are recorded. Click Finish and save evidence. Engineering review is still required.']:['held','Reconnect held','Use Stop and save evidence.'];
   }
+  if(s.recoveryOnly)return ['outage','3 / 4 | Recovery check','Click Block provider. Then select one local asset or toggle the filter.'];
   if(!s.keyboard||!s.pointer||!s.filterSeen)return ['interact','2 / 6 | Live spot checks','Toggle Filter active once, use Tab and Enter on one asset, and click one blue map marker. The 100 repeated measurements are already automated.'];
   for(const v of ['national','cape','durban']){
     if(!s.visits.some(x=>x.view===v&&x.ownerConfirmed))return [v,'3 / 6 | Regional views','Click '+({national:'South Africa',cape:'Cape Town',durban:'Durban'}[v])+' and confirm visible geography before continuing.'];
@@ -41,13 +45,13 @@ function guideStep(s){
   return ['outage','5 / 6 | Test degraded mode','Click Block provider.'];
 }
 // END PURE GUIDE
-function guide(){return guideStep({localComplete,filterSeen,finished,errors,pending,ready,online,blocked,visits,view,times,keyboard,pointer,blockedParity,staleShown,blockedInteraction,reconnected,reconnectParity})}
-function guideUpdate(){const [step,title,instruction]=guide();$('guide-title').textContent=title;$('guide-instruction').textContent=instruction;$('guide-checks').textContent='Keyboard: '+(keyboard?'recorded':'pending')+' | Map marker: '+(pointer?'recorded':'pending')+' | Filter: '+(filterSeen?'recorded':'pending')+' | Views confirmed: '+new Set(visits.filter(v=>v.ownerConfirmed).map(v=>v.view)).size+'/4';return step}
+function guide(){return guideStep({recoveryOnly,saveReserve,localComplete,filterSeen,finished,errors,pending,ready,online,blocked,visits,view,times,keyboard,pointer,blockedParity,staleShown,blockedInteraction,reconnected,reconnectParity})}
+function guideUpdate(){const [step,title,instruction]=guide();$('guide-title').textContent=title;$('guide-instruction').textContent=instruction;$('guide-checks').textContent=recoveryOnly?'Recovery only | Baseline: '+(visits.some(v=>v.tag==='initial'&&v.ownerConfirmed)?'confirmed':'pending')+' | Blocked action: '+(blockedInteraction?'recorded':'pending')+' | Reconnected: '+(visits.some(v=>v.tag==='reconnect'&&v.ownerConfirmed)?'confirmed':'pending'):'Keyboard: '+(keyboard?'recorded':'pending')+' | Map marker: '+(pointer?'recorded':'pending')+' | Filter: '+(filterSeen?'recorded':'pending')+' | Views confirmed: '+new Set(visits.filter(v=>v.ownerConfirmed).map(v=>v.view)).size+'/4';return step}
 function report(message){$('status').textContent=message;$('progress').textContent=localSamples.length+'/100 automated local interactions | '+liveSamples.length+' live spot checks';$('summary').textContent='Local '+A.length+' assets / '+T.length+' routes | '+view+' | '+(online?'online':blocked?'unavailable; last online geography stale (not displayed), local facts retained':'local');}
 function controls(){const step=guideUpdate();for(const id of ['start','national','cape','durban','gauteng','outage','restore','finish'])$(id).disabled=step!==id;confirm.disabled=step!=='confirm';const local=step==='interact'||step==='blocked-action'||(step==='local'&&autoRunning);$('filter').disabled=!local;$('stop').disabled=finished;for(const b of $('list').children)b.disabled=!local}
 function attribution(){const c=$('credit'),r=c.getBoundingClientRect(),s=getComputedStyle(c);return s.display!=='none'&&s.visibility==='visible'&&r.width>0&&r.height>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&c.textContent.includes('OpenStreetMap')&&c.textContent.includes('OpenMapTiles')&&c.textContent.includes('OpenFreeMap')}
-function idle(fn){map.once('idle',()=>{pending=false;ready=true;try{fn()}catch(e){errors.push('idle_assertion');report('Hold: idle assertion failed')}controls()});map.triggerRepaint()}
-function changeStyle(useOnline,tag){pending=true;ready=false;controls();loadingStart=performance.now();online=useOnline;map.once('style.load',()=>{try{overlay();setView('gauteng');idle(()=>{const ok=parity();if(useOnline){visits.push({view:'gauteng',tag,ms:performance.now()-loadingStart,parity:ok,ownerConfirmed:false,attributionVisible:attribution()});lastOnline=state();if(tag==='reconnect')reconnectParity=ok}else if(blocked){blockedParity=ok;staleShown=true};report(useOnline?'Online map ready. Confirm visible geography.':blocked?'Provider blocked; local facts retained.':'Local ready');checkpoint()})}catch(e){errors.push('style_overlay');pending=false;controls()}});map.setStyle(useOnline?location.origin+'/ofm/styles/liberty':localStyle(),{diff:false});}
+function idle(fn){map.once('idle',()=>{if(finished)return;pending=false;ready=true;try{fn()}catch(e){errors.push('idle_assertion');report('Hold: idle assertion failed')}controls()});map.triggerRepaint()}
+function changeStyle(useOnline,tag){pending=true;ready=false;controls();loadingStart=performance.now();online=useOnline;map.once('style.load',()=>{if(finished)return;try{overlay();setView('gauteng');idle(()=>{const ok=parity();if(useOnline){visits.push({view:'gauteng',tag,ms:performance.now()-loadingStart,parity:ok,ownerConfirmed:false,attributionVisible:attribution()});lastOnline=state();if(tag==='reconnect')reconnectParity=ok}else if(blocked){blockedParity=ok;staleShown=true};report(useOnline?'Online map ready. Confirm visible geography.':blocked?'Provider blocked; local facts retained.':'Local ready');checkpoint()})}catch(e){errors.push('style_overlay');pending=false;controls()}});map.setStyle(useOnline?location.origin+'/ofm/styles/liberty':localStyle(),{diff:false});}
 function navigate(v){if(!online||pending)return;pending=true;controls();const t=performance.now();setView(v);idle(()=>{visits.push({view:v,tag:'view',ms:performance.now()-t,parity:v==='gauteng'?parity():null,ownerConfirmed:false,attributionVisible:attribution()});report('Confirm visible geography for '+v);checkpoint()})}
 const confirm=document.createElement('button');confirm.textContent='Confirm visible geography';confirm.onclick=e=>{const last=visits.at(-1);if(e.isTrusted&&guide()[0]==='confirm'&&last&&last.view===view&&attribution()){last.ownerConfirmed=true;last.attributionVisible=true;report('Visible geography confirmed: '+view);controls();checkpoint()}else{report('Geography confirmation requires visible map attribution.');controls()}};document.querySelector('.controls').insertBefore(confirm,$('finish'));
 function measure(kind,t){pending=true;controls();idle(()=>{
@@ -78,7 +82,7 @@ window.addEventListener('error',()=>{errors.push('page_error');controls()});wind
 function checkpoint(){
   if(snapshotFailed)return snapshotChain;
   const d={sequence:++snapshotSequence,phase:online?'online':blocked?'blocked':'local',local:{initialParity:localInitialParity,webgl2:cap.webgl2,complete:localComplete,samples:localSamples.map(x=>({...x}))},live:{samples:liveSamples.map(x=>({...x})),visits:visits.map(x=>({...x})),keyboard,pointer,filterSeen,blockedParity,blockedInteraction,staleShown,reconnectParity,reconnected}};
-  snapshotChain=snapshotChain.then(async()=>{if(snapshotFailed)return;const r=await fetch('/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw Error('snapshot')}).catch(()=>{snapshotFailed=true;errors.push('snapshot_failed');report('Evidence snapshot held. Stop and save.');controls()});
+  snapshotChain=snapshotChain.then(async()=>{if(snapshotFailed)return;const r=await fetch('/snapshot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){const code=(await r.text()).trim();throw Error(/^[A-Z_]{1,64}$/.test(code)?code:'POST_REJECTED')}}).catch(e=>{snapshotFailed=true;errors.push('snapshot_failed');report('Evidence snapshot held: '+(/^[A-Z_]{1,64}$/.test(e.message)?e.message:'POST_REJECTED')+'. Stop and save.');controls()});
   return snapshotChain;
 }
 async function runLocal(){
@@ -88,7 +92,7 @@ async function runLocal(){
     if(!localInitialParity||!cap.webgl2)throw Error('local_gate');
     await checkpoint();
     for(let i=0;i<100;i++){
-      if(finished||errors.length||online||blocked||document.visibilityState!=='visible')throw Error('local_action');
+      if(finished||saveReserve||errors.length||online||blocked||document.visibilityState!=='visible')throw Error('local_action');
       const ok=await new Promise(resolve=>{
         let timer=setTimeout(()=>{autoResolve=null;resolve(false)},5000);
         autoResolve=v=>{clearTimeout(timer);resolve(v)};
@@ -110,6 +114,25 @@ async function runLocal(){
 function sortedLocalP95(){return localSamples.map(x=>x.ms).sort((a,b)=>a-b)[94]}
 map.once('load',()=>{overlay();setView('gauteng');idle(()=>{report('Preparing automated local benchmark.');queueMicrotask(runLocal)})});
 listUpdate();controls();
-async function saveEvidence(){if(finished)return;finished=true;controls();await checkpoint();const sorted=times.slice().sort((a,b)=>a-b);const evidence={cap,browser:navigator.userAgent.slice(0,250),viewport:{width:innerWidth,height:innerHeight,pixelRatio:devicePixelRatio},visits,actions:actions.slice(0,500),times,measured:times.length,p95_ms:times.length===100?sorted[94]:null,keyboard,pointer,blockedParity,reconnectParity,blockedInteraction,staleShown,attributionVisible:attribution(),reconnected,errors,final:state(),visible:document.visibilityState,focused:document.hasFocus(),credit:$('credit').textContent};try{const res=await fetch('/finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(evidence)});report(res.ok?'Receipt saved. Close this proof window.':'Receipt held. Close proof window.')}catch{report('Receipt transfer failed. Close proof window.')}}
+async function startClock(){
+  const started=performance.now();
+  try{
+    const r=await fetch('/session-clock',{cache:'no-store'});
+    if(!r.ok)throw Error('clock');
+    const c=await r.json();
+    if(!Number.isInteger(c.remaining_ms)||c.remaining_ms<0||c.remaining_ms>600000)throw Error('clock');
+    clockDeadline=started+c.remaining_ms;
+    const update=()=>{
+      if(finished){clearInterval(timer);return}
+      const seconds=Math.max(0,Math.floor((clockDeadline-performance.now())/1000));
+      $('clock').textContent=' | Remaining '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+      if(seconds<=45&&!saveReserve){saveReserve=true;controls()}
+      if(seconds<=30&&!finished){errors.push('SESSION_SAVE_RESERVE');saveEvidence()}
+    };
+    const timer=setInterval(update,250);update();
+  }catch{errors.push('CLOCK_UNAVAILABLE');report('Session clock unavailable. Stop and save.');controls()}
+}
+await startClock();
+async function saveEvidence(){if(finished)return;finished=true;controls();await checkpoint();const sorted=times.slice().sort((a,b)=>a-b);const evidence={cap,browser:navigator.userAgent.slice(0,250),viewport:{width:innerWidth,height:innerHeight,pixelRatio:devicePixelRatio},visits,actions:actions.slice(0,500),times,measured:times.length,p95_ms:times.length===100?sorted[94]:null,keyboard,pointer,blockedParity,reconnectParity,blockedInteraction,staleShown,attributionVisible:attribution(),reconnected,errors,final:state(),visible:document.visibilityState,focused:document.hasFocus(),credit:$('credit').textContent};try{const res=await fetch('/finish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(evidence)});report(res.ok?'Receipt saved. Close this proof tab.':'Receipt held: '+(await res.text()).slice(0,64)+'. Close proof tab.')}catch{report('Receipt transfer failed. Close proof window.')}}
 $('finish').onclick=e=>{if(e.isTrusted&&guide()[0]==='finish')saveEvidence()};
 $('stop').onclick=e=>{if(e.isTrusted&&!finished&&window.confirm('Stop this session and save the evidence collected so far? Incomplete evidence will be held.'))saveEvidence()};

@@ -345,6 +345,9 @@ def tests():
     return len(cases)+13+style_tests(origin)
 # Compact, private-data-free partial evidence. Same strict contract in relay and adapter.
 SPLIT_PROTOCOL="local-auto-live-manual-v1"
+RECOVERY_TASK="D158-S2-WORKSPACE-09"
+RECOVERY_PROTOCOL="targeted-gauteng-recovery-v1"
+SAVE_RESERVE_SECONDS=45
 def split_snapshot(d):
     def keys(x,ks):
         need(type(x) is dict and set(x)==set(ks),"SPLIT_EVIDENCE_SHAPE")
@@ -388,11 +391,34 @@ def split_complete(d,b):
     kinds=[x["kind"] for x in b["actions"] if x["online"] and x["view"]=="gauteng" and x["parity"] is True]
     return bool(parity and b["measured"]==len(l["samples"]) and kinds==[x["kind"] for x in l["samples"]] and any(not x["online"] and x["view"]=="gauteng" and x["parity"] is True for x in b["actions"]) and a["complete"] and d["phase"]=="online" and l["keyboard"] and l["pointer"] and l["filterSeen"] and l["blockedParity"] and l["blockedInteraction"] and l["staleShown"] and l["reconnectParity"] and l["reconnected"] and {x["kind"] for x in l["samples"]}.issuperset({"keyboard","pointer","filter"}) and [(v["view"],v["tag"]) for v in vs]==order and all(v["ownerConfirmed"] and v["attributionVisible"] and (v["view"]!="gauteng" or v["parity"] is True) for v in vs) and b["visits"]==vs and b["times"]==[x["ms"] for x in l["samples"]] and all(b[k]==l[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["errors"])
 
+def recovery_complete(d,b):
+    # Distinct task09 evidence only; never project prior live checks into this receipt.
+    if d is None or b is None:return False
+    a,l=d["local"],d["live"];v=l["visits"];f=b["final"]
+    selected=[] if f["selected"] is None else [f["selected"]]
+    expected=[i for i in range(150) if not f["filter"] or i%2==0]
+    parity=(f["view"]=="gauteng" and f["online"] and not f["blocked"] and f["ready"] and f["expected"]==expected and f["listed"]==expected and f["rendered"]==expected and f["routes"]==list(range(100)) and f["selection"]==selected and f["pressed"]==selected and all(x in expected for x in selected))
+    actions=b["actions"]
+    return bool(parity and a["complete"] and d["phase"]=="online" and not l["samples"] and b["times"]==[] and b["measured"]==0 and not any(l[k] for k in ("keyboard","pointer","filterSeen")) and all(l[k] and b[k] for k in ("blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["keyboard"] and not b["pointer"] and len(actions)==1 and actions[0]["kind"] in ("list","keyboard","pointer","filter") and actions[0]["view"]=="gauteng" and actions[0]["online"] is False and actions[0]["parity"] is True and [(x["view"],x["tag"]) for x in v]==[("gauteng","initial"),("gauteng","reconnect")] and all(x["ownerConfirmed"] and x["attributionVisible"] and x["parity"] is True for x in v) and b["visits"]==v and b["attributionVisible"] and not b["errors"])
+
 class Session:
-    def __init__(self,split=False,snapshot_path=None):
-        self.split=split;self.snapshot_path=snapshot_path;self.partial=None;self.online_started=False
+    def __init__(self,split=False,snapshot_path=None,recovery=False):
+        self.recovery=recovery;self.split=split;self.snapshot_path=snapshot_path;self.partial=None;self.online_started=False
         self.start=None;self.version=None;self.mode='local' if split else 'online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None;self.style_verified=False;self.tilejson_verified=False
     def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
+    def remaining_ms(self):
+        return max(0,min(600000,math.floor((600-(time.monotonic()-self.start))*1000)))
+    def activity_gate(self):
+        self.gate()
+        if self.recovery:need(self.remaining_ms()>SAVE_RESERVE_SECONDS*1000,"SESSION_SAVE_RESERVE")
+    def recovery_block(self):
+        if not self.recovery:return
+        need(self.partial is not None and self.partial["phase"]=="online","RECOVERY_BASELINE")
+        v=self.partial["live"]["visits"]
+        need(len(v)==1 and v[0]["view"]=="gauteng" and v[0]["tag"]=="initial" and all(v[0][k] is True for k in ("ownerConfirmed","attributionVisible","parity")) and not self.partial["live"]["samples"],"RECOVERY_BASELINE")
+    def recovery_reconnect(self):
+        if not self.recovery:return
+        need(self.partial is not None and self.partial["phase"]=="blocked" and all(self.partial["live"][k] for k in ("blockedParity","blockedInteraction","staleShown")),"RECOVERY_BLOCKED_GATE")
     def save_snapshot(self,d):
         need(self.split and self.snapshot_path is not None,"SPLIT_SNAPSHOT_DISABLED")
         d=split_snapshot(d)
@@ -414,7 +440,7 @@ class Session:
         need(self.split and self.mode=="local" and not self.online_started and not self.held and self.partial is not None and self.partial["local"]["complete"] and not R["provider"] and self.total==0,"SPLIT_ONLINE_GATE")
         R["local_provider_requests"]=0;self.online_started=True;self.mode="online"
     def relay(self,path):
-        self.gate();need(not self.held and self.mode=='online','PROVIDER_UNAVAILABLE')
+        self.activity_gate();need(not self.held and self.mode=='online','PROVIDER_UNAVAILABLE')
         kind=classify(path,self.version)
         if not kind:R['unknown_resource']={'sha256':sha(path.encode()),'characters':len(path)}
         need(kind,'UNKNOWN_RESOURCE_PATH')
@@ -450,6 +476,9 @@ def create_server(contents,session):
             if self.path in contents:
                 b=contents[self.path];self.send(200,b,'text/javascript' if self.path.endswith('.mjs') else 'text/css' if self.path.endswith('.css') else 'text/html; charset=utf-8');return
             if self.path=='/favicon.ico':self.send(204);return
+            if self.path=='/session-clock' and session.recovery:
+                if self.headers.get('Sec-Fetch-Site')!='same-origin':self.send(403);return
+                self.send(200,canonical({'remaining_ms':session.remaining_ms()}),'application/json');return
             if not self.path.startswith('/ofm/'):self.send(404);return
             try:
                 need(self.headers.get('Sec-Fetch-Site')=='same-origin','REQUEST_ORIGIN_HOLD')
@@ -466,20 +495,28 @@ def create_server(contents,session):
                     else:R['blocked_requests']=R.get('blocked_requests',0)+1
                 self.send(503)
         def do_POST(self):
+            local_ok=self.local() and self.headers.get('Origin')=='http://127.0.0.1:'+str(server.server_port)
             try:
-                need(self.local() and self.headers.get('Origin')=='http://127.0.0.1:'+str(server.server_port),'LOCAL_POST')
+                need(local_ok,'LOCAL_POST')
                 n=self.headers.get('Content-Length','');need(n.isdecimal() and int(n)<=128*1024,'POST_CAP')
                 d=strict(self.rfile.read(int(n)))
                 with session.lock:
                     session.gate()
                     if self.path=='/snapshot':session.save_snapshot(d)
-                    elif self.path=='/mode/online':need(d=={},'SPLIT_ONLINE_BODY');session.start_online()
-                    elif self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
-                    elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
+                    elif self.path=='/mode/online':session.activity_gate();need(d=={},'SPLIT_ONLINE_BODY');session.start_online()
+                    elif self.path=='/mode/blocked':
+                        session.activity_gate();need(d=={} and session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.recovery_block();session.mode='blocked';R['blocked']=True
+                    elif self.path=='/mode/reconnect':
+                        session.activity_gate();need(d=={} and session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.recovery_reconnect();session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
                     elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
                     else:raise RuntimeError('UNKNOWN_POST')
                 self.send(200)
-            except Exception:self.send(400)
+            except Exception as e:
+                reason=str(e) if isinstance(e,RuntimeError) and str(e) in ("LOCAL_POST","POST_CAP","SESSION_DEADLINE","SESSION_SAVE_RESERVE","SPLIT_SNAPSHOT_DISABLED","SPLIT_EVIDENCE_SHAPE","SPLIT_EVIDENCE_FLAG","SPLIT_EVIDENCE_TIME","SPLIT_EVIDENCE_COUNT","SPLIT_EVIDENCE_KIND","SPLIT_EVIDENCE_SEQUENCE","SPLIT_EVIDENCE_VISITS","SPLIT_EVIDENCE_VIEW","SPLIT_LOCAL_GATE","SPLIT_LOCAL_ONLY","SPLIT_PHASE","SPLIT_SEQUENCE","SPLIT_SAMPLE_REWRITE","SPLIT_LOCAL_REWRITE","SPLIT_SNAPSHOT_CAP","SPLIT_ONLINE_BODY","SPLIT_ONLINE_GATE","BLOCK_STATE","RECONNECT_STATE","RECOVERY_BASELINE","RECOVERY_BLOCKED_GATE","BROWSER_RECEIPT","UNKNOWN_POST","DUPLICATE_JSON","NONFINITE") else "POST_IO_ERROR" if isinstance(e,OSError) else "POST_REJECTED"
+                if session.recovery and local_ok and self.path in ("/snapshot","/mode/online","/mode/blocked","/mode/reconnect","/finish"):
+                    with session.lock:
+                        if not session.done and len(R["errors"])<128:R["errors"].append(reason)
+                self.send(400,reason.encode("ascii"))
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.timeout=.25
     session.origin='http://127.0.0.1:'+str(server.server_port)
     server.daemon_threads=False
@@ -570,6 +607,7 @@ def task_identity(args):
     return args[1]
 
 def run():
+    need(R['operation_id']==RECOVERY_TASK,'RECOVERY_TASK_ONLY')
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
     need(not (pathlib.Path.cwd()/RAW_NAME).exists(),'EXISTING_RECEIPT_STOP')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
@@ -578,8 +616,8 @@ def run():
     need(input('Read provider terms/privacy and confirm ordinary browser use? Type START: ').strip()=='START','OWNER_STOP')
     R['owner_browser_confirmed']=True
     need(shutil.disk_usage(tempfile.gettempdir()).free>=512*M,'TEMP_DISK_MINIMUM')
-    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-browser-'));server=None;session=Session(split=True,snapshot_path=pathlib.Path.cwd()/'S2_PARTIAL_EVIDENCE.json')
-    R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
+    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-browser-'));server=None;session=Session(split=True,snapshot_path=pathlib.Path.cwd()/'S2_PARTIAL_EVIDENCE.json',recovery=True)
+    R['split_protocol']=RECOVERY_PROTOCOL;R['split_evidence']=None
     try:
         package(root)
         contents={}
@@ -590,7 +628,7 @@ def run():
         session.start=time.monotonic()
         print('\nOpen this address in a new tab in your EXISTING browser:',flush=True)
         print(session.origin+'/index.html',flush=True)
-        print('Use only the proof tab controls. Finish and save evidence; close only that tab. Max 10 minutes.',flush=True)
+        print('Recovery-only: follow the guide continuously; no regional tour or intermediate screenshots. Max 10 minutes; save reserve 45s.',flush=True)
         while not session.done and time.monotonic()-session.start<600:server.handle_request()
         with session.lock:
             finished=R['browser'] is not None;session.done=True
@@ -599,8 +637,8 @@ def run():
         R['status']='REVIEW_REQUIRED' if finished and not session.held and not R['errors'] else 'HELD'
         # The owner's observed view confirmations and measured evidence remain review inputs, not automatic acceptance.
         if finished:
-            b=R['browser'];vs=b.get('visits',[]);required={'gauteng','national','cape','durban'}
-            R['browser_evidence_complete']=bool(split_complete(R.get('split_evidence'),b) and R.get('local_provider_requests')==0 and R.get('tilejson_attribution_verified') and b.get('attributionVisible') and b.get('blockedInteraction') and b.get('staleShown') and b.get('cap',{}).get('webgl2') and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed') and v.get('attributionVisible')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
+            b=R['browser']
+            R['browser_evidence_complete']=bool(recovery_complete(R.get('split_evidence'),b) and R.get('local_provider_requests')==0 and R.get('tilejson_attribution_verified') and b.get('cap',{}).get('webgl2') and R.get('blocked') and R.get('reconnected') and R.get('session_seconds',600)<600)
             if not R['browser_evidence_complete']:R['status']='HELD';R['errors'].append('BROWSER_EVIDENCE_INCOMPLETE')
         print('Proof ended. Close the proof tab. Existing browser stays open.',flush=True)
     finally:
@@ -617,7 +655,7 @@ def main():
             R['operation_id']=task_identity(args[:2])
         except RuntimeError:print('S2_TASK_ID');return 1
         if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
-    if not offline:R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
+    if not offline:R['split_protocol']=RECOVERY_PROTOCOL if R['operation_id']==RECOVERY_TASK else SPLIT_PROTOCOL;R['split_evidence']=None
     try:
         R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()+archive_deadline_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0

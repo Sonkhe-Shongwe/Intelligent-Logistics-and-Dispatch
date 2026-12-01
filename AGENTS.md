@@ -62,3 +62,7 @@ Minimise owner involvement: automate repetitive local-only engineering operation
 ## D-162 archive acquisition exception
 
 For the reviewed S2 proof only, [D-162](docs/DECISIONS.md#d-162--archive-only-deadline-amendment-approved-for-source-and-offline-verification) permits source preparation and offline regression of a 120-second deadline solely for the exact pinned MapLibre 6.20.0 npm archive GET. Advisory/provider 20s, 600s browser session and 900s child ceiling unchanged; no new traffic, cache, retries, relaxed integrity, fresh physical session or phase approval inferred. Follow the live state and manifest.
+
+## D-163 targeted recovery exception
+
+Follow [D-163](docs/DECISIONS.md#d-163--targeted-recovery-and-two-session-evidence-review-approved-for-source-and-offline-verification). For exact task09 only, preserve separately verified Task08 benchmark/live/region evidence, retain fresh local gate and require genuine initial Gauteng, blocked interaction, single reconnect, final parity and saved recovery receipt. No inferred physical authority; review compatible pinned sources and both receipts before any P0.11 award. Original provider and session limits, D-162 archive exception, consent, R0 and no replay retained.
