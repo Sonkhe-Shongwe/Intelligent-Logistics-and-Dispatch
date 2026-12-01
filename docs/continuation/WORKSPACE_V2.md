@@ -44,3 +44,5 @@ The owner successfully synced to 67e4e7f89e3fba2717e04d257537a7b4c4d850ca; the `
 D-160 C2 offline PASS and owner-local admin-host task READY; see [current handoff](WORKSPACE_S2_ADAPTER.md#d-160-c2-verified-correction-and-active-owner-handoff). All future owner-facing commands must support Administrator PowerShell; least privilege remains an internal execution concern.
 
 Current S2 replacement uses the existing owner-operated browser; see [adapter](WORKSPACE_S2_ADAPTER.md). No custom Windows token launch; keep Administrator PowerShell. The old receipt is consumed, new task is PREPARED pending offline regression. No new P0 points.
+
+Existing-browser S2 replacement offline PASS; [current handoff](WORKSPACE_S2_ADAPTER.md#current-handoff-existing-browser-s2-ready). New task02 READY; old task01 consumed, Administrator PowerShell only, manual local URL in existing browser; automatic receipt publication retained.

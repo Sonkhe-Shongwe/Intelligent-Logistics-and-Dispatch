@@ -1,0 +1,84 @@
+{
+  "operation_id": "LAP-D158-S2-EXISTING-BROWSER-OFFLINE-20261201",
+  "run_id": 46661167020,
+  "job_id": 142690787264,
+  "attempt": 1,
+  "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
+  "source_tree": "d9882849413e07ebf753520794c0486455955c20",
+  "activation_sha": "1f8326e162274b79c38a4b7b6d54d35e1bda7f7f",
+  "disarm_sha": "56d5f2c2234e93d3b4efe23406c48f3a42f5dfbb",
+  "conclusion": "success",
+  "source_pins": 267,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "tests": [
+    {
+      "name": "test_exclusive",
+      "status": "PASS"
+    },
+    {
+      "name": "test_git_receipt_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_json",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_workflow_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "test_exact_export",
+      "status": "PASS"
+    },
+    {
+      "name": "test_mocked_foreground_held_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_prior_attempt_folder_hold",
+      "status": "PASS"
+    },
+    {
+      "name": "test_privacy_projection",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt_hold_and_success_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "test_resource_negative",
+      "status": "PASS"
+    },
+    {
+      "name": "test_task_allowlist",
+      "status": "PASS"
+    }
+  ],
+  "test_groups": 14,
+  "workspace_elapsed_seconds": 7.688,
+  "adapter_elapsed_seconds": 0.1,
+  "proof_policy_cases": 28,
+  "local_http_cases": 7,
+  "proof_selftests": 35,
+  "scope": "Hosted standard Windows x64, actual loopback HTTP with mocked relay, offline policy tests, isolated Git fixtures, no browser launch or provider/advisory/archive traffic",
+  "limitations": [
+    "Actual owner browser rendering and physical performance not yet tested",
+    "Owner-attested ordinary existing browser; no OS token or whole-browser network proof",
+    "No P0 acceptance"
+  ]
+}
