@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-B-SMOKE-01-HANDOFF",
-    "parent_sha": "ce2edde3d53e7dd80d15edad22decfea073900e0",
-    "date": "2026-12-01",
-    "scope": "D-166 exact one-time owner-local handoff; offline evidence and activation record; no live execution observed",
+    "id": "LAP-P0-HEIGIT-B-SMOKE-01-CONSUMED",
+    "parent_sha": "23aaed4a5309f2e02baae7ea4920b06693216873",
+    "date": "2026-12-02",
+    "scope": "D-166 owner-reported Windows six-response live smoke reviewed PASS at bounded scope, P0.10 PARTIAL, activation disarmed",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,14 +149,14 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "D-166 Stage B one controlled foreground owner-local invocation released; pending local Windows/offline gate, current entitlement confirmation and sanitised result",
-    "next_action": "Owner may use the single reviewed Administrator PowerShell command in the handoff after choosing the explicit V1 foreground fallback. Exact activation checkpoint is the state-writing commit containing this entry. Sync clean main only; run launcher with exact checkpoint SHA; eight offline tests must pass, ordinary-browser Basic/free no-billing quota confirmation and manual START before local non-echo key. No automatic publication; return only final sanitised JSON. Do not rerun, delete journal, or infer failure on interruption. Reconcile receipt/owner result before any other Stage B invocation. Stage C held; P0.12 held; P0 60%.",
+    "scope": "D-166 Stage B smoke consumed: 6/6 live validations owner-reported and exact source reviewed; P0.10 PARTIAL pending restriction-sensitive and national coverage/limit proof",
+    "next_action": "Seek distinct Stage C preparation approval: review current matrix HGV option support, identify exact public restriction-sensitive approach/control pairs and compact national coverage fixtures, define pass/hold rules and a proportionate frozen request budget not exceeding the earlier proposal (12 matrix, 24 directions); prepare offline proof only. Do not issue Stage C live calls, cache or acquire data, upgrade, retry Stage B, run CI or advance M1 without exact authority. P0.12 held; P0 60%.",
     "read": [
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md",
+      "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md",
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
       "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
+      "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
@@ -174,20 +174,25 @@
       "D-165 transport component 16/16 PASS in isolated Linux Python 3.13.5, 0.162s exit0; exact source blob c7db01616c9002f4fc4a6bc2e90bc5f60858ae87, SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf. All HTTPS connections and credential prompts mocked; no real socket or key. CLI unittest only; actual one-attempt source not wired. Cooperative deadline not hard wall-clock cap; watchdog and integration required. OSM-derived Buccleuch road node candidate identified, not frozen or approved. No points.",
       "D-165 integrated runner 13/13 PASS final source (11.619s, exit0), blob 948d615b1f110ec1679c06a73e778a7696811a25, SHA256 96c4fd8797a15dc5ba57b87b6113e2deb718bbe311492c7e7c1f130d5d017167; separate actual real-clock six mocked children 6/6 validated, 15.999s, zero provider requests; real 0.25s subprocess timeout test, no real sockets/key/Windows. Prior 44 component tests not rerun. Offline manifest inert; live fixture/activation and one-shot receipt guard not complete. No points.",
       "D-165 dormant Stage B candidate 13/13 offline PASS, Linux Python 3.13.5, 0.025s; exact source blob 4b532457423bb847915662fc100e47c49a671731, SHA256 277dcc446e15f1237f1ef086caca857d12acfadf1f73835af97781df30d0001e. Disabled worker CLI returns HELD/DISABLED exit2, zero attempts, no provider calls. Corrected directions metadata service routing; query coordinates and metres validated; exclusive local marker/receipt tested in temp folders. Provisional OSM-derived road pair frozen for smoke proposal only, not independently current graph. Need final activation/journal binding and honest interruption counting before issue; no new authority or acceptance credit.",
-      "D-166 approved; prior S2 owner_local receipt 5865ce3b2cfff134bee586eebd63cb20d9553545 remains consumed at immutable baseline ce2edde3d53e7dd80d15edad22decfea073900e0. Launcher 8/8 tests PASS (0.046s Linux Python 3.13.5), exact blob a9fff4f20649460143378f3f9a42b21517c3a1ac, SHA256 470635bd2ddc60c97e60b0f21209b9b85c29fccdccadc253d4429f8cdda95f2c; three actual disposable Git fixture checks passed (clean preflight, bound mocked child/replay denial, dirty checkout denial). No live request or Windows proof. V1 fallback proposed for explicit owner selection by running handoff; isolated ignored journal, owner-pasted JSON only; no workspace activation or push. Do not replay."
+      "D-166 approved; prior S2 owner_local receipt 5865ce3b2cfff134bee586eebd63cb20d9553545 remains consumed at immutable baseline ce2edde3d53e7dd80d15edad22decfea073900e0. Launcher 8/8 tests PASS (0.046s Linux Python 3.13.5), exact blob a9fff4f20649460143378f3f9a42b21517c3a1ac, SHA256 470635bd2ddc60c97e60b0f21209b9b85c29fccdccadc253d4429f8cdda95f2c; three actual disposable Git fixture checks passed (clean preflight, bound mocked child/replay denial, dirty checkout denial). No live request or Windows proof. V1 fallback proposed for explicit owner selection by running handoff; isolated ignored journal, owner-pasted JSON only; no workspace activation or push. Do not replay.",
+      "D-166 HEIGIT-B-SMOKE-01 consumed, owner screenshot shows exact sync 23aaed4a5309f2e02baae7ea4920b06693216873, 314 tracked files/1716 internal links/106 requirements structural PASS; Windows offline 8/8 in 0.045s, START and non-echo key prompt, code OK/REVIEW_REQUIRED, reserved upper bound 6, validated 6. Reviewed exact launcher and dependency source, bounded smoke PASS owner-reported, not independently retrieved raw response or journal. Activation mode disarmed on main; no replay. P0.10 PARTIAL 0 points; Stage C held."
     ],
     "owner_local": {
       "id": "HEIGIT-B-SMOKE-01",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "proposal_sha": "ce2edde3d53e7dd80d15edad22decfea073900e0",
-      "source_commit": "state-writing checkpoint containing this entry",
+      "source_commit": "23aaed4a5309f2e02baae7ea4920b06693216873",
       "script": "proofs/m0/hei_stage_b_launch.py",
       "script_blob": "a9fff4f20649460143378f3f9a42b21517c3a1ac",
       "script_sha256": "470635bd2ddc60c97e60b0f21209b9b85c29fccdccadc253d4429f8cdda95f2c",
       "manifest": "proofs/m0/hei_stage_b_activation.json",
       "expected_receipt": ".runtime/routing/HEIGIT-B-SMOKE-01/receipt.json",
       "publication": "owner-pasted sanitised JSON, no auto push",
-      "recovery": "If no receipt or interrupted/UNKNOWN, inspect existing journal with owner; do not rerun or delete. No local execution inferred. Prior S2 receipt retained in baseline and workspace."
+      "recovery": "Preserve existing local journal and receipt; do not rerun Stage B. Historical activation preserved at exact source commit; current main activation disarmed.",
+      "receipt": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
+      "evidence_origin": "owner screenshot transcribed; local journal not independently retrieved",
+      "review": "PASS_BOUNDED_SMOKE_OWNER_REPORTED",
+      "consumed": true
     }
   },
   "operation": {

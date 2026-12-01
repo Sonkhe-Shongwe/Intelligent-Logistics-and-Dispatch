@@ -215,3 +215,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-165 dormant Stage B candidate review](engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md): corrected metadata contract, 13/13 offline checks, fixed smoke proposal, no live authority.
 
 - [D-166 Stage B launcher review and owner handoff](engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md): exact source, 8/8 offline tests, one-shot local journal, six-request scope; no actual live execution yet.
+
+- [D-166 Stage B owner result and reconciliation](engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md): 6/6 live smoke validation owner-reported, exact source reviewed, activation consumed, P0.10 partial with no points.
