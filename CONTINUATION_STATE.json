@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-SPLIT-TASK06-READY",
-    "parent_sha": "4977a4d6acbfdb00f8e0d21b60b695c330b9b07a",
+    "id": "LAP-WORKSPACE-V21-SPLIT-TASK06-HELD",
+    "parent_sha": "193c6f516d71e1525c0e6b37fb6102d109ae5085",
     "date": "2026-12-01",
-    "scope": "Owner-authorised one-use task06 manifest and handoff; no executable changes or new CI/provider execution",
+    "scope": "Reconcile actual task06 held receipt and suspend manifest; read-only raw error recovery",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "READY",
-    "scope": "P0.11 one explicitly authorised physical split verification, fixed V4 adapter, R0 and original limits; owner-local handoff only",
-    "next_action": "Owner in existing clean repository Administrator PowerShell: separately run py -3 scripts/repo_flow.py sync, then after successful return py -3 -B scripts/workspace.py run. Personally review terms/privacy and type START only if consenting, open actual printed localhost URL in existing ordinary browser. Automated local-only 100 samples/p95<=500ms with exact parity; then manual Start online, guided live checks and Finish or Stop and save. Reconcile isolated task06 receipt before any repeat; no replay or assumed consent. P0 55%.",
+    "status": "BLOCKED",
+    "scope": "P0.11 split physical session held during pinned package acquisition before browser; exact raw error required",
+    "next_action": "Recover only raw errors field and SHA256 from preserved .runtime/workspace/D158-S2-WORKSPACE-06/proof/S2_D158_WORKSPACE_RECEIPT.json using read-only Administrator PowerShell. Verify digest matches published receipt. Do not repeat task06 or initiate new acquisition/provider/CI. Review exact exception and material correction under existing authority; fresh physical session requires separate explicit direction. P0 55%.",
     "read": [
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md",
       "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
@@ -179,11 +179,12 @@
       "Split proof regression source prepared: 12 new loopback HTTP checks and one split projection test group; mode transition waits snapshot queue, final exact parity/visit/action correspondence, stop guard. No runtime/CI yet.",
       "Split offline run46693573835/job142807294733 attempt1 PASS: 284 pins, 33 unittest groups, guide, renderer byte match, 55 proof cases; disarmed f9fe693f457a36353d0d8c4e9178316bf4b4b13d. No physical benchmark or P0 credit.",
       "Audit completed: navigation, current method, decisions, scorecard, risk and protocol aligned; old evidence and state preserved in immutable history. No new task.",
-      "Owner explicitly authorised task06; source/tree and eight executable/input blob identities match offline run46693573835, QA ref disarmed to exact source tree, main/source have no workflow paths; prior05 exact receipt parent, sole path and live ref confirmed; prior02/03 refs confirmed; task06 receipt ref absent. Manifest/state activated without executable changes, new CI or actual provider/device execution. 48h validity, original caps and manual consent. No P0 credit."
+      "Owner explicitly authorised task06; source/tree and eight executable/input blob identities match offline run46693573835, QA ref disarmed to exact source tree, main/source have no workflow paths; prior05 exact receipt parent, sole path and live ref confirmed; prior02/03 refs confirmed; task06 receipt ref absent. Manifest/state activated without executable changes, new CI or actual provider/device execution. 48h validity, original caps and manual consent. No P0 credit.",
+      "Task06 actual owner-local receipt verified: exact source parent, sole receipt path, manifest binding, remote ref and screenshot raw SHA256 match. Sync structural PASS (287 files/1592 links/106 requirements, owner screenshot). 55 offline checks PASS, manual START recorded, advisory POST HTTP200 empty, MapLibre 6.20.0 archive GET HTTP200 only 4063187 of expected 6560075 bytes recorded, no final SHA256/ms, no asset hashes, no local server/browser or live provider requests; child exit1, cleanup true. Public projection UNRECOGNISED_ERROR masks raw exception; exact cause unproven. Task consumed HELD; preserve local raw receipt and retrieve only errors field with SHA check, no repeat or new live session. P0 55%."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-06",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
       "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
       "script": "scripts/workspace.py",
@@ -192,7 +193,9 @@
       "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-06.json",
       "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-06",
       "recovery": "Inspect exact remote receipt and local journal before any repeat; preserve locks/raw evidence, no replay. Stop and save if held. Do not assume provider consent. If no receipt, reconcile owner outcome.",
-      "expires_at": "2026-12-03T17:22:25Z"
+      "expires_at": "2026-12-03T17:22:25Z",
+      "receipt_commit": "e3377218a4698c10ac4e2104da48e306af72bf36",
+      "review": "HELD"
     }
   },
   "operation": {
@@ -240,9 +243,9 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "D158-S2-WORKSPACE-06",
-    "s2_suspended": false,
+    "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
     "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
     "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
@@ -289,7 +292,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "TASK06_SPLIT_READY",
+    "s2_adapter_status": "TASK06_ACQUISITION_HELD_CONSUMED",
     "s2_adapter_pins": {
       "scripts/workspace_s2.py": "6b6c355deb7fc21fbe8728d0e39994ac75aa3cea",
       "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
@@ -783,11 +786,11 @@
       },
       "integrated_receipt": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c",
       "owner_burden": "REPORTED_TAXING",
-      "automation_next": "SPLIT_PHYSICAL_TASK06_READY",
+      "automation_next": "TASK06_RAW_ERROR_RECOVERY",
       "split_source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
       "split_source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
       "split_offline_receipt": "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
-      "split_physical": "REQUESTED",
+      "split_physical": "HELD_ACQUISITION",
       "split_task": "D158-S2-WORKSPACE-06",
       "split_expires_at": "2026-12-03T17:22:25Z"
     },
@@ -896,6 +899,88 @@
         "receipt_commit": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c",
         "review": "HELD"
       }
+    },
+    "retired_s2_task06": {
+      "manifest": {
+        "schema": 2,
+        "id": "D158-S2-WORKSPACE-06",
+        "status": "RECONCILED",
+        "authority": "D-158/D-159",
+        "adapter": "s2-split-browser-v4",
+        "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
+        "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
+        "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-06",
+        "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-06.json",
+        "publish": true,
+        "network_scope": "github+npm+openfreemap-bounded",
+        "s2_suspended": true,
+        "pins": {
+          "scripts/workspace_s2.py": "6b6c355deb7fc21fbe8728d0e39994ac75aa3cea",
+          "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
+          "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
+          "proofs/m0/map-s2/proof.css": "12c13c360337a1ce4be692d9b7245743f0e5d8c4",
+          "proofs/m0/map-s2/proof.mjs": "7503b0e2a41029b9c52b5005f4e4663792351ff2",
+          "proofs/m0/map-s2/run_s2.py": "b96ff65bc70c99b6b2a578922e665239a2a69ac8",
+          "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841"
+        },
+        "issued_at": "2026-12-01T17:22:25Z",
+        "expires_at": "2026-12-03T17:22:25Z",
+        "limits": {
+          "execution": "foreground",
+          "provider_requests": 128,
+          "provider_bytes": 33554432,
+          "resource_bytes": 4194304,
+          "session_seconds": 600,
+          "request_seconds": 20,
+          "manual_interaction": true,
+          "manual_start": true
+        },
+        "predecessor": {
+          "id": "D158-S2-WORKSPACE-05",
+          "commit": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c"
+        }
+      },
+      "owner_local": {
+        "id": "D158-S2-WORKSPACE-06",
+        "status": "RECEIVED",
+        "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
+        "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
+        "script": "scripts/workspace.py",
+        "script_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+        "manifest": "workspace/ACTIVE_TASK.json",
+        "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-06.json",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-06",
+        "recovery": "Inspect exact remote receipt and local journal before any repeat; preserve locks/raw evidence, no replay. Stop and save if held. Do not assume provider consent. If no receipt, reconcile owner outcome.",
+        "expires_at": "2026-12-03T17:22:25Z",
+        "receipt_commit": "e3377218a4698c10ac4e2104da48e306af72bf36",
+        "review": "HELD"
+      }
+    },
+    "s2_task06_receipt": {
+      "commit": "e3377218a4698c10ac4e2104da48e306af72bf36",
+      "blob": "a5c9978d2f47cd8039d63435f292e977960093f1",
+      "branch": "refs/heads/receipts/workspace/d158-s2-workspace-06",
+      "path": "workspace/receipts/D158-S2-WORKSPACE-06.json",
+      "manifest_head": "193c6f516d71e1525c0e6b37fb6102d109ae5085",
+      "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
+      "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
+      "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+      "raw_sha256": "0245b0a942638c4148e97098cd416b1d31c35f7b0fa100ad6224b2d51ebd8495",
+      "disposition": "HELD",
+      "code": "UNRECOGNISED_ERROR",
+      "provider_execution": "NOT_STARTED",
+      "local_task_consumed": true,
+      "owner_browser_confirmed": true,
+      "offline_tests": 55,
+      "archive_http": 200,
+      "archive_partial_bytes": 4063187,
+      "archive_expected_bytes": 6560075,
+      "provider_requests": 0,
+      "provider_bytes": 0,
+      "cleanup": true,
+      "browser_evidence": "NOT_STARTED",
+      "raw_error": "PENDING"
     }
   }
 }
