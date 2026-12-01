@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-S2-IDENTITY-OFFLINE-VERIFIED",
-    "parent_sha": "1d870b9a6a98e6207d994e8efa34435f7fe06350",
+    "id": "LAP-WORKSPACE-V21-GUIDED-S2-SOURCE",
+    "parent_sha": "13f95d764836292621f95e82c09893463aa94dde",
     "date": "2026-12-01",
-    "scope": "Reconcile verified offline S2 reusable identity; no task activation",
+    "scope": "Guided manual proof interface and offline test source; no live session",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "Workspace V2.1 guided S2 acceptance and reusable CI preparation",
-    "next_action": "Prepare guided manual S2 interface and completion safeguards, then offline regression including full historical predecessor fixture; no live S2 without applicable explicit direction. Preserve current consent, original resource and acceptance limits. P0 55%, R0.",
+    "scope": "Guided S2 acceptance interface offline candidate",
+    "next_action": "Offline verify guided UI, original tests and full historical predecessor fixture before live S2 consideration. No new owner/provider execution. P0 55%, R0.",
     "read": [
       "docs/continuation/WORKSPACE_V21_S2_IDENTITY_OFFLINE_RECEIPT.json",
       "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
@@ -312,7 +312,8 @@
       "Actual diagnostic02 independently retrieved at 49fe6149621a0e82ce37ecaa2bfe5cc0b4f9c096; exact source parent and sole added receipt, manifest identity and runner matched, Windows x64 Python 3.12.3/Git 2.55.0, clean main, no S2/private data per receipt; automatic publication PASS. Diagnostic03 new schema2 task with same immutable source/tree/runner, exact predecessor02, no source change and no new CI. Owner instructed not to sync. S2 suspended. Receipt does not independently attest local HEAD; distinguish no-sync owner report from verified remote identities.",
       "V2.1 diagnostic03 actual receipt c8563abf6e3d50236210c4910d16eac46074a24f independently verified exact source parent, one added path, manifest identity, same source/tree/runner as diagnostic02; clean Windows x64 main, no S2/private data per receipt. Owner replied next under prior no-sync condition; no manual sync owner-confirmed, local HEAD not recorded. Both legs PASS; no executable changes/CI between tasks. Task03 consumed, S2 remains suspended, P0 unchanged.",
       "Stage2 reusable S2 candidate source prepared: typed immutable manifest and caps, reviewed HELD predecessor, historical receipt verification, fixed child arguments, exact local source bytes, explicit task raw identity, DEVNULL for offline children only. No new task/CI/provider at source checkpoint. Offline gate pending.",
-      "Reusable S2 identity offline run46683688737/job142771683304 attempt1 PASS, 276 exact source pins, 7+8+7+5 test groups and 43 proof cases; disarmed dad9692e2bb6aab2951384e225612db28b9ee237. No live provider, owner execution or new acceptance. Positive full historical predecessor roundtrip still requires fixture coverage, guided UI pending."
+      "Reusable S2 identity offline run46683688737/job142771683304 attempt1 PASS, 276 exact source pins, 7+8+7+5 test groups and 43 proof cases; disarmed dad9692e2bb6aab2951384e225612db28b9ee237. No live provider, owner execution or new acceptance. Positive full historical predecessor roundtrip still requires fixture coverage, guided UI pending.",
+      "Guided S2 UI source prepared; controls follow required sequence, explicit stop/save path, original Python acceptance and provider caps unchanged. Node pure-state test prepared, no physical browser or CI yet."
     ],
     "owner_local": {
       "id": "D159-LOCAL-DIAGNOSTIC-03",
@@ -877,7 +878,8 @@
       },
       "s2_source_sha": "50be6667a49a97a9196ed11340f11d450362df4a",
       "s2_source_tree": "27469420fe3acaf1f2b0de05277902ba76561fe3",
-      "s2_offline_receipt": "docs/continuation/WORKSPACE_V21_S2_IDENTITY_OFFLINE_RECEIPT.json"
+      "s2_offline_receipt": "docs/continuation/WORKSPACE_V21_S2_IDENTITY_OFFLINE_RECEIPT.json",
+      "guided_s2": "SOURCE_PREPARED_OFFLINE_PENDING"
     },
     "diagnostic_predecessor": {
       "id": "D159-LOCAL-DIAGNOSTIC-02",
