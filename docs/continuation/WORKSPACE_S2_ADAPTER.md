@@ -116,3 +116,9 @@ py -3 -c "import sys,subprocess; subprocess.run([sys.executable,'-c','import sys
 ```
 
 Expected for ordinary interactive input: True (console stream), count 5 and elapsed time reflecting actual manual input; redirected input can give False. Count 0 immediately supports unexpected blank line, EOFError means closed input. This is a diagnostic only, not provider consent. Even a successful diagnostic does not prove the historical cause. No new S2 run or acceptance.
+
+### Actual physical console diagnostic result
+
+Owner supplied actual Administrator PowerShell screenshot of the single-line parent/child Python input diagnostic: child isatty True, manual CHECK accepted with stripped length 5, elapsed 11.34s. PASS for the tested invocation; no EOF or unexpected immediate blank input observed. Does not reproduce original multiline PowerShell command or actual S2 child startup, and does not establish historical cause. Original task03 remains consumed, no package/provider or browser execution. Recommend separate sync and run commands at independent prompts for any fresh explicitly authorised task; retain manual START consent, no automatic consent or replay.
+
+This diagnostic is not provider consent. Task03 remains reconciled and suspended. No new source changes, CI or provider execution; no P0 acceptance increment. R0.

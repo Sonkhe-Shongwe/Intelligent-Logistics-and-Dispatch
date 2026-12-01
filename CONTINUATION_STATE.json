@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D158-S2-CONSOLE-INPUT-DIAGNOSIS",
-    "parent_sha": "dfd4b0332c70c4a7bda7f2299f11fe77fadb52a1",
+    "id": "LAP-D158-S2-CONSOLE-DIAGNOSTIC-PASS",
+    "parent_sha": "95bfadfef31698b27993f39ea87339dc680a162a",
     "date": "2026-12-01",
-    "scope": "Record consent-input diagnosis and harmless owner-console discriminating test; no fresh S2 task",
+    "scope": "Record actual successful owner console input diagnostic; maintain consent boundary and consumed task03",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "Read-only investigation of unexpected consent input; original S2 suspended and task03 consumed",
-    "next_action": "Obtain harmless single-line Python parent/child console input diagnostic in Administrator PowerShell as documented in WORKSPACE_S2_ADAPTER.md; owner enters CHECK only after prompt waits. Distinguish blank line, normal console input and EOF, no provider or S2 execution. Do not treat diagnostic input as provider consent. P0 55%, R0.",
+    "scope": "S2 consent input investigation: single-line physical console diagnostic PASS, original cause unproven; S2 suspended",
+    "next_action": "Obtain owner direction for a fresh one-use S2 attempt with original manual START consent preserved. Use separate sync/run commands at separate prompts if fresh task is authorised and verified READY. No task03 replay, no new provider traffic, no further Windows privilege work. P0 55%, R0.",
     "read": [
       "docs/continuation/D158_S2_STYLE_CORRECTION_OFFLINE_RECEIPT.json",
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md",
@@ -298,7 +298,8 @@
       "Read-only root cause: exact upstream Liberty source ca0730f12f398e1a743ddfbbde7336659112e939 (111 layers) canonical hash independently reproduced with SHA256 abc selftest. Minified hostname-substituted style 43310 bytes; official backup_mode /planet to /backup_planet plus LF reconstructs 43318 bytes and matches actual wire SHA256 exactly. Prepare only exact source URL normalisation back to /planet before original canonical hash gate and same-origin rewrite, no backup path requests; new unique task03 and receipt identity, per-style receipt variant and digest, offline positive/negative regression. No actual tests on changed source yet.",
       "D-158 narrow style correction offline run46665686529/job142706857188 attempt1 SUCCESS: exact 269 source pins, Python/JS syntax, 7 existing and 8 adapter unittest groups, 43 proof selftests (36 policy + 7 loopback HTTP), all PASS. Disarmed 5e06f3473430c714c28129e34413c69b1c68988a (original source tree, marker/workflow removed). New task03 READY/REQUESTED only, no actual owner execution, provider calls or new acceptance. Original caps/primary endpoint, exact canonical digest, ordinary browser architecture unchanged.",
       "Task03 receipt independently retrieved, exact source parent and sole receipt path verified; raw digest matches owner terminal. 270 tracked files/1534 links/106 requirements structural sync, 43 offline checks PASS, OWNER_STOP before consent, zero acquisition/provider requests, no browser or fixture creation. cleanup false is initial default before temp fixture, not evidence of failed cleanup. Task03 consumed. Owner reason for non-START unknown; no assumption of consent. Style correction online NOT_RUN. No P0 credit.",
-      "Owner reports no action at the prompt. Exact source: workspace_s2.py call uses subprocess.run without stdin redirection; run_s2.py input().strip() == START maps all returned nonmatching lines to OWNER_STOP. EOFError would be recorded separately. Controlled assistant Linux Python subprocess simulation observed blank and other input as nonmatching, START as matching, closed stream as EOF; no target Windows reproduction or causal proof. Microsoft PSReadLine documentation and Windows Terminal multiline paste issue establish plausible input handling difference, not a diagnosis of target. Next use a single-line harmless owner console diagnostic (no repository writes, package/provider traffic, consent or S2 task execution), report isatty, stripped character count and elapsed seconds only. No raw text collected. Task03 remains consumed and suspended."
+      "Owner reports no action at the prompt. Exact source: workspace_s2.py call uses subprocess.run without stdin redirection; run_s2.py input().strip() == START maps all returned nonmatching lines to OWNER_STOP. EOFError would be recorded separately. Controlled assistant Linux Python subprocess simulation observed blank and other input as nonmatching, START as matching, closed stream as EOF; no target Windows reproduction or causal proof. Microsoft PSReadLine documentation and Windows Terminal multiline paste issue establish plausible input handling difference, not a diagnosis of target. Next use a single-line harmless owner console diagnostic (no repository writes, package/provider traffic, consent or S2 task execution), report isatty, stripped character count and elapsed seconds only. No raw text collected. Task03 remains consumed and suspended.",
+      "Owner supplied actual Administrator PowerShell screenshot of the single-line parent/child Python input diagnostic: child isatty True, manual CHECK accepted with stripped length 5, elapsed 11.34s. PASS for the tested invocation; no EOF or unexpected immediate blank input observed. Does not reproduce original multiline PowerShell command or actual S2 child startup, and does not establish historical cause. Original task03 remains consumed, no package/provider or browser execution. Recommend separate sync and run commands at independent prompts for any fresh explicitly authorised task; retain manual START consent, no automatic consent or replay."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-03",
@@ -602,6 +603,16 @@
         "receipt_commit": "5ab8eda1666e6e649019208b922d8947c7959a29",
         "review": "HELD"
       }
+    },
+    "console_input_diagnostic": {
+      "status": "PASS",
+      "evidence": "Owner screenshot 1 December 2026, single-line Python parent/child diagnostic",
+      "isatty": true,
+      "stripped_input_characters": 5,
+      "elapsed_seconds": 11.34,
+      "scope": "Administrator PowerShell single-line invocation only",
+      "original_cause": "UNPROVEN",
+      "provider_consent": false
     }
   }
 }
