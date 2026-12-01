@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-GUIDED-S2-OFFLINE-VERIFIED",
-    "parent_sha": "1a6dbb8b369ebe4e45b08c732018ec0751f99175",
+    "id": "LAP-WORKSPACE-V21-CI-RENDERER-SOURCE",
+    "parent_sha": "4480ec5afb31454e3b56ddc8bae2072536d0e43b",
     "date": "2026-12-01",
-    "scope": "Reconcile guided S2 offline evidence and disarm; no live task",
+    "scope": "Inactive fixed offline CI renderer and deterministic tests, no active workflow",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "Workspace V2.1 standardised CI preparation",
-    "next_action": "Prepare inactive reusable fixed offline CI template and strict data-only renderer, with deterministic fixture validation; preserve no-workflow main and manual exact activation/readback/disarm. S2 task04 consumed and suspended. P0 55%, R0.",
+    "scope": "Workspace V2.1 fixed offline CI renderer",
+    "next_action": "Verify fixed CI renderer and actual activation byte binding in one bounded offline job; preserve no-workflow main, no live S2, and P0 55%, R0.",
     "read": [
       "docs/continuation/WORKSPACE_V21_GUIDED_S2_OFFLINE_RECEIPT.json",
       "docs/continuation/WORKSPACE_V21_S2_IDENTITY_OFFLINE_RECEIPT.json",
@@ -316,7 +316,8 @@
       "Reusable S2 identity offline run46683688737/job142771683304 attempt1 PASS, 276 exact source pins, 7+8+7+5 test groups and 43 proof cases; disarmed dad9692e2bb6aab2951384e225612db28b9ee237. No live provider, owner execution or new acceptance. Positive full historical predecessor roundtrip still requires fixture coverage, guided UI pending.",
       "Guided S2 UI source prepared; controls follow required sequence, explicit stop/save path, original Python acceptance and provider caps unchanged. Node pure-state test prepared, no physical browser or CI yet.",
       "Prepared positive reusable S2 predecessor Git fixture for historical schema2 receipt verification, with wrong-ref/disposition negatives. No execution at preparation.",
-      "Guided S2 offline run46685446945/job142778041303 attempt1 PASS: 278 pins, 7+8+7+6 unittest groups, positive reusable schema2 historical predecessor roundtrip, guided sequence, 43 proof checks. Disarmed 49531fabda58a9e78c817f179a361e8fda5eb565 exact source tree restored. No physical browser or provider execution; no P0 credit."
+      "Guided S2 offline run46685446945/job142778041303 attempt1 PASS: 278 pins, 7+8+7+6 unittest groups, positive reusable schema2 historical predecessor roundtrip, guided sequence, 43 proof checks. Disarmed 49531fabda58a9e78c817f179a361e8fda5eb565 exact source tree restored. No physical browser or provider execution; no P0 credit.",
+      "Stage4 inactive CI template and pure renderer source prepared, fixed workspace suite, typed spec, deterministic marker/workflow and exact activation comparison; no Git writes/network by renderer or automatic activation. Offline gate pending."
     ],
     "owner_local": {
       "id": "D159-LOCAL-DIAGNOSTIC-03",
@@ -885,7 +886,8 @@
       "guided_s2": "OFFLINE_VERIFIED",
       "guided_source_sha": "a44fccfc43fcdf4d8b3bc93ac4e09a3ead527ae2",
       "guided_source_tree": "650f4c1f8f5b63d3f744cc13a23b84bfd8e77b4e",
-      "guided_offline_receipt": "docs/continuation/WORKSPACE_V21_GUIDED_S2_OFFLINE_RECEIPT.json"
+      "guided_offline_receipt": "docs/continuation/WORKSPACE_V21_GUIDED_S2_OFFLINE_RECEIPT.json",
+      "ci_renderer": "SOURCE_PREPARED_OFFLINE_PENDING"
     },
     "diagnostic_predecessor": {
       "id": "D159-LOCAL-DIAGNOSTIC-02",
