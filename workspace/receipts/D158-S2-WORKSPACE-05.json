@@ -1,0 +1,399 @@
+{
+  "authority": "D-158/D-159",
+  "checks": {
+    "child_exit": 1,
+    "error": null,
+    "offline_gate": true,
+    "raw_sha256": "d987e5bf318717584a879ccd664d303b3d5fbf7277fe7f25df069488f50f3d53"
+  },
+  "kind": "owner_local_s2",
+  "manifest_head": "0b5080dc61cb1e2da0013c2a61a4d48d78825d83",
+  "proof": {
+    "acquisition": [
+      {
+        "bytes": 2,
+        "encoding": "identity",
+        "kind": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+        "mime": "OTHER",
+        "ms": 828.0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "status": 200,
+        "url": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk"
+      },
+      {
+        "bytes": 6560075,
+        "encoding": "identity",
+        "kind": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+        "mime": "application/octet-stream",
+        "ms": 7266.0,
+        "sha256": "6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451",
+        "status": 200,
+        "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz"
+      }
+    ],
+    "advisory_identities": 27,
+    "asset_hashes": {
+      "LICENSE.txt": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+      "maplibre-gl-shared.mjs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maplibre-gl-worker.mjs": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598",
+      "maplibre-gl.css": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20",
+      "maplibre-gl.mjs": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9"
+    },
+    "browser": null,
+    "browser_mode": "owner_existing_browser",
+    "cleanup": true,
+    "errors": [
+      "SESSION_DEADLINE",
+      "PROVIDER_UNAVAILABLE",
+      "SESSION_TIMEOUT"
+    ],
+    "fixture_csp": true,
+    "local_hashes": {
+      "/index.html": "d92cefbff8635cca57f0fe41210454f5aa47d5c49881b1c6f266f84e34498f5e",
+      "/maplibre-gl-shared.mjs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/maplibre-gl-worker.mjs": "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598",
+      "/maplibre-gl.css": "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20",
+      "/maplibre-gl.mjs": "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9",
+      "/proof.css": "3c5d9443450451d8d1c83b0208c1565b3e14cd137423461bc4c8965e42c5a697",
+      "/proof.mjs": "3d4bdc19ccfae6450115dc8e04a8d181ba359805d13dbc3186f71078e7b75b96"
+    },
+    "offline_tests": 43,
+    "owner_browser_confirmed": true,
+    "provider": [
+      {
+        "bytes": 43318,
+        "decoded_bytes": 43318,
+        "encoding": "identity",
+        "kind": "style",
+        "mime": "application/json",
+        "ms": 485.0,
+        "sha256": "6df572dc30853e7280367b17c6586113d34e66986ae477c124a115841742493e",
+        "status": 200,
+        "style_canonical_sha256": "93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b",
+        "style_variant": "backup_alias_normalised",
+        "url": "https://tiles.openfreemap.org/styles/liberty"
+      },
+      {
+        "bytes": 19254,
+        "decoded_bytes": 19254,
+        "encoding": "identity",
+        "kind": "tilejson",
+        "mime": "application/json",
+        "ms": 235.0,
+        "sha256": "d60d9c01175e10d95173a3cd379aa57e580daf95f089afe84014979d63233788",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet"
+      },
+      {
+        "bytes": 27822,
+        "decoded_bytes": 27822,
+        "encoding": "identity",
+        "kind": "sprite",
+        "mime": "application/json",
+        "ms": 235.0,
+        "sha256": "82a4aaeed2c5ce6e98553915754dbe394ee66fd9a2aacc4318d25cdd74e8730b",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm@2x.json"
+      },
+      {
+        "bytes": 118872,
+        "decoded_bytes": 118872,
+        "encoding": "identity",
+        "kind": "sprite",
+        "mime": "image/png",
+        "ms": 312.0,
+        "sha256": "3793faf7dc47960636e4b6b1039978fa6925e6c90a7cb49ef23b37e153635c9b",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/sprites/ofm_f384/ofm@2x.png"
+      },
+      {
+        "bytes": 69108,
+        "decoded_bytes": 69108,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 250.0,
+        "sha256": "1fdf4d1997f23e55d1b9c477e32a5430e87b72ade700ea607a7b3340ccea0936",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/8/147/147.pbf"
+      },
+      {
+        "bytes": 64548,
+        "decoded_bytes": 64548,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 234.0,
+        "sha256": "641525945edb47dfab242b31c7d0cf90ef629c55e74b99f1cdb5e40f04c39480",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/8/148/147.pbf"
+      },
+      {
+        "bytes": 65566,
+        "decoded_bytes": 65566,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 250.0,
+        "sha256": "abc3b91a41e079260512b3efb97bd4c702bb65a8a3a06c15342b023875432df7",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/8/147/146.pbf"
+      },
+      {
+        "bytes": 67201,
+        "decoded_bytes": 67201,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 266.0,
+        "sha256": "ae926a3518fe4ebecf453f455ba058ad552e0fdea03c7e942aff6eaf8927236c",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/8/148/146.pbf"
+      },
+      {
+        "bytes": 79907,
+        "decoded_bytes": 79907,
+        "encoding": "identity",
+        "kind": "glyph",
+        "mime": "application/x-protobuf",
+        "ms": 265.0,
+        "sha256": "ae9c8894b4d2b6297da76a2e875685046f1f037f1a571ae006160a5540406086",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/0-255.pbf"
+      },
+      {
+        "bytes": 76580,
+        "decoded_bytes": 76580,
+        "encoding": "identity",
+        "kind": "glyph",
+        "mime": "application/x-protobuf",
+        "ms": 297.0,
+        "sha256": "ef1f38a3f1978591e846e9eaddf8a54f7047f546fc6aaed7872cc53151a5de78",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf"
+      },
+      {
+        "bytes": 81170,
+        "decoded_bytes": 81170,
+        "encoding": "identity",
+        "kind": "glyph",
+        "mime": "application/x-protobuf",
+        "ms": 250.0,
+        "sha256": "f60ce4cb899455c2203bd8293b550394ade53ffce8032bf9cc7f59255e49259c",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf"
+      },
+      {
+        "bytes": 230280,
+        "decoded_bytes": 230280,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 375.0,
+        "sha256": "2d7e934315aa810bcdcef093e708f843b1e3a55e97b7bfcd79350f953f456c46",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/18/18.png"
+      },
+      {
+        "bytes": 143426,
+        "decoded_bytes": 143426,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 297.0,
+        "sha256": "28e68cfe3f4694de9d1414563bfd7dc9f40ab10afef09a3bab49c044cc8185a9",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/17/18.png"
+      },
+      {
+        "bytes": 51105,
+        "decoded_bytes": 51105,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 203.0,
+        "sha256": "d11b7305bb8752870669e277ed2e349739d18fe38544f38e12b0d1512bbfd817",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/18/19.png"
+      },
+      {
+        "bytes": 47573,
+        "decoded_bytes": 47573,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 219.0,
+        "sha256": "0366ffed20d2e2c9a480a20b4b21df59b52f249d55c8514ac529bfa5dd143140",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/17/19.png"
+      },
+      {
+        "bytes": 222388,
+        "decoded_bytes": 222388,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 390.0,
+        "sha256": "e7f9864608e05fac3460a3edff503f680a5ebbc80c58d4459a995c9434ca000b",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/18/17.png"
+      },
+      {
+        "bytes": 30560,
+        "decoded_bytes": 30560,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 235.0,
+        "sha256": "54879a82327e298aaf8384a6b311fa1e9588c9331741c9f76e991c5f26e84296",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/19/18.png"
+      },
+      {
+        "bytes": 184734,
+        "decoded_bytes": 184734,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 531.0,
+        "sha256": "29638aad673b5ca70441f0891d464aed4516de8855f7879d2b3dfeeafc4b0407",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/17/17.png"
+      },
+      {
+        "bytes": 1879,
+        "decoded_bytes": 1879,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 187.0,
+        "sha256": "988b99ede39100aa8f01a068781b2c7f65716a2a0c77a4ffe5346bb99c757fbb",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/19/19.png"
+      },
+      {
+        "bytes": 1879,
+        "decoded_bytes": 1879,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 219.0,
+        "sha256": "988b99ede39100aa8f01a068781b2c7f65716a2a0c77a4ffe5346bb99c757fbb",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/16/18.png"
+      },
+      {
+        "bytes": 140342,
+        "decoded_bytes": 140342,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 297.0,
+        "sha256": "650fe4161d0cd843f57a4eb09e8631cca9128fd885470c71ede2aaf09e2b669d",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/19/17.png"
+      },
+      {
+        "bytes": 1879,
+        "decoded_bytes": 1879,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 312.0,
+        "sha256": "988b99ede39100aa8f01a068781b2c7f65716a2a0c77a4ffe5346bb99c757fbb",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/16/19.png"
+      },
+      {
+        "bytes": 1879,
+        "decoded_bytes": 1879,
+        "encoding": "identity",
+        "kind": "raster",
+        "mime": "image/png",
+        "ms": 172.0,
+        "sha256": "988b99ede39100aa8f01a068781b2c7f65716a2a0c77a4ffe5346bb99c757fbb",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/natural_earth/ne2sr/5/16/17.png"
+      },
+      {
+        "bytes": 152904,
+        "decoded_bytes": 152904,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 313.0,
+        "sha256": "02a2258a716dd35c25a96938573633dd5e12730311580eb47299646d007326d4",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/4/9/9.pbf"
+      },
+      {
+        "bytes": 134701,
+        "decoded_bytes": 134701,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 1062.0,
+        "sha256": "e0fd8f7551663acd79c4c474ff6355c4f818f52b7b9ccc145adc59fc808f44e0",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/4/8/9.pbf"
+      },
+      {
+        "bytes": 331690,
+        "decoded_bytes": 331690,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 2407.0,
+        "sha256": "8f1abd484b73db748fb1a6b73cdc2769be8779d32437d5a5b830a2f1e4fc54bd",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/4/9/8.pbf"
+      },
+      {
+        "bytes": 316912,
+        "decoded_bytes": 316912,
+        "encoding": "identity",
+        "kind": "vector",
+        "mime": "application/vnd.mapbox-vector-tile",
+        "ms": 687.0,
+        "sha256": "ac7734d976ac7eacf071765d1a395c7234ab00afce0a0f7bba82afb3229e2c5c",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/4/8/8.pbf"
+      },
+      {
+        "bytes": 77890,
+        "decoded_bytes": 77890,
+        "encoding": "identity",
+        "kind": "glyph",
+        "mime": "application/x-protobuf",
+        "ms": 297.0,
+        "sha256": "9c68b6cdeb252da3a7af7baca5c225594911a7972bb47f123d458d07e32a7782",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/65024-65279.pbf"
+      },
+      {
+        "bytes": 83492,
+        "decoded_bytes": 83492,
+        "encoding": "identity",
+        "kind": "glyph",
+        "mime": "application/x-protobuf",
+        "ms": 250.0,
+        "sha256": "f85c0c4160e8766ad18ec6712aab38b7e30c11a6f63734b656e3c7cc0e4407f0",
+        "status": 200,
+        "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/65024-65279.pbf"
+      }
+    ],
+    "provider_forwarded_bytes": 2868859,
+    "proxy": null,
+    "session_held": true,
+    "session_seconds": 600.11,
+    "status": "HELD",
+    "tile_version": "20261122_124456_pt",
+    "tilejson_attribution_verified": true
+  },
+  "result": "HELD",
+  "runner_blob": "0b4022a76f086366d668f2283514f49666d08586",
+  "schema": 1,
+  "source_sha": "948dba916a08ede68cb79ee3674609bd2aa7bdc6",
+  "source_tree": "167d4ff45bad8d980a1aca28b79d2e1ce91be361",
+  "task_id": "D158-S2-WORKSPACE-05"
+}
