@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   workspace-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/d160-restricted-token-c2-20261201' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == 'ecebd0af7c5a07f62232997aa75c9e3e85a6e710' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
