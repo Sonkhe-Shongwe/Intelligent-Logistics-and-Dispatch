@@ -58,3 +58,7 @@ The approved ordinary interactive S2 session now uses an existing owner-operated
 ## D-161 standing verification direction
 
 Minimise owner involvement: automate repetitive local-only engineering operations; retain personal consent, genuine manual live spot checks and meaningful visual confirmation. Follow the [approved split method](docs/continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) and live manifest, never the historical 100-click checklist. Keep all D-158 caps and no automated provider traffic. No new session without specific authority. Physical acceptance requires actual evidence; offline regression earns no P0 points. Use separate commands when a reviewed launcher sync is necessary; otherwise use the verified manifest-driven command alone where applicable. Provide the actual printed localhost address as copyable text. Historical custom privilege launchers are not active S2 routes.
+
+## D-162 archive acquisition exception
+
+For the reviewed S2 proof only, [D-162](docs/DECISIONS.md#d-162--archive-only-deadline-amendment-approved-for-source-and-offline-verification) permits source preparation and offline regression of a 120-second deadline solely for the exact pinned MapLibre 6.20.0 npm archive GET. Advisory/provider 20s, 600s browser session and 900s child ceiling unchanged; no new traffic, cache, retries, relaxed integrity, fresh physical session or phase approval inferred. Follow the live state and manifest.

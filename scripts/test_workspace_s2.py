@@ -36,6 +36,16 @@ class Tests(unittest.TestCase):
         o=s.sanitise(r);s.validate_projected(o)
         self.assertEqual(o["errors"],["SSLWantReadError","SSLWantWriteError","SSLCertVerificationError","TLS_READ_TEST","UNRECOGNISED_ERROR"])
         self.assertNotIn(b"private",w.raw_json(o))
+    def test_archive_deadline_telemetry(self):
+        r=raw();archive="https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz"
+        r["errors"]=["TimeoutError","REQUEST_LIMIT_SCOPE"]
+        r["acquisition"]=[{"url":archive,"bytes":3489783,"ms":120010,"status":200}]
+        o=s.sanitise(r);s.validate_projected(o)
+        self.assertEqual(o["acquisition"][0]["ms"],120010)
+        self.assertEqual(o["errors"],r["errors"])
+        with self.assertRaises(w.Hold):s.req({"url":archive,"bytes":0,"ms":900001},False)
+        with self.assertRaises(w.Hold):s.req({"url":"https://registry.npmjs.org/-/npm/v1/security/advisories/bulk","bytes":0,"ms":120001},False)
+        with self.assertRaises(w.Hold):s.req({"url":s.HOST+"/styles/liberty","bytes":0,"ms":120001},True)
     def test_style_projection(self):
         r=raw()
         pin="93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b"

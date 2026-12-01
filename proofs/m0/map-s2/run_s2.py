@@ -8,6 +8,8 @@ import tar_guard as tar
 HERE=pathlib.Path(__file__).resolve().parent
 P=json.loads((HERE/'pins.json').read_bytes())
 M=1024**2; HOST='https://tiles.openfreemap.org'
+ARCHIVE_URL='https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz'
+ARCHIVE_DEADLINE=120
 ATTR='OpenFreeMap | © OpenMapTiles | Data from OpenStreetMap | Liberty with local fictional overlays'
 R={'operation_id':P['operation_id'],'status':'HELD','provider':[],'acquisition':[],'provider_forwarded_bytes':0,'browser':None,'errors':[],'cleanup':False,'proxy':None,'browser_mode':'owner_existing_browser','owner_browser_confirmed':False,'fixture_csp':False}
 def need(x,msg):
@@ -53,6 +55,8 @@ def read_response_chunk(res,size,deadline,allow_tls_wait=False):
         return v
 
 def request(url,cap,ledger,body=None,limit=20,allow_tls_wait=False):
+    # D-162: only the exact archive GET may use the longer deadline.
+    need(type(limit) is int and (limit==20 or (limit==ARCHIVE_DEADLINE and url==ARCHIVE_URL and body is None and cap==16*M)), 'REQUEST_LIMIT_SCOPE')
     rec={'url':url,'bytes':0};ledger.append(rec)
     start=time.monotonic();deadline=start+limit
     q=urllib.request.Request(url,data=body,method='POST' if body is not None else 'GET',headers={'Accept-Encoding':'identity','User-Agent':'LaPioche-S2-interactive-proof/1.0','Content-Type':'application/json'})
@@ -116,7 +120,7 @@ def tls_read_tests():
 def package(root):
     d,rec=request('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M,R['acquisition'],canonical(P['targets']))
     need(rec['encoding']=='identity' and strict(d)=={},'ADVISORY_HOLD')
-    a=P['archive'];b,rec=request(a['url'],16*M,R['acquisition'],allow_tls_wait=True)
+    a=P['archive'];need(a['url']==ARCHIVE_URL,'ARCHIVE_IDENTITY');b,rec=request(a['url'],16*M,R['acquisition'],limit=ARCHIVE_DEADLINE,allow_tls_wait=True)
     need(rec['encoding']=='identity' and len(b)==a['bytes'] and sha(b)==a['sha256'],'ARCHIVE_IDENTITY')
     tar.verify_hash(b,a['sha512']);raw=tar.inflate(b,64*M);files,count=tar.inspect_tar(raw,5000)
     need(count==a['entries'] and len(raw)==a['expanded'],'ARCHIVE_SHAPE')
@@ -130,6 +134,48 @@ def package(root):
         filename=name.rsplit('/',1)[-1];(root/filename).write_bytes(data);result[filename]=digest
     R['asset_hashes']=result
     R['advisory_identities']=sum(map(len,P['targets'].values()))
+def archive_deadline_tests():
+    # Entirely mocked transport and clock. No external calls or real waits.
+    from unittest.mock import MagicMock,patch
+    url=ARCHIVE_URL
+    def scenario(target,cap,limit,elapsed,body=None):
+        now=[0]
+        res=MagicMock();res.__enter__.return_value=res;res.status=200;res.geturl.return_value=target
+        res.headers.get_content_type.return_value='application/octet-stream'
+        res.headers.get.side_effect=lambda k,default=None:'4' if k=='Content-Length' else default
+        res.chunked=False;res.length=4
+        def read(size):
+            if now[0]==0:now[0]=elapsed;return b'abcd'
+            return b''
+        res.read1.side_effect=read
+        ledger=[];result=None;error=None
+        with patch.object(OPEN,'open',return_value=res) as opened,patch.object(time,'monotonic',side_effect=lambda:now[0]):
+            try:result=request(target,cap,ledger,body=body,limit=limit)
+            except RuntimeError as e:error=str(e)
+            return result,error,ledger,opened.call_count,opened.call_args
+    result,error,ledger,calls,call=scenario(url,16*M,120,40)
+    need(error is None and result[0]==b'abcd' and ledger[0]['ms']==40000 and ledger[0]['sha256']==sha(b'abcd') and calls==1 and call.kwargs['timeout']==120,'ARCHIVE_DEADLINE_TEST')
+    result,error,ledger,calls,_=scenario(url,16*M,120,121)
+    need(result is None and error=='REQUEST_DEADLINE' and calls==1 and ledger[0]['ms']==121000 and 'sha256' not in ledger[0],'ARCHIVE_DEADLINE_TEST')
+    for target,cap,limit,body in ((HOST+'/styles/liberty',4*M,120,None),('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M,120,b'{}'),(url,16*M,120,b'{}'),(url,16*M,121,None),(url,4*M,120,None)):
+        result,error,ledger,calls,_=scenario(target,cap,limit,1,body)
+        need(result is None and error=='REQUEST_LIMIT_SCOPE' and not ledger and calls==0,'ARCHIVE_DEADLINE_TEST')
+    for target,cap,body in ((HOST+'/styles/liberty',4*M,None),('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M,b'{}')):
+        result,error,ledger,calls,call=scenario(target,cap,20,21,body)
+        need(result is None and error=='REQUEST_DEADLINE' and calls==1 and call.kwargs['timeout']==20,'ARCHIVE_DEADLINE_TEST')
+    # Actual package call routing: advisory succeeds; archive deliberately stops before extraction.
+    snapshot=R['acquisition']
+    R['acquisition']=[]
+    try:
+        with patch(__name__+'.request',side_effect=[(b'{}',{'encoding':'identity'}),RuntimeError('ARCHIVE_DEADLINE_TEST')]) as mocked:
+            try:package(None)
+            except RuntimeError as e:need(str(e)=='ARCHIVE_DEADLINE_TEST','ARCHIVE_DEADLINE_TEST')
+            else:raise RuntimeError('ARCHIVE_DEADLINE_TEST')
+            need(mocked.call_count==2 and mocked.call_args_list[0].args[:2]==('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M) and mocked.call_args_list[0].kwargs=={} and mocked.call_args_list[1].args[:2]==(ARCHIVE_URL,16*M) and mocked.call_args_list[1].kwargs=={'limit':120,'allow_tls_wait':True},'ARCHIVE_DEADLINE_TEST')
+    finally:R['acquisition']=snapshot
+    need(20+ARCHIVE_DEADLINE+600<900,'ARCHIVE_DEADLINE_TEST')
+    return 11
+
 def tile_coords(z,x,y,maxzoom):
     return 0<=z<=maxzoom and 0<=x<2**z and 0<=y<2**z
 def classify(path,version):
@@ -573,7 +619,7 @@ def main():
         if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
     if not offline:R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
     try:
-        R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()
+        R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()+archive_deadline_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
