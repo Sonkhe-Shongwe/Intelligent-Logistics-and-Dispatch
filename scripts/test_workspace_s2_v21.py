@@ -27,6 +27,40 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(w.Hold,"S2_PRIOR_STATE"):w.verify_s2_predecessor(repo,t,{"workspace":{}},"e"*40)
         ws={"s2_predecessor":t["predecessor"],"s2_predecessor_reconciled":True,"s2_predecessor_disposition":"HELD","s2_retry_reviewed_task":t["id"]}
         with self.assertRaisesRegex(w.Hold,"S2_TASK04_PRIOR"):w.verify_s2_predecessor(repo,t,{"workspace":ws},"e"*40)
+    def test_positive_historical_predecessor(self):
+        # A disposable Git remote exercises a later manifest-only predecessor,
+        # including expired historical metadata, exact source and receipt binding.
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);p=w.Repo(root/"local");p.root.mkdir()
+            bare=w.Repo(root/"remote.git");bare.root.mkdir()
+            bare.git("init","--bare","--initial-branch=main")
+            p.git("init","--initial-branch=main")
+            p.git("config","user.name","Fixture");p.git("config","user.email","fixture@invalid")
+            paths=(w.SELF,w.S2_ADAPTER)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)
+            for name in paths:
+                f=p.root/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(("fixture:"+name).encode())
+            p.git("add",".");p.git("commit","-m","source")
+            source=p.txt("rev-parse","HEAD")
+            a=task(5)
+            a.update(source_sha=source,source_tree=p.tree(source),runner_blob=w.blob(p.file(source,w.SELF)),pins={name:w.blob(p.file(source,name)) for name in paths if name!=w.SELF},issued_at="2020-01-01T00:00:00Z",expires_at="2020-01-02T00:00:00Z")
+            manifest=p.root/w.MANIFEST;manifest.parent.mkdir();manifest.write_bytes(w.raw_json(a))
+            p.git("add",w.MANIFEST);p.git("commit","-m","historical manifest")
+            historical=p.txt("rev-parse","HEAD")
+            p.git("remote","add","origin",str(bare.root));p.git("push","origin","HEAD:refs/heads/main")
+            raw={**legacy.raw(),"operation_id":a["id"]}
+            body=w.raw_json({"schema":1,"task_id":a["id"],"authority":"D-158/D-159","source_sha":source,"source_tree":a["source_tree"],"runner_blob":a["runner_blob"],"manifest_head":historical,"kind":"owner_local_s2","result":"HELD","checks":{"offline_gate":True,"child_exit":1,"raw_sha256":"f"*64,"error":None},"proof":s.sanitise(raw,a["id"])})
+            journal=root/"journal";journal.mkdir()
+            commit=p.make_receipt_commit(a,body,journal);p.git("push","origin",commit+":"+a["receipt_ref"])
+            b=task(6);b.update(source_sha=source,source_tree=a["source_tree"],runner_blob=a["runner_blob"],pins=a["pins"],predecessor={"id":a["id"],"commit":commit})
+            manifest.write_bytes(w.raw_json(b));p.git("add",w.MANIFEST);p.git("commit","-m","next manifest");p.git("push","origin","HEAD:refs/heads/main")
+            latest=p.txt("rev-parse","HEAD")
+            state={"workspace":{"s2_predecessor":b["predecessor"],"s2_predecessor_reconciled":True,"s2_predecessor_disposition":"HELD","s2_retry_reviewed_task":b["id"]}}
+            w.verify_s2_predecessor(p,b,state,latest)
+            with self.assertRaisesRegex(w.Hold,"S2_PRIOR_STATE"):w.verify_s2_predecessor(p,b,{"workspace":{**state["workspace"],"s2_predecessor_disposition":"PASS"}},latest)
+            wrong={**b,"predecessor":{"id":a["id"],"commit":"f"*40}}
+            with self.assertRaisesRegex(w.Hold,"S2_PRIOR_REF"):w.verify_s2_predecessor(p,wrong,{"workspace":{**state["workspace"],"s2_predecessor":wrong["predecessor"]}},latest)
+            self.assertEqual(p.remote_ref(b["receipt_ref"]),None)
+            self.assertEqual(p.txt("rev-parse","HEAD"),latest)
     def test_raw_binding(self):
         a,b=task(),task(6);raw={**legacy.raw(),"operation_id":a["id"]}
         out=s.sanitise(raw,s.raw_operation(a));s.validate_projected(out,s.raw_operation(a))

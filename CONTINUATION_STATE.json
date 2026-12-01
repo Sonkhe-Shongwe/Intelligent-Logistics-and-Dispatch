@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-GUIDED-S2-SOURCE",
-    "parent_sha": "13f95d764836292621f95e82c09893463aa94dde",
+    "id": "LAP-WORKSPACE-V21-GUIDED-S2-TEST-PREPARED",
+    "parent_sha": "83fc3df68cddfacf256b17ac38bbc88f442d5909",
     "date": "2026-12-01",
-    "scope": "Guided manual proof interface and offline test source; no live session",
+    "scope": "Add positive reusable S2 predecessor fixture; guided source offline gate pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -313,7 +313,8 @@
       "V2.1 diagnostic03 actual receipt c8563abf6e3d50236210c4910d16eac46074a24f independently verified exact source parent, one added path, manifest identity, same source/tree/runner as diagnostic02; clean Windows x64 main, no S2/private data per receipt. Owner replied next under prior no-sync condition; no manual sync owner-confirmed, local HEAD not recorded. Both legs PASS; no executable changes/CI between tasks. Task03 consumed, S2 remains suspended, P0 unchanged.",
       "Stage2 reusable S2 candidate source prepared: typed immutable manifest and caps, reviewed HELD predecessor, historical receipt verification, fixed child arguments, exact local source bytes, explicit task raw identity, DEVNULL for offline children only. No new task/CI/provider at source checkpoint. Offline gate pending.",
       "Reusable S2 identity offline run46683688737/job142771683304 attempt1 PASS, 276 exact source pins, 7+8+7+5 test groups and 43 proof cases; disarmed dad9692e2bb6aab2951384e225612db28b9ee237. No live provider, owner execution or new acceptance. Positive full historical predecessor roundtrip still requires fixture coverage, guided UI pending.",
-      "Guided S2 UI source prepared; controls follow required sequence, explicit stop/save path, original Python acceptance and provider caps unchanged. Node pure-state test prepared, no physical browser or CI yet."
+      "Guided S2 UI source prepared; controls follow required sequence, explicit stop/save path, original Python acceptance and provider caps unchanged. Node pure-state test prepared, no physical browser or CI yet.",
+      "Prepared positive reusable S2 predecessor Git fixture for historical schema2 receipt verification, with wrong-ref/disposition negatives. No execution at preparation."
     ],
     "owner_local": {
       "id": "D159-LOCAL-DIAGNOSTIC-03",
