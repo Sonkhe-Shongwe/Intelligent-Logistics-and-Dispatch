@@ -223,3 +223,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-167 C1 national adapter review](engineering/m0/P0_10_HEIGIT_STAGE_C1_ADAPTER_REVIEW_2026-12-02.md): 10/10 offline checks, exact request pins and 12 synthetic responses; C1 separate conditional approval proposed; C2 geometry held.
 
 - [D-168 C1 national activation review](engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md): exact launcher, offline verification, bounded owner-local handoff; no live result.
+
+- [D-168 C1 national owner result and reconciliation](engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md): 12/12 validated live responses, 2/2 sessions, owner-reported; activation consumed, P0.10 partial.

@@ -2,7 +2,7 @@
   "schema": 1,
   "task": "HEIGIT-C1-NATIONAL-01",
   "authority": "D-168",
-  "mode": "OWNER_LOCAL_ONCE",
+  "mode": "CONSUMED",
   "launcher_sha256": "9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906",
   "launcher_blob": "df465914357d04c9ca5a9c6027c47419fd3e113c",
   "proposal": "hei_stage_c_proposal.json",
@@ -26,5 +26,8 @@
   "stage_b": "CONSUMED",
   "c2": "HELD",
   "no_replay": true,
-  "binding": "Exact state-writing main checkpoint SHA required; owner local preflight and consent."
+  "binding": "Historical activation preserved at consumed_source_sha; current mode fails preflight. Do not re-run or delete local journal.",
+  "status": "DISARMED_NO_REPLAY",
+  "consumed_source_sha": "0a7dabf6f035803d254b60d8fd8a3be97ef74ca6",
+  "receipt_review": "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md"
 }

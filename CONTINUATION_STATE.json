@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-C1-NATIONAL-01-HANDOFF",
-    "parent_sha": "6c4c5d0ef20896597b2571b18624d939f417dce6",
+    "id": "LAP-P0-HEIGIT-C1-NATIONAL-01-CONSUMED",
+    "parent_sha": "0a7dabf6f035803d254b60d8fd8a3be97ef74ca6",
     "date": "2026-12-02",
-    "scope": "D-168 one-time C1 owner-local activation with tested launcher, no live execution observed",
+    "scope": "D-168 owner-reported C1 12/12 live responses, both sessions completed; C1 activation disarmed; P0.10 remains PARTIAL",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,18 +148,15 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "BLOCKED",
-    "scope": "D-168 C1 national one-time invocation released conditional on local readiness; C2 held",
-    "next_action": "Owner selects existing V1 foreground fallback by running exact handoff from Administrator PowerShell. Sync clean main and invoke C1 launcher once with exact state-writing checkpoint SHA. Local 10-test offline gate then ordinary-browser free Basic/no billing/quota confirmation (4 matrix, 8 directions) and START before non-echo key. Return final sanitised JSON only; no auto push. No rerun or journal deletion even on failure. Reconcile owner result and disarm before any later execution. C2 held; P0.10 PARTIAL; P0.12 held; P0 60%.",
+    "status": "READY",
+    "scope": "D-168 C1 and D-166 B consumed with 18/18 combined live response validations at owner-reported scope; remaining C2 restriction feasibility and coverage/limit disposition",
+    "next_action": "Continue existing D-167 read-only C2 preparation proportionately: identify a defensible restriction-sensitive public crossing and control pair, check current source-supported options, freeze a small discriminating test only if evidence adequate. If geometry or custom matrix support cannot be established, prepare explicit portfolio restriction-limited alternative (default profiles for eligible synthetic vehicles; incompatible/unknown arcs held; directions-derived costs only if verified and within quotas) for owner review against unchanged P0.10 criteria, not automatic PASS. No new live requests or key access without separate C2 authority. Avoid additional generic launcher layers, reuse proven transport. Do not replay B/C1. P0.12 native hold, P0 60%, no CI/cache/M1.",
     "read": [
-      "docs/engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md",
+      "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_C1_ADAPTER_REVIEW_2026-12-02.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
-      "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
-      "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
@@ -181,26 +178,31 @@
       "D-166 HEIGIT-B-SMOKE-01 consumed, owner screenshot shows exact sync 23aaed4a5309f2e02baae7ea4920b06693216873, 314 tracked files/1716 internal links/106 requirements structural PASS; Windows offline 8/8 in 0.045s, START and non-echo key prompt, code OK/REVIEW_REQUIRED, reserved upper bound 6, validated 6. Reviewed exact launcher and dependency source, bounded smoke PASS owner-reported, not independently retrieved raw response or journal. Activation mode disarmed on main; no replay. P0.10 PARTIAL 0 points; Stage C held.",
       "D-167: upstream GIScience/openrouteservice main 6e761f5cdc5b2390fd63894d4b8980e5aec4f96f MatrixRequest/MatrixRequestOptions/RequestOptions/MatrixService/ApiService inspected: schema accepts vehicle_type/profile_params; matrix service generic options processing lacks explicit vehicle parameter conversion and flexible mode predicate omits profile_params. Not actual hosted proof. C1 12 frozen default-profile specs, 4 matrix+8 directions, exact source d4fad8256651a7e1db50c6e139bf469c3d158d30, SHA256 be36037aa75aac05f7441d1e86f49279f8370dff4bcec0c7bd34e16465719790, Linux Python3.13.5 10/10 PASS in 0.001s. Inert planning and evidence flags only, not integrated live runner; C2 exact geometry held. No points.",
       "D-167 C1 adapter 10/10 offline tests PASS in 1.263s Linux Python 3.13.5, exit0; exact source blob ec95cc7b2bdb22f57d2cbbead2a2d3eb8f43c7ac, SHA256 4ef764ed3658a4b2dec6a443c7d94186fff2c7768a153f9903dc8e197e9af456. Exact three reconstructed dependencies matched published SHA256, 12 frozen body hashes checked, two synthetic six-response groups validated using mocked HTTPS and existing transport/validator. Long synthetic 12000-point routes, cap, parity, graph and 429 tests. No actual launcher/journal/watchdog integration in this turn, no Windows/live calls. Elgin near Pretoria Road T-junction independently documented but exact restriction segment/controls held. Stage B remains consumed; no new acceptance.",
-      "D-168 approved C1 only. Recovered prior uncommitted launcher from assistant sandbox; exact source 10/10 PASS Python 3.13.5 Linux 0.070s exit0, blob df465914357d04c9ca5a9c6027c47419fd3e113c, SHA256 9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906. Disposable Git clean preflight, bound mocked worker and duplicate/ungranted denial, dirty checkout denial PASS. Stage B consumed preserved at 6c4c5d0ef20896597b2571b18624d939f417dce6 and original receipt. C1 live NOT_RUN; Windows gate pending, no key or provider traffic. Owner-local V1 handoff, no CI or points."
+      "D-168 approved C1 only. Recovered prior uncommitted launcher from assistant sandbox; exact source 10/10 PASS Python 3.13.5 Linux 0.070s exit0, blob df465914357d04c9ca5a9c6027c47419fd3e113c, SHA256 9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906. Disposable Git clean preflight, bound mocked worker and duplicate/ungranted denial, dirty checkout denial PASS. Stage B consumed preserved at 6c4c5d0ef20896597b2571b18624d939f417dce6 and original receipt. C1 live NOT_RUN; Windows gate pending, no key or provider traffic. Owner-local V1 handoff, no CI or points.",
+      "D-168 C1 owner screenshot: exact 0a7dabf6f035803d254b60d8fd8a3be97ef74ca6, sync structural PASS 323 tracked files/1747 internal links/106 requirements; Windows 10/10 tests in 0.184s, START/non-echo prompt, code OK/REVIEW_REQUIRED, reserved upper bound12, validated12, sessions2. Reviewed exact launcher; default car/HGV regional and two long-distance corridor parity now owner-reported 18/18 across B+C1. No raw payload, measured latency or independent quota/billing audit. C1 consumed/disarmed, P0.10 PARTIAL zero points; C2 remains held."
     ],
     "owner_local": {
       "id": "HEIGIT-C1-NATIONAL-01",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "proposal_sha": "6c4c5d0ef20896597b2571b18624d939f417dce6",
-      "source_commit": "state-writing checkpoint containing this entry",
+      "source_commit": "0a7dabf6f035803d254b60d8fd8a3be97ef74ca6",
       "script": "proofs/m0/hei_stage_c1_launch.py",
       "script_blob": "df465914357d04c9ca5a9c6027c47419fd3e113c",
       "script_sha256": "9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906",
       "manifest": "proofs/m0/hei_stage_c1_activation.json",
       "expected_receipt": ".runtime/routing/HEIGIT-C1-NATIONAL-01/receipt.json",
       "publication": "owner-pasted sanitised JSON only",
-      "recovery": "Preserve journal; no replay or deletion; if unknown, reconcile owner result and existing journal before further execution.",
+      "recovery": "Preserve existing local journal and receipt; no replay. Historical activation retained at exact source commit; current main activation disarmed.",
       "previous_consumed": {
         "id": "HEIGIT-B-SMOKE-01",
         "source_commit": "23aaed4a5309f2e02baae7ea4920b06693216873",
         "receipt": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
         "checkpoint": "6c4c5d0ef20896597b2571b18624d939f417dce6"
-      }
+      },
+      "receipt": "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md",
+      "evidence_origin": "owner screenshot transcribed; local journal not independently retrieved",
+      "review": "PASS_BOUNDED_NATIONAL_OWNER_REPORTED",
+      "consumed": true
     }
   },
   "operation": {

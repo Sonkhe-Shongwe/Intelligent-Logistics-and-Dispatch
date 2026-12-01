@@ -52,4 +52,4 @@ No live task or acceptance totals are maintained here. The live state owns the t
 
 **D-167 Stage C:** [research and fixture proposal](docs/engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md) authorises offline preparation only; live execution separately gated, Stage B consumed.
 
-**D-168 C1:** [one-time national routing handoff](docs/engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md) prepared and offline-tested. Follow live state; Stage B consumed and C2 held. No replay.
+**D-168 C1:** [owner-reported national routing result](docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md) reviewed PASS at 12-response bounded scope; C1 and Stage B consumed. Follow live state for proportionate C2 preparation; no replay or further live authority.
