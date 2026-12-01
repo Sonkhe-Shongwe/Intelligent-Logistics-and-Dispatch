@@ -1,0 +1,89 @@
+{
+  "operation_id": "LAP-D160-ADMIN-S2-OFFLINE-C2-20261201",
+  "run_id": 46652900072,
+  "job_id": 142661524919,
+  "attempt": 1,
+  "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
+  "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
+  "activation_sha": "f0701ab7adf28481242da1535e3061cdcde86585",
+  "disarm_sha": "f0727263ba02cdd0ed618a121c21cdd011c23ede",
+  "conclusion": "success",
+  "source_pins": 261,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "tests": [
+    {
+      "name": "test_exclusive",
+      "status": "PASS"
+    },
+    {
+      "name": "test_git_receipt_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_json",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_workflow_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "test_exact_export",
+      "status": "PASS"
+    },
+    {
+      "name": "test_mocked_foreground_held_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_prior_attempt_folder_hold",
+      "status": "PASS"
+    },
+    {
+      "name": "test_privacy_projection",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt_hold_and_success_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "test_resource_negative",
+      "status": "PASS"
+    },
+    {
+      "name": "test_task_allowlist",
+      "status": "PASS"
+    },
+    {
+      "name": "test_actual_current_token",
+      "status": "PASS"
+    },
+    {
+      "name": "test_same_user_medium_only",
+      "status": "PASS"
+    }
+  ],
+  "test_groups": 16,
+  "proof_policy_cases": 28,
+  "proof_policy_status": "PASS",
+  "scope": "Hosted standard Windows x64 offline tests, including actual current token API inspection, mock adapter and isolated Git fixture",
+  "limitations": [
+    "No live owner token/child launch or browser proof",
+    "No provider/advisory/archive acquisition",
+    "No P0 acceptance"
+  ]
+}

@@ -30,3 +30,14 @@ D-160: All owner-facing local commands must be compatible with Administrator Pow
 The owner successfully synced to 67e4e7f89e3fba2717e04d257537a7b4c4d850ca; the `NONADMIN_REQUIRED` guard stopped before local journal creation, no S2 receipt branch exists. The same task is suspended pending offline correction verification. Exact native helper `scripts/workspace_privilege.py` selects a matching desktop or linked token, verifies same SID/session, non-elevation and medium integrity, creates a fresh console with the fixed Python proof, checks child token and dedicated kill-on-close job membership before resume, and waits for the child. No administrative browser fallback; if no suitable token or permissions are available, publish held evidence. Native API contract and regression tests do not prove actual device token availability. Microsoft references: [CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw), [UAC token model](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works). Source 9c911138cc0d71e9fa003dc47211203091b8b908, offline activation 86782a46f6cdf91551748901aeea14c580941049. No local rerun until manifest READY.
 
 D-160 C1 [receipt](D160_ADMIN_OFFLINE_C1_RECEIPT.json): source binding failure before tests due to accidental numeric count substitution in tree literal; consumed and disarmed. C2 uses exact original source/tree and corrected workflow, fresh bounded activation f0701ab7adf28481242da1535e3061cdcde86585. No S2/provider traffic. Owner command not yet enabled.
+
+## D-160 C2 verified correction and active owner handoff
+
+[Offline receipt](D160_ADMIN_OFFLINE_C2_RECEIPT.json), run46652900072/job142661524919 first attempt PASS; 261 pins, Python/JS syntax, 16 unittest groups and 28 S2 cases passed. Disarmed f0727263ba02cdd0ed618a121c21cdd011c23ede. The C1 erroneous tree literal was corrected; no source or security gate waived. The new manifest is READY, previous pre-execution guard reconciled. Actual target's standard token availability and child process launch remain unverified. Keep using Administrator PowerShell in the existing repository:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+if ($LASTEXITCODE -eq 0) { py -3 -B scripts/workspace.py run }
+```
+
+Follow the original S2 manual interaction steps, typing START in the new proof console after reviewing terms/privacy. Do not change UAC, install software or manually open non-admin PowerShell. If token/permission or any guard fails, preserve held receipt and report short code. No retry of unknown operation. No elevated Chrome fallback. R0, P0 55% unchanged.
