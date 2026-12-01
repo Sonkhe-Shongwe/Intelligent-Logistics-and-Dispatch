@@ -1,0 +1,150 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "baseline": "dc6909868078a6edcfd6a29665839c7745aff928",
+  "prior_receipt": "docs/engineering/m0/P0_D153_PROVENANCE_NESTED_SOURCE_HOLD_RECEIPT.json",
+  "prior_run": 46597138674,
+  "prior_disarm": "72941bc722984bc15bd99ffcd00f353667572ca5",
+  "graph_digest": "18ba83ca101bae1a0b0e48153f66d9b07cb1262788f08e4430227be2e0119d3d",
+  "metadata_replay": 0,
+  "advisory_replay": 0,
+  "archive_order": [
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+      "sha512": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "compressed": 6560075,
+      "expanded": 31007232,
+      "entries": 787,
+      "manifest_sha256": "53371e081e0fae6eb4b0ca40e54cd2df1ec0bb3351b7aa5cf01eb83045d1b0df"
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "url": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz",
+      "sha512": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "compressed": 1336724,
+      "expanded": 7731712,
+      "entries": 426,
+      "manifest_sha256": "c93175a9ec26d49eb962c6e267afa14fa2c0123d492985b5a5061ba863f55437"
+    }
+  ],
+  "prior_charges": {
+    "compressed": 15486063,
+    "expanded": 75389440,
+    "entries": 2675
+  },
+  "expected_both": {
+    "compressed": 23382862,
+    "expanded": 114128384,
+    "entries": 3888
+  },
+  "caps": {
+    "metadata_requests": 2,
+    "advisory_requests": 1,
+    "archive_requests": 2,
+    "metadata_each": 1048576,
+    "advisory_response": 2097152,
+    "metadata_total": 4194304,
+    "request_seconds": 20,
+    "controller_seconds": 400,
+    "job_minutes": 10,
+    "step_minutes": 8,
+    "compressed_each": 16777216,
+    "compressed_total": 67108864,
+    "expanded_each": 67108864,
+    "expanded_total": 134217728,
+    "entries_each": 5000,
+    "entries_total": 15000,
+    "temp_disk": 201326592,
+    "evidence_per_package": 524288,
+    "evidence_total": 2097152,
+    "source_map_each": 16777216,
+    "source_map_total_per_package": 33554432,
+    "source_entries_per_package": 10000,
+    "path_utf8_bytes": 512,
+    "chunk_bytes": 12000
+  },
+  "exact_nested_labels": [
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "raw_label": "../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs",
+      "canonical_label": "package/node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs",
+      "style_archive_path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs",
+      "transformed_sha256": "4283cd555af5d3e0a0f92a291d6ff4b5ff6f1c36ce65f5f13a955ff77e3a1969",
+      "associated_map_sha256": "030c41a4280a0b2f9b860e50834f2d418a62f636f923954cf67b3dde0c65b419"
+    },
+    {
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "integrity": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+      "raw_label": "../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+      "canonical_label": "package/node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+      "style_archive_path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+      "transformed_sha256": "f72ad3be26ba449380098af5f8d4fc1a8cf032d6b0a601c5127be79bdb6f6fb3",
+      "associated_map_sha256": "7bcf51c5fd4bad7d41cd83f9d4aaceb6a2c0186b6b74d0691ed91314ae4a4453"
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "integrity": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+      "raw_label": "../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/quickselect/index.mjs",
+      "canonical_label": "package/node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/quickselect/index.mjs",
+      "style_archive_path": "package/dist/node_modules/quickselect/index.mjs",
+      "transformed_sha256": "03f57be880893dc9088e3a4a3b62b9d6b57728e085f41328872edd1e4f12aaf8",
+      "associated_map_sha256": "0b54eae321008bed6124e36b0a28873f0edbbaf7e1fed9067c009ff198600ffc"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "integrity": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+      "raw_label": "../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/tinyqueue/index.mjs",
+      "canonical_label": "package/node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/tinyqueue/index.mjs",
+      "style_archive_path": "package/dist/node_modules/tinyqueue/index.mjs",
+      "transformed_sha256": "4e76959695edfcf5bd68011f6eb9f3472d7bbf3d354d1b2feb0e7f543edca4a0",
+      "associated_map_sha256": "a7ec3799f3352b935ef6cff03d90367c2572f98e61c874d3e35d847608aaffa0"
+    }
+  ],
+  "matched_label": {
+    "name": "@mapbox/unitbezier",
+    "version": "1.0.0",
+    "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+    "raw_label": "../node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs",
+    "canonical_label": "package/node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs",
+    "style_archive_path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs",
+    "transformed_sha256": "4283cd555af5d3e0a0f92a291d6ff4b5ff6f1c36ce65f5f13a955ff77e3a1969",
+    "associated_map_sha256": "030c41a4280a0b2f9b860e50834f2d418a62f636f923954cf67b3dde0c65b419",
+    "source_index": 70,
+    "map_path": "package/dist/maplibre-gl-dev.mjs.map",
+    "sha256": "f0432757a9ea7b0a3f88903bff559e326ace1ff9c6c1b9f360027a9eba8f7bf3",
+    "candidate_count": 2100
+  },
+  "map_inventory": [
+    [
+      "package/dist/maplibre-gl-dev.mjs.map",
+      5744852,
+      "8a7222cb356b13384cfe4436608bed9383b0673f1c6a81ada354653f0912fdcb"
+    ],
+    [
+      "package/dist/maplibre-gl-worker-dev.mjs.map",
+      3150352,
+      "c4c7f3666d5cc1c1561a3de5287e46355414b5af64011ea7614c536ec3f3ce3d"
+    ],
+    [
+      "package/dist/maplibre-gl-worker.mjs.map",
+      3011168,
+      "c32b5f2fcebef5e4186a517174fc5f786d1dc3d08ed5324daf8f5de6fdf51474"
+    ],
+    [
+      "package/dist/maplibre-gl.mjs.map",
+      5781859,
+      "ee88f76fff15d4f667d3922d78cf951024486fb53d3fee3c51f61b99cb825a03"
+    ]
+  ],
+  "known_map_bytes": 17688231,
+  "diagnostics": "Proposed explicit bounded in-memory independent map shape/label diagnostics after source-path classification holds; no further acquisition, no clearance, no parsing unsafe source content after hard unsafe structural/security gate. Retain bounded safe categories/hash, not raw code. No automatic replay.",
+  "no_runtime": true,
+  "no_map_transfer": true
+}
