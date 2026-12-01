@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "task": "HEIGIT-B-SMOKE-01",
+  "authority": "D-166",
+  "mode": "OWNER_LOCAL_ONCE",
+  "launcher_sha256": "470635bd2ddc60c97e60b0f21209b9b85c29fccdccadc253d4429f8cdda95f2c",
+  "launcher_blob": "a9fff4f20649460143378f3f9a42b21517c3a1ac",
+  "proposal_sha": "ce2edde3d53e7dd80d15edad22decfea073900e0",
+  "proposal": "hei_stage_b_proposal.json",
+  "binding": "Use exact main checkpoint containing this manifest and source; owner sync plus exact SHA argument; current entitlement, local tests and START required",
+  "limits": {
+    "attempts": 6,
+    "matrix": 2,
+    "directions": 4,
+    "start_spacing_seconds": 3,
+    "request_seconds": 20,
+    "session_seconds": 180,
+    "request_body_bytes": 4096,
+    "response_bytes": 1048576,
+    "retries": 0
+  },
+  "journal": ".runtime/routing/HEIGIT-B-SMOKE-01",
+  "receipt": "receipt.json",
+  "publication": "owner-pasted sanitised JSON only",
+  "no_replay": true
+}

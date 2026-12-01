@@ -47,3 +47,5 @@ Proceed immediately.
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
 
 **D-165 Stage A:** [initial offline routing proof review](docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md) records 12/12 mock tests. Continue remaining offline preparation per live state; no live activation.
+
+**D-166 Stage B:** [one-shot owner-local handoff and launcher review](docs/engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md) authorises the exact six-request smoke only after offline/entitlement/consent gates. Follow live state; no replay, no S2 reactivation, no Stage C.

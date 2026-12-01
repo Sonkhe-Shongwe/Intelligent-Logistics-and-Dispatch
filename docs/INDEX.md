@@ -213,3 +213,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-165 Stage A integrated runner](engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md): 13/13 fixed integration tests, real subprocess watchdog and six-attempt real-clock mock run; live activation and fixture remain held.
 
 - [D-165 dormant Stage B candidate review](engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md): corrected metadata contract, 13/13 offline checks, fixed smoke proposal, no live authority.
+
+- [D-166 Stage B launcher review and owner handoff](engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md): exact source, 8/8 offline tests, one-shot local journal, six-request scope; no actual live execution yet.
