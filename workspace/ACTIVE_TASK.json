@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "id": "D158-S2-WORKSPACE-01",
-  "status": "READY",
+  "status": "PREPARED",
   "authority": "D-158/D-159",
   "adapter": "s2-interactive-v1",
-  "source_sha": "b4dc1db7915fb62637bc3a474f0b8ae33e8639ce",
-  "source_tree": "ce69c605018fbdbe9c835f212a1a45407180218e",
-  "runner_blob": "7eb5af3463003f1730f7961d219b05cf0411536e",
+  "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
+  "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
+  "runner_blob": "19189d1999a136c18cb0c96b09ddf7aa149474e9",
   "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-01",
   "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-01.json",
   "publish": true,
   "network_scope": "github+npm+openfreemap-bounded",
-  "s2_suspended": false,
+  "s2_suspended": true,
   "pins": {
     "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
     "proofs/m0/map-s2/network_guard.py": "c9e093fc565a7bce6d08949fa3a29328309da7f3",
@@ -20,6 +20,7 @@
     "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
     "proofs/m0/map-s2/run_s2.py": "47932332f7f5ab50737260d380d5220ba793a1fb",
     "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
-    "scripts/workspace_s2.py": "dcca0219b97503bf4ca8d67438bc0e3142e1a1dd"
+    "scripts/workspace_privilege.py": "5cd7354e2273385fdffeed5d2cff0f1e2767b63d",
+    "scripts/workspace_s2.py": "18443e3499c4bfd22434aadf632ae48e3990b721"
   }
 }
