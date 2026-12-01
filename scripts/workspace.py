@@ -20,7 +20,13 @@ TASK = "D159-LOCAL-DIAGNOSTIC-01"
 RECEIPT = "workspace/receipts/" + TASK + ".json"
 REF = "refs/heads/receipts/workspace/" + TASK.lower()
 HEX = re.compile(r"[0-9a-f]{40}\Z")
-LIMIT = 65536
+LIMIT = 262144
+S2_TASK = "D158-S2-WORKSPACE-01"
+S2_REF = "refs/heads/receipts/workspace/" + S2_TASK.lower()
+S2_RECEIPT = "workspace/receipts/" + S2_TASK + ".json"
+S2_FILES = ("index.html","network_guard.py","pins.json","proof.css","proof.mjs","run_s2.py","tar_guard.py")
+S2_PREFIX = "proofs/m0/map-s2/"
+S2_ADAPTER = "scripts/workspace_s2.py"
 
 class Hold(RuntimeError):
     pass
@@ -132,36 +138,43 @@ class Repo:
         need(not self.txt("ls-tree","-r","--name-only",oid(sha),"--",".github/workflows"),"WORKFLOWS_PRESENT")
     def verify_receipt_commit(self, commit, task):
         need(self.txt("show","-s","--format=%P",oid(commit))==task["source_sha"],"RECEIPT_PARENT")
-        need(self.txt("diff-tree","--no-commit-id","--name-only","-r",commit)==RECEIPT,"RECEIPT_DIFF")
-        body=self.file(commit,RECEIPT)
+        need(self.txt("diff-tree","--no-commit-id","--name-only","-r",commit)==task["receipt_path"],"RECEIPT_DIFF")
+        body=self.file(commit,task["receipt_path"])
         validate_receipt(read_json(body),task)
         need(raw_json(read_json(body))==body,"RECEIPT_CANONICAL")
         return body
     def make_receipt_commit(self, task, body, journal):
         validate_receipt(read_json(body),task)
         self.no_workflows(task["source_sha"])
-        need(not self.txt("ls-tree","-r","--name-only",task["source_sha"],"--",RECEIPT),"RECEIPT_ALREADY_IN_SOURCE")
+        need(not self.txt("ls-tree","-r","--name-only",task["source_sha"],"--",task["receipt_path"]),"RECEIPT_ALREADY_IN_SOURCE")
         # A separate temporary index only; never stage, commit or switch the owner's worktree.
         with tempfile.TemporaryDirectory(prefix="index-",dir=journal) as temp:
             env={"GIT_INDEX_FILE":str(pathlib.Path(temp)/"index")}
             self.git("read-tree",task["source_sha"],env=env)
             obj=self.txt("hash-object","-w","--stdin",data=body)
             need(obj==blob(body),"RECEIPT_BLOB")
-            self.git("update-index","--add","--cacheinfo","100644,"+obj+","+RECEIPT,env=env)
+            self.git("update-index","--add","--cacheinfo","100644,"+obj+","+task["receipt_path"],env=env)
             tree=self.txt("write-tree",env=env)
         # Explicit public machine identity; no owner username/email in the evidence commit.
         identity={"GIT_AUTHOR_NAME":"LaPioche Workspace","GIT_AUTHOR_EMAIL":"workspace@invalid",
                   "GIT_COMMITTER_NAME":"LaPioche Workspace","GIT_COMMITTER_EMAIL":"workspace@invalid"}
-        commit=self.txt("commit-tree",oid(tree),"-p",task["source_sha"],"-m","D-159 workspace diagnostic receipt",env=identity)
+        commit=self.txt("commit-tree",oid(tree),"-p",task["source_sha"],"-m","Workspace reviewed-task receipt",env=identity)
         need(self.verify_receipt_commit(commit,task)==body,"RECEIPT_CONTENT")
         return commit
 
 def validate_task(task):
-    exact_keys(task,("schema","id","status","authority","adapter","source_sha","source_tree","runner_blob","receipt_ref","receipt_path","publish","network_scope","s2_suspended"))
-    need(task["schema"]==1 and task["id"]==TASK and task["status"]=="READY" and task["authority"]=="D-159" and task["adapter"]=="diagnostic-v1","TASK_NOT_ALLOWED")
-    need(task["receipt_ref"]==REF and task["receipt_path"]==RECEIPT and task["publish"] is True and task["network_scope"]=="github-only" and task["s2_suspended"] is True,"TASK_BOUNDARY")
-    for k in ("source_sha","source_tree","runner_blob"):
-        oid(task[k])
+    common=("schema","id","status","authority","adapter","source_sha","source_tree","runner_blob","receipt_ref","receipt_path","publish","network_scope","s2_suspended")
+    need(isinstance(task,dict),"TASK_SHAPE")
+    s2=task.get("id")==S2_TASK
+    exact_keys(task,common+("pins",) if s2 else common)
+    need(task["schema"]==1 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
+    if s2:
+        need(task["authority"]=="D-158/D-159" and task["adapter"]=="s2-interactive-v1" and task["receipt_ref"]==S2_REF and task["receipt_path"]==S2_RECEIPT and task["network_scope"]=="github+npm+openfreemap-bounded" and task["s2_suspended"] is False,"S2_BOUNDARY")
+        exact_keys(task["pins"],(S2_ADAPTER,)+tuple(S2_PREFIX+n for n in S2_FILES))
+        for v in task["pins"].values():oid(v)
+    else:
+        need(task["id"]==TASK and task["authority"]=="D-159" and task["adapter"]=="diagnostic-v1" and task["receipt_ref"]==REF and task["receipt_path"]==RECEIPT and task["network_scope"]=="github-only" and task["s2_suspended"] is True,"TASK_BOUNDARY")
+    for k in ("source_sha","source_tree","runner_blob"):oid(task[k])
     return task
 
 def load_task(repo):
@@ -170,7 +183,7 @@ def load_task(repo):
     repo.fetch_ref("refs/heads/main",remote)
     task=validate_task(read_json(repo.file(remote,MANIFEST)))
     state=read_json(repo.file(remote,"CONTINUATION_STATE.json"),1024*1024)
-    need(state.get("workspace",{}).get("active_task")==TASK and state["workspace"].get("status")=="READY" and state["workspace"].get("s2_suspended") is True,"STATE_TASK_HOLD")
+    need(state.get("workspace",{}).get("active_task")==task["id"] and state["workspace"].get("status")=="READY" and state["workspace"].get("s2_suspended") is task["s2_suspended"],"STATE_TASK_HOLD")
     need(state["operation"]["state"] in ("NONE","RECONCILED"),"UNRESOLVED_OPERATION")
     repo.git("merge-base","--is-ancestor",task["source_sha"],remote)
     need(repo.tree(task["source_sha"])==task["source_tree"],"SOURCE_TREE")
@@ -178,6 +191,12 @@ def load_task(repo):
     working=(repo.root/SELF).read_bytes()
     need(blob(source)==task["runner_blob"] and working in (source,source.replace(b"\n",b"\r\n")) and repo.file(remote,SELF)==source,"RUNNER_IDENTITY_SYNC_REQUIRED")
     repo.no_workflows(task["source_sha"])
+    if task["id"]==S2_TASK:
+        need(state["workspace"].get("suspended_task",{}).get("outcome")=="OWNER_CONFIRMED_NOT_RUN","PRIOR_S2_OUTCOME_HOLD")
+        for p,h in task["pins"].items():
+            exact=repo.file(task["source_sha"],p)
+            need(blob(exact)==h and repo.file(remote,p)==exact,"S2_INPUT_IDENTITY")
+            if p==S2_ADAPTER:need((repo.root/p).read_bytes() in (exact,exact.replace(b"\n",b"\r\n")),"ADAPTER_IDENTITY")
     return task,remote
 
 def diagnostic(repo,task,remote):
@@ -192,6 +211,10 @@ def diagnostic(repo,task,remote):
                 "clean_main_at_start":True,"s2_executed":False,"private_data_collected":False}}
 
 def validate_receipt(r,task):
+    if task["id"]==S2_TASK:
+        import workspace_s2
+        workspace_s2.validate_receipt(r,task)
+        return
     exact_keys(r,("schema","task_id","authority","source_sha","source_tree","runner_blob","manifest_head","kind","result","checks"))
     need(r["schema"]==1 and r["task_id"]==TASK and r["authority"]=="D-159" and r["kind"]=="owner_local_diagnostic" and r["result"]=="REVIEW_REQUIRED","RECEIPT_IDENTITY")
     for k in ("source_sha","source_tree","runner_blob"):
@@ -209,9 +232,9 @@ def publish(repo,task,journal,body):
     receipt=journal/"receipt.json"
     validate_receipt(read_json(body),task)
     need(receipt.read_bytes()==body,"LOCAL_RECEIPT_CHANGED")
-    existing=repo.remote_ref(REF)
+    existing=repo.remote_ref(task["receipt_ref"])
     if existing:
-        repo.fetch_ref(REF,existing)
+        repo.fetch_ref(task["receipt_ref"],existing)
         need(repo.verify_receipt_commit(existing,task)==body,"EXISTING_RECEIPT_CONFLICT")
         return existing
     commit_file=journal/"commit.txt"
@@ -224,13 +247,13 @@ def publish(repo,task,journal,body):
     # Recheck current remote manifest; never publish after cancellation.
     active,remote=load_task(repo)
     need(active==task,"TASK_CHANGED")
-    existing=repo.remote_ref(REF)
+    existing=repo.remote_ref(task["receipt_ref"])
     if existing:
         need(existing==commit,"RECEIPT_BRANCH_CONFLICT")
     else:
-        repo.git("push","--porcelain","--no-follow-tags","origin",commit+":"+REF)
-    need(repo.remote_ref(REF)==commit,"PUSH_NOT_VERIFIED")
-    repo.fetch_ref(REF,commit)
+        repo.git("push","--porcelain","--no-follow-tags","origin",commit+":"+task["receipt_ref"])
+    need(repo.remote_ref(task["receipt_ref"])==commit,"PUSH_NOT_VERIFIED")
+    repo.fetch_ref(task["receipt_ref"],commit)
     need(repo.verify_receipt_commit(commit,task)==body,"REMOTE_RECEIPT_CONTENT")
     return commit
 
@@ -238,12 +261,12 @@ def run(repo):
     repo.guard()
     need(sys.platform=="win32" and struct.calcsize("P")==8 and sys.version_info>=(3,12),"WINDOWS_X64_PYTHON_312_REQUIRED")
     task,remote=load_task(repo)
-    current=repo.remote_ref(REF)
+    current=repo.remote_ref(task["receipt_ref"])
     root=safe_dir(repo.root/".runtime")
     workspace=safe_dir(root/"workspace")
-    journal=workspace/TASK
+    journal=workspace/task["id"]
     if current:
-        repo.fetch_ref(REF,current)
+        repo.fetch_ref(task["receipt_ref"],current)
         body=repo.verify_receipt_commit(current,task)
         if journal.exists():
             need(not journal.is_symlink() and not getattr(journal,"is_junction",lambda:False)(),"JOURNAL_LINK")
@@ -262,8 +285,11 @@ def run(repo):
         need(not f.is_symlink() and not getattr(f,"is_junction",lambda:False)(),"JOURNAL_FILE_LINK")
         need(not f.exists() or f.is_file(),"JOURNAL_FILE_TYPE")
     if new:
-        exclusive(journal/"started.json",raw_json({"task_id":TASK,"source_sha":task["source_sha"],"manifest_head":remote}))
-        body=raw_json(diagnostic(repo,task,remote))
+        exclusive(journal/"started.json",raw_json({"task_id":task["id"],"source_sha":task["source_sha"],"manifest_head":remote}))
+        if task["id"]==S2_TASK:
+            import workspace_s2
+            body=raw_json(workspace_s2.execute(repo,task,remote,journal))
+        else:body=raw_json(diagnostic(repo,task,remote))
         validate_receipt(read_json(body),task)
         exclusive(journal/"receipt.json",body)
     else:
@@ -271,7 +297,7 @@ def run(repo):
         body=(journal/"receipt.json").read_bytes()
         started=read_json((journal/"started.json").read_bytes())
         r=read_json(body)
-        need(started=={"task_id":TASK,"source_sha":task["source_sha"],"manifest_head":r["manifest_head"]},"JOURNAL_IDENTITY")
+        need(started=={"task_id":task["id"],"source_sha":task["source_sha"],"manifest_head":r["manifest_head"]},"JOURNAL_IDENTITY")
         validate_receipt(r,task)
     # A publication-only lock avoids two local processes racing; retain it on unknown outcome.
     lock=journal/"publishing.lock"
@@ -283,8 +309,8 @@ def run(repo):
     exclusive(journal/"published.txt",(commit+"\n").encode("ascii"))
     lock.unlink()
     print("WORKSPACE_RECEIPT_PUBLISHED",commit)
-    print("Receipt branch:",REF)
-    print("S2 remains suspended; engineering review required.")
+    print("Receipt branch:",task["receipt_ref"])
+    print("Engineering review required; do not repeat the task.")
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -296,7 +322,7 @@ def main():
         if a.action=="status":
             task,remote=load_task(repo)
             print("WORKSPACE_READY",task["id"],remote)
-            print("Receipt exists:",repo.remote_ref(REF) is not None)
+            print("Receipt exists:",repo.remote_ref(task["receipt_ref"]) is not None)
         else:
             run(repo)
         return 0

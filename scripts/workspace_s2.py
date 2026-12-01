@@ -1,0 +1,177 @@
+"""Fixed D-158 interactive adapter. No manifest-supplied command or raw receipt publication."""
+import hashlib,json,math,os,pathlib,re,shutil,subprocess,sys
+import workspace as w
+
+HEX64=re.compile(r"[0-9a-f]{64}\Z")
+HOST="https://tiles.openfreemap.org"
+RAW_NAME="S2_D158_RECEIPT.json"
+VIEWS={"gauteng","national","cape","durban"}
+KINDS={"list","keyboard","pointer","filter"}
+ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP"}
+def need(x,c):w.need(x,c)
+def sha(x):return hashlib.sha256(x).hexdigest()
+def dig(x):need(isinstance(x,str) and HEX64.fullmatch(x),"S2_HASH");return x
+def boolean(x):need(type(x) is bool,"S2_BOOLEAN");return x
+def integer(x,lo,hi):need(type(x) is int and lo<=x<=hi,"S2_INTEGER");return x
+def num(x,lo,hi):
+    need(type(x) in (int,float) and math.isfinite(x) and lo<=x<=hi,"S2_NUMBER")
+    return x
+def enum(x,allowed):
+    need(isinstance(x,str) and x in allowed,"S2_ENUM")
+    return x
+def error_list(x):
+    need(isinstance(x,list) and len(x)<=512,"S2_ERROR_CAP")
+    return [v if isinstance(v,str) and v in ERRORS else "UNRECOGNISED_ERROR" for v in x]
+def path_kind(url):
+    need(isinstance(url,str) and url.startswith(HOST+"/"),"S2_PROVIDER_HOST")
+    p=url[len(HOST):]
+    if p=="/styles/liberty":return "style"
+    if p=="/planet":return "tilejson"
+    m=re.fullmatch(r"/planet/\d{8}_\d{6}_pt/(\d{1,2})/(\d{1,8})/(\d{1,8})\.pbf",p)
+    if m:
+        z,x,y=map(int,m.groups());need(z<=14 and x<2**z and y<2**z,"S2_TILE_COORDS");return "vector"
+    m=re.fullmatch(r"/natural_earth/ne2sr/(\d{1,2})/(\d{1,8})/(\d{1,8})\.png",p)
+    if m:
+        z,x,y=map(int,m.groups());need(z<=6 and x<2**z and y<2**z,"S2_TILE_COORDS");return "raster"
+    if re.fullmatch(r"/sprites/ofm_f384/ofm(?:@2x)?\.(json|png)",p):return "sprite"
+    m=re.fullmatch(r"/fonts/Noto%20Sans%20(?:Regular|Bold|Italic)/(\d{1,5})-(\d{1,5})\.pbf",p)
+    if m:
+        a,b=map(int,m.groups());need(a%256==0 and b==a+255 and b<=65535,"S2_GLYPH_RANGE");return "glyph"
+    raise w.Hold("S2_PROVIDER_PATH")
+def req(x,provider):
+    need(isinstance(x,dict),"S2_REQUEST")
+    url=x.get("url")
+    if provider:kind=path_kind(url)
+    else:
+        kind=enum(url,{"https://registry.npmjs.org/-/npm/v1/security/advisories/bulk","https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz"})
+    out={"url":url,"kind":kind,"bytes":integer(x.get("bytes"),0,4194305 if provider else 16777217)}
+    for k in ("sha256",):
+        if k in x:out[k]=dig(x[k])
+    if "status" in x:out["status"]=integer(x["status"],100,599)
+    if "ms" in x:out["ms"]=num(x["ms"],0,120000)
+    if "decoded_bytes" in x:out["decoded_bytes"]=integer(x["decoded_bytes"],0,4194304)
+    if "mime" in x:
+        out["mime"]=x["mime"] if isinstance(x["mime"],str) and x["mime"] in {"application/json","application/vnd.mapbox-vector-tile","application/x-protobuf","application/octet-stream","image/png"} else "OTHER"
+    if "encoding" in x:out["encoding"]=x["encoding"] if x["encoding"] in ("identity","gzip") else "OTHER"
+    return out
+def ids(x,cap):
+    need(isinstance(x,list) and len(x)<=cap,"S2_IDS")
+    return [integer(v,0,cap-1) for v in x]
+def state(x):
+    need(isinstance(x,dict),"S2_STATE")
+    o={"view":enum(x["view"],VIEWS),"selected":None if x["selected"] is None else integer(x["selected"],0,149)}
+    for k in ("online","blocked","ready","filter"):o[k]=boolean(x[k])
+    for k in ("listed","expected","rendered","selection","pressed"):o[k]=ids(x[k],150)
+    o["routes"]=ids(x["routes"],100)
+    return o
+def browser(x):
+    if x is None:return None
+    need(isinstance(x,dict),"S2_BROWSER")
+    o={}
+    c=x.get("cap",{});o["webgl2"]=boolean(c.get("webgl2"))
+    # Publish no raw renderer string or full user agent.
+    renderer=c.get("renderer","")
+    need(isinstance(renderer,str) and len(renderer)<=180,"S2_RENDERER")
+    o["renderer_class"]="software" if re.search(r"swiftshader|basic render|llvmpipe|software",renderer,re.I) else "unavailable" if renderer=="unavailable" else "other"
+    ua=x.get("browser","");need(isinstance(ua,str) and len(ua)<=250,"S2_BROWSER_VERSION")
+    v=re.search(r"\bChrome/([0-9]{1,4}(?:\.[0-9]{1,6}){1,3})\b",ua);o["chrome_version"]=v[1] if v else None
+    vp=x["viewport"];o["viewport"]={"width":integer(vp["width"],1,16384),"height":integer(vp["height"],1,16384),"pixelRatio":num(vp["pixelRatio"],0.1,16)}
+    for k in ("keyboard","pointer","blockedParity","reconnectParity","reconnected","focused","attributionVisible","blockedInteraction","staleShown"):o[k]=boolean(x[k])
+    o["visible"]=enum(x["visible"],{"visible","hidden"})
+    o["errors"]=error_list(x["errors"])
+    need(isinstance(x["times"],list) and len(x["times"])<=100,"S2_TIMES")
+    o["times"]=[num(v,0,600000) for v in x["times"]];o["measured"]=integer(x["measured"],0,100)
+    need(o["measured"]==len(o["times"]),"S2_TIMES_COUNT")
+    o["p95_ms"]=None if o["measured"]!=100 else sorted(o["times"])[94]
+    need(o["p95_ms"]==x["p95_ms"],"S2_P95")
+    vs=x["visits"];need(isinstance(vs,list) and len(vs)<=12,"S2_VISITS")
+    o["visits"]=[{"view":enum(v["view"],VIEWS),"tag":enum(v["tag"],{"initial","view","reconnect"}),"ms":num(v["ms"],0,600000),"parity":None if v["parity"] is None else boolean(v["parity"]),"ownerConfirmed":boolean(v["ownerConfirmed"]),"attributionVisible":boolean(v["attributionVisible"])} for v in vs]
+    aa=x["actions"];need(isinstance(aa,list) and len(aa)<=500,"S2_ACTIONS")
+    o["actions"]=[{"kind":enum(v["kind"],KINDS),"view":enum(v["view"],VIEWS),"online":boolean(v["online"]),"parity":None if v["parity"] is None else boolean(v["parity"])} for v in aa]
+    o["final"]=state(x["final"]);return o
+def sanitise(raw):
+    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-20261201","S2_RAW_ID")
+    o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"])}
+    for k,cap in (("provider",128),("acquisition",2)):
+        v=raw[k];need(isinstance(v,list) and len(v)<=cap,"S2_REQUEST_CAP");o[k]=[req(r,k=="provider") for r in v]
+    o["provider_forwarded_bytes"]=integer(raw["provider_forwarded_bytes"],0,33554432)
+    o["browser"]=browser(raw["browser"])
+    for k in ("blocked","reconnected","session_held","browser_evidence_complete","tilejson_attribution_verified"):
+        if k in raw:o[k]=boolean(raw[k])
+    for k,hi in (("offline_tests",1000),("advisory_identities",27),("deny_proxy_probe",403),("blocked_requests",100000)):
+        if k in raw:o[k]=integer(raw[k],0,hi)
+    if "session_seconds" in raw:o["session_seconds"]=num(raw["session_seconds"],0,630)
+    if "tile_version" in raw:
+        v=raw["tile_version"];need(isinstance(v,str) and re.fullmatch(r"\d{8}_\d{6}_pt",v),"S2_TILE_VERSION");o["tile_version"]=v
+    for key,allowed in (("asset_hashes",{"LICENSE.txt","maplibre-gl.mjs","maplibre-gl-worker.mjs","maplibre-gl-shared.mjs","maplibre-gl.css"}),("local_hashes",{"/index.html","/proof.css","/proof.mjs","/maplibre-gl.mjs","/maplibre-gl-worker.mjs","/maplibre-gl-shared.mjs","/maplibre-gl.css"})):
+        if key in raw:
+            need(isinstance(raw[key],dict) and set(raw[key])==allowed,"S2_LOCAL_HASH_KEYS")
+            o[key]={k:dig(v) for k,v in raw[key].items()}
+    if raw.get("unknown_resource") is not None:
+        u=raw["unknown_resource"];o["unknown_resource"]={"sha256":dig(u["sha256"]),"characters":integer(u["characters"],0,65536)}
+    p=raw.get("proxy");o["proxy"]=None
+    if p is not None:
+        need(isinstance(p["denied"],list) and len(p["denied"])<=256,"S2_PROXY_CAP")
+        o["proxy"]={"denied_count":len(p["denied"]),"synthetic_probe_count":sum(v.get("synthetic_probe") is True for v in p["denied"]),"forwarded":integer(p["forwarded"],0,0),"cap_hit":boolean(p["cap_hit"])}
+    return o
+def validate_projected(o):
+    # Reconstruct the exact allowed projection, including public request fields, from its own schema.
+    need(isinstance(o,dict),"S2_PROJECTED")
+    raw={**o,"operation_id":"LAP-P011-S2-D158-20261201"}
+    b=o.get("browser")
+    if b is not None:
+        need(b.get("renderer_class") in ("software","unavailable","other"),"S2_RENDERER_CLASS")
+        if b["chrome_version"] is not None:need(isinstance(b["chrome_version"],str) and re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,6}){1,3}",b["chrome_version"]),"S2_CHROME_VERSION")
+        raw["browser"]={**b,"cap":{"webgl2":b["webgl2"],"renderer":{"software":"software","unavailable":"unavailable","other":"other"}[b["renderer_class"]]},"browser":"Chrome/"+b["chrome_version"] if b["chrome_version"] else ""}
+    p=o.get("proxy")
+    if p is not None:
+        n=integer(p["denied_count"],0,256);k=integer(p["synthetic_probe_count"],0,n)
+        raw["proxy"]={"denied":[{"synthetic_probe":i<k} for i in range(n)],"forwarded":p["forwarded"],"cap_hit":p["cap_hit"]}
+    need(sanitise(raw)==o,"S2_PROJECTION_MISMATCH")
+def validate_receipt(r,task):
+    w.exact_keys(r,("schema","task_id","authority","source_sha","source_tree","runner_blob","manifest_head","kind","result","checks","proof"))
+    need(r["schema"]==1 and r["task_id"]==w.S2_TASK and r["authority"]=="D-158/D-159" and r["kind"]=="owner_local_s2" and r["result"] in ("HELD","REVIEW_REQUIRED"),"S2_RECEIPT_ID")
+    for k in ("source_sha","source_tree","runner_blob"):need(r[k]==task[k],"S2_RECEIPT_SOURCE")
+    w.oid(r["manifest_head"])
+    c=r["checks"];w.exact_keys(c,("offline_gate","child_exit","raw_sha256","error"))
+    boolean(c["offline_gate"])
+    if c["child_exit"] is not None:integer(c["child_exit"],-2147483648,4294967295)
+    if c["raw_sha256"] is not None:dig(c["raw_sha256"])
+    if c["error"] is not None:enum(c["error"],ERRORS)
+    if r["proof"] is not None:validate_projected(r["proof"])
+    if r["result"]=="REVIEW_REQUIRED":need(c["offline_gate"] and c["child_exit"]==0 and c["error"] is None and c["raw_sha256"] is not None and r["proof"] is not None and r["proof"]["status"]=="REVIEW_REQUIRED","S2_REVIEW_GATE")
+def export(repo,task,journal):
+    proof=journal/"proof";proof.mkdir()
+    for n in w.S2_FILES:
+        path=w.S2_PREFIX+n;b=repo.file(task["source_sha"],path)
+        need(w.blob(b)==task["pins"][path],"S2_EXPORT_IDENTITY");w.exclusive(proof/n,b)
+    return proof
+def execute(repo,task,remote,journal):
+    r={"schema":1,"task_id":w.S2_TASK,"authority":"D-158/D-159","source_sha":task["source_sha"],"source_tree":task["source_tree"],"runner_blob":task["runner_blob"],"manifest_head":remote,"kind":"owner_local_s2","result":"HELD","checks":{"offline_gate":False,"child_exit":None,"raw_sha256":None,"error":None},"proof":None}
+    c=r["checks"]
+    try:
+        # Guard historical direct handoff folder; never consume a possibly existing attempt.
+        if (pathlib.Path(os.environ.get("TEMP",str(journal)))/"LaPioche-S2-D158").exists():
+            c["error"]="PRIOR_FOLDER_PRESENT";return r
+        proof=export(repo,task,journal)
+        node=shutil.which("node")
+        if not node:c["error"]="NODE_MISSING";return r
+        env={k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON","NODE_OPTIONS","NODE_PATH"))}
+        def call(args,timeout):return subprocess.run(args,cwd=proof,env=env,timeout=timeout,check=False).returncode
+        if call([node,"--check","proof.mjs"],30):c["error"]="NODE_SYNTAX";return r
+        if call([sys.executable,"-E","-s","-B","run_s2.py","--selftest"],30):c["error"]="OFFLINE_TESTS";return r
+        c["offline_gate"]=True
+        # No automatic START or clicks. Owner approves provider terms in the child.
+        active,latest=w.load_task(repo);need(active==task and latest==remote,"S2_TASK_CHANGED")
+        print("S2: read https://openfreemap.org/tos/ and https://openfreemap.org/privacy/ before START.",flush=True)
+        c["child_exit"]=call([sys.executable,"-E","-s","-B","run_s2.py"],900)
+        raw=proof/RAW_NAME
+        if not raw.is_file() or raw.is_symlink():c["error"]="RAW_RECEIPT_MISSING";return r
+        need(raw.stat().st_size<=512*1024,"S2_RAW_CAP")
+        data=raw.read_bytes();c["raw_sha256"]=sha(data)
+        try:r["proof"]=sanitise(w.read_json(data,512*1024))
+        except (w.Hold,ValueError,KeyError,TypeError,OverflowError):c["error"]="RAW_RECEIPT_INVALID";return r
+        if c["child_exit"]==0 and r["proof"]["status"]=="REVIEW_REQUIRED":r["result"]="REVIEW_REQUIRED"
+    except subprocess.TimeoutExpired:c["error"]="CHILD_TIMEOUT"
+    except (w.Hold,OSError,ValueError,KeyError,TypeError):c["error"]="ADAPTER_EXCEPTION"
+    return r
