@@ -27,6 +27,7 @@ S2_RECEIPT = "workspace/receipts/" + S2_TASK + ".json"
 S2_FILES = ("index.html","network_guard.py","pins.json","proof.css","proof.mjs","run_s2.py","tar_guard.py")
 S2_PREFIX = "proofs/m0/map-s2/"
 S2_ADAPTER = "scripts/workspace_s2.py"
+S2_PRIVILEGE = "scripts/workspace_privilege.py"
 
 class Hold(RuntimeError):
     pass
@@ -170,7 +171,7 @@ def validate_task(task):
     need(task["schema"]==1 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
     if s2:
         need(task["authority"]=="D-158/D-159" and task["adapter"]=="s2-interactive-v1" and task["receipt_ref"]==S2_REF and task["receipt_path"]==S2_RECEIPT and task["network_scope"]=="github+npm+openfreemap-bounded" and task["s2_suspended"] is False,"S2_BOUNDARY")
-        exact_keys(task["pins"],(S2_ADAPTER,)+tuple(S2_PREFIX+n for n in S2_FILES))
+        exact_keys(task["pins"],(S2_ADAPTER,S2_PRIVILEGE)+tuple(S2_PREFIX+n for n in S2_FILES))
         for v in task["pins"].values():oid(v)
     else:
         need(task["id"]==TASK and task["authority"]=="D-159" and task["adapter"]=="diagnostic-v1" and task["receipt_ref"]==REF and task["receipt_path"]==RECEIPT and task["network_scope"]=="github-only" and task["s2_suspended"] is True,"TASK_BOUNDARY")
@@ -196,7 +197,7 @@ def load_task(repo):
         for p,h in task["pins"].items():
             exact=repo.file(task["source_sha"],p)
             need(blob(exact)==h and repo.file(remote,p)==exact,"S2_INPUT_IDENTITY")
-            if p==S2_ADAPTER:need((repo.root/p).read_bytes() in (exact,exact.replace(b"\n",b"\r\n")),"ADAPTER_IDENTITY")
+            if p in (S2_ADAPTER,S2_PRIVILEGE):need((repo.root/p).read_bytes() in (exact,exact.replace(b"\n",b"\r\n")),"ADAPTER_IDENTITY")
     return task,remote
 
 def diagnostic(repo,task,remote):
@@ -261,9 +262,6 @@ def run(repo):
     repo.guard()
     need(sys.platform=="win32" and struct.calcsize("P")==8 and sys.version_info>=(3,12),"WINDOWS_X64_PYTHON_312_REQUIRED")
     task,remote=load_task(repo)
-    if task["id"]==S2_TASK:
-        import ctypes
-        need(not ctypes.windll.shell32.IsUserAnAdmin(),"NONADMIN_REQUIRED")
     current=repo.remote_ref(task["receipt_ref"])
     root=safe_dir(repo.root/".runtime")
     workspace=safe_dir(root/"workspace")

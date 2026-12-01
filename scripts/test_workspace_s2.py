@@ -5,7 +5,7 @@ import workspace as w
 import workspace_s2 as s
 
 def task():
-    return {"schema":1,"id":w.S2_TASK,"status":"READY","authority":"D-158/D-159","adapter":"s2-interactive-v1","source_sha":"a"*40,"source_tree":"b"*40,"runner_blob":"c"*40,"receipt_ref":w.S2_REF,"receipt_path":w.S2_RECEIPT,"publish":True,"network_scope":"github+npm+openfreemap-bounded","s2_suspended":False,"pins":{p:"d"*40 for p in (w.S2_ADAPTER,)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)}}
+    return {"schema":1,"id":w.S2_TASK,"status":"READY","authority":"D-158/D-159","adapter":"s2-interactive-v1","source_sha":"a"*40,"source_tree":"b"*40,"runner_blob":"c"*40,"receipt_ref":w.S2_REF,"receipt_path":w.S2_RECEIPT,"publish":True,"network_scope":"github+npm+openfreemap-bounded","s2_suspended":False,"pins":{p:"d"*40 for p in (w.S2_ADAPTER,w.S2_PRIVILEGE)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)}}
 def raw():
     return {"operation_id":"LAP-P011-S2-D158-20261201","status":"HELD","errors":["OWNER_STOP","C:/Users/private"],"cleanup":True,"provider":[],"acquisition":[],"provider_forwarded_bytes":0,"browser":None,"proxy":None,"private_path":"C:/Users/private"}
 def browser():
@@ -66,7 +66,7 @@ class Tests(unittest.TestCase):
                     (pathlib.Path(cwd)/s.RAW_NAME).write_text(json.dumps(raw()),encoding="utf-8")
                     return type("Result",(),{"returncode":1})()
                 return type("Result",(),{"returncode":0})()
-            with patch.dict("os.environ",{"TEMP":d}),patch.object(s.shutil,"which",return_value="node"),patch.object(s.subprocess,"run",side_effect=child),patch.object(w,"load_task",return_value=(t,remote)):
+            with patch.dict("os.environ",{"TEMP":d}),patch.object(s.shutil,"which",return_value="node"),patch.object(s.subprocess,"run",side_effect=child),patch.object(w,"load_task",return_value=(t,remote)),patch.object(s.privilege,"run_s2",side_effect=lambda proof,timeout:child(["fixed","run_s2.py"],proof,{},timeout,False).returncode):
                 receipt=s.execute(r,t,remote,journal)
             self.assertEqual(len(calls),3)
             self.assertEqual(receipt["result"],"HELD")
