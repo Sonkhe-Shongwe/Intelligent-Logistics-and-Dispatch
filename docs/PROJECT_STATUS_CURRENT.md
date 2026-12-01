@@ -68,6 +68,8 @@ D-156 approved [proportionate assurance](DECISIONS.md#d-156--proportionate-licen
 
 D-157 S1 approved; isolated exact source 08d364a194fec250a0c9dd7882b091fcc0fc5d4f and activation prepared. No runtime evidence or credit yet; P0.11 NOT_RUN, P0 55%. See live continuation state for operation reconciliation.
 
+D-157 first attempt terminal failure: [receipt](engineering/m0/P0_D157_S1_MAP_RUNTIME_RECEIPT.json), fresh advisory/archives/owned browser PASS, initial map verification DRIVER_HTTP_500; no parity or complete network evidence. Consumed/disarmed, material correction required. P0 55% unchanged.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
