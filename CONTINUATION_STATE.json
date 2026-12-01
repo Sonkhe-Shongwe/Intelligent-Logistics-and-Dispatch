@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D160-RESTRICTED-TOKEN-C2-RECONCILED",
-    "parent_sha": "6deece2161558f075cf1e09d8f1e1ff4043d8da7",
+    "id": "LAP-PROPORTIONATE-SECURITY-DIRECTION",
+    "parent_sha": "f45e4038838d1cffe8e33e17e29d3be33968a555",
     "date": "2026-12-01",
-    "scope": "C2 terminal failure independently reconciled; pivot to read-only target capability diagnosis rather than repeated speculative launch",
+    "scope": "Record owner direction and route next work away from speculative native privilege diagnostics",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
     "scope": "D-158 S2 owner-local proof via D-159 verified workspace; offline adapter gate pending, no live provider traffic yet.",
-    "next_action": "Prepare fixed read-only owner-local token capability diagnostic under D-159/D-160: classify caller elevation type/integrity and current desktop/linked-token selection reason, numeric API errors and same-user/session booleans only, no SIDs/PIDs/paths, no privilege or ACL changes, no child execution or provider calls. Use fresh task identity and bounded verified receipt lane. Only then choose material S2 approach; meanwhile no S2 replay. Administrator PowerShell mandatory.",
+    "next_action": "Stop speculative custom token-launch experiments. Design a simpler S2 owner-operated existing everyday browser session, with an exact bounded foreground local fixture and normal browser protections, avoiding programmatic browser elevation and custom token creation. Reuse verified workspace receipt lane. Review compatibility with D-158/D-160; if the architecture requires a change to an explicit boundary, identify the narrow decision rather than silently weakening it. No S2 replay or provider request until reviewed. Administrator PowerShell remains mandatory for owner commands.",
     "read": [
       "docs/continuation/D160_RESTRICTED_TOKEN_C2_RECEIPT.json",
       "docs/continuation/D160_RESTRICTED_TOKEN_OFFLINE_RECEIPT.json",
@@ -285,7 +285,8 @@
       "D-160 restricted-token offline feasibility run46654784014/job142668187597 first attempt failure,265 pins and AST PASS. Elevated hosted parent integrity12288; derived non-elevated medium token, admin deny-only and minimal privileges verified; actual suspended child token and job membership verified, child exit3221225794 (0xC0000142), cleanup true. Report label CHILD_ADMIN_ASSERT misleading: NTSTATUS DLL initialization failure, not evidence assertion executed. Exact DLL/desktop/environment cause unknown. Disarmed 66773e5592cb42df530378d74cbb5f5b5a31bf5a. S2 remains held; no owner command, no provider requests or points.",
       "D-160 C2 material initialization correction: Microsoft CreateProcessAsUserW docs distinguish process creation and initialization; interactive desktop and environment permissions/selection matter. Explicit existing winsta0/default, CreateEnvironmentBlock restricted token, Unicode environment and new console, no DACL edits, same token and job gates; actual DLL cause unproven. Accurate terminal error labels and assertion/job-empty evidence. Source ecebd0af7c5a07f62232997aa75c9e3e85a6e710 266 pins; activation 00340e156018ae81cdc3b4e5ec6c6c999e638c5f prepared, no S2.",
       "C2 activation 00340e156018ae81cdc3b4e5ec6c6c999e638c5f issued; matching run46658010583/job142679608376 first attempt in progress. Standard runner passed; source/runtime pending.",
-      "D-160 restricted-token C2 run46658010583/job142679608376 attempt1 failure:266 pins, AST, token and suspended child checks, explicit desktop and Unicode environment creation PASS. Child still 0xC0000142, no assertion execution; process cleanup true, postassertion job-empty check not reached. Exact underlying cause unknown; environment/desktop selection correction insufficient. Consumed/disarmed 2769ea3d50b51ba97d8c079434a7afbc7b4e9a12. Avoid further speculative CI replay. S2 held; no owner S2 or provider traffic, no P0 points."
+      "D-160 restricted-token C2 run46658010583/job142679608376 attempt1 failure:266 pins, AST, token and suspended child checks, explicit desktop and Unicode environment creation PASS. Child still 0xC0000142, no assertion execution; process cleanup true, postassertion job-empty check not reached. Exact underlying cause unknown; environment/desktop selection correction insufficient. Consumed/disarmed 2769ea3d50b51ba97d8c079434a7afbc7b4e9a12. Avoid further speculative CI replay. S2 held; no owner S2 or provider traffic, no P0 points.",
+      "Owner directed reduction of disproportionate security engineering friction. Pivot away from bespoke Windows token experiments to ordinary existing browser architecture with standard platform protections and meaningful proof controls. Explicit D-158/D-160 boundaries remain unless narrowly revised. No new test or acceptance credit."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-01",
@@ -432,6 +433,7 @@
       "code": "STANDARD_TOKEN_UNAVAILABLE",
       "provider_execution": "NOT_STARTED",
       "local_task_consumed": true
-    }
+    },
+    "security_direction": "PROPORTIONATE_DEVELOPMENT_SECURITY"
   }
 }

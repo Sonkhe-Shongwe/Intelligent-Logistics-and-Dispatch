@@ -45,3 +45,8 @@ D-159: [Workspace V2](docs/continuation/WORKSPACE_V2.md) uses exact live manifes
 ## D-160 standing owner execution requirement
 
 D-160: All owner-facing local commands must be compatible with Administrator PowerShell; owner states normal PowerShell cannot be used. Do not request non-admin PowerShell. This is a shell/interface requirement, not authority to run untrusted code or a browser elevated. Where lower privilege is required, the reviewed workspace must launch the fixed child using an existing same-user, same-session, non-elevated medium-integrity token, verify actual token before resume and fail closed if unavailable. No UAC changes, new accounts/credentials, installation, persistent scheduled tasks, arbitrary commands, or elevated fallback. Strict R0 and D-158/D-159 boundaries retained.
+
+## Proportionate development security
+
+Owner directs proportionate development-stage security and less engineering friction. Prefer existing standard platform protections and a simpler architecture over bespoke security mechanisms that are not acceptance requirements. Retain strict R0, legitimate dependency/provider use, browser sandbox, credential/private-data protection, preservation of work and actual acceptance evidence. This general direction is not a blanket waiver of explicit prior security or execution boundaries.
+For S2, prefer an owner-operated existing ordinary browser and bounded local fixture rather than further bespoke Windows token experiments. Administrator PowerShell remains the required owner shell; do not infer permission to launch an elevated browser or remove an explicit boundary. Preserve the prior failed receipts and do not replay.
