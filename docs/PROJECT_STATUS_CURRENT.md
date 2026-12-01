@@ -172,3 +172,6 @@ D-153 [verified actual receipt](engineering/m0/P0_D153_PROVENANCE_NESTED_SOURCE_
 
 
 P0.11 [D-154 nested source diagnosis and proposal](engineering/m0/P0_11_D154_NESTED_SOURCE_PROVENANCE_PROPOSAL.md): exact rejected unitbezier transformed label recovered by SHA256, four known label correction and bounded diagnostics proposed. No new archive/CI/clearance; D-153 metadata/advisory retained, 28/28 static collection, P0 55%.
+
+
+D-154 [verified provenance collection](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json): both conditional inspections succeeded; 234 pins, 173 named checks, 4 stage records/34 chunks verified, no diagnostic holds. Prior28 static/30 advisory preserved; all observed nested transformed hashes matched, no clearance/runtime/points. P0.11 NOT_RUN, P0 55%; consumed/disarmed.
