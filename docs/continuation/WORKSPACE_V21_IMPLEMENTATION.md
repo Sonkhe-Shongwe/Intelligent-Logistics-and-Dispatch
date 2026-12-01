@@ -205,3 +205,21 @@ New actual loopback synthetic transition/receipt fixtures exercise local clock, 
 ## D-163 targeted recovery offline verified
 
 [Receipt](WORKSPACE_V21_TARGETED_RECOVERY_OFFLINE_RECEIPT.json), [run](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46722385288), job142911010465 attempt1 SUCCESS. 289 source pins, 36 unittest groups, 101 proof checks (27 recovery loopback cases), recovery projection, guide and actual renderer match. Disarmed b9a26de16fd0d91c2b8da0cb5051190c17ebaaf9, exact source tree restored. Synthetic/offline only; actual timer, physical download, blocked/reconnect and final receipt remain unverified. Task08 consumed/suspended. Fresh bounded task09 requires explicit authority before READY. Preserve D-162 and D-163 limits, no cache or new provider traffic. Combined acceptance requires independent review of both receipts and source compatibility. P0 55%, R0.
+
+## Task09 D163 targeted recovery READY
+
+Owner explicitly authorises one bounded R0 targeted physical recovery session using verified D-163 source. Exact source `a9a9bcaf13bb84dae1be92df91ecb51c29b86acd`, tree `766b8d5b922cfed8fa10fd1e519814cc14e65007`, runner `4fa5ab7d00bc39f0e009f1d226d15ba54817b56e`; seven proof/adapter pins in [manifest](../../workspace/ACTIVE_TASK.json). Offline run46722385288/job142911010465 terminal PASS (289 pins, 36 groups, 101 proof checks), disarm verified. Prior task08 consumed HELD, qualifying evidence preserved; new receipt ref absent at preparation. No executable changes or new CI. Expires 2026-12-03T19:09:46Z.
+
+Use existing clean repository in Administrator PowerShell, separately:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful prompt return:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Expect S2_OFFLINE_PASS 101. Review [terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org/privacy/) personally; manually type START only if consenting. Open printed localhost in existing ordinary browser. Keep tab visible for automated 100 local actions, then click Start online, Confirm visible geography for initial Gauteng, Block provider, select one different local asset or toggle filter, Reconnect once, Confirm visible geography for restored Gauteng, Finish and save evidence. Follow guide without intermediate screenshots/chat or regional tour. On hold Stop and save, no replay. Original 600s/128 requests/32MiB aggregate/4MiB resource/20s provider limits and D-162 archive 120s, child ceiling 900s unchanged. Last 45s reserved for save; incomplete auto-save at 30s is local-only. No cache, installation, billing or automated provider traffic. Physical recovery and final receipt unverified; combined evidence/source compatibility review required. Report terminal WORKSPACE_RECEIPT_PUBLISHED or short WORKSPACE_STOP code. P0 55%, R0.

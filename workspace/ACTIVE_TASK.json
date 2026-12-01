@@ -1,28 +1,28 @@
 {
   "schema": 2,
-  "id": "D158-S2-WORKSPACE-08",
-  "status": "RECONCILED",
+  "id": "D158-S2-WORKSPACE-09",
+  "status": "READY",
   "authority": "D-158/D-159",
   "adapter": "s2-split-browser-v4",
-  "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
-  "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
+  "source_sha": "a9a9bcaf13bb84dae1be92df91ecb51c29b86acd",
+  "source_tree": "766b8d5b922cfed8fa10fd1e519814cc14e65007",
   "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
-  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-08",
-  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-08.json",
+  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-09",
+  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-09.json",
   "publish": true,
   "network_scope": "github+npm+openfreemap-bounded",
-  "s2_suspended": true,
+  "s2_suspended": false,
   "pins": {
-    "scripts/workspace_s2.py": "830f9aa9dcc2d6825336458736cd077946569bc5",
-    "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
+    "scripts/workspace_s2.py": "9671b689716d84168e3b6d43c09a7d4587a852eb",
+    "proofs/m0/map-s2/index.html": "377172d42343aae12c91437489b6157c5045133d",
     "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
     "proofs/m0/map-s2/proof.css": "12c13c360337a1ce4be692d9b7245743f0e5d8c4",
-    "proofs/m0/map-s2/proof.mjs": "7503b0e2a41029b9c52b5005f4e4663792351ff2",
-    "proofs/m0/map-s2/run_s2.py": "690a615421e12576765ff28f45f96cd51b6e56fc",
+    "proofs/m0/map-s2/proof.mjs": "98264efc3f9a6b72888cb40772bb3da6b19ab201",
+    "proofs/m0/map-s2/run_s2.py": "52fcf7646a682a2f8b8fb66c8a689f58e51e21bc",
     "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841"
   },
-  "issued_at": "2026-12-01T18:37:41Z",
-  "expires_at": "2026-12-03T18:37:41Z",
+  "issued_at": "2026-12-01T19:09:46Z",
+  "expires_at": "2026-12-03T19:09:46Z",
   "limits": {
     "execution": "foreground",
     "provider_requests": 128,
@@ -34,7 +34,7 @@
     "manual_start": true
   },
   "predecessor": {
-    "id": "D158-S2-WORKSPACE-07",
-    "commit": "ed4e4040689719ddcad4803be4a822e9024ee120"
+    "id": "D158-S2-WORKSPACE-08",
+    "commit": "e4358602a4708f620565696cb34c32925b2ac79b"
   }
 }
