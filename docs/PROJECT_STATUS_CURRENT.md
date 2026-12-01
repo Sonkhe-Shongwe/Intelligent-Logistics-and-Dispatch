@@ -32,7 +32,7 @@ Each check earns five points only when the stated result is evidenced at the sta
 | P0.08 | Comparable target provider measurements and decision-ready one-engine comparison, limitations and fallback | PASS | [Comparative evidence](engineering/m0/P0_B_PROVIDER_COMPARISON.md): same fixture, hosted Windows x64 image and managed framework; limits and conditional recommendation; not provider selection or physical load proof | 5 |
 | P0.09 | Actual simple local login/logout, role/workspace denial, CSRF/throttle/session checks | PASS | [Actual SQLite Identity HTTPS receipt](engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json), D-118 run 46254843016 attempt 1, I01–09 9/9, exact native SQLite 3.54.1, cleanup/disarm verified; historical PostgreSQL evidence retained without duplicate credit | 5 |
 | P0.10 | Verified-free hosted road routing candidate: regional profile/restriction cases, directional matrix/route parity and national coverage/limit disposition | NOT_RUN | G17-05; hosted terms/quota/HGV/reuse rights unverified; [D-155](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md); old local graph [held](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md), 60 synthetic checks retained | 0 |
-| P0.11 | Actual licensed online map rendering, linked list/filter/selection, unavailable/stale state, attribution, strict resource allowlist and target WebGL | PARTIAL | G17-06, G18-04; [D-157 C4 S1](engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.json) bounded synthetic PASS; [S2 task02 actual receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e/workspace/receipts/D158-S2-WORKSPACE-02.json): target WebGL2, package and style GET observed; HELD STYLE_PIN_MISMATCH before tiles, zero interactions; [S2 task04 actual receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/340b2074cdeb49965869e2d0e7d328f260d18b92/workspace/receipts/D158-S2-WORKSPACE-04.json): physical online map rendering, approved style/TileJSON, initial Gauteng parity, four views observed and 33 HTTP200 PASS; incomplete confirmations, 0/100 interactions, no blocked/reconnect evidence; [S2 task05 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/9fab6c7b87aebb69c83f91c8826be0bdf20afd1c): 29 HTTP200, guided UI/100 counter observed by screenshot, timeout at 600.11s, browser evidence absent; full gate not accepted; PMTiles/local tiles deferred | 0 |
+| P0.11 | Actual licensed online map rendering, linked list/filter/selection, unavailable/stale state, attribution, strict resource allowlist and target WebGL | PARTIAL | G17-06, G18-04; [D-157 C4 S1](engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.json) bounded synthetic PASS; [S2 task02 actual receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e/workspace/receipts/D158-S2-WORKSPACE-02.json): target WebGL2, package and style GET observed; HELD STYLE_PIN_MISMATCH before tiles, zero interactions; [S2 task04 actual receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/340b2074cdeb49965869e2d0e7d328f260d18b92/workspace/receipts/D158-S2-WORKSPACE-04.json): physical online map rendering, approved style/TileJSON, initial Gauteng parity, four views observed and 33 HTTP200 PASS; incomplete confirmations, 0/100 interactions, no blocked/reconnect evidence; [S2 task05 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/9fab6c7b87aebb69c83f91c8826be0bdf20afd1c): 29 HTTP200, guided UI/100 counter observed by screenshot, timeout at 600.11s, browser evidence absent; [D-161 split offline regression](continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json) PASS, physical split pending; full gate not accepted; PMTiles/local tiles deferred | 0 |
 | P0.12 | Native OR-Tools candidate tiny oracle and small 25/12 baseline comparison; independent validator zero hard violations | NOT_RUN | G17-07; [B0 metadata review and native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md); B1/B2 not issued; same demand/service and explicit unserved | 0 |
 | P0.13 | Disposable simulation scheduler/checkpoint proof, ordering/idempotency/reconnect and deterministic restart | PASS | [Combined S01–10 acceptance review](engineering/m0/P0_13_SIMULATION_ACCEPTANCE_REVIEW.md); D-122 S01–08, D-124 full pace, D-141 S09 7/7, D-142 sustained 1x/10x/60x 3/3; [60x receipt](engineering/m0/P0_D142_S10_LOAD60_RECEIPT.json), historical failure and D-127 timing qualification preserved; bounded disposable proof only | 5 |
 | P0.14 | Physical Windows representative joint app/browser/solver and selected route adapter workload resource/latency, headroom and paging; provider delay separate and honest scale limits | NOT_RUN | G17-09; actual physical unchanged; inventory/hosted proofs alone insufficient | 0 |
@@ -58,7 +58,27 @@ These are projections of the same acceptance rows, not additional credits or sou
 
 Historical M0 work-package inventory: 4/9 historically completed at bounded engineering package scope (M0.1–M0.4 owner accepted); current candidate M0.4 restored by D-118, so 4/9 currently complete at bounded engineering scope (44.4%), M0.5 preparation active, M0.6 partial; owner accepted restored package D-119. Work-package count is not acceptance (55%). No implementation source percentage is meaningful yet; helper/probe code is not production app. Full G17/G18 gate PASS count remains zero. 
 
-## Current work (D-155)
+## Current work (D-155 to D-161)
+
+P0 11/20 (55%), delta 0; P0-A/B accepted, C active, D partial, E open. Research 19/19, historical packages 4/9; P1–P6 unauthorised. No production implementation.
+
+P0.11: S1 synthetic PASS; task04 physical geography and initial parity observed but incomplete; task05 timed out after 29 HTTP200 and screenshot counter 100/100, no final browser receipt. Both consumed. V2.1 physical diagnostic and automatic receipt publication PASS. [Approved D-161 split method](continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md), [offline verification](continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json): 284 pins, 33 unittest groups, 55 checks, guide and renderer match. Physical split benchmark and final acceptance outstanding. Manifest reconciled/suspended. No current local command; fresh session requires separate direction. R0.
+
+P0.10 routing, P0.12 native solver, P0.14 joint load, P0.16 imagery, P0.17 rights, P0.18 delivery, P0.19 core recovery and P0.20 final packet remain outstanding. D-155 offline geography deferred.
+
+## Required reporting at every substantive checkpoint
+
+1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
+2. Source/work-package progress separately with denominator and scope; if no source work, say so. Research separate.
+3. Work performed vs planned, exact tests (passed/failed/skipped/not run), limitations and blockers; preserve failures and avoid adding totals across revisions.
+4. GitHub verified commit/ref, actual local vs remote state if observed, operation status and cost. No unverified owner machine or hosted claims.
+5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
+
+## Historical checkpoint log (preserved, not current routing)
+
+### Earlier current-work narrative (historical)
+
+#### Earlier D-155 work narrative
 
 P0-A/B accepted; P0-C active. D-154 completed 173 regressions, two archive inspections, 129 source maps, 2442 source references, 34 verified chunks. Prior28 static/30 advisory identities retained; no replay or clearance. P0.13 simulation and P0.15 visual bounded PASS, Precision preferred. Native OR-Tools hold and managed M01–05 reference evidence retained. Next read-only provider/terms/provenance review and exact online map proof proposal. Offline graph/PMTiles extraction deferred; no new service probe, acquisition, CI, provisioning, execution or M1. Physical P0.14/19 remain. [D-155 directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) and [audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md). P0 11/20 =55%, previous55%, delta0; all20 checks preserved, seven previously unpassed interpretations revised. Research19/19; historical work packages4/9; P1–P6 not started. No production percentage.
 
@@ -82,15 +102,7 @@ D-159 workspace V2 [offline receipt](continuation/D159_WORKSPACE_OFFLINE_RECEIPT
 
 D-159 owner-local diagnostic verified; prior D-158 direct handoff confirmed not run and retired. [S2 workspace adapter](continuation/WORKSPACE_S2_ADAPTER.md) offline regression PASS (257 pins,14 unittest groups,28 proof cases), local task REQUESTED; no actual provider calls or new acceptance. P0.11 PARTIAL, P0 55%.
 
-## Required reporting at every substantive checkpoint
-
-1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
-2. Source/work-package progress separately with denominator and scope; if no source work, say so. Research separate.
-3. Work performed vs planned, exact tests (passed/failed/skipped/not run), limitations and blockers; preserve failures and avoid adding totals across revisions.
-4. GitHub verified commit/ref, actual local vs remote state if observed, operation status and cost. No unverified owner machine or hosted claims.
-5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
-
-## Historical checkpoint log (preserved, not current routing)
+### Earlier checkpoint records
 
 Earlier scores/proposals describe dated scope. D-155 and current rows govern present acceptance; no receipt rewritten.
 

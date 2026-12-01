@@ -207,6 +207,7 @@ Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for re
 | D-158 | 2026-12-01 | APPROVED | P0.11 S2 bounded ordinary interactive OpenFreeMap on physical Windows; strict R0, exact reviewed local source, no automated collection or M1. | Explicit owner approval; [owner handoff](engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md) |
 | D-159 | 2026-12-01 | APPROVED | Local-to-GitHub Workspace V2, bounded foreground automation and receipt-only publication, strict R0; S2 suspended pending workspace verification. | Explicit owner approval; [workspace V2](continuation/WORKSPACE_V2.md) |
 | D-160 | 2026-12-01 | APPROVED | Mandatory Administrator PowerShell for owner-local commands; internal least-privilege execution where required; no elevated browser fallback. | Explicit owner instruction; [S2 workspace adapter](continuation/WORKSPACE_S2_ADAPTER.md) |
+| D-161 | 2026-12-01 | APPROVED | Split S2 proof method: automate 100 local-only measured list/filter operations, retain p95 <=500ms and meaningful manual live input/geography/recovery; incremental evidence; original provider restrictions and R0. | Explicit owner approval; [split method](continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) |
 
 Do not record unapproved proposals as commitments. For subsequent decisions include evidence, trade-offs, scope and explicit approval reference. Do not silently change previous decisions.
 
@@ -281,3 +282,7 @@ D-159: Owner approves Local-to-GitHub Workspace V2 upgrade, maximum engineering 
 ## D-160 | Mandatory Administrator PowerShell (APPROVED)
 
 D-160: All owner-facing local commands must be compatible with Administrator PowerShell; owner states normal PowerShell cannot be used. Do not request non-admin PowerShell. This is a shell/interface requirement, not authority to run untrusted code or a browser elevated. Where lower privilege is required, the reviewed workspace must launch the fixed child using an existing same-user, same-session, non-elevated medium-integrity token, verify actual token before resume and fail closed if unavailable. No UAC changes, new accounts/credentials, installation, persistent scheduled tasks, arbitrary commands, or elevated fallback. Strict R0 and D-158/D-159 boundaries retained.
+
+## D-161 | Reduced manual verification (APPROVED)
+
+Owner explicitly approved the split method and implementation. Supersedes only the original 100 repetitive manual online interactions. Actual target local-only list/filter operations, 100 samples, p95 <=500ms, exact 150 asset/100 route parity remain required. Genuine manual live keyboard, pointer, filter, geography and attribution confirmations, return Gauteng, blocked local operation and reconnect remain required. Local timings are not measured online p95. Preserve personal START, existing ordinary browser, fresh advisory/package pins, D-158 limits, no automated provider traffic, retries, new billing, installation or M1. Incremental snapshots are partial evidence, not acceptance. D-160 Administrator shell remains required; historical custom token launcher retired for S2. No new live session inferred.

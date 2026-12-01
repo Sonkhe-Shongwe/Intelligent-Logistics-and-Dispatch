@@ -1,0 +1,29 @@
+{
+  "operation_id": "LAP-WORKSPACE-OFFLINE-V21-SPLIT-PROOF-20261201",
+  "run_id": 46693573835,
+  "job_id": 142807294733,
+  "attempt": 1,
+  "source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
+  "source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
+  "activation_sha": "a66eda9c0831c529deb4a39a8e08ac241c26811a",
+  "disarm_sha": "f9fe693f457a36353d0d8c4e9178316bf4b4b13d",
+  "conclusion": "success",
+  "source_pins": 284,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 8,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 7,
+  "ci_renderer_groups": 4,
+  "guided_state_sequence": "PASS",
+  "actual_activation_renderer_match": "PASS",
+  "s2_proof_selftests": 55,
+  "split_loopback_checks": 12,
+  "scope": "One standard public hosted Windows x64 job, max10min/5min offline tests; fixed suite, disposable Git fixtures and mocks; no live provider, browser or owner-device execution",
+  "limitations": [
+    "Synthetic/loopback regression and mocked adapter, not actual physical browser benchmark",
+    "Snapshot deadline retention verified in fixture, not arbitrary process loss",
+    "No new P0 acceptance"
+  ]
+}
