@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LaPioche Workspace V2: finite foreground, explicitly allowed local task adapters."""
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -27,6 +28,9 @@ S2_RECEIPT = "workspace/receipts/" + S2_TASK + ".json"
 S2_FILES = ("index.html","pins.json","proof.css","proof.mjs","run_s2.py","tar_guard.py")
 S2_PREFIX = "proofs/m0/map-s2/"
 S2_ADAPTER = "scripts/workspace_s2.py"
+DIAGNOSTIC_V2 = "diagnostic-v2"
+DIAGNOSTIC_ID = re.compile(r"D159-LOCAL-DIAGNOSTIC-([0-9]{2,6})\Z")
+DIAGNOSTIC_LIMITS = {"execution":"foreground","provider_requests":0,"manual_interaction":False}
 
 class Hold(RuntimeError):
     pass
@@ -162,9 +166,52 @@ class Repo:
         need(self.verify_receipt_commit(commit,task)==body,"RECEIPT_CONTENT")
         return commit
 
-def validate_task(task):
+def diagnostic_number(task_id):
+    match=DIAGNOSTIC_ID.fullmatch(task_id) if isinstance(task_id,str) else None
+    need(match,"DIAGNOSTIC_ID")
+    n=int(match[1])
+    need(1<=n<=999999 and task_id==f"D159-LOCAL-DIAGNOSTIC-{n:02d}","DIAGNOSTIC_ID")
+    return n
+
+def receipt_ref(task_id):
+    diagnostic_number(task_id)
+    return "refs/heads/receipts/workspace/"+task_id.lower()
+
+def receipt_path(task_id):
+    diagnostic_number(task_id)
+    return "workspace/receipts/"+task_id+".json"
+
+def utc_time(value):
+    need(isinstance(value,str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z",value),"TASK_TIME_SHAPE")
+    try:return dt.datetime.strptime(value,"%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:raise Hold("TASK_TIME_SHAPE") from None
+
+def validate_diagnostic_v2(task,common,now,historical):
+    # Only this fixed benign diagnostic is reusable in V2.1.
+    exact_keys(task,common+("issued_at","expires_at","limits","predecessor"))
+    n=diagnostic_number(task["id"])
+    need(n>=2 and type(task["schema"]) is int and task["schema"]==2 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
+    need(task["adapter"]==DIAGNOSTIC_V2 and task["authority"]=="D-159" and task["network_scope"]=="github-only" and task["s2_suspended"] is True,"DIAGNOSTIC_V2_BOUNDARY")
+    need(task["receipt_ref"]==receipt_ref(task["id"]) and task["receipt_path"]==receipt_path(task["id"]),"DIAGNOSTIC_RECEIPT_DESTINATION")
+    exact_keys(task["limits"],DIAGNOSTIC_LIMITS)
+    need(task["limits"]["execution"]=="foreground" and type(task["limits"]["provider_requests"]) is int and task["limits"]["provider_requests"]==0 and task["limits"]["manual_interaction"] is False,"DIAGNOSTIC_LIMITS")
+    for k in ("source_sha","source_tree","runner_blob"):oid(task[k])
+    issued,expires=utc_time(task["issued_at"]),utc_time(task["expires_at"])
+    need(dt.timedelta(0)<expires-issued<=dt.timedelta(days=7),"TASK_LIFETIME")
+    if not historical:
+        now=now if now is not None else dt.datetime.now(dt.timezone.utc)
+        need(issued<=now<expires,"TASK_NOT_CURRENT")
+    prior=task["predecessor"]
+    exact_keys(prior,("id","commit"))
+    need(prior["id"]==f"D159-LOCAL-DIAGNOSTIC-{n-1:02d}","DIAGNOSTIC_PREDECESSOR")
+    oid(prior["commit"])
+    return task
+
+def validate_task(task,*,now=None,historical=False):
     common=("schema","id","status","authority","adapter","source_sha","source_tree","runner_blob","receipt_ref","receipt_path","publish","network_scope","s2_suspended")
     need(isinstance(task,dict),"TASK_SHAPE")
+    if task.get("schema")==2:
+        return validate_diagnostic_v2(task,common,now,historical)
     s2=task.get("id")==S2_TASK
     exact_keys(task,common+("pins",) if s2 else common)
     need(task["schema"]==1 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
@@ -176,6 +223,24 @@ def validate_task(task):
         need(task["id"]==TASK and task["authority"]=="D-159" and task["adapter"]=="diagnostic-v1" and task["receipt_ref"]==REF and task["receipt_path"]==RECEIPT and task["network_scope"]=="github-only" and task["s2_suspended"] is True,"TASK_BOUNDARY")
     for k in ("source_sha","source_tree","runner_blob"):oid(task[k])
     return task
+
+def verify_diagnostic_predecessor(repo,task,state,remote):
+    # Verify recorded reconciliation and exact receipt branch, not an arbitrary
+    # prior commit supplied by a manifest. Historical expiry is review-only.
+    prior=task["predecessor"]
+    ws=state["workspace"]
+    need(ws.get("diagnostic_predecessor")==prior and ws.get("diagnostic_predecessor_reconciled") is True,"DIAGNOSTIC_PRIOR_STATE")
+    ref=receipt_ref(prior["id"])
+    need(repo.remote_ref(ref)==prior["commit"],"DIAGNOSTIC_PRIOR_REF")
+    repo.fetch_ref(ref,prior["commit"])
+    raw=read_json(repo.file(prior["commit"],receipt_path(prior["id"])))
+    previous_head=oid(raw.get("manifest_head"))
+    repo.git("merge-base","--is-ancestor",previous_head,remote)
+    previous=validate_task(read_json(repo.file(previous_head,MANIFEST)),historical=True)
+    need(previous["id"]==prior["id"] and previous["adapter"] in ("diagnostic-v1",DIAGNOSTIC_V2),"DIAGNOSTIC_PRIOR_ID")
+    repo.git("merge-base","--is-ancestor",previous["source_sha"],previous_head)
+    need(repo.tree(previous["source_sha"])==previous["source_tree"] and blob(repo.file(previous["source_sha"],SELF))==previous["runner_blob"],"DIAGNOSTIC_PRIOR_SOURCE")
+    need(repo.verify_receipt_commit(prior["commit"],previous)==raw_json(raw),"DIAGNOSTIC_PRIOR_RECEIPT")
 
 def load_task(repo):
     remote=repo.remote_ref("refs/heads/main")
@@ -191,6 +256,10 @@ def load_task(repo):
     working=(repo.root/SELF).read_bytes()
     need(blob(source)==task["runner_blob"] and working in (source,source.replace(b"\n",b"\r\n")) and repo.file(remote,SELF)==source,"RUNNER_IDENTITY_SYNC_REQUIRED")
     repo.no_workflows(task["source_sha"])
+    if task["adapter"]==DIAGNOSTIC_V2:
+        ws=state["workspace"]
+        need(all(ws.get(k)==task[k] for k in ("source_sha","source_tree","runner_blob","receipt_ref","receipt_path")),"DIAGNOSTIC_STATE_BINDING")
+        verify_diagnostic_predecessor(repo,task,state,remote)
     if task["id"]==S2_TASK:
         need(state["workspace"].get("suspended_task",{}).get("outcome")=="OWNER_CONFIRMED_NOT_RUN","PRIOR_S2_OUTCOME_HOLD")
         prior=state["workspace"].get("s2_owner_receipt",{})
@@ -211,7 +280,7 @@ def diagnostic(repo,task,remote):
     version=repo.txt("--version")
     m=re.fullmatch(r"git version ([0-9]+(?:\.[0-9]+){1,3})(?:\.windows\.[0-9]+)?",version)
     need(m,"GIT_VERSION_SHAPE")
-    return {"schema":1,"task_id":TASK,"authority":"D-159","source_sha":task["source_sha"],"source_tree":task["source_tree"],
+    return {"schema":1,"task_id":task["id"],"authority":"D-159","source_sha":task["source_sha"],"source_tree":task["source_tree"],
             "runner_blob":task["runner_blob"],"manifest_head":remote,"kind":"owner_local_diagnostic",
             "result":"REVIEW_REQUIRED","checks":{"windows":sys.platform=="win32","x64_python":struct.calcsize("P")==8,
                 "python_version":".".join(map(str,sys.version_info[:3])),"git_version":m[1],
@@ -224,7 +293,7 @@ def validate_receipt(r,task):
         workspace_s2.validate_receipt(r,task)
         return
     exact_keys(r,("schema","task_id","authority","source_sha","source_tree","runner_blob","manifest_head","kind","result","checks"))
-    need(r["schema"]==1 and r["task_id"]==TASK and r["authority"]=="D-159" and r["kind"]=="owner_local_diagnostic" and r["result"]=="REVIEW_REQUIRED","RECEIPT_IDENTITY")
+    need(r["schema"]==1 and r["task_id"]==task["id"] and r["authority"]=="D-159" and r["kind"]=="owner_local_diagnostic" and r["result"]=="REVIEW_REQUIRED","RECEIPT_IDENTITY")
     for k in ("source_sha","source_tree","runner_blob"):
         need(r[k]==task[k],"RECEIPT_SOURCE")
     oid(r["manifest_head"])
