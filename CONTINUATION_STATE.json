@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-D162-TASK08-READY",
-    "parent_sha": "f36892ea0e998bb7e0d500f4a7f071ef88adf06f",
+    "id": "LAP-WORKSPACE-V21-TASK08-PHYSICAL-PARTIAL-HELD",
+    "parent_sha": "45c2f86eeaa56ac1dae36e9db61e4d0374fa866d",
     "date": "2026-12-01",
-    "scope": "Owner-authorised one-use task08 activation using exact offline-verified D-162 archive deadline correction; no executable changes or new CI/provider execution",
+    "scope": "Reconcile task08 physical partial evidence and terminal deadline; prepare in-scope time-awareness and evidence-finalisation correction review",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "READY",
-    "scope": "P0.11 one explicitly authorised physical split verification with D-162 archive-only deadline correction; original other caps and R0",
-    "next_action": "Owner in existing clean repository Administrator PowerShell: separately run py -3 scripts/repo_flow.py sync, then after successful prompt return py -3 -B scripts/workspace.py run. Expect S2_OFFLINE_PASS 74 where shown; review terms/privacy and manually type START only if consenting; allow one exact archive GET up to 120s; open printed localhost in existing ordinary browser; keep tab visible for automated 100 local actions/p95<=500ms/exact parity. Manually Start online then follow guide for live checks, blocked/reconnect and Finish or Stop and save. Reconcile isolated task08 receipt; no replay. P0 55%.",
+    "status": "BLOCKED",
+    "scope": "P0.11 physical partial success; terminal session timeout and snapshot/finish diagnostics require material correction",
+    "next_action": "Review and prepare D-143/D-159/D-161/D-162 in-scope offline correction: visible authoritative remaining session time, bounded save-before-deadline reserve within original 600s, privacy-safe precise POST rejection codes and real loopback regression covering blocked action/reconnect/finalisation and deadline; preserve complete acceptance, 20s provider/120s archive/900s child limits, no automated live traffic or replay. Minimise owner pauses; continuous guided sequence without intermediate screenshots/chat until receipt. No new task09 READY or physical session until reviewed offline PASS and explicit fresh authority. P0 55%.",
     "read": [
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md",
       "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
@@ -189,11 +189,12 @@
       "Task07 actual owner-local HELD receipt independently verified: exact source parent, sole receipt path, live ref, manifest/source binding and screenshot raw SHA256 match. Owner sync structural PASS (288 files/1595 links/106 requirements); 63 offline checks PASS; START recorded; fresh advisory POST HTTP200 empty in 984ms; exact MapLibre archive GET HTTP200, 3489783 of 6560075 bytes at 20000ms, TimeoutError, no final hash or asset verification; no local server/browser, no map provider calls; cleanup true, child exit1. Corrected diagnostic projection preserved exact timeout; physical TLS readiness continuation itself not evidenced. Compared to task06, repeated partial acquisitions establish deadline exhaustion in task07, not underlying network cause. Task07 consumed and suspended, no replay. P0 55%.",
       "Owner replied 'okay lets continue' following the explicit 120s archive-only proposal and discussion of download speed/cache. Interpreted narrowly as assent to prepare this amendment and bounded offline regression only; no cache implementation, new physical session or live provider authority inferred. D-162 changes only exact pinned MapLibre 6.20.0 archive GET deadline 20s -> 120s. Guard denies extended timeout for non-archive URL, POST, different cap or >120s. Advisory and provider 20s, 600s browser, 900s child timeout, all byte/hash/rights/security gates and no retries unchanged. Nominal 20+120+600=740s leaves 160s within existing child ceiling for consent/preflight/overheads; cooperative HTTP deadline and outer subprocess ceiling retained, not a guarantee of completion. Archive-only receipt elapsed telemetry cap now 900000ms to preserve failure evidence, not authority to run longer. Eleven new offline proof cases and one projection group prepared; expected 74 proof checks and 35 unittest groups, not executed. Task07 consumed/suspended, no cache, acquisition, device execution or new P0 acceptance.",
       "D-162 archive-only deadline offline run46713830224/job142880329152 attempt1 terminal success independently verified: 288 source pins, 7+10+7+7+4 unittest groups, guide, actual renderer match, 74 proof cases incl 11 new deadline checks and archive telemetry projection; disarmed 7d5e1901864f6595bb2cbd055af51d31e7f63902 exact source tree. No physical acquisition/benchmark/provider execution or acceptance; task07 consumed, task08 requires fresh explicit authority.",
-      "Owner explicitly authorised task08. Task07 HELD receipt ref, exact parent, sole added path, historical READY manifest and blob independently checked; prior02/03 refs unchanged, task08 receipt ref absent. D-162 source ancestor of main and all eight input/runner blobs match; exact CI disarm tree, no workflows on main/source. 288 pins, 35 groups, 74 proof cases verified in run46713830224. Manifest-only activation with 48h validity; no new CI, actual device or provider execution, or P0 credit."
+      "Owner explicitly authorised task08. Task07 HELD receipt ref, exact parent, sole added path, historical READY manifest and blob independently checked; prior02/03 refs unchanged, task08 receipt ref absent. D-162 source ancestor of main and all eight input/runner blobs match; exact CI disarm tree, no workflows on main/source. 288 pins, 35 groups, 74 proof cases verified in run46713830224. Manifest-only activation with 48h validity; no new CI, actual device or provider execution, or P0 credit.",
+      "Task08 actual owner-local HELD independently verified: exact source parent, sole receipt path, live receipt ref, manifest/source/runner binding and screenshot raw SHA256 match. Owner structural sync PASS 289 files/1601 links/106 requirements; 74 offline checks PASS, START, fresh advisory empty 27 identities, exact MapLibre 6560075 bytes and pinned SHA256 in 2750ms, five asset hashes, fixture CSP, target WebGL2. Zero provider requests in local phase; 100 local samples 50 list/50 filter, exact initial parity and local complete, p95 34.8ms <=500ms. 33 provider HTTP200/3069066 charged bytes; TileJSON attribution verified; 3 live samples filter/keyboard/pointer, five confirmed visits initial Gauteng/national/Cape/Durban/return Gauteng with attribution and Gauteng parity. Sequence26 accepted in blocked phase, blockedParity/staleShown true, blockedInteraction false, reconnectParity/reconnected false; screenshots show selection change asset2 and snapshot hold but no accepted subsequent snapshot. Session 600.01s, SESSION_TIMEOUT, browser null, session_held false, cleanup true, child exit1. Source gates all POST including snapshot/finish on <600s; POST exception path returns 400 without reason. Deadline expiry is confirmed terminal failure and plausible snapshot rejection cause, exact rejected POST reason not retained; screenshots alone not proof of full recovery or final acceptance. Task08 consumed/suspended, no replay. P0 55%."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-08",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
       "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
       "script": "scripts/workspace.py",
@@ -202,7 +203,9 @@
       "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-08.json",
       "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-08",
       "recovery": "Inspect exact remote receipt and local journal before any repeat; preserve locks/raw evidence, no replay. Stop and save if held; do not assume consent. If no receipt, reconcile owner outcome.",
-      "expires_at": "2026-12-03T18:37:41Z"
+      "expires_at": "2026-12-03T18:37:41Z",
+      "receipt_commit": "e4358602a4708f620565696cb34c32925b2ac79b",
+      "review": "HELD"
     }
   },
   "operation": {
@@ -250,9 +253,9 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "D158-S2-WORKSPACE-08",
-    "s2_suspended": false,
+    "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
     "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
     "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
@@ -299,7 +302,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "TASK08_D162_SPLIT_READY",
+    "s2_adapter_status": "TASK08_PHYSICAL_PARTIAL_TIMEOUT_CONSUMED",
     "s2_adapter_pins": {
       "scripts/workspace_s2.py": "830f9aa9dcc2d6825336458736cd077946569bc5",
       "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
@@ -793,11 +796,11 @@
       },
       "integrated_receipt": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c",
       "owner_burden": "REPORTED_TAXING",
-      "automation_next": "TASK08_D162_SPLIT_READY",
+      "automation_next": "SESSION_TIME_AND_FINALISATION_CORRECTION_REVIEW",
       "split_source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
       "split_source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
       "split_offline_receipt": "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
-      "split_physical": "REQUESTED",
+      "split_physical": "HELD_SESSION_TIMEOUT",
       "split_task": "D158-S2-WORKSPACE-08",
       "split_expires_at": "2026-12-03T18:37:41Z",
       "tls_correction": {
@@ -830,6 +833,12 @@
         "receipt": "docs/continuation/WORKSPACE_V21_ARCHIVE_DEADLINE_OFFLINE_RECEIPT.json",
         "run_id": 46713830224,
         "disarm_sha": "7d5e1901864f6595bb2cbd055af51d31e7f63902"
+      },
+      "session_correction": {
+        "status": "REVIEW_PENDING",
+        "scope": "Visible time, save reserve within existing deadline, safe POST rejection diagnostics, offline complete recovery and finish tests",
+        "no_cap_change": true,
+        "no_new_physical_authority": true
       }
     },
     "diagnostic_predecessor": {
@@ -1103,6 +1112,141 @@
       "provider_bytes": 0,
       "cleanup": true,
       "browser_evidence": "NOT_STARTED"
+    },
+    "retired_s2_task08": {
+      "manifest": {
+        "schema": 2,
+        "id": "D158-S2-WORKSPACE-08",
+        "status": "READY",
+        "authority": "D-158/D-159",
+        "adapter": "s2-split-browser-v4",
+        "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
+        "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
+        "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-08",
+        "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-08.json",
+        "publish": true,
+        "network_scope": "github+npm+openfreemap-bounded",
+        "s2_suspended": false,
+        "pins": {
+          "scripts/workspace_s2.py": "830f9aa9dcc2d6825336458736cd077946569bc5",
+          "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
+          "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
+          "proofs/m0/map-s2/proof.css": "12c13c360337a1ce4be692d9b7245743f0e5d8c4",
+          "proofs/m0/map-s2/proof.mjs": "7503b0e2a41029b9c52b5005f4e4663792351ff2",
+          "proofs/m0/map-s2/run_s2.py": "690a615421e12576765ff28f45f96cd51b6e56fc",
+          "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841"
+        },
+        "issued_at": "2026-12-01T18:37:41Z",
+        "expires_at": "2026-12-03T18:37:41Z",
+        "limits": {
+          "execution": "foreground",
+          "provider_requests": 128,
+          "provider_bytes": 33554432,
+          "resource_bytes": 4194304,
+          "session_seconds": 600,
+          "request_seconds": 20,
+          "manual_interaction": true,
+          "manual_start": true
+        },
+        "predecessor": {
+          "id": "D158-S2-WORKSPACE-07",
+          "commit": "ed4e4040689719ddcad4803be4a822e9024ee120"
+        }
+      },
+      "owner_local": {
+        "id": "D158-S2-WORKSPACE-08",
+        "status": "RECEIVED",
+        "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
+        "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
+        "script": "scripts/workspace.py",
+        "script_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+        "manifest": "workspace/ACTIVE_TASK.json",
+        "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-08.json",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-08",
+        "recovery": "Inspect exact remote receipt and local journal before any repeat; preserve locks/raw evidence, no replay. Stop and save if held; do not assume consent. If no receipt, reconcile owner outcome.",
+        "expires_at": "2026-12-03T18:37:41Z",
+        "receipt_commit": "e4358602a4708f620565696cb34c32925b2ac79b",
+        "review": "HELD"
+      }
+    },
+    "s2_task08_receipt": {
+      "commit": "e4358602a4708f620565696cb34c32925b2ac79b",
+      "blob": "3f93c607606fa054caa5e39b01e8dbb5ab9d3dbc",
+      "branch": "refs/heads/receipts/workspace/d158-s2-workspace-08",
+      "path": "workspace/receipts/D158-S2-WORKSPACE-08.json",
+      "manifest_head": "45c2f86eeaa56ac1dae36e9db61e4d0374fa866d",
+      "source_sha": "dd4ce99115c10677e209d0c581ad3eae7718b884",
+      "source_tree": "00e77d26a375a2717d6f65506379f5acb9300af0",
+      "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+      "raw_sha256": "bca658264fe43bb0a509261d14a0caaba6e8c7e05c6e495079f780944655beeb",
+      "disposition": "HELD",
+      "code": "SESSION_TIMEOUT",
+      "provider_execution": "PARTIAL",
+      "local_task_consumed": true,
+      "owner_browser_confirmed": true,
+      "offline_tests": 74,
+      "archive_http": 200,
+      "archive_bytes": 6560075,
+      "archive_ms": 2750,
+      "advisory_identities": 27,
+      "local_samples": 100,
+      "local_p95_ms": 34.79999999701977,
+      "local_provider_requests": 0,
+      "live_samples": 3,
+      "confirmed_visits": [
+        {
+          "attributionVisible": true,
+          "ms": 3716.60000000149,
+          "ownerConfirmed": true,
+          "parity": true,
+          "tag": "initial",
+          "view": "gauteng"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 6548.300000000745,
+          "ownerConfirmed": true,
+          "parity": null,
+          "tag": "view",
+          "view": "national"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 936.8000000007451,
+          "ownerConfirmed": true,
+          "parity": null,
+          "tag": "view",
+          "view": "cape"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 924.8000000007451,
+          "ownerConfirmed": true,
+          "parity": null,
+          "tag": "view",
+          "view": "durban"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 629.6000000014901,
+          "ownerConfirmed": true,
+          "parity": true,
+          "tag": "view",
+          "view": "gauteng"
+        }
+      ],
+      "provider_requests": 33,
+      "provider_bytes": 3069066,
+      "snapshot_sequence": 26,
+      "blocked_parity": true,
+      "stale_shown": true,
+      "blocked_interaction": false,
+      "reconnected": false,
+      "session_seconds": 600.01,
+      "cleanup": true,
+      "browser_evidence": "PARTIAL_SNAPSHOT_ONLY",
+      "snapshot_rejection_reason": "NOT_RETAINED"
     }
   }
 }
