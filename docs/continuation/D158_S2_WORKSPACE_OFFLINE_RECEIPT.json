@@ -1,0 +1,86 @@
+{
+  "operation_id": "LAP-D158-D159-S2-ADAPTER-OFFLINE-20261201",
+  "run_id": 46650477949,
+  "job_id": 142652987485,
+  "attempt": 1,
+  "source_sha": "b4dc1db7915fb62637bc3a474f0b8ae33e8639ce",
+  "source_tree": "ce69c605018fbdbe9c835f212a1a45407180218e",
+  "activation_sha": "847b66d933ef72d7ab1b153a3ca98ff8a40daad0",
+  "disarm_sha": "ee061e0f392b335303b3224ae0c6bf6174510cd1",
+  "conclusion": "success",
+  "source_pins": 257,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "workspace_tests": [
+    {
+      "name": "test_exclusive",
+      "status": "PASS"
+    },
+    {
+      "name": "test_git_receipt_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_json",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_workflow_gate",
+      "status": "PASS"
+    }
+  ],
+  "adapter_tests": [
+    {
+      "name": "test_exact_export",
+      "status": "PASS"
+    },
+    {
+      "name": "test_mocked_foreground_held_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_prior_attempt_folder_hold",
+      "status": "PASS"
+    },
+    {
+      "name": "test_privacy_projection",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt_hold_and_success_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "test_resource_negative",
+      "status": "PASS"
+    },
+    {
+      "name": "test_task_allowlist",
+      "status": "PASS"
+    }
+  ],
+  "workspace_elapsed_seconds": 8.746,
+  "adapter_elapsed_seconds": 0.14,
+  "proof_policy_cases": 28,
+  "proof_policy_status": "PASS",
+  "scope": "standard public hosted Windows x64, local Git fixtures, mocked S2 child, syntax and offline policy only",
+  "limitations": [
+    "No actual provider/advisory/archive network request or owner-local run in CI",
+    "No actual map rendering or target performance evidence",
+    "PBF wire validation limited to outer and first nested field; full semantic validation relies on renderer",
+    "Cooperative network deadlines, not OS-level packet capture or hard DNS timeout",
+    "No P0 acceptance"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "D158-S2-WORKSPACE-01",
-  "status": "PREPARED",
+  "status": "READY",
   "authority": "D-158/D-159",
   "adapter": "s2-interactive-v1",
   "source_sha": "b4dc1db7915fb62637bc3a474f0b8ae33e8639ce",
@@ -11,7 +11,7 @@
   "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-01.json",
   "publish": true,
   "network_scope": "github+npm+openfreemap-bounded",
-  "s2_suspended": true,
+  "s2_suspended": false,
   "pins": {
     "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
     "proofs/m0/map-s2/network_guard.py": "c9e093fc565a7bce6d08949fa3a29328309da7f3",
