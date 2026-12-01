@@ -1,0 +1,81 @@
+name: P0.11 D-151 conditional static evidence one use
+on:
+  push:
+    branches: ['qa/p0-11-map-d151-20261201']
+    paths:
+      - 'qa/p0-11/APPROVAL_MAP_D151_20261201.json'
+permissions:
+  contents: read
+jobs:
+  map-metadata-once:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-11-map-d151-20261201' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '82deefd6b0cc0925c60d66e43a5d91872ebb47ee' }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      LAP_PUBLIC_PILOT: ${{ github.event.repository.private == false }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 'true'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require standard hosted Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or $env:LAP_PUBLIC_PILOT -ne 'true') { throw 'Unexpected runner or repository visibility' }
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Git line-ending preparation failed' }
+      - name: Checkout exact activation for marker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: activation
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-use activation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact activation binding failed' } }
+          RequireEqual (git -C activation rev-parse HEAD) $env:GITHUB_SHA
+          RequireEqual (git -C activation rev-parse 'HEAD^') '82deefd6b0cc0925c60d66e43a5d91872ebb47ee'
+          RequireEqual (git -C activation hash-object --no-filters 'qa/p0-11/APPROVAL_MAP_D151_20261201.json') 'e50ce809a173df6d62fbcc37464a3567367fb120'
+          $actual = @(git -C activation diff-tree --no-commit-id --name-only -r HEAD | Sort-Object)
+          if ($LASTEXITCODE -ne 0) { throw 'Activation diff failed' }
+          $expected = @('.github/workflows/p0-11-map-d151-once.yml', 'qa/p0-11/APPROVAL_MAP_D151_20261201.json') | Sort-Object
+          if (($actual -join '|') -cne ($expected -join '|')) { throw 'Unexpected activation paths' }
+          if ($env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_EVENT_NAME -ne 'push') { throw 'Unexpected event or attempt' }
+      - name: Checkout exact detached proof source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '82deefd6b0cc0925c60d66e43a5d91872ebb47ee'
+          path: source
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable source and every tracked blob
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function RequireEqual($actual, $expected) { if ($LASTEXITCODE -ne 0 -or "$actual" -cne "$expected") { throw 'Exact source binding failed' } }
+          RequireEqual (git -C source rev-parse HEAD) '82deefd6b0cc0925c60d66e43a5d91872ebb47ee'
+          RequireEqual (git -C source rev-parse 'HEAD^{tree}') '80117b6dbe6e3ca3dbd281502bfd96cb65f4186b'
+          $m = Get-Content -LiteralPath 'activation/qa/p0-11/APPROVAL_MAP_D151_20261201.json' -Raw | ConvertFrom-Json -AsHashtable
+          if ($m.operation_id -cne 'LAP-P011-D151-A2A-20261201' -or $m.source_sha -cne '82deefd6b0cc0925c60d66e43a5d91872ebb47ee' -or $m.source_tree -cne '80117b6dbe6e3ca3dbd281502bfd96cb65f4186b' -or $m.source_pins.Count -ne 226 -or $m.mode -cne 'map-static-d151-a2a') { throw 'Marker scope mismatch' }
+          foreach ($pin in $m.source_pins.GetEnumerator()) {
+            RequireEqual (git -C source hash-object --no-filters -- $pin.Key) $pin.Value
+          }
+          Write-Host 'Exact map metadata source tree and 226 tracked blob pins verified.'
+      - name: Consolidated static evidence only
+        timeout-minutes: 8
+        shell: pwsh
+        working-directory: source
+        env:
+          LAP_D151_APPROVAL: 'LAP-P011-D151-A2A-20261201'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 -B -c "import ast,pathlib; ast.parse(pathlib.Path('proofs/m0/map-d149/run_d151.py').read_text(encoding='utf-8')); print('Controller syntax passed')"
+          if ($LASTEXITCODE -ne 0) { throw 'Controller syntax failed' }
+          py -3 -B proofs/m0/map-d149/run_d151.py --selftest
+          if ($LASTEXITCODE -ne 0) { throw 'Offline regression gate failed' }
+          py -3 -B -c "import subprocess,sys; sys.exit(subprocess.run([sys.executable,'-B','proofs/m0/map-d149/run_d151.py'],timeout=400,check=False).returncode)"
+          exit $LASTEXITCODE
