@@ -76,6 +76,8 @@ D-157 C3 [actual receipt](engineering/m0/P0_D157_S1_C3_MAP_RUNTIME_RECEIPT.json)
 
 D-157 C4 [verified receipt](engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.json): terminal success, 250 pins/40 checks, proxy403, 0 forwarded, 7 local fixture requests, 27 advisory empty, 150/100 ID parity, 100 interactions p95 24.5ms, keyboard/pointer and synthetic recovery, cleanup verified. S1 bounded proof PASS; full P0.11 PARTIAL 0 points pending S2 actual online map and target evidence. Consumed/disarmed. P0 55% unchanged.
 
+D-158 [owner-local S2 handoff](engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md): approved, exact source prepared and owner execution REQUESTED, local syntax/selftests and actual runtime receipt pending. No provider request/CI/points; P0.11 PARTIAL, P0 55%.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
