@@ -304,3 +304,7 @@ Only the proof method changes. Task08 remains HELD; the new receipt must explici
 ## D-164 | Conditional routing direction (APPROVED FOR READ-ONLY ADMISSION)
 
 Owner: "Approve the proposed conditional routing direction. Continue with the authorised read-only admission investigation, preserving strict R0 and separate execution approval boundaries." D-164: conditional HeiGIT Standard preference, TomTom reserve, deferred Valhalla and provider-independent quota-efficient routing direction approved; read-only admission only. Strict R0; no account/key, live proof, caching, acquisition, CI, implementation or M1 authority. [Admission review](engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md). No provider admission, no waiver of HGV parity, coverage, rights or no-billing gates. No points.
+
+## D-165 | Stage A routing proof preparation (APPROVED OFFLINE ONLY)
+
+Owner: "Approve Stage A routing proof source preparation and fixed offline regression. Preserve strict R0, credential protection and separate live execution approval boundaries. Proceed autonomously." D-165: Owner explicitly approves Stage A routing proof source preparation and fixed offline regression only. Strict R0, credential protection and separate live execution authority remain. No CI, provider requests, account changes, cache, installation or M1. Further offline correction within approved preparation scope; no Stage B activation. [Initial offline review](engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md). No acceptance points or provider adoption inferred.

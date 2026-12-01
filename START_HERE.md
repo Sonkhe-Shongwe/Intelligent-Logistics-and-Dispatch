@@ -45,3 +45,5 @@ Proceed immediately.
 ```
 
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
+
+**D-165 Stage A:** [initial offline routing proof review](docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md) records 12/12 mock tests. Continue remaining offline preparation per live state; no live activation.
