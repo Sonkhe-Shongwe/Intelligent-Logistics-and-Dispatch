@@ -154,3 +154,6 @@ D-149 [C4 archive entry hold](engineering/m0/P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_R
 
 
 D-150 [exact archive diagnostic receipt](engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json): run46555198230 attempt1 terminal failure after 224 source pins, syntax and 18 offline cases passed; one frozen SHA512-verified archive, first header `geojson/` directory type35 size0 checksum6279 matched, explaining original NONREGULAR_ENTRY. Independent AMBIGUOUS_FIELD hold; later headers unknown, no clearance. 11/28 inspected,16 untouched, consumed/disarmed 4fa30adae062b34f6839c14603600fb6654f1e65. P0.11 NOT_RUN; P0 55%. No replay, parser relaxation or new acquisition before applicable authority.
+
+
+D-151 [actual receipt](engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json): 226 pins, syntax, 29 original/prior and 54 candidate checks passed, exact GeoJSON five headers accepted; later UNSAFE_PATH, no package record, remaining16 untouched. Consumed/disarmed; 11/28 completed inspections, P0.11 NOT_RUN, P0 55%. No new transfer or acceptance.

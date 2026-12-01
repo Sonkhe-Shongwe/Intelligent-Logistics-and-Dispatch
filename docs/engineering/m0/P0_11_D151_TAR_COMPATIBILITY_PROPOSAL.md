@@ -41,3 +41,8 @@ Stage 2: only after Stage1 completes all collection gates, continue exact never-
 ## 5. Disposition
 
 Recommended over repeated diagnostics: one narrow identity-specific parser correction and conditional remaining static collection, with original security policy preserved for every other package. This is a proposal only, not implementation authority. No new CI, no archive transfer, no code amendment, no acceptance change. D-150 operation remains RECONCILED. Explicit approval of this exact D-151 proposal required.
+
+
+## 6. D-151 execution result (1 December 2026)
+
+[Run 46558066709](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46558066709), job142338062311 attempt1 terminal failure, [receipt](P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json). Exact source 82deefd6b0cc0925c60d66e43a5d91872ebb47ee, 226 pins, syntax, 29 original regression/prior checks and 54 candidate checks passed. One SHA512-verified exact archive,3385 compressed/14336 expanded. Five headers accepted (one root directory, four regular files), actual magic/version7573746172003030 confirms proposed timestamp-bearing format. Checksum, path mapping, timestamp, bounds/trailer gates passed. Subsequent UNSAFE_PATH after successful parser return; likely direct entrypoint validation in source but offending field/value not logged. No complete package receipt/chunk, no remaining16 transfer. Conservative cumulative8448646 compressed/41838592 expanded/1626 entries. No package execution, npm, map request, final clearance or acceptance. Disarmed e0e1001c0249d6609a25f3e88426e1b8d7dd8d11. D-151 consumed; no new archive transfer. Next read-only source/manifest evidence review, exact correction proposal if required. P0 11/20 (55%).
