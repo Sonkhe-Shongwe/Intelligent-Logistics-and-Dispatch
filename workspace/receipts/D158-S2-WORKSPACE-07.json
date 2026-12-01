@@ -1,0 +1,55 @@
+{
+  "authority": "D-158/D-159",
+  "checks": {
+    "child_exit": 1,
+    "error": null,
+    "offline_gate": true,
+    "raw_sha256": "aae5a5a6389ce7fea818d3b2ab30df23e0c29744d318858d3d16d4f16461328a"
+  },
+  "kind": "owner_local_s2",
+  "manifest_head": "c6e3c4779f1c7d8d6b136b45cb2f6fa313299a96",
+  "proof": {
+    "acquisition": [
+      {
+        "bytes": 2,
+        "encoding": "identity",
+        "kind": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+        "mime": "OTHER",
+        "ms": 984.0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "status": 200,
+        "url": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk"
+      },
+      {
+        "bytes": 3489783,
+        "encoding": "identity",
+        "kind": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+        "mime": "application/octet-stream",
+        "ms": 20000.0,
+        "status": 200,
+        "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz"
+      }
+    ],
+    "browser": null,
+    "browser_mode": "owner_existing_browser",
+    "cleanup": true,
+    "errors": [
+      "TimeoutError"
+    ],
+    "fixture_csp": false,
+    "offline_tests": 63,
+    "owner_browser_confirmed": true,
+    "provider": [],
+    "provider_forwarded_bytes": 0,
+    "proxy": null,
+    "split_evidence": null,
+    "split_protocol": "local-auto-live-manual-v1",
+    "status": "HELD"
+  },
+  "result": "HELD",
+  "runner_blob": "4fa5ab7d00bc39f0e009f1d226d15ba54817b56e",
+  "schema": 1,
+  "source_sha": "caf551c1aefcae8c24766b1900d3dcf246c4a2be",
+  "source_tree": "cf9ed99a804a57c49d84107ed7a9f918b6b490bd",
+  "task_id": "D158-S2-WORKSPACE-07"
+}
