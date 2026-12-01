@@ -157,3 +157,6 @@ D-150 [exact archive diagnostic receipt](engineering/m0/P0_D150_GEOJSON_HEADER_D
 
 
 D-151 [actual receipt](engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json): 226 pins, syntax, 29 original/prior and 54 candidate checks passed, exact GeoJSON five headers accepted; later UNSAFE_PATH, no package record, remaining16 untouched. Consumed/disarmed; 11/28 completed inspections, P0.11 NOT_RUN, P0 55%. No new transfer or acceptance.
+
+
+D-152 [verified receipt](engineering/m0/P0_D152_A2A_STATIC_COLLECTION_RECEIPT.json): run46566957055 success, 228 pins, 120 checks, 17 new static records and 102 stage records independently verified, total28/28. GeoJSON empty main confirmed; residual synthetic MZ finding identified, not live finding. All package dispositions REVIEW_REQUIRED, P0.11 NOT_RUN, P0 55%. No installation, runtime, map transfer or clearance; consumed/disarmed; independent rights/security/provenance review next.
