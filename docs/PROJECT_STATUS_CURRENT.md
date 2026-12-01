@@ -203,3 +203,5 @@ D-154 [verified provenance collection](engineering/m0/P0_D154_NESTED_PROVENANCE_
 D-160: owner Administrator PowerShell requirement confirmed; prior S2 pre-execution guard stopped, no receipt branch. Admin-compatible launcher C2 offline PASS, 261 pins/16 regression groups/28 proof cases; physical token launch and S2 receipt pending; no change to P0 55% or P0.11 PARTIAL.
 
 D-160 [actual owner receipt](continuation/D160_OWNER_TOKEN_HELD_RECEIPT.json): Administrator workspace and receipt publication PASS, offline gate PASS, child selection HELD STANDARD_TOKEN_UNAVAILABLE, no map/provider proof. Original S2 workspace task consumed; no replay. P0 55%.
+
+Existing-browser S2 replacement source prepared; custom native token launch retired from active design. Prior S2 workspace task consumed before provider execution; fresh task pending offline verification. P0 55%, P0.11 PARTIAL, R0.
