@@ -166,3 +166,6 @@ P0.11 [independent static readiness review](engineering/m0/P0_11_STATIC_READINES
 
 
 P0.11 [D-153 exact provenance and offline rights proposal](engineering/m0/P0_11_D153_PROVENANCE_EXECUTION_PROPOSAL.md): metadata2/advisory union30/conditional repeats2, exact older pins distinct; asset metadata and rights reviewed; no implementation, CI, acquisition or clearance. P0.11 NOT_RUN, P0 55%.
+
+
+D-153 [verified actual receipt](engineering/m0/P0_D153_PROVENANCE_NESTED_SOURCE_HOLD_RECEIPT.json): metadata2/advisory union30 no matches, MapLibre 787-member inventory/magic and publisher notice exact hash verified, 8 chunks independently reconstructed; MAP_SOURCE_NESTED hold, style-spec not requested. Prior28 records retained, no clearance/runtime/points, P0 55%, P0.11 NOT_RUN; consumed/disarmed.
