@@ -1,5 +1,7 @@
 # Use-case and permission specification | current v1.2 draft
 
+D-155 [delivery](GEOSPATIAL_AND_R0_DIRECTIVE.md): map/fresh route requests may be unavailable; scoped local list/filter, committed facts and labelled fixture remain. UC-02/04/05/07/11/12/14 preserve route suitability and independent validation; no fabricated geometry or unsafe plan. Server-only route key and no role gains paid use or private egress.
+
 15 principal demo use cases from B16A/B18, expanded as proposals for owner review. Business actors are responsibilities, not automatically login accounts. All commands require server-side scoped grant and expected versions; hard rules cannot be bypassed. Actor-to-FR mapping is explicit per requirement in [traceability](REQUIREMENTS_TRACEABILITY.md). Primary workflow contracts below; linked BR13 and proof references per requirement. No use case implemented.
 
 ## UC-01 | Monitor national operations

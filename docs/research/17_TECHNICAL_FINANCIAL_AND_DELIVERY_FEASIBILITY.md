@@ -1,5 +1,7 @@
 # Batch 17 | Technical, financial and delivery feasibility
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Historical cost scenarios and offline storage estimates are comparators, not current budgets. Strict no-billing and lighter online profile govern. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Bounded package accepted for progression only after owner 'next'; live state governs. Owner "next" after Batch 16A review accepts that bounded consolidation for progression only and authorises this research. D-084–086 binding; D-087–089 candidates. No installation, downloads of datasets, code, prototype, actual account creation, purchase, deployment or benchmark execution authorised. This report is documentation and a risk-first proof plan, not measured feasibility certification.
 
 ## 1. Scope and decision basis

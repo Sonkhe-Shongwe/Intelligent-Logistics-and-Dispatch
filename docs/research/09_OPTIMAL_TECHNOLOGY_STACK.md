@@ -1,5 +1,7 @@
 # Batch 09 | Optimal technology stack
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. MapLibre/OpenFreeMap and conditional HeiGIT candidates supersede offline-only delivery. Remaining stack choices retain conditional status. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 09 review and Batch 10 preview; live state governs status; no proposed decisions approved. Owner "next" following Batch 08 review and Batch 09 preview authorises this research and acceptance of Batch 08 bounded package for progression only. No stack, package, purchase, prototype, deployment or implementation approved.
 
 ## 1. Scope and criteria

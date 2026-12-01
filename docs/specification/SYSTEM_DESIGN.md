@@ -1,10 +1,12 @@
-# System design | current v1.2 draft
+# System design | current v1.3 draft
+
+[D-155 architecture](GEOSPATIAL_AND_R0_DIRECTIVE.md) governs provider adapters, privacy, quotas, attribution, outage and hard no-billing. DB/API/events/solver/physical controls preserved.
 
 Candidate architecture, not a final selected production stack. D-115 supersedes D-109 conditional PostgreSQL primary direction: patched SQLite conditional local-first single-engine candidate, subject to provider-specific Identity, recovery, spatial and physical load proof. PostgreSQL comparator and possible reconsideration only; no PostGIS or host approved. D-116 approves architecture and benchmark preparation candidates only. D-104 and D-091/099 are prior comparative proposals, not competing live selections. [Actual bounded provider comparison](../engineering/m0/P0_B_PROVIDER_COMPARISON.md) and [hardware-aware review](../engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md) inform further research. One DB engine preferred for local and remote if proven. D-085 supersedes D-053/D-079 no-login. D-101/102 govern desktop-first web/PWA and R0 target. [Detailed research blueprint](../research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md), [B18 addendum](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md).
 
 ## Architecture and delivery
 
-React/TypeScript/Vite compiled assets served same origin by candidate ASP.NET Core .NET 10 modular monolith; domain and use-case ownership independent of infrastructure/UI, EF Core storage, REST DTOs, SignalR projections, OR-Tools native .NET candidate, MapLibre + licensed tiles, private Valhalla adapter, durable custom event scheduler. Node build-time only; native Windows published local runtime and launcher first, Docker conditional. One codebase, separate local and hosted config/secrets/DB/keys/seed, no silent sync. Optional hosted demonstration unresolved: prior Render Free + Neon Free/Supabase PostgreSQL candidates are historical comparators, not a durable SQLite hosting plan. Verify R0 durable single-instance storage and persistent keys or seek explicit local-only defer; no mandatory remote database. No cloud login provider required. PWA manifest/standalone support, public versioned static assets only; no private cache or offline write queue. Installed remote PWA does not start local backend. Use explicit offline local launcher and prepared licensed assets. No microservices or duplicate frontend.
+React/TypeScript/Vite compiled assets served same origin by candidate ASP.NET Core .NET 10 modular monolith; domain and use-case ownership independent of infrastructure/UI, EF Core storage, REST DTOs, SignalR projections, OR-Tools native .NET candidate, locally bundled MapLibre with preferred online OpenFreeMap candidate, backend-only route adapter with preferred HeiGIT candidate subject to current terms/quota/HGV verification, durable custom event scheduler. Node build-time only; native Windows published local runtime and launcher first, Docker conditional. One codebase, separate local and hosted config/secrets/DB/keys/seed, no silent sync. Optional hosted demonstration unresolved: prior Render Free + Neon Free/Supabase PostgreSQL candidates are historical comparators, not a durable SQLite hosting plan. Verify R0 durable single-instance storage and persistent keys or seek explicit local-only defer; no mandatory remote database. No cloud login provider required. PWA manifest/standalone support, public versioned static assets only; no private cache or offline write queue. Installed remote PWA does not start local backend. Use explicit local launcher, local app assets and reviewed online geographic resource boundary; offline core/degraded map and routing states. Valhalla/PMTiles alternatives deferred. No microservices or duplicate frontend.
 
 ```mermaid
 flowchart TD
@@ -14,8 +16,11 @@ flowchart TD
  APP --> DB[(Selected local or remote DB)]
  APP --> JOB[Durable jobs and simulation]
  JOB --> SOLVER[Optimisation adapter]
- JOB --> ROUTE[Private routing adapter or labelled fixture]
- UI --> MAP[Licensed map assets]
+ JOB --> ROUTE[Server-side route adapter or labelled fixture]
+ ROUTE --> ORS[Conditional free hosted road routing]
+ UI --> MAP[Reviewed MapLibre renderer]
+ MAP --> TILES[OpenFreeMap candidate: online data]
+ MAP --> DEGRADED[Accessible unavailable/list mode]
 ```
 
 ## Data contract
@@ -30,4 +35,4 @@ SignalR /hubs/operations authorized subscriptions, snapshot watermark plus bound
 
 ## Decision dependencies
 
-Bounded hosted PostgreSQL/SQLite and historical PostgreSQL Identity evidence accepted; actual D-118 SQLite-specific Identity I01–09 passed, current P0.09 restored; physical target Windows joint load, exact deployment rights, native solver/graph, map rendering and offline startup remain open. D-114 permits P0.11–13 read-only preparation while P0.10 held. D-116 approves preparation candidates only; original capabilities and gates unchanged. Optional hosted constraints: Render ephemeral storage and limited free compute, remote DB quota, key persistence, TLS/CSRF, visitor isolation/read-only, no public admin, no upgrade. G17/G18 remain unexecuted; see [verification](VERIFICATION_AND_SECURITY.md). Current free quota/account details and own-code/data licences unresolved. No new code, account, deployment or spending approved. 
+Bounded hosted PostgreSQL/SQLite and historical PostgreSQL Identity evidence accepted; actual D-118 SQLite-specific Identity I01–09 passed, current P0.09 restored; physical Windows joint load, rights, native solver, online map/routing runtime and local core outage recovery remain open. D-155 supersedes offline-only delivery and D-114 current ordering; D-142 simulation PASS and D-154 provenance retained, no runtime or provider selection. Optional hosted constraints: Render ephemeral storage and limited free compute, remote DB quota, key persistence, TLS/CSRF, visitor isolation/read-only, no public admin, no upgrade. G17/G18 remain unexecuted; see [verification](VERIFICATION_AND_SECURITY.md). Current free quota/account details and own-code/data licences unresolved. No new code, account, deployment or spending approved. 

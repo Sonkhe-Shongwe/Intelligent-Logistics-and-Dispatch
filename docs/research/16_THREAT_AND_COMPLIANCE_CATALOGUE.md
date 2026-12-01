@@ -1,5 +1,7 @@
 # Batch 16 | Threat and compliance catalogue
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Original threat IDs retained; online provider privacy, key leakage, quotas and malicious style inputs additionally reviewed. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 > Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
 
 Date: 2026-11-28. PROPOSED. All threats open and untested. Initial profile single trusted local operator, synthetic data only, no mandatory authentication (D-053). Severity is qualitative impact, not measured probability or residual risk. Legal rows are applicability questions and engineering implications, not legal advice or compliance certification.

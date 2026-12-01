@@ -1,5 +1,7 @@
 # Batch 12 | South African external data and integrations
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. No billing-enabled providers; current terms and national coverage require proof; old routing hostname retired. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 > Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
 
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' after Batch 12 review and Batch 13 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 11 review and Batch 12 preview authorises Batch 12 and bounded acceptance of Batch 11 for progression only. D-053 no mandatory login, D-054 LaPioche brand direction (working display LaPioché Logistique). No provider, credentials, subscription, data acquisition, dataset redistribution, implementation or deployment approved.

@@ -1,5 +1,7 @@
 # LaPioché Logistique | Company and product discovery baseline
 
+**D-155:** [approved new direction](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), free by design, no billing dependency, local operational data/independent logistics logic, online geography. Nationwide fictional distribution and all core capabilities retained.
+
 28 November 2026. Product direction with historical company hypotheses; not a signed-off functional specification.
 
 ## Owner direction
@@ -32,4 +34,4 @@ Desktop-first web and optional PWA direction approved (D-101); exact language, s
 ## Delivery and visual population amendment
 D-101–103: desktop-first web with optional PWA, R0 additional subscription target and realistic unique synthetic employee/vehicle imagery. No exact asset count, DB/host or generation method approved; [B18 addendum](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md).
 
-Delivery clarification (D-101, no new decision): LaPioché is a functional desktop-first full-stack web application, optionally installable as a PWA. Standalone browser-managed window and desktop shortcuts are intended where supported. A complete offline demo requires packaging/launching the local backend and database and supplying required local assets; a PWA alone is not the backend installer. No separate native desktop UI or mobile application planned. Hosted access is optional, not implemented or approved for provisioning. Installation and offline recovery still require P0.19 and later release evidence. This clarifies existing direction, not a new product approval.
+Delivery clarification (D-101, no new decision): LaPioché is a functional desktop-first full-stack web application, optionally installable as a PWA. Standalone browser-managed window and desktop shortcuts are intended where supported. D-155 local-first delivery requires packaged backend/database and local app assets for core operation; online geography can be unavailable and clearly labelled, full offline geography deferred. A PWA alone is not the backend installer. No separate native desktop UI or mobile application planned. Hosted access is optional, not implemented or approved for provisioning. Installation and offline recovery still require P0.19 and later release evidence. This clarifies existing direction, not a new product approval.

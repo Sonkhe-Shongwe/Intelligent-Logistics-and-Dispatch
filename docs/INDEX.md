@@ -1,5 +1,7 @@
 # Documentation index
 
+**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
+
 | Document | Ownership |
 | --- | --- |
 | [Start here](../START_HERE.md) | Human entry point and portable prompt |

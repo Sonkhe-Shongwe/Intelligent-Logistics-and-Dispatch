@@ -1,5 +1,7 @@
 # Batch 06 | Algorithms and intelligent dispatch
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Independent solver and constraint validation retained; hosted road matrix separate, no requests per solver iteration. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 06 review and Batch 07 preview; live state governs status; no proposed decisions approved. Owner "next" following Batch 05 review and Batch 06 preview authorises Batch 06 and acceptance of bounded Batch 05 research for progression only. No solver, stack, data, implementation or experimental execution approved.
 
 ## 1. Scope and evidence

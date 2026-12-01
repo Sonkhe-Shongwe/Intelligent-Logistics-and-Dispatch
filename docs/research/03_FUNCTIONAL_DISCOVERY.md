@@ -1,5 +1,7 @@
 # Batch 03 | Complete functional discovery
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. National operational scope and original workflows retained; geographical services may degrade explicitly. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded research package accepted for progression 2026-11-28 by owner 'nex' following review and Batch 04 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 02 review and Batch 03 preview interpreted as acceptance of Batch 02 bounded evidence for progression and authorisation of Batch 03, not approval of any proposed product or stack. No code, runtime tests, paid services, source reuse or deployment.
 
 ## 1. Scope, evidence and method

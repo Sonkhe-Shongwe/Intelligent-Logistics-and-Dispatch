@@ -1,5 +1,7 @@
 # Batch 16A | Graduate portfolio scope consolidation
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Local interview core, online geographical services and explicit outage mode; no billing or mandatory public host. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Bounded package accepted for progression only after owner 'next'; live state governs. Internal synthesis of Batches 01–16, not a new external research survey or implementation. Owner clarified this is a graduate CV project to demonstrate in interviews, requested uncomplicated login and a controllable database, asked about easy deployment, and replied "okay i agree with you next" to the local-first, simple username/password, single deployable application and cloud-ready recommendation. Interpret this as approval of direction, acceptance of Batch 16 for progression only and authority for this consolidation. No provider selection, expenditure, deployment, prototype, installation or implementation approved.
 
 ## 1. Product objective and boundaries

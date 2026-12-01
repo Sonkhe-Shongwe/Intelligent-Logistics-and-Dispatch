@@ -1,5 +1,7 @@
 # Continuation | Recovery and ownership contract
 
+D-155 [geospatial and no-billing directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) supersedes offline-only delivery assumptions, not recovery/authority controls. Do not reactivate consumed D-146–154 or offline preparation automatically; no billing path or new provider execution inferred.
+
 Adapted from PilotODIN continuation v2, not a copy of its product-specific policies. Reference: [PilotODIN AGENTS](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7489365b3f6488792c09989eec04c9fcd8f42c14/AGENTS.md) and [v2 protocol](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7489365b3f6488792c09989eec04c9fcd8f42c14/docs/continuation/PROTOCOL.md), inspected 28 November 2026.
 
 ## Ownership and precedence

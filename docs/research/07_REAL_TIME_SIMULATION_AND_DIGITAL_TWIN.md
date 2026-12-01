@@ -1,5 +1,7 @@
 # Batch 07 | Real-time simulation and digital-twin-inspired operations
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Durable local simulation and labelled fixture retained; no route request per tick and map outage does not alter facts. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 07 review and Batch 08 preview; live state governs status; no proposed decisions approved. Owner "next" following Batch 06 review and Batch 07 preview interpreted as acceptance of bounded Batch 06 research for progression and authorisation of Batch 07 only. No implementation, library, dataset, stack, provider, paid service or deployment approved.
 
 ## 1. Scope and evidence

@@ -1,5 +1,7 @@
 # LaPioche | Agent instructions
 
+**D-155 precedence:** [current direction](docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). No billing-enabled new service, payment method, paid trial or overage. Online map/routing preferred candidates, local core/degraded mode retained; offline graph/tiles deferred. Exact provider adoption, accounts, service probes, CI and M1 remain separately authorised. No security/rights relaxation.
+
 Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Active branch: main unless the owner explicitly changes it.
 
 1. Resolve live HEAD; read START_HERE.md and CONTINUATION_STATE.json at that exact commit. If using a local clone, inspect branch, HEAD and dirty state before edits. Preserve unknown or unpublished work.

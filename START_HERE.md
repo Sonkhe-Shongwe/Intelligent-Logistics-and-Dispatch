@@ -1,5 +1,7 @@
 # LaPioché Logistique | Start or resume
 
+**Current D-155 direction:** [geospatial and strict no-billing directive](docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). Local-first core, online geographical candidates, no new billing path, offline geography deferred. Read live task; prior offline proposals are historical, not execution authority.
+
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
 1. Resolve the actual main branch HEAD. Read this file, [AGENTS.md](AGENTS.md), [CONTINUATION_STATE.json](CONTINUATION_STATE.json) and the [continuation protocol](docs/continuation/PROTOCOL.md) at that exact commit.

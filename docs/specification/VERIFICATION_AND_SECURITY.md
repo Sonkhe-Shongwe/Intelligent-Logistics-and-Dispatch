@@ -1,6 +1,8 @@
-# Verification, security and acceptance | current v1.2 draft
+# Verification, security and acceptance | current v1.3 draft
 
-All full gates NOT_RUN. Existing [G17](../research/17_FEASIBILITY_PROOF_CATALOGUE.md), [G18](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md), [Q15](../research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) and earlier gates retained by ID. This is the current interpretation of superseded expectations, not a test receipt. D-085 login, D-086 local control, D-101 PWA and D-102 R0 apply.
+[D-155 directive](GEOSPATIAL_AND_R0_DIRECTIVE.md) adds exact provider rights, remote resource validation, bounded quotas and no-billing. No documentation credit or physical waiver.
+
+All full gates NOT_RUN. Existing [G17](../research/17_FEASIBILITY_PROOF_CATALOGUE.md), [G18](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md), [Q15](../research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) and earlier gates retained by ID. This is the current interpretation of superseded expectations, not a test receipt. D-085 login, D-086 local control, D-101 PWA and D-102/D-155 strict R0/no-billing apply. D-155 supersedes offline-only geography/graph for initial release; original functional/safety outcomes retained.
 
 | Original gate | Current proposed expectation (supersedes no-login/provider-only wording) |
 | --- | --- |
@@ -8,7 +10,11 @@ All full gates NOT_RUN. Existing [G17](../research/17_FEASIBILITY_PROOF_CATALOGU
 | G14-02, G15-10, Q15-20 | Fresh launch -> genuine seeded login -> scoped shell, map/dispatch; invalid login denied; no external registration/account; synthetic/clock indicators |
 | Q15-23, G15-12, G16-02/03, G17-02 | Actual authenticated principal, role/facility/workspace checks on read/write/export/job/hub; logout, expiry, CSRF, throttle, forged actor, direct API denial and no partial effects; no secrets |
 | G10-05/08, G15-06, Q15-05/06/15/24, G17-03/04, G18-02 | Actual selected provider, atomic interval and stock guards, scope FK, coordinate/distance oracle, migrations and isolated restore, resource/throughput, native patched SQLite if chosen; PostGIS-specific tests only when actual extension selected |
-| G17-10/11, G18-01/03/05 | Optional separately authorised hosted profile HTTPS, persistent DB/key ring and protected admin, limited visitor/read-only isolation, PWA cache/logout/update, cold start/redeploy, actual free quota and no-charge safeguards; if unavailable explicitly defer online |
+| G17-01, G18-01, G17-12 | Actual local launcher/core login, committed facts, labelled simulation/fixture, internet-off recovery, explicit map/routing unavailable, no private cache/fake offline geography; reconnect and two rehearsals |
+| G17-05 | Actual verified-free no-billing routing candidate: profile/geometry/directional matrix parity, regional restriction/one-way/unreachable/border negatives and national coverage/limit disposition; unknown suitability blocks publication |
+| G17-06 | Actual licensed online map, reviewed resource allowlist, visible attribution, list/filter/selection, 150 assets/100 routes, p95 <=500ms proposed, actual target WebGL, outage/stale/accessibility and no private egress |
+| G17-09 | Physical Windows joint browser/app/solver/selected route adapter, same resource/headroom/latency gates, provider delay separate; no hosted substitution |
+| G17-10/11, G18-03/05 | Optional authorised hosted HTTPS, persistent DB/key ring, protected admin, limited visitor/read-only isolation, cold start/redeploy, actual current no-billing terms/quotas; otherwise explicit host deferral, not online mapping |
 | G14-01/06/07/08/13, G18-04 | Owner review design, actual render at 1366x768 and 1920x1080, keyboard/zoom/contrast/reduced motion, asset sample rights and IDs, bundle/map performance |
  
 Auth: Identity candidate with framework password hashing, no custom crypto, seeded fictional account credentials provisioned outside Git, secure cookie/session expiry, CSRF and login throttling, server grants and default deny. Optional public read-only sample must not expose admin, private data or writable shared state. Separate local/host environments, secrets and data; persistent key ring protected, actual TLS/proxy config verified. Preserve [B16 threat controls](../research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md) except superseded no-login assumptions. Extra proposed negative cases AUTH-01 unauthenticated/wrong-role mutation, AUTH-02 CSRF, AUTH-03 session expiry/logout/revocation including hub, AUTH-04 cross-scope direct API/job/export/reset, AUTH-05 secret/config and key persistence. No security certification.
@@ -21,4 +27,4 @@ Future runs use [receipt template](../engineering/m0/PROOF_RECEIPT_TEMPLATE.json
 
 ## Cloud execution verification
 
-D-106/107 [engineering execution policy](../continuation/CLOUD_ENGINEERING_WORKFLOW.md) requires exact revision/workflow/runner identity, locked dependencies, reviewed actions/imports, fresh security checks, least privilege, bounded runs, sanitised receipts, actual terminal result and strict R0 safeguards. CI correctness does not prove owner-machine performance, local/offline behaviour, hosting or release readiness. Existing gates and acceptance criteria remain unchanged.
+D-106/107 [engineering execution policy](../continuation/CLOUD_ENGINEERING_WORKFLOW.md) requires exact revision/workflow/runner identity, locked dependencies, reviewed actions/imports, fresh security checks, least privilege, bounded runs, sanitised receipts, actual terminal result and strict R0 safeguards. CI correctness does not prove owner-machine performance, local/offline behaviour, hosting or release readiness. Existing IDs and unaffected acceptance remain; D-155 versioned interpretation applies to affected unpassed gates.

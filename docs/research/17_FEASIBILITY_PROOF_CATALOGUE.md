@@ -1,5 +1,7 @@
 # Batch 17 | Feasibility proof catalogue
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Historical gate wording retained by ID; current verification supersedes offline graph/tile assumptions for G17-01/05/06/09/11/12. No full gate PASS inferred. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 2026-11-28. PROPOSED, all NOT_RUN. No actual target hardware or hosted test. F17-01–09 from B16A preserved; below extends them with explicit checks. Use synthetic fixtures, exact commit/runtime/version, independent expected outcome and named test environment; retain failures. Thresholds provisional until B18. No installation/prototype/hosting authority implied.
 
 | ID | Linked proof | Test and evidence | Proposed pass / decision |

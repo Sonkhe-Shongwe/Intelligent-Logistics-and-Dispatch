@@ -1,5 +1,7 @@
 # Batch 03 | Proposed functional requirements catalogue
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Original FR/NFR and AT rows unchanged; current trace and verification govern D-155 delivery. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 > Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
 
 Date: 2026-11-28. All decomposed requirements and priorities are proposals unless explicitly traceable to owner direction D-001–D-004 at capability level. Nothing implemented or tested. C = coherent core candidate; A = advanced candidate; P = pinnacle/stretch candidate. Priorities are not delivery promises; Batch 17 determines feasibility. Acceptance column describes future verification, not observed results. B01/B02 refer to the previous reports, source IDs to the source register. Module identifiers are logical, not separate services. Stable FR IDs retained even if later deferred or superseded.

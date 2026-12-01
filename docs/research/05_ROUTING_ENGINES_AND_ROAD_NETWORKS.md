@@ -1,5 +1,7 @@
 # Batch 05 | Routing engines and road networks
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Hosted free routing preferred; local Valhalla graph deferred. Profile, matrix parity, safety and national disposition retained. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 05 review and Batch 06 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 04 review and Batch 05 preview interpreted as acceptance of bounded Batch 04 evidence for progression and authorisation of Batch 05 only. No renderer, provider, route dataset, budget, prototype or implementation approved.
 
 ## 1. Scope and decision criteria

@@ -1,5 +1,7 @@
 # Local-to-GitHub workflow | v1
 
+D-155 [current delivery](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md): local core with internet-enabled geography, no new billing path, actual local recovery and physical performance remain required; complete offline geography deferred. Git/device workflow unchanged.
+
 Owner requested a local-to-GitHub repository flow and automation. Use the existing repository, not a new remote. GitHub remains authoritative for shared checkpoints; local checkout is the working copy. R0 additional subscription target. GitHub Desktop optional visual client; Git CLI and Python 3.9+ standard library required for the helper (no pip dependencies). Verify actual Windows tools before installing anything. No automatic background pushes, no scheduled work, no CI workflow enabled, no deployment. Historical local-first execution preference is superseded by D-106/107; [cloud-first policy](CLOUD_ENGINEERING_WORKFLOW.md) controls current routing. This document remains the safe local fallback and device-specific execution protocol.
 
 ## 1. First clone on Windows

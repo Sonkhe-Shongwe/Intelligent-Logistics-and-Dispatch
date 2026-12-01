@@ -1,5 +1,7 @@
 # Batch 16 | Security, privacy, legal requirements and licensing
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Provider terms/attribution/retention and remote request boundary; no real data, rights clearance or security relaxation. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 > Historical research and candidate evidence. D-085 supersedes D-053/D-079 no-login assumptions; genuine seeded local authentication, server-side scoped permissions and no anonymous public writes now govern. D-104 renews PostgreSQL/SQLite comparison without selecting an engine. For current engineering interpretation and gate variants, read [specification v1.2](../specification/README.md) and [verification](../specification/VERIFICATION_AND_SECURITY.md). Original historical evidence and IDs retained; live state governs progress.
 
 Date: 2026-11-28. Status: bounded package accepted for progression only on 2026-11-28; live state governs. No security or legal gate accepted as passed. Owner "next" after Batch 15 review and preview authorises this research and closes Batch 15 for bounded progression only. D-053 no mandatory login, D-054 brand direction and D-069 theme flexibility apply. No actual legal certification, data access, security tests, installations, accounts, external notifications, licence selection, deployment or implementation approved.

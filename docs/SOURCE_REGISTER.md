@@ -612,6 +612,17 @@ Register material inspected sources, not merely suggested links. Source IDs, URL
 | S-586 | [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits) | 2026-11-29 | Indexed six-hour hosted job limit; proposed 30/45-minute caps require explicit approval. |
 | S-587 | [GitHub runner eligibility](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) | 2026-11-29 | Indexed free standard public compute; no billing audit. |
 | S-588 | [Browser performance recording](https://learn.microsoft.com/en-us/microsoft-edge/devtools/performance/performance-reference) | 2026-11-29 | Indexed event timing/rAF; proposed real UI measurement only. |
+| S-589 | [OpenFreeMap public instance](https://openfreemap.org/) | 2026-12-01 | No fees/key/account/request caps advertised, commercial use, no SLA; no live request. |
+| S-590 | [OpenFreeMap terms](https://openfreemap.org/tos/) | 2026-12-01 | As-is, may cease, no unauthorised automated collection; no adoption. |
+| S-591 | [OpenFreeMap privacy](https://openfreemap.org/privacy/) | 2026-12-01 | Minimal routine logs, temporary IP security logs/CDN possible. |
+| S-592 | [OpenFreeMap quick start](https://openfreemap.org/quick_start/) | 2026-12-01 | Candidate style, Vite worker, offline restrictions; no style/tiles requested. |
+| S-593 | [HeiGIT routing migration](https://ask.openrouteservice.org/t/deprecating-api-openrouteservice-org-in-favour-of-api-heigit-org/7912) | 2026-12-01 | New endpoint structure. |
+| S-594 | [HeiGIT old API removal](https://ask.openrouteservice.org/t/url-api-openrouteservice-org-removed/8189) | 2026-12-01 | 25 Nov announcement, removed 24 Nov 2026. |
+| S-595 | [openrouteservice FAQ](https://giscience.github.io/openrouteservice/frequently-asked-questions) | 2026-12-01 | Person-bound key/server-side, rolling limits 403/429, graph updates; no live entitlement. |
+| S-596 | [Reference Standard plans](https://staging.openrouteservice.org/plans/) | 2026-12-01 | Older official reference limits, not confirmed current quota. |
+| S-597 | [Reference API restrictions](https://staging.openrouteservice.org/restrictions/) | 2026-12-01 | 3500 ordinary/25 dynamic cells reference; HGV/account applicability unverified. |
+| S-598 | [Current terms clarification](https://ask.openrouteservice.org/t/standard-plan-commercial-use-attribution-caching-and-licensing-questions/8137) | 2026-12-01 | Staff directs to current ToS, retention/licence OPEN. |
+| S-599 | [HeiGIT account plans](https://account.heigit.org/info/plans) | 2026-12-01 | No readable lines, not verified; no signup/billing/account access. |
 
 Batch 01 inspected the above web pages; no external assets acquired or reuse licences established. Failed/incomplete source retrieval is recorded in the [Batch 01 report](research/01_LOGISTICS_DOMAIN_RESEARCH.md). Candidate sources in the research plan are not verified findings.
 

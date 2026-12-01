@@ -1,5 +1,7 @@
 # Batch 18 | Delivery, zero-cost target and synthetic visual population addendum
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. G18 IDs retained; G18-01 local core outage/degraded mode, G18-03/05 optional no-billing hosting. Asset sample unchanged. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 28 November 2026. Owner asked for unique vehicle imagery and realistic fictional employee faces, responded "excelent" to proposed visual asset population, raised zero-cost remote database/login, and said "okay next" after desktop-first web application with optional PWA recommendation. Interpret as acceptance of those product directions and bounded Batch 18 research for closure, not exact asset counts, database/host selection, acquisition, spending, image generation or implementation authority. D-101–103 record the direction; D-104/105 are proposals. This addendum supersedes conflicting SQLite-first emphasis as a candidate ranking only, not an approved stack. Existing D-084–086/096, 106 requirements and all correctness/security gates remain.
 
 ## 1. Web-first delivery

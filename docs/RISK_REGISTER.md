@@ -185,6 +185,10 @@ Batch 16A scope amendment: D-085 replaces no-login assumption; D-086 adds option
 | R-136 | Free hosting suspension, overrun, ephemeral state or remote DB quota | High (proposed) | G17-10/11, G18-03/05 |
 | R-137 | PWA caches private/stale data or implies unsupported offline operation | Critical (proposed) | G18-01, AUTH-03/04 |
 | R-138 | Synthetic asset duplication, inconsistency, rights, allowance or size | High (proposed) | G18-04 |
+| R-139 | Free provider changes terms, introduces billing or ceases service | High | D-155, G17-06/11, G18-03 |
+| R-140 | Hosted route quotas, HGV matrix limits or key leakage block valid plans | Critical | D-155, G17-05/07 |
+| R-141 | Remote style/TileJSON/resource redirect, viewport leakage or unavailable map causes privacy/security or misleading UI | Critical | D-155, G17-06, G16 |
+| R-142 | Provider result reuse/attribution/share-alike terms or changing route data invalidate reproducibility | High | D-155, G17-05/11, G18-05 |
 
 Mitigations and proof plan: [Batch 17](research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No observed defects, residual likelihood unmeasured.
 
@@ -207,3 +211,8 @@ R-129/R-32: owner Windows usable RAM 7.8 GiB, observed available 0.69–0.89 GiB
 ## Observed feasibility risk indicators (30 November 2026)
 
 D-142 native diagnostic and actual integrated short pilot/1x/10x/60x sustained proofs demonstrate hosted foreground, ownership and cleanup at tested scope. Prior startup, focus and CIM failures remain documented in the [failure-chain review](engineering/m0/P0_D142_BROWSER_FAILURE_ROOT_CAUSE_REVIEW.md). All three hosted sustained lanes passed at bounded synthetic scope; actual physical joint workload, full production throughput and resource headroom remain unverified. R-129/R-32 physical Windows headroom remains open; hosted evidence does not substitute. R-113/114 all three sustained lanes consumed/disarmed; no next activation. R-127/R-135 exact proof-use security and package integrity passed at recorded scope, not production redistribution or complete security clearance. Routing/map/solver and local/offline remain held. No risk closure or new IDs. [1x receipt](engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json), [10x receipt](engineering/m0/P0_D142_S10_LOAD10_RECEIPT.json), [60x receipt](engineering/m0/P0_D142_S10_LOAD60_RECEIPT.json).
+
+
+## D-155 risk disposition (1 December 2026)
+
+[Directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). R-06/11/30/31/34/35/41/69/95/123/136/137 open; offline graph/tile storage risk deferred, not closed. R-139–142 open: reject billing dependency, verify current terms/entitlement before service use, exact HTTPS allowlist, server-only personal API key, fictional coordinates, bounded quotas, no paid or car/straight-line fallback. Visible attribution, explicit stale/unavailable, accessible list, validated profile/matrix and permitted retention only. No live provider/physical/runtime/rights clearance.

@@ -1,5 +1,7 @@
 # Batch 18 | Implementation and graduate demonstration roadmap
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Current P-series workflow supersedes offline geography sequencing; historical roadmap retained, future phases unapproved. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date 2026-11-28. Historical proposed planning baseline; live state governs actual progress. This is a future work sequence, not authorisation or an implementation progress ledger. Use [master blueprint](18_MASTER_RECONSTRUCTION_BLUEPRINT.md), [requirements matrix](18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md), B17 G17-01–12, B15 Q15-01–26 and earlier gates. Implementation will need a new authorised live task and actual receipts, not this static roadmap. No actual code, downloads, installation or design file.
 
 ## M0 | Prove before committing to stack (20–40 focused hours estimate)

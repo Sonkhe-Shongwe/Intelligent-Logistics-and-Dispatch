@@ -1,5 +1,7 @@
 # Batch 04 | Map technologies and geospatial engineering
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Online OpenFreeMap preferred over mandatory offline basemap/PMTiles; preserve map/list, accessibility, rights and performance. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 04 review and Batch 05 preview; live state governs status; no proposed decisions approved. Owner "nex" after Batch 03 review and Batch 04 preview interpreted as acceptance of bounded Batch 03 package for progression and authorisation of Batch 04 only. No product/stack/provider approval implied. Scope: geospatial documentation research, recommendation and future proof plan, not implementation, download, API use or measured benchmark.
 
 ## 1. Research questions and constraints

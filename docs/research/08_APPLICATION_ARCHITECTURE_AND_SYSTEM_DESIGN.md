@@ -1,5 +1,7 @@
 # Batch 08 | Application architecture and system design
 
+**Current interpretation notice (D-155, 1 December 2026):** Historical research preserved. Local-first core, internet-enabled geographic adapters; no mandatory offline geography or billing. See [current directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md), [verification](../specification/VERIFICATION_AND_SECURITY.md) and [phase workflow](../specification/PHASE_WORKFLOW.md).
+
 Date: 2026-11-28. Status: bounded package accepted for progression 2026-11-28 by owner 'next' following Batch 08 review and Batch 09 preview; live state governs status; no proposed decisions approved. Owner "next" after Batch 07 review and Batch 08 preview interpreted as acceptance of bounded Batch 07 research for progression and authorisation of Batch 08 only. No architecture, stack, deployment, provider, prototype or spending approved.
 
 ## 1. Scope and drivers
