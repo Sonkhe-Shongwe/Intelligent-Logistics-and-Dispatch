@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-SPLIT-AUDIT-CORE",
-    "parent_sha": "ea6015f846c0166545cfe10812889957b3dc1b52",
+    "id": "LAP-WORKSPACE-V21-SPLIT-AUDIT-NAVIGATION",
+    "parent_sha": "13f7e6c6b89f6a2b0667ae98131c857d26a7c725",
     "date": "2026-12-01",
-    "scope": "Reconcile split offline verification and update core documentation; no executable changes",
+    "scope": "Refresh active navigation and label historical instructions; no new task",
     "state": "RECONCILED"
   },
   "phase": {

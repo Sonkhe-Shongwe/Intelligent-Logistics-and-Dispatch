@@ -104,7 +104,9 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B restore administrator guard failure receipt](engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) (no provider restore attempted; historical recovery; current exception in restore-only plan).
 
 ## Migration and continuity
-- [1 December Workspace V2 and simplified S2 migration](continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md): latest dated snapshot; task02 READY, owner result unknown; recover receipt first.
+- [1 December split V2.1 migration](continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md): latest snapshot; task05 consumed, offline split verified, physical proof pending.
+- [Documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_SPLIT_V21.md), [split method](continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md), [offline receipt](continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json), [V2.1 implementation](continuation/WORKSPACE_V21_IMPLEMENTATION.md).
+- [Earlier V2 migration](continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md): historical task02 snapshot; consumed, do not run.
 - [Earlier 1 December D-155 handoff](continuation/MIGRATION_HANDOFF_2026-12-01.md): historical only.
 - [30 November migration handoff](continuation/MIGRATION_HANDOFF_2026-11-30.md), [document audit](engineering/m0/DOCUMENTATION_AUDIT_2026-11-30.md): historical snapshot; live state governs.
 - [Migration handoff, 29 November 2026](continuation/MIGRATION_HANDOFF_2026-11-29.md) (D-125 issued, exact recovery path, historical snapshot; D-125 consumed, do not replay).

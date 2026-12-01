@@ -1,5 +1,7 @@
 # D-158/D-159 | S2 workspace adapter
 
+**Historical adapter evolution.** D-161 supersedes the earlier 100-manual-interaction procedure. See [current split method](WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md), [offline evidence](WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json) and live manifest. Task01–05 consumed; no new session enabled. Do not run historical commands.
+
 **Offline regression PASS; owner-local S2 READY and REQUESTED. Historical direct command retired.** Owner confirms the previous direct S2 command was not executed. D-158 ordinary owner-interactive S2 scope and D-159 verified workspace govern; no fresh approval needed for bounded preparation. Historical direct command retired. [D-158 limits](../engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md), [Workspace V2](WORKSPACE_V2.md), [historical handoff](../engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md).
 
 ## Source and boundaries

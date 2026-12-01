@@ -4,7 +4,7 @@
 
 **D-156:** [proportionate licensing and engineering assurance](docs/DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved); avoid repetitive permissive-licence and provenance investigations without waiving actual rights, security, provider terms or approval boundaries.
 
-**D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. Follow D-160: all owner-facing commands run in Administrator PowerShell. Current S2 uses the owner's existing everyday browser, not a custom token launcher. See [latest migration snapshot](docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md) and the live manifest.
+**D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. Follow D-160: all owner-facing commands run in Administrator PowerShell. Current S2 uses the owner's existing everyday browser, not a custom token launcher. See [latest migration snapshot](docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md) and the live manifest. D-161 [split verification](docs/continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) replaces the old 100-manual-interaction method; no automated live provider traffic.
 
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
