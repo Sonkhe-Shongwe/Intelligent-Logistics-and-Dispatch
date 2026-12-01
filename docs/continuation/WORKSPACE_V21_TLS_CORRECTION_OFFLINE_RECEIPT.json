@@ -1,0 +1,30 @@
+{
+  "operation_id": "LAP-WORKSPACE-OFFLINE-V21-TLS-CORRECTION-20261201",
+  "run_id": 46708957020,
+  "job_id": 142862819564,
+  "attempt": 1,
+  "source_sha": "caf551c1aefcae8c24766b1900d3dcf246c4a2be",
+  "source_tree": "cf9ed99a804a57c49d84107ed7a9f918b6b490bd",
+  "activation_sha": "1c59a46be29f49937d235170fe1da185232f0a89",
+  "disarm_sha": "c293c1d7b43947ff4b9cabfcc8997312bed4ec00",
+  "conclusion": "success",
+  "source_pins": 287,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 9,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 7,
+  "ci_renderer_groups": 4,
+  "guided_state_sequence": "PASS",
+  "actual_activation_renderer_match": "PASS",
+  "s2_proof_selftests": 63,
+  "tls_read_mock_cases": 8,
+  "tls_error_projection": "PASS",
+  "scope": "One standard public hosted Windows x64 job, max10min/5min offline tests; fixed suite, disposable Git fixtures and mocks; no live provider, browser or owner-device execution",
+  "limitations": [
+    "Mocked TLS readiness, not physical TLS acquisition",
+    "No package/provider traffic or physical browser benchmark",
+    "No new P0 acceptance"
+  ]
+}
