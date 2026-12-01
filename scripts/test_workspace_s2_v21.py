@@ -61,6 +61,40 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(w.Hold,"S2_PRIOR_REF"):w.verify_s2_predecessor(p,wrong,{"workspace":{**state["workspace"],"s2_predecessor":wrong["predecessor"]}},latest)
             self.assertEqual(p.remote_ref(b["receipt_ref"]),None)
             self.assertEqual(p.txt("rev-parse","HEAD"),latest)
+    def test_split_manifest_and_projection(self):
+        from copy import deepcopy
+        x=task(6);x["adapter"]=w.S2_V4;self.assertEqual(w.validate_task(x),x)
+        bad=task(5);bad["adapter"]=w.S2_V4
+        with self.assertRaises(w.Hold):w.validate_task(bad)
+        local={"initialParity":True,"webgl2":True,"complete":True,"samples":[{"kind":"list" if i%2==0 else "filter","ms":25} for i in range(100)]}
+        b=legacy.browser()
+        b["visits"]=[{"view":v,"tag":tag,"ms":200,"parity":True if v=="gauteng" else None,"ownerConfirmed":True,"attributionVisible":True} for v,tag in [("gauteng","initial"),("national","view"),("cape","view"),("durban","view"),("gauteng","view"),("gauteng","reconnect")]]
+        b["times"]=[25,30,35];b["measured"]=3;b["p95_ms"]=None
+        kinds=["keyboard","pointer","filter"]
+        b["actions"]=[{"kind":k,"view":"gauteng","online":True,"parity":True} for k in kinds]+[{"kind":"list","view":"gauteng","online":False,"parity":True}]
+        live={"samples":[{"kind":k,"ms":ms} for k,ms in zip(kinds,b["times"])],"visits":b["visits"],"keyboard":True,"pointer":True,"filterSeen":True,"blockedParity":True,"blockedInteraction":True,"staleShown":True,"reconnectParity":True,"reconnected":True}
+        evidence={"sequence":20,"phase":"online","local":local,"live":live}
+        raw={**legacy.raw(),"operation_id":x["id"],"split_protocol":s.SPLIT_PROTOCOL,"split_evidence":evidence,"local_provider_requests":0,"status":"REVIEW_REQUIRED","browser":b}
+        projected=s.sanitise(raw,x["id"]);s.validate_projected(projected,x["id"])
+        self.assertEqual(projected["split_evidence"],evidence)
+        for mutate in ("sample","threshold","phase","pointer","parity","visit","provider"):
+            wrong=deepcopy(raw)
+            if mutate=="sample":wrong["split_evidence"]["local"]["samples"].pop()
+            if mutate=="threshold":
+                for y in wrong["split_evidence"]["local"]["samples"][94:]:y["ms"]=501
+            if mutate=="phase":wrong["split_evidence"]["phase"]="local"
+            if mutate=="pointer":wrong["split_evidence"]["live"]["pointer"]=False
+            if mutate=="parity":wrong["browser"]["final"]["rendered"].pop()
+            if mutate=="visit":wrong["split_evidence"]["live"]["visits"][0]["ownerConfirmed"]=False
+            if mutate=="provider":wrong["local_provider_requests"]=1
+            with self.subTest(mutate=mutate),self.assertRaises(w.Hold):s.sanitise(wrong,x["id"])
+        partial=deepcopy(raw);partial["status"]="HELD";partial["browser"]=None
+        partial["split_evidence"]["local"]["complete"]=False
+        partial["split_evidence"]["local"]["samples"]=local["samples"][:10]
+        partial["split_evidence"]["phase"]="local";partial.pop("local_provider_requests")
+        partial["split_evidence"]["live"]={k:[] if k in ("samples","visits") else False for k in live}
+        out=s.sanitise(partial,x["id"]);s.validate_projected(out,x["id"])
+        self.assertEqual(len(out["split_evidence"]["local"]["samples"]),10)
     def test_raw_binding(self):
         a,b=task(),task(6);raw={**legacy.raw(),"operation_id":a["id"]}
         out=s.sanitise(raw,s.raw_operation(a));s.validate_projected(out,s.raw_operation(a))

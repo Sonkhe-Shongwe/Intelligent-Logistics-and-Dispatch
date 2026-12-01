@@ -281,7 +281,11 @@ def split_complete(d,b):
     a,l=d["local"],d["live"]
     order=[("gauteng","initial"),("national","view"),("cape","view"),("durban","view"),("gauteng","view"),("gauteng","reconnect")]
     vs=l["visits"]
-    return bool(a["complete"] and d["phase"]=="online" and l["keyboard"] and l["pointer"] and l["filterSeen"] and l["blockedParity"] and l["blockedInteraction"] and l["staleShown"] and l["reconnectParity"] and l["reconnected"] and {x["kind"] for x in l["samples"]}.issuperset({"keyboard","pointer","filter"}) and [(v["view"],v["tag"]) for v in vs]==order and all(v["ownerConfirmed"] and v["attributionVisible"] and (v["view"]!="gauteng" or v["parity"] is True) for v in vs) and b["visits"]==vs and b["times"]==[x["ms"] for x in l["samples"]] and all(b[k]==l[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["errors"])
+    final=b["final"];selected=[] if final["selected"] is None else [final["selected"]]
+    expected=[i for i in range(150) if not final["filter"] or i%2==0]
+    parity=(final["view"]=="gauteng" and final["online"] and not final["blocked"] and final["ready"] and final["expected"]==expected and final["listed"]==expected and final["rendered"]==expected and final["routes"]==list(range(100)) and final["selection"]==selected and final["pressed"]==selected and all(x in expected for x in selected))
+    kinds=[x["kind"] for x in b["actions"] if x["online"] and x["view"]=="gauteng" and x["parity"] is True]
+    return bool(parity and b["measured"]==len(l["samples"]) and kinds==[x["kind"] for x in l["samples"]] and any(not x["online"] and x["view"]=="gauteng" and x["parity"] is True for x in b["actions"]) and a["complete"] and d["phase"]=="online" and l["keyboard"] and l["pointer"] and l["filterSeen"] and l["blockedParity"] and l["blockedInteraction"] and l["staleShown"] and l["reconnectParity"] and l["reconnected"] and {x["kind"] for x in l["samples"]}.issuperset({"keyboard","pointer","filter"}) and [(v["view"],v["tag"]) for v in vs]==order and all(v["ownerConfirmed"] and v["attributionVisible"] and (v["view"]!="gauteng" or v["parity"] is True) for v in vs) and b["visits"]==vs and b["times"]==[x["ms"] for x in l["samples"]] and all(b[k]==l[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["errors"])
 
 class Session:
     def __init__(self,split=False,snapshot_path=None):
@@ -412,6 +416,51 @@ def server_tests():
         R.clear();R.update(snapshot)
         need(not thread.is_alive(),'LOCAL_SERVER_TEST')
 
+def split_server_tests():
+    # Real loopback HTTP, no network forwarding or browser/package acquisition.
+    from unittest.mock import patch
+    snapshot=json.loads(json.dumps(R))
+    with tempfile.TemporaryDirectory(prefix="lap-split-test-") as temp:
+        path=pathlib.Path(temp)/"partial.json";s=Session(split=True,snapshot_path=path);s.start=time.monotonic()
+        R["provider"]=[];R["provider_forwarded_bytes"]=0
+        h=create_server({},s);thread=threading.Thread(target=h.serve_forever,kwargs={"poll_interval":0.05});thread.start()
+        def call(method,route,d=None,origin=None):
+            conn=http.client.HTTPConnection("127.0.0.1",h.server_port,timeout=3)
+            try:
+                headers={"Origin":origin or s.origin,"Sec-Fetch-Site":"same-origin","Content-Type":"application/json"}
+                conn.request(method,route,body=None if d is None else canonical(d),headers=headers)
+                res=conn.getresponse();res.read();return res.status
+            finally:conn.close()
+        def fixture(n=0,seq=1,complete=False):
+            return {"sequence":seq,"phase":"local","local":{"initialParity":True,"webgl2":True,"complete":complete,"samples":[{"kind":"list" if i%2==0 else "filter","ms":25} for i in range(n)]},"live":{"samples":[],"visits":[],"keyboard":False,"pointer":False,"filterSeen":False,"blockedParity":False,"blockedInteraction":False,"staleShown":False,"reconnectParity":False,"reconnected":False}}
+        try:
+            with patch(__name__+".request",side_effect=AssertionError("external traffic forbidden")) as outbound:
+                need(call("POST","/mode/online",{})==400 and s.mode=="local","SPLIT_TEST")
+                need(call("GET","/ofm/styles/liberty")==503 and outbound.call_count==0 and s.held,"SPLIT_TEST")
+                # A fresh synthetic session state for the remaining bounded tests.
+                s.held=False;R["errors"]=[];R["browser"]=None
+                first=fixture(10)
+                need(call("POST","/snapshot",first,origin="https://example.invalid")==400 and not path.exists(),"SPLIT_TEST")
+                need(call("POST","/snapshot",first)==200 and strict(path.read_bytes())["evidence"]==first,"SPLIT_TEST")
+                need(call("POST","/snapshot",first)==400 and s.partial==first,"SPLIT_TEST")
+                wrong=fixture(20,2);wrong["local"]["samples"][0]["ms"]=26
+                need(call("POST","/snapshot",wrong)==400 and strict(path.read_bytes())["evidence"]==first,"SPLIT_TEST")
+                slow=fixture(100,2,True)
+                for x in slow["local"]["samples"][94:]:x["ms"]=501
+                need(call("POST","/snapshot",slow)==400 and s.partial==first,"SPLIT_TEST")
+                bad=fixture(100,2,True);bad["private"]="forbidden"
+                need(call("POST","/snapshot",bad)==400,"SPLIT_TEST")
+                full=fixture(100,2,True)
+                need(call("POST","/snapshot",full)==200 and strict(path.read_bytes())["evidence"]==full,"SPLIT_TEST")
+                need(call("POST","/mode/online",{})==200 and s.mode=="online" and R["local_provider_requests"]==0 and outbound.call_count==0,"SPLIT_TEST")
+                need(call("POST","/mode/online",{})==400,"SPLIT_TEST")
+                s.start=time.monotonic()-601
+                need(call("POST","/finish",{})==400 and R["browser"] is None and R["split_evidence"]==full and strict(path.read_bytes())["evidence"]==full,"SPLIT_TEST")
+                return 12
+        finally:
+            h.shutdown();h.server_close();thread.join(3);R.clear();R.update(snapshot)
+            need(not thread.is_alive(),"SPLIT_TEST")
+
 RAW_NAME='S2_D158_WORKSPACE_RECEIPT.json'
 def task_identity(args):
     need(len(args)==2 and args[0]=='--task-id','S2_TASK_ID')
@@ -469,7 +518,7 @@ def main():
         if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
     if not offline:R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
     try:
-        R['offline_tests']=tests()+server_tests()
+        R['offline_tests']=tests()+server_tests()+split_server_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'

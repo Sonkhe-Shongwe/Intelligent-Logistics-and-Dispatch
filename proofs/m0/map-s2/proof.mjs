@@ -15,7 +15,7 @@ const list=()=>[...$('list').children].map(x=>+x.dataset.id);
 const rendered=l=>map.getLayer(l)?[...new Set(map.queryRenderedFeatures({layers:[l]}).map(x=>x.properties.id))].sort((a,b)=>a-b):[];
 function state(){return {view,online,blocked,ready,selected,filter,listed:list(),expected:ids(),rendered:rendered('proof-assets'),routes:rendered('proof-routes'),selection:rendered('proof-selected'),pressed:[...$('list').querySelectorAll('[aria-pressed=true]')].map(x=>+x.dataset.id)}}
 function parity(){const s=state(),sel=selected===null?[]:[selected];return s.listed.join()===s.expected.join()&&s.rendered.join()===s.expected.join()&&s.routes.join()===Array.from({length:100},(_,i)=>i).join()&&s.selection.join()===sel.join()&&s.pressed.join()===sel.join()}
-function listUpdate(){const old=$('list');old.replaceChildren(...ids().map(i=>{const b=document.createElement('button');b.dataset.id=i;b.textContent='Fictional asset '+i;b.setAttribute('aria-pressed',String(selected===i));b.onclick=e=>{if(online&&!e.isTrusted)return;if(!online&&!blocked&&(!autoRunning||e.isTrusted))return;select(i,e.isTrusted&&e.detail===0?'keyboard':'list')};return b}));$('selected').textContent=selected===null?'None selected':'Selected asset '+selected}
+function listUpdate(){const old=$('list');old.replaceChildren(...ids().map(i=>{const b=document.createElement('button');b.dataset.id=i;b.textContent='Fictional asset '+i;b.setAttribute('aria-pressed',String(selected===i));b.onclick=e=>{if((online||blocked)&&!e.isTrusted)return;if(!online&&!blocked&&(!autoRunning||e.isTrusted))return;select(i,e.isTrusted&&e.detail===0?'keyboard':'list')};return b}));$('selected').textContent=selected===null?'None selected':'Selected asset '+selected}
 function overlay(){map.addSource('proof-assets',{type:'geojson',data:fc(A)});map.addSource('proof-routes',{type:'geojson',data:fc(T)});map.addLayer({id:'proof-routes',type:'line',source:'proof-routes',paint:{'line-color':'#385f89','line-width':2}});map.addLayer({id:'proof-assets',type:'circle',source:'proof-assets',...(filter?{filter:['==',['get','active'],true]}:{}),paint:{'circle-radius':5,'circle-color':'#17508e','circle-stroke-width':1,'circle-stroke-color':'#fff'}});map.addLayer({id:'proof-selected',type:'circle',source:'proof-assets',filter:['==',['get','id'],selected??-1],paint:{'circle-radius':9,'circle-color':'#e38b20','circle-stroke-width':2,'circle-stroke-color':'#fff'}})}
 function setView(v){view=v;const bounds={gauteng:[[27.72,-26.25],[28.32,-25.65]],national:[[16.4,-34.9],[33.1,-22.1]],cape:[[18.32,-34.06],[18.68,-33.79]],durban:[[30.88,-30.03],[31.13,-29.72]]};map.fitBounds(bounds[v],{padding:35,duration:0});}
 // BEGIN PURE GUIDE
@@ -51,6 +51,7 @@ function changeStyle(useOnline,tag){pending=true;ready=false;controls();loadingS
 function navigate(v){if(!online||pending)return;pending=true;controls();const t=performance.now();setView(v);idle(()=>{visits.push({view:v,tag:'view',ms:performance.now()-t,parity:v==='gauteng'?parity():null,ownerConfirmed:false,attributionVisible:attribution()});report('Confirm visible geography for '+v);checkpoint()})}
 const confirm=document.createElement('button');confirm.textContent='Confirm visible geography';confirm.onclick=e=>{const last=visits.at(-1);if(e.isTrusted&&guide()[0]==='confirm'&&last&&last.view===view&&attribution()){last.ownerConfirmed=true;last.attributionVisible=true;report('Visible geography confirmed: '+view);controls();checkpoint()}else{report('Geography confirmation requires visible map attribution.');controls()}};document.querySelector('.controls').insertBefore(confirm,$('finish'));
 function measure(kind,t){pending=true;controls();idle(()=>{
+  if(finished){const done=autoResolve;autoResolve=null;if(done)done(false);return}
   const ok=view==='gauteng'?parity():null,ms=performance.now()-t;
   if(autoRunning&&!online&&!blocked&&ok&&localSamples.length<100)localSamples.push({kind,ms});
   if(online&&view==='gauteng'&&ok&&times.length<100){times.push(ms);liveSamples.push({kind,ms})}
@@ -65,13 +66,13 @@ function measure(kind,t){pending=true;controls();idle(()=>{
   else checkpoint();
 })}
 function select(i,kind){if(!(['interact','blocked-action'].includes(guide()[0])||(guide()[0]==='local'&&autoRunning))||!ids().includes(i))return;const t=performance.now();selected=i;for(const b of $('list').children)b.setAttribute('aria-pressed',String(+b.dataset.id===i));$('selected').textContent='Selected asset '+i;map.setFilter('proof-selected',['==',['get','id'],i]);measure(kind,t)}
-$('filter').onclick=e=>{if(online&&!e.isTrusted||!online&&!blocked&&(!autoRunning||e.isTrusted))return;if(!(['interact','blocked-action'].includes(guide()[0])||(guide()[0]==='local'&&autoRunning)))return;const t=performance.now();filter=!filter;if(selected!==null&&!ids().includes(selected))selected=null;listUpdate();map.setFilter('proof-assets',filter?['==',['get','active'],true]:null);map.setFilter('proof-selected',['==',['get','id'],selected??-1]);measure('filter',t)};
+$('filter').onclick=e=>{if((online||blocked)&&!e.isTrusted||!online&&!blocked&&(!autoRunning||e.isTrusted))return;if(!(['interact','blocked-action'].includes(guide()[0])||(guide()[0]==='local'&&autoRunning)))return;const t=performance.now();filter=!filter;if(selected!==null&&!ids().includes(selected))selected=null;listUpdate();map.setFilter('proof-assets',filter?['==',['get','active'],true]:null);map.setFilter('proof-selected',['==',['get','id'],selected??-1]);measure('filter',t)};
 map.on('click','proof-assets',e=>{if(e.originalEvent?.isTrusted&&e.features?.length&&(online||blocked))select(e.features[0].properties.id,'pointer')});
 for(const v of ['national','cape','durban','gauteng'])$(v).onclick=e=>{if(e.isTrusted&&guide()[0]===v)navigate(v)};
-$('start').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='start')return;pending=true;controls();try{await snapshotChain;if(snapshotFailed)throw Error('snapshot');await mode('online');changeStyle(true,'initial')}catch{errors.push('snapshot_failed');pending=false;controls()}};
+$('start').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='start')return;pending=true;controls();try{await snapshotChain;if(snapshotFailed||finished)throw Error('snapshot');await mode('online');changeStyle(true,'initial')}catch{errors.push('snapshot_failed');pending=false;controls()}};
 async function mode(v){const r=await fetch('/mode/'+v,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error('mode_hold')}
-$('outage').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='outage')return;pending=true;controls();try{await mode('blocked');blocked=true;changeStyle(false,'blocked')}catch{errors.push('block');pending=false;controls()}};
-$('restore').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='restore')return;pending=true;controls();try{await mode('reconnect');reconnected=true;blocked=false;changeStyle(true,'reconnect')}catch{errors.push('reconnect');pending=false;controls()}};
+$('outage').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='outage')return;pending=true;controls();try{await snapshotChain;if(snapshotFailed||finished)throw Error('snapshot');await mode('blocked');blocked=true;changeStyle(false,'blocked')}catch{errors.push('block');pending=false;controls()}};
+$('restore').onclick=async e=>{if(!e.isTrusted||guide()[0]!=='restore')return;pending=true;controls();try{await snapshotChain;if(snapshotFailed||finished)throw Error('snapshot');await mode('reconnect');reconnected=true;blocked=false;changeStyle(true,'reconnect')}catch{errors.push('reconnect');pending=false;controls()}};
 map.on('error',()=>{errors.push('map_error');report('Map/resource error: finish and preserve hold');pending=false;ready=false;controls()});
 window.addEventListener('error',()=>{errors.push('page_error');controls()});window.addEventListener('unhandledrejection',()=>{errors.push('promise_error');controls()});
 function checkpoint(){
@@ -85,6 +86,7 @@ async function runLocal(){
   autoRunning=true;localInitialParity=parity();controls();
   try{
     if(!localInitialParity||!cap.webgl2)throw Error('local_gate');
+    await checkpoint();
     for(let i=0;i<100;i++){
       if(finished||errors.length||online||blocked||document.visibilityState!=='visible')throw Error('local_action');
       const ok=await new Promise(resolve=>{
@@ -93,9 +95,11 @@ async function runLocal(){
         if(i%2===0){const candidates=[...$('list').children].filter(b=>+b.dataset.id!==selected);candidates[i%candidates.length].click()}
         else $('filter').click();
       });
+      if(finished)return;
       if(!ok||localSamples.length!==i+1)throw Error('local_action');
       if((i+1)%10===0)await checkpoint();
     }
+    if(finished)return;
     localComplete=localSamples.length===100&&sortedLocalP95()<=500&&parity()&&!errors.length;
     if(!localComplete)throw Error('local_gate');
     await checkpoint();

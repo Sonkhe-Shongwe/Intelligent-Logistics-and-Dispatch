@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-SPLIT-PROOF-SOURCE",
-    "parent_sha": "9056bbd9219979a17e751b28c42a88336ab744c4",
+    "id": "LAP-WORKSPACE-V21-SPLIT-REGRESSION-PREPARED",
+    "parent_sha": "45a5b34abaf88eaffe55a3b3335743e60d0497a9",
     "date": "2026-12-01",
-    "scope": "Approved split local automation, manual live spot checks and atomic incremental evidence candidate",
+    "scope": "Split snapshot, mode and final parity regression prepared; no live task",
     "state": "RECONCILED"
   },
   "phase": {
@@ -322,7 +322,8 @@
       "Fixed CI renderer run46686854192/job142783077583 attempt1 PASS:282 exact pins,7+8+7+6+4 unittest groups, guided state sequence, actual activation byte-for-byte match,43 S2 proof checks. Disarmed 3009ab700613660063e311510c90417d3a80255e exact source restored. No physical browser or provider execution; no P0 credit.",
       "Explicit owner authorisation for task05 received. Prior task04 receipt exact parent, sole added path, historical manifest ancestor and HELD consumed disposition verified; prior02/03 refs verified, task05 receipt ref absent. Exact integrated offline source 948dba916a08ede68cb79ee3674609bd2aa7bdc6, 282 pins, run46686854192 PASS/disarmed; current runner and all seven proof/adapter pins match reviewed source. Manifest-only task05 activation, 48h validity, original caps/manual consent preserved. No actual local execution, provider acquisition or P0 points at preparation.",
       "Task05 exact source parent, one added receipt path, manifest binding and remote ref verified. 43 offline checks, explicit START, fresh empty advisory response for 27 identities, exact archive/five hashes, 29 HTTP200 provider responses (2868859 bytes), TileJSON attribution verified, cleanup true. Actual screenshot shows Gauteng rendering and guided UI, counter100/100, pointer recorded, keyboard pending at capture; owner later says Enter works and clicked done. Session ended at 600.11s with SESSION_DEADLINE, PROVIDER_UNAVAILABLE, SESSION_TIMEOUT and browser:null; no saved interaction samples, view confirmations, keyboard or recovery evidence. Do not infer final completion or independent provider outage from deadline error. Physical integrated controller/receipt transport and guided rendering observed, full S2 acceptance HELD, task consumed. Owner reports manual test taxing and requests automation. Do not request another 100 manual interactions or replay consumed task.",
-      "Owner approved split protocol. V4 candidate prepared with actual local DOM list/filter operations, 100 samples/p95<=500ms, server local-only gate, trusted manual live keyboard/pointer/filter and view/recovery, compact atomic snapshots, unchanged limits and historical receipt review. Offline verification pending; no new task or P0 credit."
+      "Owner approved split protocol. V4 candidate prepared with actual local DOM list/filter operations, 100 samples/p95<=500ms, server local-only gate, trusted manual live keyboard/pointer/filter and view/recovery, compact atomic snapshots, unchanged limits and historical receipt review. Offline verification pending; no new task or P0 credit.",
+      "Split proof regression source prepared: 12 new loopback HTTP checks and one split projection test group; mode transition waits snapshot queue, final exact parity/visit/action correspondence, stop guard. No runtime/CI yet."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-05",
