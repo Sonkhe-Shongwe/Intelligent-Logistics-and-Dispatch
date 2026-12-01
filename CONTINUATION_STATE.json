@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-STAGE-A-INTEGRATION",
-    "parent_sha": "72b2620dc909e3dc87aa1c84d1c0f62b56342fc5",
+    "id": "LAP-P0-HEIGIT-STAGE-B-CANDIDATE",
+    "parent_sha": "d4bcf3f9ff8fcdc663ba55de5cde64382d717f71",
     "date": "2026-12-01",
-    "scope": "D-165 fixed offline integration, real subprocess watchdog and real-clock mocked run; separate live fixture/activation still held",
+    "scope": "D-165 dormant Stage B worker and journal, corrected metadata schema, frozen proposed smoke fixture; live activation not authorised",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,17 +148,13 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "READY",
-    "scope": "D-165 Stage A: integrated mock runner 13/13 and six-attempt real-clock mock run pass; candidate fixture and live activation remain held",
-    "next_action": "Continue D-165 offline preparation: finish exact live smoke fixture review (Buccleuch and Randjiesfontein candidate public motorway nodes, direct OSM retrieval unavailable; one-way/snap ambiguity), resolve proportionate fixture acceptance and minimal receipt attribution/retention, integrate separate fail-closed future live worker, one-shot local journal/activation guard and Windows compatibility. No live activation, actual key access, provider calls, CI, acquisition, cache or M1. Stage B requires exact separate owner authority. P0.12 held; P0 60%.",
+    "status": "REVIEW",
+    "scope": "D-165 dormant Stage B candidate offline verified; precise one-shot six-request smoke proposal for owner review; current road connectivity, actual runtime and rights remain unverified",
+    "next_action": "Seek explicit owner approval of the proposed Stage B smoke (two matrix and four directions attempts, fixed provisional Buccleuch/Randjiesfontein public nodes, default car/HGV, no custom restrictions, no retries, 3s spacing, 20s/request, 180s session; R0). Approval permits final exact activation preparation and one reviewed owner-local invocation, not blind activation. Before issue: bind live HEAD and source/fixture pins, parent/child journal and receipt lane under approved workspace or explicit V1 fallback, correct interruption counting to UNKNOWN and verify offline, recheck current no-billing/entitlement and permitted minimal receipt; Windows preflight and owner consent. No live requests or key access until all gates. Stage C held; P0.12 held; P0 60%.",
     "read": [
+      "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md",
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_TRANSPORT_REVIEW.md",
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md",
-      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
-      "docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md",
-      "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
       "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
@@ -175,7 +171,8 @@
       "D-165 initial offline validator 12/12 PASS in isolated Linux Python 3.13.5, exit 0; exact source blob 5219503439dbf430dff9e7bc9f46caea3475a05b, SHA256 00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e. Six inert request specs, zero provider requests; no live transport, credential read or rate/deadline runtime proof. Stage A incomplete; proceed with remaining offline scope, no new owner action. No acceptance points.",
       "D-165 policy model 16/16 PASS in isolated Linux Python 3.13.5, 0.004s exit0, source blob b2ba7046173c5ee4c71c00a5a4f59f10d10041c0, SHA256 7db4c4117350bfa0519ad6c11e78c035fbc9a007a780d7249b0ad8679a913011. Model only, no socket/timer/secret input; municipality coordinates confirmed in parks/road-island table, not road-network nodes. No live activation, cache/rights clearance, acceptance points or owner action.",
       "D-165 transport component 16/16 PASS in isolated Linux Python 3.13.5, 0.162s exit0; exact source blob c7db01616c9002f4fc4a6bc2e90bc5f60858ae87, SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf. All HTTPS connections and credential prompts mocked; no real socket or key. CLI unittest only; actual one-attempt source not wired. Cooperative deadline not hard wall-clock cap; watchdog and integration required. OSM-derived Buccleuch road node candidate identified, not frozen or approved. No points.",
-      "D-165 integrated runner 13/13 PASS final source (11.619s, exit0), blob 948d615b1f110ec1679c06a73e778a7696811a25, SHA256 96c4fd8797a15dc5ba57b87b6113e2deb718bbe311492c7e7c1f130d5d017167; separate actual real-clock six mocked children 6/6 validated, 15.999s, zero provider requests; real 0.25s subprocess timeout test, no real sockets/key/Windows. Prior 44 component tests not rerun. Offline manifest inert; live fixture/activation and one-shot receipt guard not complete. No points."
+      "D-165 integrated runner 13/13 PASS final source (11.619s, exit0), blob 948d615b1f110ec1679c06a73e778a7696811a25, SHA256 96c4fd8797a15dc5ba57b87b6113e2deb718bbe311492c7e7c1f130d5d017167; separate actual real-clock six mocked children 6/6 validated, 15.999s, zero provider requests; real 0.25s subprocess timeout test, no real sockets/key/Windows. Prior 44 component tests not rerun. Offline manifest inert; live fixture/activation and one-shot receipt guard not complete. No points.",
+      "D-165 dormant Stage B candidate 13/13 offline PASS, Linux Python 3.13.5, 0.025s; exact source blob 4b532457423bb847915662fc100e47c49a671731, SHA256 277dcc446e15f1237f1ef086caca857d12acfadf1f73835af97781df30d0001e. Disabled worker CLI returns HELD/DISABLED exit2, zero attempts, no provider calls. Corrected directions metadata service routing; query coordinates and metres validated; exclusive local marker/receipt tested in temp folders. Provisional OSM-derived road pair frozen for smoke proposal only, not independently current graph. Need final activation/journal binding and honest interruption counting before issue; no new authority or acceptance credit."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-09",

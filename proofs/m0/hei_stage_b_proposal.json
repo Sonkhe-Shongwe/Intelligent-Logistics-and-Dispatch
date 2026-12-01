@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "id": "HEIGIT-B-SMOKE-01",
+  "status": "PROPOSED_NOT_ACTIVATED",
+  "live_authorised": false,
+  "source_pins": [
+    {
+      "file": "hei_stage_b.py",
+      "git_blob": "4b532457423bb847915662fc100e47c49a671731",
+      "sha256": "277dcc446e15f1237f1ef086caca857d12acfadf1f73835af97781df30d0001e"
+    },
+    {
+      "file": "hei_stage_a.py",
+      "git_blob": "5219503439dbf430dff9e7bc9f46caea3475a05b",
+      "sha256": "00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e"
+    },
+    {
+      "file": "hei_stage_a_transport.py",
+      "git_blob": "c7db01616c9002f4fc4a6bc2e90bc5f60858ae87",
+      "sha256": "599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf"
+    }
+  ],
+  "fixture": {
+    "status": "PROVISIONAL_SMOKE_ONLY",
+    "coordinate_order": "longitude,latitude",
+    "points": [
+      {
+        "node": 5849664855,
+        "label": "Buccleuch interchange",
+        "point": [
+          28.10235,
+          -26.04281
+        ]
+      },
+      {
+        "node": 21622880,
+        "label": "Randjiesfontein motorway junction",
+        "point": [
+          28.13474,
+          -25.95311
+        ]
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "https://www.openstreetmap.org/copyright"
+  },
+  "host": "api.heigit.org",
+  "method": "POST",
+  "specs": [
+    {
+      "index": 0,
+      "profile": "driving-car",
+      "kind": "matrix",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/matrix/driving-car",
+      "body_sha256": "b41edbeaffcb34e86fb492a65b03d5cfa80766174f218a14ea04515b1bc8d911"
+    },
+    {
+      "index": 1,
+      "profile": "driving-car",
+      "kind": "directions",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "80906de8bae8ec97efb665d5f33a8e3af71315e19ee4e8598c9a975b3d988a32"
+    },
+    {
+      "index": 2,
+      "profile": "driving-car",
+      "kind": "directions",
+      "order": [
+        1,
+        0
+      ],
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "557d5bd453cb7c4e292538712f980794622fdd945d5ac669f7a219c05a521205"
+    },
+    {
+      "index": 3,
+      "profile": "driving-hgv",
+      "kind": "matrix",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/matrix/driving-hgv",
+      "body_sha256": "b41edbeaffcb34e86fb492a65b03d5cfa80766174f218a14ea04515b1bc8d911"
+    },
+    {
+      "index": 4,
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "80906de8bae8ec97efb665d5f33a8e3af71315e19ee4e8598c9a975b3d988a32"
+    },
+    {
+      "index": 5,
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "order": [
+        1,
+        0
+      ],
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "557d5bd453cb7c4e292538712f980794622fdd945d5ac669f7a219c05a521205"
+    }
+  ],
+  "limits": {
+    "attempts": 6,
+    "matrix": 2,
+    "directions": 4,
+    "start_spacing_seconds": 3,
+    "request_seconds": 20,
+    "session_seconds": 180,
+    "request_body_bytes": 4096,
+    "response_bytes": 1048576,
+    "retries": 0
+  },
+  "tolerances": {
+    "snap_metres": 150,
+    "distance_abs_metres": 100,
+    "distance_rel": 0.05,
+    "duration_abs_seconds": 60,
+    "duration_rel": 0.1
+  },
+  "receipt_fields": [
+    "task",
+    "code",
+    "attempts",
+    "validated",
+    "disposition",
+    "attribution"
+  ],
+  "warning": "Inert proposal only; live activation/receipt lane and interruption handling require final review. No restriction proof or retention permission."
+}
