@@ -1,15 +1,14 @@
 """D-158 S2 owner-operated ordinary interactive display. No automatic map navigation."""
 import http.client
-import sys,os,re,json,time,hashlib,math,ssl,urllib.request,urllib.error,urllib.parse,zlib,subprocess,tempfile,pathlib,shutil,threading,platform
+import sys,os,re,json,time,hashlib,math,ssl,urllib.request,urllib.error,urllib.parse,zlib,tempfile,pathlib,shutil,threading,platform
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from decimal import Decimal
 import tar_guard as tar
-import network_guard as net
 HERE=pathlib.Path(__file__).resolve().parent
 P=json.loads((HERE/'pins.json').read_bytes())
 M=1024**2; HOST='https://tiles.openfreemap.org'
 ATTR='OpenFreeMap | © OpenMapTiles | Data from OpenStreetMap | Liberty with local fictional overlays'
-R={'operation_id':P['operation_id'],'status':'HELD','provider':[],'acquisition':[],'provider_forwarded_bytes':0,'browser':None,'errors':[],'cleanup':False,'proxy':None}
+R={'operation_id':P['operation_id'],'status':'HELD','provider':[],'acquisition':[],'provider_forwarded_bytes':0,'browser':None,'errors':[],'cleanup':False,'proxy':None,'browser_mode':'owner_existing_browser','owner_browser_confirmed':False,'fixture_csp':False}
 def need(x,msg):
     if not x:raise RuntimeError(msg)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -228,110 +227,131 @@ class Session:
         else:data=validate(data,kind)
         mime={'style':'application/json','tilejson':'application/json','spritejson':'application/json','spritepng':'image/png','raster':'image/png','glyph':'application/x-protobuf','vector':'application/vnd.mapbox-vector-tile'}[kind]
         self.cache[path]=(data,mime);return self.cache[path]
+def create_server(contents,session):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*a):pass
+        def setup(self):
+            super().setup();self.connection.settimeout(20)
+        def send(self,status,b=b'',mime='text/plain'):
+            self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");self.end_headers()
+            if b:self.wfile.write(b)
+        def local(self):
+            return self.headers.get('Host')=='127.0.0.1:'+str(server.server_port)
+        def do_GET(self):
+            if not self.local():self.send(403);return
+            if self.path in contents:
+                b=contents[self.path];self.send(200,b,'text/javascript' if self.path.endswith('.mjs') else 'text/css' if self.path.endswith('.css') else 'text/html; charset=utf-8');return
+            if self.path=='/favicon.ico':self.send(204);return
+            if not self.path.startswith('/ofm/'):self.send(404);return
+            try:
+                need(self.headers.get('Sec-Fetch-Site')=='same-origin','REQUEST_ORIGIN_HOLD')
+                with session.lock:
+                    try:b,mime=session.relay(self.path[4:])
+                    except Exception:
+                        if session.mode!='blocked':session.held=True
+                        raise
+                self.send(200,b,mime)
+            except Exception as e:
+                reason=str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__
+                with session.lock:
+                    if session.mode!='blocked':session.held=True;R['errors'].append(reason)
+                    else:R['blocked_requests']=R.get('blocked_requests',0)+1
+                self.send(503)
+        def do_POST(self):
+            try:
+                need(self.local() and self.headers.get('Origin')=='http://127.0.0.1:'+str(server.server_port),'LOCAL_POST')
+                n=self.headers.get('Content-Length','');need(n.isdecimal() and int(n)<=128*1024,'POST_CAP')
+                d=strict(self.rfile.read(int(n)))
+                with session.lock:
+                    session.gate()
+                    if self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
+                    elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
+                    elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
+                    else:raise RuntimeError('UNKNOWN_POST')
+                self.send(200)
+            except Exception:self.send(400)
+    server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.timeout=.25
+    session.origin='http://127.0.0.1:'+str(server.server_port)
+    server.daemon_threads=False
+    server.block_on_close=True
+    return server
+
+def server_tests():
+    # Local HTTP tests only; no package, external request or browser launch.
+    from unittest.mock import patch
+    s=Session();s.start=time.monotonic()
+    h=create_server({'/index.html':b'fixture'},s)
+    thread=threading.Thread(target=h.serve_forever,kwargs={'poll_interval':0.05})
+    thread.start()
+    def local(method,path,headers=None,body=None):
+        conn=http.client.HTTPConnection('127.0.0.1',h.server_port,timeout=3)
+        try:
+            conn.request(method,path,body=body,headers=headers or {})
+            r=conn.getresponse();return r.status,r.read(),dict(r.getheaders())
+        finally:conn.close()
+    snapshot=json.loads(json.dumps(R))
+    try:
+        status,body,headers=local('GET','/index.html')
+        need(status==200 and body==b'fixture' and "connect-src 'self'" in headers['Content-Security-Policy'],'LOCAL_SERVER_TEST')
+        need(local('GET','/index.html',{'Host':'example.invalid'})[0]==403,'LOCAL_SERVER_TEST')
+        need(local('GET','/unknown')[0]==404,'LOCAL_SERVER_TEST')
+        with patch.object(s,'relay',return_value=(b'local synthetic style','application/json')) as relay:
+            need(local('GET','/ofm/styles/liberty',{'Sec-Fetch-Site':'same-origin'})[:2]==(200,b'local synthetic style'),'LOCAL_SERVER_TEST')
+            need(relay.call_count==1,'LOCAL_SERVER_TEST')
+            need(local('GET','/ofm/styles/liberty')[0]==503 and relay.call_count==1,'LOCAL_SERVER_TEST')
+        need(local('POST','/finish',{'Origin':'https://example.invalid','Content-Type':'application/json'},b'{}')[0]==400,'LOCAL_SERVER_TEST')
+        need(local('POST','/finish',{'Origin':s.origin,'Content-Type':'application/json'},b'{}')[0]==200 and s.done,'LOCAL_SERVER_TEST')
+        return 7
+    finally:
+        h.shutdown();h.server_close();thread.join(3)
+        R.clear();R.update(snapshot)
+        need(not thread.is_alive(),'LOCAL_SERVER_TEST')
+
 def run():
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
-    need(not (pathlib.Path.cwd()/'S2_D158_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
-    import ctypes
-    need(not ctypes.windll.shell32.IsUserAnAdmin(),'NONADMIN_REQUIRED')
+    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_02_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
-    need(input('Read OpenFreeMap terms/privacy and accept this ordinary display session? Type START: ').strip()=='START','OWNER_STOP')
-    chrome=next((p for p in [pathlib.Path(os.environ.get('ProgramFiles','C:/Program Files'))/'Google/Chrome/Application/chrome.exe',pathlib.Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Google/Chrome/Application/chrome.exe'] if p.is_file()),None)
-    need(chrome is not None,'EXISTING_CHROME_REQUIRED')
+    print('Use your existing everyday Chrome or Edge browser, not a browser started as Administrator.',flush=True)
+    need(input('Read provider terms/privacy and confirm ordinary browser use? Type START: ').strip()=='START','OWNER_STOP')
+    R['owner_browser_confirmed']=True
     need(shutil.disk_usage(tempfile.gettempdir()).free>=512*M,'TEMP_DISK_MINIMUM')
-    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-'));proxy=None;server=None;proc=None;thread=None;session=Session()
+    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-browser-'));server=None;session=Session()
     try:
         package(root)
         contents={}
         for n in ('index.html','proof.css','proof.mjs'):contents['/'+n]=(HERE/n).read_bytes()
         for n in ('maplibre-gl.mjs','maplibre-gl-worker.mjs','maplibre-gl-shared.mjs','maplibre-gl.css'):contents['/'+n]=(root/n).read_bytes()
         R['local_hashes']={k:sha(v) for k,v in contents.items()}
-        class Handler(BaseHTTPRequestHandler):
-            def log_message(self,*a):pass
-            def setup(self):
-                super().setup();self.connection.settimeout(20)
-            def send(self,status,b=b'',mime='text/plain'):
-                self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");self.end_headers()
-                if b:self.wfile.write(b)
-            def local(self):
-                return self.headers.get('Host')=='127.0.0.1:'+str(server.server_port)
-            def do_GET(self):
-                if not self.local():self.send(403);return
-                if self.path in contents:
-                    b=contents[self.path];self.send(200,b,'text/javascript' if self.path.endswith('.mjs') else 'text/css' if self.path.endswith('.css') else 'text/html; charset=utf-8');return
-                if self.path=='/favicon.ico':self.send(204);return
-                if not self.path.startswith('/ofm/'):self.send(404);return
-                try:
-                    need(self.headers.get('Sec-Fetch-Site')=='same-origin','REQUEST_ORIGIN_HOLD')
-                    with session.lock:
-                        try:b,mime=session.relay(self.path[4:])
-                        except Exception:
-                            if session.mode!='blocked':session.held=True
-                            raise
-                    self.send(200,b,mime)
-                except Exception as e:
-                    reason=str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__
-                    with session.lock:
-                        if session.mode!='blocked':session.held=True;R['errors'].append(reason)
-                        else:R['blocked_requests']=R.get('blocked_requests',0)+1
-                    self.send(503)
-            def do_POST(self):
-                try:
-                    need(self.local() and self.headers.get('Origin')=='http://127.0.0.1:'+str(server.server_port),'LOCAL_POST')
-                    n=self.headers.get('Content-Length','');need(n.isdecimal() and int(n)<=128*1024,'POST_CAP')
-                    d=strict(self.rfile.read(int(n)))
-                    with session.lock:
-                        session.gate()
-                        if self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
-                        elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
-                        elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
-                        else:raise RuntimeError('UNKNOWN_POST')
-                    self.send(200)
-                except Exception:self.send(400)
-        server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.timeout=.25
-        session.origin='http://127.0.0.1:'+str(server.server_port)
-        proxy=net.DenyProxy()
-        # Local deny-only negative control; no DNS resolution or external request.
-        conn=http.client.HTTPConnection('127.0.0.1',proxy.port,timeout=3)
-        try:
-            conn.request('GET',net.PROBE);res=conn.getresponse()
-            need(res.status==403 and not res.read(1),'LOCAL_DENY_PROXY_TEST')
-        finally:conn.close()
-        need(any(x['synthetic_probe'] for x in proxy.snapshot()['denied']) and proxy.snapshot()['forwarded']==0,'LOCAL_DENY_PROXY_LEDGER')
-        R['deny_proxy_probe']=403
-        profile=root/'profile';profile.mkdir()
-        args=['--user-data-dir='+str(profile),'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-default-apps','--disable-component-update','--disable-sync','--disable-quic','--disable-extensions','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--proxy-server=http://127.0.0.1:'+str(proxy.port),'--proxy-bypass-list=<-loopback>;127.0.0.1:'+str(server.server_port),'--app=http://127.0.0.1:'+str(server.server_port)+'/index.html']
+        server=create_server(contents,session);R['fixture_csp']=True
         session.start=time.monotonic()
-        proc=subprocess.Popen([str(chrome),*args],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        print('Proof window opened. Use only its buttons, then Finish and close it. Max 10 minutes.',flush=True)
-        while not session.done and time.monotonic()-session.start<600 and proc.poll() is None:server.handle_request()
+        print('\nOpen this address in a new tab in your EXISTING browser:',flush=True)
+        print(session.origin+'/index.html',flush=True)
+        print('Use only the proof tab controls. Finish and save evidence; close only that tab. Max 10 minutes.',flush=True)
+        while not session.done and time.monotonic()-session.start<600:server.handle_request()
         with session.lock:
             finished=R['browser'] is not None;session.done=True
         R['session_seconds']=round(time.monotonic()-session.start,2);R['session_held']=session.held
+        if not finished:R['errors'].append('SESSION_TIMEOUT')
         R['status']='REVIEW_REQUIRED' if finished and not session.held and not R['errors'] else 'HELD'
         # The owner's observed view confirmations and measured evidence remain review inputs, not automatic acceptance.
         if finished:
             b=R['browser'];vs=b.get('visits',[]);required={'gauteng','national','cape','durban'}
             R['browser_evidence_complete']=bool(R.get('tilejson_attribution_verified') and b.get('attributionVisible') and b.get('blockedInteraction') and b.get('staleShown') and b.get('cap',{}).get('webgl2') and b.get('measured')==100 and isinstance(b.get('p95_ms'),(int,float)) and b['p95_ms']<=500 and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed') and v.get('attributionVisible')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
             if not R['browser_evidence_complete']:R['status']='HELD';R['errors'].append('BROWSER_EVIDENCE_INCOMPLETE')
-        print('Close the proof window now; no other browser windows will be terminated.',flush=True)
-        try:proc.wait(timeout=20)
-        except subprocess.TimeoutExpired:R['status']='HELD';R['errors'].append('OWNER_WINDOW_REMAINS')
+        print('Proof ended. Close the proof tab. Existing browser stays open.',flush=True)
     finally:
         if server:server.server_close()
-        if proxy:R['proxy']=proxy.snapshot();proxy.close()
-        if proc is None or proc.poll() is not None:
-            try:shutil.rmtree(root);R['cleanup']=not root.exists()
-            except OSError:R['errors'].append('TEMP_CLEANUP')
+        try:shutil.rmtree(root);R['cleanup']=not root.exists()
+        except OSError:R['errors'].append('TEMP_CLEANUP')
         if not R['cleanup']:R['status']='HELD'
-        if R.get('proxy') and (R['proxy']['cap_hit'] or R['proxy']['forwarded']):R['status']='HELD'
 def main():
     try:
-        R['offline_tests']=tests()
+        R['offline_tests']=tests()+server_tests()
         if '--selftest' in sys.argv:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
     except Exception as e:R['errors'].append(str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__);R['status']='HELD'
-    out=pathlib.Path.cwd()/'S2_D158_RECEIPT.json'
+    out=pathlib.Path.cwd()/'S2_D158_BROWSER_02_RECEIPT.json'
     # Do not overwrite an earlier receipt.
     if out.exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)

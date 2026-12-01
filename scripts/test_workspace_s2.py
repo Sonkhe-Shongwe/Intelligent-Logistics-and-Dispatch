@@ -5,9 +5,9 @@ import workspace as w
 import workspace_s2 as s
 
 def task():
-    return {"schema":1,"id":w.S2_TASK,"status":"READY","authority":"D-158/D-159","adapter":"s2-interactive-v1","source_sha":"a"*40,"source_tree":"b"*40,"runner_blob":"c"*40,"receipt_ref":w.S2_REF,"receipt_path":w.S2_RECEIPT,"publish":True,"network_scope":"github+npm+openfreemap-bounded","s2_suspended":False,"pins":{p:"d"*40 for p in (w.S2_ADAPTER,w.S2_PRIVILEGE)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)}}
+    return {"schema":1,"id":w.S2_TASK,"status":"READY","authority":"D-158/D-159","adapter":"s2-existing-browser-v2","source_sha":"a"*40,"source_tree":"b"*40,"runner_blob":"c"*40,"receipt_ref":w.S2_REF,"receipt_path":w.S2_RECEIPT,"publish":True,"network_scope":"github+npm+openfreemap-bounded","s2_suspended":False,"pins":{p:"d"*40 for p in (w.S2_ADAPTER,)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)}}
 def raw():
-    return {"operation_id":"LAP-P011-S2-D158-20261201","status":"HELD","errors":["OWNER_STOP","C:/Users/private"],"cleanup":True,"provider":[],"acquisition":[],"provider_forwarded_bytes":0,"browser":None,"proxy":None,"private_path":"C:/Users/private"}
+    return {"operation_id":"LAP-P011-S2-D158-BROWSER-02-20261201","status":"HELD","errors":["OWNER_STOP","C:/Users/private"],"cleanup":True,"browser_mode":"owner_existing_browser","owner_browser_confirmed":False,"fixture_csp":False,"provider":[],"acquisition":[],"provider_forwarded_bytes":0,"browser":None,"proxy":None,"private_path":"C:/Users/private"}
 def browser():
     return {"cap":{"webgl2":True,"renderer":"NVIDIA private driver string"},"browser":"Mozilla Chrome/158.0.1234.1 private","viewport":{"width":1366,"height":768,"pixelRatio":1},"visits":[{"view":"gauteng","tag":"initial","ms":500,"parity":True,"ownerConfirmed":True,"attributionVisible":True}],"actions":[{"kind":"filter","view":"gauteng","online":True,"parity":True}],"times":[25]*100,"measured":100,"p95_ms":25,"keyboard":True,"pointer":True,"blockedParity":True,"reconnectParity":True,"blockedInteraction":True,"staleShown":True,"attributionVisible":True,"reconnected":True,"focused":True,"visible":"visible","errors":[],"final":{"view":"gauteng","online":True,"blocked":False,"ready":True,"selected":0,"filter":False,"listed":list(range(150)),"expected":list(range(150)),"rendered":list(range(150)),"routes":list(range(100)),"selection":[0],"pressed":[0]},"credit":"private text"}
 class FakeRepo:
@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(w.Hold):w.validate_task({**t,"pins":{**t["pins"],"other.py":"d"*40}})
     def test_privacy_projection(self):
         r=raw();r["browser"]=browser()
-        r["proxy"]={"denied":[{"synthetic_probe":True,"target_sha256":"a"*64}],"forwarded":0,"cap_hit":False}
+        r["private_proxy_log"]={"denied":[{"target_sha256":"a"*64}]}
         r["provider"]=[{"url":s.HOST+"/styles/liberty","bytes":100,"decoded_bytes":100,"sha256":"a"*64,"status":200,"ms":10,"mime":"application/json","encoding":"identity","private":"do not publish"}]
         o=s.sanitise(r);s.validate_projected(o)
         b=w.raw_json(o)
@@ -30,6 +30,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(o["errors"],["OWNER_STOP","UNRECOGNISED_ERROR"])
         self.assertEqual(o["browser"]["p95_ms"],25)
         with self.assertRaises(w.Hold):s.validate_projected({**o,"owner":"private"})
+        with self.assertRaises(w.Hold):s.sanitise({**r,"proxy":{"forwarded":0}})
     def test_resource_negative(self):
         for url in ("https://evil.invalid/styles/liberty",s.HOST+".evil/styles/liberty",s.HOST+"/planet?x=1",s.HOST+"/planet/20261130_000000_pt/1/2/0.pbf",s.HOST+"/fonts/Noto%20Sans%20Bold/1-256.pbf"):
             r=raw();r["provider"]=[{"url":url,"bytes":1}]
@@ -66,7 +67,7 @@ class Tests(unittest.TestCase):
                     (pathlib.Path(cwd)/s.RAW_NAME).write_text(json.dumps(raw()),encoding="utf-8")
                     return type("Result",(),{"returncode":1})()
                 return type("Result",(),{"returncode":0})()
-            with patch.dict("os.environ",{"TEMP":d}),patch.object(s.shutil,"which",return_value="node"),patch.object(s.subprocess,"run",side_effect=child),patch.object(w,"load_task",return_value=(t,remote)),patch.object(s.privilege,"run_s2",side_effect=lambda proof,timeout:child(["fixed","run_s2.py"],proof,{},timeout,False).returncode):
+            with patch.dict("os.environ",{"TEMP":d}),patch.object(s.shutil,"which",return_value="node"),patch.object(s.subprocess,"run",side_effect=child),patch.object(w,"load_task",return_value=(t,remote)):
                 receipt=s.execute(r,t,remote,journal)
             self.assertEqual(len(calls),3)
             self.assertEqual(receipt["result"],"HELD")

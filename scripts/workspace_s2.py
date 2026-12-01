@@ -1,14 +1,13 @@
 """Fixed D-158 interactive adapter. No manifest-supplied command or raw receipt publication."""
 import hashlib,json,math,os,pathlib,re,shutil,subprocess,sys
 import workspace as w
-import workspace_privilege as privilege
 
 HEX64=re.compile(r"[0-9a-f]{64}\Z")
 HOST="https://tiles.openfreemap.org"
-RAW_NAME="S2_D158_RECEIPT.json"
+RAW_NAME="S2_D158_BROWSER_02_RECEIPT.json"
 VIEWS={"gauteng","national","cape","durban"}
 KINDS={"list","keyboard","pointer","filter"}
-ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED"}
+ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED","SESSION_TIMEOUT","OWNER_BROWSER_REQUIRED","LOCAL_SERVER_TEST"}
 def need(x,c):w.need(x,c)
 def sha(x):return hashlib.sha256(x).hexdigest()
 def dig(x):need(isinstance(x,str) and HEX64.fullmatch(x),"S2_HASH");return x
@@ -91,8 +90,8 @@ def browser(x):
     o["actions"]=[{"kind":enum(v["kind"],KINDS),"view":enum(v["view"],VIEWS),"online":boolean(v["online"]),"parity":None if v["parity"] is None else boolean(v["parity"])} for v in aa]
     o["final"]=state(x["final"]);return o
 def sanitise(raw):
-    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-20261201","S2_RAW_ID")
-    o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"])}
+    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-BROWSER-02-20261201","S2_RAW_ID")
+    o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"]),"browser_mode":enum(raw["browser_mode"],{"owner_existing_browser"}),"owner_browser_confirmed":boolean(raw["owner_browser_confirmed"]),"fixture_csp":boolean(raw["fixture_csp"])}
     for k,cap in (("provider",128),("acquisition",2)):
         v=raw[k];need(isinstance(v,list) and len(v)<=cap,"S2_REQUEST_CAP");o[k]=[req(r,k=="provider") for r in v]
     o["provider_forwarded_bytes"]=integer(raw["provider_forwarded_bytes"],0,33554432)
@@ -110,24 +109,18 @@ def sanitise(raw):
             o[key]={k:dig(v) for k,v in raw[key].items()}
     if raw.get("unknown_resource") is not None:
         u=raw["unknown_resource"];o["unknown_resource"]={"sha256":dig(u["sha256"]),"characters":integer(u["characters"],0,65536)}
-    p=raw.get("proxy");o["proxy"]=None
-    if p is not None:
-        need(isinstance(p["denied"],list) and len(p["denied"])<=256,"S2_PROXY_CAP")
-        o["proxy"]={"denied_count":len(p["denied"]),"synthetic_probe_count":sum(v.get("synthetic_probe") is True for v in p["denied"]),"forwarded":integer(p["forwarded"],0,0),"cap_hit":boolean(p["cap_hit"])}
+    need(raw.get("proxy") is None,"S2_NO_PROCESS_PROXY")
+    o["proxy"]=None
     return o
 def validate_projected(o):
     # Reconstruct the exact allowed projection, including public request fields, from its own schema.
     need(isinstance(o,dict),"S2_PROJECTED")
-    raw={**o,"operation_id":"LAP-P011-S2-D158-20261201"}
+    raw={**o,"operation_id":"LAP-P011-S2-D158-BROWSER-02-20261201"}
     b=o.get("browser")
     if b is not None:
         need(b.get("renderer_class") in ("software","unavailable","other"),"S2_RENDERER_CLASS")
         if b["chrome_version"] is not None:need(isinstance(b["chrome_version"],str) and re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,6}){1,3}",b["chrome_version"]),"S2_CHROME_VERSION")
         raw["browser"]={**b,"cap":{"webgl2":b["webgl2"],"renderer":{"software":"software","unavailable":"unavailable","other":"other"}[b["renderer_class"]]},"browser":"Chrome/"+b["chrome_version"] if b["chrome_version"] else ""}
-    p=o.get("proxy")
-    if p is not None:
-        n=integer(p["denied_count"],0,256);k=integer(p["synthetic_probe_count"],0,n)
-        raw["proxy"]={"denied":[{"synthetic_probe":i<k} for i in range(n)],"forwarded":p["forwarded"],"cap_hit":p["cap_hit"]}
     need(sanitise(raw)==o,"S2_PROJECTION_MISMATCH")
 def validate_receipt(r,task):
     w.exact_keys(r,("schema","task_id","authority","source_sha","source_tree","runner_blob","manifest_head","kind","result","checks","proof"))
@@ -140,7 +133,7 @@ def validate_receipt(r,task):
     if c["raw_sha256"] is not None:dig(c["raw_sha256"])
     if c["error"] is not None:enum(c["error"],ERRORS)
     if r["proof"] is not None:validate_projected(r["proof"])
-    if r["result"]=="REVIEW_REQUIRED":need(c["offline_gate"] and c["child_exit"]==0 and c["error"] is None and c["raw_sha256"] is not None and r["proof"] is not None and r["proof"]["status"]=="REVIEW_REQUIRED","S2_REVIEW_GATE")
+    if r["result"]=="REVIEW_REQUIRED":need(c["offline_gate"] and c["child_exit"]==0 and c["error"] is None and c["raw_sha256"] is not None and r["proof"] is not None and r["proof"]["status"]=="REVIEW_REQUIRED" and r["proof"]["owner_browser_confirmed"] and r["proof"]["fixture_csp"],"S2_REVIEW_GATE")
 def export(repo,task,journal):
     proof=journal/"proof";proof.mkdir()
     for n in w.S2_FILES:
@@ -165,7 +158,7 @@ def execute(repo,task,remote,journal):
         # No automatic START or clicks. Owner approves provider terms in the child.
         active,latest=w.load_task(repo);need(active==task and latest==remote,"S2_TASK_CHANGED")
         print("S2: read https://openfreemap.org/tos/ and https://openfreemap.org/privacy/ before START.",flush=True)
-        c["child_exit"]=privilege.run_s2(proof,900)
+        c["child_exit"]=call([sys.executable,"-E","-s","-B","run_s2.py"],900)
         raw=proof/RAW_NAME
         if not raw.is_file() or raw.is_symlink():c["error"]="RAW_RECEIPT_MISSING";return r
         need(raw.stat().st_size<=512*1024,"S2_RAW_CAP")
@@ -173,7 +166,6 @@ def execute(repo,task,remote,journal):
         try:r["proof"]=sanitise(w.read_json(data,512*1024))
         except (w.Hold,ValueError,KeyError,TypeError,OverflowError):c["error"]="RAW_RECEIPT_INVALID";return r
         if c["child_exit"]==0 and r["proof"]["status"]=="REVIEW_REQUIRED":r["result"]="REVIEW_REQUIRED"
-    except privilege.PrivilegeHold as e:c["error"]=str(e) if str(e) in ERRORS else "ADAPTER_EXCEPTION"
     except subprocess.TimeoutExpired:c["error"]="CHILD_TIMEOUT"
     except (w.Hold,OSError,ValueError,KeyError,TypeError):c["error"]="ADAPTER_EXCEPTION"
     return r
