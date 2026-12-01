@@ -1,5 +1,6 @@
 """D-158 S2 owner-operated ordinary interactive display. No automatic map navigation."""
 import http.client
+import select
 import sys,os,re,json,time,hashlib,math,ssl,urllib.request,urllib.error,urllib.parse,zlib,tempfile,pathlib,shutil,threading,platform
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from decimal import Decimal
@@ -33,35 +34,89 @@ def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a):raise RuntimeError('REDIRECT_DENIED')
 OPEN=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),urllib.request.HTTPSHandler(context=ssl.create_default_context()))
-def request(url,cap,ledger,body=None,limit=20):
+def read_response_chunk(res,size,deadline,allow_tls_wait=False):
+    while True:
+        remaining=deadline-time.monotonic();need(remaining>0,'REQUEST_DEADLINE')
+        sock=getattr(getattr(res.fp,'raw',None),'_sock',None)
+        if sock is not None:sock.settimeout(remaining)
+        try:
+            v=res.read1(size)
+        except (ssl.SSLWantReadError,ssl.SSLWantWriteError) as e:
+            # Only a fixed-length archive body is safe to continue here.
+            # Never re-open a response or retry a provider request.
+            if not allow_tls_wait or sock is None or res.chunked or res.length is None:raise
+            remaining=deadline-time.monotonic();need(remaining>0,'REQUEST_DEADLINE')
+            r,w,_=select.select([sock] if isinstance(e,ssl.SSLWantReadError) else [],[sock] if isinstance(e,ssl.SSLWantWriteError) else [],[],remaining)
+            need(bool(r or w),'REQUEST_DEADLINE')
+            continue
+        need(time.monotonic()<=deadline,'REQUEST_DEADLINE')
+        return v
+
+def request(url,cap,ledger,body=None,limit=20,allow_tls_wait=False):
     rec={'url':url,'bytes':0};ledger.append(rec)
-    start=time.monotonic()
+    start=time.monotonic();deadline=start+limit
     q=urllib.request.Request(url,data=body,method='POST' if body is not None else 'GET',headers={'Accept-Encoding':'identity','User-Agent':'LaPioche-S2-interactive-proof/1.0','Content-Type':'application/json'})
-    with OPEN.open(q,timeout=limit) as res:
-        rec.update(status=res.status,mime=res.headers.get_content_type(),encoding=res.headers.get('Content-Encoding','identity'))
-        need(res.status==200 and res.geturl()==url,'HTTP_STATUS_OR_URL')
-        n=res.headers.get('Content-Length')
-        if n is not None:need(n.isdecimal() and int(n)<=cap,'DECLARED_CAP')
-        b=bytearray()
-        while True:
-            need(time.monotonic()-start<limit,'REQUEST_DEADLINE')
-            if res.fp is None:break
-            remaining=limit-(time.monotonic()-start);need(remaining>0,'REQUEST_DEADLINE')
-            sock=getattr(getattr(res.fp,'raw',None),'_sock',None)
-            if sock is not None:sock.settimeout(remaining)
-            need(len(b)<cap,'WIRE_CAP')
-            v=res.read1(min(65536,cap-len(b)))
-            need(time.monotonic()-start<=limit,'REQUEST_DEADLINE')
-            if not v:break
-            b+=v;rec['bytes']=len(b);need(len(b)<=cap,'WIRE_CAP')
-        if n is not None:need(len(b)==int(n),'CONTENT_LENGTH')
-    need(time.monotonic()-start<=limit,'REQUEST_DEADLINE')
-    rec['sha256']=sha(b);rec['ms']=round((time.monotonic()-start)*1000,2)
-    return bytes(b),rec
+    try:
+        with OPEN.open(q,timeout=limit) as res:
+            rec.update(status=res.status,mime=res.headers.get_content_type(),encoding=res.headers.get('Content-Encoding','identity'))
+            need(res.status==200 and res.geturl()==url,'HTTP_STATUS_OR_URL')
+            n=res.headers.get('Content-Length')
+            if n is not None:need(n.isdecimal() and int(n)<=cap,'DECLARED_CAP')
+            b=bytearray()
+            while True:
+                need(time.monotonic()<deadline,'REQUEST_DEADLINE')
+                if res.fp is None:break
+                need(len(b)<cap,'WIRE_CAP')
+                v=read_response_chunk(res,min(65536,cap-len(b)),deadline,allow_tls_wait)
+                if not v:break
+                b+=v;rec['bytes']=len(b);need(len(b)<=cap,'WIRE_CAP')
+            if n is not None:need(len(b)==int(n),'CONTENT_LENGTH')
+        need(time.monotonic()<=deadline,'REQUEST_DEADLINE')
+        rec['sha256']=sha(b)
+        return bytes(b),rec
+    finally:
+        rec['ms']=round((time.monotonic()-start)*1000,2)
+
+def tls_read_tests():
+    from unittest.mock import MagicMock,Mock,patch
+    url='https://example.invalid/archive'
+    def fixture(events,chunked=False,length=4):
+        res=MagicMock();res.__enter__.return_value=res;res.status=200;res.geturl.return_value=url
+        res.headers.get_content_type.return_value='application/octet-stream'
+        res.headers.get.side_effect=lambda k,default=None: str(length) if k=='Content-Length' and length is not None else default
+        res.chunked=chunked;res.length=length;res.read1.side_effect=events
+        return res,res.fp.raw._sock
+    def held(events,code,*,chunked=False,length=4,allow=True,ready=False):
+        res,sock=fixture(events,chunked,length);ledger=[]
+        with patch.object(OPEN,'open',return_value=res) as opened,patch.object(select,'select',return_value=([sock],[],[]) if ready else ([],[],[])) as wait:
+            try:request(url,8,ledger,allow_tls_wait=allow)
+            except Exception as e:need((str(e) if isinstance(e,RuntimeError) else type(e).__name__)==code,'TLS_READ_TEST')
+            else:raise RuntimeError('TLS_READ_TEST')
+            need(opened.call_count==1 and len(ledger)==1 and ledger[0]['bytes']==2 and 'sha256' not in ledger[0] and 'ms' in ledger[0],'TLS_READ_TEST')
+            return wait.call_count
+    res,sock=fixture([b'ab',ssl.SSLWantReadError(),ssl.SSLWantWriteError(),b'cd',b'']);ledger=[]
+    with patch.object(OPEN,'open',return_value=res) as opened,patch.object(select,'select',side_effect=[([sock],[],[]),([],[sock],[])]) as wait:
+        data,rec=request(url,8,ledger,allow_tls_wait=True)
+        need(data==b'abcd' and rec['sha256']==sha(data) and rec['bytes']==4 and opened.call_count==1 and len(ledger)==1 and wait.call_count==2,'TLS_READ_TEST')
+        need(wait.call_args_list[0].args[:3]==([sock],[],[]) and wait.call_args_list[1].args[:3]==([],[sock],[]) and all(0<c.args[3]<=20 for c in wait.call_args_list),'TLS_READ_TEST')
+    need(held([b'ab',ssl.SSLWantReadError()],'REQUEST_DEADLINE')==1,'TLS_READ_TEST')
+    need(held([b'ab',ssl.SSLWantReadError()],'SSLWantReadError',allow=False)==0,'TLS_READ_TEST')
+    need(held([b'ab',ssl.SSLWantReadError()],'SSLWantReadError',chunked=True)==0,'TLS_READ_TEST')
+    need(held([b'ab',ssl.SSLWantReadError()],'SSLWantReadError',length=None)==0,'TLS_READ_TEST')
+    need(held([b'ab',ssl.SSLCertVerificationError()],'SSLCertVerificationError')==0,'TLS_READ_TEST')
+    need(held([b'ab',b''],'CONTENT_LENGTH')==0,'TLS_READ_TEST')
+    res,sock=fixture([ssl.SSLWantReadError(),b'cd'])
+    with patch.object(time,'monotonic',side_effect=[0,0,2]),patch.object(select,'select',return_value=([sock],[],[])) as wait:
+        try:read_response_chunk(res,4,1,True)
+        except RuntimeError as e:need(str(e)=='REQUEST_DEADLINE','TLS_READ_TEST')
+        else:raise RuntimeError('TLS_READ_TEST')
+        need(res.read1.call_count==1 and wait.call_count==1 and wait.call_args.args[3]==1,'TLS_READ_TEST')
+    return 8
+
 def package(root):
     d,rec=request('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M,R['acquisition'],canonical(P['targets']))
     need(rec['encoding']=='identity' and strict(d)=={},'ADVISORY_HOLD')
-    a=P['archive'];b,rec=request(a['url'],16*M,R['acquisition'])
+    a=P['archive'];b,rec=request(a['url'],16*M,R['acquisition'],allow_tls_wait=True)
     need(rec['encoding']=='identity' and len(b)==a['bytes'] and sha(b)==a['sha256'],'ARCHIVE_IDENTITY')
     tar.verify_hash(b,a['sha512']);raw=tar.inflate(b,64*M);files,count=tar.inspect_tar(raw,5000)
     need(count==a['entries'] and len(raw)==a['expanded'],'ARCHIVE_SHAPE')
@@ -518,7 +573,7 @@ def main():
         if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
     if not offline:R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
     try:
-        R['offline_tests']=tests()+server_tests()+split_server_tests()
+        R['offline_tests']=tests()+server_tests()+split_server_tests()+tls_read_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'

@@ -31,6 +31,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(o["browser"]["p95_ms"],25)
         with self.assertRaises(w.Hold):s.validate_projected({**o,"owner":"private"})
         with self.assertRaises(w.Hold):s.sanitise({**r,"proxy":{"forwarded":0}})
+    def test_tls_error_projection(self):
+        r=raw();r["errors"]=["SSLWantReadError","SSLWantWriteError","SSLCertVerificationError","TLS_READ_TEST","C:/Users/private"]
+        o=s.sanitise(r);s.validate_projected(o)
+        self.assertEqual(o["errors"],["SSLWantReadError","SSLWantWriteError","SSLCertVerificationError","TLS_READ_TEST","UNRECOGNISED_ERROR"])
+        self.assertNotIn(b"private",w.raw_json(o))
     def test_style_projection(self):
         r=raw()
         pin="93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b"

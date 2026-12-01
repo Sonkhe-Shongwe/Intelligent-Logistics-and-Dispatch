@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-SPLIT-TASK06-HELD",
-    "parent_sha": "193c6f516d71e1525c0e6b37fb6102d109ae5085",
+    "id": "LAP-WORKSPACE-V21-TASK06-TLS-CORRECTION-SOURCE",
+    "parent_sha": "4c4d1dae906a7e3eea664035665471ee98229e72",
     "date": "2026-12-01",
-    "scope": "Reconcile actual task06 held receipt and suspend manifest; read-only raw error recovery",
+    "scope": "Owner-reported raw error reconciled; bounded TLS acquisition handling and diagnostic correction source prepared; targeted mock tests only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.11 split physical session held during pinned package acquisition before browser; exact raw error required",
-    "next_action": "Recover only raw errors field and SHA256 from preserved .runtime/workspace/D158-S2-WORKSPACE-06/proof/S2_D158_WORKSPACE_RECEIPT.json using read-only Administrator PowerShell. Verify digest matches published receipt. Do not repeat task06 or initiate new acquisition/provider/CI. Review exact exception and material correction under existing authority; fresh physical session requires separate explicit direction. P0 55%.",
+    "scope": "P0.11 split proof held; TLS acquisition correction source prepared; full offline regression pending",
+    "next_action": "Review exact corrected source and execute bounded offline workspace regression only under applicable CI authority; no task07 READY, no package/provider acquisition or owner command until offline verification and separate fresh physical session authority. Preserve original caps and task06 receipt. P0 55%.",
     "read": [
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md",
       "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
@@ -180,7 +180,8 @@
       "Split offline run46693573835/job142807294733 attempt1 PASS: 284 pins, 33 unittest groups, guide, renderer byte match, 55 proof cases; disarmed f9fe693f457a36353d0d8c4e9178316bf4b4b13d. No physical benchmark or P0 credit.",
       "Audit completed: navigation, current method, decisions, scorecard, risk and protocol aligned; old evidence and state preserved in immutable history. No new task.",
       "Owner explicitly authorised task06; source/tree and eight executable/input blob identities match offline run46693573835, QA ref disarmed to exact source tree, main/source have no workflow paths; prior05 exact receipt parent, sole path and live ref confirmed; prior02/03 refs confirmed; task06 receipt ref absent. Manifest/state activated without executable changes, new CI or actual provider/device execution. 48h validity, original caps and manual consent. No P0 credit.",
-      "Task06 actual owner-local receipt verified: exact source parent, sole receipt path, manifest binding, remote ref and screenshot raw SHA256 match. Sync structural PASS (287 files/1592 links/106 requirements, owner screenshot). 55 offline checks PASS, manual START recorded, advisory POST HTTP200 empty, MapLibre 6.20.0 archive GET HTTP200 only 4063187 of expected 6560075 bytes recorded, no final SHA256/ms, no asset hashes, no local server/browser or live provider requests; child exit1, cleanup true. Public projection UNRECOGNISED_ERROR masks raw exception; exact cause unproven. Task consumed HELD; preserve local raw receipt and retrieve only errors field with SHA check, no repeat or new live session. P0 55%."
+      "Task06 actual owner-local receipt verified: exact source parent, sole receipt path, manifest binding, remote ref and screenshot raw SHA256 match. Sync structural PASS (287 files/1592 links/106 requirements, owner screenshot). 55 offline checks PASS, manual START recorded, advisory POST HTTP200 empty, MapLibre 6.20.0 archive GET HTTP200 only 4063187 of expected 6560075 bytes recorded, no final SHA256/ms, no asset hashes, no local server/browser or live provider requests; child exit1, cleanup true. Public projection UNRECOGNISED_ERROR masks raw exception; exact cause unproven. Task consumed HELD; preserve local raw receipt and retrieve only errors field with SHA check, no repeat or new live session. P0 55%.",
+      "Owner screenshot of read-only raw errors field shows SSLWantReadError, immediate acquisition exception (owner-reported, raw file not independently rehashed in this turn; prior terminal digest matches published receipt). Underlying network/timeout cause not established. D-143 bounded correction prepared: fixed-length archive body only, wait on same TLS socket for read/write readiness under original monotonic deadline; no second HTTP request, no provider read retry, no chunked/unknown-length continuation, no verification or cap relaxation. Record elapsed on failed reads and allowlist safe exception class names, keep unknown/private content masked. Eight targeted mocked cases passed in assistant Linux sandbox using isolated transcribed correction functions; no full committed-source test, actual Windows TLS, or CI run. Source changes include integrated 8 proof cases and one adapter projection group; expected full suite 63 proof cases and 34 unittest groups, not yet executed. Fresh session separate approval, task06 remains consumed and suspended. P0 55%."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-06",
@@ -292,7 +293,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "TASK06_ACQUISITION_HELD_CONSUMED",
+    "s2_adapter_status": "TASK06_TLS_CORRECTION_SOURCE_PREPARED",
     "s2_adapter_pins": {
       "scripts/workspace_s2.py": "6b6c355deb7fc21fbe8728d0e39994ac75aa3cea",
       "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
@@ -786,13 +787,22 @@
       },
       "integrated_receipt": "9fab6c7b87aebb69c83f91c8826be0bdf20afd1c",
       "owner_burden": "REPORTED_TAXING",
-      "automation_next": "TASK06_RAW_ERROR_RECOVERY",
+      "automation_next": "TLS_CORRECTION_OFFLINE_REGRESSION_PENDING",
       "split_source_sha": "325ee15b4bb278bb4c2fc3833b39af48d76bfd88",
       "split_source_tree": "ede4a59163d0189fd844e3d28023d1a7cd26dd7f",
       "split_offline_receipt": "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
       "split_physical": "HELD_ACQUISITION",
       "split_task": "D158-S2-WORKSPACE-06",
-      "split_expires_at": "2026-12-03T17:22:25Z"
+      "split_expires_at": "2026-12-03T17:22:25Z",
+      "tls_correction": {
+        "status": "SOURCE_PREPARED_TARGETED_MOCK_PASS",
+        "base": "4c4d1dae906a7e3eea664035665471ee98229e72",
+        "scope": "same-response fixed-length archive only; existing monotonic deadline; no new HTTP request; safe error projection",
+        "targeted_mock_cases": 8,
+        "full_suite": "NOT_RUN",
+        "expected_proof_cases": 63,
+        "expected_unittest_groups": 34
+      }
     },
     "diagnostic_predecessor": {
       "id": "D159-LOCAL-DIAGNOSTIC-02",
@@ -980,7 +990,8 @@
       "provider_bytes": 0,
       "cleanup": true,
       "browser_evidence": "NOT_STARTED",
-      "raw_error": "PENDING"
+      "raw_error": "SSLWantReadError",
+      "raw_error_evidence": "OWNER_SCREENSHOT_READ_ONLY_ERROR_FIELD; RAW_NOT_REHASHED_IN_THIS_TURN"
     }
   }
 }
