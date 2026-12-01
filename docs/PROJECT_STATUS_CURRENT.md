@@ -169,3 +169,6 @@ P0.11 [D-153 exact provenance and offline rights proposal](engineering/m0/P0_11_
 
 
 D-153 [verified actual receipt](engineering/m0/P0_D153_PROVENANCE_NESTED_SOURCE_HOLD_RECEIPT.json): metadata2/advisory union30 no matches, MapLibre 787-member inventory/magic and publisher notice exact hash verified, 8 chunks independently reconstructed; MAP_SOURCE_NESTED hold, style-spec not requested. Prior28 records retained, no clearance/runtime/points, P0 55%, P0.11 NOT_RUN; consumed/disarmed.
+
+
+P0.11 [D-154 nested source diagnosis and proposal](engineering/m0/P0_11_D154_NESTED_SOURCE_PROVENANCE_PROPOSAL.md): exact rejected unitbezier transformed label recovered by SHA256, four known label correction and bounded diagnostics proposed. No new archive/CI/clearance; D-153 metadata/advisory retained, 28/28 static collection, P0 55%.
