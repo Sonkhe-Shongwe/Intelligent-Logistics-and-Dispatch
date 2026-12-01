@@ -1,0 +1,66 @@
+{
+  "operation_id": "LAP-P011-D150-GEOJSON-20261201",
+  "source_sha": "8348225f70d2105750fb7fb154413c9f4f3bcb61",
+  "activation_sha": "92d60071ac865443188a045ee81d1e24a46df33e",
+  "run_id": "46555198230",
+  "run_attempt": "1",
+  "requests": 1,
+  "compressed_bytes": 3385,
+  "expanded_bytes": 14336,
+  "headers": [
+    {
+      "offset": 0,
+      "typeflag_hex": "35",
+      "raw_name_hex": "67656f6a736f6e2f",
+      "raw_prefix_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003134373434353036313033003134373434353036313033",
+      "checksum_stored": 6279,
+      "checksum_computed": 6279,
+      "size": 0
+    }
+  ],
+  "status": "HELD",
+  "final_clearance": false,
+  "map_requests": 0,
+  "npm_invocations": 0,
+  "package_execution": 0,
+  "archive_persisted": false,
+  "prior_charges": [
+    8441876,
+    41809920,
+    1593
+  ],
+  "selftests": [
+    "regular",
+    "directory",
+    "symlink",
+    "hardlink",
+    "device",
+    "sparse",
+    "gnu",
+    "pax",
+    "fifo",
+    "duplicate",
+    "traversal",
+    "alternate_root",
+    "checksum",
+    "entry_cap",
+    "alignment",
+    "reserved",
+    "file_ancestor",
+    "file_descendant"
+  ],
+  "http_status": 200,
+  "integrity": "PASS",
+  "error": "AMBIGUOUS_FIELD",
+  "conservative_cumulative": {
+    "compressed": 8445261,
+    "expanded": 41824256,
+    "entries": 1621
+  },
+  "elapsed_seconds": 0.4754771000000062,
+  "job_id": 142328386669,
+  "run_conclusion": "failure",
+  "disarm_sha": "4fa30adae062b34f6839c14603600fb6654f1e65",
+  "source_tree": "f5e113357ed0ae1a5d7c540a9e92e99c4c2dfea0",
+  "review": "18 offline selftests and source/activation/224 blob gates passed. One exact 3385-byte archive, frozen SHA512 verified, 14336 bytes expanded. First header at offset 0, raw name bytes 67656f6a736f6e2f = geojson/, flag 0x35 (directory), size 0, matching stored/computed checksum 6279. The D-149 original NONREGULAR_ENTRY is explained by this first header. D-150 diagnostic stopped independently at AMBIGUOUS_FIELD; raw prefix field includes NUL bytes followed by nonzero data; exact TAR dialect and meanings of remaining header bytes not established, no later entries inspected. No extraction, persistence, other acquisition, execution or final clearance. 11/28 complete static inspections unchanged, 16 untouched. D-150 one-repeat authority consumed. No new parser or acquisition authority; source-only review of exact format and bounded synthetic fixture may inform a later explicit amendment. No acceptance points."
+}

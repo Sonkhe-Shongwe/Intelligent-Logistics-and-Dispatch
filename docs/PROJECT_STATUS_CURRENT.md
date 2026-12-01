@@ -151,3 +151,6 @@ D-148 C3 [receipt](engineering/m0/P0_D148_A2A_C3_BUNDLED_JS_HOLD_RECEIPT.json): 
 
 
 D-149 [C4 archive entry hold](engineering/m0/P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_RECEIPT.json): 11/28 static inspections, 12 unique archives requested, @types/geojson NONREGULAR_ENTRY (type unknown), header retained. Disarmed d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5. Narrow [diagnostic recommendation](engineering/m0/P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md), no new execution. P0.11 NOT_RUN; P0 55%.
+
+
+D-150 [exact archive diagnostic receipt](engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json): run46555198230 attempt1 terminal failure after 224 source pins, syntax and 18 offline cases passed; one frozen SHA512-verified archive, first header `geojson/` directory type35 size0 checksum6279 matched, explaining original NONREGULAR_ENTRY. Independent AMBIGUOUS_FIELD hold; later headers unknown, no clearance. 11/28 inspected,16 untouched, consumed/disarmed 4fa30adae062b34f6839c14603600fb6654f1e65. P0.11 NOT_RUN; P0 55%. No replay, parser relaxation or new acquisition before applicable authority.
