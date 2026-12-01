@@ -2,6 +2,7 @@
 import ast,base64,hashlib,json,os,pathlib,re,shutil,socket,subprocess,sys,tempfile,time,threading,urllib.request,urllib.parse,urllib.error,ssl
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import tar_guard as tar
+import network_guard as net
 HERE=pathlib.Path(__file__).resolve().parent
 SPEC=json.loads((HERE/'scope.json').read_bytes())
 OP=SPEC['operation_id']; START=time.monotonic(); M=1024**2
@@ -82,6 +83,7 @@ def selftest():
         except (RuntimeError,ValueError):continue
         raise RuntimeError('MALFORMED_JSON_ACCEPTED')
     R['offline_policy_cases']=len(cases)+3
+    R['network_classification_cases']=net.tests()
     # No external resources are admitted during S1, even valid example shapes.
     need(sum(map(len,SPEC['targets'].values()))==27,'TARGET_COUNT')
 def main():
@@ -137,7 +139,7 @@ def main():
                     self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
                     self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
             http=ThreadingHTTPServer(('127.0.0.1',0),Handler);thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start()
-            p=wd=None
+            p=wd=proxy=None
             try:
                 with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
                 diag=FileDiagnostics(work/'driver-warning.log');p=OwnedJob(api);p.launch(driver,['--port='+str(port),'--allowed-ips=127.0.0.1','--log-level=WARNING','--log-path='+str(diag.path)],work,env)
@@ -151,12 +153,22 @@ def main():
                     except h.Hold as e:
                         if str(e)!='DRIVER_TIMEOUT_STATUS':raise
                     time.sleep(.1)
-                args=chrome_args(profile)+['--remote-debugging-port=0']
+                phase('deny_proxy_setup')
+                proxy=net.DenyProxy()
+                origin='http://127.0.0.1:'+str(http.server_port)
+                args=[x for x in chrome_args(profile) if not x.startswith('--proxy-server=')]+['--remote-debugging-port=0','--proxy-server=http://127.0.0.1:'+str(proxy.port),'--proxy-bypass-list=<-loopback>;127.0.0.1:'+str(http.server_port),'--disable-quic','--disable-extensions','--force-webrtc-ip-handling-policy=disable_non_proxied_udp']
                 caps=wd.request('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'chrome','acceptInsecureCerts':False,'goog:loggingPrefs':{'performance':'ALL'},'goog:chromeOptions':{'binary':str(chrome),'args':args,'excludeSwitches':['enable-logging'],'prefs':{'credentials_enable_service':False,'profile.password_manager_enabled':False}}}}})
                 wd.sid=caps['sessionId'];need(re.fullmatch(r'[A-Za-z0-9-]+',wd.sid) is not None,'SESSION_ID')
                 c=caps['capabilities'];need(c['browserVersion']==bv and c['chrome']['chromedriverVersion'].split(' ')[0]==match[1] and c['acceptInsecureCerts'] is False,'CAPABILITY_IDENTITY')
                 p.browser_pids(chrome,driver);R['owned_browser']=True
-                origin='http://127.0.0.1:'+str(http.server_port);url=origin+'/index.html'
+                url=origin+'/index.html'
+                phase('deny_proxy_preflight')
+                # Reserved .invalid synthetic probe; deny-only local proxy cannot forward.
+                wd.session('POST','/url',{'url':net.PROBE})
+                need(any(x['synthetic_probe'] for x in proxy.snapshot()['denied']),'PROXY_PROBE_NOT_DENIED')
+                pre=net.ledger(wd.session('POST','/log',{'type':'performance'}),origin,'preflight');R['preflight_network']=pre
+                need(not pre['unexpected'],'PREFLIGHT_NETWORK_HOLD')
+                R['deny_proxy_preflight']=True
                 phase('actual_map_navigation');R['package_execution']=True;wd.session('POST','/url',{'url':url})
                 need(wd.session('GET','/url')==url,'LOCAL_URL')
                 phase('initial_map_state')
@@ -199,18 +211,16 @@ def main():
                 click('outage');st=wait(lambda s:s['unavailable'] and not s['pending']);need(st['listed']==st['expected'] and 'unavailable' in st['status'],'OUTAGE_LIST')
                 click('restore');st=wait(lambda s:not s['unavailable'] and not s['pending']);parity(st);R['outage_recovery']=True
                 phase('network_ledger')
-                logs=wd.session('POST','/log',{'type':'performance'});need(isinstance(logs,list) and len(logs)<=5000,'LOG_CAP')
-                urls=[]
-                for row in logs:
-                    msg=json.loads(row['message'])['message']
-                    if msg['method']=='Network.requestWillBeSent':
-                        u=msg['params']['request']['url']
-                        if not (u.startswith(origin+'/') or u.startswith('data:')):
-                            R['external_map_requests_observed']=1;raise RuntimeError('EXTERNAL_BROWSER_REQUEST')
-                        urls.append(u[len(origin):] if u.startswith(origin) else 'data:')
+                result=net.ledger(wd.session('POST','/log',{'type':'performance'}),origin,'fixture')
+                R['fixture_network']=result
+                R['deny_proxy']=proxy.snapshot()
+                need(not result['unexpected'],'EXTERNAL_BROWSER_REQUEST')
+                need(not R['deny_proxy']['cap_hit'] and R['deny_proxy']['forwarded']==0,'PROXY_FORWARD_OR_CAP')
                 need(any(x['path']=='/maplibre-gl-worker.mjs' and x['allowed'] for x in R['browser_requests']) and all(x['allowed'] for x in R['browser_requests']) and not R.get('browser_request_cap_hit'),'WORKER_OR_REQUEST_GATE')
                 R['external_map_requests']=0
-                R['network_request_count']=len(urls);R['network_paths']=sorted(set(urls));R['status']='S1_REVIEW_REQUIRED'
+                R['network_request_count']=sum(x['event']=='request' for x in result['events'])
+                R['network_paths']=sorted({x['path'] for x in result['events'] if 'path' in x})
+                R['status']='S1_REVIEW_REQUIRED'
             except Exception:
                 R['failed_driver_command']=h.R.get('driver_last_command')
                 raise
@@ -218,8 +228,12 @@ def main():
                 try:
                     if wd and wd.sid:wd.session('DELETE','')
                 finally:
-                    if p:R['native_cleanup']=p.cleanup()
-                    http.shutdown();thread.join(timeout=3);http.server_close()
+                    try:
+                        if p:R['native_cleanup']=p.cleanup()
+                    finally:
+                        if proxy:
+                            R['deny_proxy_final']=proxy.snapshot();proxy.close()
+                        http.shutdown();thread.join(timeout=3);http.server_close()
                     need(not thread.is_alive(),'HTTP_CLEANUP')
     finally:R['cleanup']=root is None or not root.exists()
 if __name__=='__main__':
