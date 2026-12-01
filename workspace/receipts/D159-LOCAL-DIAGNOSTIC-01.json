@@ -1,0 +1,22 @@
+{
+  "authority": "D-159",
+  "checks": {
+    "clean_main_at_start": true,
+    "dotnet_present": true,
+    "git_version": "2.55.0",
+    "node_present": true,
+    "private_data_collected": false,
+    "python_version": "3.12.3",
+    "s2_executed": false,
+    "windows": true,
+    "x64_python": true
+  },
+  "kind": "owner_local_diagnostic",
+  "manifest_head": "960cd1557fa0ca4d9f0c10cff7b7fd55fb9e16e2",
+  "result": "REVIEW_REQUIRED",
+  "runner_blob": "eb67aa6885dec826a6d71c2dff055755256558b1",
+  "schema": 1,
+  "source_sha": "5caaa3755b1fdc672ddd8562e219852f14b3eac8",
+  "source_tree": "9a25aee80814731f709e7b3652f7f68026351ad3",
+  "task_id": "D159-LOCAL-DIAGNOSTIC-01"
+}
