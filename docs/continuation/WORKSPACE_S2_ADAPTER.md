@@ -104,3 +104,15 @@ Expect S2_OFFLINE_PASS 43. Review current provider terms/privacy, type START, op
 ### Task03 pre-consent stop
 
 [Actual receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/5ab8eda1666e6e649019208b922d8947c7959a29/workspace/receipts/D158-S2-WORKSPACE-03.json) independently verified at exact parent and single receipt path. OWNER_STOP, offline43 PASS, zero acquisition/provider requests, no browser or fixture, raw SHA matches terminal. Task03 consumed and suspended; no replay. Owner reason unknown; await explicit direction before any fresh task. The cleanup false flag is the initial value before temporary fixture creation, not a demonstrated cleanup failure. No actual online correction result or P0 points.
+
+### Console input diagnosis after task03
+
+Owner reports no action at the prompt. Exact source: workspace_s2.py call uses subprocess.run without stdin redirection; run_s2.py input().strip() == START maps all returned nonmatching lines to OWNER_STOP. EOFError would be recorded separately. Controlled assistant Linux Python subprocess simulation observed blank and other input as nonmatching, START as matching, closed stream as EOF; no target Windows reproduction or causal proof. Microsoft PSReadLine documentation and Windows Terminal multiline paste issue establish plausible input handling difference, not a diagnosis of target. Next use a single-line harmless owner console diagnostic (no repository writes, package/provider traffic, consent or S2 task execution), report isatty, stripped character count and elapsed seconds only. No raw text collected. Task03 remains consumed and suspended.
+
+References: [Python subprocess](https://docs.python.org/3/library/subprocess.html), [PowerShell PSReadLine functions](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline_functions?view=powershell-7.4). The current one-line diagnostic does not modify the repo, create a task, read personal data or contact a provider. Use Administrator PowerShell, paste only the one line, press Enter once if required; after True/False appears, type CHECK then Enter if the process is waiting. Return the printed boolean, count and time, or exception. If it exits immediately, preserve output without repeating.
+
+```powershell
+py -3 -c "import sys,subprocess; subprocess.run([sys.executable,'-c','import sys,time; print(sys.stdin.isatty(),flush=True); t=time.monotonic(); x=input(); print(len(x.strip()),round(time.monotonic()-t,2))'])"
+```
+
+Expected for ordinary interactive input: True (console stream), count 5 and elapsed time reflecting actual manual input; redirected input can give False. Count 0 immediately supports unexpected blank line, EOFError means closed input. This is a diagnostic only, not provider consent. Even a successful diagnostic does not prove the historical cause. No new S2 run or acceptance.

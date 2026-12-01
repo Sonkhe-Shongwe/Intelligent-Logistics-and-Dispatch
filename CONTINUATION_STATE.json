@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D158-S2-TASK03-CONSENT-STOP",
-    "parent_sha": "6ca6ea6bc6e9a244515ca38be7ec3d388ea3d670",
+    "id": "LAP-D158-S2-CONSOLE-INPUT-DIAGNOSIS",
+    "parent_sha": "dfd4b0332c70c4a7bda7f2299f11fe77fadb52a1",
     "date": "2026-12-01",
-    "scope": "Reconcile actual task03 pre-consent stop; suspend task pending owner direction",
+    "scope": "Record consent-input diagnosis and harmless owner-console discriminating test; no fresh S2 task",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "D-158 S2 task03 consumed before owner consent; no online correction result",
-    "next_action": "Owner confirmation absent: task03 HELD OWNER_STOP and consumed, no acquisition/provider traffic. Await explicit owner direction whether to stop or prepare a fresh one-use task with manual consent retained. Do not replay task03 or presume consent. P0 55%, R0.",
+    "scope": "Read-only investigation of unexpected consent input; original S2 suspended and task03 consumed",
+    "next_action": "Obtain harmless single-line Python parent/child console input diagnostic in Administrator PowerShell as documented in WORKSPACE_S2_ADAPTER.md; owner enters CHECK only after prompt waits. Distinguish blank line, normal console input and EOF, no provider or S2 execution. Do not treat diagnostic input as provider consent. P0 55%, R0.",
     "read": [
       "docs/continuation/D158_S2_STYLE_CORRECTION_OFFLINE_RECEIPT.json",
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md",
@@ -297,7 +297,8 @@
       "Actual task02 owner receipt independently retrieved and verified: exact source parent, single added receipt path, manifest identity, raw SHA256 matches terminal, 35 offline tests, fresh 27-identity advisory empty, exact archive/assets, browser WebGL2 true, one live style HTTP200 43318 bytes, SHA256 6df572dc30853e7280367b17c6586113d34e66986ae477c124a115841742493e; STYLE_PIN_MISMATCH before tiles, zero interactions, cleanup true. Task consumed; no P0 credit.",
       "Read-only root cause: exact upstream Liberty source ca0730f12f398e1a743ddfbbde7336659112e939 (111 layers) canonical hash independently reproduced with SHA256 abc selftest. Minified hostname-substituted style 43310 bytes; official backup_mode /planet to /backup_planet plus LF reconstructs 43318 bytes and matches actual wire SHA256 exactly. Prepare only exact source URL normalisation back to /planet before original canonical hash gate and same-origin rewrite, no backup path requests; new unique task03 and receipt identity, per-style receipt variant and digest, offline positive/negative regression. No actual tests on changed source yet.",
       "D-158 narrow style correction offline run46665686529/job142706857188 attempt1 SUCCESS: exact 269 source pins, Python/JS syntax, 7 existing and 8 adapter unittest groups, 43 proof selftests (36 policy + 7 loopback HTTP), all PASS. Disarmed 5e06f3473430c714c28129e34413c69b1c68988a (original source tree, marker/workflow removed). New task03 READY/REQUESTED only, no actual owner execution, provider calls or new acceptance. Original caps/primary endpoint, exact canonical digest, ordinary browser architecture unchanged.",
-      "Task03 receipt independently retrieved, exact source parent and sole receipt path verified; raw digest matches owner terminal. 270 tracked files/1534 links/106 requirements structural sync, 43 offline checks PASS, OWNER_STOP before consent, zero acquisition/provider requests, no browser or fixture creation. cleanup false is initial default before temp fixture, not evidence of failed cleanup. Task03 consumed. Owner reason for non-START unknown; no assumption of consent. Style correction online NOT_RUN. No P0 credit."
+      "Task03 receipt independently retrieved, exact source parent and sole receipt path verified; raw digest matches owner terminal. 270 tracked files/1534 links/106 requirements structural sync, 43 offline checks PASS, OWNER_STOP before consent, zero acquisition/provider requests, no browser or fixture creation. cleanup false is initial default before temp fixture, not evidence of failed cleanup. Task03 consumed. Owner reason for non-START unknown; no assumption of consent. Style correction online NOT_RUN. No P0 credit.",
+      "Owner reports no action at the prompt. Exact source: workspace_s2.py call uses subprocess.run without stdin redirection; run_s2.py input().strip() == START maps all returned nonmatching lines to OWNER_STOP. EOFError would be recorded separately. Controlled assistant Linux Python subprocess simulation observed blank and other input as nonmatching, START as matching, closed stream as EOF; no target Windows reproduction or causal proof. Microsoft PSReadLine documentation and Windows Terminal multiline paste issue establish plausible input handling difference, not a diagnosis of target. Next use a single-line harmless owner console diagnostic (no repository writes, package/provider traffic, consent or S2 task execution), report isatty, stripped character count and elapsed seconds only. No raw text collected. Task03 remains consumed and suspended."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-03",
