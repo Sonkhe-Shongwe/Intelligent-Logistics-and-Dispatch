@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   workspace-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/workspace-v2-d159-20261201' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '5caaa3755b1fdc672ddd8562e219852f14b3eac8' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
