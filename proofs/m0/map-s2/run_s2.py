@@ -1,0 +1,225 @@
+"""D-158 S2 owner-operated ordinary interactive display. No automatic map navigation."""
+import sys,os,re,json,time,hashlib,math,ssl,urllib.request,urllib.error,urllib.parse,zlib,subprocess,tempfile,pathlib,shutil,threading,platform
+from http.server import BaseHTTPRequestHandler,HTTPServer
+from decimal import Decimal
+import tar_guard as tar
+import network_guard as net
+HERE=pathlib.Path(__file__).resolve().parent
+P=json.loads((HERE/'pins.json').read_bytes())
+M=1024**2; HOST='https://tiles.openfreemap.org'
+ATTR='OpenFreeMap | © OpenMapTiles | Data from OpenStreetMap | Liberty with local fictional overlays'
+R={'operation_id':P['operation_id'],'status':'HELD','provider':[],'acquisition':[],'provider_forwarded_bytes':0,'browser':None,'errors':[],'cleanup':False,'proxy':None}
+def need(x,msg):
+    if not x:raise RuntimeError(msg)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def strict(b,decimal=False):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:
+            need(k not in d,'DUPLICATE_JSON');d[k]=v
+        return d
+    return json.loads(b,object_pairs_hook=unique,parse_constant=lambda x:(_ for _ in ()).throw(RuntimeError('NONFINITE')),parse_float=Decimal if decimal else float)
+def norm(x):
+    if type(x) in (int,Decimal):
+        d=format(x,'f')
+        if '.' in d:d=d.rstrip('0').rstrip('.')
+        return ['#number','0' if d in ('-0','') else d]
+    if isinstance(x,list):return [norm(y) for y in x]
+    if isinstance(x,dict):return {k:norm(v) for k,v in x.items()}
+    return x
+def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a):raise RuntimeError('REDIRECT_DENIED')
+OPEN=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+def request(url,cap,ledger,body=None,limit=20):
+    rec={'url':url,'bytes':0};ledger.append(rec)
+    start=time.monotonic()
+    q=urllib.request.Request(url,data=body,method='POST' if body is not None else 'GET',headers={'Accept-Encoding':'identity','User-Agent':'LaPioche-S2-interactive-proof/1.0','Content-Type':'application/json'})
+    with OPEN.open(q,timeout=limit) as res:
+        rec.update(status=res.status,mime=res.headers.get_content_type(),encoding=res.headers.get('Content-Encoding','identity'))
+        need(res.status==200 and res.geturl()==url,'HTTP_STATUS_OR_URL')
+        n=res.headers.get('Content-Length')
+        if n is not None:need(n.isdecimal() and int(n)<=cap,'DECLARED_CAP')
+        b=bytearray()
+        while True:
+            need(time.monotonic()-start<limit,'REQUEST_DEADLINE')
+            v=res.read1(min(65536,cap+1-len(b)))
+            if not v:break
+            b+=v;rec['bytes']=len(b);need(len(b)<=cap,'WIRE_CAP')
+        if n is not None:need(len(b)==int(n),'CONTENT_LENGTH')
+    rec['sha256']=sha(b);rec['ms']=round((time.monotonic()-start)*1000,2)
+    return bytes(b),rec
+def package(root):
+    d,rec=request('https://registry.npmjs.org/-/npm/v1/security/advisories/bulk',2*M,R['acquisition'],canonical(P['targets']))
+    need(rec['encoding']=='identity' and strict(d)=={},'ADVISORY_HOLD')
+    a=P['archive'];b,rec=request(a['url'],16*M,R['acquisition'])
+    need(rec['encoding']=='identity' and len(b)==a['bytes'] and sha(b)==a['sha256'],'ARCHIVE_IDENTITY')
+    tar.verify_hash(b,a['sha512']);raw=tar.inflate(b,64*M);files,count=tar.inspect_tar(raw,5000)
+    need(count==a['entries'] and len(raw)==a['expanded'],'ARCHIVE_SHAPE')
+    inv=[]
+    for name,(x,y) in sorted(files.items()):
+        data=raw[x:y];need(not tar.native_magic(data),'NATIVE_PAYLOAD');inv.append([name,y-x,sha(data)])
+    need(inv==a['inventory'],'ARCHIVE_INVENTORY')
+    result={}
+    for name,size,digest in a['assets']:
+        data=raw[slice(*files[name])];need(len(data)==size and sha(data)==digest,'ASSET_IDENTITY')
+        filename=name.rsplit('/',1)[-1];(root/filename).write_bytes(data);result[filename]=digest
+    R['asset_hashes']=result
+def tile_coords(z,x,y,maxzoom):
+    return 0<=z<=maxzoom and 0<=x<2**z and 0<=y<2**z
+def classify(path,version):
+    if path=='/styles/liberty':return 'style'
+    if path=='/planet':return 'tilejson'
+    m=re.fullmatch(r'/planet/(\d{8}_\d{6}_pt)/(\d{1,2})/(\d{1,8})/(\d{1,8})\.pbf',path)
+    if m and version==m[1] and tile_coords(*map(int,m.groups()[1:]),14):return 'vector'
+    m=re.fullmatch(r'/natural_earth/ne2sr/(\d{1,2})/(\d{1,8})/(\d{1,8})\.png',path)
+    if m and tile_coords(*map(int,m.groups()),6):return 'raster'
+    if re.fullmatch(r'/sprites/ofm_f384/ofm(?:@2x)?\.json',path):return 'spritejson'
+    if re.fullmatch(r'/sprites/ofm_f384/ofm(?:@2x)?\.png',path):return 'spritepng'
+    m=re.fullmatch(r'/fonts/Noto%20Sans%20(?:Regular|Bold|Italic)/(\d{1,5})-(\d{1,5})\.pbf',path)
+    if m and int(m[1])%256==0 and int(m[2])==int(m[1])+255 and int(m[2])<=65535:return 'glyph'
+    return None
+def style(data):
+    d=strict(data,True)
+    need(sha(canonical(norm(d)))==P['style_canonical_sha256'],'STYLE_PIN_MISMATCH')
+    # Exact reviewed publisher style, only rewrite known resource endpoints.
+    d=strict(data)
+    for v in d['sources'].values():
+        if 'url' in v:v['url']=v['url'].replace(HOST,'/ofm')
+        if 'tiles' in v:v['tiles']=[x.replace(HOST,'/ofm') for x in v['tiles']]
+    d['sprite']=d['sprite'].replace(HOST,'/ofm');d['glyphs']=d['glyphs'].replace(HOST,'/ofm')
+    return canonical(d)
+def tilejson(data):
+    d=strict(data)
+    need(isinstance(d,dict) and d.get('tilejson')=='3.0.0' and isinstance(d.get('tiles'),list) and len(d['tiles'])==1,'TILEJSON_SHAPE')
+    m=re.fullmatch(re.escape(HOST)+r'/planet/(\d{8}_\d{6}_pt)/\{z\}/\{x\}/\{y\}\.pbf',d['tiles'][0]);need(m,'TILE_TEMPLATE')
+    for key,n,lo,hi in [('bounds',4,-180,180),('center',3,-180,180)]:
+        v=d.get(key);need(isinstance(v,list) and len(v)==n and all(type(x) in (int,float) and math.isfinite(x) and lo<=x<=hi for x in v),'TILEJSON_COORDS')
+    need(-180<=d['bounds'][0]<d['bounds'][2]<=180 and -90<=d['bounds'][1]<d['bounds'][3]<=90 and -90<=d['center'][1]<=90 and 0<=d['center'][2]<=14,'TILEJSON_BOUNDS')
+    need(type(d.get('minzoom')) is int and type(d.get('maxzoom')) is int and 0<=d['minzoom']<=d['maxzoom']<=14,'TILEJSON_ZOOM')
+    layers=d.get('vector_layers');need(isinstance(layers,list) and 1<=len(layers)<=128,'TILEJSON_LAYERS')
+    clean=[]
+    for row in layers:
+        need(isinstance(row,dict) and isinstance(row.get('id'),str) and re.fullmatch(r'[A-Za-z0-9_]{1,80}',row['id']),'LAYER_ID')
+        clean.append({'id':row['id'],'fields':{}})
+    return canonical({'tilejson':'3.0.0','tiles':[d['tiles'][0].replace(HOST,'/ofm')],'bounds':d['bounds'],'center':d['center'],'minzoom':d['minzoom'],'maxzoom':d['maxzoom'],'vector_layers':clean,'attribution':ATTR}),m[1]
+def decoded(data,rec,cap):
+    if rec['encoding']=='identity':return data
+    need(rec['encoding']=='gzip','ENCODING_HOLD')
+    if not data:return data
+    z=zlib.decompressobj(16+zlib.MAX_WBITS);v=z.decompress(data,cap+1)
+    need(len(v)<=cap and z.eof and not z.unconsumed_tail and not z.unused_data,'GZIP_CAP_OR_SHAPE')
+    return v
+def validate(data,kind):
+    if kind in ('raster','spritepng'):
+        need(len(data)>=33 and data.startswith(b'\x89PNG\r\n\x1a\n') and data[12:16]==b'IHDR','PNG_SHAPE')
+        w=int.from_bytes(data[16:20],'big');h=int.from_bytes(data[20:24],'big');need(0<w<=4096 and 0<h<=4096 and w*h<=4096**2,'PNG_DIMENSIONS')
+    elif kind=='spritejson':
+        d=strict(data);need(isinstance(d,dict) and len(d)<=10000,'SPRITE_JSON')
+        for k,v in d.items():
+            need(isinstance(k,str) and len(k)<=200 and isinstance(v,dict) and all(type(v.get(x)) is int and 0<=v[x]<=4096 for x in ('x','y','width','height')),'SPRITE_ENTRY')
+    return data
+def tests():
+    cases=[('/styles/liberty',None,'style'),('/planet',None,'tilejson'),('/planet/20261130_000000_pt/8/146/155.pbf','20261130_000000_pt','vector'),('/planet/20261130_000000_pt/8/146/155.pbf',None,None),('/planet/20261130_000000_pt/8/256/155.pbf','20261130_000000_pt',None),('/backup_planet',None,None),('/planet?x=1',None,None),('/natural_earth/ne2sr/6/1/2.png',None,'raster'),('/natural_earth/ne2sr/7/1/2.png',None,None),('/sprites/ofm_f384/ofm@2x.png',None,'spritepng'),('/fonts/Noto%20Sans%20Bold/0-255.pbf',None,'glyph'),('/fonts/Noto%20Sans%20Bold/1-256.pbf',None,None),('/fonts/Unknown/0-255.pbf',None,None),('/sprites/ofm_f384/ofm.js',None,None),('/planet/../etc',None,None)]
+    for p,v,e in cases:need(classify(p,v)==e,'CLASSIFIER_TEST')
+    need(sha(b'abc')=='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad','HASH_TEST')
+    need(canonical(norm(strict(b'{"a":1.0,"b":0.1}',True)))==b'{"a":["#number","1"],"b":["#number","0.1"]}','CANON_TEST')
+    return len(cases)+2
+class Session:
+    def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False
+    def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
+    def relay(self,path):
+        self.gate();need(not self.held and self.mode=='online','PROVIDER_UNAVAILABLE')
+        kind=classify(path,self.version);need(kind,'UNKNOWN_RESOURCE_PATH')
+        if path in self.cache:return self.cache[path]
+        need(len(R['provider'])<128 and self.total<32*M,'PROVIDER_CAP')
+        cap=min(4*M,32*M-self.total);need(cap>0,'AGGREGATE_CAP')
+        data,rec=request(HOST+path,cap,R['provider'],limit=min(20,max(1,600-(time.monotonic()-self.start))))
+        # Both wire and decoded budget are charged conservatively using the greater size.
+        data=decoded(data,rec,cap);charge=max(rec['bytes'],len(data));self.total+=charge;R['provider_forwarded_bytes']=self.total;rec['decoded_bytes']=len(data)
+        need(self.total<=32*M,'AGGREGATE_CAP')
+        allowed={'style':('application/json',),'tilejson':('application/json',),'vector':('application/vnd.mapbox-vector-tile','application/x-protobuf','application/octet-stream'),'glyph':('application/x-protobuf','application/octet-stream','application/vnd.mapbox-vector-tile'),'raster':('image/png',),'spritepng':('image/png',),'spritejson':('application/json',)}
+        need(rec['mime'] in allowed[kind],'MIME_HOLD')
+        if kind=='style':data=style(data)
+        elif kind=='tilejson':data,self.version=tilejson(data);R['tile_version']=self.version
+        else:data=validate(data,kind)
+        mime={'style':'application/json','tilejson':'application/json','spritejson':'application/json','spritepng':'image/png','raster':'image/png','glyph':'application/x-protobuf','vector':'application/vnd.mapbox-vector-tile'}[kind]
+        self.cache[path]=(data,mime);return self.cache[path]
+def run():
+    need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
+    need(input('Read OpenFreeMap terms/privacy and accept this ordinary display session? Type START: ').strip()=='START','OWNER_STOP')
+    chrome=next((p for p in [pathlib.Path(os.environ.get('ProgramFiles','C:/Program Files'))/'Google/Chrome/Application/chrome.exe',pathlib.Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Google/Chrome/Application/chrome.exe'] if p.is_file()),None)
+    need(chrome is not None,'EXISTING_CHROME_REQUIRED')
+    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-'));proxy=None;server=None;proc=None;thread=None;session=Session()
+    try:
+        package(root)
+        contents={}
+        for n in ('index.html','proof.css','proof.mjs'):contents['/'+n]=(HERE/n).read_bytes()
+        for n in ('maplibre-gl.mjs','maplibre-gl-worker.mjs','maplibre-gl-shared.mjs','maplibre-gl.css'):contents['/'+n]=(root/n).read_bytes()
+        R['local_hashes']={k:sha(v) for k,v in contents.items()}
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self,*a):pass
+            def setup(self):
+                super().setup();self.connection.settimeout(20)
+            def send(self,status,b=b'',mime='text/plain'):
+                self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");self.end_headers()
+                if b:self.wfile.write(b)
+            def local(self):
+                return self.headers.get('Host')=='127.0.0.1:'+str(server.server_port)
+            def do_GET(self):
+                if not self.local():self.send(403);return
+                if self.path in contents:
+                    b=contents[self.path];self.send(200,b,'text/javascript' if self.path.endswith('.mjs') else 'text/css' if self.path.endswith('.css') else 'text/html; charset=utf-8');return
+                if self.path=='/favicon.ico':self.send(204);return
+                if not self.path.startswith('/ofm/'):self.send(404);return
+                try:
+                    b,mime=session.relay(self.path[4:]);self.send(200,b,mime)
+                except Exception as e:
+                    reason=str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__
+                    if session.mode!='blocked':session.held=True
+                    R['errors'].append(reason);self.send(503)
+            def do_POST(self):
+                try:
+                    need(self.local() and self.headers.get('Origin')=='http://127.0.0.1:'+str(server.server_port),'LOCAL_POST')
+                    n=self.headers.get('Content-Length','');need(n.isdecimal() and int(n)<=128*1024,'POST_CAP')
+                    d=strict(self.rfile.read(int(n)));session.gate()
+                    if self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
+                    elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();R['reconnected']=True
+                    elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
+                    else:raise RuntimeError('UNKNOWN_POST')
+                    self.send(200)
+                except Exception:self.send(400)
+        server=HTTPServer(('127.0.0.1',0),Handler);server.timeout=.25
+        proxy=net.DenyProxy()
+        profile=root/'profile';profile.mkdir()
+        args=['--user-data-dir='+str(profile),'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-default-apps','--disable-component-update','--disable-sync','--disable-quic','--disable-extensions','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--proxy-server=http://127.0.0.1:'+str(proxy.port),'--proxy-bypass-list=<-loopback>;127.0.0.1:'+str(server.server_port),'--app=http://127.0.0.1:'+str(server.server_port)+'/index.html']
+        session.start=time.monotonic()
+        proc=subprocess.Popen([str(chrome),*args],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        print('Proof window opened. Use only its buttons, then Finish and close it. Max 10 minutes.',flush=True)
+        while not session.done and time.monotonic()-session.start<600 and proc.poll() is None:server.handle_request()
+        R['session_seconds']=round(time.monotonic()-session.start,2);R['session_held']=session.held
+        R['status']='REVIEW_REQUIRED' if session.done and not session.held and not R['errors'] else 'HELD'
+        print('Close the proof window now; no other browser windows will be terminated.',flush=True)
+        try:proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:R['status']='HELD';R['errors'].append('OWNER_WINDOW_REMAINS')
+    finally:
+        if server:server.server_close()
+        if proxy:R['proxy']=proxy.snapshot();proxy.close()
+        if proc is None or proc.poll() is not None:
+            try:shutil.rmtree(root);R['cleanup']=not root.exists()
+            except OSError:R['errors'].append('TEMP_CLEANUP')
+        if not R['cleanup']:R['status']='HELD'
+        if R.get('proxy') and (R['proxy']['cap_hit'] or R['proxy']['forwarded']):R['status']='HELD'
+def main():
+    try:
+        R['offline_tests']=tests()
+        if '--selftest' in sys.argv:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
+        run()
+    except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
+    except Exception as e:R['errors'].append(str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__);R['status']='HELD'
+    out=pathlib.Path.cwd()/'S2_D158_RECEIPT.json'
+    # Do not overwrite an earlier receipt.
+    with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)
+    print('S2_RECEIPT '+str(out.name)+' '+R['status'])
+    return 0 if R['status']=='REVIEW_REQUIRED' else 1
+if __name__=='__main__':sys.exit(main())
