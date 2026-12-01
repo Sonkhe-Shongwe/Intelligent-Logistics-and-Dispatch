@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D160-ADMIN-S2-LOCAL-READY",
-    "parent_sha": "984f24ceb0c7de098ec0754b7ee0066ef9f1a91b",
+    "id": "LAP-D160-OWNER-TOKEN-HELD-RECONCILED",
+    "parent_sha": "bcb009db4071af81c960d94e10ec2b71f716e554",
     "date": "2026-12-01",
-    "scope": "D-160 C2 offline verification and disarm; admin-host S2 owner-local READY",
+    "scope": "Actual owner-local S2 receipt reconciled, standard-token selection held before child launch; no map proof",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
     "scope": "D-158 S2 owner-local proof via D-159 verified workspace; offline adapter gate pending, no live provider traffic yet.",
-    "next_action": "Owner runs in existing Administrator PowerShell: py -3 scripts/repo_flow.py sync; if success py -3 -B scripts/workspace.py run. Workspace stays elevated, fixed S2 child launches using verified standard token in fresh console and owned job. Review terms/privacy, type START in child, complete original bounded S2. If missing token/permissions, stop and reconcile receipt; no elevated browser fallback, no replay. Retrieve receipt branch receipts/workspace/d158-s2-workspace-01.",
+    "next_action": "D-160 owner receipt reconciled HELD at STANDARD_TOKEN_UNAVAILABLE before child creation; preserve consumed task and journal. Review supported least-privilege Windows token derivation as a separate bounded offline/native diagnostic; no elevation fallback, UAC changes or provider calls. New task identity required for any material corrected execution. Administrator PowerShell remains mandatory. No S2 or P0 credit.",
     "read": [
+      "docs/continuation/D160_OWNER_TOKEN_HELD_RECEIPT.json",
       "docs/continuation/D160_ADMIN_OFFLINE_C2_RECEIPT.json",
       "docs/continuation/D160_ADMIN_OFFLINE_C1_RECEIPT.json",
       "scripts/workspace_privilege.py",
@@ -274,11 +275,12 @@
       "D-160 activation 86782a46f6cdf91551748901aeea14c580941049 issued; matching run46652399198/job142659758676 first attempt in progress, standard runner passed. Exact source and tests pending.",
       "D-160 C1 reconciled/disarmed 790815018fb1105052df53970adaa9b4a22b642d; run46652399198/job142659758676 failed at exact source binding due to accidental count substitution in tree hash. No tests, no S2. C2 corrects both literals to exact c225752d8a415e1a8e69297ad5e111f42a0cb95a, retains all261 source pins and scope; fresh activation f0701ab7adf28481242da1535e3061cdcde86585 prepared.",
       "D-160 C2 activation f0701ab7adf28481242da1535e3061cdcde86585 issued; matching run46652900072/job142661524919 first attempt observed. No local task or provider execution.",
-      "D-160 C2 run46652900072/job142661524919 first attempt success; 261 pins, Python/JS syntax, 7+7+2 unittest groups (8.584s,0.130s,0.007s),28 S2 cases PASS. Native current token inspection and same-user/session/elevation/integrity contract tested on hosted Windows, actual device standard-token launch not verified. Disarmed f0727263ba02cdd0ed618a121c21cdd011c23ede. Manifest READY. Owner shell permanently Administrator PowerShell. Prior guard stopped before journal; no live S2 provider execution/points."
+      "D-160 C2 run46652900072/job142661524919 first attempt success; 261 pins, Python/JS syntax, 7+7+2 unittest groups (8.584s,0.130s,0.007s),28 S2 cases PASS. Native current token inspection and same-user/session/elevation/integrity contract tested on hosted Windows, actual device standard-token launch not verified. Disarmed f0727263ba02cdd0ed618a121c21cdd011c23ede. Manifest READY. Owner shell permanently Administrator PowerShell. Prior guard stopped before journal; no live S2 provider execution/points.",
+      "D-160 actual owner-local receipt 2d6458db0105db5e7ce4a14a045a7eee4f1de91f blob 45d12c01f4adcaba2ab7b7da9000b6bff7af7a95 independently verified exact source parent, one JSON addition, manifest identity, schema and HELD STANDARD_TOKEN_UNAVAILABLE. Offline gate passed, child_exit null, proof null, no package/provider runtime started. Existing receipt branch and journal consumed; no unchanged replay. Cause within token selection not distinguished by receipt (desktop unavailable, mismatched identity/session/integrity, access or duplication failure). S2 suspended; R0 and P0 55% unchanged."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-01",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
       "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
       "script": "scripts/workspace.py",
@@ -287,7 +289,9 @@
       "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-01.json",
       "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-01",
       "scope": "D-158 ordinary owner-interactive map, strict R0 and original caps; D-159 controlled receipt publication",
-      "recovery": "Check actual remote receipt and local journal before any repeat; report short stop code, preserve raw local receipt, no raw log or credentials."
+      "recovery": "Check actual remote receipt and local journal before any repeat; report short stop code, preserve raw local receipt, no raw log or credentials.",
+      "receipt_commit": "2d6458db0105db5e7ce4a14a045a7eee4f1de91f",
+      "review": "HELD"
     }
   },
   "operation": {
@@ -335,9 +339,9 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "HELD",
     "active_task": "D158-S2-WORKSPACE-01",
-    "s2_suspended": false,
+    "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
     "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
     "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
@@ -384,7 +388,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "ADMIN_OFFLINE_VERIFIED_OWNER_REQUESTED",
+    "s2_adapter_status": "OWNER_TOKEN_HELD",
     "s2_adapter_pins": {
       "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
       "proofs/m0/map-s2/network_guard.py": "c9e093fc565a7bce6d08949fa3a29328309da7f3",
@@ -408,6 +412,17 @@
       "remote_receipt": "ABSENT_404",
       "basis": "Owner terminal screenshot: successful structural sync, then exact runner's elevated guard before journal creation or proof launch; no remote receipt. No S2 provider execution inferred."
     },
-    "admin_regression_receipt": "docs/continuation/D160_ADMIN_OFFLINE_C2_RECEIPT.json"
+    "admin_regression_receipt": "docs/continuation/D160_ADMIN_OFFLINE_C2_RECEIPT.json",
+    "s2_owner_receipt": {
+      "commit": "2d6458db0105db5e7ce4a14a045a7eee4f1de91f",
+      "blob": "45d12c01f4adcaba2ab7b7da9000b6bff7af7a95",
+      "branch": "refs/heads/receipts/workspace/d158-s2-workspace-01",
+      "path": "workspace/receipts/D158-S2-WORKSPACE-01.json",
+      "manifest_head": "bcb009db4071af81c960d94e10ec2b71f716e554",
+      "disposition": "HELD",
+      "code": "STANDARD_TOKEN_UNAVAILABLE",
+      "provider_execution": "NOT_STARTED",
+      "local_task_consumed": true
+    }
   }
 }

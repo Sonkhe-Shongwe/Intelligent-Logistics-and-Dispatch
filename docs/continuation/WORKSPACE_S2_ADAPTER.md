@@ -41,3 +41,7 @@ if ($LASTEXITCODE -eq 0) { py -3 -B scripts/workspace.py run }
 ```
 
 Follow the original S2 manual interaction steps, typing START in the new proof console after reviewing terms/privacy. Do not change UAC, install software or manually open non-admin PowerShell. If token/permission or any guard fails, preserve held receipt and report short code. No retry of unknown operation. No elevated Chrome fallback. R0, P0 55% unchanged.
+
+## D-160 actual target receipt: held before child launch
+
+[Receipt](D160_OWNER_TOKEN_HELD_RECEIPT.json) independently retrieved from 2d6458db0105db5e7ce4a14a045a7eee4f1de91f. Exact source, manifest and isolated one-path publication verified. Offline gate PASS; `STANDARD_TOKEN_UNAVAILABLE`, no child exit/raw proof. Neither a suitable desktop nor linked token was returned by selection; exact API reason not retained. No child/package/provider execution. Task consumed and manifest reconciled; S2 held. Keep Administrator PowerShell. No unchanged retry, elevation fallback or UAC changes. Evaluate supported restricted-token derivation with harmless native proof before new S2 task identity. P0 55% unchanged.
