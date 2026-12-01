@@ -454,12 +454,15 @@ def bind_d150():
     with open(os.path.join(os.path.dirname(__file__),"prior_d150.json"),"rb") as f:d=strict(f.read(2*M))
     need(c["run_id"]=="46523096869" and c["error"]=="NONREGULAR_ENTRY" and c["disarm_sha"]=="d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5","C4_BIND")
     need(d["run_id"]=="46555198230" and d["error"]=="AMBIGUOUS_FIELD" and d["integrity"]=="PASS" and d["disarm_sha"]=="4fa30adae062b34f6839c14603600fb6654f1e65","D150_BIND")
-    need(len(c["packages"])==2 and all(x["name"]==n["name"] and x["version"]==n["version"] and x["sha512"]==n["integrity"] for x,n in zip(c["packages"],N[9:11])),"C4_PACKAGE_BIND")
+    records=c["chunk_reconstruction"]["records"]
+    need(c["chunk_reconstruction"]["verified_packages"]==2 and len(records)==2 and len(c["packages"])==2,"C4_RECORD_COUNT")
+    for x,n,s in zip(records,N[9:11],c["packages"]):
+        need(x["name"]==n["name"]==s["name"] and x["version"]==n["version"]==s["version"] and x["sha512"]==n["integrity"] and sha(canon(x))==s["sha256"] and len(canon(x))==s["bytes"],"C4_PACKAGE_BIND")
     need(c["cumulative"]["compressed_bytes"]==8441876 and c["cumulative"]["expanded_bytes"]==41809920 and c["cumulative"]["conservative_entry_charge"]==1593,"C4_CAP_BIND")
     need(d["prior_charges"]==[8441876,41809920,1593] and d["compressed_bytes"]==3385 and d["expanded_bytes"]==14336 and d["headers"][0]["raw_name_hex"]=="67656f6a736f6e2f" and bytes.fromhex(d["headers"][0]["raw_prefix_hex"]).ljust(155,b"\0")==GEO_PREFIX,"D150_HEADER_BIND")
     need(d["conservative_cumulative"]=={"compressed":8445261,"expanded":41824256,"entries":1621},"D150_CAP_BIND")
     R.update(prior_compressed_bytes=8445261,prior_expanded_bytes=41824256,prior_entry_count=1621,prior_c4_sha256=sha(canon(c)),prior_d150_sha256=sha(canon(d)))
-    R["prior_packages"].extend({"name":x["name"],"version":x["version"],"integrity":"VERIFIED","manifest":"VERIFIED","notice_status":x["notice_status"],"bundle_status":x["bundle_status"],"clearance":"REVIEW_REQUIRED","inventory_sha256":x["inventory_sha256"]} for x in c["packages"])
+    R["prior_packages"].extend({"name":x["name"],"version":x["version"],"integrity":"VERIFIED","manifest":"VERIFIED","notice_status":x["notice_status"],"bundle_status":x["bundle_status"],"clearance":"REVIEW_REQUIRED","inventory_sha256":x["inventory_sha256"]} for x in records)
     need(len(R["prior_packages"])==11,"PRIOR_COUNT")
 
 def main():
