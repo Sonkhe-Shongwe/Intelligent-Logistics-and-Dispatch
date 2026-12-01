@@ -201,3 +201,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.12 native alternatives and managed reference proof proposal](engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md): updated upstream evidence, separate bounded managed proof decision; not approved.
 
 - [D-164 routing admission review](engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md): direction approved, public caps recovered, signup inspection held; no execution.
+
+- [P0.10 HeiGIT owner account receipt and staged proof proposal](engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md): owner-confirmed no-billing registration and full Basic quota; technical proof not authorised or run.

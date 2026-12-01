@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-ADMISSION-D164",
-    "parent_sha": "90ddbc90940b8c68e071800be09a042890a8d2da",
+    "id": "LAP-P0-HEIGIT-ACCOUNT-RECONCILIATION",
+    "parent_sha": "a9f71a91ac1bc0192f589ba996ce18afe78a0972",
     "date": "2026-12-01",
-    "scope": "Conditional routing approval and read-only admission evidence; no execution or acceptance change",
+    "scope": "Owner-reported account creation, dashboard quota and no-billing evidence; bounded proof preparation proposal only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.10 D-164 direction approved; documentary hosted caps recovered; no-billing and runtime gates remain",
-    "next_action": "Owner inspect https://account.heigit.org/signup in ordinary browser without entering personal data, signing in, submitting or accepting terms. Return redacted screenshot or visible text of payment/card/billing/trial requirements. If no-billing path evidenced, prepare exact bounded HGV matrix/directions proof proposal and separate account/key consent and execution authority; review retention/reuse. No registration, key, service calls, cache, acquisition, CI or M1. P0.12 held; P0 60%.",
+    "scope": "D-164 conditional routing; owner-created Basic account and no-billing registration reconciled; live proof preparation approval pending",
+    "next_action": "Seek explicit approval of staged routing proof source preparation and fixed offline regression only per account receipt/proposal. Freeze exact synthetic regional/national fixtures and independent restriction-sensitive evidence, request schema and caps; review terms/retention and credential handling. No key sharing, live request, cache, acquisition, CI, account change or M1 without separate exact authority. P0.12 held; P0 60%.",
     "read": [
+      "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
       "docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md",
       "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
       "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
@@ -165,7 +166,8 @@
       "P0.11 accepted under D-163, Task08 HELD and Task09 recovery receipt consumed; see docs/engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md. No replay.",
       "P0.10 comparative research complete at documentary scope; conditional HeiGIT, TomTom reserve, local Valhalla research, quota-efficient contract proposal awaiting owner decision. Account no-billing, HGV matrix parity and reuse remain open; P0.12 native hold unchanged.",
       "Focused audit only. P0 12/20 (60%), P0-C 2/5, research 19/19, historical packages 4/9. R0; no new approval, provider request, source/runtime or M1.",
-      "D-164 approved; official API landing confirms free Standard key, indexed hosted caps 3500 ordinary/25 dynamic pairs recovered, signup direct page unreadable, secondary no-card description not authoritative. Owner inspection only. R0, no points."
+      "D-164 approved; official API landing confirms free Standard key, indexed hosted caps 3500 ordinary/25 dynamic pairs recovered, signup direct page unreadable, secondary no-card description not authoritative. Owner inspection only. R0, no points.",
+      "Owner supplied masked Basic key dashboard (created 1 Dec 2026, 22:17 displayed, never expires), quota table all full, and explicit no payment details/billing activation/paid trial required. Account was owner-created before assistant's requested inspection; no assistant execution or retroactive authority. No-billing registration gate cleared at owner-confirmed scope; no full key stored. Proof proposal only, P0.10 NOT_RUN."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-09",

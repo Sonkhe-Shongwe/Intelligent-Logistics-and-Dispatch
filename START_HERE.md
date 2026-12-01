@@ -6,7 +6,7 @@
 
 **D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. Follow D-160: all owner-facing commands run in Administrator PowerShell. S2 map verification is accepted at bounded scope under D-163; the manifest is reconciled and suspended, no replay. See [latest migration snapshot](docs/continuation/MIGRATION_HANDOFF_2026-12-01_ROUTING.md) and the live state. D-161 [split verification](docs/continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) remains historical proof-method evidence; no automated live provider traffic.
 
-**D-164 conditional direction:** [HeiGIT admission review](docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md) records approved candidate preference, recovered documentary limits and outstanding no-billing signup inspection. No provider admission or execution authority.
+**D-164 conditional direction:** [HeiGIT admission review](docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md) records approved candidate preference, recovered documentary limits and [owner account receipt and proof proposal](docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md) records confirmed no-billing registration and actual dashboard quota. Technical admission and separate execution authority remain pending.
 
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
