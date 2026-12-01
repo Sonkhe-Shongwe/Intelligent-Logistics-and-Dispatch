@@ -26,6 +26,7 @@ def norm(x):
         d=format(x,'f')
         if '.' in d:d=d.rstrip('0').rstrip('.')
         return ['#number','0' if d in ('-0','') else d]
+    if isinstance(x,str):need(x!='#number','STYLE_NUMERIC_TAG_COLLISION');return x
     if isinstance(x,list):return [norm(y) for y in x]
     if isinstance(x,dict):return {k:norm(v) for k,v in x.items()}
     return x

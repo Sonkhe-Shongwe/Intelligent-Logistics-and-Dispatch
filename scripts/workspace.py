@@ -261,6 +261,9 @@ def run(repo):
     repo.guard()
     need(sys.platform=="win32" and struct.calcsize("P")==8 and sys.version_info>=(3,12),"WINDOWS_X64_PYTHON_312_REQUIRED")
     task,remote=load_task(repo)
+    if task["id"]==S2_TASK:
+        import ctypes
+        need(not ctypes.windll.shell32.IsUserAnAdmin(),"NONADMIN_REQUIRED")
     current=repo.remote_ref(task["receipt_ref"])
     root=safe_dir(repo.root/".runtime")
     workspace=safe_dir(root/"workspace")
