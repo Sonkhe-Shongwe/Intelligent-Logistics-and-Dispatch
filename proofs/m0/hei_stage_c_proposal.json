@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "HEIGIT-C1-NATIONAL-PROPOSED",
+  "authority": "D-167 offline only",
+  "live_authorised": false,
+  "status": "PROPOSED_INERT",
+  "source": {
+    "file": "hei_stage_c_plan.py",
+    "git_blob": "d4fad8256651a7e1db50c6e139bf469c3d158d30",
+    "sha256": "be36037aa75aac05f7441d1e86f49279f8370dff4bcec0c7bd34e16465719790"
+  },
+  "host": "api.heigit.org",
+  "method": "POST",
+  "points": {
+    "gauteng": [
+      28.10235,
+      -26.04281
+    ],
+    "kwazulu_natal": [
+      31.02151,
+      -29.75373
+    ],
+    "western_cape": [
+      18.43528,
+      -33.92
+    ]
+  },
+  "fixture_status": "Public provisional road junctions; snapping/connectivity measured only in future authorised run",
+  "specs": [
+    {
+      "index": 0,
+      "region": "kwazulu_natal",
+      "profile": "driving-car",
+      "kind": "matrix",
+      "path": "/openrouteservice/v2/matrix/driving-car",
+      "body_sha256": "812563fb780dd6417590f453502acf2f971ea0fa98df84c8fcc572bd12488d7b"
+    },
+    {
+      "index": 1,
+      "region": "kwazulu_natal",
+      "profile": "driving-car",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "32a111222e232d4f6d650167542864eeb4252d9b0d4c040e5f1ecc2b6e18adc7"
+    },
+    {
+      "index": 2,
+      "region": "kwazulu_natal",
+      "profile": "driving-car",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "c409ef67b036b953f9690fd40ebd5655aed0fcb1b2059c0d1077935ca7e7367d"
+    },
+    {
+      "index": 3,
+      "region": "kwazulu_natal",
+      "profile": "driving-hgv",
+      "kind": "matrix",
+      "path": "/openrouteservice/v2/matrix/driving-hgv",
+      "body_sha256": "812563fb780dd6417590f453502acf2f971ea0fa98df84c8fcc572bd12488d7b"
+    },
+    {
+      "index": 4,
+      "region": "kwazulu_natal",
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "32a111222e232d4f6d650167542864eeb4252d9b0d4c040e5f1ecc2b6e18adc7"
+    },
+    {
+      "index": 5,
+      "region": "kwazulu_natal",
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "c409ef67b036b953f9690fd40ebd5655aed0fcb1b2059c0d1077935ca7e7367d"
+    },
+    {
+      "index": 6,
+      "region": "western_cape",
+      "profile": "driving-car",
+      "kind": "matrix",
+      "path": "/openrouteservice/v2/matrix/driving-car",
+      "body_sha256": "82307f104d5d37bb371f325d422458f89568a7ba084db96e4fee0b4c448aa41f"
+    },
+    {
+      "index": 7,
+      "region": "western_cape",
+      "profile": "driving-car",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "2c76c2296c17c5eead7b238354dd1b6a740cc526d96c21d58be7bf635d9c4d8f"
+    },
+    {
+      "index": 8,
+      "region": "western_cape",
+      "profile": "driving-car",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "6a65cf1708f2e4b2059ad3e4daef0253854583a9d5f977d81232b009142b6190"
+    },
+    {
+      "index": 9,
+      "region": "western_cape",
+      "profile": "driving-hgv",
+      "kind": "matrix",
+      "path": "/openrouteservice/v2/matrix/driving-hgv",
+      "body_sha256": "82307f104d5d37bb371f325d422458f89568a7ba084db96e4fee0b4c448aa41f"
+    },
+    {
+      "index": 10,
+      "region": "western_cape",
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "2c76c2296c17c5eead7b238354dd1b6a740cc526d96c21d58be7bf635d9c4d8f"
+    },
+    {
+      "index": 11,
+      "region": "western_cape",
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "6a65cf1708f2e4b2059ad3e4daef0253854583a9d5f977d81232b009142b6190"
+    }
+  ],
+  "proposed_limits": {
+    "sessions": 2,
+    "attempts_total": 12,
+    "matrix_total": 4,
+    "directions_total": 8,
+    "attempts_per_session": 6,
+    "request_seconds": 20,
+    "session_seconds": 180,
+    "start_spacing_seconds": 3,
+    "request_body_bytes": 4096,
+    "response_bytes": 1048576,
+    "retries": 0
+  },
+  "tolerances": {
+    "snap_metres": 150,
+    "distance_abs_metres": 100,
+    "distance_rel": 0.05,
+    "duration_abs_seconds": 60,
+    "duration_rel": 0.1
+  },
+  "c2": {
+    "status": "HELD_GEOMETRY",
+    "candidate": "Elgin Road, Birchleigh, 3m",
+    "heights_metres": [
+      2.5,
+      3.5
+    ],
+    "request_bodies": null
+  },
+  "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; © OpenStreetMap contributors",
+  "warning": "No activation or credential access. Do not execute. Current default-profile coverage only; no arbitrary height/weight enforcement or licence reuse claim."
+}

@@ -49,3 +49,5 @@ No live task or acceptance totals are maintained here. The live state owns the t
 **D-165 Stage A:** [initial offline routing proof review](docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md) records 12/12 mock tests. Continue remaining offline preparation per live state; no live activation.
 
 **D-166 Stage B:** [owner-reported live result](docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md) reviewed PASS at six-response bounded scope; one-time activation consumed and disarmed. P0.10 remains partial; follow live state for distinct Stage C preparation approval. No replay, no S2 reactivation.
+
+**D-167 Stage C:** [research and fixture proposal](docs/engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md) authorises offline preparation only; live execution separately gated, Stage B consumed.
