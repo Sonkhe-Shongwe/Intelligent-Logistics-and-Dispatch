@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
+**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
 
 | Document | Ownership |
 | --- | --- |
@@ -104,7 +104,9 @@ Further research results, specifications, architecture decisions, design and val
 - [P0-B restore administrator guard failure receipt](engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json) (no provider restore attempted; historical recovery; current exception in restore-only plan).
 
 ## Migration and continuity
-- [30 November migration handoff](continuation/MIGRATION_HANDOFF_2026-11-30.md), [document audit](engineering/m0/DOCUMENTATION_AUDIT_2026-11-30.md): latest dated snapshot; live state governs.
+- [1 December Workspace V2 and simplified S2 migration](continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md): latest dated snapshot; task02 READY, owner result unknown; recover receipt first.
+- [Earlier 1 December D-155 handoff](continuation/MIGRATION_HANDOFF_2026-12-01.md): historical only.
+- [30 November migration handoff](continuation/MIGRATION_HANDOFF_2026-11-30.md), [document audit](engineering/m0/DOCUMENTATION_AUDIT_2026-11-30.md): historical snapshot; live state governs.
 - [Migration handoff, 29 November 2026](continuation/MIGRATION_HANDOFF_2026-11-29.md) (D-125 issued, exact recovery path, historical snapshot; D-125 consumed, do not replay).
 - [Migration handoff and audit, 28 November 2026](continuation/MIGRATION_HANDOFF_2026-11-28.md) (historical; do not repeat its pending acquisition instruction).
 - [Earlier continuation readiness review](engineering/m0/CONTINUATION_READINESS_2026-11-28.md) (historical baseline at c57d3ad, not current status).

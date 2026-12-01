@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-S2-EXISTING-BROWSER-LOCAL-READY",
-    "parent_sha": "177cf93b397ead1995430e6be8102a8fd6caee99",
+    "id": "LAP-MIGRATION-20261201-WORKSPACE-V2-S2-READY",
+    "parent_sha": "a1298907fd8c9907510e19865597af89f831d3a4",
     "date": "2026-12-01",
-    "scope": "Existing-browser offline regression verified/disarmed; fresh bounded owner-local task READY",
+    "scope": "Migration handoff preserving verified workspace, simplified S2 READY, consumed failures and pending owner evidence",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
     "scope": "D-158 S2 owner-local proof via D-159 verified workspace; offline adapter gate pending, no live provider traffic yet.",
-    "next_action": "Owner uses Administrator PowerShell in existing repository: py -3 scripts/repo_flow.py sync; if success py -3 -B scripts/workspace.py run. Read provider terms/privacy and confirm ordinary existing browser use, type START; open printed loopback address in existing Chrome/Edge tab, do not launch elevated browser. Complete S2 manual checks, Finish, close only proof tab. Retrieve new isolated receipt branch receipts/workspace/d158-s2-workspace-02; no repeat of prior task 01. If held, preserve receipt and reconcile.",
+    "next_action": "Migration recovery: resolve live main and check receipt ref refs/heads/receipts/workspace/d158-s2-workspace-02 before any local command or new CI. Task D158-S2-WORKSPACE-02 READY/owner-local REQUESTED; receipt ref returned 404 at migration, actual local outcome unknown. If present, verify exact receipt/source/manifest at its recorded READY head; reconcile. If absent, establish whether owner executed and recover existing local journal before repeat. If not run, follow existing Administrator PowerShell handoff and manual URL in everyday browser. No old task01/native token replay. P0 55%, R0.",
     "read": [
+      "docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md",
       "docs/continuation/D158_S2_EXISTING_BROWSER_OFFLINE_RECEIPT.json",
       "docs/continuation/D160_RESTRICTED_TOKEN_C2_RECEIPT.json",
       "docs/continuation/D160_RESTRICTED_TOKEN_OFFLINE_RECEIPT.json",
@@ -290,7 +291,8 @@
       "Owner directed reduction of disproportionate security engineering friction. Pivot away from bespoke Windows token experiments to ordinary existing browser architecture with standard platform protections and meaningful proof controls. Explicit D-158/D-160 boundaries remain unless narrowly revised. No new test or acceptance credit.",
       "Owner proportionate security direction implemented with existing-browser S2, fixed new task D158-S2-WORKSPACE-02 and raw operation LAP-P011-S2-D158-BROWSER-02-20261201; prior task consumed, provider not started. Retain exact package/rights, approved relay limits and same-origin CSP, fictional data and receipt schema. No browser process spawn/token API/proxy/profile manipulation; existing owner-operated ordinary browser attested, not OS token proof; no global browser network ledger claim. Local fixture server is reviewed data-only foreground Python in existing Administrator PowerShell, no third-party Python execution, browser executes pinned module in its normal sandbox. 267 pins, 14 unittest groups plus35 proof selftests prepared; no actual provider run/credit. Source bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5; activation 1f8326e162274b79c38a4b7b6d54d35e1bda7f7f.",
       "Existing-browser offline activation 1f8326e162274b79c38a4b7b6d54d35e1bda7f7f issued; matching run46661167020/job142690787264 first attempt, standard runner passed; test result pending. No provider traffic.",
-      "Existing-browser offline run46661167020/job142690787264 first attempt success:267 pins, Python/JS syntax, 7+7 workspace groups (7.688s,0.100s), 35 proof selftests (28 policy+7 actual loopback HTTP cases). Disarmed 56d5f2c2234e93d3b4efe23406c48f3a42f5dfbb. No browser startup/provider/advisory/archive requests in CI. New manifest READY, task02 owner-local REQUESTED. No custom token launch or global browser proxy; owner ordinary browser confirmed by consent, fixture CSP/relay limits retained. P0 55%, no new credit."
+      "Existing-browser offline run46661167020/job142690787264 first attempt success:267 pins, Python/JS syntax, 7+7 workspace groups (7.688s,0.100s), 35 proof selftests (28 policy+7 actual loopback HTTP cases). Disarmed 56d5f2c2234e93d3b4efe23406c48f3a42f5dfbb. No browser startup/provider/advisory/archive requests in CI. New manifest READY, task02 owner-local REQUESTED. No custom token launch or global browser proxy; owner ordinary browser confirmed by consent, fixture CSP/relay limits retained. P0 55%, no new credit.",
+      "Migration snapshot at pre-migration HEAD a1298907fd8c9907510e19865597af89f831d3a4: existing-browser offline run46661167020 success/disarmed; workspace foundation verified; task02 READY/REQUESTED; receipt ref 404 on inspection, owner outcome unknown. No new runtime/credit or owner execution inferred. Preserve existing manifest exactly. See docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-02",

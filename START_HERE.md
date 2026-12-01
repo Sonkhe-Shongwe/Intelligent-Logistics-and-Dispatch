@@ -4,7 +4,7 @@
 
 **D-156:** [proportionate licensing and engineering assurance](docs/DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved); avoid repetitive permissive-licence and provenance investigations without waiving actual rights, security, provider terms or approval boundaries.
 
-**D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. Follow the current S2 manifest and D-160 standing requirement: all owner-facing commands run in Administrator PowerShell; verified privilege separation is internal.
+**D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. Follow D-160: all owner-facing commands run in Administrator PowerShell. Current S2 uses the owner's existing everyday browser, not a custom token launcher. See [latest migration snapshot](docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md) and the live manifest.
 
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
