@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D159-WORKSPACE-LOCAL-PILOT-READY",
-    "parent_sha": "bc8c867fb11d634d3b82ed6ccda0f72dbe7917ad",
+    "id": "LAP-D159-WORKSPACE-LOCAL-PILOT-VERIFIED",
+    "parent_sha": "960cd1557fa0ca4d9f0c10cff7b7fd55fb9e16e2",
     "date": "2026-12-01",
-    "scope": "Offline regression independently verified/disarmed; bounded local diagnostic requested, S2 suspended",
+    "scope": "Owner-local diagnostic and receipt publication independently verified; fixed pilot closed; S2 prior outcome/adapter recovery pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "ENGINEERING-WORKSPACE-V2",
     "status": "IN_PROGRESS",
     "scope": "D-159 workspace V2 implementation, offline regression and owner-local diagnostic only; S2 suspended",
-    "next_action": "Owner in existing clean main repository runs py -3 scripts/repo_flow.py sync; only after success, py -3 -B scripts/workspace.py run. Collect actual isolated GitHub receipt branch receipts/workspace/d159-local-diagnostic-01; if failure inspect terminal code and existing journal, never replay unknown. S2 remains suspended, preserve any prior S2 receipt. Review exact receipt before future adapters.",
+    "next_action": "Workspace V2 diagnostic verified. Reconcile unknown outcome of the previously requested D-158 S2 command with owner before any repeat; if already executed, recover existing evidence. Then prepare and verify a narrowly scoped S2 adapter with original limits, foreground human interactions and schema-only sanitised receipt publication under D-158/D-159. Keep S2 suspended until recovery and adapter review; no arbitrary remote execution, background agent or phase credit.",
     "read": [
       "docs/continuation/D159_WORKSPACE_OFFLINE_RECEIPT.json",
       "docs/continuation/WORKSPACE_V2.md",
@@ -255,11 +255,12 @@
       "D-158 approval and owner-local requested S2 source 3de9e2468e03e76fad0c554653744b9be8286432 tree 96b36ad65533cfd9161304636a6ae153eb839005 QA qa/p0-11-s2-d158-20261201; seven exact proof blobs, no workflows. Current official OpenFreeMap public no-account/free terms/attribution reviewed; ordinary interactive only, no automated collection. Exact Liberty canonical digest 93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b, publisher version path YYYYMMDD_HHMMSS_pt and /planet/{version}/{z}/{x}/{y}.pbf reviewed. Local bounded relay, fresh advisory27 and single exact archive, strict provider caps, manual clicks, one reconnect, deny-only proxy, receipt and close. Connector source read verified; raw transfer to assistant test container unavailable; local Node syntax/Python selftest gate required; no local run or provider request. Owner-local REQUESTED; exact handoff docs/engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md; no new points.",
       "D-159 approved. S2 handoff suspended with original requested state and unknown outcome preserved under workspace.suspended_task. V2 fixed diagnostic adapter, exact remote manifest/source, isolated receipt-only Git plumbing and journal implemented at 5caaa3755b1fdc672ddd8562e219852f14b3eac8; tests in same source. 245 pins, 243 inherited unchanged, two scripts; no workflow in source/main. Offline activation 227bd4a5067cc9ec3f88946eb135f7436084467c prepared; R0 standard public runner docs rechecked; no actual owner diagnostic, provider traffic, CI or credit yet.",
       "D-159 activation 227bd4a5067cc9ec3f88946eb135f7436084467c issued and matching run46647030976 job142640884288 first attempt in progress. Runner and activation binding verified; offline source/test gates pending. No owner-local run or S2.",
-      "D-159 offline run46647030976/job142640884288 attempt1 success:245 source pins, AST PASS, seven tests PASS in5.482s; local disposable Git push/roundtrip, conflict, dirty preservation, exact manifest, large state/CRLF and suspension, idempotent publication, privacy/schema and exclusive journal/workflow guards. Disarmed da1c51664ae244ccba2d5b375190e36e13cb9222. Fixed diagnostic manifest READY and owner-local REQUESTED; actual owner laptop/remote credentials and receipt publication remain unverified. No S2, no new acceptance points."
+      "D-159 offline run46647030976/job142640884288 attempt1 success:245 source pins, AST PASS, seven tests PASS in5.482s; local disposable Git push/roundtrip, conflict, dirty preservation, exact manifest, large state/CRLF and suspension, idempotent publication, privacy/schema and exclusive journal/workflow guards. Disarmed da1c51664ae244ccba2d5b375190e36e13cb9222. Fixed diagnostic manifest READY and owner-local REQUESTED; actual owner laptop/remote credentials and receipt publication remain unverified. No S2, no new acceptance points.",
+      "D-159 owner screenshot reported successful sync to 960cd1557fa0ca4d9f0c10cff7b7fd55fb9e16e2, 248 tracked files,1493 internal links,106 requirements, structural PASS and receipt publication 987e994578bfac396588738aa281552d171c4ce2. Independently verified live receipt branch, one added receipt path, exact source parent/tree/runner/manifest and schema; Windows x64 Python3.12.3,Git2.55.0,Node/.NET present,clean main,no private fields/no S2 executed by diagnostic. Receipt blob f15d98700829eaf80c2d8eac61c04adf8a8a4857. Workspace V2 diagnostic lane VERIFIED; manifest RECONCILED (no replay), no actual product/physical load/online map proof. Prior D-158 outcome remains unknown, S2 suspended pending reconciliation and adapter verification. R0; P0 55%."
     ],
     "owner_local": {
       "id": "D159-LOCAL-DIAGNOSTIC-01",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "5caaa3755b1fdc672ddd8562e219852f14b3eac8",
       "source_tree": "9a25aee80814731f709e7b3652f7f68026351ad3",
       "script": "scripts/workspace.py",
@@ -267,7 +268,9 @@
       "manifest": "workspace/ACTIVE_TASK.json",
       "expected_receipt": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-01.json",
       "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-01",
-      "recovery": "Inspect remote receipt and local journal before repeat. Existing Git credentials only; no raw logs or tokens."
+      "recovery": "Inspect remote receipt and local journal before repeat. Existing Git credentials only; no raw logs or tokens.",
+      "receipt_commit": "987e994578bfac396588738aa281552d171c4ce2",
+      "review": "PASS"
     }
   },
   "operation": {
@@ -315,7 +318,7 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "VERIFIED",
     "active_task": "D159-LOCAL-DIAGNOSTIC-01",
     "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
@@ -353,6 +356,15 @@
       "disposition": "SUSPENDED_BY_D159"
     },
     "offline_receipt": "docs/continuation/D159_WORKSPACE_OFFLINE_RECEIPT.json",
-    "pilot_status": "REQUESTED"
+    "pilot_status": "VERIFIED",
+    "pilot_receipt": {
+      "commit": "987e994578bfac396588738aa281552d171c4ce2",
+      "blob": "f15d98700829eaf80c2d8eac61c04adf8a8a4857",
+      "branch": "receipts/workspace/d159-local-diagnostic-01",
+      "path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-01.json",
+      "manifest_head": "960cd1557fa0ca4d9f0c10cff7b7fd55fb9e16e2",
+      "disposition": "PASS",
+      "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
+    }
   }
 }
