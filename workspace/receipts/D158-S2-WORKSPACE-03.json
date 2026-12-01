@@ -1,0 +1,33 @@
+{
+  "authority": "D-158/D-159",
+  "checks": {
+    "child_exit": 1,
+    "error": null,
+    "offline_gate": true,
+    "raw_sha256": "ff1b6ae4050ca5299eae4f912713e1f059abfba3bcf564f02c287f82b5e3955c"
+  },
+  "kind": "owner_local_s2",
+  "manifest_head": "6ca6ea6bc6e9a244515ca38be7ec3d388ea3d670",
+  "proof": {
+    "acquisition": [],
+    "browser": null,
+    "browser_mode": "owner_existing_browser",
+    "cleanup": false,
+    "errors": [
+      "OWNER_STOP"
+    ],
+    "fixture_csp": false,
+    "offline_tests": 43,
+    "owner_browser_confirmed": false,
+    "provider": [],
+    "provider_forwarded_bytes": 0,
+    "proxy": null,
+    "status": "HELD"
+  },
+  "result": "HELD",
+  "runner_blob": "36f88361b64418e034859fc4f5694a01275bc8df",
+  "schema": 1,
+  "source_sha": "3345e3b11330f7240bf2a0e37cdb149a4aa4b2fd",
+  "source_tree": "aa1d6b3b2fd2ccafe8fc7de40b0bd7e3ee18dd35",
+  "task_id": "D158-S2-WORKSPACE-03"
+}
