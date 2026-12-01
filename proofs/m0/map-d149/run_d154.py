@@ -1,4 +1,4 @@
-"""D-153 exact metadata/advisory and conditional static provenance. No package execution."""
+"""D-154 exact nested labels and bounded inert diagnostics; no metadata/advisory replay."""
 import os,sys,json,re,hashlib,base64,ssl,http.client,urllib.parse,subprocess,time,copy,posixpath
 import run_d152 as old
 from run_d152 import Hold,need,canon,sha,strict,verify_hash,inflate,inspect_tar,manifest,classify_path,notice_review,safe_name
@@ -195,6 +195,8 @@ def source_class(s,root,map_path,n,allowed):
     name="/".join(parts[i:i+2]) if parts[i].startswith("@") else parts[i]
     need(name in allowed,"MAP_UNKNOWN_IDENTITY")
     return name
+def transformed_status(txt,expected):
+    return "ABSENT" if txt is None else "MATCH" if sha(txt.encode("utf-8"))==expected else "MISMATCH"
 def map_record(content,path,files,raw,n,allowed,known,table,counters,diagnostics=None):
     need(len(content)<=C["source_map_each"],"MAP_SIZE")
     counters["bytes"]+=len(content);need(counters["bytes"]<=C["source_map_total_per_package"],"MAP_TOTAL")
@@ -216,6 +218,7 @@ def map_record(content,path,files,raw,n,allowed,known,table,counters,diagnostics
     rows=[]
     if diagnostics is not None and n["name"]=="maplibre-gl" and path==T["matched_label"]["map_path"]:
         k=T["matched_label"]["source_index"];need(len(src)>k and sha(src[k].encode("utf-8"))==T["matched_label"]["sha256"],"D153_LABEL_BIND")
+    if root:label(root)
     for i,s in enumerate(src):
         time_gate()
         try:cls=source_class(s,root,path,n,allowed)
@@ -232,7 +235,7 @@ def map_record(content,path,files,raw,n,allowed,known,table,counters,diagnostics
             b=txt.encode("utf-8");k=sha(b)+":"+str(len(b))
             if k not in table:table[k]={"sha256":sha(b),"bytes":len(b),"matches":known.get(sha(b),[])}
         if cls.startswith("EMBEDDED_TRANSFORMED:"):
-            x=NESTED[s];status="ABSENT" if txt is None else "MATCH" if sha(txt.encode("utf-8"))==x["transformed_sha256"] else "MISMATCH"
+            x=NESTED[s];status=transformed_status(txt,x["transformed_sha256"])
             cls+=":"+status
             if status!="MATCH" and diagnostics is not None:
                 diagnostics.append({"map_path":path,"source_index":i,"label_sha256":sha(s.encode("utf-8")),"reason":"TRANSFORMED_CONTENT_"+status,"known_identity":x["name"]+"@"+x["version"]})
@@ -368,6 +371,8 @@ def tests():
         diag=[];m={**d,"sources":[s,"../node_modules/unknown/x","../node_modules/unknown/y"],"sourcesContent":[None,"a","b"]}
         row=map_record(canon(m),path,files,raw,n,set(P),{}, {},{"bytes":0,"sources":0},diag)
         need(len(diag)==3 and row["source_count"]==3 and row["sources"][0][1].endswith(":ABSENT"),"DIAGNOSTIC_ALL");names.append("comprehensive_diagnostic")
+        need(transformed_status("fixture",sha(b"fixture"))=="MATCH" and transformed_status(None,sha(b"fixture"))=="ABSENT" and transformed_status("wrong",sha(b"fixture"))=="MISMATCH","TRANSFORMED_STATUS");names.append("transformed_status_three_cases")
+        reject("recovered_index_mismatch",lambda:map_record(canon(d),T["matched_label"]["map_path"],{"package/dist/maplibre-gl-dev.mjs":(0,len(b"//# sourceMappingURL=maplibre-gl-dev.mjs.map"))},b"//# sourceMappingURL=maplibre-gl-dev.mjs.map",n,set(P),{}, {},{"bytes":0,"sources":0},[]),"D153_LABEL_BIND")
         diag=[];row=map_record(canon({**d,"sources":[s],"sourcesContent":["wrong"]}),path,files,raw,n,set(P),{}, {},{"bytes":0,"sources":0},diag)
         need(diag[0]["reason"]=="TRANSFORMED_CONTENT_MISMATCH","TRANSFORMED_TEST");names.append("transformed_mismatch")
         R["metadata"]=[{},{}];R["advisory_status"]="NO_MATCHES_RETURNED_NOT_CLEARANCE";R["requests"]=[{}];R["packages"]=[{}];R["diagnostic_hold"]={"count":1}
@@ -401,7 +406,8 @@ def bind_d153(history):
     a=p["stages"][0];need(sha(canon(a["record"]))==a["summary"]["sha256"] and len(canon(a["record"]))==a["summary"]["bytes"] and a["record"]["data"]["inventory_sha256"]==history["maplibre-gl"]["inventory_sha256"],"D153_INVENTORY_BIND")
     need([x for x in a["record"]["data"]["inventory"] if x[0].endswith(".map")]==T["map_inventory"] and d["map_hold"]["label_sha256"]==sha(T["matched_label"]["raw_label"].encode())==T["matched_label"]["sha256"],"D153_MAP_BIND")
     flags={x["path"]:x["sha256"] for x in history["@maplibre/maplibre-gl-style-spec"]["bundled_binary_flags"]}
-    need(T["archive_order"]==S["archive_order"] and T["caps"]==S["caps"] and len(NESTED)==4,"D154_SCOPE")
+    need(T["archive_order"]==S["archive_order"] and T["caps"]==S["caps"] and len(NESTED)==4 and T["graph_digest"]==S["graph_digest"],"D154_SCOPE")
+    need(all(T["expected_both"][k]==T["prior_charges"][k]+sum(x[k] for x in T["archive_order"]) and T["expected_both"][k]<=C[k+"_total"] for k in ("compressed","expanded","entries")),"D154_BUDGET")
     for x in NESTED.values():
         n=P[x["name"]];need(x["version"]==n["version"] and x["integrity"]==n["integrity"] and x["name"] in P["@maplibre/maplibre-gl-style-spec"]["dependencies"] and flags[x["style_archive_path"]]==x["transformed_sha256"] and flags[x["style_archive_path"]+".map"]==x["associated_map_sha256"],"NESTED_BIND")
     return d
