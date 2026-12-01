@@ -1,0 +1,18 @@
+{
+  "authority": "D-158/D-159",
+  "checks": {
+    "child_exit": null,
+    "error": "STANDARD_TOKEN_UNAVAILABLE",
+    "offline_gate": true,
+    "raw_sha256": null
+  },
+  "kind": "owner_local_s2",
+  "manifest_head": "bcb009db4071af81c960d94e10ec2b71f716e554",
+  "proof": null,
+  "result": "HELD",
+  "runner_blob": "19189d1999a136c18cb0c96b09ddf7aa149474e9",
+  "schema": 1,
+  "source_sha": "9c911138cc0d71e9fa003dc47211203091b8b908",
+  "source_tree": "c225752d8a415e1a8e69297ad5e111f42a0cb95a",
+  "task_id": "D158-S2-WORKSPACE-01"
+}
