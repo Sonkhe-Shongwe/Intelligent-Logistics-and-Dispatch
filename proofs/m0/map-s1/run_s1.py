@@ -157,14 +157,21 @@ def main():
                 c=caps['capabilities'];need(c['browserVersion']==bv and c['chrome']['chromedriverVersion'].split(' ')[0]==match[1] and c['acceptInsecureCerts'] is False,'CAPABILITY_IDENTITY')
                 p.browser_pids(chrome,driver);R['owned_browser']=True
                 origin='http://127.0.0.1:'+str(http.server_port);url=origin+'/index.html'
-                phase('actual_map');R['package_execution']=True;wd.session('POST','/url',{'url':url})
+                phase('actual_map_navigation');R['package_execution']=True;wd.session('POST','/url',{'url':url})
                 need(wd.session('GET','/url')==url,'LOCAL_URL')
+                phase('initial_map_state')
+                def state():
+                    result=wd.session('POST','/execute/sync',{'script':"try { return typeof window.proofState==='function' ? window.proofState() : null; } catch(e) { return {proof_state_error: ['TypeError','ReferenceError','RangeError','Error'].includes(e.name)?e.name:'Other', project_method: String(e.message).includes('toArray'), invalid_projected_point:String(e.message).includes('invalid_projected_point')}; }",'args':[]})
+                    if isinstance(result,dict) and 'proof_state_error' in result:
+                        R['page_state_error']=result;raise RuntimeError('PAGE_STATE_EXCEPTION')
+                    return result
                 def click(id):wd.session('POST','/element/'+wd.element(id)+'/click',{})
                 def wait(pred,limit=15):
                     end=time.monotonic()+limit
                     while time.monotonic()<end:
-                        st=wd.state()
+                        st=state()
                         if st:
+                            R['last_state']={k:st[k] for k in ('ready','visible','focused','capability','errors','filter','selected','unavailable','localAssetCount','localRouteCount','expected','listed','rendered','renderedRoutes','renderedSelection','pressed','pending','mapClickCount')}
                             need(not st['errors'],'BROWSER_ERROR');need(st['localAssetCount']==150 and st['localRouteCount']==100,'LOCAL_COUNTS')
                             if pred(st):return st
                         time.sleep(.05)
@@ -174,12 +181,12 @@ def main():
                     need(s['listed']==s['expected'] and s['rendered']==s['expected'] and s['renderedRoutes']==list(range(100)),'RENDER_LIST_PARITY')
                     expected=[] if s['selected'] is None else [s['selected']]
                     need(s['pressed']==expected and s['renderedSelection']==expected,'SELECTION_PARITY')
-                parity(st);R['initial_parity']={'assets':len(st['rendered']),'routes':len(st['renderedRoutes'])}
-                click('asset-0');st=wait(lambda s:len(s['actions'])==1 and not s['pending']);parity(st)
+                phase('initial_parity');parity(st);R['initial_parity']={'assets':len(st['rendered']),'routes':len(st['renderedRoutes'])}
+                phase('initial_selection');click('asset-0');st=wait(lambda s:len(s['actions'])==1 and not s['pending']);parity(st)
                 need(st['focused'] and st['visible']=='visible' and native_window(p.browser_pids(chrome,driver))['foreground'],'FOREGROUND')
                 phase('100_interactions')
                 for i in range(100):
-                    click('filter' if i%2==0 else 'asset-0');st=wait(lambda s:len(s['actions'])==i+2 and not s['pending']);parity(st)
+                    R['interaction_index']=i;click('filter' if i%2==0 else 'asset-0');st=wait(lambda s:len(s['actions'])==i+2 and not s['pending']);parity(st)
                 vals=sorted(x['ms'] for x in st['actions'][1:101]);R['measured_interactions']=len(vals);R['p95_ms']=vals[94];need(len(vals)==100 and all(isinstance(x,(int,float)) and 0<=x<15000 for x in vals) and vals[94]<=500,'INTERACTION_P95')
                 phase('keyboard')
                 key=wd.element('asset-2');wd.session('POST','/element/'+key+'/value',{'text':'\ue007','value':['\ue007']});st=wait(lambda s:s['selected']==2 and len(s['actions'])==102 and not s['pending']);parity(st);R['keyboard_selection']=True
@@ -204,6 +211,9 @@ def main():
                 need(any(x['path']=='/maplibre-gl-worker.mjs' and x['allowed'] for x in R['browser_requests']) and all(x['allowed'] for x in R['browser_requests']) and not R.get('browser_request_cap_hit'),'WORKER_OR_REQUEST_GATE')
                 R['external_map_requests']=0
                 R['network_request_count']=len(urls);R['network_paths']=sorted(set(urls));R['status']='S1_REVIEW_REQUIRED'
+            except Exception:
+                R['failed_driver_command']=h.R.get('driver_last_command')
+                raise
             finally:
                 try:
                     if wd and wd.sid:wd.session('DELETE','')
