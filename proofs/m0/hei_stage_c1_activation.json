@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "task": "HEIGIT-C1-NATIONAL-01",
+  "authority": "D-168",
+  "mode": "OWNER_LOCAL_ONCE",
+  "launcher_sha256": "9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906",
+  "launcher_blob": "df465914357d04c9ca5a9c6027c47419fd3e113c",
+  "proposal": "hei_stage_c_proposal.json",
+  "proposal_blob": "2406b0518dd91fea6103ad0ee58d1f4e3937a78d",
+  "adapter_blob": "ec95cc7b2bdb22f57d2cbbead2a2d3eb8f43c7ac",
+  "limits": {
+    "sessions": 2,
+    "attempts_per_session": 6,
+    "attempts": 12,
+    "matrix": 4,
+    "directions": 8,
+    "start_spacing_seconds": 3,
+    "request_seconds": 20,
+    "session_seconds": 180,
+    "request_body_bytes": 4096,
+    "response_bytes": 1048576,
+    "retries": 0
+  },
+  "journal": ".runtime/routing/HEIGIT-C1-NATIONAL-01",
+  "receipt": "receipt.json",
+  "stage_b": "CONSUMED",
+  "c2": "HELD",
+  "no_replay": true,
+  "binding": "Exact state-writing main checkpoint SHA required; owner local preflight and consent."
+}

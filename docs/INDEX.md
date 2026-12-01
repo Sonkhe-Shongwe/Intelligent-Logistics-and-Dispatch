@@ -221,3 +221,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-167 Stage C research and fixture review](engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md): upstream matrix restriction risk, 12-attempt national proposal, 10/10 inert plan tests; exact restriction geometry and integration held.
 
 - [D-167 C1 national adapter review](engineering/m0/P0_10_HEIGIT_STAGE_C1_ADAPTER_REVIEW_2026-12-02.md): 10/10 offline checks, exact request pins and 12 synthetic responses; C1 separate conditional approval proposed; C2 geometry held.
+
+- [D-168 C1 national activation review](engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md): exact launcher, offline verification, bounded owner-local handoff; no live result.
