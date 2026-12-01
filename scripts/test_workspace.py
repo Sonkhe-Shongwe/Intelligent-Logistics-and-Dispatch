@@ -53,6 +53,28 @@ class Tests(unittest.TestCase):
             with self.assertRaises(w.Hold):r.git("push","--no-follow-tags","origin",c2+":"+w.REF)
             self.assertEqual(r.remote_ref(w.REF),c)
             with self.assertRaises(w.Hold):r.verify_receipt_commit(sha,t)
+    def test_manifest_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d);local=root/"local";local.mkdir();remote=root/"remote.git";remote.mkdir()
+            r=w.Repo(local);bare=w.Repo(remote)
+            bare.git("init","--bare","--initial-branch=main")
+            r.git("init","--initial-branch=main");r.git("config","user.name","Fixture");r.git("config","user.email","fixture@invalid")
+            f=local/w.SELF;f.parent.mkdir();source=b"# exact fixture runner\n";f.write_bytes(source)
+            r.git("add",w.SELF);r.git("commit","-m","source")
+            sha=r.txt("rev-parse","HEAD");t=self.task(sha,r.tree(sha),w.blob(source))
+            manifest=local/w.MANIFEST;manifest.parent.mkdir();manifest.write_bytes(w.raw_json(t))
+            state={"workspace":{"active_task":w.TASK,"status":"READY","s2_suspended":True},"operation":{"state":"RECONCILED"},"large_history":"x"*90000}
+            (local/"CONTINUATION_STATE.json").write_bytes(w.raw_json(state))
+            r.git("add",w.MANIFEST,"CONTINUATION_STATE.json");r.git("commit","-m","manifest")
+            r.git("remote","add","origin",str(remote));r.git("push","origin","HEAD:refs/heads/main")
+            observed,head=w.load_task(r);self.assertEqual(observed,t);self.assertEqual(head,r.txt("rev-parse","HEAD"))
+            f.write_bytes(source.replace(b"\n",b"\r\n"));self.assertEqual(w.load_task(r)[0],t)
+            f.write_bytes(b"# modified\n")
+            with self.assertRaises(w.Hold):w.load_task(r)
+            f.write_bytes(source)
+            state["workspace"]["status"]="SUSPENDED"
+            (local/"CONTINUATION_STATE.json").write_bytes(w.raw_json(state));r.git("add","CONTINUATION_STATE.json");r.git("commit","-m","suspended");r.git("push","origin","HEAD:refs/heads/main")
+            with self.assertRaises(w.Hold):w.load_task(r)
     def test_workflow_gate(self):
         with tempfile.TemporaryDirectory() as d:
             p=pathlib.Path(d);r=w.Repo(p)

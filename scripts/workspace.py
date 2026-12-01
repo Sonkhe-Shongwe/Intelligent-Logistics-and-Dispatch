@@ -32,8 +32,8 @@ def need(value, code):
 def raw_json(value):
     return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
 
-def read_json(data):
-    need(len(data) <= LIMIT, "JSON_CAP")
+def read_json(data, cap=LIMIT):
+    need(len(data) <= cap, "JSON_CAP")
     def unique(pairs):
         d = {}
         for k, v in pairs:
@@ -100,6 +100,9 @@ class Repo:
         for key in ("remote.origin.mirror", "push.followTags"):
             val, code = self.git("config","--bool","--get",key,allow=(1,))
             need(code==1 or val.strip()==b"false", "UNSAFE_PUSH_CONFIG")
+        for key in ("remote.origin.receivepack","remote.origin.uploadpack","push.pushOption"):
+            _,code=self.git("config","--get-all",key,allow=(1,))
+            need(code==1,"CUSTOM_GIT_TRANSPORT_REVIEW")
         # Preserve user hooks. Do not bypass them or execute an unknown hook.
         val, code = self.git("config","--get","core.hooksPath",allow=(1,))
         need(code==1, "CUSTOM_HOOKS_REVIEW")
@@ -166,12 +169,14 @@ def load_task(repo):
     need(remote is not None,"MAIN_MISSING")
     repo.fetch_ref("refs/heads/main",remote)
     task=validate_task(read_json(repo.file(remote,MANIFEST)))
-    state=read_json(repo.file(remote,"CONTINUATION_STATE.json"))
+    state=read_json(repo.file(remote,"CONTINUATION_STATE.json"),1024*1024)
     need(state.get("workspace",{}).get("active_task")==TASK and state["workspace"].get("status")=="READY" and state["workspace"].get("s2_suspended") is True,"STATE_TASK_HOLD")
     need(state["operation"]["state"] in ("NONE","RECONCILED"),"UNRESOLVED_OPERATION")
+    repo.git("merge-base","--is-ancestor",task["source_sha"],remote)
     need(repo.tree(task["source_sha"])==task["source_tree"],"SOURCE_TREE")
     source=repo.file(task["source_sha"],SELF)
-    need(blob(source)==task["runner_blob"] and blob((repo.root/SELF).read_bytes())==task["runner_blob"] and repo.file(remote,SELF)==source,"RUNNER_IDENTITY_SYNC_REQUIRED")
+    working=(repo.root/SELF).read_bytes()
+    need(blob(source)==task["runner_blob"] and working in (source,source.replace(b"\n",b"\r\n")) and repo.file(remote,SELF)==source,"RUNNER_IDENTITY_SYNC_REQUIRED")
     repo.no_workflows(task["source_sha"])
     return task,remote
 
@@ -252,6 +257,10 @@ def run(repo):
     except FileExistsError:
         new=False
     need(journal.is_dir() and not journal.is_symlink() and not getattr(journal,"is_junction",lambda:False)(),"JOURNAL_LINK")
+    for name in ("started.json","receipt.json","commit.txt","publishing.lock","published.txt"):
+        f=journal/name
+        need(not f.is_symlink() and not getattr(f,"is_junction",lambda:False)(),"JOURNAL_FILE_LINK")
+        need(not f.exists() or f.is_file(),"JOURNAL_FILE_TYPE")
     if new:
         exclusive(journal/"started.json",raw_json({"task_id":TASK,"source_sha":task["source_sha"],"manifest_head":remote}))
         body=raw_json(diagnostic(repo,task,remote))
