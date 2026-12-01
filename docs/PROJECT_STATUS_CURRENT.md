@@ -66,6 +66,8 @@ Read-only online readiness continuation: [staged P0.11 proposal](engineering/m0/
 
 D-156 approved [proportionate assurance](DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved); [exact Style Spec notice reconciliation](engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md#6-d-156-proportionate-s0-disposition) matches archived SHA256. Compatible permissive discrepancy no longer an automatic proof blocker; S1 awaits explicit approval and fresh security/integrity/import gates, S2 separate. P0.11 NOT_RUN, P0.17 OPEN, no new points or execution. P0 55% unchanged.
 
+D-157 S1 approved; isolated exact source 08d364a194fec250a0c9dd7882b091fcc0fc5d4f and activation prepared. No runtime evidence or credit yet; P0.11 NOT_RUN, P0 55%. See live continuation state for operation reconciliation.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
