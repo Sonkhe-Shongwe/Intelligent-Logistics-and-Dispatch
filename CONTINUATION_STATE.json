@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-STAGE-A-OFFLINE",
-    "parent_sha": "5dcf6026dcd2a4f160c723385f1ccfafe76514dc",
+    "id": "LAP-P0-HEIGIT-STAGE-A-POLICY",
+    "parent_sha": "b21aa0abe851db678990e7e1bb8fd113f80a4483",
     "date": "2026-12-01",
-    "scope": "D-165 initial inert proof contract and 12 fixed offline tests; live transport and exact field fixtures held",
+    "scope": "D-165 fixed offline transport event-policy regression, fixture correction and receipt design; no live transport or new authority",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "READY",
-    "scope": "D-165 Stage A in progress: inert smoke request/response validator tested; remaining offline transport contract, provenance and fixture review before separate Stage B authority",
-    "next_action": "Continue authorised Stage A offline preparation autonomously: complete inert transport-policy regression (timing/caps/no retry and safe credential input design without reading key), verify exact Stage B public-road approach coordinates and graph/provenance requirements, review retention/receipt licensing, and freeze source/fixture manifest. Elgin Road restriction independently documented but exact approaches and current applicability held; national/restriction Stage C cases require further evidence. No live transport activation, API requests, key sharing, CI, cache or M1. P0 60%; native P0.12 held.",
+    "scope": "D-165 Stage A partial: initial response validator and transport event-policy model pass; actual transport source, routable fixtures and live admission held",
+    "next_action": "Continue authorised D-165 Stage A: prepare actual bounded transport source with default inert entry point and mocked transport tests, secure non-echo local credential design, freeze public road junction fixture (municipal candidate coordinates were park/road-island records, not verified road points), review response provenance and retained receipt rights, integrate exact manifest. Separate Stage B authority required; no actual requests, key access, CI, acquisition, cache or M1. P0.12 native hold retained; P0 60%.",
     "read": [
+      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
       "docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md",
@@ -169,7 +170,8 @@
       "Focused audit only. P0 12/20 (60%), P0-C 2/5, research 19/19, historical packages 4/9. R0; no new approval, provider request, source/runtime or M1.",
       "D-164 approved; official API landing confirms free Standard key, indexed hosted caps 3500 ordinary/25 dynamic pairs recovered, signup direct page unreadable, secondary no-card description not authoritative. Owner inspection only. R0, no points.",
       "Owner supplied masked Basic key dashboard (created 1 Dec 2026, 22:17 displayed, never expires), quota table all full, and explicit no payment details/billing activation/paid trial required. Account was owner-created before assistant's requested inspection; no assistant execution or retroactive authority. No-billing registration gate cleared at owner-confirmed scope; no full key stored. Proof proposal only, P0.10 NOT_RUN.",
-      "D-165 initial offline validator 12/12 PASS in isolated Linux Python 3.13.5, exit 0; exact source blob 5219503439dbf430dff9e7bc9f46caea3475a05b, SHA256 00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e. Six inert request specs, zero provider requests; no live transport, credential read or rate/deadline runtime proof. Stage A incomplete; proceed with remaining offline scope, no new owner action. No acceptance points."
+      "D-165 initial offline validator 12/12 PASS in isolated Linux Python 3.13.5, exit 0; exact source blob 5219503439dbf430dff9e7bc9f46caea3475a05b, SHA256 00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e. Six inert request specs, zero provider requests; no live transport, credential read or rate/deadline runtime proof. Stage A incomplete; proceed with remaining offline scope, no new owner action. No acceptance points.",
+      "D-165 policy model 16/16 PASS in isolated Linux Python 3.13.5, 0.004s exit0, source blob b2ba7046173c5ee4c71c00a5a4f59f10d10041c0, SHA256 7db4c4117350bfa0519ad6c11e78c035fbc9a007a780d7249b0ad8679a913011. Model only, no socket/timer/secret input; municipality coordinates confirmed in parks/road-island table, not road-network nodes. No live activation, cache/rights clearance, acceptance points or owner action."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-09",

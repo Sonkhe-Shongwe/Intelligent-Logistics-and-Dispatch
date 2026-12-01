@@ -205,3 +205,5 @@ Further research results, specifications, architecture decisions, design and val
 - [P0.10 HeiGIT owner account receipt and staged proof proposal](engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md): owner-confirmed no-billing registration and full Basic quota; technical proof not authorised or run.
 
 - [D-165 Stage A initial offline routing proof](engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md): exact tested inert source, 12/12 PASS, unresolved fixture/provenance/transport readiness, zero new points.
+
+- [D-165 Stage A policy review](engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md): 16/16 new offline event-policy checks; park/road-island fixture provenance corrected; actual transport, road junctions and reuse remain held.
