@@ -242,9 +242,72 @@ def tests():
     need(validate(b'\x1a\x03\x0a\x01a','vector')==b'\x1a\x03\x0a\x01a','WIRE_VECTOR')
     R.pop('tilejson_attribution_verified',None)
     return len(cases)+13+style_tests(origin)
+# Compact, private-data-free partial evidence. Same strict contract in relay and adapter.
+SPLIT_PROTOCOL="local-auto-live-manual-v1"
+def split_snapshot(d):
+    def keys(x,ks):
+        need(type(x) is dict and set(x)==set(ks),"SPLIT_EVIDENCE_SHAPE")
+    def flag(x):
+        need(type(x) is bool,"SPLIT_EVIDENCE_FLAG")
+    def number(x):
+        need(type(x) in (int,float) and math.isfinite(x) and 0<=x<=600000,"SPLIT_EVIDENCE_TIME")
+    def samples(x,kinds,cap):
+        need(type(x) is list and len(x)<=cap,"SPLIT_EVIDENCE_COUNT")
+        for a in x:
+            keys(a,("kind","ms"));need(a["kind"] in kinds,"SPLIT_EVIDENCE_KIND");number(a["ms"])
+    keys(d,("sequence","phase","local","live"))
+    need(type(d["sequence"]) is int and 1<=d["sequence"]<=128 and d["phase"] in ("local","online","blocked"),"SPLIT_EVIDENCE_SEQUENCE")
+    a,b=d["local"],d["live"]
+    keys(a,("initialParity","webgl2","complete","samples"))
+    for k in ("initialParity","webgl2","complete"):flag(a[k])
+    samples(a["samples"],("list","filter"),100)
+    if a["complete"]:
+        need(a["initialParity"] and a["webgl2"] and len(a["samples"])==100 and sorted(x["ms"] for x in a["samples"])[94]<=500 and sum(x["kind"]=="list" for x in a["samples"])==50,"SPLIT_LOCAL_GATE")
+    keys(b,("samples","visits","keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected"))
+    for k in ("keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected"):flag(b[k])
+    samples(b["samples"],("list","filter","keyboard","pointer"),100)
+    v=b["visits"];need(type(v) is list and len(v)<=12,"SPLIT_EVIDENCE_VISITS")
+    for x in v:
+        keys(x,("view","tag","ms","parity","ownerConfirmed","attributionVisible"))
+        need(x["view"] in ("gauteng","national","cape","durban") and x["tag"] in ("initial","view","reconnect"),"SPLIT_EVIDENCE_VIEW")
+        number(x["ms"]);flag(x["ownerConfirmed"]);flag(x["attributionVisible"])
+        if x["parity"] is not None:flag(x["parity"])
+    if d["phase"]=="local":need(not b["samples"] and not v and not any(b[k] for k in ("keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")),"SPLIT_LOCAL_ONLY")
+    else:need(a["complete"],"SPLIT_LOCAL_GATE")
+    return d
+
+def split_complete(d,b):
+    if d is None or b is None:return False
+    a,l=d["local"],d["live"]
+    order=[("gauteng","initial"),("national","view"),("cape","view"),("durban","view"),("gauteng","view"),("gauteng","reconnect")]
+    vs=l["visits"]
+    return bool(a["complete"] and d["phase"]=="online" and l["keyboard"] and l["pointer"] and l["filterSeen"] and l["blockedParity"] and l["blockedInteraction"] and l["staleShown"] and l["reconnectParity"] and l["reconnected"] and {x["kind"] for x in l["samples"]}.issuperset({"keyboard","pointer","filter"}) and [(v["view"],v["tag"]) for v in vs]==order and all(v["ownerConfirmed"] and v["attributionVisible"] and (v["view"]!="gauteng" or v["parity"] is True) for v in vs) and b["visits"]==vs and b["times"]==[x["ms"] for x in l["samples"]] and all(b[k]==l[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["errors"])
+
 class Session:
-    def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None;self.style_verified=False;self.tilejson_verified=False
+    def __init__(self,split=False,snapshot_path=None):
+        self.split=split;self.snapshot_path=snapshot_path;self.partial=None;self.online_started=False
+        self.start=None;self.version=None;self.mode='local' if split else 'online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None;self.style_verified=False;self.tilejson_verified=False
     def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
+    def save_snapshot(self,d):
+        need(self.split and self.snapshot_path is not None,"SPLIT_SNAPSHOT_DISABLED")
+        d=split_snapshot(d)
+        need(d["phase"]==self.mode,"SPLIT_PHASE")
+        prior=self.partial
+        need(d["sequence"]==(1 if prior is None else prior["sequence"]+1),"SPLIT_SEQUENCE")
+        if prior is not None:
+            for k in ("local","live"):
+                old=prior[k]["samples"];need(d[k]["samples"][:len(old)]==old,"SPLIT_SAMPLE_REWRITE")
+            if prior["local"]["complete"]:need(d["local"]==prior["local"],"SPLIT_LOCAL_REWRITE")
+        raw=canonical({"operation_id":R["operation_id"],"evidence":d})
+        need(len(raw)<=128*1024,"SPLIT_SNAPSHOT_CAP")
+        temp=self.snapshot_path.with_suffix(".tmp")
+        with temp.open("xb") as f:
+            f.write(raw);f.flush();os.fsync(f.fileno())
+        os.replace(temp,self.snapshot_path)
+        self.partial=d;R["split_evidence"]=d
+    def start_online(self):
+        need(self.split and self.mode=="local" and not self.online_started and not self.held and self.partial is not None and self.partial["local"]["complete"] and not R["provider"] and self.total==0,"SPLIT_ONLINE_GATE")
+        R["local_provider_requests"]=0;self.online_started=True;self.mode="online"
     def relay(self,path):
         self.gate();need(not self.held and self.mode=='online','PROVIDER_UNAVAILABLE')
         kind=classify(path,self.version)
@@ -304,7 +367,9 @@ def create_server(contents,session):
                 d=strict(self.rfile.read(int(n)))
                 with session.lock:
                     session.gate()
-                    if self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
+                    if self.path=='/snapshot':session.save_snapshot(d)
+                    elif self.path=='/mode/online':need(d=={},'SPLIT_ONLINE_BODY');session.start_online()
+                    elif self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
                     elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
                     elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
                     else:raise RuntimeError('UNKNOWN_POST')
@@ -363,7 +428,8 @@ def run():
     need(input('Read provider terms/privacy and confirm ordinary browser use? Type START: ').strip()=='START','OWNER_STOP')
     R['owner_browser_confirmed']=True
     need(shutil.disk_usage(tempfile.gettempdir()).free>=512*M,'TEMP_DISK_MINIMUM')
-    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-browser-'));server=None;session=Session()
+    root=pathlib.Path(tempfile.mkdtemp(prefix='lap-s2-browser-'));server=None;session=Session(split=True,snapshot_path=pathlib.Path.cwd()/'S2_PARTIAL_EVIDENCE.json')
+    R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
     try:
         package(root)
         contents={}
@@ -384,7 +450,7 @@ def run():
         # The owner's observed view confirmations and measured evidence remain review inputs, not automatic acceptance.
         if finished:
             b=R['browser'];vs=b.get('visits',[]);required={'gauteng','national','cape','durban'}
-            R['browser_evidence_complete']=bool(R.get('tilejson_attribution_verified') and b.get('attributionVisible') and b.get('blockedInteraction') and b.get('staleShown') and b.get('cap',{}).get('webgl2') and b.get('measured')==100 and isinstance(b.get('p95_ms'),(int,float)) and b['p95_ms']<=500 and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed') and v.get('attributionVisible')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
+            R['browser_evidence_complete']=bool(split_complete(R.get('split_evidence'),b) and R.get('local_provider_requests')==0 and R.get('tilejson_attribution_verified') and b.get('attributionVisible') and b.get('blockedInteraction') and b.get('staleShown') and b.get('cap',{}).get('webgl2') and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed') and v.get('attributionVisible')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
             if not R['browser_evidence_complete']:R['status']='HELD';R['errors'].append('BROWSER_EVIDENCE_INCOMPLETE')
         print('Proof ended. Close the proof tab. Existing browser stays open.',flush=True)
     finally:
@@ -396,9 +462,12 @@ def main():
     args=sys.argv[1:]
     offline=args==['--selftest']
     if not offline:
-        try:R['operation_id']=task_identity(args)
+        try:
+            need(len(args)==3 and args[-1]=='--split','S2_SPLIT_REQUIRED')
+            R['operation_id']=task_identity(args[:2])
         except RuntimeError:print('S2_TASK_ID');return 1
-        if (pathlib.Path.cwd()/RAW_NAME).exists():print('S2_EXISTING_RECEIPT_STOP');return 1
+        if any((pathlib.Path.cwd()/n).exists() for n in (RAW_NAME,'S2_PARTIAL_EVIDENCE.json','S2_PARTIAL_EVIDENCE.tmp')):print('S2_EXISTING_RECEIPT_STOP');return 1
+    if not offline:R['split_protocol']=SPLIT_PROTOCOL;R['split_evidence']=None
     try:
         R['offline_tests']=tests()+server_tests()
         if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0

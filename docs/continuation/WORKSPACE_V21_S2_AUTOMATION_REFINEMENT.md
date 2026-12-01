@@ -1,4 +1,4 @@
-# S2 automation refinement | Proposal, 1 December 2026
+# S2 automation refinement | Approved method, 1 December 2026
 
 [Actual task05 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/9fab6c7b87aebb69c83f91c8826be0bdf20afd1c); [original P0.11 specification](../engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md); [existing S1 evidence](../engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.json).
 
@@ -13,3 +13,7 @@ Task05 exact source parent, one added receipt path, manifest binding and remote 
 ## Acceptance and authority
 
 The original handoff requires 100 manual interactions in Gauteng while online, no macros/scripts/automated clicks. Moving measured interactions to local-only mode is a proposed change to proof method, not automatically equivalent to existing acceptance. Retain all functional, hardware, timing, identity, rights and R0 requirements; specifically assess whether separate local-only timings establish online overlay behaviour or whether additional bounded live manual spot checks are necessary. Owner explicitly approves revised evidence protocol before changing gate or issuing any new task. No automated live provider traffic. No replay, no new task, no CI or executable changes at this checkpoint. P0.11 PARTIAL and P0 11/20 (55%), R0. No claim full integrated certification.
+
+## Owner decision and implementation candidate
+
+Owner explicitly approves revised split verification protocol, repetitive local-only automated engineering and incremental evidence, meaningful ordinary live verification, original performance threshold, provider restrictions and R0. No new live session yet. V4 manifest adapter separates 100 real browser DOM list/filter operations on local synthetic style (50 each, wait for actual idle and exact parity, p95 <=500ms) from genuine trusted manual live filter/keyboard/marker spot checks, per-view confirmations and blocked/reconnect. This does not claim automated native keyboard/pointer; actual input is retained as a short manual spot check. Server starts in local-only mode, forbids forwarding until explicit manual Start online and completed validated local benchmark with zero provider requests. Original total 600s, 128/32MiB/4MiB/20s limits remain. No automatic provider navigation. Compact strict snapshots preserve all measured local and live samples, view and recovery flags in atomic local journal and sanitised receipt; partial never counts as final. Existing historical receipts stay reviewable. Source-only candidate, further offline regression required. No new READY task or P0 credit.

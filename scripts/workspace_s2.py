@@ -9,13 +9,13 @@ RAW_V3="S2_D158_WORKSPACE_RECEIPT.json"
 LEGACY_OPERATION="LAP-P011-S2-D158-BROWSER-04-20261201"
 
 def raw_operation(task):
-    if task.get("adapter")==w.S2_V3:
+    if task.get("adapter") in (w.S2_V3,w.S2_V4):
         w.s2_number(task["id"])
         return task["id"]
     return LEGACY_OPERATION
 VIEWS={"gauteng","national","cape","durban"}
 KINDS={"list","keyboard","pointer","filter"}
-ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED","SESSION_TIMEOUT","OWNER_BROWSER_REQUIRED","LOCAL_SERVER_TEST"}
+ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED","SESSION_TIMEOUT","OWNER_BROWSER_REQUIRED","LOCAL_SERVER_TEST","SPLIT_SNAPSHOT_FAILED","snapshot_failed","local_timeout","local_gate","local_action","SPLIT_LOCAL_GATE","SPLIT_ONLINE_GATE","SPLIT_EVIDENCE_SHAPE","SPLIT_EVIDENCE_FLAG","SPLIT_EVIDENCE_TIME","SPLIT_EVIDENCE_COUNT","SPLIT_EVIDENCE_KIND","SPLIT_EVIDENCE_SEQUENCE","SPLIT_EVIDENCE_VISITS","SPLIT_EVIDENCE_VIEW","SPLIT_LOCAL_ONLY","SPLIT_SNAPSHOT_DISABLED","SPLIT_PHASE","SPLIT_SEQUENCE","SPLIT_SAMPLE_REWRITE","SPLIT_LOCAL_REWRITE","SPLIT_SNAPSHOT_CAP","SPLIT_ONLINE_BODY","SPLIT_REQUIRED"}
 def need(x,c):w.need(x,c)
 def sha(x):return hashlib.sha256(x).hexdigest()
 def dig(x):need(isinstance(x,str) and HEX64.fullmatch(x),"S2_HASH");return x
@@ -101,6 +101,47 @@ def browser(x):
     aa=x["actions"];need(isinstance(aa,list) and len(aa)<=500,"S2_ACTIONS")
     o["actions"]=[{"kind":enum(v["kind"],KINDS),"view":enum(v["view"],VIEWS),"online":boolean(v["online"]),"parity":None if v["parity"] is None else boolean(v["parity"])} for v in aa]
     o["final"]=state(x["final"]);return o
+# Compact, private-data-free partial evidence. Same strict contract in relay and adapter.
+SPLIT_PROTOCOL="local-auto-live-manual-v1"
+def split_snapshot(d):
+    def keys(x,ks):
+        need(type(x) is dict and set(x)==set(ks),"SPLIT_EVIDENCE_SHAPE")
+    def flag(x):
+        need(type(x) is bool,"SPLIT_EVIDENCE_FLAG")
+    def number(x):
+        need(type(x) in (int,float) and math.isfinite(x) and 0<=x<=600000,"SPLIT_EVIDENCE_TIME")
+    def samples(x,kinds,cap):
+        need(type(x) is list and len(x)<=cap,"SPLIT_EVIDENCE_COUNT")
+        for a in x:
+            keys(a,("kind","ms"));need(a["kind"] in kinds,"SPLIT_EVIDENCE_KIND");number(a["ms"])
+    keys(d,("sequence","phase","local","live"))
+    need(type(d["sequence"]) is int and 1<=d["sequence"]<=128 and d["phase"] in ("local","online","blocked"),"SPLIT_EVIDENCE_SEQUENCE")
+    a,b=d["local"],d["live"]
+    keys(a,("initialParity","webgl2","complete","samples"))
+    for k in ("initialParity","webgl2","complete"):flag(a[k])
+    samples(a["samples"],("list","filter"),100)
+    if a["complete"]:
+        need(a["initialParity"] and a["webgl2"] and len(a["samples"])==100 and sorted(x["ms"] for x in a["samples"])[94]<=500 and sum(x["kind"]=="list" for x in a["samples"])==50,"SPLIT_LOCAL_GATE")
+    keys(b,("samples","visits","keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected"))
+    for k in ("keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected"):flag(b[k])
+    samples(b["samples"],("list","filter","keyboard","pointer"),100)
+    v=b["visits"];need(type(v) is list and len(v)<=12,"SPLIT_EVIDENCE_VISITS")
+    for x in v:
+        keys(x,("view","tag","ms","parity","ownerConfirmed","attributionVisible"))
+        need(x["view"] in ("gauteng","national","cape","durban") and x["tag"] in ("initial","view","reconnect"),"SPLIT_EVIDENCE_VIEW")
+        number(x["ms"]);flag(x["ownerConfirmed"]);flag(x["attributionVisible"])
+        if x["parity"] is not None:flag(x["parity"])
+    if d["phase"]=="local":need(not b["samples"] and not v and not any(b[k] for k in ("keyboard","pointer","filterSeen","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")),"SPLIT_LOCAL_ONLY")
+    else:need(a["complete"],"SPLIT_LOCAL_GATE")
+    return d
+
+def split_complete(d,b):
+    if d is None or b is None:return False
+    a,l=d["local"],d["live"]
+    order=[("gauteng","initial"),("national","view"),("cape","view"),("durban","view"),("gauteng","view"),("gauteng","reconnect")]
+    vs=l["visits"]
+    return bool(a["complete"] and d["phase"]=="online" and l["keyboard"] and l["pointer"] and l["filterSeen"] and l["blockedParity"] and l["blockedInteraction"] and l["staleShown"] and l["reconnectParity"] and l["reconnected"] and {x["kind"] for x in l["samples"]}.issuperset({"keyboard","pointer","filter"}) and [(v["view"],v["tag"]) for v in vs]==order and all(v["ownerConfirmed"] and v["attributionVisible"] and (v["view"]!="gauteng" or v["parity"] is True) for v in vs) and b["visits"]==vs and b["times"]==[x["ms"] for x in l["samples"]] and all(b[k]==l[k] for k in ("keyboard","pointer","blockedParity","blockedInteraction","staleShown","reconnectParity","reconnected")) and not b["errors"])
+
 def sanitise(raw,operation=LEGACY_OPERATION):
     need(isinstance(raw,dict) and raw.get("operation_id")==operation,"S2_RAW_ID")
     o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"]),"browser_mode":enum(raw["browser_mode"],{"owner_existing_browser"}),"owner_browser_confirmed":boolean(raw["owner_browser_confirmed"]),"fixture_csp":boolean(raw["fixture_csp"])}
@@ -108,6 +149,11 @@ def sanitise(raw,operation=LEGACY_OPERATION):
         v=raw[k];need(isinstance(v,list) and len(v)<=cap,"S2_REQUEST_CAP");o[k]=[req(r,k=="provider") for r in v]
     o["provider_forwarded_bytes"]=integer(raw["provider_forwarded_bytes"],0,33554432)
     o["browser"]=browser(raw["browser"])
+    if "split_protocol" in raw:
+        need(raw["split_protocol"]==SPLIT_PROTOCOL,"SPLIT_PROTOCOL")
+        o["split_protocol"]=SPLIT_PROTOCOL;o["split_evidence"]=None if raw.get("split_evidence") is None else split_snapshot(raw["split_evidence"])
+        if "local_provider_requests" in raw:o["local_provider_requests"]=integer(raw["local_provider_requests"],0,0)
+        if o["status"]=="REVIEW_REQUIRED":need(o.get("local_provider_requests")==0 and split_complete(o["split_evidence"],o["browser"]),"SPLIT_REVIEW_GATE")
     for k in ("blocked","reconnected","session_held","browser_evidence_complete","tilejson_attribution_verified"):
         if k in raw:o[k]=boolean(raw[k])
     for k,hi in (("offline_tests",1000),("advisory_identities",27),("deny_proxy_probe",403),("blocked_requests",100000)):
@@ -144,7 +190,9 @@ def validate_receipt(r,task):
     if c["child_exit"] is not None:integer(c["child_exit"],-2147483648,4294967295)
     if c["raw_sha256"] is not None:dig(c["raw_sha256"])
     if c["error"] is not None:enum(c["error"],ERRORS)
-    if r["proof"] is not None:validate_projected(r["proof"],raw_operation(task))
+    if r["proof"] is not None:
+        validate_projected(r["proof"],raw_operation(task))
+        if task["adapter"]==w.S2_V4:need(r["proof"].get("split_protocol")==SPLIT_PROTOCOL,"SPLIT_PROTOCOL")
     if r["result"]=="REVIEW_REQUIRED":need(c["offline_gate"] and c["child_exit"]==0 and c["error"] is None and c["raw_sha256"] is not None and r["proof"] is not None and r["proof"]["status"]=="REVIEW_REQUIRED" and r["proof"]["owner_browser_confirmed"] and r["proof"]["fixture_csp"],"S2_REVIEW_GATE")
 def export(repo,task,journal):
     proof=journal/"proof";proof.mkdir()
@@ -163,7 +211,7 @@ def execute(repo,task,remote,journal):
         node=shutil.which("node")
         if not node:c["error"]="NODE_MISSING";return r
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON","NODE_OPTIONS","NODE_PATH"))}
-        reusable=task.get("adapter")==w.S2_V3
+        reusable=task.get("adapter") in (w.S2_V3,w.S2_V4)
         def call(args,timeout,interactive=False):
             options={"cwd":proof,"env":env,"timeout":timeout,"check":False}
             if reusable and not interactive:options["stdin"]=subprocess.DEVNULL
@@ -176,6 +224,7 @@ def execute(repo,task,remote,journal):
         print("S2: read https://openfreemap.org/tos/ and https://openfreemap.org/privacy/ before START.",flush=True)
         args=[sys.executable,"-E","-s","-B","run_s2.py"]
         if reusable:args+=["--task-id",task["id"]]
+        if task.get("adapter")==w.S2_V4:args+=["--split"]
         c["child_exit"]=call(args,900,interactive=True)
         raw=proof/(RAW_V3 if reusable else RAW_NAME)
         if not raw.is_file() or raw.is_symlink():c["error"]="RAW_RECEIPT_MISSING";return r

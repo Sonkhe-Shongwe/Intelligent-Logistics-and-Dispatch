@@ -29,6 +29,7 @@ S2_FILES = ("index.html","pins.json","proof.css","proof.mjs","run_s2.py","tar_gu
 S2_PREFIX = "proofs/m0/map-s2/"
 S2_ADAPTER = "scripts/workspace_s2.py"
 S2_V3 = "s2-existing-browser-v3"
+S2_V4 = "s2-split-browser-v4"
 S2_ID = re.compile(r"D158-S2-WORKSPACE-([0-9]{2,6})\Z")
 S2_LIMITS = {"execution":"foreground","provider_requests":128,"provider_bytes":33554432,"resource_bytes":4194304,"session_seconds":600,"request_seconds":20,"manual_interaction":True,"manual_start":True}
 DIAGNOSTIC_V2 = "diagnostic-v2"
@@ -228,8 +229,8 @@ def s2_path(task_id):
 def validate_s2_v3(task,common,now,historical):
     exact_keys(task,common+("pins","issued_at","expires_at","limits","predecessor"))
     n=s2_number(task["id"])
-    need(n>=5 and type(task["schema"]) is int and task["schema"]==2 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
-    need(task["adapter"]==S2_V3 and task["authority"]=="D-158/D-159" and task["network_scope"]=="github+npm+openfreemap-bounded" and task["s2_suspended"] is False,"S2_V3_BOUNDARY")
+    need(n>=(6 if task["adapter"]==S2_V4 else 5) and type(task["schema"]) is int and task["schema"]==2 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
+    need(task["adapter"] in (S2_V3,S2_V4) and task["authority"]=="D-158/D-159" and task["network_scope"]=="github+npm+openfreemap-bounded" and task["s2_suspended"] is False,"S2_V3_BOUNDARY")
     need(task["receipt_ref"]==s2_ref(task["id"]) and task["receipt_path"]==s2_path(task["id"]),"S2_RECEIPT_DESTINATION")
     exact_keys(task["limits"],S2_LIMITS)
     need(all(type(task["limits"][k]) is type(v) and task["limits"][k]==v for k,v in S2_LIMITS.items()),"S2_LIMITS")
@@ -248,13 +249,13 @@ def validate_s2_v3(task,common,now,historical):
     return task
 
 def is_s2(task):
-    return task.get("adapter") in ("s2-existing-browser-v2",S2_V3)
+    return task.get("adapter") in ("s2-existing-browser-v2",S2_V3,S2_V4)
 
 def validate_task(task,*,now=None,historical=False):
     common=("schema","id","status","authority","adapter","source_sha","source_tree","runner_blob","receipt_ref","receipt_path","publish","network_scope","s2_suspended")
     need(isinstance(task,dict),"TASK_SHAPE")
     if task.get("schema")==2:
-        if task.get("adapter")==S2_V3:return validate_s2_v3(task,common,now,historical)
+        if task.get("adapter") in (S2_V3,S2_V4):return validate_s2_v3(task,common,now,historical)
         return validate_diagnostic_v2(task,common,now,historical)
     s2=task.get("id")==S2_TASK
     exact_keys(task,common+("pins",) if s2 else common)
@@ -291,6 +292,8 @@ def verify_s2_predecessor(repo,task,state,remote):
     need(ws.get("s2_predecessor")==prior and ws.get("s2_predecessor_reconciled") is True and ws.get("s2_predecessor_disposition")=="HELD" and ws.get("s2_retry_reviewed_task")==task["id"],"S2_PRIOR_STATE")
     if prior["id"]==S2_TASK:
         need(prior["commit"]=="340b2074cdeb49965869e2d0e7d328f260d18b92" and ws.get("s2_task04_receipt",{}).get("commit")==prior["commit"] and ws["s2_task04_receipt"].get("local_task_consumed") is True,"S2_TASK04_PRIOR")
+    if task["adapter"]==S2_V4 and prior["id"]=="D158-S2-WORKSPACE-05":
+        need(prior["commit"]=="9fab6c7b87aebb69c83f91c8826be0bdf20afd1c" and ws.get("s2_task05_receipt",{}).get("commit")==prior["commit"] and ws["s2_task05_receipt"].get("local_task_consumed") is True,"S2_TASK05_PRIOR")
     ref=s2_ref(prior["id"])
     need(repo.remote_ref(ref)==prior["commit"],"S2_PRIOR_REF")
     repo.fetch_ref(ref,prior["commit"])
@@ -323,7 +326,7 @@ def load_task(repo):
         need(all(ws.get(k)==task[k] for k in ("source_sha","source_tree","runner_blob","receipt_ref","receipt_path")),"DIAGNOSTIC_STATE_BINDING")
         verify_diagnostic_predecessor(repo,task,state,remote)
     if is_s2(task):
-        need(task["adapter"]==S2_V3,"LEGACY_S2_RETIRED")
+        need(task["adapter"]==S2_V4,"LEGACY_S2_RETIRED")
         ws=state["workspace"]
         need(all(ws.get(k)==task[k] for k in ("source_sha","source_tree","runner_blob","receipt_ref","receipt_path")),"S2_STATE_BINDING")
         verify_s2_predecessor(repo,task,state,remote)
