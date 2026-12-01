@@ -126,3 +126,21 @@ This diagnostic is not provider consent. Task03 remains reconciled and suspended
 ### Task04 source preparation (owner explicitly authorised)
 
 Fresh task identity after task03 pre-consent stop and actual single-line console diagnostic PASS. Prior task03 receipt exact remote identity required. Original map style correction, manual START gate, provider scope, browser architecture and all existing caps retained. Clarified prompt: anything other than START stops without acquisition. Separate Administrator PowerShell sync and run commands, at distinct prompts. Source-only preparation, manifest remains reconciled/suspended until offline gate passes. No provider traffic or acceptance. R0.
+
+### Task04 verified offline gate and current handoff
+
+[Offline receipt](D158_S2_TASK04_OFFLINE_RECEIPT.json), [run 46670005448](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46670005448), job142722319212 attempt1 SUCCESS. Exact source 5c070cd320e687eb188eb5c79e0790f1875af871, tree c1474aff2c98b200aca3a3b2cf0ba84edddfdec0, 270 pins, AST/JS PASS, 7+8 workspace groups and 43 proof cases PASS. Disarmed 417e6d5f101898455135249c5219693005ee3068; source tree restored. New task04 receipt ref absent at preparation. Current [manifest](../../workspace/ACTIVE_TASK.json) READY. No new provider traffic or acceptance.
+
+In existing repository, Administrator PowerShell, execute this command on its own and confirm successful sync:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After the PowerShell prompt returns, execute the second command separately:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Expect S2_OFFLINE_PASS 43. Review current provider terms/privacy and ordinary-browser requirement, type START only if consenting. No automatically supplied input. Follow original interactive proof steps; on error finish and save evidence, no retry. Task03 remains consumed. Prior single-line console diagnostic passed; original cause not proven. R0, P0 55%.

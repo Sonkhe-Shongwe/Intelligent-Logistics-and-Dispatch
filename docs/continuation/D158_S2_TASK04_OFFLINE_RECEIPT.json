@@ -1,0 +1,27 @@
+{
+  "operation_id": "LAP-D158-S2-TASK04-OFFLINE-20261201",
+  "run_id": 46670005448,
+  "job_id": 142722319212,
+  "attempt": 1,
+  "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
+  "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+  "activation_sha": "2a7a160c612c67650bc1f125913a27820338f9c0",
+  "disarm_sha": "417e6d5f101898455135249c5219693005ee3068",
+  "conclusion": "success",
+  "source_pins": 270,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "workspace_test_groups": 7,
+  "adapter_test_groups": 8,
+  "workspace_elapsed_seconds": 6.917,
+  "adapter_elapsed_seconds": 0.072,
+  "proof_policy_cases": 36,
+  "local_http_cases": 7,
+  "proof_selftests": 43,
+  "scope": "Standard public hosted Windows x64; exact source/activation, offline mocked relay/local Git fixtures, no provider/advisory/archive traffic, no browser launch or owner execution",
+  "limitations": [
+    "Target separate-command console diagnostic passed previously, but original cause unproven",
+    "Actual online map rendering and all physical acceptance evidence still outstanding",
+    "No P0 acceptance for this offline gate"
+  ]
+}
