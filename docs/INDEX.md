@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
+**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01_ROUTING.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
 
 | Document | Ownership |
 | --- | --- |
@@ -20,6 +20,13 @@
 
 - [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
 - [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).
+
+## Current feasibility evidence
+
+- [P0.11 combined physical acceptance](engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md) (D-163 bounded PASS; both sessions consumed).
+- [P0.10 routing comparative feasibility](engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md) (proposal, owner decision pending), [HeiGIT owner plan/terms evidence](engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) (account and runtime gates remain).
+- [P0.12 native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md), [managed reference acceptance](engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md) (native NOT_RUN).
+- [Focused documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_ROUTING.md), [historical checkpoint log](PROJECT_STATUS_HISTORY_2026-12-01.md).
 
 ## Current engineering specification
 

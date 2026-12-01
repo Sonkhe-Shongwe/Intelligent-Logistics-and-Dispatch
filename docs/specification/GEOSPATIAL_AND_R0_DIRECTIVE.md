@@ -15,15 +15,17 @@ Hard admission condition for NEW services: R0 additional charge, NO billing-enab
 | React/TypeScript/Vite, ASP.NET Core .NET 10, EF Core | Retain same-origin modular monolith and SignalR; prior bounded environment PASS, no production app |
 | Patched SQLite and framework Identity | D-115 conditional local-first single-engine candidate; P0-B accepted; physical/final selection open; PostgreSQL historical comparator |
 | MapLibre | Locally bundled reviewed renderer/worker/CSS; 28 static records, 30 advisory identities, two targeted provenance receipts; no adoption/clearance |
-| OpenFreeMap | Preferred online basemap candidate, no account/key/payment; actual style/tiles/SA renderer proof NOT_RUN |
-| openrouteservice (HeiGIT) | Preferred free hosted route candidate, subject to account, terms, no-billing, HGV, matrix and quota proof; no key or request |
+| OpenFreeMap | Preferred online basemap candidate, no account/key/payment; [P0.11 bounded actual physical PASS](../engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md) under D-163; not production/service SLA or redistribution clearance |
+| openrouteservice (HeiGIT) | Conditional preferred hosted routing candidate; [owner-supplied Standard plan/terms](../engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) and [comparative review](../engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md); account admission, exact limits and HGV matrix parity unverified; no key or request; no selection |
 | Google OR-Tools | Independent local optimiser candidate, separate from Google Maps Platform; D-144 native security HOLD; D-145 managed reference only |
 | Simulation/analytics | Retain own deterministic engine and business/KPI rules; P0.13 bounded PASS |
 | Hosting | Optional durable no-billing profile or explicit local-only deferral; P0.18 OPEN |
 
 Exclude Google Maps Platform or other billing-enabled services even if nominal free quota. Basemap does not calculate routes, road engine does not replace VRP solver. No mandatory cloud login/DB, no separate codebase or silent sync. Valhalla/PMTiles historical alternatives deferred, not removed.
 
-## 3. Provider source review, 1 December 2026
+## 3. Original provider source review, 1 December 2026 (historical baseline)
+
+The following two paragraphs preserve the original D-155 documentary evidence and its then-current limitations. Later bounded physical map acceptance and owner-supplied plan/terms evidence are linked in section 5; do not interpret NOT_RUN or unreadable-page findings here as the current status.
 
 OpenFreeMap [home](https://openfreemap.org/), [quick start](https://openfreemap.org/quick_start/), [terms](https://openfreemap.org/tos/), [privacy](https://openfreemap.org/privacy/): advertises free public instance, no registration/API key/request caps, commercial use, no SLA. Service may cease/change. Ordinary interactive display only, no disruptive automated collection, prefetch/bulk scraping, public load tests or unapproved offline export. Candidate style https://tiles.openfreemap.org/styles/liberty, not queried. OpenMapTiles/OpenStreetMap attribution and applicable style/font/sprite notices retained. Routine logs exclude IP by default, temporary IP security logging and CDN processing possible; do not claim anonymous requests. Actual style/resource closure, rights and regional/national coverage unverified.
 
@@ -39,6 +41,8 @@ Actual local internet-off test: launcher/backend/DB/login, committed data, label
 
 ## 5. Acceptance and next work
 
-[Verification](VERIFICATION_AND_SECURITY.md) and [scorecard](../PROJECT_STATUS_CURRENT.md) revise seven unpassed P0.10/11/14/17/18/19/20 interpretations, preserve all 20 IDs/five-point weights/11 PASS rows. P0 55%, A100%, B100%, C20%, D50%, E0%; research19/19, historical M0 packages4/9, P1–P6 unauthorised/not started, no full G17/G18 passes or production percentage. No points for documentation or removed complexity. No reduction in security, rights, national objective, solver, physical or recovery criteria.
+D-155 originally revised seven unpassed P0.10/11/14/17/18/19/20 interpretations while preserving all 20 IDs and five-point weights. The [immutable pre-audit directive](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/54684f5d43af32839cf54ff36b1412c6ef4701fa/docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) preserves the original 55% baseline and initial work order. [Current scorecard](../PROJECT_STATUS_CURRENT.md) owns live acceptance. Subsequent D-163 [combined physical map acceptance](../engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md) adds the evidenced P0.11 PASS; no claim of production readiness, complete rights clearance, full G17/G18 or joint physical workload.
 
-Next: read-only OpenFreeMap terms/exact style and retained D-154 provenance/notice review; propose one exact staged online map proof with bounded provider requests, attribution, actual renderer/150/100 fixture, target WebGL and outage negatives. Parallel read-only HeiGIT terms/quota/HGV/matrix/reuse review and solver native security disposition. Separate exact execution approval; no old archive replay or PMTiles A2b/local graph by default. D-154 consumed/disarmed; 28/30/2 evidence preserved. Provider selection and runtime remain open.
+[HeiGIT owner plan/terms](../engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) supersede the earlier lack of readable public plan/terms text at owner-evidence scope only. [Comparative feasibility](../engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md) proposes conditional HeiGIT Standard, TomTom reserve, local Valhalla research and a provider-independent quota-efficient routing contract. This is not a new approved architectural direction. Account no-billing, endpoint-specific limits, HGV matrix/directions parity and licence-specific retention/reuse remain open; no registration, key, traffic or persistent cache authorised. P0.12 native hold retained. D-154 evidence preserved, consumed/disarmed; no old archive/graph replay.
+
+Current next dependency and decisions: [live state](../../CONTINUATION_STATE.json). No reduction in security, rights, national objective, solver, physical or recovery criteria; no points for documentation; no M1.
