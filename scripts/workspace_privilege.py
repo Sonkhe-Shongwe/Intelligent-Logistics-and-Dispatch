@@ -3,7 +3,7 @@ No account changes, UAC bypass, service, scheduled task, or elevated browser fal
 """
 import ctypes as C
 from ctypes import wintypes as W
-import pathlib, subprocess, sys
+import pathlib, subprocess, sys, time
 
 class PrivilegeHold(RuntimeError):pass
 def need(ok,code):
@@ -22,7 +22,23 @@ def api():
         _fields_=[("cb",D),("lpReserved",W.LPWSTR),("lpDesktop",W.LPWSTR),("lpTitle",W.LPWSTR),("dwX",D),("dwY",D),("dwXSize",D),("dwYSize",D),("dwXCountChars",D),("dwYCountChars",D),("dwFillAttribute",D),("dwFlags",D),("wShowWindow",W.WORD),("cbReserved2",W.WORD),("lpReserved2",C.POINTER(W.BYTE)),("hStdInput",H),("hStdOutput",H),("hStdError",H)]
     class PROCESSINFO(C.Structure):
         _fields_=[("hProcess",H),("hThread",H),("dwProcessId",D),("dwThreadId",D)]
+    class Limit(C.Structure):
+        _fields_=[("per_process",C.c_longlong),("per_job",C.c_longlong),("flags",D),("min_ws",C.c_size_t),("max_ws",C.c_size_t),("active",D),("affinity",C.c_size_t),("priority",D),("scheduling",D)]
+    class Io(C.Structure):
+        _fields_=[("values",C.c_ulonglong*6)]
+    class Extended(C.Structure):
+        _fields_=[("basic",Limit),("io",Io),("process_memory",C.c_size_t),("job_memory",C.c_size_t),("peak_process",C.c_size_t),("peak_job",C.c_size_t)]
+    class Accounting(C.Structure):
+        _fields_=[("times",C.c_longlong*4),("faults",D),("total",D),("active",D),("terminated",D)]
+    need([C.sizeof(x) for x in (STARTUPINFO,PROCESSINFO,Extended,Accounting)]==[104,24,144,48],"TOKEN_X64_ABI")
     return dict(
+        job=bind(k,"CreateJobObjectW",[P,W.LPCWSTR],H),
+        job_set=bind(k,"SetInformationJobObject",[H,C.c_int,P,D],B),
+        job_query=bind(k,"QueryInformationJobObject",[H,C.c_int,P,D,PD],B),
+        job_assign=bind(k,"AssignProcessToJobObject",[H,H],B),
+        job_member=bind(k,"IsProcessInJob",[H,H,C.POINTER(B)],B),
+        job_terminate=bind(k,"TerminateJobObject",[H,D],B),
+        Extended=Extended,Accounting=Accounting,
         current=bind(k,"GetCurrentProcess",[],H),
         close=bind(k,"CloseHandle",[H],B),
         open_process=bind(k,"OpenProcess",[D,B,D],H),
@@ -107,7 +123,7 @@ def run_s2(proof,timeout=900):
     need(script.is_file() and not script.is_symlink(),"S2_ENTRYPOINT")
     exe=str(pathlib.Path(sys.executable).resolve())
     argv=[exe,"-E","-s","-B",str(script)]
-    A=api();parent_token=token(A,A["current"](),0x0008);primary=None;env=C.c_void_p();pi=A["PROCESSINFO"]();created=False;resumed=False
+    A=api();parent_token=token(A,A["current"](),0x0008);primary=None;env=C.c_void_p();pi=A["PROCESSINFO"]();created=False;resumed=False;job=None;assigned=False
     try:
         parent=facts(A,parent_token)
         if not parent["elevated"] and parent["integrity"]<0x3000:
@@ -115,25 +131,37 @@ def run_s2(proof,timeout=900):
             return subprocess.run(argv,cwd=proof,timeout=timeout,check=False).returncode
         primary=choose(A,parent_token,parent)
         need(A["env"](C.byref(env),primary,False),"STANDARD_ENVIRONMENT")
+        job=A["job"](None,None);need(job,"STANDARD_JOB_CREATE")
+        lim=A["Extended"]();lim.basic.flags=0x2000
+        need(A["job_set"](job,9,C.byref(lim),C.sizeof(lim)),"STANDARD_JOB_LIMIT")
+        actual=A["Extended"]();need(A["job_query"](job,9,C.byref(actual),C.sizeof(actual),None) and actual.basic.flags==0x2000,"STANDARD_JOB_LIMIT")
         si=A["STARTUPINFO"]();si.cb=C.sizeof(si);si.lpDesktop="winsta0\\default"
         cmd=C.create_unicode_buffer(subprocess.list2cmdline(argv))
         # New console for owner consent, suspended until the actual child token is checked.
         need(A["create"](primary,0,exe,cmd,0x00000010|0x00000400|0x00000004,env,str(proof),C.byref(si),C.byref(pi)),"STANDARD_CHILD_CREATE")
         created=True
+        need(A["job_assign"](job,pi.hProcess),"STANDARD_JOB_ASSIGN");assigned=True
+        member=W.BOOL();need(A["job_member"](pi.hProcess,job,C.byref(member)) and member.value,"STANDARD_JOB_MEMBERSHIP")
         h=token(A,pi.hProcess)
         try:need(permitted(parent,facts(A,h)),"STANDARD_CHILD_TOKEN")
         finally:A["close"](h)
-        need(A["resume"](pi.hThread)!=0xffffffff,"STANDARD_CHILD_RESUME");resumed=True
+        need(A["resume"](pi.hThread)==1,"STANDARD_CHILD_RESUME");resumed=True
         result=A["wait"](pi.hProcess,int(timeout*1000))
         if result==258:raise PrivilegeHold("STANDARD_CHILD_TIMEOUT")
         need(result==0,"STANDARD_CHILD_WAIT")
         rc=W.DWORD();need(A["exitcode"](pi.hProcess,C.byref(rc)),"STANDARD_CHILD_EXIT")
+        count=A["Accounting"]()
+        need(A["job_query"](job,1,C.byref(count),C.sizeof(count),None),"STANDARD_JOB_ACCOUNTING")
+        if count.active:raise PrivilegeHold("STANDARD_JOB_DESCENDANTS_REMAIN")
         return rc.value
     finally:
+        # Close/terminate only our anonymous job and its own descendants.
+        # KILL_ON_JOB_CLOSE protects interruption and timeout, never existing Chrome.
         if created:
-            # Only terminate a not-yet-resumed child we created; never kill unrelated processes.
-            if not resumed:A["terminate"](pi.hProcess,1);A["wait"](pi.hProcess,3000)
+            if not assigned:A["terminate"](pi.hProcess,1);A["wait"](pi.hProcess,3000)
+            if assigned and job:A["job_terminate"](job,1)
             A["close"](pi.hThread);A["close"](pi.hProcess)
+        if job:A["close"](job)
         if env.value:A["env_destroy"](env)
         if primary:A["close"](primary)
         A["close"](parent_token)
