@@ -62,8 +62,8 @@ def restricted(A,parent,admin,medium):
         A["close"](h);raise
 
 def proof():
-    A=extra(p.api());admin=C.c_void_p();medium=C.c_void_p();parent=None;child=None;job=None;pi=A["PROCESSINFO"]();created=False;assigned=False
-    R={"status":"HELD","parent_elevated":None,"parent_integrity":None,"restricted_token":False,"child_token":False,"child_exit":None,"cleanup":False,"error":None}
+    A=extra(p.api());admin=C.c_void_p();medium=C.c_void_p();parent=None;child=None;job=None;pi=A["PROCESSINFO"]();created=False;assigned=False;env=C.c_void_p()
+    R={"status":"HELD","parent_elevated":None,"parent_integrity":None,"restricted_token":False,"child_token":False,"child_exit":None,"cleanup":False,"error":None,"environment_created":False,"explicit_desktop":False,"child_assertion":False,"job_empty":False}
     try:
         need(A["sid_from_text"]("S-1-5-32-544",C.byref(admin)),"ADMIN_SID")
         need(A["sid_from_text"]("S-1-16-8192",C.byref(medium)),"MEDIUM_SID")
@@ -82,9 +82,15 @@ def proof():
         # The only child is a fixed, harmless local Python assertion. No environment or network access.
         command=subprocess.list2cmdline([exe,"-I","-S","-B","-c","import ctypes,sys; sys.exit(1 if ctypes.windll.shell32.IsUserAnAdmin() else 0)"])
         cmd=C.create_unicode_buffer(command);si=A["STARTUPINFO"]();si.cb=C.sizeof(si)
+        # Same existing interactive desktop required by the eventual proof; never edit its DACL.
+        si.lpDesktop="winsta0\\default";R["explicit_desktop"]=True
+        C.set_last_error(0)
+        need(A["env"](C.byref(env),child,False),"RESTRICT_ENVIRONMENT")
+        R["environment_created"]=True
         # CreateProcessAsUser accepts a restricted version of the caller's primary token.
         # No privilege enabling, account switch, or fallback to elevated execution.
-        need(A["create_as"](child,exe,cmd,None,None,False,0x08000004,None,str(pathlib.Path(exe).parent),C.byref(si),C.byref(pi)),"RESTRICT_CHILD_CREATE")
+        C.set_last_error(0)
+        need(A["create_as"](child,exe,cmd,None,None,False,0x00000010|0x00000400|0x00000004,env,str(pathlib.Path(exe).parent),C.byref(si),C.byref(pi)),"RESTRICT_CHILD_CREATE")
         created=True
         need(A["job_assign"](job,pi.hProcess),"JOB_ASSIGN");assigned=True
         member=W.BOOL();need(A["job_member"](pi.hProcess,job,C.byref(member)) and member.value,"JOB_MEMBER")
@@ -96,11 +102,16 @@ def proof():
         need(A["resume"](pi.hThread)==1,"CHILD_RESUME")
         need(A["wait"](pi.hProcess,15000)==0,"CHILD_WAIT")
         rc=W.DWORD();need(A["exitcode"](pi.hProcess,C.byref(rc)),"CHILD_EXIT")
-        R["child_exit"]=rc.value;need(rc.value==0,"CHILD_ADMIN_ASSERT")
+        R["child_exit"]=rc.value
+        if rc.value!=0:
+            raise p.PrivilegeHold("CHILD_DLL_INIT_FAILED" if rc.value==0xC0000142 else "CHILD_NONZERO_EXIT")
+        R["child_assertion"]=True
         count=A["Accounting"]();need(A["job_query"](job,1,C.byref(count),C.sizeof(count),None) and count.active==0,"JOB_ACTIVE")
+        R["job_empty"]=True
         R["status"]="PASS"
     except p.PrivilegeHold as e:
-        R["error"]=str(e);R["win32_error"]=C.get_last_error()
+        R["error"]=str(e)
+        if str(e) in ("RESTRICT_ENVIRONMENT","RESTRICT_CHILD_CREATE"):R["win32_error"]=C.get_last_error()
     finally:
         if created:
             if not assigned:A["terminate"](pi.hProcess,1)
@@ -109,6 +120,7 @@ def proof():
             A["close"](pi.hThread);A["close"](pi.hProcess)
         else:R["cleanup"]=True
         if job:A["close"](job)
+        if env.value:A["env_destroy"](env)
         if child:A["close"](child)
         if parent:A["close"](parent)
         if medium.value:A["free"](medium)
