@@ -1,0 +1,182 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "baseline": "fb07a9cc023d9195fbdab4ae4f2ba8a25e925317",
+  "graph_digest": "18ba83ca101bae1a0b0e48153f66d9b07cb1262788f08e4430227be2e0119d3d",
+  "metadata": [
+    {
+      "name": "@maplibre/mlt",
+      "version": "1.3.0",
+      "url": "https://registry.npmjs.org/%40maplibre%2Fmlt/1.3.0",
+      "expected_tarball": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.3.0.tgz",
+      "integrity": "sha512-7M2O7ABM80Oi8XPkfkrjKB8mOBIxGoVgkA52Mu4RMWoBvvMdagQ522+WxVYujZsMpqIr3BpzrTbXrm4k8lCzCQ==",
+      "licence": "(MIT OR Apache-2.0)",
+      "dependencies": {
+        "@mapbox/point-geometry": "^1.1.0"
+      }
+    },
+    {
+      "name": "pbf",
+      "version": "5.2.0",
+      "url": "https://registry.npmjs.org/pbf/5.2.0",
+      "expected_tarball": "https://registry.npmjs.org/pbf/-/pbf-5.2.0.tgz",
+      "integrity": "sha512-R6YptaRZl0t9SVO6MllszYq1IkaOQawzprndmvQxEoFrtvX7fT+oNIPoVD152NOllmLWEC3ThxzUTqBX12q5FQ==",
+      "licence": "BSD-3-Clause",
+      "dependencies": {
+        "protocol-buffers-schema": "^3.6.1"
+      }
+    }
+  ],
+  "advisory": {
+    "url": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+    "identities": 30,
+    "names": 28,
+    "body": {
+      "@protomaps/basemaps": [
+        "5.7.2"
+      ],
+      "maplibre-gl": [
+        "6.20.0"
+      ],
+      "pmtiles": [
+        "4.5.0"
+      ],
+      "@mapbox/point-geometry": [
+        "1.1.0"
+      ],
+      "@mapbox/tiny-sdf": [
+        "2.3.0"
+      ],
+      "@mapbox/unitbezier": [
+        "1.0.0"
+      ],
+      "@mapbox/vector-tile": [
+        "3.0.0"
+      ],
+      "@maplibre/geojson-vt": [
+        "7.0.1"
+      ],
+      "@maplibre/maplibre-gl-style-spec": [
+        "26.11.0"
+      ],
+      "@maplibre/mlt": [
+        "1.3.0",
+        "1.4.0"
+      ],
+      "@maplibre/vt-pbf": [
+        "4.3.3"
+      ],
+      "@types/geojson": [
+        "7946.0.16"
+      ],
+      "bidi-js": [
+        "1.1.0"
+      ],
+      "earcut": [
+        "3.2.4"
+      ],
+      "gl-matrix": [
+        "3.4.4"
+      ],
+      "kdbush": [
+        "4.1.0"
+      ],
+      "murmurhash-js": [
+        "1.0.0"
+      ],
+      "pbf": [
+        "5.2.0",
+        "5.2.1"
+      ],
+      "potpack": [
+        "2.1.0"
+      ],
+      "quickselect": [
+        "3.0.0"
+      ],
+      "tinyqueue": [
+        "3.0.0"
+      ],
+      "zustand": [
+        "5.1.0"
+      ],
+      "fflate": [
+        "0.8.3"
+      ],
+      "@mapbox/jsonlint-lines-primitives": [
+        "2.0.3"
+      ],
+      "json-stringify-pretty-compact": [
+        "4.0.0"
+      ],
+      "minimist": [
+        "1.2.8"
+      ],
+      "require-from-string": [
+        "2.0.2"
+      ],
+      "protocol-buffers-schema": [
+        "3.6.1"
+      ]
+    }
+  },
+  "archive_order": [
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+      "sha512": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "compressed": 6560075,
+      "expanded": 31007232,
+      "entries": 787,
+      "manifest_sha256": "53371e081e0fae6eb4b0ca40e54cd2df1ec0bb3351b7aa5cf01eb83045d1b0df"
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "url": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz",
+      "sha512": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "compressed": 1336724,
+      "expanded": 7731712,
+      "entries": 426,
+      "manifest_sha256": "c93175a9ec26d49eb962c6e267afa14fa2c0123d492985b5a5061ba863f55437"
+    }
+  ],
+  "prior": {
+    "compressed": 8925988,
+    "expanded": 44382208,
+    "entries": 1888
+  },
+  "expected_if_both_complete": {
+    "compressed": 16822787,
+    "expanded": 83121152,
+    "entries": 3101
+  },
+  "caps": {
+    "metadata_requests": 2,
+    "advisory_requests": 1,
+    "archive_requests": 2,
+    "metadata_each": 1048576,
+    "advisory_response": 2097152,
+    "metadata_total": 4194304,
+    "request_seconds": 20,
+    "controller_seconds": 400,
+    "job_minutes": 10,
+    "step_minutes": 8,
+    "compressed_each": 16777216,
+    "compressed_total": 67108864,
+    "expanded_each": 67108864,
+    "expanded_total": 134217728,
+    "entries_each": 5000,
+    "entries_total": 15000,
+    "temp_disk": 201326592,
+    "evidence_per_package": 524288,
+    "evidence_total": 2097152,
+    "source_map_each": 16777216,
+    "source_map_total_per_package": 33554432,
+    "source_entries_per_package": 10000,
+    "path_utf8_bytes": 512,
+    "chunk_bytes": 12000
+  },
+  "no_runtime": true,
+  "no_map_transfer": true
+}
