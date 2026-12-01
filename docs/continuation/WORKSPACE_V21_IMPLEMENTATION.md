@@ -133,3 +133,21 @@ Python 3.12 [TLS non-blocking socket documentation](https://docs.python.org/3.12
 ## Task06 TLS correction offline verified
 
 [Receipt](WORKSPACE_V21_TLS_CORRECTION_OFFLINE_RECEIPT.json), [run](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46708957020), job142862819564 attempt1 SUCCESS. 287 source pins, 34 unittest groups, 63 proof cases (8 TLS mock cases), guide and actual renderer match. Disarmed c293c1d7b43947ff4b9cabfcc8997312bed4ec00, exact source tree restored. No actual physical acquisition, map browser or P0 acceptance. Task06 consumed/suspended. Fresh bounded task07 requires explicit session authority before READY; no current owner command. P0 55%, R0.
+
+## Task07 TLS corrected physical split READY
+
+Owner explicitly authorises one bounded R0 physical split-verification session under D-158 through D-161. Exact corrected source `caf551c1aefcae8c24766b1900d3dcf246c4a2be`, tree `cf9ed99a804a57c49d84107ed7a9f918b6b490bd`, runner `4fa5ab7d00bc39f0e009f1d226d15ba54817b56e`; seven proof/adapter pins in [manifest](../../workspace/ACTIVE_TASK.json). Offline run46708957020/job142862819564 terminal PASS (287 pins, 34 groups, 63 proof checks), disarm verified. Prior task06 consumed HELD, new receipt ref absent at preparation. No executable changes or new CI. Expires 2026-12-03T18:03:13Z.
+
+Use existing clean repository in Administrator PowerShell, separately:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful prompt return:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Review [terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org/privacy/) personally; manually type START only if consenting. Open the actual printed localhost address in existing ordinary browser. Keep tab visible during automated local 100-action benchmark; after it passes click Start online, confirm initial Gauteng, toggle Filter active once, Tab/Enter on an asset and click blue marker. Follow national/Cape/Durban and return Gauteng confirmations, blocked local interaction, reconnect and Finish and save. On error Stop and save, preserve journal, no rerun. Original 600s/128 requests/32MiB aggregate/4MiB resource/20s request limits unchanged, no new installation or billing, no automated provider traffic. TLS correction only handles safe fixed-length archive continuation within original deadline; actual download and physical acceptance remain unverified. Report next on WORKSPACE_RECEIPT_PUBLISHED or short WORKSPACE_STOP code. No new acceptance, P0 55%, R0.
