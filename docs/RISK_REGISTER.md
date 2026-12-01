@@ -216,3 +216,7 @@ D-142 native diagnostic and actual integrated short pilot/1x/10x/60x sustained p
 ## D-155 risk disposition (1 December 2026)
 
 [Directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). R-06/11/30/31/34/35/41/69/95/123/136/137 open; offline graph/tile storage risk deferred, not closed. R-139–142 open: reject billing dependency, verify current terms/entitlement before service use, exact HTTPS allowlist, server-only personal API key, fictional coordinates, bounded quotas, no paid or car/straight-line fallback. Visible attribution, explicit stale/unavailable, accessible list, validated profile/matrix and permitted retention only. No live provider/physical/runtime/rights clearance.
+
+## Workspace evidence retention and owner burden (1 December 2026)
+
+Task05 online rendering and receipt transport observed, final browser evidence absent at timeout. Owner reports excessive manual testing. D-161 [split method](continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) and [offline regression](continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json) mitigate burden and deadline-evidence risks at source/fixture scope only. Physical timing and live recovery remain open; no provider outage inferred, no risk closure or hosting clearance.
