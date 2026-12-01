@@ -209,3 +209,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-165 Stage A policy review](engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md): 16/16 new offline event-policy checks; park/road-island fixture provenance corrected; actual transport, road junctions and reuse remain held.
 
 - [D-165 Stage A transport component](engineering/m0/P0_10_HEIGIT_STAGE_A_TRANSPORT_REVIEW.md): 16/16 mocked HTTPS and credential-input checks; no live activation, hard watchdog and integration outstanding.
+
+- [D-165 Stage A integrated runner](engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md): 13/13 fixed integration tests, real subprocess watchdog and six-attempt real-clock mock run; live activation and fixture remain held.

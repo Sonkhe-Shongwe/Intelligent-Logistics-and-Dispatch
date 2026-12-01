@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P0-HEIGIT-STAGE-A-TRANSPORT",
-    "parent_sha": "95f6d8047f7f9cf2061db2d6138c127f3d106adf",
+    "id": "LAP-P0-HEIGIT-STAGE-A-INTEGRATION",
+    "parent_sha": "72b2620dc909e3dc87aa1c84d1c0f62b56342fc5",
     "date": "2026-12-01",
-    "scope": "D-165 bounded HTTPS transport source, mocked connection and key input regression; no live activation",
+    "scope": "D-165 fixed offline integration, real subprocess watchdog and real-clock mocked run; separate live fixture/activation still held",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "READY",
-    "scope": "D-165 Stage A partial: validator, event-policy and HTTPS transport component offline PASS; integration, hard watchdog, exact routable fixtures and receipt/activation review outstanding",
-    "next_action": "Continue authorised D-165 offline preparation: integrate fixed request plan, response validator, actual transport and metadata checks; implement and offline-test a hard process watchdog and monotonic rate/session control, fail-closed exact manifest/receipt and no-replay gating. Freeze independently sourced road-centreline pair and review licensed ephemeral receipt scope. No live CLI activation, provider requests, key access, CI, acquisition, cache or M1. Stage B separate exact approval; P0.12 held; P0 60%.",
+    "scope": "D-165 Stage A: integrated mock runner 13/13 and six-attempt real-clock mock run pass; candidate fixture and live activation remain held",
+    "next_action": "Continue D-165 offline preparation: finish exact live smoke fixture review (Buccleuch and Randjiesfontein candidate public motorway nodes, direct OSM retrieval unavailable; one-way/snap ambiguity), resolve proportionate fixture acceptance and minimal receipt attribution/retention, integrate separate fail-closed future live worker, one-shot local journal/activation guard and Windows compatibility. No live activation, actual key access, provider calls, CI, acquisition, cache or M1. Stage B requires exact separate owner authority. P0.12 held; P0 60%.",
     "read": [
+      "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_TRANSPORT_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md",
@@ -173,7 +174,8 @@
       "Owner supplied masked Basic key dashboard (created 1 Dec 2026, 22:17 displayed, never expires), quota table all full, and explicit no payment details/billing activation/paid trial required. Account was owner-created before assistant's requested inspection; no assistant execution or retroactive authority. No-billing registration gate cleared at owner-confirmed scope; no full key stored. Proof proposal only, P0.10 NOT_RUN.",
       "D-165 initial offline validator 12/12 PASS in isolated Linux Python 3.13.5, exit 0; exact source blob 5219503439dbf430dff9e7bc9f46caea3475a05b, SHA256 00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e. Six inert request specs, zero provider requests; no live transport, credential read or rate/deadline runtime proof. Stage A incomplete; proceed with remaining offline scope, no new owner action. No acceptance points.",
       "D-165 policy model 16/16 PASS in isolated Linux Python 3.13.5, 0.004s exit0, source blob b2ba7046173c5ee4c71c00a5a4f59f10d10041c0, SHA256 7db4c4117350bfa0519ad6c11e78c035fbc9a007a780d7249b0ad8679a913011. Model only, no socket/timer/secret input; municipality coordinates confirmed in parks/road-island table, not road-network nodes. No live activation, cache/rights clearance, acceptance points or owner action.",
-      "D-165 transport component 16/16 PASS in isolated Linux Python 3.13.5, 0.162s exit0; exact source blob c7db01616c9002f4fc4a6bc2e90bc5f60858ae87, SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf. All HTTPS connections and credential prompts mocked; no real socket or key. CLI unittest only; actual one-attempt source not wired. Cooperative deadline not hard wall-clock cap; watchdog and integration required. OSM-derived Buccleuch road node candidate identified, not frozen or approved. No points."
+      "D-165 transport component 16/16 PASS in isolated Linux Python 3.13.5, 0.162s exit0; exact source blob c7db01616c9002f4fc4a6bc2e90bc5f60858ae87, SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf. All HTTPS connections and credential prompts mocked; no real socket or key. CLI unittest only; actual one-attempt source not wired. Cooperative deadline not hard wall-clock cap; watchdog and integration required. OSM-derived Buccleuch road node candidate identified, not frozen or approved. No points.",
+      "D-165 integrated runner 13/13 PASS final source (11.619s, exit0), blob 948d615b1f110ec1679c06a73e778a7696811a25, SHA256 96c4fd8797a15dc5ba57b87b6113e2deb718bbe311492c7e7c1f130d5d017167; separate actual real-clock six mocked children 6/6 validated, 15.999s, zero provider requests; real 0.25s subprocess timeout test, no real sockets/key/Windows. Prior 44 component tests not rerun. Offline manifest inert; live fixture/activation and one-shot receipt guard not complete. No points."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-09",

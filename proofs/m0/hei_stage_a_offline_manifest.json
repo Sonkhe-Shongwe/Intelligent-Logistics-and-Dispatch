@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "D165-HEIGIT-STAGE-A-OFFLINE",
+  "mode": "OFFLINE_ONLY",
+  "status": "MOCK_VERIFIED_LIVE_HELD",
+  "live_authorised": false,
+  "provider_requests": 0,
+  "source_pins": [
+    {
+      "file": "hei_stage_a.py",
+      "git_blob": "5219503439dbf430dff9e7bc9f46caea3475a05b",
+      "sha256": "00d6059b04a6ef4b51899fb21665f7b7d30352d4195df057fc26f22b6995f66e"
+    },
+    {
+      "file": "hei_stage_a_policy.py",
+      "git_blob": "b2ba7046173c5ee4c71c00a5a4f59f10d10041c0",
+      "sha256": "7db4c4117350bfa0519ad6c11e78c035fbc9a007a780d7249b0ad8679a913011"
+    },
+    {
+      "file": "hei_stage_a_transport.py",
+      "git_blob": "c7db01616c9002f4fc4a6bc2e90bc5f60858ae87",
+      "sha256": "599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf"
+    },
+    {
+      "file": "hei_stage_a_runner.py",
+      "git_blob": "948d615b1f110ec1679c06a73e778a7696811a25",
+      "sha256": "96c4fd8797a15dc5ba57b87b6113e2deb718bbe311492c7e7c1f130d5d017167"
+    }
+  ],
+  "fixture": {
+    "status": "MOCK_ONLY_NOT_ROAD_VERIFIED",
+    "points": [
+      [
+        28.1236284,
+        -26.0047041
+      ],
+      [
+        28.0405476,
+        -26.1929931
+      ]
+    ],
+    "coordinate_order": "longitude,latitude"
+  },
+  "mock_specs": [
+    {
+      "index": 0,
+      "profile": "driving-car",
+      "kind": "matrix",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/matrix/driving-car",
+      "body_sha256": "3f22a7f326fc8386bddef1112c9b92f92016963fc094c54ecf398d736b60c900"
+    },
+    {
+      "index": 1,
+      "profile": "driving-car",
+      "kind": "directions",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "a38f38abdcf52162ba56c6823b0afdc669f24146f88872bcfd1bb15b6890f1ea"
+    },
+    {
+      "index": 2,
+      "profile": "driving-car",
+      "kind": "directions",
+      "order": [
+        1,
+        0
+      ],
+      "path": "/openrouteservice/v2/directions/driving-car/geojson",
+      "body_sha256": "4d4ed87276f264ae23811e74208b3072cd1080ca448fd5c44894e38e410c5f14"
+    },
+    {
+      "index": 3,
+      "profile": "driving-hgv",
+      "kind": "matrix",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/matrix/driving-hgv",
+      "body_sha256": "3f22a7f326fc8386bddef1112c9b92f92016963fc094c54ecf398d736b60c900"
+    },
+    {
+      "index": 4,
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "order": [
+        0,
+        1
+      ],
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "a38f38abdcf52162ba56c6823b0afdc669f24146f88872bcfd1bb15b6890f1ea"
+    },
+    {
+      "index": 5,
+      "profile": "driving-hgv",
+      "kind": "directions",
+      "order": [
+        1,
+        0
+      ],
+      "path": "/openrouteservice/v2/directions/driving-hgv/geojson",
+      "body_sha256": "4d4ed87276f264ae23811e74208b3072cd1080ca448fd5c44894e38e410c5f14"
+    }
+  ],
+  "proposed_live_limits": {
+    "attempts": 6,
+    "matrix": 2,
+    "directions": 4,
+    "start_spacing_seconds": 3,
+    "attempt_timeout_seconds": 20,
+    "session_seconds": 180,
+    "request_body_bytes": 4096,
+    "response_bytes": 1048576,
+    "retries": 0
+  },
+  "receipt_fields": [
+    "mode",
+    "disposition",
+    "code",
+    "attempts",
+    "validated",
+    "provider_requests"
+  ],
+  "warning": "Inert evidence manifest only; not an activation token, no live entry point. Candidate road nodes not inserted into mock requests."
+}
