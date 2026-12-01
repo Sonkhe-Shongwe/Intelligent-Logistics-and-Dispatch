@@ -73,3 +73,21 @@ An inactive template at `qa/workspace/templates/workspace-offline-v1.yml.txt` an
 ## Stage 4 offline verified
 
 [Receipt](WORKSPACE_V21_CI_RENDERER_OFFLINE_RECEIPT.json), [run](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46686854192), job142783077583 attempt1 SUCCESS. Exact 282 pins, 32 unittest groups, guide sequence, actual activation byte-for-byte renderer match, 43 S2 proof cases PASS. Disarmed 3009ab700613660063e311510c90417d3a80255e, exact source tree restored. Fixed suite generation verified; engineering activation/reconciliation remain controlled. Integrated offline suite and earlier physical diagnostic pilot pass. Physical guided S2 and actual legacy task04 transition remain outstanding. No live task; P0 55%, R0.
+
+## Stage 5 integrated physical task05 READY
+
+Owner explicitly authorises one fresh bounded S2 physical session under D-158/D-159 with existing manual START consent, original acceptance, all safeguards and R0. Exact offline-verified source 948dba916a08ede68cb79ee3674609bd2aa7bdc6, tree 167d4ff45bad8d980a1aca28b79d2e1ce91be361, runner 0b4022a76f086366d668f2283514f49666d08586, seven proof/adapter pins bound by new schema2 manifest. Prior [task04 receipt](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/340b2074cdeb49965869e2d0e7d328f260d18b92) independently verified as consumed HELD; task05 receipt ref absent at preparation. No executable changes or new CI needed. Expires 2026-12-03T16:14:21Z.
+
+Run in existing repository in Administrator PowerShell, separate commands:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful prompt return:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Owner personally reads current [terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org/privacy/), manually types START only if agreeing. Existing ordinary browser, actual printed localhost URL. Follow guided controls: Start online; confirm initial Gauteng; complete 100 manual local interactions including Tab/Enter on asset and map marker click; confirm national, Cape Town, Durban individually; return and confirm Gauteng; block provider, verify stale local facts and exercise local selection/filter; reconnect once and confirm; Finish and save evidence. Stop and save remains available for incomplete/error evidence; close only the proof tab after save. One session max 10min,128 requests,32MiB aggregate,4MiB each,20s per request; fresh advisory and exact package still checked at actual execution. No automated interactions, provider consent assumption, retries, installation, or billing. Automatic receipt publication is not acceptance. Review original P0.11 gate independently; P0 55% until earned. Physical integration and actual legacy task04 transition pending. R0 additional service cost.

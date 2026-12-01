@@ -1,26 +1,40 @@
 {
   "schema": 2,
-  "id": "D159-LOCAL-DIAGNOSTIC-03",
-  "status": "RECONCILED",
-  "authority": "D-159",
-  "adapter": "diagnostic-v2",
-  "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
-  "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
-  "runner_blob": "5ce9caf4b33e6e82e9a65860670885d92bfb0f99",
-  "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-03",
-  "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-03.json",
+  "id": "D158-S2-WORKSPACE-05",
+  "status": "READY",
+  "authority": "D-158/D-159",
+  "adapter": "s2-existing-browser-v3",
+  "source_sha": "948dba916a08ede68cb79ee3674609bd2aa7bdc6",
+  "source_tree": "167d4ff45bad8d980a1aca28b79d2e1ce91be361",
+  "runner_blob": "0b4022a76f086366d668f2283514f49666d08586",
+  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-05",
+  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-05.json",
   "publish": true,
-  "network_scope": "github-only",
-  "s2_suspended": true,
-  "issued_at": "2026-12-01T15:38:55Z",
-  "expires_at": "2026-12-03T15:38:55Z",
+  "network_scope": "github+npm+openfreemap-bounded",
+  "s2_suspended": false,
+  "pins": {
+    "scripts/workspace_s2.py": "82f4391dcf353ae1d714a3a96519724366c3bc94",
+    "proofs/m0/map-s2/index.html": "b8f87eddb62a86380613c963bb54da6bd987249f",
+    "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
+    "proofs/m0/map-s2/proof.css": "12c13c360337a1ce4be692d9b7245743f0e5d8c4",
+    "proofs/m0/map-s2/proof.mjs": "d6e7cb67bf2e33aa6bef7d46c5c1f359a55c749b",
+    "proofs/m0/map-s2/run_s2.py": "ebef724d5b17f4c76b1ae45a8c932cdfd55b97d2",
+    "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841"
+  },
+  "issued_at": "2026-12-01T16:14:21Z",
+  "expires_at": "2026-12-03T16:14:21Z",
   "limits": {
     "execution": "foreground",
-    "provider_requests": 0,
-    "manual_interaction": false
+    "provider_requests": 128,
+    "provider_bytes": 33554432,
+    "resource_bytes": 4194304,
+    "session_seconds": 600,
+    "request_seconds": 20,
+    "manual_interaction": true,
+    "manual_start": true
   },
   "predecessor": {
-    "id": "D159-LOCAL-DIAGNOSTIC-02",
-    "commit": "49fe6149621a0e82ce37ecaa2bfe5cc0b4f9c096"
+    "id": "D158-S2-WORKSPACE-04",
+    "commit": "340b2074cdeb49965869e2d0e7d328f260d18b92"
   }
 }
