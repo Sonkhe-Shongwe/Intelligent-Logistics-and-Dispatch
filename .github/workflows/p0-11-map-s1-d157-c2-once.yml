@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   map-runtime-once:
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/qa/p0-11-s1-d157-c2-20261201' && github.run_attempt == 1 && github.event.repository.private == false && github.event.before == '315cc368917693a7a8c62f1fa9612aba5d611275' }}
+    if: ${{ false }}
     runs-on: windows-2025
     timeout-minutes: 10
     env:
