@@ -1,0 +1,32 @@
+{
+  "run_id": 46654784014,
+  "job_id": 142668187597,
+  "attempt": 1,
+  "source_sha": "b1cb52061c960e8db6564389f78e04f75d71b66e",
+  "source_tree": "8788891313468bf7db7bc296408198cb3cb2acca",
+  "activation_sha": "ed8d39f73f2549508bac7f2ee7acea58ff1d9847",
+  "disarm_sha": "66773e5592cb42df530378d74cbb5f5b5a31bf5a",
+  "conclusion": "failure",
+  "source_pins": 265,
+  "syntax": "PASS",
+  "receipt": {
+    "child_exit": 3221225794,
+    "child_token": true,
+    "cleanup": true,
+    "error": "CHILD_ADMIN_ASSERT",
+    "parent_elevated": 1,
+    "parent_integrity": 12288,
+    "restricted_token": true,
+    "status": "HELD",
+    "win32_error": 122
+  },
+  "review": {
+    "token_derivation": "PASS",
+    "suspended_child_token_and_job": "PASS",
+    "child_execution": "HELD",
+    "exit_hex": "0xC0000142",
+    "interpretation": "DLL initialization failed; assertion execution not proven",
+    "cleanup": "PASS",
+    "s2": "NOT_RUN"
+  }
+}
