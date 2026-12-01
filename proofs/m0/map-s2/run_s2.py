@@ -22,6 +22,7 @@ def strict(b,decimal=False):
     return json.loads(b,object_pairs_hook=unique,parse_constant=lambda x:(_ for _ in ()).throw(RuntimeError('NONFINITE')),parse_float=Decimal if decimal else float)
 def norm(x):
     if type(x) in (int,Decimal):
+        need(abs(x)<=1000000 and (type(x) is int or (x.is_finite() and -20<=x.as_tuple().exponent<=20)),'STYLE_NUMERIC_BOUND')
         d=format(x,'f')
         if '.' in d:d=d.rstrip('0').rstrip('.')
         return ['#number','0' if d in ('-0','') else d]
@@ -48,11 +49,13 @@ def request(url,cap,ledger,body=None,limit=20):
             remaining=limit-(time.monotonic()-start);need(remaining>0,'REQUEST_DEADLINE')
             sock=getattr(getattr(res.fp,'raw',None),'_sock',None)
             if sock is not None:sock.settimeout(remaining)
-            v=res.read1(min(65536,cap+1-len(b)))
+            need(len(b)<cap,'WIRE_CAP')
+            v=res.read1(min(65536,cap-len(b)))
             need(time.monotonic()-start<=limit,'REQUEST_DEADLINE')
             if not v:break
             b+=v;rec['bytes']=len(b);need(len(b)<=cap,'WIRE_CAP')
         if n is not None:need(len(b)==int(n),'CONTENT_LENGTH')
+    need(time.monotonic()-start<=limit,'REQUEST_DEADLINE')
     rec['sha256']=sha(b);rec['ms']=round((time.monotonic()-start)*1000,2)
     return bytes(b),rec
 def package(root):
@@ -104,11 +107,14 @@ def tilejson(data,origin):
         v=d.get(key);need(isinstance(v,list) and len(v)==n and all(type(x) in (int,float) and math.isfinite(x) and lo<=x<=hi for x in v),'TILEJSON_COORDS')
     need(-180<=d['bounds'][0]<d['bounds'][2]<=180 and -90<=d['bounds'][1]<d['bounds'][3]<=90 and -90<=d['center'][1]<=90 and 0<=d['center'][2]<=14,'TILEJSON_BOUNDS')
     need(type(d.get('minzoom')) is int and type(d.get('maxzoom')) is int and 0<=d['minzoom']<=d['maxzoom']<=14,'TILEJSON_ZOOM')
+    expected_attr='<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+    need(d.get('attribution')==expected_attr,'TILEJSON_ATTRIBUTION')
     layers=d.get('vector_layers');need(isinstance(layers,list) and 1<=len(layers)<=128,'TILEJSON_LAYERS')
     clean=[]
     for row in layers:
         need(isinstance(row,dict) and isinstance(row.get('id'),str) and re.fullmatch(r'[A-Za-z0-9_]{1,80}',row['id']),'LAYER_ID')
         clean.append({'id':row['id'],'fields':{}})
+    R['tilejson_attribution_verified']=True
     return canonical({'tilejson':'3.0.0','tiles':[d['tiles'][0].replace(HOST,origin+'/ofm')],'bounds':d['bounds'],'center':d['center'],'minzoom':d['minzoom'],'maxzoom':d['maxzoom'],'vector_layers':clean,'attribution':ATTR}),m[1]
 def decoded(data,rec,cap):
     if rec['encoding']=='identity':return data
@@ -117,14 +123,61 @@ def decoded(data,rec,cap):
     z=zlib.decompressobj(16+zlib.MAX_WBITS);v=z.decompress(data,cap+1)
     need(len(v)<=cap and z.eof and not z.unconsumed_tail and not z.unused_data,'GZIP_CAP_OR_SHAPE')
     return v
+def wire_fields(data):
+    pos=0;count=0
+    def varint():
+        nonlocal pos
+        n=0
+        for shift in range(0,70,7):
+            need(pos<len(data),'PBF_SHAPE')
+            b=data[pos];pos+=1
+            need(shift!=63 or b<=1,'PBF_SHAPE');n|=(b&127)<<shift
+            if not b&128:return n
+        raise RuntimeError('PBF_SHAPE')
+    while pos<len(data):
+        count+=1;need(count<=100000,'PBF_SHAPE')
+        k=varint();field=k>>3;typ=k&7;need(0<field<2**29 and typ in (0,1,2,5),'PBF_SHAPE')
+        if typ==0:varint();body=None
+        elif typ==2:
+            n=varint();need(n<=len(data)-pos,'PBF_SHAPE');body=data[pos:pos+n];pos+=n
+        else:
+            n=8 if typ==1 else 4;need(n<=len(data)-pos,'PBF_SHAPE');pos+=n;body=None
+        yield field,typ,body
 def validate(data,kind):
     if kind in ('raster','spritepng'):
-        need(len(data)>=33 and data.startswith(b'\x89PNG\r\n\x1a\n') and data[12:16]==b'IHDR','PNG_SHAPE')
-        w=int.from_bytes(data[16:20],'big');h=int.from_bytes(data[20:24],'big');need(0<w<=4096 and 0<h<=4096 and w*h<=4096**2,'PNG_DIMENSIONS')
+        need(len(data)>=45 and data.startswith(b'\x89PNG\r\n\x1a\n'),'PNG_SHAPE')
+        pos=8;count=0;seen_end=False;seen_data=False
+        while pos<len(data):
+            count+=1;need(count<=4096 and pos+12<=len(data),'PNG_SHAPE')
+            n=int.from_bytes(data[pos:pos+4],'big');name=data[pos+4:pos+8];end=pos+12+n
+            need(end<=len(data) and re.fullmatch(rb'[A-Za-z]{4}',name),'PNG_SHAPE')
+            payload=data[pos+8:pos+8+n]
+            need(zlib.crc32(name+payload)&0xffffffff==int.from_bytes(data[pos+8+n:end],'big'),'PNG_SHAPE')
+            if count==1:
+                need(name==b'IHDR' and n==13,'PNG_SHAPE')
+                w=int.from_bytes(payload[:4],'big');h=int.from_bytes(payload[4:8],'big')
+                need(0<w<=4096 and 0<h<=4096 and w*h<=4096**2,'PNG_DIMENSIONS')
+            else:need(name!=b'IHDR','PNG_SHAPE')
+            if name==b'IDAT':seen_data=True
+            if name==b'IEND':need(n==0 and end==len(data),'PNG_SHAPE');seen_end=True
+            pos=end
+        need(seen_data and seen_end,'PNG_SHAPE')
     elif kind=='spritejson':
         d=strict(data);need(isinstance(d,dict) and len(d)<=10000,'SPRITE_JSON')
+        def numeric(v,depth=0):
+            if depth>4:return False
+            if type(v) is bool:return True
+            if type(v) in (int,float):return math.isfinite(v) and -4096<=v<=4096
+            if isinstance(v,list):return len(v)<=64 and all(numeric(x,depth+1) for x in v)
+            return False
         for k,v in d.items():
             need(isinstance(k,str) and len(k)<=200 and isinstance(v,dict) and all(type(v.get(x)) is int and 0<=v[x]<=4096 for x in ('x','y','width','height')),'SPRITE_ENTRY')
+            need(all(isinstance(k,str) and len(k)<=40 and numeric(x) for k,x in v.items()),'SPRITE_ENTRY')
+    elif kind in ('vector','glyph'):
+        # Bounded outer and immediate nested wire structure; renderer validates full semantics.
+        fields=list(wire_fields(data));want=3 if kind=='vector' else 1
+        need((kind=='vector' or fields) and all(f==want and t==2 and b for f,t,b in fields),'PBF_SHAPE')
+        for _,_,b in fields:need(any(True for _ in wire_fields(b)),'PBF_SHAPE')
     return data
 def tests():
     cases=[('/styles/liberty',None,'style'),('/planet',None,'tilejson'),('/planet/20261130_000000_pt/8/146/155.pbf','20261130_000000_pt','vector'),('/planet/20261130_000000_pt/8/146/155.pbf',None,None),('/planet/20261130_000000_pt/8/256/155.pbf','20261130_000000_pt',None),('/backup_planet',None,None),('/planet?x=1',None,None),('/natural_earth/ne2sr/6/1/2.png',None,'raster'),('/natural_earth/ne2sr/7/1/2.png',None,None),('/sprites/ofm_f384/ofm@2x.png',None,'spritepng'),('/fonts/Noto%20Sans%20Bold/0-255.pbf',None,'glyph'),('/fonts/Noto%20Sans%20Bold/1-256.pbf',None,None),('/fonts/Unknown/0-255.pbf',None,None),('/sprites/ofm_f384/ofm.js',None,None),('/planet/../etc',None,None)]
@@ -132,7 +185,7 @@ def tests():
     need(sha(b'abc')=='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad','HASH_TEST')
     need(canonical(norm(strict(b'{"a":1.0,"b":0.1}',True)))==b'{"a":["#number","1"],"b":["#number","0.1"]}','CANON_TEST')
     # Validate synthetic TileJSON and its exact same-origin rewritten template.
-    fixture={'tilejson':'3.0.0','tiles':[HOST+'/planet/20261130_000000_pt/{z}/{x}/{y}.pbf'],'bounds':[-180,-85,180,85],'center':[28,-26,1],'minzoom':0,'maxzoom':14,'vector_layers':[{'id':'transportation','fields':{}}]}
+    fixture={'tilejson':'3.0.0','tiles':[HOST+'/planet/20261130_000000_pt/{z}/{x}/{y}.pbf'],'bounds':[-180,-85,180,85],'center':[28,-26,1],'minzoom':0,'maxzoom':14,'vector_layers':[{'id':'transportation','fields':{}}],'attribution':'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}
     origin='http://127.0.0.1:54321'
     body,version=tilejson(canonical(fixture),origin)
     need(version=='20261130_000000_pt' and strict(body)['tiles']==[origin+'/ofm/planet/20261130_000000_pt/{z}/{x}/{y}.pbf'],'TILEJSON_REWRITE_TEST')
@@ -140,15 +193,25 @@ def tests():
         try:tilejson(canonical({**fixture,'tiles':[bad]}),origin)
         except RuntimeError:continue
         raise RuntimeError('TILEJSON_NEGATIVE_TEST')
-    return len(cases)+6
+    negatives=[(b'<html>','vector'),(b'\x1a\xff','vector'),(b'','glyph'),(b'not a PNG','raster'),(b'{"bad":{"x":1,"y":1,"width":2,"height":2,"url":"https://example.invalid"}}','spritejson')]
+    for data,kind in negatives:
+        try:validate(data,kind)
+        except (RuntimeError,ValueError):continue
+        raise RuntimeError('CONTENT_NEGATIVE_TEST')
+    need(validate(b'','vector')==b'','EMPTY_VECTOR')
+    need(validate(b'\x1a\x03\x0a\x01a','vector')==b'\x1a\x03\x0a\x01a','WIRE_VECTOR')
+    R.pop('tilejson_attribution_verified',None)
+    return len(cases)+13
 class Session:
-    def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None
+    def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None;self.style_verified=False;self.tilejson_verified=False
     def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
     def relay(self,path):
         self.gate();need(not self.held and self.mode=='online','PROVIDER_UNAVAILABLE')
         kind=classify(path,self.version)
         if not kind:R['unknown_resource']={'sha256':sha(path.encode()),'characters':len(path)}
         need(kind,'UNKNOWN_RESOURCE_PATH')
+        need(kind=='style' or self.style_verified,'STYLE_GATE')
+        need(kind!='vector' or self.tilejson_verified,'TILEJSON_GATE')
         if path in self.cache:return self.cache[path]
         need(len(R['provider'])<128 and self.total<32*M,'PROVIDER_CAP')
         need(600-(time.monotonic()-self.start)>=20,'SESSION_DEADLINE')
@@ -159,14 +222,16 @@ class Session:
         need(self.total<=32*M,'AGGREGATE_CAP')
         allowed={'style':('application/json',),'tilejson':('application/json',),'vector':('application/vnd.mapbox-vector-tile','application/x-protobuf','application/octet-stream'),'glyph':('application/x-protobuf','application/octet-stream','application/vnd.mapbox-vector-tile'),'raster':('image/png',),'spritepng':('image/png',),'spritejson':('application/json',)}
         need(rec['mime'] in allowed[kind],'MIME_HOLD')
-        if kind=='style':data=style(data,self.origin)
-        elif kind=='tilejson':data,self.version=tilejson(data,self.origin);R['tile_version']=self.version
+        if kind=='style':data=style(data,self.origin);self.style_verified=True
+        elif kind=='tilejson':data,self.version=tilejson(data,self.origin);R['tile_version']=self.version;self.tilejson_verified=True
         else:data=validate(data,kind)
         mime={'style':'application/json','tilejson':'application/json','spritejson':'application/json','spritepng':'image/png','raster':'image/png','glyph':'application/x-protobuf','vector':'application/vnd.mapbox-vector-tile'}[kind]
         self.cache[path]=(data,mime);return self.cache[path]
 def run():
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
     need(not (pathlib.Path.cwd()/'S2_D158_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
+    import ctypes
+    need(not ctypes.windll.shell32.IsUserAnAdmin(),'NONADMIN_REQUIRED')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
     need(input('Read OpenFreeMap terms/privacy and accept this ordinary display session? Type START: ').strip()=='START','OWNER_STOP')
     chrome=next((p for p in [pathlib.Path(os.environ.get('ProgramFiles','C:/Program Files'))/'Google/Chrome/Application/chrome.exe',pathlib.Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Google/Chrome/Application/chrome.exe'] if p.is_file()),None)
@@ -216,7 +281,7 @@ def run():
                     with session.lock:
                         session.gate()
                         if self.path=='/mode/blocked':need(session.mode=='online' and not session.reconnected and not session.held,'BLOCK_STATE');session.mode='blocked';R['blocked']=True
-                        elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();R['reconnected']=True
+                        elif self.path=='/mode/reconnect':need(session.mode=='blocked' and not session.reconnected and not session.held,'RECONNECT_STATE');session.reconnected=True;session.mode='online';session.cache.clear();session.style_verified=False;session.tilejson_verified=False;session.version=None;R['reconnected']=True
                         elif self.path=='/finish':need(isinstance(d,dict),'BROWSER_RECEIPT');R['browser']=d;session.done=True
                         else:raise RuntimeError('UNKNOWN_POST')
                     self.send(200)
@@ -245,7 +310,7 @@ def run():
         # The owner's observed view confirmations and measured evidence remain review inputs, not automatic acceptance.
         if finished:
             b=R['browser'];vs=b.get('visits',[]);required={'gauteng','national','cape','durban'}
-            R['browser_evidence_complete']=bool(b.get('cap',{}).get('webgl2') and b.get('measured')==100 and isinstance(b.get('p95_ms'),(int,float)) and b['p95_ms']<=500 and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
+            R['browser_evidence_complete']=bool(R.get('tilejson_attribution_verified') and b.get('attributionVisible') and b.get('blockedInteraction') and b.get('staleShown') and b.get('cap',{}).get('webgl2') and b.get('measured')==100 and isinstance(b.get('p95_ms'),(int,float)) and b['p95_ms']<=500 and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed') and v.get('attributionVisible')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
             if not R['browser_evidence_complete']:R['status']='HELD';R['errors'].append('BROWSER_EVIDENCE_INCOMPLETE')
         print('Close the proof window now; no other browser windows will be terminated.',flush=True)
         try:proc.wait(timeout=20)

@@ -335,4 +335,5 @@ def main():
         return 1
 
 if __name__=="__main__":
+    sys.modules["workspace"]=sys.modules[__name__]
     sys.exit(main())
