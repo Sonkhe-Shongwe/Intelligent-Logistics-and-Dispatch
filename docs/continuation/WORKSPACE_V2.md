@@ -46,3 +46,7 @@ D-160 C2 offline PASS and owner-local admin-host task READY; see [current handof
 Current S2 replacement uses the existing owner-operated browser; see [adapter](WORKSPACE_S2_ADAPTER.md). No custom Windows token launch; keep Administrator PowerShell. The old receipt is consumed, new task is PREPARED pending offline regression. No new P0 points.
 
 Existing-browser S2 replacement offline PASS; [current handoff](WORKSPACE_S2_ADAPTER.md#current-handoff-existing-browser-s2-ready). New task02 READY; old task01 consumed, Administrator PowerShell only, manual local URL in existing browser; automatic receipt publication retained.
+
+## Automation research (1 December 2026)
+
+[Workspace V3 research and incremental V2.1 proposal](WORKSPACE_V3_RESEARCH_PROPOSAL.md): proposal only. Preserve verified V2 foundation, reduce per-task source churn, prefer cloud-hosted routine tests and one foreground local invocation, retain all task authority and manual provider consent. No implementation, new task, settings change or acceptance.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D158-S2-TASK04-ONLINE-PARTIAL-RECONCILED",
-    "parent_sha": "1e701d31a2c0b089ffe70d69086d2f5242ebaff2",
+    "id": "LAP-WORKSPACE-AUTOMATION-RESEARCH-PROPOSAL",
+    "parent_sha": "354030e5968a0e024aadf26168e2c9fab042e338",
     "date": "2026-12-01",
-    "scope": "Reconcile successful target map rendering and incomplete interactive acceptance; preserve consumed session and suspend pending fresh bounded session direction",
+    "scope": "Documentation-only automation research; preserve active S2 disposition",
     "state": "RECONCILED"
   },
   "phase": {
@@ -726,6 +726,7 @@
         "receipt_commit": "340b2074cdeb49965869e2d0e7d328f260d18b92",
         "review": "HELD"
       }
-    }
+    },
+    "automation_research_proposal": "docs/continuation/WORKSPACE_V3_RESEARCH_PROPOSAL.md"
   }
 }
