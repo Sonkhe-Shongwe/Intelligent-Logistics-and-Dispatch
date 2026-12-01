@@ -381,8 +381,13 @@ def direct_entrypoints(p,files,n,count,gh,live):
         if sentinel and k=="main":continue
         if isinstance(v,str):
             path="package/"+v.removeprefix("./");safe_name(path)
-            if geo_mode(n):geo_path("geojson/"+v.removeprefix("./"))
+            if geo_mode(n):
+                geo_path("geojson/"+v.removeprefix("./"))
+                need(k=="types","DECLARATION_RUNTIME_FIELD")
             direct.append({"field":k,"path":path,"present":path in files or path+".js" in files or path+"/index.js" in files})
+    if geo_mode(n):
+        if live:R["entrypoint_field"]="main"
+        need(sentinel,"DECLARATION_SENTINEL_REQUIRED")
     if live:R.pop("entrypoint_field",None)
     return direct
 
@@ -570,6 +575,8 @@ def integrated_tests():
         reject("empty_"+k,lambda k=k:run({**p,k:""}),"DECLARATION_RUNTIME_FIELD")
     for label,v,reason in [("space"," ","UNSAFE_PATH"),("dot",".","UNSAFE_PATH"),("dot_slash","./","UNSAFE_PATH"),("traversal","../x","UNSAFE_PATH"),("absolute","/x","UNSAFE_PATH"),("drive","C:/x","UNSAFE_PATH"),("backslash","a\\b","UNSAFE_PATH")]:
         reject(label,lambda v=v:run({**p,"main":v}),reason)
+    reject("nonempty_main",lambda:run({**p,"main":"index.d.ts"}),"DECLARATION_RUNTIME_FIELD")
+    reject("absent_main",lambda:run({k:v for k,v in p.items() if k!="main"}),"DECLARATION_SENTINEL_REQUIRED")
     reject("unexpected_js",lambda:run(extra={"geojson/runtime.js":b"export {}"}),"DECLARATION_SHAPE")
     reject("unexpected_native",lambda:run(extra={"geojson/x.dll":b"MZ"}),"NATIVE_OR_EXECUTABLE")
     reject("native_magic",lambda:run(body=b"MZ"),"NATIVE_OR_EXECUTABLE")
@@ -578,6 +585,21 @@ def integrated_tests():
     reject("wrong_manifest",lambda:run({**p,"version":"x"}),"MANIFEST_IDENTITY")
     reject("oversize_field",lambda:bounded_fields({"main":"x"*513}),"ENTRYPOINT_EVIDENCE_CAP")
     need(bounded_fields({"main":"","types":"index.d.ts"})["main"]["value"]=="" and "value" not in bounded_fields({"main":"https://example.com/private?token=x"})["main"],"D152_REDACTION");tests.append("bounded_metadata")
+    # Exercise stage serialization and caps without network, package data or live logs.
+    import contextlib
+    snapshot=dict(R)
+    try:
+        R.pop("evidence_bytes",None);R.pop("evidence_bytes_by_package",None);R.pop("stages",None)
+        buf=io.StringIO()
+        with contextlib.redirect_stdout(buf):evidence(n,"fixture",{"field":"main","value":""},True)
+        line=buf.getvalue().strip();need(line.startswith("LAP_D152_STAGE_CHUNK "),"D152_STAGE_PREFIX")
+        chunk=json.loads(line.split(" ",1)[1]);decoded=base64.b64decode(chunk["base64"],validate=True)
+        need(chunk["index"]==0 and chunk["total"]==1 and sha(decoded)==chunk["sha256"] and strict(decoded)["data"]["value"]=="" and R["stages"][0]["bytes"]==len(decoded),"D152_STAGE_BIND")
+        tests.append("stage_chunk_roundtrip")
+        R["evidence_bytes"]=2*M
+        reject("stage_cap",lambda:evidence(n,"fixture",{},True),"EVIDENCE_CAP")
+    finally:
+        R.clear();R.update(snapshot)
     need(not R["requests"],"D152_NETWORK_BEFORE_TESTS");tests.append("zero_get_before_integrated_tests")
     return tests
 
