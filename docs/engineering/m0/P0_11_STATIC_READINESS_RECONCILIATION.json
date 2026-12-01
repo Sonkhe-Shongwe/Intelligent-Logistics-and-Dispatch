@@ -1,0 +1,1033 @@
+{
+  "date": "2026-12-01",
+  "baseline": "278e6d8bc58d69686baf61473f55a5004e7a9061",
+  "graph_digest": "18ba83ca101bae1a0b0e48153f66d9b07cb1262788f08e4430227be2e0119d3d",
+  "records": 28,
+  "edges": 36,
+  "complete_static_records": 28,
+  "clearance": false,
+  "package_matrix": [
+    {
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "sha512": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+      "licence": "BSD-3-Clause",
+      "receipt": "D148_C3",
+      "notice": "PUBLISHER_NOTICE_IDENTIFIED_NOT_ARCHIVE_BOUND",
+      "notice_files": [],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 3,
+        "dist_total": 3,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": null,
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "sha512": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "licence": "BSD-3-Clause",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 5984,
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+          "markers": [
+            "MIT",
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [
+        "prepare"
+      ],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 7,
+        "dist_total": 7,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": null,
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "sha512": "sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==",
+      "licence": "BSD-3-Clause",
+      "receipt": "D148_C3",
+      "notice": "PUBLISHER_NOTICE_IDENTIFIED_NOT_ARCHIVE_BOUND",
+      "notice_files": [],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 3,
+        "dist_total": 3,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": null,
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "sha512": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+      "licence": "ISC",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 725,
+          "sha256": "0c0ede0036a425ff8b2d49341ea9aa8eccbeeae1ac4eb59874c9dd8bcf5186d3",
+          "markers": [
+            "ISC",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 0,
+        "dist_total": 0,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.1.0",
+        "integrity": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "sha512": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+      "licence": "BSD-2-Clause",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 1290,
+          "sha256": "4f78063c6c0757df950aa3440cef9a2a6bd1c552c994c32237c3acc283e72ee6",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 0,
+        "dist_total": 0,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "2.3.0",
+        "integrity": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "sha512": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "licence": "BSD-2-Clause",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 1387,
+          "sha256": "f0dc305ad097eddbc66eebb79288c92d8a5043818ace81206383a4c1a3268fe3",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 0,
+        "dist_total": 0,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.0.0",
+        "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "sha512": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+      "licence": "BSD-3-Clause",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 1500,
+          "sha256": "5b09a507df6f21d6c2112c46dcaf2927b9dbd8b580a08b542d8ec2f9191d783d",
+          "markers": [
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 0,
+        "dist_total": 0,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.0.0",
+        "integrity": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/geojson-vt",
+      "version": "7.0.1",
+      "sha512": "sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==",
+      "licence": "ISC",
+      "receipt": "D148_C3",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "path": "package/LICENSE",
+          "bytes": 1909,
+          "sha256": "9eb90e1c920aeccc6d630bd48c1512683d454c669701d46ff8c4c41f922dc4f3",
+          "markers": [
+            "MIT",
+            "ISC",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_flags": 0,
+        "dist_inventory": 3,
+        "dist_total": 3,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "7.0.1",
+        "integrity": "sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "sha512": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "licence": "ISC",
+      "receipt": "D148_C3",
+      "notice": "ISC_DECLARATION_BSD_MIT_TEXT_DISCREPANCY",
+      "notice_files": [
+        {
+          "path": "package/LICENSE.txt",
+          "bytes": 5984,
+          "sha256": "bfd4cb919eec574e9213e1e61f880831eb5fc372d467be429fd0a8d51d1df890",
+          "markers": [
+            "MIT",
+            "BSD",
+            "copyright"
+          ]
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [
+        "prepare"
+      ],
+      "bundle": {
+        "named_flags": 8,
+        "dist_inventory": 80,
+        "dist_total": 125,
+        "limitation": "No complete standalone/source-map source hashes or per-member executable magic evidence"
+      },
+      "publisher_maplibre_lock": {
+        "version": "26.11.0",
+        "integrity": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/mlt",
+      "version": "1.4.0",
+      "sha512": "sha512-kDjapA8mGAkSAAZr+ZF875w38PdJg7xS79oEADD7S/QdXELmd4hNHgZR/o5WRkWLBgWjKHJdHj/yRyYmU9Inbg==",
+      "licence": "(MIT OR Apache-2.0)",
+      "receipt": "D149_C4",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 11978,
+          "markers": [
+            "MIT",
+            "Apache-2.0",
+            "copyright"
+          ],
+          "path": "package/LICENSE.txt",
+          "sha256": "3c0a2cc8dfe44b856c2577b4d6fe30a999557c795686d52b159a6e1659ea8023"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 258
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.3.0",
+        "integrity": "sha512-7M2O7ABM80Oi8XPkfkrjKB8mOBIxGoVgkA52Mu4RMWoBvvMdagQ522+WxVYujZsMpqIr3BpzrTbXrm4k8lCzCQ==",
+        "exact_candidate_match": false
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.3",
+      "sha512": "sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==",
+      "licence": "MIT",
+      "receipt": "D149_C4",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 2785,
+          "markers": [
+            "MIT",
+            "BSD",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "4c61c5753d4b021bc3b07f21d2a830506974ce200c19cfadf3d4a25e747fc853"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 13
+      },
+      "publisher_maplibre_lock": {
+        "version": "4.3.3",
+        "integrity": "sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "sha512": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1141,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 4
+      },
+      "publisher_maplibre_lock": {
+        "version": "7946.0.16",
+        "integrity": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "bidi-js",
+      "version": "1.1.0",
+      "sha512": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1071,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE.txt",
+          "sha256": "49d4d143fed599deb502a0fe6e02f49832f87e9a3a4cd0502e469596d50faa6d"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 18
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.1.0",
+        "integrity": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "earcut",
+      "version": "3.2.4",
+      "sha512": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==",
+      "licence": "ISC",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 738,
+          "markers": [
+            "ISC",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "0b348fff56384b43dbb37593906904e56d0f9deb51eae590d4dc6d427fbf1808"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 7
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.2.4",
+        "integrity": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "sha512": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1083,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE.md",
+          "sha256": "af62d31a0cdc1bf95d5e19428c3e0de368b727d9d5b6b6cdb466f8a52e68ad06"
+        }
+      ],
+      "entrypoint_gaps": [
+        {
+          "field": "types",
+          "path": "package/dist/index.d.ts",
+          "present": false
+        }
+      ],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 38
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.4.4",
+        "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "kdbush",
+      "version": "4.1.0",
+      "sha512": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==",
+      "licence": "ISC",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 750,
+          "markers": [
+            "ISC",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "0aba693a2c2e5b1b1465f9e06d29c21769450add9dbb7dc915b41a60e900196f"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 7
+      },
+      "publisher_maplibre_lock": {
+        "version": "4.1.0",
+        "integrity": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "sha512": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "EXACT_README_MIT_HASH_VERIFIED",
+      "notice_files": [],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 5
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.0.0",
+        "integrity": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "pbf",
+      "version": "5.2.1",
+      "sha512": "sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==",
+      "licence": "BSD-3-Clause",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1467,
+          "markers": [
+            "BSD",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "fdf1d5279107d760c7df8c6edab1faab2b72ba17528273a8b417b08f1e12ebbe"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 11
+      },
+      "publisher_maplibre_lock": {
+        "version": "5.2.0",
+        "integrity": "sha512-R6YptaRZl0t9SVO6MllszYq1IkaOQawzprndmvQxEoFrtvX7fT+oNIPoVD152NOllmLWEC3ThxzUTqBX12q5FQ==",
+        "exact_candidate_match": false
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "potpack",
+      "version": "2.1.0",
+      "sha512": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==",
+      "licence": "ISC",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 738,
+          "markers": [
+            "ISC",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "cfec0482fb785fe27e3b368a2d9e84bf7a61b275e83ec582bf288e98cd530bb0"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 5
+      },
+      "publisher_maplibre_lock": {
+        "version": "2.1.0",
+        "integrity": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "quickselect",
+      "version": "3.0.0",
+      "sha512": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+      "licence": "ISC",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 750,
+          "markers": [
+            "ISC",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "238ddb00e12a420a54e060afa19bdab4f70bf49e0e2a8ebb1a5e851f9ef447df"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 5
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.0.0",
+        "integrity": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "sha512": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+      "licence": "ISC",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 750,
+          "markers": [
+            "ISC",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "780453e05abdc22307ee01c706a2e73f508d3e484fc4c804485ebf6fe0964694"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 5
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.0.0",
+        "integrity": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "zustand",
+      "version": "5.1.0",
+      "sha512": "sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1070,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 52
+      },
+      "publisher_maplibre_lock": {
+        "version": "5.1.0",
+        "integrity": "sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "fflate",
+      "version": "0.8.3",
+      "sha512": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1069,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [
+        "prepack"
+      ],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 17
+      },
+      "publisher_maplibre_lock": {
+        "version": "0.8.3",
+        "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "sha512": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1071,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "5dcae6b71018b5454d00228bd08ccbcd9801ee27b19959b88ebcb55602604e6d"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 10
+      },
+      "publisher_maplibre_lock": {
+        "version": "2.0.3",
+        "integrity": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "sha512": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1109,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "2d51145876dda3dd13253463b852aa83b78aa598b90fca1709f39f1740ff9a2f"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 5
+      },
+      "publisher_maplibre_lock": {
+        "version": "4.0.0",
+        "integrity": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "sha512": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1073,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [
+        "prepack"
+      ],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 24
+      },
+      "publisher_maplibre_lock": {
+        "version": "1.2.8",
+        "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "sha512": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1128,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/license",
+          "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 4
+      },
+      "publisher_maplibre_lock": {
+        "version": "2.0.2",
+        "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "sha512": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+      "licence": "MIT",
+      "receipt": "D152",
+      "notice": "MARKERS_PRESENT_TEXT_NOT_INDEPENDENTLY_VERIFIED",
+      "notice_files": [
+        {
+          "bytes": 1078,
+          "markers": [
+            "MIT",
+            "copyright"
+          ],
+          "path": "package/LICENSE",
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+        }
+      ],
+      "entrypoint_gaps": [],
+      "lifecycle_scripts": [],
+      "bundle": {
+        "named_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "magic_checked_entries": 44
+      },
+      "publisher_maplibre_lock": {
+        "version": "3.6.1",
+        "integrity": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+        "exact_candidate_match": true
+      },
+      "disposition": "REVIEW_REQUIRED"
+    }
+  ],
+  "notice_summary": {
+    "standalone_present": 25,
+    "marker_consistent": 24,
+    "missing_standalone": 3,
+    "external_exact_readme": 1,
+    "external_publisher_notice_only": 2,
+    "licence_discrepancy": 1
+  },
+  "murmurhash": {
+    "version": "1.0.0",
+    "readme_source_commit": "f19136e9f9c17f8cddc216ca3d44ec7c5c502f60",
+    "readme_blob": "62cb1e9aad8c886a2c5967e9c7ad2bb0e7571fa6",
+    "readme_sha256": "e137ced8967fc334ec9b5fc5c8500992f9e49d2e9cc0f6e2439e46af2f2481a4",
+    "license": "MIT",
+    "copyright": "2011 Gary Court",
+    "files": [
+      {
+        "path": "README.md",
+        "source_commit": "f19136e9f9c17f8cddc216ca3d44ec7c5c502f60",
+        "blob": "62cb1e9aad8c886a2c5967e9c7ad2bb0e7571fa6",
+        "sha256": "e137ced8967fc334ec9b5fc5c8500992f9e49d2e9cc0f6e2439e46af2f2481a4"
+      },
+      {
+        "path": "index.js",
+        "source_commit": "f19136e9f9c17f8cddc216ca3d44ec7c5c502f60",
+        "blob": "d56fbcf780307cc4671d08f8376633dae3fb00b7",
+        "sha256": "157f7851eedd1d752d0ceb62635b40aec2837d9243d01076d3510c74c8ee0f9d"
+      },
+      {
+        "path": "murmurhash2_gc.js",
+        "source_commit": "72aabce3f52cb8f16245692a69fd35951e165af0",
+        "blob": "1d169614b50d541927649f2f2089e48a69d86c28",
+        "sha256": "ec6f20047900a6b828d25af0d19b585a648a12e9f74c044717d0088312a9f2fa"
+      },
+      {
+        "path": "murmurhash3_gc.js",
+        "source_commit": "f19136e9f9c17f8cddc216ca3d44ec7c5c502f60",
+        "blob": "c9b0b6ad7757dacffefecc534f0a5b5d8082fd0b",
+        "sha256": "2c4895bfa6964fd8abe79ad17258d696e0dad8f3b72b4da122c60a14895677bc"
+      },
+      {
+        "path": "package.json",
+        "source_commit": "f19136e9f9c17f8cddc216ca3d44ec7c5c502f60",
+        "blob": "f12ada4fad29ce2ac369bf960e947b6941986464",
+        "sha256": "e4b3531abcc7da48f732a058112686b44af66004c38d98a8014619542e767cb4"
+      }
+    ],
+    "limitation": "Individual SHA256 matches across two source snapshots, not a single exact publisher build attestation. README notice exact archive bytes verified."
+  },
+  "gl_matrix": {
+    "source_commit": "accefb6ddf1897a0dc443bbc7664c90e67af6455",
+    "build_blob": "07eac7a3527f80737bcbb6a57f842ba14bf87b5f",
+    "declared": "package/dist/index.d.ts",
+    "actual": "package/index.d.ts",
+    "actual_bytes": 124701,
+    "actual_sha256": "e2cc1b44fe89c8955cc6034f5c923897aec13f9212170addd1fc26907725abda",
+    "disposition": "Compatibility HOLD pending real TypeScript resolution; no patch/waiver"
+  },
+  "maplibre": {
+    "release_commit": "0a5b073a639c4b2855901c1ba8e0bb351d768243",
+    "lock_blob": "4b0a030ce6bdb7169486dd94e16c2d93c53867be",
+    "config_blob": "5e5efe19542101757e22ea4c88287d59353a3b9a",
+    "direct_matches": 17,
+    "direct_total": 19,
+    "possible_embedded_version_gaps": [
+      {
+        "name": "@maplibre/mlt",
+        "release_lock": "1.3.0",
+        "candidate": "1.4.0"
+      },
+      {
+        "name": "pbf",
+        "release_lock": "5.2.0",
+        "candidate": "5.2.1"
+      }
+    ],
+    "limitation": "Release lock/config support source intent; no actual bundle composition or build attestation. No version substitution."
+  },
+  "style_spec": {
+    "source_commit": "a0f70ce3c9fd8cb8371cf0d7c15cd7ce6c375d9c",
+    "licence_blob": "6669db787d1d39df082fce7223f48d5be67e5842",
+    "named_files": [
+      {
+        "path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs",
+        "sha256": "4283cd555af5d3e0a0f92a291d6ff4b5ff6f1c36ce65f5f13a955ff77e3a1969",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/@mapbox/unitbezier/index.mjs.map",
+        "sha256": "030c41a4280a0b2f9b860e50834f2d418a62f636f923954cf67b3dde0c65b419",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs",
+        "sha256": "f72ad3be26ba449380098af5f8d4fc1a8cf032d6b0a601c5127be79bdb6f6fb3",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/json-stringify-pretty-compact/index.mjs.map",
+        "sha256": "7bcf51c5fd4bad7d41cd83f9d4aaceb6a2c0186b6b74d0691ed91314ae4a4453",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/quickselect/index.mjs",
+        "sha256": "03f57be880893dc9088e3a4a3b62b9d6b57728e085f41328872edd1e4f12aaf8",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/quickselect/index.mjs.map",
+        "sha256": "0b54eae321008bed6124e36b0a28873f0edbbaf7e1fed9067c009ff198600ffc",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/tinyqueue/index.mjs",
+        "sha256": "4e76959695edfcf5bd68011f6eb9f3472d7bbf3d354d1b2feb0e7f543edca4a0",
+        "reason": "bundled_or_binary_review"
+      },
+      {
+        "path": "package/dist/node_modules/tinyqueue/index.mjs.map",
+        "sha256": "a7ec3799f3352b935ef6cff03d90367c2572f98e61c874d3e35d847608aaffa0",
+        "reason": "bundled_or_binary_review"
+      }
+    ],
+    "standalone_comparisons": [
+      {
+        "name": "json-stringify-pretty-compact",
+        "standalone": "943f97ae7bef446e257e3ec640b193d1f001dc054cc4f7e62634b8ea503476d8",
+        "transformed": "f72ad3be26ba449380098af5f8d4fc1a8cf032d6b0a601c5127be79bdb6f6fb3",
+        "match": false
+      },
+      {
+        "name": "quickselect",
+        "standalone": "68b7f6be024c4133fee963502b24b804237144d8ec95d4f873a37f4749b89b72",
+        "transformed": "03f57be880893dc9088e3a4a3b62b9d6b57728e085f41328872edd1e4f12aaf8",
+        "match": false
+      },
+      {
+        "name": "tinyqueue",
+        "standalone": "4ab450ec366d74fd5721d2bf5cec0422451bbb80fe58169a21e0f9abf192ec18",
+        "transformed": "4e76959695edfcf5bd68011f6eb9f3472d7bbf3d354d1b2feb0e7f543edca4a0",
+        "match": false
+      }
+    ],
+    "unitbezier": "Standalone digest absent in early receipt; no direct comparison",
+    "dist_recorded": 80,
+    "dist_total": 125
+  },
+  "advisory": {
+    "observed_prior_matches": 0,
+    "prior_run": 46513271243,
+    "scope": "28 candidate identities only, not older embedded versions or full current advisory coverage",
+    "fresh_query": false
+  },
+  "synthetic_state_leak": {
+    "disposition": "Confirmed fixture diagnostic, not live finding; future controller must isolate R across all offline tests and assert clean diagnostic state before network; no consumed-source change or test claimed"
+  },
+  "no_new_archive_acquisition": true,
+  "no_ci": true,
+  "no_acceptance_points": true
+}

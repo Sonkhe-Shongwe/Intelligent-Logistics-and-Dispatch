@@ -160,3 +160,6 @@ D-151 [actual receipt](engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIP
 
 
 D-152 [verified receipt](engineering/m0/P0_D152_A2A_STATIC_COLLECTION_RECEIPT.json): run46566957055 success, 228 pins, 120 checks, 17 new static records and 102 stage records independently verified, total28/28. GeoJSON empty main confirmed; residual synthetic MZ finding identified, not live finding. All package dispositions REVIEW_REQUIRED, P0.11 NOT_RUN, P0 55%. No installation, runtime, map transfer or clearance; consumed/disarmed; independent rights/security/provenance review next.
+
+
+P0.11 [independent static readiness review](engineering/m0/P0_11_STATIC_READINESS_REVIEW.md): 28/28 frozen records reconciled; exact murmurhash-js README MIT verified; gl-matrix declaration path discrepancy, MapLibre release lock possible embedded mlt1.3.0/pbf5.2.0 vs candidate, style-spec provenance/notice gaps. No new CI/transfer/clearance; P0.11 NOT_RUN, P0 55%. D-153 exact design pending.
