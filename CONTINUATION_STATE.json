@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P011-D150-RECONCILED-HEADER-HOLD",
-    "parent_sha": "3ddae8aaec6ec7f8243d4150e8921aa665de7728",
+    "id": "LAP-P011-D151-COMPATIBILITY-PROPOSAL",
+    "parent_sha": "629e54937026e23f49f9b6d68f59f083a6417b19",
     "date": "2026-12-01",
-    "scope": "D-150 consumed/disarmed; first directory identified, ambiguous field guard held; no parser amendment or further acquisition",
+    "scope": "Read-only evidence review and identity-specific TAR compatibility proposal; no parser amendment or acquisition",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "D-150 diagnosed first D-149 NONREGULAR_ENTRY as geojson/ directory; independent AMBIGUOUS_FIELD hold, complete archive structure unknown",
-    "next_action": "Review D-150 receipt and exact header metadata; no repeat acquisition or parser relaxation. Source-only review of TAR dialect/prefix and synthetic fixtures can inform an exact new proposal. Explicit approval required for parser amendment or any additional archive transfer. No remaining16/A2b/A3.",
+    "scope": "D-151 proposed narrow GeoJSON header/root compatibility and conditional remaining16 static collection; approval required",
+    "next_action": "Explicit owner approval of docs/engineering/m0/P0_11_D151_TAR_COMPATIBILITY_PROPOSAL.md before source amendment or additional acquisition. No replay of first11/header; D-150 consumed; unchanged security and R0.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -195,7 +195,8 @@
       "docs/engineering/m0/P0_11_A2A_CONSOLIDATED_INSPECTION_PROPOSAL.md",
       "docs/engineering/m0/P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_RECEIPT.json",
       "docs/engineering/m0/P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md",
-      "docs/engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json"
+      "docs/engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json",
+      "docs/engineering/m0/P0_11_D151_TAR_COMPATIBILITY_PROPOSAL.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -248,7 +249,8 @@
       "D-148 C3 run46520649669 failed bundled JS review; nine archives inspected, header retained; official style-spec source lock all six direct identities match, byte provenance and notice review open. Disarmed f7023ffe42aa369390c6fed687fbd229a821b93b. D-149 proposed not approved; no new CI, P0 55%.",
       "D-149 approved, C4 source 8d3a0d4f782ed14c303f609da84a414281803f4e, 223 pins, activation e0d5315680581086fe80839e52fb57821af554e8 PREPARED; no runtime yet.",
       "D-149 C4 run46523096869 29 tests, 2 additional static inspections and 5 verified chunks; @types/geojson NONREGULAR_ENTRY unknown type. Disarmed d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5. 11/28 completed, no new run. P0 55%.",
-      "D-150 run46555198230 job142328386669 attempt1 terminal failure, source/224 pins/syntax/18 offline selftests passed; one exact SHA512-verified 3385-byte tarball expanded14336, first header offset0 geojson/ directory type35 size0 checksum6279 matches. D-149 original failure identified; independent AMBIGUOUS_FIELD on prefix, later entries unknown. Conservative cumulative8445261 compressed/41824256 expanded/1621 entries. Disarmed 4fa30adae062b34f6839c14603600fb6654f1e65; 11/28 inspected,16 untouched, zero clearance/points. No new acquisition or parser amendment."
+      "D-150 run46555198230 job142328386669 attempt1 terminal failure, source/224 pins/syntax/18 offline selftests passed; one exact SHA512-verified 3385-byte tarball expanded14336, first header offset0 geojson/ directory type35 size0 checksum6279 matches. D-149 original failure identified; independent AMBIGUOUS_FIELD on prefix, later entries unknown. Conservative cumulative8445261 compressed/41824256 expanded/1621 entries. Disarmed 4fa30adae062b34f6839c14603600fb6654f1e65; 11/28 inspected,16 untouched, zero clearance/points. No new acquisition or parser amendment.",
+      "D-151 source-only review: exact D-150 prefix bytes decode to zero offsets345–475, equal 11-digit octal timestamp+NUL at476–487 and488–499; node-tar exact source b62c8bb/blob3e22c9a corroborates layout, npm docs permit alternate root. Full magic/version and later headers unknown. Proposed identity-only compatibility, regression design and conditional one repeat plus remaining16. No parser changes/tests/CI/acquisition/points. Explicit authority pending."
     ]
   },
   "operation": {
