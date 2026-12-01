@@ -2,6 +2,8 @@
 
 [D-155 directive](GEOSPATIAL_AND_R0_DIRECTIVE.md) adds exact provider rights, remote resource validation, bounded quotas and no-billing. No documentation credit or physical waiver.
 
+D-156 [proportionate assurance](../DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved): use credible publisher/version/permission evidence, preserve applicable notices and distinguish bounded proof readiness from release inventory. Compatible permissive discrepancies and incomplete exhaustive build attestation are not automatic blocks; actual rights conflicts, integrity/security/import failures, provider restrictions, privacy, R0 and functional acceptance remain binding. No P0.17 credit from a limited notice reconciliation.
+
 All full gates NOT_RUN. Existing [G17](../research/17_FEASIBILITY_PROOF_CATALOGUE.md), [G18](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md), [Q15](../research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md) and earlier gates retained by ID. This is the current interpretation of superseded expectations, not a test receipt. D-085 login, D-086 local control, D-101 PWA and D-102/D-155 strict R0/no-billing apply. D-155 supersedes offline-only geography/graph for initial release; original functional/safety outcomes retained.
 
 | Original gate | Current proposed expectation (supersedes no-login/provider-only wording) |

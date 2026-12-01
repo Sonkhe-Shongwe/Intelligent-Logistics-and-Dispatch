@@ -64,6 +64,8 @@ P0-A/B accepted; P0-C active. D-154 completed 173 regressions, two archive inspe
 
 Read-only online readiness continuation: [staged P0.11 proposal](engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md), 25-node renderer subgraph, exact publisher Liberty source and retained D-154 evidence; rights/notice/executable closure held, current HeiGIT plan/terms unverified. No approval or execution, no score change.
 
+D-156 approved [proportionate assurance](DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved); [exact Style Spec notice reconciliation](engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md#6-d-156-proportionate-s0-disposition) matches archived SHA256. Compatible permissive discrepancy no longer an automatic proof blocker; S1 awaits explicit approval and fresh security/integrity/import gates, S2 separate. P0.11 NOT_RUN, P0.17 OPEN, no new points or execution. P0 55% unchanged.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
