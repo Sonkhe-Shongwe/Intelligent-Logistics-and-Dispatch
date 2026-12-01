@@ -72,6 +72,8 @@ D-157 first attempt terminal failure: [receipt](engineering/m0/P0_D157_S1_MAP_RU
 
 D-157 C2 [actual receipt](engineering/m0/P0_D157_S1_C2_MAP_RUNTIME_RECEIPT.json): hosted WebGL2, 150/100 parity, 100 interactions p95 23.9ms, keyboard/map selection/outage recovery passed; overall HELD on network ledger, rejected URL identity/response absent. Consumed/disarmed. P0.11 NOT_RUN for full gate, P0 55% unchanged.
 
+D-157 C3 [actual receipt](engineering/m0/P0_D157_S1_C3_MAP_RUNTIME_RECEIPT.json): deny proxy synthetic HTTP403 and zero forwarded, 7 denied, 31 offline checks passed; preflight HELD on oversized inferred internal data-image classifier. No MapLibre execution; cleanup verified; consumed/disarmed. C2 functional results retained. P0 55% unchanged.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
