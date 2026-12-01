@@ -5,6 +5,14 @@ import workspace as w
 HEX64=re.compile(r"[0-9a-f]{64}\Z")
 HOST="https://tiles.openfreemap.org"
 RAW_NAME="S2_D158_BROWSER_04_RECEIPT.json"
+RAW_V3="S2_D158_WORKSPACE_RECEIPT.json"
+LEGACY_OPERATION="LAP-P011-S2-D158-BROWSER-04-20261201"
+
+def raw_operation(task):
+    if task.get("adapter")==w.S2_V3:
+        w.s2_number(task["id"])
+        return task["id"]
+    return LEGACY_OPERATION
 VIEWS={"gauteng","national","cape","durban"}
 KINDS={"list","keyboard","pointer","filter"}
 ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED","SESSION_TIMEOUT","OWNER_BROWSER_REQUIRED","LOCAL_SERVER_TEST"}
@@ -93,8 +101,8 @@ def browser(x):
     aa=x["actions"];need(isinstance(aa,list) and len(aa)<=500,"S2_ACTIONS")
     o["actions"]=[{"kind":enum(v["kind"],KINDS),"view":enum(v["view"],VIEWS),"online":boolean(v["online"]),"parity":None if v["parity"] is None else boolean(v["parity"])} for v in aa]
     o["final"]=state(x["final"]);return o
-def sanitise(raw):
-    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-BROWSER-04-20261201","S2_RAW_ID")
+def sanitise(raw,operation=LEGACY_OPERATION):
+    need(isinstance(raw,dict) and raw.get("operation_id")==operation,"S2_RAW_ID")
     o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"]),"browser_mode":enum(raw["browser_mode"],{"owner_existing_browser"}),"owner_browser_confirmed":boolean(raw["owner_browser_confirmed"]),"fixture_csp":boolean(raw["fixture_csp"])}
     for k,cap in (("provider",128),("acquisition",2)):
         v=raw[k];need(isinstance(v,list) and len(v)<=cap,"S2_REQUEST_CAP");o[k]=[req(r,k=="provider") for r in v]
@@ -116,19 +124,19 @@ def sanitise(raw):
     need(raw.get("proxy") is None,"S2_NO_PROCESS_PROXY")
     o["proxy"]=None
     return o
-def validate_projected(o):
+def validate_projected(o,operation=LEGACY_OPERATION):
     # Reconstruct the exact allowed projection, including public request fields, from its own schema.
     need(isinstance(o,dict),"S2_PROJECTED")
-    raw={**o,"operation_id":"LAP-P011-S2-D158-BROWSER-04-20261201"}
+    raw={**o,"operation_id":operation}
     b=o.get("browser")
     if b is not None:
         need(b.get("renderer_class") in ("software","unavailable","other"),"S2_RENDERER_CLASS")
         if b["chrome_version"] is not None:need(isinstance(b["chrome_version"],str) and re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,6}){1,3}",b["chrome_version"]),"S2_CHROME_VERSION")
         raw["browser"]={**b,"cap":{"webgl2":b["webgl2"],"renderer":{"software":"software","unavailable":"unavailable","other":"other"}[b["renderer_class"]]},"browser":"Chrome/"+b["chrome_version"] if b["chrome_version"] else ""}
-    need(sanitise(raw)==o,"S2_PROJECTION_MISMATCH")
+    need(sanitise(raw,operation)==o,"S2_PROJECTION_MISMATCH")
 def validate_receipt(r,task):
     w.exact_keys(r,("schema","task_id","authority","source_sha","source_tree","runner_blob","manifest_head","kind","result","checks","proof"))
-    need(r["schema"]==1 and r["task_id"]==w.S2_TASK and r["authority"]=="D-158/D-159" and r["kind"]=="owner_local_s2" and r["result"] in ("HELD","REVIEW_REQUIRED"),"S2_RECEIPT_ID")
+    need(r["schema"]==1 and r["task_id"]==task["id"] and r["authority"]=="D-158/D-159" and r["kind"]=="owner_local_s2" and r["result"] in ("HELD","REVIEW_REQUIRED"),"S2_RECEIPT_ID")
     for k in ("source_sha","source_tree","runner_blob"):need(r[k]==task[k],"S2_RECEIPT_SOURCE")
     w.oid(r["manifest_head"])
     c=r["checks"];w.exact_keys(c,("offline_gate","child_exit","raw_sha256","error"))
@@ -136,7 +144,7 @@ def validate_receipt(r,task):
     if c["child_exit"] is not None:integer(c["child_exit"],-2147483648,4294967295)
     if c["raw_sha256"] is not None:dig(c["raw_sha256"])
     if c["error"] is not None:enum(c["error"],ERRORS)
-    if r["proof"] is not None:validate_projected(r["proof"])
+    if r["proof"] is not None:validate_projected(r["proof"],raw_operation(task))
     if r["result"]=="REVIEW_REQUIRED":need(c["offline_gate"] and c["child_exit"]==0 and c["error"] is None and c["raw_sha256"] is not None and r["proof"] is not None and r["proof"]["status"]=="REVIEW_REQUIRED" and r["proof"]["owner_browser_confirmed"] and r["proof"]["fixture_csp"],"S2_REVIEW_GATE")
 def export(repo,task,journal):
     proof=journal/"proof";proof.mkdir()
@@ -145,7 +153,7 @@ def export(repo,task,journal):
         need(w.blob(b)==task["pins"][path],"S2_EXPORT_IDENTITY");w.exclusive(proof/n,b)
     return proof
 def execute(repo,task,remote,journal):
-    r={"schema":1,"task_id":w.S2_TASK,"authority":"D-158/D-159","source_sha":task["source_sha"],"source_tree":task["source_tree"],"runner_blob":task["runner_blob"],"manifest_head":remote,"kind":"owner_local_s2","result":"HELD","checks":{"offline_gate":False,"child_exit":None,"raw_sha256":None,"error":None},"proof":None}
+    r={"schema":1,"task_id":task["id"],"authority":"D-158/D-159","source_sha":task["source_sha"],"source_tree":task["source_tree"],"runner_blob":task["runner_blob"],"manifest_head":remote,"kind":"owner_local_s2","result":"HELD","checks":{"offline_gate":False,"child_exit":None,"raw_sha256":None,"error":None},"proof":None}
     c=r["checks"]
     try:
         # Guard historical direct handoff folder; never consume a possibly existing attempt.
@@ -155,19 +163,25 @@ def execute(repo,task,remote,journal):
         node=shutil.which("node")
         if not node:c["error"]="NODE_MISSING";return r
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON","NODE_OPTIONS","NODE_PATH"))}
-        def call(args,timeout):return subprocess.run(args,cwd=proof,env=env,timeout=timeout,check=False).returncode
+        reusable=task.get("adapter")==w.S2_V3
+        def call(args,timeout,interactive=False):
+            options={"cwd":proof,"env":env,"timeout":timeout,"check":False}
+            if reusable and not interactive:options["stdin"]=subprocess.DEVNULL
+            return subprocess.run(args,**options).returncode
         if call([node,"--check","proof.mjs"],30):c["error"]="NODE_SYNTAX";return r
         if call([sys.executable,"-E","-s","-B","run_s2.py","--selftest"],30):c["error"]="OFFLINE_TESTS";return r
         c["offline_gate"]=True
         # No automatic START or clicks. Owner approves provider terms in the child.
         active,latest=w.load_task(repo);need(active==task and latest==remote,"S2_TASK_CHANGED")
         print("S2: read https://openfreemap.org/tos/ and https://openfreemap.org/privacy/ before START.",flush=True)
-        c["child_exit"]=call([sys.executable,"-E","-s","-B","run_s2.py"],900)
-        raw=proof/RAW_NAME
+        args=[sys.executable,"-E","-s","-B","run_s2.py"]
+        if reusable:args+=["--task-id",task["id"]]
+        c["child_exit"]=call(args,900,interactive=True)
+        raw=proof/(RAW_V3 if reusable else RAW_NAME)
         if not raw.is_file() or raw.is_symlink():c["error"]="RAW_RECEIPT_MISSING";return r
         need(raw.stat().st_size<=512*1024,"S2_RAW_CAP")
         data=raw.read_bytes();c["raw_sha256"]=sha(data)
-        try:r["proof"]=sanitise(w.read_json(data,512*1024))
+        try:r["proof"]=sanitise(w.read_json(data,512*1024),raw_operation(task))
         except (w.Hold,ValueError,KeyError,TypeError,OverflowError):c["error"]="RAW_RECEIPT_INVALID";return r
         if c["child_exit"]==0 and r["proof"]["status"]=="REVIEW_REQUIRED":r["result"]="REVIEW_REQUIRED"
     except subprocess.TimeoutExpired:c["error"]="CHILD_TIMEOUT"

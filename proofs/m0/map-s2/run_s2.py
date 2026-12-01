@@ -347,9 +347,16 @@ def server_tests():
         R.clear();R.update(snapshot)
         need(not thread.is_alive(),'LOCAL_SERVER_TEST')
 
+RAW_NAME='S2_D158_WORKSPACE_RECEIPT.json'
+def task_identity(args):
+    need(len(args)==2 and args[0]=='--task-id','S2_TASK_ID')
+    match=re.fullmatch(r'D158-S2-WORKSPACE-([0-9]{2,6})',args[1])
+    need(match and 5<=int(match[1])<=999999 and args[1]==f'D158-S2-WORKSPACE-{int(match[1]):02d}','S2_TASK_ID')
+    return args[1]
+
 def run():
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
-    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_04_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
+    need(not (pathlib.Path.cwd()/RAW_NAME).exists(),'EXISTING_RECEIPT_STOP')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
     print('Use your existing everyday Chrome or Edge browser, not a browser started as Administrator.',flush=True)
     print('Type START and press Enter only if you agree and are ready. Any other input stops without acquisition.',flush=True)
@@ -386,13 +393,20 @@ def run():
         except OSError:R['errors'].append('TEMP_CLEANUP')
         if not R['cleanup']:R['status']='HELD'
 def main():
+    args=sys.argv[1:]
+    offline=args==['--selftest']
+    if not offline:
+        try:R['operation_id']=task_identity(args)
+        except RuntimeError:print('S2_TASK_ID');return 1
+        if (pathlib.Path.cwd()/RAW_NAME).exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     try:
         R['offline_tests']=tests()+server_tests()
-        if '--selftest' in sys.argv:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
+        if offline:print('S2_OFFLINE_PASS '+str(R['offline_tests']));return 0
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
     except Exception as e:R['errors'].append(str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__);R['status']='HELD'
-    out=pathlib.Path.cwd()/'S2_D158_BROWSER_04_RECEIPT.json'
+    if offline:return 1
+    out=pathlib.Path.cwd()/RAW_NAME
     # Do not overwrite an earlier receipt.
     if out.exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)

@@ -28,6 +28,9 @@ S2_RECEIPT = "workspace/receipts/" + S2_TASK + ".json"
 S2_FILES = ("index.html","pins.json","proof.css","proof.mjs","run_s2.py","tar_guard.py")
 S2_PREFIX = "proofs/m0/map-s2/"
 S2_ADAPTER = "scripts/workspace_s2.py"
+S2_V3 = "s2-existing-browser-v3"
+S2_ID = re.compile(r"D158-S2-WORKSPACE-([0-9]{2,6})\Z")
+S2_LIMITS = {"execution":"foreground","provider_requests":128,"provider_bytes":33554432,"resource_bytes":4194304,"session_seconds":600,"request_seconds":20,"manual_interaction":True,"manual_start":True}
 DIAGNOSTIC_V2 = "diagnostic-v2"
 DIAGNOSTIC_ID = re.compile(r"D159-LOCAL-DIAGNOSTIC-([0-9]{2,6})\Z")
 DIAGNOSTIC_LIMITS = {"execution":"foreground","provider_requests":0,"manual_interaction":False}
@@ -207,10 +210,51 @@ def validate_diagnostic_v2(task,common,now,historical):
     oid(prior["commit"])
     return task
 
+def s2_number(task_id):
+    match=S2_ID.fullmatch(task_id) if isinstance(task_id,str) else None
+    need(match,"S2_TASK_ID")
+    n=int(match[1])
+    need(4<=n<=999999 and task_id==f"D158-S2-WORKSPACE-{n:02d}","S2_TASK_ID")
+    return n
+
+def s2_ref(task_id):
+    s2_number(task_id)
+    return "refs/heads/receipts/workspace/"+task_id.lower()
+
+def s2_path(task_id):
+    s2_number(task_id)
+    return "workspace/receipts/"+task_id+".json"
+
+def validate_s2_v3(task,common,now,historical):
+    exact_keys(task,common+("pins","issued_at","expires_at","limits","predecessor"))
+    n=s2_number(task["id"])
+    need(n>=5 and type(task["schema"]) is int and task["schema"]==2 and task["status"]=="READY" and task["publish"] is True,"TASK_NOT_ALLOWED")
+    need(task["adapter"]==S2_V3 and task["authority"]=="D-158/D-159" and task["network_scope"]=="github+npm+openfreemap-bounded" and task["s2_suspended"] is False,"S2_V3_BOUNDARY")
+    need(task["receipt_ref"]==s2_ref(task["id"]) and task["receipt_path"]==s2_path(task["id"]),"S2_RECEIPT_DESTINATION")
+    exact_keys(task["limits"],S2_LIMITS)
+    need(all(type(task["limits"][k]) is type(v) and task["limits"][k]==v for k,v in S2_LIMITS.items()),"S2_LIMITS")
+    exact_keys(task["pins"],(S2_ADAPTER,)+tuple(S2_PREFIX+n for n in S2_FILES))
+    for v in task["pins"].values():oid(v)
+    for k in ("source_sha","source_tree","runner_blob"):oid(task[k])
+    issued,expires=utc_time(task["issued_at"]),utc_time(task["expires_at"])
+    need(dt.timedelta(0)<expires-issued<=dt.timedelta(days=7),"TASK_LIFETIME")
+    if not historical:
+        now=now if now is not None else dt.datetime.now(dt.timezone.utc)
+        need(issued<=now<expires,"TASK_NOT_CURRENT")
+    prior=task["predecessor"]
+    exact_keys(prior,("id","commit"))
+    need(prior["id"]==f"D158-S2-WORKSPACE-{n-1:02d}","S2_PREDECESSOR")
+    oid(prior["commit"])
+    return task
+
+def is_s2(task):
+    return task.get("adapter") in ("s2-existing-browser-v2",S2_V3)
+
 def validate_task(task,*,now=None,historical=False):
     common=("schema","id","status","authority","adapter","source_sha","source_tree","runner_blob","receipt_ref","receipt_path","publish","network_scope","s2_suspended")
     need(isinstance(task,dict),"TASK_SHAPE")
     if task.get("schema")==2:
+        if task.get("adapter")==S2_V3:return validate_s2_v3(task,common,now,historical)
         return validate_diagnostic_v2(task,common,now,historical)
     s2=task.get("id")==S2_TASK
     exact_keys(task,common+("pins",) if s2 else common)
@@ -242,6 +286,24 @@ def verify_diagnostic_predecessor(repo,task,state,remote):
     need(repo.tree(previous["source_sha"])==previous["source_tree"] and blob(repo.file(previous["source_sha"],SELF))==previous["runner_blob"],"DIAGNOSTIC_PRIOR_SOURCE")
     need(repo.verify_receipt_commit(prior["commit"],previous)==raw_json(raw),"DIAGNOSTIC_PRIOR_RECEIPT")
 
+def verify_s2_predecessor(repo,task,state,remote):
+    prior=task["predecessor"];ws=state["workspace"]
+    need(ws.get("s2_predecessor")==prior and ws.get("s2_predecessor_reconciled") is True and ws.get("s2_predecessor_disposition")=="HELD" and ws.get("s2_retry_reviewed_task")==task["id"],"S2_PRIOR_STATE")
+    if prior["id"]==S2_TASK:
+        need(prior["commit"]=="340b2074cdeb49965869e2d0e7d328f260d18b92" and ws.get("s2_task04_receipt",{}).get("commit")==prior["commit"] and ws["s2_task04_receipt"].get("local_task_consumed") is True,"S2_TASK04_PRIOR")
+    ref=s2_ref(prior["id"])
+    need(repo.remote_ref(ref)==prior["commit"],"S2_PRIOR_REF")
+    repo.fetch_ref(ref,prior["commit"])
+    raw=read_json(repo.file(prior["commit"],s2_path(prior["id"])))
+    previous_head=oid(raw.get("manifest_head"))
+    repo.git("merge-base","--is-ancestor",previous_head,remote)
+    previous=validate_task(read_json(repo.file(previous_head,MANIFEST)),historical=True)
+    need(previous["id"]==prior["id"] and is_s2(previous),"S2_PRIOR_ID")
+    repo.git("merge-base","--is-ancestor",previous["source_sha"],previous_head)
+    need(repo.tree(previous["source_sha"])==previous["source_tree"] and blob(repo.file(previous["source_sha"],SELF))==previous["runner_blob"],"S2_PRIOR_SOURCE")
+    for p,h in previous["pins"].items():need(blob(repo.file(previous["source_sha"],p))==h,"S2_PRIOR_PINS")
+    need(raw.get("result")=="HELD" and repo.verify_receipt_commit(prior["commit"],previous)==raw_json(raw),"S2_PRIOR_RECEIPT")
+
 def load_task(repo):
     remote=repo.remote_ref("refs/heads/main")
     need(remote is not None,"MAIN_MISSING")
@@ -260,7 +322,11 @@ def load_task(repo):
         ws=state["workspace"]
         need(all(ws.get(k)==task[k] for k in ("source_sha","source_tree","runner_blob","receipt_ref","receipt_path")),"DIAGNOSTIC_STATE_BINDING")
         verify_diagnostic_predecessor(repo,task,state,remote)
-    if task["id"]==S2_TASK:
+    if is_s2(task):
+        need(task["adapter"]==S2_V3,"LEGACY_S2_RETIRED")
+        ws=state["workspace"]
+        need(all(ws.get(k)==task[k] for k in ("source_sha","source_tree","runner_blob","receipt_ref","receipt_path")),"S2_STATE_BINDING")
+        verify_s2_predecessor(repo,task,state,remote)
         need(state["workspace"].get("suspended_task",{}).get("outcome")=="OWNER_CONFIRMED_NOT_RUN","PRIOR_S2_OUTCOME_HOLD")
         prior=state["workspace"].get("s2_owner_receipt",{})
         need(prior.get("provider_execution")=="NOT_STARTED" and prior.get("local_task_consumed") is True,"PRIOR_WORKSPACE_S2_HOLD")
@@ -273,7 +339,7 @@ def load_task(repo):
         for p,h in task["pins"].items():
             exact=repo.file(task["source_sha"],p)
             need(blob(exact)==h and repo.file(remote,p)==exact,"S2_INPUT_IDENTITY")
-            if p==S2_ADAPTER:need((repo.root/p).read_bytes() in (exact,exact.replace(b"\n",b"\r\n")),"ADAPTER_IDENTITY")
+            need((repo.root/p).read_bytes() in (exact,exact.replace(b"\n",b"\r\n")),"S2_LOCAL_IDENTITY_SYNC_REQUIRED")
     return task,remote
 
 def diagnostic(repo,task,remote):
@@ -288,7 +354,7 @@ def diagnostic(repo,task,remote):
                 "clean_main_at_start":True,"s2_executed":False,"private_data_collected":False}}
 
 def validate_receipt(r,task):
-    if task["id"]==S2_TASK:
+    if is_s2(task):
         import workspace_s2
         workspace_s2.validate_receipt(r,task)
         return
@@ -363,7 +429,7 @@ def run(repo):
         need(not f.exists() or f.is_file(),"JOURNAL_FILE_TYPE")
     if new:
         exclusive(journal/"started.json",raw_json({"task_id":task["id"],"source_sha":task["source_sha"],"manifest_head":remote}))
-        if task["id"]==S2_TASK:
+        if is_s2(task):
             import workspace_s2
             body=raw_json(workspace_s2.execute(repo,task,remote,journal))
         else:body=raw_json(diagnostic(repo,task,remote))

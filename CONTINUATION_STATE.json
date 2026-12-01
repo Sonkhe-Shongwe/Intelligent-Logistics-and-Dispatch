@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-WORKSPACE-V21-PHYSICAL-PILOT-VERIFIED",
-    "parent_sha": "c824d632e638398a7462213762717d694d25c449",
+    "id": "LAP-WORKSPACE-V21-S2-IDENTITY-SOURCE",
+    "parent_sha": "b759bd67717b1ee7fe02270044b4a69535eaefef",
     "date": "2026-12-01",
-    "scope": "Reconcile second physical benign diagnostic; manifest-only identity and receipt publication verified; S2 remains suspended",
+    "scope": "Reusable S2 adapter source candidate only; physical diagnostic pilot preserved, no S2 task activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "Workspace V2.1 reusable S2 adapter preparation, with physical diagnostic pilot completed",
-    "next_action": "V2.1 physical diagnostic legs both PASS; task03 consumed, no manual sync owner-confirmed, local HEAD not recorded. Next prepare/review reusable S2 adapter identity and exact predecessor rules with offline regression; preserve manual START, existing caps, consent and S2 suspension. No live session without applicable direction. P0 55%, R0.",
+    "scope": "Workspace V2.1 stage2 reusable S2 identity source preparation",
+    "next_action": "Review and verify stage2 exact reusable S2 source offline with existing V2/V2.1/S2 regressions and new identity tests. No live task or provider execution. Preserve manual START and original acceptance; guided browser UI pending. P0 55%, R0.",
     "read": [
       "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
       "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json",
@@ -309,7 +309,8 @@
       "V2.1 stage1 offline verified run46679191784/job142755480240 attempt1; 274 source pins, Python/JS existing syntax checks, 7 legacy + 8 S2 + 7 V2.1 unittest groups, 43 S2 selftests PASS. Disarm 27fded84b48427d86e4cfecc0f8df255ce2b6b56 restores exact source tree. Reusable diagnostic IDs and data-only task sequence verified on disposable Git fixtures, not owner device; S2 adapter not migrated; original task04 unchanged. No new acceptance.",
       "Owner requested next, authorising the benign physical pilot continuation. Prior diagnostic01 verified at exact remote receipt ref 987e994578bfac396588738aa281552d171c4ce2, historical manifest ancestor of live main, exact one-path receipt addition; diagnostic02 receipt ref absent. Stage1 source and live runner blob match 5ce9caf4b33e6e82e9a65860670885d92bfb0f99. New schema2 diagnostic02 READY for 48 hours, exact predecessor and GitHub-only scope; S2 task04 remains consumed/suspended. No physical execution yet.",
       "Actual diagnostic02 independently retrieved at 49fe6149621a0e82ce37ecaa2bfe5cc0b4f9c096; exact source parent and sole added receipt, manifest identity and runner matched, Windows x64 Python 3.12.3/Git 2.55.0, clean main, no S2/private data per receipt; automatic publication PASS. Diagnostic03 new schema2 task with same immutable source/tree/runner, exact predecessor02, no source change and no new CI. Owner instructed not to sync. S2 suspended. Receipt does not independently attest local HEAD; distinguish no-sync owner report from verified remote identities.",
-      "V2.1 diagnostic03 actual receipt c8563abf6e3d50236210c4910d16eac46074a24f independently verified exact source parent, one added path, manifest identity, same source/tree/runner as diagnostic02; clean Windows x64 main, no S2/private data per receipt. Owner replied next under prior no-sync condition; no manual sync owner-confirmed, local HEAD not recorded. Both legs PASS; no executable changes/CI between tasks. Task03 consumed, S2 remains suspended, P0 unchanged."
+      "V2.1 diagnostic03 actual receipt c8563abf6e3d50236210c4910d16eac46074a24f independently verified exact source parent, one added path, manifest identity, same source/tree/runner as diagnostic02; clean Windows x64 main, no S2/private data per receipt. Owner replied next under prior no-sync condition; no manual sync owner-confirmed, local HEAD not recorded. Both legs PASS; no executable changes/CI between tasks. Task03 consumed, S2 remains suspended, P0 unchanged.",
+      "Stage2 reusable S2 candidate source prepared: typed immutable manifest and caps, reviewed HELD predecessor, historical receipt verification, fixed child arguments, exact local source bytes, explicit task raw identity, DEVNULL for offline children only. No new task/CI/provider at source checkpoint. Offline gate pending."
     ],
     "owner_local": {
       "id": "D159-LOCAL-DIAGNOSTIC-03",
@@ -739,7 +740,7 @@
       "stage": "V21-01",
       "document": "docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md",
       "physical_pilot": "PASS",
-      "s2_migration": "NOT_STARTED",
+      "s2_migration": "SOURCE_PREPARED_OFFLINE_PENDING",
       "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
       "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
       "receipt": "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
