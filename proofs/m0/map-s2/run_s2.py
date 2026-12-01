@@ -1,4 +1,5 @@
 """D-158 S2 owner-operated ordinary interactive display. No automatic map navigation."""
+import http.client
 import sys,os,re,json,time,hashlib,math,ssl,urllib.request,urllib.error,urllib.parse,zlib,subprocess,tempfile,pathlib,shutil,threading,platform
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from decimal import Decimal
@@ -223,6 +224,14 @@ def run():
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.timeout=.25
         session.origin='http://127.0.0.1:'+str(server.server_port)
         proxy=net.DenyProxy()
+        # Local deny-only negative control; no DNS resolution or external request.
+        conn=http.client.HTTPConnection('127.0.0.1',proxy.port,timeout=3)
+        try:
+            conn.request('GET',net.PROBE);res=conn.getresponse()
+            need(res.status==403 and not res.read(1),'LOCAL_DENY_PROXY_TEST')
+        finally:conn.close()
+        need(any(x['synthetic_probe'] for x in proxy.snapshot()['denied']) and proxy.snapshot()['forwarded']==0,'LOCAL_DENY_PROXY_LEDGER')
+        R['deny_proxy_probe']=403
         profile=root/'profile';profile.mkdir()
         args=['--user-data-dir='+str(profile),'--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-default-apps','--disable-component-update','--disable-sync','--disable-quic','--disable-extensions','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--proxy-server=http://127.0.0.1:'+str(proxy.port),'--proxy-bypass-list=<-loopback>;127.0.0.1:'+str(server.server_port),'--app=http://127.0.0.1:'+str(server.server_port)+'/index.html']
         session.start=time.monotonic()
