@@ -43,7 +43,12 @@ def request(url,cap,ledger,body=None,limit=20):
         b=bytearray()
         while True:
             need(time.monotonic()-start<limit,'REQUEST_DEADLINE')
+            if res.fp is None:break
+            remaining=limit-(time.monotonic()-start);need(remaining>0,'REQUEST_DEADLINE')
+            sock=getattr(getattr(res.fp,'raw',None),'_sock',None)
+            if sock is not None:sock.settimeout(remaining)
             v=res.read1(min(65536,cap+1-len(b)))
+            need(time.monotonic()-start<=limit,'REQUEST_DEADLINE')
             if not v:break
             b+=v;rec['bytes']=len(b);need(len(b)<=cap,'WIRE_CAP')
         if n is not None:need(len(b)==int(n),'CONTENT_LENGTH')
@@ -125,7 +130,16 @@ def tests():
     for p,v,e in cases:need(classify(p,v)==e,'CLASSIFIER_TEST')
     need(sha(b'abc')=='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad','HASH_TEST')
     need(canonical(norm(strict(b'{"a":1.0,"b":0.1}',True)))==b'{"a":["#number","1"],"b":["#number","0.1"]}','CANON_TEST')
-    return len(cases)+2
+    # Validate synthetic TileJSON and its exact same-origin rewritten template.
+    fixture={'tilejson':'3.0.0','tiles':[HOST+'/planet/20261130_000000_pt/{z}/{x}/{y}.pbf'],'bounds':[-180,-85,180,85],'center':[28,-26,1],'minzoom':0,'maxzoom':14,'vector_layers':[{'id':'transportation','fields':{}}]}
+    origin='http://127.0.0.1:54321'
+    body,version=tilejson(canonical(fixture),origin)
+    need(version=='20261130_000000_pt' and strict(body)['tiles']==[origin+'/ofm/planet/20261130_000000_pt/{z}/{x}/{y}.pbf'],'TILEJSON_REWRITE_TEST')
+    for bad in ['https://example.invalid/planet/20261130_000000_pt/{z}/{x}/{y}.pbf',HOST+'/backup_planet/20261130_000000_pt/{z}/{x}/{y}.pbf',HOST+'/planet/20261130_000000_pt/{z}/{x}/{y}.pbf?x=1']:
+        try:tilejson(canonical({**fixture,'tiles':[bad]}),origin)
+        except RuntimeError:continue
+        raise RuntimeError('TILEJSON_NEGATIVE_TEST')
+    return len(cases)+6
 class Session:
     def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None
     def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
@@ -219,6 +233,11 @@ def run():
             finished=R['browser'] is not None;session.done=True
         R['session_seconds']=round(time.monotonic()-session.start,2);R['session_held']=session.held
         R['status']='REVIEW_REQUIRED' if finished and not session.held and not R['errors'] else 'HELD'
+        # The owner's observed view confirmations and measured evidence remain review inputs, not automatic acceptance.
+        if finished:
+            b=R['browser'];vs=b.get('visits',[]);required={'gauteng','national','cape','durban'}
+            R['browser_evidence_complete']=bool(b.get('cap',{}).get('webgl2') and b.get('measured')==100 and isinstance(b.get('p95_ms'),(int,float)) and b['p95_ms']<=500 and b.get('keyboard') and b.get('pointer') and b.get('blockedParity') and b.get('reconnectParity') and b.get('reconnected') and not b.get('errors') and required.issubset({v.get('view') for v in vs if v.get('ownerConfirmed')}) and any(v.get('tag')=='reconnect' and v.get('ownerConfirmed') for v in vs))
+            if not R['browser_evidence_complete']:R['status']='HELD';R['errors'].append('BROWSER_EVIDENCE_INCOMPLETE')
         print('Close the proof window now; no other browser windows will be terminated.',flush=True)
         try:proc.wait(timeout=20)
         except subprocess.TimeoutExpired:R['status']='HELD';R['errors'].append('OWNER_WINDOW_REMAINS')
@@ -242,5 +261,6 @@ def main():
     if out.exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)
     print('S2_RECEIPT '+str(out.name)+' '+R['status'])
+    print('Receipt SHA256: '+sha(out.read_bytes()))
     return 0 if R['status']=='REVIEW_REQUIRED' else 1
 if __name__=='__main__':sys.exit(main())
