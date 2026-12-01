@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P010-P012-CONNECTED-READINESS-REVIEW",
-    "parent_sha": "ce1cec79a13474bab85fe590b6923404a850d9a4",
+    "id": "LAP-P010-HEIGIT-PLAN-TERMS-OWNER-REVIEW",
+    "parent_sha": "68f16d3b2b5e8c15d6428bc70c2a823693d3ba8e",
     "date": "2026-12-01",
-    "scope": "Read-only connected routing and native solver readiness, explicit remaining documentary gates",
+    "scope": "Owner-supplied public plan and terms reconciled; registration no-billing and runtime gates remain",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "P0.10 current provider entitlement/terms and P0.12 native security hold; P0.11 accepted",
-    "next_action": "Owner may inspect public https://account.heigit.org/info/plans and https://account.heigit.org/info/tos in existing browser without signup or API calls. Share public plan/quota/no-billing and result use/retention/attribution terms or report unavailable; redact account identifiers and keys. Then review bounded HGV directions/matrix parity proposal under D-155, or continue independent P0 preparation if documentary gate held. Native OR-Tools B1/B2 remain held. No key/registration, acquisition, execution, CI or M1 inferred. P0 60%.",
+    "scope": "P0.10 Standard advertised free and public terms evidenced; actual no-billing account admission and HGV proof held; P0.12 native hold",
+    "next_action": "Owner inspect https://account.heigit.org/ registration page without submitting/accepting terms or generating key; confirm no required payment method, billing-enabled account, paid trial or metered overage. Check https://giscience.github.io/openrouteservice/hosted-api-restrictions if readable; redact personal details, never share credentials. Separate explicit owner account/key authority and consent required, later exact bounded runtime authority. P0.10 and P0.12 NOT_RUN; P0.11 PASS; P0 60%, R0.",
     "read": [
+      "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
       "docs/engineering/m0/P0_10_P0_12_CONNECTED_READINESS_REVIEW_2026-12-01.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
@@ -185,7 +186,8 @@
       "D-163 targeted recovery offline run46722385288/job142911010465 attempt1 terminal success independently verified: 289 pins, 7+10+7+8+4 unittest groups, guide, renderer match, 101 proof cases incl 27 recovery loopback cases. Disarmed b9a26de16fd0d91c2b8da0cb5051190c17ebaaf9 exact source tree. No actual package/provider/browser recovery or acceptance; task08 consumed, task09 requires fresh explicit authority.",
       "Owner explicitly authorised task09 under D-163. Task08 HELD receipt ref, exact source parent, sole added path, historical READY manifest and blob independently verified. Task09 receipt ref absent. D-163 source ancestor of main and eight input/runner blobs match; exact CI disarm tree, no workflows on main/source. 289 pins, 36 groups, 101 proof cases verified in run46722385288. Manifest-only activation for 48h; no new CI, actual device/provider execution or P0 credit.",
       "D-163 combined physical review PASS at bounded P0.11 scope. Task08 immutable HELD receipt e4358602a4708f620565696cb34c32925b2ac79b provides qualifying 100 real local samples p95 34.8ms, 50/50 list/filter, WebGL2, 3 genuine live spot checks, five confirmed visits including return Gauteng, blocked stale state; terminal timeout and incomplete recovery retained. Task09 actual receipt 5865ce3b2cfff134bee586eebd63cb20d9553545 independently retrieved, exact source parent/sole receipt path/ref/manifest binding, exit0, REVIEW_REQUIRED, 101 offline checks, zero errors, 76.94s, 100 local samples p95 39.5ms, 22 HTTP200/1426692 charged bytes, two confirmed Gauteng visits, block/stale/local action/reconnect and complete final evidence, exact 150/100 IDs and selected asset0 parity, cleanup true. Both exact archive/advisory, identical five asset hashes, unchanged fixture and core overlay/parity functions, pinned style, tile version 20261122_124456_pt, same provider allowlist and resource bounds; D-163 changes guide/clock/snapshot diagnostics and recovery gate, not core fixture. Owner-local raw hash from published adapter, not independently read from machine. No single-session complete P0.11 claim; no real provider SLA, production load, road routing, OS-wide traffic/privilege attestation, redistribution clearance or M1. No replay or new CI. P0.11 5 points, P0 12/20=60%, P0-C2/5=40%, R0.",
-      "Read-only P0.10/P0.12 connected readiness review: current HeiGIT public entry advertises free Standard key, directions HGV options documented, person-bound server-side key and rolling quotas; plan and account terms return no readable text, strict no-billing/current reuse/entitlement remain open. Retained ORS exact v10.1.1 matrix option propagation concern requires matched restriction-sensitive matrix/directions proof, not HTTP200 or documentation alone. Illustrative S25 three-profile 26x26 dynamic 5x5 partition 108 calls, not approved traffic. Publisher latest OR-Tools v9.15/9.15.6755 confirmed, low-severity CVE context does not clear native dependency hold; managed 5/5 reference preserved. No native/provider execution, signup/key, acquisitions, CI, new fees or P0 credit. Public plan/terms owner inspection only, no private data or credentials. P0 60%."
+      "Read-only P0.10/P0.12 connected readiness review: current HeiGIT public entry advertises free Standard key, directions HGV options documented, person-bound server-side key and rolling quotas; plan and account terms return no readable text, strict no-billing/current reuse/entitlement remain open. Retained ORS exact v10.1.1 matrix option propagation concern requires matched restriction-sensitive matrix/directions proof, not HTTP200 or documentation alone. Illustrative S25 three-profile 26x26 dynamic 5x5 partition 108 calls, not approved traffic. Publisher latest OR-Tools v9.15/9.15.6755 confirmed, low-severity CVE context does not clear native dependency hold; managed 5/5 reference preserved. No native/provider execution, signup/key, acquisitions, CI, new fees or P0 credit. Public plan/terms owner inspection only, no private data or credentials. P0 60%.",
+      "Owner-provided current HeiGIT public plans and terms reviewed: Standard 0 EUR, Directions 2000/day 40/min, Matrix 500/day 40/min, other limits recorded; one account, quota errors/blocks, no personal-data transmission except account management, CC BY-SA 4.0 result licence and required attribution. Owner text not independent account entitlement or no-card/billing proof. Cache duration not specified; endpoint restrictions unreadable, matrix HGV propagation unverified. No signup, consent, key, API request, acquisition, CI or P0 credit. Next inspect registration without submission and confirm no billing; separate explicit account/key approval and owner consent before account creation, exact scoped runtime approval later. Native hold retained, P0 60%, R0."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-09",

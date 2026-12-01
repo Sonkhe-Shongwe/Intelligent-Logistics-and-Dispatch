@@ -43,3 +43,7 @@ Retain [previous native alternatives review](P0_12_NATIVE_ALTERNATIVES_AND_MANAG
 ## 5. Continuation
 
 P0.10 NOT_RUN; P0.12 NOT_RUN; P0.11 PASS retained; P0.14 joint physical workload not run. Current action is public plan/terms evidence or an explicit inability to obtain it. No key generation or paid service. After this, decide whether a bounded route proof can be prepared, or continue independent P0 work while these gates remain held. No new source execution, no change to original business requirements, no production or M1. Historical research 19/19 and work packages 4/9 retained.
+
+## Owner-supplied page text follow-up
+
+[Plan and terms review](P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) supplements the earlier access limitation. Owner-provided current HeiGIT public plans and terms reviewed: Standard 0 EUR, Directions 2000/day 40/min, Matrix 500/day 40/min, other limits recorded; one account, quota errors/blocks, no personal-data transmission except account management, CC BY-SA 4.0 result licence and required attribution. Owner text not independent account entitlement or no-card/billing proof. Cache duration not specified; endpoint restrictions unreadable, matrix HGV propagation unverified. No signup, consent, key, API request, acquisition, CI or P0 credit. Next inspect registration without submission and confirm no billing; separate explicit account/key approval and owner consent before account creation, exact scoped runtime approval later. Native hold retained, P0 60%, R0.
