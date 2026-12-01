@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "id": "D158-S2-WORKSPACE-02",
-  "status": "RECONCILED",
+  "id": "D158-S2-WORKSPACE-03",
+  "status": "READY",
   "authority": "D-158/D-159",
   "adapter": "s2-existing-browser-v2",
-  "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
-  "source_tree": "d9882849413e07ebf753520794c0486455955c20",
-  "runner_blob": "04fbfc342c16efc0d4a6336c9bca67bf0d14a4d9",
-  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-02",
-  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-02.json",
+  "source_sha": "3345e3b11330f7240bf2a0e37cdb149a4aa4b2fd",
+  "source_tree": "aa1d6b3b2fd2ccafe8fc7de40b0bd7e3ee18dd35",
+  "runner_blob": "36f88361b64418e034859fc4f5694a01275bc8df",
+  "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-03",
+  "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-03.json",
   "publish": true,
   "network_scope": "github+npm+openfreemap-bounded",
-  "s2_suspended": true,
+  "s2_suspended": false,
   "pins": {
     "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
-    "proofs/m0/map-s2/pins.json": "832fa9acc469485bcd6a58b183f582feaf6e878d",
+    "proofs/m0/map-s2/pins.json": "a2881ca590f21136e346279c1def024e25cd9b58",
     "proofs/m0/map-s2/proof.css": "501a209a54028e8406f9c81bbc74f35ef9a90ac8",
     "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
-    "proofs/m0/map-s2/run_s2.py": "c1752a25c12682440d27c4da677750c9a23aff9d",
+    "proofs/m0/map-s2/run_s2.py": "00de26ff84505544590bc958c401d9bc55676cf6",
     "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
-    "scripts/workspace_s2.py": "61f4cffc7ee2e4430d47dcf24b2d2848933c88b2"
+    "scripts/workspace_s2.py": "16743827233eb74b9755852ac6f0734ff26a3baf"
   }
 }

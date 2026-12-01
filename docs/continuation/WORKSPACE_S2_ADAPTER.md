@@ -87,3 +87,16 @@ Read [terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org
 Root cause confirmed by exact SHA256 reconstruction, not a guessed endpoint: [publisher Liberty source](https://github.com/hyperknot/openfreemap-styles/blob/006ea5796803ba2df4330888836cb0a8f17473b4/styles/liberty/style.json) blob ca0730f12f398e1a743ddfbbde7336659112e939, 111 layers; canonical digest 93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b independently reproduced. [Publisher backup-mode rule](https://github.com/hyperknot/openfreemap/blob/c093144b4ee4fd741f469811b93f4eb227465665/linux_host/linux_host_lib/nginx_config_gen.py#L322-L332) replaces /planet with /backup_planet in the hosted style. Exact minified hostname-substituted source is 43310 bytes; replacing the single URL and appending LF yields 43318 bytes and the actual wire digest exactly. Primary endpoint remains the already approved relay path. No new provider GET made by assistant.
 
 Candidate source correction under D-143: normalise only the exact same-host sources.openmaptiles.url /backup_planet to /planet before computing the unchanged original canonical hash and before same-origin rewrite. Do not allow backup alias requests, queries, other hosts, altered layers or other resource changes. Per-style request receipt records only fixed variant and canonical digest. Added two positive/six negative synthetic style checks, one receipt projection regression group. Existing 35 checks, all caps, package/advisory, CSP, rights and actual map acceptance unchanged. New task D158-S2-WORKSPACE-03 and unique raw receipt identity, runner verifies task02 consumed and exact remote prior ref. Current manifest is RECONCILED/suspended; no owner run or CI activated by this checkpoint. Source prepared, full offline gate pending; expected 43 proof cases and 15 workspace groups, not yet observed. No new installs, browser privilege mechanism, provider traffic or phase authority. R0; P0.11 PARTIAL, P0 11/20 (55%).
+
+### Task03 verified offline gate and current handoff
+
+[Offline receipt](D158_S2_STYLE_CORRECTION_OFFLINE_RECEIPT.json), [run 46665686529](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46665686529), job142706857188 attempt1 SUCCESS. Exact source 3345e3b11330f7240bf2a0e37cdb149a4aa4b2fd, tree aa1d6b3b2fd2ccafe8fc7de40b0bd7e3ee18dd35, 269 pins, AST/JS PASS, 7+8 workspace groups and 43 proof cases PASS. Disarmed 5e06f3473430c714c28129e34413c69b1c68988a; source tree restored. Task02 held receipt preserved; new task03 receipt ref absent at preparation. Current [manifest](../../workspace/ACTIVE_TASK.json) READY. Original canonical style pin and primary path retained; no actual map or new acceptance yet. R0. No new privilege experiments.
+
+In existing repository, Administrator PowerShell:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+if ($LASTEXITCODE -eq 0) { py -3 -B scripts/workspace.py run }
+```
+
+Expect S2_OFFLINE_PASS 43. Review current provider terms/privacy, type START, open printed local URL in everyday browser, click Start online. Follow unchanged manual S2 views/interactions/blocked/reconnect procedure above. On any error use Finish and save evidence, do not falsely confirm geography or repeat. WORKSPACE_RECEIPT_PUBLISHED indicates publication only; independent receipt review required.
