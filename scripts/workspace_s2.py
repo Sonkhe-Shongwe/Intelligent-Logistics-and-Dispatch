@@ -4,7 +4,7 @@ import workspace as w
 
 HEX64=re.compile(r"[0-9a-f]{64}\Z")
 HOST="https://tiles.openfreemap.org"
-RAW_NAME="S2_D158_BROWSER_02_RECEIPT.json"
+RAW_NAME="S2_D158_BROWSER_03_RECEIPT.json"
 VIEWS={"gauteng","national","cape","durban"}
 KINDS={"list","keyboard","pointer","filter"}
 ERRORS={"ADVISORY_HOLD","ARCHIVE_IDENTITY","ARCHIVE_SHAPE","ARCHIVE_INVENTORY","ASSET_IDENTITY","NATIVE_PAYLOAD","SHA512_MISMATCH","EXPANDED_CAP","Hold","HTTPError","URLError","TimeoutError","OSError","RuntimeError","ValueError","TypeError","KeyError","JSONDecodeError","REDIRECT_DENIED","DECLARED_CAP","WIRE_CAP","REQUEST_DEADLINE","CONTENT_LENGTH","HTTP_STATUS_OR_URL","ENCODING_HOLD","GZIP_CAP_OR_SHAPE","MIME_HOLD","STYLE_PIN_MISMATCH","TILEJSON_SHAPE","TILE_TEMPLATE","TILEJSON_COORDS","TILEJSON_BOUNDS","TILEJSON_ZOOM","TILEJSON_LAYERS","TILEJSON_ATTRIBUTION","LAYER_ID","PNG_SHAPE","PNG_DIMENSIONS","SPRITE_JSON","SPRITE_ENTRY","PBF_SHAPE","UNKNOWN_RESOURCE_PATH","PROVIDER_CAP","AGGREGATE_CAP","SESSION_DEADLINE","PROVIDER_UNAVAILABLE","REQUEST_ORIGIN_HOLD","OWNER_STOP","OWNER_INTERRUPTED","OWNER_WINDOW_REMAINS","TEMP_CLEANUP","BROWSER_EVIDENCE_INCOMPLETE","WINDOWS_PYTHON_REQUIRED","EXISTING_CHROME_REQUIRED","TEMP_DISK_MINIMUM","LOCAL_DENY_PROXY_TEST","LOCAL_DENY_PROXY_LEDGER","DUPLICATE_JSON","NONFINITE","STYLE_GATE","TILEJSON_GATE","map_error","page_error","promise_error","parity","idle_assertion","style_overlay","block","reconnect","NODE_SYNTAX","OFFLINE_TESTS","NODE_MISSING","CHILD_TIMEOUT","RAW_RECEIPT_MISSING","RAW_RECEIPT_INVALID","PRIOR_FOLDER_PRESENT","ADAPTER_EXCEPTION","UNRECOGNISED_ERROR","PROXY_CLEANUP","EVIDENCE_CAP","STANDARD_TOKEN_UNAVAILABLE","TOKEN_OPEN","TOKEN_INFO_SIZE","TOKEN_INFO","TOKEN_SID","TOKEN_INTEGRITY","STANDARD_ENVIRONMENT","STANDARD_CHILD_CREATE","STANDARD_CHILD_TOKEN","STANDARD_CHILD_RESUME","STANDARD_CHILD_TIMEOUT","STANDARD_CHILD_WAIT","STANDARD_CHILD_EXIT","S2_ENTRYPOINT","TOKEN_X64_ABI","STANDARD_JOB_CREATE","STANDARD_JOB_LIMIT","STANDARD_JOB_ASSIGN","STANDARD_JOB_MEMBERSHIP","STANDARD_JOB_ACCOUNTING","STANDARD_JOB_DESCENDANTS_REMAIN","NONADMIN_REQUIRED","STYLE_NUMERIC_BOUND","STYLE_NUMERIC_TAG_COLLISION","CONTENT_NEGATIVE_TEST","S2_TASK_CHANGED","SESSION_TIMEOUT","OWNER_BROWSER_REQUIRED","LOCAL_SERVER_TEST"}
@@ -53,6 +53,10 @@ def req(x,provider):
     if "mime" in x:
         out["mime"]=x["mime"] if isinstance(x["mime"],str) and x["mime"] in {"application/json","application/vnd.mapbox-vector-tile","application/x-protobuf","application/octet-stream","image/png"} else "OTHER"
     if "encoding" in x:out["encoding"]=x["encoding"] if x["encoding"] in ("identity","gzip") else "OTHER"
+    if "style_variant" in x or "style_canonical_sha256" in x:
+        need(provider and kind=="style" and x.get("style_canonical_sha256")=="93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b","S2_STYLE_RECEIPT")
+        out["style_variant"]=enum(x.get("style_variant"),{"primary","backup_alias_normalised"})
+        out["style_canonical_sha256"]=dig(x["style_canonical_sha256"])
     return out
 def ids(x,cap):
     need(isinstance(x,list) and len(x)<=cap,"S2_IDS")
@@ -90,7 +94,7 @@ def browser(x):
     o["actions"]=[{"kind":enum(v["kind"],KINDS),"view":enum(v["view"],VIEWS),"online":boolean(v["online"]),"parity":None if v["parity"] is None else boolean(v["parity"])} for v in aa]
     o["final"]=state(x["final"]);return o
 def sanitise(raw):
-    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-BROWSER-02-20261201","S2_RAW_ID")
+    need(isinstance(raw,dict) and raw.get("operation_id")=="LAP-P011-S2-D158-BROWSER-03-20261201","S2_RAW_ID")
     o={"status":enum(raw["status"],{"HELD","REVIEW_REQUIRED"}),"errors":error_list(raw["errors"]),"cleanup":boolean(raw["cleanup"]),"browser_mode":enum(raw["browser_mode"],{"owner_existing_browser"}),"owner_browser_confirmed":boolean(raw["owner_browser_confirmed"]),"fixture_csp":boolean(raw["fixture_csp"])}
     for k,cap in (("provider",128),("acquisition",2)):
         v=raw[k];need(isinstance(v,list) and len(v)<=cap,"S2_REQUEST_CAP");o[k]=[req(r,k=="provider") for r in v]
@@ -115,7 +119,7 @@ def sanitise(raw):
 def validate_projected(o):
     # Reconstruct the exact allowed projection, including public request fields, from its own schema.
     need(isinstance(o,dict),"S2_PROJECTED")
-    raw={**o,"operation_id":"LAP-P011-S2-D158-BROWSER-02-20261201"}
+    raw={**o,"operation_id":"LAP-P011-S2-D158-BROWSER-03-20261201"}
     b=o.get("browser")
     if b is not None:
         need(b.get("renderer_class") in ("software","unavailable","other"),"S2_RENDERER_CLASS")

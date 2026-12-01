@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-MIGRATION-20261201-WORKSPACE-V2-S2-READY",
-    "parent_sha": "a1298907fd8c9907510e19865597af89f831d3a4",
+    "id": "LAP-D158-S2-STYLE-CORRECTION-SOURCE-20261201",
+    "parent_sha": "a051c09f543b86864df275c32884c6498cf3aec8",
     "date": "2026-12-01",
-    "scope": "Migration handoff preserving verified workspace, simplified S2 READY, consumed failures and pending owner evidence",
+    "scope": "Reconcile actual held task02; prepare exact publisher backup-alias normalisation to primary endpoint, new task03 identity; offline gate pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-158 S2 owner-local proof via D-159 verified workspace; offline adapter gate pending, no live provider traffic yet.",
-    "next_action": "Migration recovery: resolve live main and check receipt ref refs/heads/receipts/workspace/d158-s2-workspace-02 before any local command or new CI. Task D158-S2-WORKSPACE-02 READY/owner-local REQUESTED; receipt ref returned 404 at migration, actual local outcome unknown. If present, verify exact receipt/source/manifest at its recorded READY head; reconcile. If absent, establish whether owner executed and recover existing local journal before repeat. If not run, follow existing Administrator PowerShell handoff and manual URL in everyday browser. No old task01/native token replay. P0 55%, R0.",
+    "scope": "D-158 S2 actual task02 held and consumed; D-143 bounded material style correction, source preparation only; original D-158 scope retained",
+    "next_action": "Verify new task03 candidate source offline, then bind a fresh READY manifest only after PASS. Task02 receipt c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e reconciled; never repeat. Exact provider style raw digest reproduced using official backup_mode rewrite plus newline; canonical pin retained, normalize only openmaptiles.url from same-host /backup_planet to approved /planet, no new provider endpoint. No live provider execution or owner command until offline verification and fresh manifest. P0 55%, R0.",
     "read": [
       "docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md",
       "docs/continuation/D158_S2_EXISTING_BROWSER_OFFLINE_RECEIPT.json",
@@ -292,11 +292,13 @@
       "Owner proportionate security direction implemented with existing-browser S2, fixed new task D158-S2-WORKSPACE-02 and raw operation LAP-P011-S2-D158-BROWSER-02-20261201; prior task consumed, provider not started. Retain exact package/rights, approved relay limits and same-origin CSP, fictional data and receipt schema. No browser process spawn/token API/proxy/profile manipulation; existing owner-operated ordinary browser attested, not OS token proof; no global browser network ledger claim. Local fixture server is reviewed data-only foreground Python in existing Administrator PowerShell, no third-party Python execution, browser executes pinned module in its normal sandbox. 267 pins, 14 unittest groups plus35 proof selftests prepared; no actual provider run/credit. Source bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5; activation 1f8326e162274b79c38a4b7b6d54d35e1bda7f7f.",
       "Existing-browser offline activation 1f8326e162274b79c38a4b7b6d54d35e1bda7f7f issued; matching run46661167020/job142690787264 first attempt, standard runner passed; test result pending. No provider traffic.",
       "Existing-browser offline run46661167020/job142690787264 first attempt success:267 pins, Python/JS syntax, 7+7 workspace groups (7.688s,0.100s), 35 proof selftests (28 policy+7 actual loopback HTTP cases). Disarmed 56d5f2c2234e93d3b4efe23406c48f3a42f5dfbb. No browser startup/provider/advisory/archive requests in CI. New manifest READY, task02 owner-local REQUESTED. No custom token launch or global browser proxy; owner ordinary browser confirmed by consent, fixture CSP/relay limits retained. P0 55%, no new credit.",
-      "Migration snapshot at pre-migration HEAD a1298907fd8c9907510e19865597af89f831d3a4: existing-browser offline run46661167020 success/disarmed; workspace foundation verified; task02 READY/REQUESTED; receipt ref 404 on inspection, owner outcome unknown. No new runtime/credit or owner execution inferred. Preserve existing manifest exactly. See docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md."
+      "Migration snapshot at pre-migration HEAD a1298907fd8c9907510e19865597af89f831d3a4: existing-browser offline run46661167020 success/disarmed; workspace foundation verified; task02 READY/REQUESTED; receipt ref 404 on inspection, owner outcome unknown. No new runtime/credit or owner execution inferred. Preserve existing manifest exactly. See docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md.",
+      "Actual task02 owner receipt independently retrieved and verified: exact source parent, single added receipt path, manifest identity, raw SHA256 matches terminal, 35 offline tests, fresh 27-identity advisory empty, exact archive/assets, browser WebGL2 true, one live style HTTP200 43318 bytes, SHA256 6df572dc30853e7280367b17c6586113d34e66986ae477c124a115841742493e; STYLE_PIN_MISMATCH before tiles, zero interactions, cleanup true. Task consumed; no P0 credit.",
+      "Read-only root cause: exact upstream Liberty source ca0730f12f398e1a743ddfbbde7336659112e939 (111 layers) canonical hash independently reproduced with SHA256 abc selftest. Minified hostname-substituted style 43310 bytes; official backup_mode /planet to /backup_planet plus LF reconstructs 43318 bytes and matches actual wire SHA256 exactly. Prepare only exact source URL normalisation back to /planet before original canonical hash gate and same-origin rewrite, no backup path requests; new unique task03 and receipt identity, per-style receipt variant and digest, offline positive/negative regression. No actual tests on changed source yet."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-02",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
       "source_tree": "d9882849413e07ebf753520794c0486455955c20",
       "script": "scripts/workspace.py",
@@ -304,7 +306,9 @@
       "manifest": "workspace/ACTIVE_TASK.json",
       "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-02.json",
       "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-02",
-      "recovery": "Existing task 01 consumed and no provider execution; task 02 is new. Verify receipt before any retry."
+      "recovery": "Existing task 01 consumed and no provider execution; task 02 is new. Verify receipt before any retry.",
+      "receipt_commit": "c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e",
+      "review": "HELD"
     }
   },
   "operation": {
@@ -352,9 +356,9 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "D158-S2-WORKSPACE-02",
-    "s2_suspended": false,
+    "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
     "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
     "source_tree": "d9882849413e07ebf753520794c0486455955c20",
@@ -401,7 +405,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "EXISTING_BROWSER_OFFLINE_VERIFIED_OWNER_REQUESTED",
+    "s2_adapter_status": "STYLE_CORRECTION_SOURCE_PREPARED_OFFLINE_PENDING",
     "s2_adapter_pins": {
       "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
       "proofs/m0/map-s2/pins.json": "832fa9acc469485bcd6a58b183f582feaf6e878d",
@@ -479,6 +483,63 @@
         "review": "HELD"
       }
     },
-    "existing_browser_offline_receipt": "docs/continuation/D158_S2_EXISTING_BROWSER_OFFLINE_RECEIPT.json"
+    "existing_browser_offline_receipt": "docs/continuation/D158_S2_EXISTING_BROWSER_OFFLINE_RECEIPT.json",
+    "s2_task02_receipt": {
+      "commit": "c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e",
+      "blob": "63ec0e032bfceeadfe557d6189a2afa6321ea663",
+      "branch": "refs/heads/receipts/workspace/d158-s2-workspace-02",
+      "path": "workspace/receipts/D158-S2-WORKSPACE-02.json",
+      "manifest_head": "a051c09f543b86864df275c32884c6498cf3aec8",
+      "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
+      "source_tree": "d9882849413e07ebf753520794c0486455955c20",
+      "disposition": "HELD",
+      "code": "STYLE_PIN_MISMATCH",
+      "provider_execution": "STYLE_ONLY_HELD",
+      "local_task_consumed": true,
+      "raw_sha256": "ac6791382942c6326f07e54526e8d50e14a47249a458fa6c841dc8ecc0933e42",
+      "provider_requests": 1,
+      "provider_bytes": 43318,
+      "provider_raw_sha256": "6df572dc30853e7280367b17c6586113d34e66986ae477c124a115841742493e"
+    },
+    "retired_s2_task02": {
+      "manifest": {
+        "schema": 1,
+        "id": "D158-S2-WORKSPACE-02",
+        "status": "READY",
+        "authority": "D-158/D-159",
+        "adapter": "s2-existing-browser-v2",
+        "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
+        "source_tree": "d9882849413e07ebf753520794c0486455955c20",
+        "runner_blob": "04fbfc342c16efc0d4a6336c9bca67bf0d14a4d9",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-02",
+        "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-02.json",
+        "publish": true,
+        "network_scope": "github+npm+openfreemap-bounded",
+        "s2_suspended": false,
+        "pins": {
+          "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
+          "proofs/m0/map-s2/pins.json": "832fa9acc469485bcd6a58b183f582feaf6e878d",
+          "proofs/m0/map-s2/proof.css": "501a209a54028e8406f9c81bbc74f35ef9a90ac8",
+          "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
+          "proofs/m0/map-s2/run_s2.py": "c1752a25c12682440d27c4da677750c9a23aff9d",
+          "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
+          "scripts/workspace_s2.py": "61f4cffc7ee2e4430d47dcf24b2d2848933c88b2"
+        }
+      },
+      "owner_local": {
+        "id": "D158-S2-WORKSPACE-02",
+        "status": "RECEIVED",
+        "source_sha": "bb874b9ed92f31d9bdb18db7e9c2dcc984792dd5",
+        "source_tree": "d9882849413e07ebf753520794c0486455955c20",
+        "script": "scripts/workspace.py",
+        "script_blob": "04fbfc342c16efc0d4a6336c9bca67bf0d14a4d9",
+        "manifest": "workspace/ACTIVE_TASK.json",
+        "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-02.json",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-02",
+        "recovery": "Existing task 01 consumed and no provider execution; task 02 is new. Verify receipt before any retry.",
+        "receipt_commit": "c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e",
+        "review": "HELD"
+      }
+    }
   }
 }

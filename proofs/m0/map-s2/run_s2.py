@@ -89,16 +89,32 @@ def classify(path,version):
     m=re.fullmatch(r'/fonts/Noto%20Sans%20(?:Regular|Bold|Italic)/(\d{1,5})-(\d{1,5})\.pbf',path)
     if m and int(m[1])%256==0 and int(m[2])==int(m[1])+255 and int(m[2])<=65535:return 'glyph'
     return None
-def style(data,origin):
+def normalise_style_source(d):
+    # Publisher backup_mode changes only this exact URL. Keep all relay
+    # requests on the already authorised primary /planet path.
+    sources=d.get('sources') if isinstance(d,dict) else None
+    source=sources.get('openmaptiles') if isinstance(sources,dict) else None
+    if isinstance(source,dict) and source.get('url')==HOST+'/backup_planet':
+        source['url']=HOST+'/planet'
+        return 'backup_alias_normalised'
+    return 'primary'
+def style(data,origin,rec=None):
     d=strict(data,True)
-    need(sha(canonical(norm(d)))==P['style_canonical_sha256'],'STYLE_PIN_MISMATCH')
-    # Exact reviewed publisher style, only rewrite known resource endpoints.
+    variant=normalise_style_source(d)
+    digest=sha(canonical(norm(d)))
+    need(digest==P['style_canonical_sha256'],'STYLE_PIN_MISMATCH')
+    # Exact reviewed publisher style after the single scoped normalisation.
     d=strict(data)
+    need(normalise_style_source(d)==variant,'STYLE_PIN_MISMATCH')
     for v in d['sources'].values():
         if 'url' in v:v['url']=v['url'].replace(HOST,origin+'/ofm')
         if 'tiles' in v:v['tiles']=[x.replace(HOST,origin+'/ofm') for x in v['tiles']]
     d['sprite']=d['sprite'].replace(HOST,origin+'/ofm');d['glyphs']=d['glyphs'].replace(HOST,origin+'/ofm')
-    return canonical(d)
+    body=canonical(d)
+    if rec is not None:
+        rec['style_variant']=variant
+        rec['style_canonical_sha256']=digest
+    return body
 def tilejson(data,origin):
     d=strict(data)
     need(isinstance(d,dict) and d.get('tilejson')=='3.0.0' and isinstance(d.get('tiles'),list) and len(d['tiles'])==1,'TILEJSON_SHAPE')
@@ -179,6 +195,30 @@ def validate(data,kind):
         need((kind=='vector' or fields) and all(f==want and t==2 and b for f,t,b in fields),'PBF_SHAPE')
         for _,_,b in fields:need(any(True for _ in wire_fields(b)),'PBF_SHAPE')
     return data
+def style_tests(origin):
+    from unittest.mock import patch
+    fixture={'version':8,'sources':{'openmaptiles':{'type':'vector','url':HOST+'/planet'}},'sprite':HOST+'/sprites/ofm_f384/ofm','glyphs':HOST+'/fonts/{fontstack}/{range}.pbf','layers':[]}
+    original=canonical(fixture);pin=sha(canonical(norm(strict(original,True))))
+    alias=original.replace((HOST+'/planet').encode(),(HOST+'/backup_planet').encode())
+    with patch.dict(P,{'style_canonical_sha256':pin}):
+        for data,variant in ((original,'primary'),(alias,'backup_alias_normalised')):
+            rec={};body=strict(style(data,origin,rec))
+            need(body['sources']['openmaptiles']['url']==origin+'/ofm/planet' and rec=={'style_variant':variant,'style_canonical_sha256':pin},'STYLE_REWRITE_TEST')
+        negatives=[
+            alias.replace(b'backup_planet',b'backup_planet?x=1'),
+            alias.replace(HOST.encode(),b'https://example.invalid'),
+            alias.replace(b'"version":8',b'"version":9'),
+            alias.replace(b'"layers":[]',b'"layers":[{"id":"changed"}]'),
+            alias.replace(b'/sprites/ofm_f384/ofm',b'/backup_planet'),
+            alias.replace(b'"version":8',b'"version":8,"version":8')]
+        for data in negatives:
+            rec={}
+            try:style(data,origin,rec)
+            except RuntimeError:
+                need(not rec,'STYLE_NEGATIVE_TEST')
+                continue
+            raise RuntimeError('STYLE_NEGATIVE_TEST')
+    return 8
 def tests():
     cases=[('/styles/liberty',None,'style'),('/planet',None,'tilejson'),('/planet/20261130_000000_pt/8/146/155.pbf','20261130_000000_pt','vector'),('/planet/20261130_000000_pt/8/146/155.pbf',None,None),('/planet/20261130_000000_pt/8/256/155.pbf','20261130_000000_pt',None),('/backup_planet',None,None),('/planet?x=1',None,None),('/natural_earth/ne2sr/6/1/2.png',None,'raster'),('/natural_earth/ne2sr/7/1/2.png',None,None),('/sprites/ofm_f384/ofm@2x.png',None,'spritepng'),('/fonts/Noto%20Sans%20Bold/0-255.pbf',None,'glyph'),('/fonts/Noto%20Sans%20Bold/1-256.pbf',None,None),('/fonts/Unknown/0-255.pbf',None,None),('/sprites/ofm_f384/ofm.js',None,None),('/planet/../etc',None,None)]
     for p,v,e in cases:need(classify(p,v)==e,'CLASSIFIER_TEST')
@@ -201,7 +241,7 @@ def tests():
     need(validate(b'','vector')==b'','EMPTY_VECTOR')
     need(validate(b'\x1a\x03\x0a\x01a','vector')==b'\x1a\x03\x0a\x01a','WIRE_VECTOR')
     R.pop('tilejson_attribution_verified',None)
-    return len(cases)+13
+    return len(cases)+13+style_tests(origin)
 class Session:
     def __init__(self):self.start=None;self.version=None;self.mode='online';self.held=False;self.done=False;self.total=0;self.cache={};self.reconnected=False;self.lock=threading.RLock();self.origin=None;self.style_verified=False;self.tilejson_verified=False
     def gate(self):need(self.start is not None and time.monotonic()-self.start<600 and not self.done,'SESSION_DEADLINE')
@@ -222,7 +262,7 @@ class Session:
         need(self.total<=32*M,'AGGREGATE_CAP')
         allowed={'style':('application/json',),'tilejson':('application/json',),'vector':('application/vnd.mapbox-vector-tile','application/x-protobuf','application/octet-stream'),'glyph':('application/x-protobuf','application/octet-stream','application/vnd.mapbox-vector-tile'),'raster':('image/png',),'spritepng':('image/png',),'spritejson':('application/json',)}
         need(rec['mime'] in allowed[kind],'MIME_HOLD')
-        if kind=='style':data=style(data,self.origin);self.style_verified=True
+        if kind=='style':data=style(data,self.origin,rec);self.style_verified=True
         elif kind=='tilejson':data,self.version=tilejson(data,self.origin);R['tile_version']=self.version;self.tilejson_verified=True
         else:data=validate(data,kind)
         mime={'style':'application/json','tilejson':'application/json','spritejson':'application/json','spritepng':'image/png','raster':'image/png','glyph':'application/x-protobuf','vector':'application/vnd.mapbox-vector-tile'}[kind]
@@ -309,7 +349,7 @@ def server_tests():
 
 def run():
     need(sys.platform=='win32' and sys.version_info>=(3,12),'WINDOWS_PYTHON_REQUIRED')
-    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_02_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
+    need(not (pathlib.Path.cwd()/'S2_D158_BROWSER_03_RECEIPT.json').exists(),'EXISTING_RECEIPT_STOP')
     R['python']=platform.python_version();R['os']=platform.system();R['machine']=platform.machine()
     print('Use your existing everyday Chrome or Edge browser, not a browser started as Administrator.',flush=True)
     need(input('Read provider terms/privacy and confirm ordinary browser use? Type START: ').strip()=='START','OWNER_STOP')
@@ -351,7 +391,7 @@ def main():
         run()
     except KeyboardInterrupt:R['errors'].append('OWNER_INTERRUPTED');R['status']='HELD'
     except Exception as e:R['errors'].append(str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'[A-Z0-9_]+',str(e)) else type(e).__name__);R['status']='HELD'
-    out=pathlib.Path.cwd()/'S2_D158_BROWSER_02_RECEIPT.json'
+    out=pathlib.Path.cwd()/'S2_D158_BROWSER_03_RECEIPT.json'
     # Do not overwrite an earlier receipt.
     if out.exists():print('S2_EXISTING_RECEIPT_STOP');return 1
     with out.open('x',encoding='utf-8') as f:json.dump(R,f,indent=2,ensure_ascii=True,allow_nan=False)

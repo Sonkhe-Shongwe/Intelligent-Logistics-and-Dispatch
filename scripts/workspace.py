@@ -21,7 +21,7 @@ RECEIPT = "workspace/receipts/" + TASK + ".json"
 REF = "refs/heads/receipts/workspace/" + TASK.lower()
 HEX = re.compile(r"[0-9a-f]{40}\Z")
 LIMIT = 262144
-S2_TASK = "D158-S2-WORKSPACE-02"
+S2_TASK = "D158-S2-WORKSPACE-03"
 S2_REF = "refs/heads/receipts/workspace/" + S2_TASK.lower()
 S2_RECEIPT = "workspace/receipts/" + S2_TASK + ".json"
 S2_FILES = ("index.html","pins.json","proof.css","proof.mjs","run_s2.py","tar_guard.py")
@@ -195,6 +195,9 @@ def load_task(repo):
         need(state["workspace"].get("suspended_task",{}).get("outcome")=="OWNER_CONFIRMED_NOT_RUN","PRIOR_S2_OUTCOME_HOLD")
         prior=state["workspace"].get("s2_owner_receipt",{})
         need(prior.get("provider_execution")=="NOT_STARTED" and prior.get("local_task_consumed") is True,"PRIOR_WORKSPACE_S2_HOLD")
+        prior2=state["workspace"].get("s2_task02_receipt",{})
+        need(prior2.get("commit")=="c8f9d989eb6696e8ce7a8f811b30adbbeea10a4e" and prior2.get("code")=="STYLE_PIN_MISMATCH" and prior2.get("local_task_consumed") is True and prior2.get("provider_execution")=="STYLE_ONLY_HELD","PRIOR_WORKSPACE_S2_02_HOLD")
+        need(repo.remote_ref("refs/heads/receipts/workspace/d158-s2-workspace-02")==prior2["commit"],"PRIOR_WORKSPACE_S2_02_REF")
         for p,h in task["pins"].items():
             exact=repo.file(task["source_sha"],p)
             need(blob(exact)==h and repo.file(remote,p)==exact,"S2_INPUT_IDENTITY")

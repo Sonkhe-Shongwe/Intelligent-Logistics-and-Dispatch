@@ -7,7 +7,7 @@ import workspace_s2 as s
 def task():
     return {"schema":1,"id":w.S2_TASK,"status":"READY","authority":"D-158/D-159","adapter":"s2-existing-browser-v2","source_sha":"a"*40,"source_tree":"b"*40,"runner_blob":"c"*40,"receipt_ref":w.S2_REF,"receipt_path":w.S2_RECEIPT,"publish":True,"network_scope":"github+npm+openfreemap-bounded","s2_suspended":False,"pins":{p:"d"*40 for p in (w.S2_ADAPTER,)+tuple(w.S2_PREFIX+n for n in w.S2_FILES)}}
 def raw():
-    return {"operation_id":"LAP-P011-S2-D158-BROWSER-02-20261201","status":"HELD","errors":["OWNER_STOP","C:/Users/private"],"cleanup":True,"browser_mode":"owner_existing_browser","owner_browser_confirmed":False,"fixture_csp":False,"provider":[],"acquisition":[],"provider_forwarded_bytes":0,"browser":None,"proxy":None,"private_path":"C:/Users/private"}
+    return {"operation_id":"LAP-P011-S2-D158-BROWSER-03-20261201","status":"HELD","errors":["OWNER_STOP","C:/Users/private"],"cleanup":True,"browser_mode":"owner_existing_browser","owner_browser_confirmed":False,"fixture_csp":False,"provider":[],"acquisition":[],"provider_forwarded_bytes":0,"browser":None,"proxy":None,"private_path":"C:/Users/private"}
 def browser():
     return {"cap":{"webgl2":True,"renderer":"NVIDIA private driver string"},"browser":"Mozilla Chrome/158.0.1234.1 private","viewport":{"width":1366,"height":768,"pixelRatio":1},"visits":[{"view":"gauteng","tag":"initial","ms":500,"parity":True,"ownerConfirmed":True,"attributionVisible":True}],"actions":[{"kind":"filter","view":"gauteng","online":True,"parity":True}],"times":[25]*100,"measured":100,"p95_ms":25,"keyboard":True,"pointer":True,"blockedParity":True,"reconnectParity":True,"blockedInteraction":True,"staleShown":True,"attributionVisible":True,"reconnected":True,"focused":True,"visible":"visible","errors":[],"final":{"view":"gauteng","online":True,"blocked":False,"ready":True,"selected":0,"filter":False,"listed":list(range(150)),"expected":list(range(150)),"rendered":list(range(150)),"routes":list(range(100)),"selection":[0],"pressed":[0]},"credit":"private text"}
 class FakeRepo:
@@ -31,6 +31,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(o["browser"]["p95_ms"],25)
         with self.assertRaises(w.Hold):s.validate_projected({**o,"owner":"private"})
         with self.assertRaises(w.Hold):s.sanitise({**r,"proxy":{"forwarded":0}})
+    def test_style_projection(self):
+        r=raw()
+        pin="93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b"
+        req={"url":s.HOST+"/styles/liberty","bytes":100,"style_variant":"backup_alias_normalised","style_canonical_sha256":pin}
+        r["provider"]=[req]
+        o=s.sanitise(r);s.validate_projected(o)
+        self.assertEqual(o["provider"][0]["style_variant"],"backup_alias_normalised")
+        for change in ({"url":s.HOST+"/planet"},{"style_variant":"other"},{"style_canonical_sha256":"a"*64}):
+            with self.subTest(change=change),self.assertRaises(w.Hold):
+                s.sanitise({**r,"provider":[{**req,**change}]})
     def test_resource_negative(self):
         for url in ("https://evil.invalid/styles/liberty",s.HOST+".evil/styles/liberty",s.HOST+"/planet?x=1",s.HOST+"/planet/20261130_000000_pt/1/2/0.pbf",s.HOST+"/fonts/Noto%20Sans%20Bold/1-256.pbf"):
             r=raw();r["provider"]=[{"url":url,"bytes":1}]
