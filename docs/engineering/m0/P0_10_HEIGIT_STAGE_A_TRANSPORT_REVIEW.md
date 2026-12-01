@@ -1,0 +1,23 @@
+# P0.10 | D-165 Stage A transport component review
+
+1 December 2026. Parent 95f6d8047f7f9cf2061db2d6138c127f3d106adf. [D-165](../../DECISIONS.md), [policy model](P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md), [initial validator](P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md). Existing offline-only source preparation authority. No actual provider requests, keys, CI, installations or cache. R0.
+
+## Actual regression evidence
+
+[hei_stage_a_transport.py](../../../proofs/m0/hei_stage_a_transport.py), Git blob c7db01616c9002f4fc4a6bc2e90bc5f60858ae87, SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf. Isolated Linux sandbox Python 3.13.5, command python hei_stage_a_transport.py, exit 0, 16 unittest methods PASS in 0.162s. Exact published blob compared with tested bytes. Methods: content_type, deadline, declared_cap, encoding, exact_tls_post, http_failure_no_retry, key_format, key_mock, key_no_tty, key_warning, provenance, request_cap, stream_cap, target, transport_redaction, truncated. Every HTTPSConnection constructor was patched before call; credential prompt tests used synthetic input or mocked warning. No real socket, TLS handshake, actual key input or Windows execution. CLI only executes tests. Earlier 12 validator and 16 event-model results preserved; not rerun or counted as a combined 44-test execution.
+
+## Source scope and limitations
+
+Source includes exact HTTPS host/port/path allowlist, POST JSON, system default certificate verification and hostname checking, no proxy/redirect-following or retry loop, 4096-byte request cap, 1MiB response cap, identity content encoding and JSON/GeoJSON content types, declared and streamed size/truncation checks, stable error codes and connection cleanup. Mocked HTTP 301/401/403/429/500 stops without body read or retry. Foreground non-echo getpass requires stdin/stderr TTY and rejects GetPassWarning and invalid ASCII key syntax; no actual key accessed. Python strings are not securely erased; future process must be short-lived. No keys in arguments, environment persistence, receipt or logs. No CLI path invoking exchange or prompting for credentials.
+
+The socket timeout and cooperative monotonic checks are not a hard request deadline: DNS, TLS, slow headers and buffered reads can outlast it. Require outer killable child process watchdog and parent monotonic pacing/session budget before live approval. Current exchange accepts bounded arbitrary bytes on allowlisted paths; integrate exact frozen request-body hashes and fixed sequence, enforce attempt budget before send, no retry/replay, receipt/activation gate and safe exception handling before any live use. Response headers/body and version/profile metadata mapping mocked only. Current metadata validator rejects absent/mismatched service/profile and invalid graph calendar date; consistency across same profile requires integration with event policy and actual response validator. No receipt publishes raw metadata or response. Keep receipt licence/attribution review. No persistent cost reuse clearance.
+
+## Documentary findings
+
+[Publisher directions requests/return types](https://github.com/GIScience/openrouteservice/blob/main/docs/api-reference/endpoints/directions/requests-and-return-types.md) accessed 1 December confirms GeoJSON features and metadata/query/engine. [Historical matrix example](https://ask.openrouteservice.org/t/matrix-return-format/2199) and [2024 matrix example](https://ask.openrouteservice.org/t/configuration-of-live-matrix-api/6559) illustrate service, query.profile and engine version/graph_date; not current hosted schema or restriction proof. [Status reference](https://giscience.github.io/openrouteservice/v9.10.0/api-reference/endpoints/status/) distinguishes graph version/build date; no extra status call in smoke budget.
+
+[Buccleuch interchange road-node candidate](https://za.geoview.info/buccleuch_interchange%2C5849664855n) indexed 1 December: OSM-derived motorway_junction node 5849664855, latitude -26.04281, longitude 28.10235, N1/N3. Candidate only: precision and directed carriageway connectivity not independently established, no second verified compatible road-centreline point yet. Earlier parks/road-island points retained as mock-only, not replaced in executable plan. Elgin Road restricted approaches and actual current graph representation remain held. No map/routing service requests or downloads. Further fixture review required.
+
+## Next
+
+Integrate fixed plan and all checks with watchdog, frozen fixture and minimal receipt before separately approved Stage B activation. Stage A partial. P0.10 NOT_RUN; P0 12/20 (60%), P0-C 2/5, research19/19, historical packages4/9. Source progress only; zero new acceptance points. P0.12 native hold unchanged; no M1.
