@@ -1,0 +1,39 @@
+{
+  "operation_id": "LAP-WORKSPACE-OFFLINE-V21-TARGETED-RECOVERY-20261201",
+  "run_id": 46722385288,
+  "job_id": 142911010465,
+  "attempt": 1,
+  "source_sha": "a9a9bcaf13bb84dae1be92df91ecb51c29b86acd",
+  "source_tree": "766b8d5b922cfed8fa10fd1e519814cc14e65007",
+  "activation_sha": "19ae85d877c8d7afe6e19caf94aa58ac6ec6810b",
+  "disarm_sha": "b9a26de16fd0d91c2b8da0cb5051190c17ebaaf9",
+  "conclusion": "success",
+  "source_pins": 289,
+  "python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "legacy_s2_groups": 10,
+  "v21_diagnostic_groups": 7,
+  "reusable_s2_groups": 8,
+  "ci_renderer_groups": 4,
+  "guided_state_sequence": "PASS",
+  "actual_activation_renderer_match": "PASS",
+  "s2_proof_selftests": 101,
+  "recovery_loopback_cases": 27,
+  "recovery_projection": "PASS",
+  "scope": "One standard public hosted Windows x64 job, max10min/5min offline tests; fixed suite, disposable Git fixtures and mocks; no live provider, browser or owner-device execution",
+  "limits": {
+    "archive_seconds": 120,
+    "advisory_seconds": 20,
+    "provider_seconds": 20,
+    "browser_seconds": 600,
+    "child_seconds": 900,
+    "save_reserve_seconds": 45,
+    "incomplete_auto_save_seconds": 30
+  },
+  "limitations": [
+    "Synthetic loopback/guide and projection tests, not actual browser timing or live recovery",
+    "No package/provider traffic or physical browser benchmark",
+    "No new P0 acceptance; combined evidence review pending"
+  ]
+}
