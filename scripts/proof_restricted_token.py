@@ -67,7 +67,7 @@ def proof():
     try:
         need(A["sid_from_text"]("S-1-5-32-544",C.byref(admin)),"ADMIN_SID")
         need(A["sid_from_text"]("S-1-16-8192",C.byref(medium)),"MEDIUM_SID")
-        parent=p.token(A,A["current"](),0x0002|0x0008)
+        parent=p.token(A,A["current"](),0x0001|0x0002|0x0008|0x0080)
         orig=p.facts(A,parent);R["parent_elevated"]=orig["elevated"];R["parent_integrity"]=orig["integrity"]
         need(orig["elevated"]==1 and orig["integrity"]>=0x3000,"HOST_NOT_ELEVATED")
         child=restricted(A,parent,admin,medium)
