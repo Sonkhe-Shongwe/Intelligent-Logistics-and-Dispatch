@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D158-S2-TASK04-READY",
-    "parent_sha": "4dac549e9e723d0940babba474ed34915c418c13",
+    "id": "LAP-D158-S2-TASK04-ONLINE-PARTIAL-RECONCILED",
+    "parent_sha": "1e701d31a2c0b089ffe70d69086d2f5242ebaff2",
     "date": "2026-12-01",
-    "scope": "Verified offline task04, disarmed one-use CI, fresh task READY with separate owner commands and retained manual START gate",
+    "scope": "Reconcile successful target map rendering and incomplete interactive acceptance; preserve consumed session and suspend pending fresh bounded session direction",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "D-158 S2 corrected owner-local interactive proof via verified Workspace V2, separate Administrator PowerShell commands, existing consent and scope retained",
-    "next_action": "D158-S2-WORKSPACE-04 READY/REQUESTED. First run py -3 scripts/repo_flow.py sync at its own prompt, confirm successful sync, then run py -3 -B scripts/workspace.py run separately. Owner personally reviews current terms/privacy and enters START only if consenting; no automatic input. Retrieve isolated task04 receipt before any repeat. P0.11 PARTIAL, P0 55%, R0.",
+    "status": "BLOCKED",
+    "scope": "D-158 actual target online rendering proved, interactive acceptance incomplete; task04 consumed",
+    "next_action": "Task04 reconciled, no technical map failure. Complete P0.11 only through a fresh bounded owner-operated session with explicit direction and fresh identity, improved sequential handoff and existing manual consent/caps. Do not replay task04. No repeated provider/privilege diagnosis or new source/CI now. P0 55%, R0.",
     "read": [
       "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json",
       "docs/continuation/D158_S2_STYLE_CORRECTION_OFFLINE_RECEIPT.json",
@@ -302,11 +302,12 @@
       "Owner reports no action at the prompt. Exact source: workspace_s2.py call uses subprocess.run without stdin redirection; run_s2.py input().strip() == START maps all returned nonmatching lines to OWNER_STOP. EOFError would be recorded separately. Controlled assistant Linux Python subprocess simulation observed blank and other input as nonmatching, START as matching, closed stream as EOF; no target Windows reproduction or causal proof. Microsoft PSReadLine documentation and Windows Terminal multiline paste issue establish plausible input handling difference, not a diagnosis of target. Next use a single-line harmless owner console diagnostic (no repository writes, package/provider traffic, consent or S2 task execution), report isatty, stripped character count and elapsed seconds only. No raw text collected. Task03 remains consumed and suspended.",
       "Owner supplied actual Administrator PowerShell screenshot of the single-line parent/child Python input diagnostic: child isatty True, manual CHECK accepted with stripped length 5, elapsed 11.34s. PASS for the tested invocation; no EOF or unexpected immediate blank input observed. Does not reproduce original multiline PowerShell command or actual S2 child startup, and does not establish historical cause. Original task03 remains consumed, no package/provider or browser execution. Recommend separate sync and run commands at independent prompts for any fresh explicitly authorised task; retain manual START consent, no automatic consent or replay.",
       "Owner explicitly requests fresh task04 after single-line console diagnostic PASS. Preserve corrected style and all original network/security/acceptance limits. Unique task/raw receipt identity, exact prior03 consumed receipt guard, clearer consent instruction, separate sync/run commands. No provider execution or credit at source preparation.",
-      "Task04 offline run46670005448/job142722319212 attempt1 SUCCESS: 270 source pins, Python/JS syntax, 7+8 workspace groups, 43 proof selftests (36 policy + 7 loopback HTTP). Disarmed 417e6d5f101898455135249c5219693005ee3068 exact source tree restored. Task04 READY/REQUESTED, task03 consumed. Original consent gate unchanged, separate commands. No owner/provider execution or acceptance points."
+      "Task04 offline run46670005448/job142722319212 attempt1 SUCCESS: 270 source pins, Python/JS syntax, 7+8 workspace groups, 43 proof selftests (36 policy + 7 loopback HTTP). Disarmed 417e6d5f101898455135249c5219693005ee3068 exact source tree restored. Task04 READY/REQUESTED, task03 consumed. Original consent gate unchanged, separate commands. No owner/provider execution or acceptance points.",
+      "Task04 actual physical owner receipt independently retrieved, exact source parent/one-path addition/manifest binding and terminal raw SHA matched. Structural sync 271 files/1537 links/106 requirements; 43 offline checks PASS, explicit START received, fresh 27-identity advisory response empty, exact package/five hashes, ordinary Chrome WebGL2 and visible attribution, approved canonical style hash validated with backup_alias_normalised, actual primary TileJSON and raster/vector/glyph/sprite rendering. 33 HTTP200 provider requests, 3138569 bytes, 98.3s; zero browser errors and session_held false, cleanup true. Initial Gauteng parity true; national, Cape and Durban rendered with timings 4848.1/974.3/940.7ms (initial Gauteng 4911.7ms), only Durban owner-confirmed; screenshots show national/Cape/Durban geography and attribution but are not a substitute for missing recorded confirmations. Browser finished with zero of 100 measured Gauteng interactions, no keyboard/pointer, no return Gauteng, no blocked local interaction or reconnect. BROWSER_EVIDENCE_INCOMPLETE, not a provider/render failure. Task04 consumed. P0.11 remains PARTIAL; P0 11/20, 55%. Do not combine partial observations into a full session PASS or claim road coverage/real outage. No new provider execution authorised by this receipt."
     ],
     "owner_local": {
       "id": "D158-S2-WORKSPACE-04",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
       "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
       "script": "scripts/workspace.py",
@@ -314,7 +315,9 @@
       "manifest": "workspace/ACTIVE_TASK.json",
       "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-04.json",
       "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
-      "recovery": "Check actual isolated receipt and local journal before any repeat; never replay consumed tasks. Separate PowerShell commands; manual START remains required."
+      "recovery": "Check actual isolated receipt and local journal before any repeat; never replay consumed tasks. Separate PowerShell commands; manual START remains required.",
+      "receipt_commit": "340b2074cdeb49965869e2d0e7d328f260d18b92",
+      "review": "HELD"
     }
   },
   "operation": {
@@ -362,9 +365,9 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "D158-S2-WORKSPACE-04",
-    "s2_suspended": false,
+    "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
     "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
     "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
@@ -411,7 +414,7 @@
       "disposition": "PASS",
       "scope": "Actual owner-local Windows diagnostic and receipt-only publication, independently retrieved and reviewed; no S2 execution by adapter"
     },
-    "s2_adapter_status": "TASK04_OFFLINE_VERIFIED_OWNER_REQUESTED",
+    "s2_adapter_status": "TASK04_ONLINE_RENDERING_VERIFIED_INTERACTION_EVIDENCE_INCOMPLETE",
     "s2_adapter_pins": {
       "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
       "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
@@ -615,6 +618,114 @@
       "original_cause": "UNPROVEN",
       "provider_consent": false
     },
-    "task04_offline_receipt": "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json"
+    "task04_offline_receipt": "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json",
+    "s2_task04_receipt": {
+      "commit": "340b2074cdeb49965869e2d0e7d328f260d18b92",
+      "blob": "45975862cff64d4a3a49b798b96a478e5e0fcc81",
+      "branch": "refs/heads/receipts/workspace/d158-s2-workspace-04",
+      "path": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+      "manifest_head": "1e701d31a2c0b089ffe70d69086d2f5242ebaff2",
+      "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
+      "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+      "runner_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
+      "raw_sha256": "79120d5694508f0fff29878e403a2651fdbf2930daefc062cde47cefd8ed7345",
+      "disposition": "HELD",
+      "code": "BROWSER_EVIDENCE_INCOMPLETE",
+      "provider_execution": "ONLINE_RENDERING_OBSERVED",
+      "local_task_consumed": true,
+      "owner_browser_confirmed": true,
+      "offline_tests": 43,
+      "provider_requests": 33,
+      "provider_http_200": 33,
+      "provider_bytes": 3138569,
+      "style_variant": "backup_alias_normalised",
+      "style_canonical_sha256": "93916cbfd913bac9416c9785a670b36a32fabbfcc58805916c47956eba48ad8b",
+      "tile_version": "20261122_124456_pt",
+      "tilejson_attribution_verified": true,
+      "session_seconds": 98.3,
+      "session_held": false,
+      "webgl2": true,
+      "browser_errors": [],
+      "visits": [
+        {
+          "attributionVisible": true,
+          "ms": 4911.699999999255,
+          "ownerConfirmed": false,
+          "parity": true,
+          "tag": "initial",
+          "view": "gauteng"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 4848.10000000149,
+          "ownerConfirmed": false,
+          "parity": null,
+          "tag": "view",
+          "view": "national"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 974.3000000007451,
+          "ownerConfirmed": false,
+          "parity": null,
+          "tag": "view",
+          "view": "cape"
+        },
+        {
+          "attributionVisible": true,
+          "ms": 940.6999999992549,
+          "ownerConfirmed": true,
+          "parity": null,
+          "tag": "view",
+          "view": "durban"
+        }
+      ],
+      "measured": 0,
+      "keyboard": false,
+      "pointer": false,
+      "blockedInteraction": false,
+      "reconnected": false,
+      "cleanup": true
+    },
+    "retired_s2_task04": {
+      "manifest": {
+        "schema": 1,
+        "id": "D158-S2-WORKSPACE-04",
+        "status": "READY",
+        "authority": "D-158/D-159",
+        "adapter": "s2-existing-browser-v2",
+        "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
+        "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+        "runner_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
+        "receipt_path": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+        "publish": true,
+        "network_scope": "github+npm+openfreemap-bounded",
+        "s2_suspended": false,
+        "pins": {
+          "proofs/m0/map-s2/index.html": "a9444468eed821b5dfb1dd6d0a553625d6405f5c",
+          "proofs/m0/map-s2/pins.json": "87d86e67f733901811d0d7789f5e58a2fc3fa059",
+          "proofs/m0/map-s2/proof.css": "501a209a54028e8406f9c81bbc74f35ef9a90ac8",
+          "proofs/m0/map-s2/proof.mjs": "0ffc14d3e3f998a56c561123b067a810296977ad",
+          "proofs/m0/map-s2/run_s2.py": "8fed2fa31f45a516de4cc95abdc5e594e6b6352e",
+          "proofs/m0/map-s2/tar_guard.py": "b7b71e3c3cf45bb1fe357009e73e455bbed97841",
+          "scripts/workspace_s2.py": "ca9c10b8bad38c0520b66833f5a709ab487d06bf"
+        }
+      },
+      "owner_local": {
+        "id": "D158-S2-WORKSPACE-04",
+        "status": "RECEIVED",
+        "source_sha": "5c070cd320e687eb188eb5c79e0790f1875af871",
+        "source_tree": "c1474aff2c98b200aca3a3b2cf0ba84edddfdec0",
+        "script": "scripts/workspace.py",
+        "script_blob": "8c2accc96614d34b814fec085cf95d9bd92bbf46",
+        "manifest": "workspace/ACTIVE_TASK.json",
+        "expected_receipt": "workspace/receipts/D158-S2-WORKSPACE-04.json",
+        "receipt_ref": "refs/heads/receipts/workspace/d158-s2-workspace-04",
+        "recovery": "Check actual isolated receipt and local journal before any repeat; never replay consumed tasks. Separate PowerShell commands; manual START remains required.",
+        "receipt_commit": "340b2074cdeb49965869e2d0e7d328f260d18b92",
+        "review": "HELD"
+      }
+    }
   }
 }
