@@ -1,0 +1,36 @@
+{
+  "run_id": 46658010583,
+  "job_id": 142679608376,
+  "attempt": 1,
+  "source_sha": "ecebd0af7c5a07f62232997aa75c9e3e85a6e710",
+  "source_tree": "1e1604650954bf0a644e27ad0910fed292857181",
+  "activation_sha": "00340e156018ae81cdc3b4e5ec6c6c999e638c5f",
+  "disarm_sha": "2769ea3d50b51ba97d8c079434a7afbc7b4e9a12",
+  "conclusion": "failure",
+  "source_pins": 266,
+  "syntax": "PASS",
+  "receipt": {
+    "child_assertion": false,
+    "child_exit": 3221225794,
+    "child_token": true,
+    "cleanup": true,
+    "environment_created": true,
+    "error": "CHILD_DLL_INIT_FAILED",
+    "explicit_desktop": true,
+    "job_empty": false,
+    "parent_elevated": 1,
+    "parent_integrity": 12288,
+    "restricted_token": true,
+    "status": "HELD"
+  },
+  "review": {
+    "token_derivation": "PASS",
+    "desktop_environment": "PASS",
+    "suspended_child": "PASS",
+    "child_execution": "HELD",
+    "exit_hex": "0xC0000142",
+    "cleanup": "PASS",
+    "postassertion_job_empty": "NOT_REACHED",
+    "s2": "NOT_RUN"
+  }
+}
