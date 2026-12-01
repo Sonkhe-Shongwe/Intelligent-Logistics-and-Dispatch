@@ -5,7 +5,7 @@ import tar_guard as tar
 HERE=pathlib.Path(__file__).resolve().parent
 SPEC=json.loads((HERE/'scope.json').read_bytes())
 OP=SPEC['operation_id']; START=time.monotonic(); M=1024**2
-R={'operation_id':OP,'run_id':os.getenv('GITHUB_RUN_ID'),'run_attempt':os.getenv('GITHUB_RUN_ATTEMPT'),'activation_sha':os.getenv('GITHUB_SHA'),'status':'HELD','requests':[],'phases':[],'browser_requests':[],'external_map_requests':0,'npm_invocations':0,'package_execution':False,'cleanup':False}
+R={'operation_id':OP,'run_id':os.getenv('GITHUB_RUN_ID'),'run_attempt':os.getenv('GITHUB_RUN_ATTEMPT'),'activation_sha':os.getenv('GITHUB_SHA'),'status':'HELD','requests':[],'phases':[],'browser_requests':[],'external_map_requests':None,'npm_invocations':0,'package_execution':False,'cleanup':False}
 def need(ok,msg):
     if not ok:raise RuntimeError(msg)
 def phase(name):R['phase']=name;R['phases'].append(name)
@@ -128,7 +128,7 @@ def main():
                 def log_message(self,*a):pass
                 def do_GET(self):
                     if len(R['browser_requests'])>=256:
-                        self.send_error(429);return
+                        R['browser_request_cap_hit']=True;self.send_error(429);return
                     path=self.path;allowed=path in contents or path=='/favicon.ico'
                     R['browser_requests'].append({'path':path[:150] if allowed else '<unrecognised>','allowed':allowed})
                     if not allowed:self.send_error(404);return
@@ -180,7 +180,7 @@ def main():
                 phase('100_interactions')
                 for i in range(100):
                     click('filter' if i%2==0 else 'asset-0');st=wait(lambda s:len(s['actions'])==i+2 and not s['pending']);parity(st)
-                vals=sorted(x['ms'] for x in st['actions'][1:101]);R['measured_interactions']=len(vals);R['p95_ms']=vals[94];need(vals[94]<=500,'INTERACTION_P95')
+                vals=sorted(x['ms'] for x in st['actions'][1:101]);R['measured_interactions']=len(vals);R['p95_ms']=vals[94];need(len(vals)==100 and all(isinstance(x,(int,float)) and 0<=x<15000 for x in vals) and vals[94]<=500,'INTERACTION_P95')
                 phase('keyboard')
                 key=wd.element('asset-2');wd.session('POST','/element/'+key+'/value',{'text':'\ue007','value':['\ue007']});st=wait(lambda s:s['selected']==2 and len(s['actions'])==102 and not s['pending']);parity(st);R['keyboard_selection']=True
                 phase('map_click')
@@ -197,8 +197,12 @@ def main():
                 for row in logs:
                     msg=json.loads(row['message'])['message']
                     if msg['method']=='Network.requestWillBeSent':
-                        u=msg['params']['request']['url'];need(u.startswith(origin+'/') or u.startswith('data:'),'EXTERNAL_BROWSER_REQUEST');urls.append(u[len(origin):] if u.startswith(origin) else 'data:')
-                need(any(x=='/maplibre-gl-worker.mjs' for x in urls) and all(x['allowed'] for x in R['browser_requests']),'WORKER_OR_REQUEST_GATE')
+                        u=msg['params']['request']['url']
+                        if not (u.startswith(origin+'/') or u.startswith('data:')):
+                            R['external_map_requests_observed']=1;raise RuntimeError('EXTERNAL_BROWSER_REQUEST')
+                        urls.append(u[len(origin):] if u.startswith(origin) else 'data:')
+                need(any(x['path']=='/maplibre-gl-worker.mjs' and x['allowed'] for x in R['browser_requests']) and all(x['allowed'] for x in R['browser_requests']) and not R.get('browser_request_cap_hit'),'WORKER_OR_REQUEST_GATE')
+                R['external_map_requests']=0
                 R['network_request_count']=len(urls);R['network_paths']=sorted(set(urls));R['status']='S1_REVIEW_REQUIRED'
             finally:
                 try:
