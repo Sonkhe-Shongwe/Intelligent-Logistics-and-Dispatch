@@ -167,3 +167,21 @@ Source-only preparation; no test execution claimed at publication. [D-162](../DE
 ## D-162 archive-only deadline offline verified
 
 [Receipt](WORKSPACE_V21_ARCHIVE_DEADLINE_OFFLINE_RECEIPT.json), [run](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/46713830224), job142880329152 attempt1 SUCCESS. 288 source pins, 35 unittest groups, 74 proof checks (11 new deadline cases), archive failure telemetry, guide and actual renderer match. Disarmed 7d5e1901864f6595bb2cbd055af51d31e7f63902, exact source tree restored. No physical acquisition, map browser or P0 acceptance. Task07 consumed/suspended. Fresh bounded task08 requires explicit session authority before READY. D-162 archive 120s only, advisory/provider 20s, browser 600s and child 900s retained. No cache or current owner command. P0 55%, R0.
+
+## Task08 D162 physical split READY
+
+Owner explicitly authorises one bounded R0 physical split-verification session using verified D-162 archive deadline correction. Exact source `dd4ce99115c10677e209d0c581ad3eae7718b884`, tree `00e77d26a375a2717d6f65506379f5acb9300af0`, runner `4fa5ab7d00bc39f0e009f1d226d15ba54817b56e`; seven proof/adapter pins in [manifest](../../workspace/ACTIVE_TASK.json). Offline run46713830224/job142880329152 terminal PASS (288 pins, 35 groups, 74 proof checks), disarm verified. Prior task07 consumed HELD, new receipt ref absent at preparation. No executable changes or new CI. Expires 2026-12-03T18:37:41Z.
+
+Use existing clean repository in Administrator PowerShell, separately:
+
+```powershell
+py -3 scripts/repo_flow.py sync
+```
+
+After successful prompt return:
+
+```powershell
+py -3 -B scripts/workspace.py run
+```
+
+Review [terms](https://openfreemap.org/tos/) and [privacy](https://openfreemap.org/privacy/) personally; manually type START only if consenting. Allow the single exact archive download up to 120s; open the actual printed localhost address in existing ordinary browser. Keep tab visible during automated local 100-action benchmark; after it passes click Start online, confirm initial Gauteng, toggle Filter active once, Tab/Enter on an asset and click blue marker. Follow national/Cape/Durban and return Gauteng confirmations, blocked local interaction, reconnect and Finish and save. On error Stop and save, preserve journal, no rerun. D-162 archive-only 120s exception; advisory/provider 20s, 600s browser/128 requests/32MiB aggregate/4MiB resource, 900s child ceiling unchanged. No cache, installation, billing or automated provider traffic. Actual download and physical acceptance remain unverified. Report next on WORKSPACE_RECEIPT_PUBLISHED or short WORKSPACE_STOP code. No new acceptance, P0 55%, R0.
