@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P011-STATIC-READINESS-REVIEW",
-    "parent_sha": "278e6d8bc58d69686baf61473f55a5004e7a9061",
+    "id": "LAP-P011-D153-EXACT-PROPOSAL",
+    "parent_sha": "fb07a9cc023d9195fbdab4ae4f2ba8a25e925317",
     "date": "2026-12-01",
-    "scope": "All 28 static records reconciled, exact README notice verified, release lock embedded-version gaps and next provenance boundary documented",
+    "scope": "Exact D-153 metadata/advisory/conditional provenance scope and offline asset rights review; no implementation or acquisition",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "28/28 static records; independent rights/security/provenance review HOLD including MapLibre source-lock version divergence, style-spec and gl-matrix",
-    "next_action": "Complete read-only publisher notice/asset rights review and exact bounded D-153 provenance evidence design (two metadata identities, advisory union30, only two proposed targeted archive repeats if required), then seek explicit new acquisition/CI approval. No A2b/A3/M1, no other archive replay or clearance.",
+    "scope": "D-153 exact provenance evidence proposal; offline asset rights source review only",
+    "next_action": "Explicit owner approval of docs/engineering/m0/P0_11_D153_PROVENANCE_EXECUTION_PROPOSAL.md and associated exact scope before source implementation or new CI/acquisition. No A2b/A3/M1.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -201,7 +201,9 @@
       "docs/engineering/m0/P0_11_D152_ENTRYPOINT_AND_EVIDENCE_PROPOSAL.md",
       "docs/engineering/m0/P0_D152_A2A_STATIC_COLLECTION_RECEIPT.json",
       "docs/engineering/m0/P0_11_STATIC_READINESS_RECONCILIATION.json",
-      "docs/engineering/m0/P0_11_STATIC_READINESS_REVIEW.md"
+      "docs/engineering/m0/P0_11_STATIC_READINESS_REVIEW.md",
+      "docs/engineering/m0/P0_11_D153_PROVENANCE_EXECUTION_PROPOSAL.md",
+      "docs/engineering/m0/P0_11_D153_PROPOSED_SCOPE.json"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -259,7 +261,8 @@
       "D-151 run46558066709 job142338062311 attempt1 failure; 226 pins, syntax, 29 prior checks, 54 candidate checks, exact3385/14336-byte archive SHA512 and five headers passed. Later UNSAFE_PATH, actual field unlogged, zero completed package records and no other requests. Cumulative8448646 compressed/41838592 expanded/1626 entries. Consumed/disarmed e0e1001c0249d6609a25f3e88426e1b8d7dd8d11; 11/28 unchanged, zero clearance/points.",
       "D-152 source review: exact D-151 safe_name rejects package/ when manifest main empty; pinned publisher 97253c9 (2024-12-09) and 3836cfb explicitly emit main=\"\", types=\"index.d.ts\". Strong hypothesis only; actual field unlogged and external versioned metadata retrieval unavailable. Proposed exact identity-only sentinel, integrated post-TAR regression, stage-specific inert evidence and conditional one repeat/remaining16. No tests/CI/archive or source implementation; approval pending.",
       "D-152 run46566957055 job142368222378 attempt1 SUCCESS, 228 pinned sources, 29+54+37=120 checks, 17 exact requests, 102 stage and 17 package records verified by SHA256/length/index and frozen identity; Geo main empty and types index.d.ts confirmed. 28/28 static records, no clearance. Residual synthetic MZ hard_finding from negative fixture explicitly identified; no live hard finding. Cumulative8925988/44382208/1888. Disarmed f920e8516cce5d812c1975106a981b0279052ed5; P0 55%, P0.11 NOT_RUN.",
-      "Independent 28/28 frozen identity/notice/entrypoint reconciliation. murmurhash-js exact archive README MIT verified by SHA256, all five files individually matched across publisher snapshots. gl-matrix missing declared dist/index.d.ts but root declaration exists. MapLibre release lock 17/19 direct exact; mlt1.3.0 and pbf5.2.0 possible embedded versions differ, self-contained main/worker source config. Style-spec transformed hashes differ, prior 80/125 dist inventory truncated, ISC/BSD-MIT discrepancy retained. 25 notices present, 24 matching markers, 3 absent standalone, no clearance. D-153 bounded proposal design pending, no new archive/CI/points."
+      "Independent 28/28 frozen identity/notice/entrypoint reconciliation. murmurhash-js exact archive README MIT verified by SHA256, all five files individually matched across publisher snapshots. gl-matrix missing declared dist/index.d.ts but root declaration exists. MapLibre release lock 17/19 direct exact; mlt1.3.0 and pbf5.2.0 possible embedded versions differ, self-contained main/worker source config. Style-spec transformed hashes differ, prior 80/125 dist inventory truncated, ISC/BSD-MIT discrepancy retained. 25 notices present, 24 matching markers, 3 absent standalone, no clearance. D-153 bounded proposal design pending, no new archive/CI/points.",
+      "D-153 exact scope designed: metadata2/advisory union30, conditional frozen MapLibre+style-spec repeats max2; older versions distinct SHA512 pins confirmed. Bounded map/record evidence design and synthetic test plan, no implementation/tests/CI. Pinned assets tree 4x256 glyphs and v4 light sprite metadata; ODbL/CC0/OFL/MIT/BSD source review, exact regional output/rights pending. P0 55%, no new transfer/clearance."
     ]
   },
   "operation": {

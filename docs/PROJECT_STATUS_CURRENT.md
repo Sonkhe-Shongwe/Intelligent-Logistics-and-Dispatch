@@ -163,3 +163,6 @@ D-152 [verified receipt](engineering/m0/P0_D152_A2A_STATIC_COLLECTION_RECEIPT.js
 
 
 P0.11 [independent static readiness review](engineering/m0/P0_11_STATIC_READINESS_REVIEW.md): 28/28 frozen records reconciled; exact murmurhash-js README MIT verified; gl-matrix declaration path discrepancy, MapLibre release lock possible embedded mlt1.3.0/pbf5.2.0 vs candidate, style-spec provenance/notice gaps. No new CI/transfer/clearance; P0.11 NOT_RUN, P0 55%. D-153 exact design pending.
+
+
+P0.11 [D-153 exact provenance and offline rights proposal](engineering/m0/P0_11_D153_PROVENANCE_EXECUTION_PROPOSAL.md): metadata2/advisory union30/conditional repeats2, exact older pins distinct; asset metadata and rights reviewed; no implementation, CI, acquisition or clearance. P0.11 NOT_RUN, P0 55%.
