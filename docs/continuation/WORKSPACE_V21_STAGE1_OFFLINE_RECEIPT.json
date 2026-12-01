@@ -1,0 +1,37 @@
+{
+  "operation_id": "LAP-WORKSPACE-V21-STAGE1-OFFLINE-20261201",
+  "run_id": 46679191784,
+  "job_id": 142755480240,
+  "attempt": 1,
+  "source_sha": "e5759a3473735891bb10255055fb8eb34b281726",
+  "source_tree": "6aade49a1f263691016caa85f15bc138d836e44f",
+  "activation_sha": "192eba7b6e071485245c66e9f25f7fcce3527184",
+  "disarm_sha": "27fded84b48427d86e4cfecc0f8df255ce2b6b56",
+  "conclusion": "success",
+  "source_pins": 274,
+  "existing_python_syntax": "PASS",
+  "javascript_syntax": "PASS",
+  "legacy_workspace_groups": 7,
+  "s2_adapter_groups": 8,
+  "v21_groups": 7,
+  "legacy_workspace_seconds": 15.066,
+  "s2_adapter_seconds": 0.713,
+  "v21_seconds": 27.287,
+  "s2_proof_selftests": 43,
+  "v21_test_groups": [
+    "test_expiry",
+    "test_manifest_only_two_tasks_and_recovery",
+    "test_prior_and_source_holds",
+    "test_receipt_identity",
+    "test_reusable_id_and_scope",
+    "test_unknown_execution_holds",
+    "test_unknown_push_outcome_readback"
+  ],
+  "scope": "One public standard hosted Windows x64 job max10min/5min offline tests; disposable local Git fixtures, no actual provider/advisory/archive/browser launch, no owner device or remote write from runner",
+  "limitations": [
+    "Local Git fixtures and mocked platform/diagnostic execution, not owner device proof",
+    "S2 remains fixed schema-1 adapter, not migrated to manifest-driven identity",
+    "No new local READY task, provider session, automatic background agent or P0 acceptance",
+    "Existing publication lock without confirmed remote receipt requires reconciliation, not automatic replay"
+  ]
+}

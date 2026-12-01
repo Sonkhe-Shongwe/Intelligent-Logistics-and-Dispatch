@@ -52,3 +52,5 @@ Existing-browser S2 replacement offline PASS; [current handoff](WORKSPACE_S2_ADA
 [Workspace V3 research and incremental V2.1 proposal](WORKSPACE_V3_RESEARCH_PROPOSAL.md): proposal only. Preserve verified V2 foundation, reduce per-task source churn, prefer cloud-hosted routine tests and one foreground local invocation, retain all task authority and manual provider consent. No implementation, new task, settings change or acceptance.
 
 [Workspace V2.1 stage 1 implementation](WORKSPACE_V21_IMPLEMENTATION.md): approved incremental candidate; diagnostic-only reusable task identities, new offline fixture tests pending. S2 remains suspended.
+
+V2.1 Stage 1 offline PASS, see [implementation and evidence](WORKSPACE_V21_IMPLEMENTATION.md#stage-1-offline-verification). Benign physical pilot pending; S2 adapter not migrated. No new task enabled.
