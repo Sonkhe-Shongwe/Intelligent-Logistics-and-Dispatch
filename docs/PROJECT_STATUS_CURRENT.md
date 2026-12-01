@@ -80,6 +80,8 @@ D-158 [owner-local S2 handoff](engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.
 
 D-159 workspace V2 [offline receipt](continuation/D159_WORKSPACE_OFFLINE_RECEIPT.json): 245 pins, AST and seven regression groups PASS; actual owner-local diagnostic and isolated receipt publication PASS, diagnostic consumed. Prior S2 outcome and adapter pending. S2 suspended, existing S1 and unknown prior S2 outcome preserved. Workflow infrastructure is not P0 acceptance. P0 55% unchanged.
 
+D-159 owner-local diagnostic verified; prior D-158 direct handoff confirmed not run and retired. [S2 workspace adapter](continuation/WORKSPACE_S2_ADAPTER.md) source prepared, offline regression pending; no actual provider calls or new acceptance. P0.11 PARTIAL, P0 55%.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 
