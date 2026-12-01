@@ -1,0 +1,51 @@
+{
+  "operation_id": "LAP-D159-WORKSPACE-OFFLINE-20261201",
+  "run_id": 46647030976,
+  "job_id": 142640884288,
+  "attempt": 1,
+  "source_sha": "5caaa3755b1fdc672ddd8562e219852f14b3eac8",
+  "source_tree": "9a25aee80814731f709e7b3652f7f68026351ad3",
+  "activation_sha": "227bd4a5067cc9ec3f88946eb135f7436084467c",
+  "disarm_sha": "da1c51664ae244ccba2d5b375190e36e13cb9222",
+  "conclusion": "success",
+  "source_pins": 245,
+  "syntax": "PASS",
+  "tests": [
+    {
+      "name": "test_exclusive",
+      "status": "PASS"
+    },
+    {
+      "name": "test_git_receipt_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_json",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest",
+      "status": "PASS"
+    },
+    {
+      "name": "test_manifest_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "name": "test_receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "test_workflow_gate",
+      "status": "PASS"
+    }
+  ],
+  "count": 7,
+  "elapsed_test_seconds": 5.482,
+  "scope": "standard public hosted Windows x64; isolated local bare Git remotes; no owner-device or actual GitHub write from runner; no provider traffic",
+  "limitations": [
+    "Owner laptop and GitHub authentication/push remain unverified",
+    "Only fixed diagnostic adapter; S2 suspended",
+    "No production or P0 acceptance"
+  ]
+}

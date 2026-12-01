@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "D159-LOCAL-DIAGNOSTIC-01",
-  "status": "PREPARED",
+  "status": "READY",
   "authority": "D-159",
   "adapter": "diagnostic-v1",
   "source_sha": "5caaa3755b1fdc672ddd8562e219852f14b3eac8",
