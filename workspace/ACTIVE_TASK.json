@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "D159-LOCAL-DIAGNOSTIC-01",
+  "status": "PREPARED",
+  "authority": "D-159",
+  "adapter": "diagnostic-v1",
+  "source_sha": "5caaa3755b1fdc672ddd8562e219852f14b3eac8",
+  "source_tree": "9a25aee80814731f709e7b3652f7f68026351ad3",
+  "runner_blob": "eb67aa6885dec826a6d71c2dff055755256558b1",
+  "receipt_ref": "refs/heads/receipts/workspace/d159-local-diagnostic-01",
+  "receipt_path": "workspace/receipts/D159-LOCAL-DIAGNOSTIC-01.json",
+  "publish": true,
+  "network_scope": "github-only",
+  "s2_suspended": true
+}

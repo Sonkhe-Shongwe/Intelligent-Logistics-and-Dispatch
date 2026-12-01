@@ -4,6 +4,8 @@
 
 **D-156:** [proportionate licensing and engineering assurance](docs/DECISIONS.md#d-156--proportionate-licensing-and-engineering-assurance-approved); avoid repetitive permissive-licence and provenance investigations without waiving actual rights, security, provider terms or approval boundaries.
 
+**D-159:** [Workspace V2](docs/continuation/WORKSPACE_V2.md) is the bounded local-task/receipt lane; follow live state before local execution. D-158 S2 is suspended pending workspace verification.
+
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
 1. Resolve the actual main branch HEAD. Read this file, [AGENTS.md](AGENTS.md), [CONTINUATION_STATE.json](CONTINUATION_STATE.json) and the [continuation protocol](docs/continuation/PROTOCOL.md) at that exact commit.

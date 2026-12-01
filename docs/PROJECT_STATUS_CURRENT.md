@@ -78,6 +78,8 @@ D-157 C4 [verified receipt](engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.jso
 
 D-158 [owner-local S2 handoff](engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md): approved, exact source prepared and owner execution REQUESTED, local syntax/selftests and actual runtime receipt pending. No provider request/CI/points; P0.11 PARTIAL, P0 55%.
 
+D-159 workspace V2 approved and offline regression prepared. S2 suspended; existing S1 acceptance and unknown S2 handoff outcome preserved. Workflow infrastructure is not P0 acceptance. P0 55% unchanged.
+
 ## Required reporting at every substantive checkpoint
 
 1. Phase/package/step and precise authorised scope; acceptance earned/total and percentage, previous vs current change, evidence ID and exact environment/source. 

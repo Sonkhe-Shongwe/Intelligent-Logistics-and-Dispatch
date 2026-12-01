@@ -1,4 +1,6 @@
-# Local-to-GitHub workflow | v1
+# Local-to-GitHub workflow | v1 (retained)
+
+D-159: [Workspace V2](WORKSPACE_V2.md) adds the bounded foreground task/receipt lane. V1 status/check/sync/push remains the normal guarded code workflow; no background push or automatic merge.
 
 D-155 [current delivery](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md): local core with internet-enabled geography, no new billing path, actual local recovery and physical performance remain required; complete offline geography deferred. Git/device workflow unchanged.
 

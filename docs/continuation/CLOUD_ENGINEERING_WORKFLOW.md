@@ -1,5 +1,7 @@
 # Cloud-first engineering and strict R0 execution | v2
 
+D-159: [Workspace V2](WORKSPACE_V2.md) adds an explicitly approved foreground owner-local diagnostic and receipt-only branch publication; existing cloud CI authority and R0 controls remain. S2 is suspended until the V2 pilot is independently verified.
+
 D-155 [strict no-billing directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) strengthens R0 for new services: no billing-enabled account, card, trial, upgrade or overage. Verify entitlement or defer. Public standard runner controls unchanged; product internet use separate from CI.
 
 29 November 2026. D-106/107 establish cloud-first engineering with local compatibility and strict R0 additional expenditure. D-108 adopts the applicable PilotODIN controlled CI method at the owner's request: "i want you to use the same strategy we were using with the likes of pilot odin no? whats different with that?" followed by the full documentation audit request. This is a methodology decision, not unrestricted execution authority, an activation, product architecture change or phase advance. D-085/086/101 still govern genuine simple authentication, controllable database, portable single codebase and optional hosting. Engineering location and product deployment are separate.
