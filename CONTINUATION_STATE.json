@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P011-D151-RECONCILED-ENTRYPOINT-HOLD",
-    "parent_sha": "957326359e892f21e58009943b5b839b468773a7",
+    "id": "LAP-P011-D152-ENTRYPOINT-PROPOSAL",
+    "parent_sha": "7e638e249f239dbd706d355ae78a17bdc2ff5bc0",
     "date": "2026-12-01",
-    "scope": "D-151 actual archive structure accepted; subsequent UNSAFE_PATH hold; consumed/disarmed",
+    "scope": "Publisher source review and exact declaration-only entrypoint/evidence proposal; no new acquisition or implementation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "D-151 GeoJSON structure passed, later UNSAFE_PATH hold before any remaining16 transfer",
-    "next_action": "Review exact D-151 source and previously captured manifest metadata/publisher source without archive acquisition; identify or bound offending direct entrypoint. Preserve fail-closed behavior; no further archive transfer or amendment without applicable authority. Remaining16 untouched, P0.11 NOT_RUN.",
+    "scope": "D-152 proposed exact empty main sentinel compatibility, integrated regression and conditional remaining static collection; approval required",
+    "next_action": "Explicit owner approval of docs/engineering/m0/P0_11_D152_ENTRYPOINT_AND_EVIDENCE_PROPOSAL.md before source amendment or new archive transfer. Preserve D-151 consumed receipt, no replay first11/header; P0.11 NOT_RUN.",
     "read": [
       "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
       "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
@@ -197,7 +197,8 @@
       "docs/engineering/m0/P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md",
       "docs/engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json",
       "docs/engineering/m0/P0_11_D151_TAR_COMPATIBILITY_PROPOSAL.md",
-      "docs/engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json"
+      "docs/engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json",
+      "docs/engineering/m0/P0_11_D152_ENTRYPOINT_AND_EVIDENCE_PROPOSAL.md"
     ],
     "after": [
       "D-142 first pilot build PASS, runtime TimeoutExpired unlocalised; no browser/load receipt.",
@@ -252,7 +253,8 @@
       "D-149 C4 run46523096869 29 tests, 2 additional static inspections and 5 verified chunks; @types/geojson NONREGULAR_ENTRY unknown type. Disarmed d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5. 11/28 completed, no new run. P0 55%.",
       "D-150 run46555198230 job142328386669 attempt1 terminal failure, source/224 pins/syntax/18 offline selftests passed; one exact SHA512-verified 3385-byte tarball expanded14336, first header offset0 geojson/ directory type35 size0 checksum6279 matches. D-149 original failure identified; independent AMBIGUOUS_FIELD on prefix, later entries unknown. Conservative cumulative8445261 compressed/41824256 expanded/1621 entries. Disarmed 4fa30adae062b34f6839c14603600fb6654f1e65; 11/28 inspected,16 untouched, zero clearance/points. No new acquisition or parser amendment.",
       "D-151 source-only review: exact D-150 prefix bytes decode to zero offsets345–475, equal 11-digit octal timestamp+NUL at476–487 and488–499; node-tar exact source b62c8bb/blob3e22c9a corroborates layout, npm docs permit alternate root. Full magic/version and later headers unknown. Proposed identity-only compatibility, regression design and conditional one repeat plus remaining16. No parser changes/tests/CI/acquisition/points. Explicit authority pending.",
-      "D-151 run46558066709 job142338062311 attempt1 failure; 226 pins, syntax, 29 prior checks, 54 candidate checks, exact3385/14336-byte archive SHA512 and five headers passed. Later UNSAFE_PATH, actual field unlogged, zero completed package records and no other requests. Cumulative8448646 compressed/41838592 expanded/1626 entries. Consumed/disarmed e0e1001c0249d6609a25f3e88426e1b8d7dd8d11; 11/28 unchanged, zero clearance/points."
+      "D-151 run46558066709 job142338062311 attempt1 failure; 226 pins, syntax, 29 prior checks, 54 candidate checks, exact3385/14336-byte archive SHA512 and five headers passed. Later UNSAFE_PATH, actual field unlogged, zero completed package records and no other requests. Cumulative8448646 compressed/41838592 expanded/1626 entries. Consumed/disarmed e0e1001c0249d6609a25f3e88426e1b8d7dd8d11; 11/28 unchanged, zero clearance/points.",
+      "D-152 source review: exact D-151 safe_name rejects package/ when manifest main empty; pinned publisher 97253c9 (2024-12-09) and 3836cfb explicitly emit main=\"\", types=\"index.d.ts\". Strong hypothesis only; actual field unlogged and external versioned metadata retrieval unavailable. Proposed exact identity-only sentinel, integrated post-TAR regression, stage-specific inert evidence and conditional one repeat/remaining16. No tests/CI/archive or source implementation; approval pending."
     ]
   },
   "operation": {
