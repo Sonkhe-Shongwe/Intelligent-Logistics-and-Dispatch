@@ -1,0 +1,1924 @@
+{
+  "operation_id": "LAP-P011-D149-A2A-C4-20261130",
+  "activation_sha": "e0d5315680581086fe80839e52fb57821af554e8",
+  "run_id": "46523096869",
+  "run_attempt": "1",
+  "status": "HELD",
+  "requests": [
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.4.0.tgz",
+      "method": "GET",
+      "bytes": 216280,
+      "elapsed_seconds": 0.502892,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "216280",
+      "sha256": "3e2f400bfe311bc37f1056812982eaebd5202532f7cb530e3a74ea0cc0d223ab"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@maplibre/vt-pbf/-/vt-pbf-4.3.3.tgz",
+      "method": "GET",
+      "bytes": 8194,
+      "elapsed_seconds": 0.295596,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "8194",
+      "sha256": "56047a46d4f751c0fcff81b02616afb7960a5a7e19b154c54f1df4002e12baa8"
+    },
+    {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz",
+      "method": "GET",
+      "bytes": 3385,
+      "elapsed_seconds": 0.233299,
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "declared_content_length": "3385",
+      "sha256": "5275058028351e9656972a31295f81b61637c641df6cc13766f48a5fdab1b39e"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@maplibre/mlt",
+      "version": "1.4.0",
+      "sha256": "d7c61e7687e8105d694fab756275c09b85ab98223bec3b59f4695ac8ad1e5880",
+      "chunks": 4,
+      "bytes": 44041,
+      "compressed": 216280,
+      "expanded": 1453568,
+      "entries": 258,
+      "notice_status": "NOTICE_PRESENT_REVIEW_PENDING",
+      "bundle_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+      "clearance": "REVIEW_REQUIRED"
+    },
+    {
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.3",
+      "sha256": "9c52604d0341d57d22f1a3d03827e12327c39577deff8dcbd615d4c7742159d2",
+      "chunks": 1,
+      "bytes": 1719,
+      "compressed": 8194,
+      "expanded": 39936,
+      "entries": 13,
+      "notice_status": "NOTICE_PRESENT_REVIEW_PENDING",
+      "bundle_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+      "clearance": "REVIEW_REQUIRED"
+    }
+  ],
+  "compressed_bytes": 227859,
+  "expanded_bytes": 1507840,
+  "entry_count": 271,
+  "npm_invocations": 0,
+  "package_execution": 0,
+  "map_tile_requests": 0,
+  "temporary_disk_bytes": 0,
+  "header_status": "HEADER_REVIEW_REQUIRED",
+  "package_status": "NOT_RUN",
+  "selftests": [
+    "valid_tar",
+    "hash",
+    "compressed_cap",
+    "expanded_cap",
+    "path",
+    "duplicate",
+    "link",
+    "manifest",
+    "valid_range",
+    "full_response",
+    "wrong_total",
+    "weak_etag",
+    "truncated",
+    "magic",
+    "valid_header",
+    "bad_offset",
+    "missing_notice_review",
+    "ambiguous_notice_review",
+    "declared_js_bundle_review",
+    "unknown_bundle",
+    "bundle_wrong_version",
+    "unexpected_bundle_shape",
+    "binary_magic",
+    "wasm_magic",
+    "binary_extension",
+    "final_gate_refusal",
+    "final_gate_positive",
+    "sourcemap_hash",
+    "prior_binding_and_totals"
+  ],
+  "prior_compressed_bytes": 8214017,
+  "prior_expanded_bytes": 40302080,
+  "prior_entry_count": 1294,
+  "prior_receipt_sha256": "db2d87e5da503741ba9c447566b0d27a6b3bdaa31e8e6e15f25a51558c415ac3",
+  "header": {
+    "root_offset": 127,
+    "root_length": 15560,
+    "metadata_offset": 139595245648,
+    "metadata_length": 1179,
+    "leaf_offset": 139595246827,
+    "leaf_length": 354270633,
+    "tile_offset": 16384,
+    "tile_length": 139595229264,
+    "addressed_tiles": 1431655765,
+    "tile_entries": 179002842,
+    "tile_contents": 137059214,
+    "clustered": true,
+    "internal_compression": 2,
+    "tile_compression": 2,
+    "tile_type": 1,
+    "minzoom": 0,
+    "maxzoom": 15,
+    "bounds_e7": [
+      -1800000000,
+      -850511287,
+      1800000000,
+      850511287
+    ],
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "5c7e17d6e6f0963610ae1b1832a5bcf1f3836bfa7b0484f158d331ff155e4389",
+    "etag": "\"342cee8857db18aecce3d8b0f3da972c-522\""
+  },
+  "prior_run_id": 46520649669,
+  "prior_packages": [
+    {
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "5747e20b26f1b3d3d76dc2a51b269710a8cca1773f55c0dc74210464ca8ed8f8"
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "62bbac8336b1d36e5ea316cdfde4df03ca608d85b9d6717147e9f65fd0f0a6f1"
+    },
+    {
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "054ba2d8b29921d9a8903f43fc6bd5b002924e4fd54831d12e043f7cc1f2c764"
+    },
+    {
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "17a198f1d8e048f203aab16eaa5c4c6321c39116415403d486c95a25ffb98549"
+    },
+    {
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "7142521567c4d92483cbd63d523e89b41e3dff652c9f714e3d1d81d84801157a"
+    },
+    {
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "8fcc745bf823912f5161395a3ce612ed3008ca6a6f812440066a06d47c91fb39"
+    },
+    {
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "a521f7ff73e118a736a530184ca2329214d0c154a28a3e8d8b18532d46509522"
+    },
+    {
+      "name": "@maplibre/geojson-vt",
+      "version": "7.0.1",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "a41cf31f1a1b94a2683bd39afe8c87d8f1c2dcf5854462bd383a9896ebc624a2"
+    },
+    {
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "integrity": "VERIFIED",
+      "manifest": "VERIFIED",
+      "notice_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "bundle_status": "PRIOR_EVIDENCE_REVIEW_PENDING",
+      "clearance": "REVIEW_REQUIRED",
+      "inventory_sha256": "a82bd05d57b2fce8c18cfce3e1ee4cc9173af4b2e4750305c45d3a249cfccba2"
+    }
+  ],
+  "prior_evidence_gap": "No replay; prior receipt has no complete standalone or source-map source hashes, no new magic scan; style-spec embedded bytes not independently bound.",
+  "advisory_status": "PRIOR_NO_MATCHES_NOT_CLEARANCE",
+  "current_package": "@types/geojson@7946.0.16",
+  "error": "NONREGULAR_ENTRY",
+  "elapsed_seconds": 1.085917,
+  "cleanup": true,
+  "final_clearance": false,
+  "job_id": 142216848022,
+  "source_sha": "8d3a0d4f782ed14c303f609da84a414281803f4e",
+  "source_tree": "b0728bb9a7b78812012649d0dcf980d63496bc8d",
+  "disarm_sha": "d87a2ecb67e79f2ba009cfbefdb657e36dd5adf5",
+  "run_conclusion": "failure",
+  "chunk_reconstruction": {
+    "count": 5,
+    "verified_packages": 2,
+    "hash": "SHA256",
+    "records": [
+      {
+        "advisory_status": "PRIOR_NO_MATCHES_NOT_CLEARANCE",
+        "bundle_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "bundled": [],
+        "clearance": "REVIEW_REQUIRED",
+        "compressed": 216280,
+        "direct_entrypoints": [
+          {
+            "field": "main",
+            "path": "package/dist/index.js",
+            "present": true
+          },
+          {
+            "field": "types",
+            "path": "package/dist/index.d.ts",
+            "present": true
+          }
+        ],
+        "dist_worker_inventory": [
+          {
+            "bytes": 2190,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/bigEndianDecode.js",
+            "sha256": "5ab0857af609b90d2786fbe911b700a4556fb201d1c5bf9d4be6bf4823f201ad",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 12725,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/decodingTestUtils.js",
+            "sha256": "ed4b5c6ed51d7f44ee08d8564f3657b6daf1a54968682c0d73e81c53d9312526",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 6828,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/decodingUtils.js",
+            "sha256": "cab4e31484821c1512b1bc6741ad0c43342a074ddfb24f2137bbec8f5d62fa2b",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 22866,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/fastPforDecoder.js",
+            "sha256": "5af664d461e4c1009d1d1ed2cdb4a0e404718078a316e8937e13f954671b40ec",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1028,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/fastPforShared.js",
+            "sha256": "edd847012b77e1a7e91081676c2b35e2d7c0dd085e6ea1b559f88408b770cec0",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 35708,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/fastPforUnpack.js",
+            "sha256": "136ac87811271db02468bf7e5c304db3a916d546dc7c9420c96097bfcb7e5042",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2103,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/fsstDecoder.js",
+            "sha256": "496e636d18c273627867f85b0e7794354ce1794708b6de461b0a0c61d279aa32",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 15794,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/geometryDecoder.js",
+            "sha256": "78c7bbbd220121a4a6e31d3dbebdf906cbe5a1686c915fc5ae15e69064706aac",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 54,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/geometryScaling.js",
+            "sha256": "930a2a97c01852292be25726af9bdf714e89095c97ae7ec21312ebabca82418d",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 443,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/intWrapper.js",
+            "sha256": "cd118f6880f78cf71e5c43f47503c445f1194a38bc07ae2c4d7b5cb96775bad2",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 22663,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/integerDecodingUtils.js",
+            "sha256": "8661855aec9150d6df0d4648a3c82ee61e772dcdea5a50f5580b93a7eebb2ee3",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 18542,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/integerStreamDecoder.js",
+            "sha256": "086e4ab40891c44e67a24aae6c08f0fb3662e3af777bb078e37f33804bdffb8f",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 12718,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/mapPropertyDecoder.js",
+            "sha256": "c37275b39f9bce4ab5ab98943ef6f85402479f0a2053dcfeb9411cb977e9eded",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 8703,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/propertyDecoder.js",
+            "sha256": "c9bf11711a2f02c720f27dcf5a03b83a2086bf131ee9a132288cba056f6513c7",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 10612,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/stringDecoder.js",
+            "sha256": "aea31f7a560a7942e75efdde8e3fd7eeeac5bffdca3f09074f60c93ecb9f86d8",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2787,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/decoding/unpackNullableUtils.js",
+            "sha256": "82db70c2d4e775708302ed2db7c64f5993f1da0f080d80aeff7fba75af4a4e68",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 569,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/bigEndianEncode.js",
+            "sha256": "9f9d4a698a1ef341554e5a3b23a864ff4f6065b6c4b4810e58776b4821974a76",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 11425,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/constGeometryVectorEncoder.js",
+            "sha256": "d754408f5fe3a5435597b3f23167749c11fcf2052fa36542279db84c4c523885",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1480,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/embeddedTilesetMetadataEncoder.js",
+            "sha256": "60b737a49e3745826275855d84ab35e72a10190ea26c103cc2ff348961893531",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 4700,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/encodingUtils.js",
+            "sha256": "75c65af4d97c77b8bdc1e8c75c5eb50039794615edff4a4234e7e792f5504dac",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 13010,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/fastPforEncoder.js",
+            "sha256": "7dca31d56006750d465a0a58c9f14b8310652393efc747bd75539ae4f7cfa154",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 3232,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/fsstEncoder.js",
+            "sha256": "55ab0e2cfcdd13be770c082eaf9bf602359e9991ce9482c952363938680785f9",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 25599,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/integerEncodingUtils.js",
+            "sha256": "90c7f48ec8003e9278737e9cf35b4da04987ad924e04e7311a6b40d1ebc16c10",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 7875,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/integerStreamEncoder.js",
+            "sha256": "a6d53264ddb7d2b9db13185789fe7540506f4f1ea51b31826f2ba0dceb9ef99c",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 12627,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/mapPropertyEncoder.js",
+            "sha256": "971648176296c201b0302471687deecfe0f3a1bd21df8aa8519d3cf0a43ecce3",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 15565,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/mltEncoder.js",
+            "sha256": "bd035182f81cad3762199cb3053f9e028e544021c62145d02d1a7da36a09d928",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2044,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/packNullableUtils.js",
+            "sha256": "c0502fec01695a7db9160ed29c60de72af8407153495cd50098d607a42c97db7",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 12988,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/propertyEncoder.js",
+            "sha256": "5010b118538107b1e3d801ebf7af0f96aedd8e8adb93a663844d023c719193ba",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 6381,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/stringEncoder.js",
+            "sha256": "250610ea4b10ca46b9aa47d133f80c944168038e9f530dbd9dfb8c1588289043",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 364,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/encoding/zOrderCurveEncoder.js",
+            "sha256": "4947e0efe872851f574683199860e3a4ae0d53246db721dabdd5dc398116e541",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 410,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/index.js",
+            "sha256": "07bcaad2cd3c975492b85bda9af279e4c20c4ef734853d827711949a283d3974",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 381,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/dictionaryType.js",
+            "sha256": "448e2482cba209fd39d97044e28e5ddd769f6350333eafaf99c7a0fc6c8aa537",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 408,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/lengthType.js",
+            "sha256": "66f722180f41450befb112e0249cb71f18e42f4d1c469491dde2f8669f925d9e",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 432,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/logicalLevelTechnique.js",
+            "sha256": "2dcb11f10229a57b9582b0a8830f62f2812fcf39bef096ac66ea46dd763dc9b2",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 56,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/logicalStreamType.js",
+            "sha256": "8b2d28ae0d6cc8680471beae668b32dbfa6819468c498b76fb26d7a73df72abf",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 987,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/mapControlValue.js",
+            "sha256": "17b2290404795a3ff8cc94d899028331eb62cb1c885b44f607a252fb1b28a8a9",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 750,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/mapMask.js",
+            "sha256": "359ddd7a11440df9f6db8fe85097515823b2642ef1f0cc3e339620477ff550dc",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 263,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/offsetType.js",
+            "sha256": "02302ae5fdc7d020a1f29b38bcdec6ef385a02ee038a55a0e1fc205057cacbe1",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 707,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/physicalLevelTechnique.js",
+            "sha256": "4a3367eae7b58a462da832b956e6fd89e4fa00e695d7625404cddd619cd01398",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 341,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/physicalStreamType.js",
+            "sha256": "9aad658683c31f0020f65dd7f616432cbcd13200f4aef42dfe5b3e18ce33de95",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 655,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/scalarType.js",
+            "sha256": "d6de19e202f9746ee369776672580103afb1673088e795e550b244a7098da7b6",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 5079,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tile/streamMetadataDecoder.js",
+            "sha256": "167485a33b424031d9380c199abe253f3cbe60ed44dfa530d8e3f08f13cbbc28",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 4303,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tileset/embeddedTilesetMetadataDecoder.js",
+            "sha256": "88a2e14bb8307fa92732a929cdb979cd3a298c2197fa4fcdf84db08a6b8ceccf",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 485,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tileset/tilesetMetadata.js",
+            "sha256": "ae673431e33ccb5f20376ac03396ec69ca125837d088b0678c0277e38e3a159e",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 7723,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/metadata/tileset/typeMap.js",
+            "sha256": "c9961281333325172fff24eda5b8eeaf91ed2766ff131d44b8861d63285324c2",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 8645,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/mltDecoder.js",
+            "sha256": "5e27c5424c633c4aa77f1aa9d4cc5dde95dd61871d7c8e53146d800542d3bc42",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1728,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/mltMetadata.js",
+            "sha256": "1f8c270ba8580d7cde9274e134fb38a38cd52efa6d876b2198e424f9bfa3a000",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 377,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/constant/int32ConstVector.js",
+            "sha256": "e9eacbe1c382bf900fd74fdc15c39ffcc6503b174edd75e3f8a6bf70fb071d36",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 383,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/constant/int64ConstVector.js",
+            "sha256": "3b32e671ce4736c1b59148c84f9139cd848b787bcbdef0e995106de733c831e5",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 756,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/dictionary/stringDictionaryVector.js",
+            "sha256": "7da502ce2294bba89f86e7bf79049e205c9afebe67025f41ce79afb2c9e14c1c",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2805,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/featureTable.js",
+            "sha256": "d1923252c0248018961d85bf86bbee3a5d7094cd049b206ae866c7750a1ad0a4",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 3254,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/featureTablesToGeoJson.js",
+            "sha256": "eccc16387a5d00c581521a38f2f9eebfee78f8c0d8b314e7998195cc83d98d4b",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1594,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/filter/flatSelectionVector.js",
+            "sha256": "4c900db88855b560e354efc42b84db1c13dd571fc8069b1d5def99d0e367e669",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 54,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/filter/selectionVector.js",
+            "sha256": "ef9efaf91005ceeab036a9a07b78c4187cf640eb985804f48d34216741ce2ff0",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1742,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/filter/selectionVectorUtils.js",
+            "sha256": "db1cc590a947bdea90cbd6960bc7860561bb145d98fa57706aafd1a922fe5e60",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1911,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/filter/sequenceSelectionVector.js",
+            "sha256": "74c481fb8e452637d850fe1eabb4ad577fa2b2f60de896083d06e7e78f8bcda8",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 125,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/fixedSizeVector.js",
+            "sha256": "f2d56b491aafa1136eef32f96b0ba15bb454206a8552a99cde18a3b11e9c58fb",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1044,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/bitVector.js",
+            "sha256": "10c3b80e75bbbe87cc54e3fa0becfe1bdc633fb2cd11902bfb53e16e3a278081",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 386,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/booleanFlatVector.js",
+            "sha256": "8fa886687e9e2abbbdfadcbf79dc2b33f4278887e17fbf0d644fe5701a5d4943",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 236,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/doubleFlatVector.js",
+            "sha256": "f94e04f495315590c1993ab8ade4dfad9425d13167cad72577614ed2ed788336",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 234,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/floatFlatVector.js",
+            "sha256": "d41b05b02ad952a808991b202e2c05e695fe71f9d453ca6470fd95c6ddac122d",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 234,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/int32FlatVector.js",
+            "sha256": "3a4989ec44dca7cf9b036dc609fadd66d29c0ded70224fe518caf660ae1b8a85",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 234,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/int64FlatVector.js",
+            "sha256": "26e49b6bfc3eb4dababa9c92832b390f91dfa6e498506873059dbdff19c32645",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 769,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/objectFlatVector.js",
+            "sha256": "5f54ff72147ee92e5baf4d37ef5a0c99defd858083806968cd8c9bd35dde84eb",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 594,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/flat/stringFlatVector.js",
+            "sha256": "1453bf2767c4c42822852f8e623a992f6d13d560d679d25f6aecaaa584ab2bab",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2232,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/fsst-dictionary/stringFsstDictionaryVector.js",
+            "sha256": "0df8ee7e747031f454b2f4383da586f2c33a8cf2db7ea56b2831340f8ea04fdd",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2012,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/classifyRings.js",
+            "sha256": "3f74facfc88ce8be01a86e8aaae05cf1bc3911d891b4d07cb362da00d6cb3170",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1484,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/constGeometryVector.js",
+            "sha256": "5c2df1e2f523d15cfac68bc53467a3af656d8647798e42ac56f6c5f50791c6e4",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 932,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/constGpuVector.js",
+            "sha256": "239c7b56c41d0704fc55e72bf4d70628971cdc77d43cb8eb5a8be4aab5b41521",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1515,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/flatGeometryVector.js",
+            "sha256": "e0d88243ecf989d5be5105032c2c490eda4c1dd4b6b18fe1e5599f8ec27c32d8",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 856,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/flatGpuVector.js",
+            "sha256": "d3fce5fe51681256f00ec6d922cd3387654f7bbaecf56f76805581652775bbf7",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 939,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/geometryType.js",
+            "sha256": "658dc99d10944b8c2cb6cf0cd08c4329213c3330f7897584e4afa33934db2f40",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 2261,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/geometryVector.js",
+            "sha256": "536c023bccc2240a2369fb550104c20f43aee7ea4e552bfec381d6b3f28b3dfb",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 13537,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/geometryVectorConverter.js",
+            "sha256": "9ab50ba57b2333e0eb2644f4154164908f6c93ffb8b4dae433b50cca8f5ac387",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 1643,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/gpuVector.js",
+            "sha256": "b4d67483310fd8b85cbcf441143d30fcaeeee5ecdb6e367c3901afa43568b6c0",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 53,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/topologyVector.js",
+            "sha256": "21c58fd046511ae661ec3b0e1c57981ca5ef4382d20ee763df2d2ef21fb05375",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 344,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/vertexBufferType.js",
+            "sha256": "ef2493e7981a06dd53382ee96e2977186975b286400b8751ed948ffe1f9cffa2",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 461,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/geometry/zOrderCurve.js",
+            "sha256": "a6fb15e123070bb0dfefc5ba8e2f2bc92e8f11578e7e85d5c0cb313291fdc65b",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 47,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/idVector.js",
+            "sha256": "4fd4fe7d2af7f1ebe9af681c228d7c35c1df16f44353b554c3fb7a12f9e47fcf",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 418,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/sequence/int32SequenceVector.js",
+            "sha256": "9d97db722ac101b7577eac6853d880c516440a87aaf7e82b7005479e6dcecc14",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 432,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/sequence/int64SequenceVector.js",
+            "sha256": "ec2cb3f78fbd49af2e4f128f1c169007e4edc8544b9fa56384b66cebd5a6b237",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 256,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/sequence/sequenceVector.js",
+            "sha256": "bf4353563c24d855a0c9eb8f1ecfdd613b29da858809bcfee17e96b3412ce174",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 312,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/variableSizeVector.js",
+            "sha256": "167ad1fd707756cf8723157e7c35dfb6f167b952cb92f44032cacaafd009cfb9",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 809,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/vector.js",
+            "sha256": "876cf0a101ffb115e895070b6b3a498e027255ea15b9a60b9ca515510f1cde18",
+            "source_map_marker": true
+          },
+          {
+            "bytes": 412,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/vector/vectorType.js",
+            "sha256": "c271f110354a524a0895a85000162fb09b469bbd4ee4c9b51c02d2cda97cc2d3",
+            "source_map_marker": true
+          }
+        ],
+        "dist_worker_total": 85,
+        "entries": 258,
+        "entrypoints": {
+          "main": "dist/index.js",
+          "types": "dist/index.d.ts"
+        },
+        "expanded": 1453568,
+        "integrity": "VERIFIED",
+        "inventory_sha256": "ea0136dddd32526830189c9991d29e2ed9d293c507815ccfca3a2e95018ccbd4",
+        "license": "(MIT OR Apache-2.0)",
+        "lifecycle_scripts": [],
+        "magic_checked_entries": 258,
+        "manifest": "VERIFIED",
+        "manifest_sha256": "88008d31a2b9a03f4535a38062ed78e632138722eea77d4172185a66a6404a09",
+        "name": "@maplibre/mlt",
+        "notice_status": "NOTICE_PRESENT_REVIEW_PENDING",
+        "notices": [
+          {
+            "bytes": 11978,
+            "markers": [
+              "MIT",
+              "Apache-2.0",
+              "copyright"
+            ],
+            "path": "package/LICENSE.txt",
+            "sha256": "3c0a2cc8dfe44b856c2577b4d6fe30a999557c795686d52b159a6e1659ea8023"
+          }
+        ],
+        "script_metadata_sha256": "8d006928035f980dbf7f1f60881699caeeab24ebad900a3ba2287770b8d71614",
+        "sha512": "sha512-kDjapA8mGAkSAAZr+ZF875w38PdJg7xS79oEADD7S/QdXELmd4hNHgZR/o5WRkWLBgWjKHJdHj/yRyYmU9Inbg==",
+        "standalone_js": [
+          {
+            "bytes": 2190,
+            "path": "package/dist/decoding/bigEndianDecode.js",
+            "sha256": "5ab0857af609b90d2786fbe911b700a4556fb201d1c5bf9d4be6bf4823f201ad"
+          },
+          {
+            "bytes": 4342,
+            "path": "package/dist/decoding/bigEndianDecode.js.map",
+            "sha256": "0fab2b28d86afc0342f7a53f06df0edd79c0bbd813656b142f3d16bcbbf91cd6"
+          },
+          {
+            "bytes": 12725,
+            "path": "package/dist/decoding/decodingTestUtils.js",
+            "sha256": "ed4b5c6ed51d7f44ee08d8564f3657b6daf1a54968682c0d73e81c53d9312526"
+          },
+          {
+            "bytes": 24937,
+            "path": "package/dist/decoding/decodingTestUtils.js.map",
+            "sha256": "0dc4f841996f4fb465f9911a838b571602272efe2d8fc9eaf1335918bfbd0ef0"
+          },
+          {
+            "bytes": 6828,
+            "path": "package/dist/decoding/decodingUtils.js",
+            "sha256": "cab4e31484821c1512b1bc6741ad0c43342a074ddfb24f2137bbec8f5d62fa2b"
+          },
+          {
+            "bytes": 15285,
+            "path": "package/dist/decoding/decodingUtils.js.map",
+            "sha256": "0cff822b87cd5cbc53d920eca9341734355e8a3e577da7e605cbdbc136b87424"
+          },
+          {
+            "bytes": 22866,
+            "path": "package/dist/decoding/fastPforDecoder.js",
+            "sha256": "5af664d461e4c1009d1d1ed2cdb4a0e404718078a316e8937e13f954671b40ec"
+          },
+          {
+            "bytes": 44813,
+            "path": "package/dist/decoding/fastPforDecoder.js.map",
+            "sha256": "361c0b50b52abafda7a5017899bf265041d14a0ee41aae8ea06be9dac3b3b91a"
+          },
+          {
+            "bytes": 1028,
+            "path": "package/dist/decoding/fastPforShared.js",
+            "sha256": "edd847012b77e1a7e91081676c2b35e2d7c0dd085e6ea1b559f88408b770cec0"
+          },
+          {
+            "bytes": 2505,
+            "path": "package/dist/decoding/fastPforShared.js.map",
+            "sha256": "bfa1b6f6ae0954343cccfc074d7d47e9dfc5ba8c4e87a9ee83767da779392b26"
+          },
+          {
+            "bytes": 35708,
+            "path": "package/dist/decoding/fastPforUnpack.js",
+            "sha256": "136ac87811271db02468bf7e5c304db3a916d546dc7c9420c96097bfcb7e5042"
+          },
+          {
+            "bytes": 103971,
+            "path": "package/dist/decoding/fastPforUnpack.js.map",
+            "sha256": "445a4b303499621faf01328184cca4731faef8c65d3d5e30f16f538c7b430fe0"
+          },
+          {
+            "bytes": 2103,
+            "path": "package/dist/decoding/fsstDecoder.js",
+            "sha256": "496e636d18c273627867f85b0e7794354ce1794708b6de461b0a0c61d279aa32"
+          },
+          {
+            "bytes": 3724,
+            "path": "package/dist/decoding/fsstDecoder.js.map",
+            "sha256": "2028787e5585abf4c3dbe682dc589634c8e991741466cf96dac135ae2e1c4313"
+          },
+          {
+            "bytes": 15794,
+            "path": "package/dist/decoding/geometryDecoder.js",
+            "sha256": "78c7bbbd220121a4a6e31d3dbebdf906cbe5a1686c915fc5ae15e69064706aac"
+          },
+          {
+            "bytes": 28194,
+            "path": "package/dist/decoding/geometryDecoder.js.map",
+            "sha256": "2f751e5d6d6402823e426c2fe342cf4c12fc9022d0bcadef4994060da8004571"
+          },
+          {
+            "bytes": 54,
+            "path": "package/dist/decoding/geometryScaling.js",
+            "sha256": "930a2a97c01852292be25726af9bdf714e89095c97ae7ec21312ebabca82418d"
+          },
+          {
+            "bytes": 281,
+            "path": "package/dist/decoding/geometryScaling.js.map",
+            "sha256": "097d3935ced4f60c9358c51eee80f61368a761bb33c7d2981daf42c1c503d86f"
+          },
+          {
+            "bytes": 443,
+            "path": "package/dist/decoding/intWrapper.js",
+            "sha256": "cd118f6880f78cf71e5c43f47503c445f1194a38bc07ae2c4d7b5cb96775bad2"
+          },
+          {
+            "bytes": 959,
+            "path": "package/dist/decoding/intWrapper.js.map",
+            "sha256": "e90c189c5879c70e197bd380a7a281516e394e6dcc9242d5a35d67408b5e9f1d"
+          },
+          {
+            "bytes": 22663,
+            "path": "package/dist/decoding/integerDecodingUtils.js",
+            "sha256": "8661855aec9150d6df0d4648a3c82ee61e772dcdea5a50f5580b93a7eebb2ee3"
+          },
+          {
+            "bytes": 50233,
+            "path": "package/dist/decoding/integerDecodingUtils.js.map",
+            "sha256": "494e4f4cc761e33d90244f371145930792916b4c8fb7360711b272cfa972e617"
+          },
+          {
+            "bytes": 18542,
+            "path": "package/dist/decoding/integerStreamDecoder.js",
+            "sha256": "086e4ab40891c44e67a24aae6c08f0fb3662e3af777bb078e37f33804bdffb8f"
+          },
+          {
+            "bytes": 36729,
+            "path": "package/dist/decoding/integerStreamDecoder.js.map",
+            "sha256": "df2bd16f54381740d1ef161e0306b3b791b4eb4081f4c25b71c2899d5ff045d1"
+          },
+          {
+            "bytes": 12718,
+            "path": "package/dist/decoding/mapPropertyDecoder.js",
+            "sha256": "c37275b39f9bce4ab5ab98943ef6f85402479f0a2053dcfeb9411cb977e9eded"
+          },
+          {
+            "bytes": 25601,
+            "path": "package/dist/decoding/mapPropertyDecoder.js.map",
+            "sha256": "529a8a1581379b154b3a70eebb1961a58ca81ef393d8ce6920ea24fe82f859bb"
+          },
+          {
+            "bytes": 8703,
+            "path": "package/dist/decoding/propertyDecoder.js",
+            "sha256": "c9bf11711a2f02c720f27dcf5a03b83a2086bf131ee9a132288cba056f6513c7"
+          },
+          {
+            "bytes": 17544,
+            "path": "package/dist/decoding/propertyDecoder.js.map",
+            "sha256": "1d20ec47f0cca37f7faac9c4f85196e97630f72976708074b40360833ef91683"
+          },
+          {
+            "bytes": 10612,
+            "path": "package/dist/decoding/stringDecoder.js",
+            "sha256": "aea31f7a560a7942e75efdde8e3fd7eeeac5bffdca3f09074f60c93ecb9f86d8"
+          },
+          {
+            "bytes": 20908,
+            "path": "package/dist/decoding/stringDecoder.js.map",
+            "sha256": "0a28f7e598606d1094837ffaa31013e7328d5149d89a50215421d7bb14d2ea97"
+          },
+          {
+            "bytes": 2787,
+            "path": "package/dist/decoding/unpackNullableUtils.js",
+            "sha256": "82db70c2d4e775708302ed2db7c64f5993f1da0f080d80aeff7fba75af4a4e68"
+          },
+          {
+            "bytes": 5515,
+            "path": "package/dist/decoding/unpackNullableUtils.js.map",
+            "sha256": "6dedb17562f91a2b36a6c18edcec6e109c630fd510cc6e5288873ba2d298c42a"
+          },
+          {
+            "bytes": 569,
+            "path": "package/dist/encoding/bigEndianEncode.js",
+            "sha256": "9f9d4a698a1ef341554e5a3b23a864ff4f6065b6c4b4810e58776b4821974a76"
+          },
+          {
+            "bytes": 1188,
+            "path": "package/dist/encoding/bigEndianEncode.js.map",
+            "sha256": "a060c3f399140a43447710a5d64071046734c04d21a31c7b7cf4774a13191706"
+          },
+          {
+            "bytes": 11425,
+            "path": "package/dist/encoding/constGeometryVectorEncoder.js",
+            "sha256": "d754408f5fe3a5435597b3f23167749c11fcf2052fa36542279db84c4c523885"
+          },
+          {
+            "bytes": 26851,
+            "path": "package/dist/encoding/constGeometryVectorEncoder.js.map",
+            "sha256": "a54ce39d3f129f46ad8873d9007f90743ca84118186b07ad91cad8f9309ac000"
+          },
+          {
+            "bytes": 1480,
+            "path": "package/dist/encoding/embeddedTilesetMetadataEncoder.js",
+            "sha256": "60b737a49e3745826275855d84ab35e72a10190ea26c103cc2ff348961893531"
+          },
+          {
+            "bytes": 3091,
+            "path": "package/dist/encoding/embeddedTilesetMetadataEncoder.js.map",
+            "sha256": "eb2a01897af96cb2d2dfa14e54e6d2a6745ee8ba6719f50547c6b32b6b845502"
+          },
+          {
+            "bytes": 4700,
+            "path": "package/dist/encoding/encodingUtils.js",
+            "sha256": "75c65af4d97c77b8bdc1e8c75c5eb50039794615edff4a4234e7e792f5504dac"
+          },
+          {
+            "bytes": 10347,
+            "path": "package/dist/encoding/encodingUtils.js.map",
+            "sha256": "d124082c2d287b5ceb64f75eca95bc8ab3c1b78b4eacfff7bdc000e22d6f1418"
+          },
+          {
+            "bytes": 13010,
+            "path": "package/dist/encoding/fastPforEncoder.js",
+            "sha256": "7dca31d56006750d465a0a58c9f14b8310652393efc747bd75539ae4f7cfa154"
+          },
+          {
+            "bytes": 28724,
+            "path": "package/dist/encoding/fastPforEncoder.js.map",
+            "sha256": "180ca10ab0cdea3c914c3032353496279c0f83b8a38201db9a68810693af5880"
+          },
+          {
+            "bytes": 3232,
+            "path": "package/dist/encoding/fsstEncoder.js",
+            "sha256": "55ab0e2cfcdd13be770c082eaf9bf602359e9991ce9482c952363938680785f9"
+          },
+          {
+            "bytes": 5920,
+            "path": "package/dist/encoding/fsstEncoder.js.map",
+            "sha256": "2383d7bef2b08a2e86966dfcdf5966be0727fd299b4d22f02bdbdc830a69a5b2"
+          },
+          {
+            "bytes": 25599,
+            "path": "package/dist/encoding/integerEncodingUtils.js",
+            "sha256": "90c7f48ec8003e9278737e9cf35b4da04987ad924e04e7311a6b40d1ebc16c10"
+          },
+          {
+            "bytes": 51652,
+            "path": "package/dist/encoding/integerEncodingUtils.js.map",
+            "sha256": "5af309874f681408904bf8089e44f327b011d0c2e412d89dc51a5be75acb8797"
+          },
+          {
+            "bytes": 7875,
+            "path": "package/dist/encoding/integerStreamEncoder.js",
+            "sha256": "a6d53264ddb7d2b9db13185789fe7540506f4f1ea51b31826f2ba0dceb9ef99c"
+          },
+          {
+            "bytes": 15974,
+            "path": "package/dist/encoding/integerStreamEncoder.js.map",
+            "sha256": "128a19f079ac4d19f581c7b102c90dcafb6a1a2c451c002374a794e7f11b3dd8"
+          },
+          {
+            "bytes": 12627,
+            "path": "package/dist/encoding/mapPropertyEncoder.js",
+            "sha256": "971648176296c201b0302471687deecfe0f3a1bd21df8aa8519d3cf0a43ecce3"
+          },
+          {
+            "bytes": 25544,
+            "path": "package/dist/encoding/mapPropertyEncoder.js.map",
+            "sha256": "3e02d9bc8b603dfbc51bd1d10e02d4db0b1f469995e9178218846d8f45fb591e"
+          },
+          {
+            "bytes": 15565,
+            "path": "package/dist/encoding/mltEncoder.js",
+            "sha256": "bd035182f81cad3762199cb3053f9e028e544021c62145d02d1a7da36a09d928"
+          },
+          {
+            "bytes": 32725,
+            "path": "package/dist/encoding/mltEncoder.js.map",
+            "sha256": "9316ca9b484d5d6fa00f400bef5e603ea523182fbefcc858acc3c03ec2758239"
+          },
+          {
+            "bytes": 2044,
+            "path": "package/dist/encoding/packNullableUtils.js",
+            "sha256": "c0502fec01695a7db9160ed29c60de72af8407153495cd50098d607a42c97db7"
+          },
+          {
+            "bytes": 4210,
+            "path": "package/dist/encoding/packNullableUtils.js.map",
+            "sha256": "d6a935ee53da78945e8ddef9fced2cf10fe6fd2a31e7cc77a79248e4bdb1217e"
+          },
+          {
+            "bytes": 12988,
+            "path": "package/dist/encoding/propertyEncoder.js",
+            "sha256": "5010b118538107b1e3d801ebf7af0f96aedd8e8adb93a663844d023c719193ba"
+          },
+          {
+            "bytes": 26030,
+            "path": "package/dist/encoding/propertyEncoder.js.map",
+            "sha256": "c36a0e0a84177961c0405ac926cbee2ffa01e97c7d120f21f9e5e738220708d6"
+          },
+          {
+            "bytes": 6381,
+            "path": "package/dist/encoding/stringEncoder.js",
+            "sha256": "250610ea4b10ca46b9aa47d133f80c944168038e9f530dbd9dfb8c1588289043"
+          },
+          {
+            "bytes": 12987,
+            "path": "package/dist/encoding/stringEncoder.js.map",
+            "sha256": "154d79568fc3d98b5cea912a19812fa9fb25ebbc178cdc88e83249e73177367f"
+          },
+          {
+            "bytes": 364,
+            "path": "package/dist/encoding/zOrderCurveEncoder.js",
+            "sha256": "4947e0efe872851f574683199860e3a4ae0d53246db721dabdd5dc398116e541"
+          },
+          {
+            "bytes": 997,
+            "path": "package/dist/encoding/zOrderCurveEncoder.js.map",
+            "sha256": "363abad7d053f734f0633a6aace1ab4d6a5ec8bfd85b0ed44b3c3ec6f23a98fc"
+          },
+          {
+            "bytes": 410,
+            "path": "package/dist/index.js",
+            "sha256": "07bcaad2cd3c975492b85bda9af279e4c20c4ef734853d827711949a283d3974"
+          },
+          {
+            "bytes": 1378,
+            "path": "package/dist/index.js.map",
+            "sha256": "a60d74bef17eaab4d0f632b4c634d5698d7bb0fdbbeb25678735dbefd6da9877"
+          },
+          {
+            "bytes": 381,
+            "path": "package/dist/metadata/tile/dictionaryType.js",
+            "sha256": "448e2482cba209fd39d97044e28e5ddd769f6350333eafaf99c7a0fc6c8aa537"
+          },
+          {
+            "bytes": 524,
+            "path": "package/dist/metadata/tile/dictionaryType.js.map",
+            "sha256": "a37d3934b37744a50dff64015ae391599bda88bf203a45b16e1790611a661cef"
+          },
+          {
+            "bytes": 408,
+            "path": "package/dist/metadata/tile/lengthType.js",
+            "sha256": "66f722180f41450befb112e0249cb71f18e42f4d1c469491dde2f8669f925d9e"
+          },
+          {
+            "bytes": 589,
+            "path": "package/dist/metadata/tile/lengthType.js.map",
+            "sha256": "15c47e0b4e07cfe56103bef3a4dee0aa4d93d13be536126904b7c193f23cecb9"
+          },
+          {
+            "bytes": 432,
+            "path": "package/dist/metadata/tile/logicalLevelTechnique.js",
+            "sha256": "2dcb11f10229a57b9582b0a8830f62f2812fcf39bef096ac66ea46dd763dc9b2"
+          },
+          {
+            "bytes": 528,
+            "path": "package/dist/metadata/tile/logicalLevelTechnique.js.map",
+            "sha256": "40ea1ac59d641cae2a24dbbdba31ef0683b66871eb577d88b978f839c4bce33b"
+          },
+          {
+            "bytes": 56,
+            "path": "package/dist/metadata/tile/logicalStreamType.js",
+            "sha256": "8b2d28ae0d6cc8680471beae668b32dbfa6819468c498b76fb26d7a73df72abf"
+          },
+          {
+            "bytes": 504,
+            "path": "package/dist/metadata/tile/logicalStreamType.js.map",
+            "sha256": "2062519917b916d09500eb8b4f312ac3506f76e44daf4daeecc3649cdbcc4b77"
+          },
+          {
+            "bytes": 987,
+            "path": "package/dist/metadata/tile/mapControlValue.js",
+            "sha256": "17b2290404795a3ff8cc94d899028331eb62cb1c885b44f607a252fb1b28a8a9"
+          },
+          {
+            "bytes": 1020,
+            "path": "package/dist/metadata/tile/mapControlValue.js.map",
+            "sha256": "8c02ceaf7ae48226c41a82735f4b30cd9a8075c340127012e314d999e9bae4b7"
+          },
+          {
+            "bytes": 750,
+            "path": "package/dist/metadata/tile/mapMask.js",
+            "sha256": "359ddd7a11440df9f6db8fe85097515823b2642ef1f0cc3e339620477ff550dc"
+          },
+          {
+            "bytes": 830,
+            "path": "package/dist/metadata/tile/mapMask.js.map",
+            "sha256": "af64608dc56a87cb3c48491252e39eb492d41636c06f7bd28efd5b9a76170530"
+          },
+          {
+            "bytes": 263,
+            "path": "package/dist/metadata/tile/offsetType.js",
+            "sha256": "02302ae5fdc7d020a1f29b38bcdec6ef385a02ee038a55a0e1fc205057cacbe1"
+          },
+          {
+            "bytes": 423,
+            "path": "package/dist/metadata/tile/offsetType.js.map",
+            "sha256": "009329d9da0cc0f81f87aa8154eb226bead39a2cb2454a33f456e75ba45f0863"
+          },
+          {
+            "bytes": 707,
+            "path": "package/dist/metadata/tile/physicalLevelTechnique.js",
+            "sha256": "4a3367eae7b58a462da832b956e6fd89e4fa00e695d7625404cddd619cd01398"
+          },
+          {
+            "bytes": 842,
+            "path": "package/dist/metadata/tile/physicalLevelTechnique.js.map",
+            "sha256": "5de83a8f9565fd7114ad0dd62e3679eae3b6bee0d363752b533f961dbdf83308"
+          },
+          {
+            "bytes": 341,
+            "path": "package/dist/metadata/tile/physicalStreamType.js",
+            "sha256": "9aad658683c31f0020f65dd7f616432cbcd13200f4aef42dfe5b3e18ce33de95"
+          },
+          {
+            "bytes": 463,
+            "path": "package/dist/metadata/tile/physicalStreamType.js.map",
+            "sha256": "efd962684a805e1e9bfb18fb67d820fb615cbf301cb47c668ea455c76e480d30"
+          },
+          {
+            "bytes": 655,
+            "path": "package/dist/metadata/tile/scalarType.js",
+            "sha256": "d6de19e202f9746ee369776672580103afb1673088e795e550b244a7098da7b6"
+          },
+          {
+            "bytes": 590,
+            "path": "package/dist/metadata/tile/scalarType.js.map",
+            "sha256": "a505b33a5d2dd45df39a714ad2f59c834306c8e63bc85beb5244f921bdca887b"
+          },
+          {
+            "bytes": 5079,
+            "path": "package/dist/metadata/tile/streamMetadataDecoder.js",
+            "sha256": "167485a33b424031d9380c199abe253f3cbe60ed44dfa530d8e3f08f13cbbc28"
+          },
+          {
+            "bytes": 10743,
+            "path": "package/dist/metadata/tile/streamMetadataDecoder.js.map",
+            "sha256": "06331585f7b589fdb5ed5fd1bef4e99feb10249ac29d8acc0899448888cc3cf8"
+          },
+          {
+            "bytes": 4303,
+            "path": "package/dist/metadata/tileset/embeddedTilesetMetadataDecoder.js",
+            "sha256": "88a2e14bb8307fa92732a929cdb979cd3a298c2197fa4fcdf84db08a6b8ceccf"
+          },
+          {
+            "bytes": 9040,
+            "path": "package/dist/metadata/tileset/embeddedTilesetMetadataDecoder.js.map",
+            "sha256": "b8a9a900ba17a42e1457bb93bef60d17fa0d4d638419f4fae2817985e68d285b"
+          },
+          {
+            "bytes": 485,
+            "path": "package/dist/metadata/tileset/tilesetMetadata.js",
+            "sha256": "ae673431e33ccb5f20376ac03396ec69ca125837d088b0678c0277e38e3a159e"
+          },
+          {
+            "bytes": 2992,
+            "path": "package/dist/metadata/tileset/tilesetMetadata.js.map",
+            "sha256": "d9f1bc7fb58931c03b31540e664eef0ddfc5b6d578efbda2a6e5212632fc67bb"
+          },
+          {
+            "bytes": 7723,
+            "path": "package/dist/metadata/tileset/typeMap.js",
+            "sha256": "c9961281333325172fff24eda5b8eeaf91ed2766ff131d44b8861d63285324c2"
+          },
+          {
+            "bytes": 12983,
+            "path": "package/dist/metadata/tileset/typeMap.js.map",
+            "sha256": "3b0a110425271b95b7b931bdad79a396275aa47fc4211e21aba9ad29dc9870f4"
+          },
+          {
+            "bytes": 8645,
+            "path": "package/dist/mltDecoder.js",
+            "sha256": "5e27c5424c633c4aa77f1aa9d4cc5dde95dd61871d7c8e53146d800542d3bc42"
+          },
+          {
+            "bytes": 16957,
+            "path": "package/dist/mltDecoder.js.map",
+            "sha256": "69995a66fa2f7f56817299af136ab2a4df8faa615b8664cfe86f406fecb9095f"
+          },
+          {
+            "bytes": 1728,
+            "path": "package/dist/mltMetadata.js",
+            "sha256": "1f8c270ba8580d7cde9274e134fb38a38cd52efa6d876b2198e424f9bfa3a000"
+          },
+          {
+            "bytes": 1641,
+            "path": "package/dist/mltMetadata.js.map",
+            "sha256": "8a8fbb59f85f02565f27b246d44ffe494e1d6b40888c4e523bf72f0457dd28ea"
+          },
+          {
+            "bytes": 377,
+            "path": "package/dist/vector/constant/int32ConstVector.js",
+            "sha256": "e9eacbe1c382bf900fd74fdc15c39ffcc6503b174edd75e3f8a6bf70fb071d36"
+          },
+          {
+            "bytes": 1033,
+            "path": "package/dist/vector/constant/int32ConstVector.js.map",
+            "sha256": "66368f3041a770d7471c344607a69a7616d4dc3893a78d20005bf88cb3182a9a"
+          },
+          {
+            "bytes": 383,
+            "path": "package/dist/vector/constant/int64ConstVector.js",
+            "sha256": "3b32e671ce4736c1b59148c84f9139cd848b787bcbdef0e995106de733c831e5"
+          },
+          {
+            "bytes": 1045,
+            "path": "package/dist/vector/constant/int64ConstVector.js.map",
+            "sha256": "e58c2096d8269e1f59310c63b5f6ef5f2b9b9864c6d0c6c67ffac14a5b66c2e6"
+          },
+          {
+            "bytes": 756,
+            "path": "package/dist/vector/dictionary/stringDictionaryVector.js",
+            "sha256": "7da502ce2294bba89f86e7bf79049e205c9afebe67025f41ce79afb2c9e14c1c"
+          },
+          {
+            "bytes": 1710,
+            "path": "package/dist/vector/dictionary/stringDictionaryVector.js.map",
+            "sha256": "adfbf8196c2057759411bc86caab00956b5b3340afbc38d61f0c50d789e93199"
+          },
+          {
+            "bytes": 2805,
+            "path": "package/dist/vector/featureTable.js",
+            "sha256": "d1923252c0248018961d85bf86bbee3a5d7094cd049b206ae866c7750a1ad0a4"
+          },
+          {
+            "bytes": 5965,
+            "path": "package/dist/vector/featureTable.js.map",
+            "sha256": "7f32b7563c2f42d5ab8544d2574c3d1fabac4649d20ad65f9cfa10ab6fe87e8a"
+          },
+          {
+            "bytes": 3254,
+            "path": "package/dist/vector/featureTablesToGeoJson.js",
+            "sha256": "eccc16387a5d00c581521a38f2f9eebfee78f8c0d8b314e7998195cc83d98d4b"
+          },
+          {
+            "bytes": 6073,
+            "path": "package/dist/vector/featureTablesToGeoJson.js.map",
+            "sha256": "d2290319a38130ed399be870eafc15f5e0784c08584a5f270a6d479f287902aa"
+          },
+          {
+            "bytes": 1594,
+            "path": "package/dist/vector/filter/flatSelectionVector.js",
+            "sha256": "4c900db88855b560e354efc42b84db1c13dd571fc8069b1d5def99d0e367e669"
+          },
+          {
+            "bytes": 3001,
+            "path": "package/dist/vector/filter/flatSelectionVector.js.map",
+            "sha256": "1dca80fcbe9e1ce52c0f1cf4ea107c78ee4af78c55519721de5769c017dc660b"
+          },
+          {
+            "bytes": 54,
+            "path": "package/dist/vector/filter/selectionVector.js",
+            "sha256": "ef9efaf91005ceeab036a9a07b78c4187cf640eb985804f48d34216741ce2ff0"
+          },
+          {
+            "bytes": 645,
+            "path": "package/dist/vector/filter/selectionVector.js.map",
+            "sha256": "013de8254a0166dba38341d028331b5504ce682f6535d6daf1960d86943e63b9"
+          },
+          {
+            "bytes": 1742,
+            "path": "package/dist/vector/filter/selectionVectorUtils.js",
+            "sha256": "db1cc590a947bdea90cbd6960bc7860561bb145d98fa57706aafd1a922fe5e60"
+          },
+          {
+            "bytes": 3125,
+            "path": "package/dist/vector/filter/selectionVectorUtils.js.map",
+            "sha256": "23fa4778a605651baa16bbf85d4ca0f8afcf6643bb661b3e1008d0d1abc87e8d"
+          },
+          {
+            "bytes": 1911,
+            "path": "package/dist/vector/filter/sequenceSelectionVector.js",
+            "sha256": "74c481fb8e452637d850fe1eabb4ad577fa2b2f60de896083d06e7e78f8bcda8"
+          },
+          {
+            "bytes": 4009,
+            "path": "package/dist/vector/filter/sequenceSelectionVector.js.map",
+            "sha256": "bd887e202fde9423164efce429a1b27e631add55727cd60e1c8f7e2e755e5ed2"
+          },
+          {
+            "bytes": 125,
+            "path": "package/dist/vector/fixedSizeVector.js",
+            "sha256": "f2d56b491aafa1136eef32f96b0ba15bb454206a8552a99cde18a3b11e9c58fb"
+          },
+          {
+            "bytes": 353,
+            "path": "package/dist/vector/fixedSizeVector.js.map",
+            "sha256": "7fa354bf27933e369305c109add834904ce0ebc15641786b0d48f02185d24684"
+          },
+          {
+            "bytes": 1044,
+            "path": "package/dist/vector/flat/bitVector.js",
+            "sha256": "10c3b80e75bbbe87cc54e3fa0becfe1bdc633fb2cd11902bfb53e16e3a278081"
+          },
+          {
+            "bytes": 2462,
+            "path": "package/dist/vector/flat/bitVector.js.map",
+            "sha256": "7f74fc4a6331185779086c224714a8a531fcc1e29101e3068a98b87fbc5b85dc"
+          },
+          {
+            "bytes": 386,
+            "path": "package/dist/vector/flat/booleanFlatVector.js",
+            "sha256": "8fa886687e9e2abbbdfadcbf79dc2b33f4278887e17fbf0d644fe5701a5d4943"
+          },
+          {
+            "bytes": 1016,
+            "path": "package/dist/vector/flat/booleanFlatVector.js.map",
+            "sha256": "46dc6ee2079d9728fc880ba9019cf6c868bb192cfef46278f7a62a8f23b280c8"
+          },
+          {
+            "bytes": 236,
+            "path": "package/dist/vector/flat/doubleFlatVector.js",
+            "sha256": "f94e04f495315590c1993ab8ade4dfad9425d13167cad72577614ed2ed788336"
+          },
+          {
+            "bytes": 574,
+            "path": "package/dist/vector/flat/doubleFlatVector.js.map",
+            "sha256": "cd41656d1baed473fac933b8e08c2929f2f15739fbdd82e19bbdad5926643c47"
+          },
+          {
+            "bytes": 234,
+            "path": "package/dist/vector/flat/floatFlatVector.js",
+            "sha256": "d41b05b02ad952a808991b202e2c05e695fe71f9d453ca6470fd95c6ddac122d"
+          },
+          {
+            "bytes": 570,
+            "path": "package/dist/vector/flat/floatFlatVector.js.map",
+            "sha256": "f2f1ced936050137c22a71fe2e00d61e898a75894101fda1c797ea3e60a6021e"
+          },
+          {
+            "bytes": 234,
+            "path": "package/dist/vector/flat/int32FlatVector.js",
+            "sha256": "3a4989ec44dca7cf9b036dc609fadd66d29c0ded70224fe518caf660ae1b8a85"
+          },
+          {
+            "bytes": 582,
+            "path": "package/dist/vector/flat/int32FlatVector.js.map",
+            "sha256": "82ebc8c160a921a6e198c018921e130a3900e0fee1f1d69ea6f2b11ab605af57"
+          },
+          {
+            "bytes": 234,
+            "path": "package/dist/vector/flat/int64FlatVector.js",
+            "sha256": "26e49b6bfc3eb4dababa9c92832b390f91dfa6e498506873059dbdff19c32645"
+          },
+          {
+            "bytes": 588,
+            "path": "package/dist/vector/flat/int64FlatVector.js.map",
+            "sha256": "b7ead815b09f1f7a86501369d3d64680d6117b607443de27d2a6e8b662e9524b"
+          },
+          {
+            "bytes": 769,
+            "path": "package/dist/vector/flat/objectFlatVector.js",
+            "sha256": "5f54ff72147ee92e5baf4d37ef5a0c99defd858083806968cd8c9bd35dde84eb"
+          },
+          {
+            "bytes": 1380,
+            "path": "package/dist/vector/flat/objectFlatVector.js.map",
+            "sha256": "2875c2b91a33dd616658024d6937a2cc5a3e8a9c8fb8e3ed22baef69082f91e9"
+          },
+          {
+            "bytes": 594,
+            "path": "package/dist/vector/flat/stringFlatVector.js",
+            "sha256": "1453bf2767c4c42822852f8e623a992f6d13d560d679d25f6aecaaa584ab2bab"
+          },
+          {
+            "bytes": 1374,
+            "path": "package/dist/vector/flat/stringFlatVector.js.map",
+            "sha256": "e522d58f469c59312564bd096be461bd7af51396ec604616066000f72f5e7dbf"
+          },
+          {
+            "bytes": 2232,
+            "path": "package/dist/vector/fsst-dictionary/stringFsstDictionaryVector.js",
+            "sha256": "0df8ee7e747031f454b2f4383da586f2c33a8cf2db7ea56b2831340f8ea04fdd"
+          },
+          {
+            "bytes": 4744,
+            "path": "package/dist/vector/fsst-dictionary/stringFsstDictionaryVector.js.map",
+            "sha256": "5aaf1ad980a358e8a2aacfdb185134b1e01f92ebfc04c010f9460361e32030d3"
+          },
+          {
+            "bytes": 2012,
+            "path": "package/dist/vector/geometry/classifyRings.js",
+            "sha256": "3f74facfc88ce8be01a86e8aaae05cf1bc3911d891b4d07cb362da00d6cb3170"
+          },
+          {
+            "bytes": 3363,
+            "path": "package/dist/vector/geometry/classifyRings.js.map",
+            "sha256": "b8aba2ecb383ef426d78bd56cef80f8be76f3da2c4300eab8312a7f3a3b34f07"
+          },
+          {
+            "bytes": 1484,
+            "path": "package/dist/vector/geometry/constGeometryVector.js",
+            "sha256": "5c2df1e2f523d15cfac68bc53467a3af656d8647798e42ac56f6c5f50791c6e4"
+          },
+          {
+            "bytes": 3417,
+            "path": "package/dist/vector/geometry/constGeometryVector.js.map",
+            "sha256": "0f4b146f3574daf385fde2bd738007f2fca355b8b0213bbcae2ae53029b85327"
+          },
+          {
+            "bytes": 932,
+            "path": "package/dist/vector/geometry/constGpuVector.js",
+            "sha256": "239c7b56c41d0704fc55e72bf4d70628971cdc77d43cb8eb5a8be4aab5b41521"
+          },
+          {
+            "bytes": 2022,
+            "path": "package/dist/vector/geometry/constGpuVector.js.map",
+            "sha256": "63e1ce50e3e3a1efae2513ae73197c6ab51de1f4a03590abda95fdad8532141f"
+          },
+          {
+            "bytes": 1515,
+            "path": "package/dist/vector/geometry/flatGeometryVector.js",
+            "sha256": "e0d88243ecf989d5be5105032c2c490eda4c1dd4b6b18fe1e5599f8ec27c32d8"
+          },
+          {
+            "bytes": 3518,
+            "path": "package/dist/vector/geometry/flatGeometryVector.js.map",
+            "sha256": "add3e1143c6e87d441b7e271044b67fc1f8ed06526b8c6b12b12eb604cb25c16"
+          },
+          {
+            "bytes": 856,
+            "path": "package/dist/vector/geometry/flatGpuVector.js",
+            "sha256": "d3fce5fe51681256f00ec6d922cd3387654f7bbaecf56f76805581652775bbf7"
+          },
+          {
+            "bytes": 1932,
+            "path": "package/dist/vector/geometry/flatGpuVector.js.map",
+            "sha256": "40c2141ea1de2dce2fce8fd36b94c06f85e05532eb5b078e17afd5dd2b6f7c98"
+          },
+          {
+            "bytes": 939,
+            "path": "package/dist/vector/geometry/geometryType.js",
+            "sha256": "658dc99d10944b8c2cb6cf0cd08c4329213c3330f7897584e4afa33934db2f40"
+          },
+          {
+            "bytes": 727,
+            "path": "package/dist/vector/geometry/geometryType.js.map",
+            "sha256": "312d94f11ec5791954aaa1e053c91e0fbcb1c27c07c25cae33b760c9aed3a88f"
+          },
+          {
+            "bytes": 2261,
+            "path": "package/dist/vector/geometry/geometryVector.js",
+            "sha256": "536c023bccc2240a2369fb550104c20f43aee7ea4e552bfec381d6b3f28b3dfb"
+          },
+          {
+            "bytes": 5070,
+            "path": "package/dist/vector/geometry/geometryVector.js.map",
+            "sha256": "b02aabf341df72d38e7570606f60654aeb27470c93b5df21a263d3d1cffcde35"
+          },
+          {
+            "bytes": 13537,
+            "path": "package/dist/vector/geometry/geometryVectorConverter.js",
+            "sha256": "9ab50ba57b2333e0eb2644f4154164908f6c93ffb8b4dae433b50cca8f5ac387"
+          },
+          {
+            "bytes": 26802,
+            "path": "package/dist/vector/geometry/geometryVectorConverter.js.map",
+            "sha256": "a76ef1f5cec50aafd3e05d1462433a0cdfe36c706ea3852b74c1fde36529cc23"
+          },
+          {
+            "bytes": 1643,
+            "path": "package/dist/vector/geometry/gpuVector.js",
+            "sha256": "b4d67483310fd8b85cbcf441143d30fcaeeee5ecdb6e367c3901afa43568b6c0"
+          },
+          {
+            "bytes": 3218,
+            "path": "package/dist/vector/geometry/gpuVector.js.map",
+            "sha256": "78c86bbd543eb8a6298d4b1e4fc4d306d84577880cf926f27a1e2c44dde9dccb"
+          },
+          {
+            "bytes": 53,
+            "path": "package/dist/vector/geometry/topologyVector.js",
+            "sha256": "21c58fd046511ae661ec3b0e1c57981ca5ef4382d20ee763df2d2ef21fb05375"
+          },
+          {
+            "bytes": 327,
+            "path": "package/dist/vector/geometry/topologyVector.js.map",
+            "sha256": "f357a240ba2b13e6178ab6cf7d87341015195a05dd8ae601e579f7142e89c76c"
+          },
+          {
+            "bytes": 344,
+            "path": "package/dist/vector/geometry/vertexBufferType.js",
+            "sha256": "ef2493e7981a06dd53382ee96e2977186975b286400b8751ed948ffe1f9cffa2"
+          },
+          {
+            "bytes": 384,
+            "path": "package/dist/vector/geometry/vertexBufferType.js.map",
+            "sha256": "67e0b94de8fd964769b8fc9a0eaf878f1db57156acdcddf755d9b8c9f1fb357a"
+          },
+          {
+            "bytes": 461,
+            "path": "package/dist/vector/geometry/zOrderCurve.js",
+            "sha256": "a6fb15e123070bb0dfefc5ba8e2f2bc92e8f11578e7e85d5c0cb313291fdc65b"
+          },
+          {
+            "bytes": 1216,
+            "path": "package/dist/vector/geometry/zOrderCurve.js.map",
+            "sha256": "6d17fcae9e9262110d248488ecd4838efa7510f8eeeef47f8449cd323dcfa2dc"
+          },
+          {
+            "bytes": 47,
+            "path": "package/dist/vector/idVector.js",
+            "sha256": "4fd4fe7d2af7f1ebe9af681c228d7c35c1df16f44353b554c3fb7a12f9e47fcf"
+          },
+          {
+            "bytes": 860,
+            "path": "package/dist/vector/idVector.js.map",
+            "sha256": "f59be5bb52c03f47b10917d53f2db6cf8f73f770dbb26e25891f590f1c4d8d83"
+          },
+          {
+            "bytes": 418,
+            "path": "package/dist/vector/sequence/int32SequenceVector.js",
+            "sha256": "9d97db722ac101b7577eac6853d880c516440a87aaf7e82b7005479e6dcecc14"
+          },
+          {
+            "bytes": 1076,
+            "path": "package/dist/vector/sequence/int32SequenceVector.js.map",
+            "sha256": "6e1ce337155155dd2233d97d7a26ee9a87212af20cc293f8c0e7044d569ecd0c"
+          },
+          {
+            "bytes": 432,
+            "path": "package/dist/vector/sequence/int64SequenceVector.js",
+            "sha256": "ec2cb3f78fbd49af2e4f128f1c169007e4edc8544b9fa56384b66cebd5a6b237"
+          },
+          {
+            "bytes": 1113,
+            "path": "package/dist/vector/sequence/int64SequenceVector.js.map",
+            "sha256": "d53719a88bd03c14024b6b7b6d24e30eea1fdf29fc6ee3fe58d68c542125e6be"
+          },
+          {
+            "bytes": 256,
+            "path": "package/dist/vector/sequence/sequenceVector.js",
+            "sha256": "bf4353563c24d855a0c9eb8f1ecfdd613b29da858809bcfee17e96b3412ce174"
+          },
+          {
+            "bytes": 715,
+            "path": "package/dist/vector/sequence/sequenceVector.js.map",
+            "sha256": "f9aa8d00c7ac1cb667ad8a96b6c6cd36432f4feabf01a50cd4d0a4038f8174ad"
+          },
+          {
+            "bytes": 312,
+            "path": "package/dist/vector/variableSizeVector.js",
+            "sha256": "167ad1fd707756cf8723157e7c35dfb6f167b952cb92f44032cacaafd009cfb9"
+          },
+          {
+            "bytes": 794,
+            "path": "package/dist/vector/variableSizeVector.js.map",
+            "sha256": "e0fb00a6b7516edf7fcfe47fbd1b681b1b0da9f4bd00e34e9049976b26beb857"
+          },
+          {
+            "bytes": 809,
+            "path": "package/dist/vector/vector.js",
+            "sha256": "876cf0a101ffb115e895070b6b3a498e027255ea15b9a60b9ca515510f1cde18"
+          },
+          {
+            "bytes": 2015,
+            "path": "package/dist/vector/vector.js.map",
+            "sha256": "847e33918cd1a570b221ae2e009d572a093a51b20bac0c22ede1d5403914c765"
+          },
+          {
+            "bytes": 412,
+            "path": "package/dist/vector/vectorType.js",
+            "sha256": "c271f110354a524a0895a85000162fb09b469bbd4ee4c9b51c02d2cda97cc2d3"
+          },
+          {
+            "bytes": 428,
+            "path": "package/dist/vector/vectorType.js.map",
+            "sha256": "27f1dc1554effa9d50293f3be6b938db253b3967f3ae9c8f6d8dbcb7ea372dbd"
+          }
+        ],
+        "static_safety": "BOUNDED_SCAN_NO_HARD_FINDING",
+        "version": "1.4.0"
+      },
+      {
+        "advisory_status": "PRIOR_NO_MATCHES_NOT_CLEARANCE",
+        "bundle_status": "NO_NAMED_BUNDLE_FINDING_NOT_CLEARANCE",
+        "bundled": [],
+        "clearance": "REVIEW_REQUIRED",
+        "compressed": 8194,
+        "direct_entrypoints": [
+          {
+            "field": "main",
+            "path": "package/dist/index.es.js",
+            "present": true
+          },
+          {
+            "field": "types",
+            "path": "package/dist/index.d.ts",
+            "present": true
+          }
+        ],
+        "dist_worker_inventory": [
+          {
+            "bytes": 5646,
+            "import_markers": 0,
+            "licence_marker": false,
+            "path": "package/dist/index.es.js",
+            "sha256": "f600d50127e1d0ac27d76e1ed3dc046c8c16562773048e8bd46f86626742f71b",
+            "source_map_marker": true
+          }
+        ],
+        "dist_worker_total": 1,
+        "entries": 13,
+        "entrypoints": {
+          "main": "dist/index.es.js",
+          "types": "dist/index.d.ts"
+        },
+        "expanded": 39936,
+        "integrity": "VERIFIED",
+        "inventory_sha256": "13befbf68c76a66e534212f5248b5bdda0c1731b3babdff1ff86110679b90bcb",
+        "license": "MIT",
+        "lifecycle_scripts": [],
+        "magic_checked_entries": 13,
+        "manifest": "VERIFIED",
+        "manifest_sha256": "509f0d92cff9a83ae9cd6fde17f1ff65d7a818eaa3450a2066a99a863fe47a55",
+        "name": "@maplibre/vt-pbf",
+        "notice_status": "NOTICE_PRESENT_REVIEW_PENDING",
+        "notices": [
+          {
+            "bytes": 2785,
+            "markers": [
+              "MIT",
+              "BSD",
+              "copyright"
+            ],
+            "path": "package/LICENSE",
+            "sha256": "4c61c5753d4b021bc3b07f21d2a830506974ce200c19cfadf3d4a25e747fc853"
+          }
+        ],
+        "script_metadata_sha256": "259df3321f396df1f564a377f79058bd8265c71460dd3bfa06bb4acf855f9ed6",
+        "sha512": "sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==",
+        "standalone_js": [
+          {
+            "bytes": 5646,
+            "path": "package/dist/index.es.js",
+            "sha256": "f600d50127e1d0ac27d76e1ed3dc046c8c16562773048e8bd46f86626742f71b"
+          },
+          {
+            "bytes": 13394,
+            "path": "package/dist/index.es.js.map",
+            "sha256": "e168461fb07e7779da81e42f0c94bf14cbab38cd72246ad89f10d1bfa88c9716"
+          }
+        ],
+        "static_safety": "BOUNDED_SCAN_NO_HARD_FINDING",
+        "version": "4.3.3"
+      }
+    ]
+  },
+  "cumulative": {
+    "compressed_bytes": 8441876,
+    "expanded_bytes": 41809920,
+    "completed_entry_count": 1565,
+    "failed_archive_entry_upper_bound": 28,
+    "conservative_entry_charge": 1593
+  },
+  "review": "29 tests, two additional complete static inspections, third exact @types/geojson tarball SHA512 verification and decompression preceded NONREGULAR_ENTRY, offending type/path not logged. Cannot infer directory versus link/extension/other. 11/28 inspected; 12 unique downloads,16 untouched. No replay or new execution."
+}
