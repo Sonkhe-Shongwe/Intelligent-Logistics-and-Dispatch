@@ -136,7 +136,7 @@ class Regression(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);host=root/'host';solver=root/'solver';(host/'wwwroot').mkdir(parents=True);solver.mkdir()
             with patch.object(original,'stage',return_value=(host,solver)) as old: self.assertEqual(stage(root,None),(host,solver));old.assert_called_once_with(root,None)
-            h,j=page();self.assertEqual((host/'wwwroot'/'index.html').read_text(),h);self.assertEqual((host/'wwwroot'/'joint.mjs').read_text(),j)
+            h,j=page();self.assertEqual((host/'wwwroot'/'index.html').read_text(encoding='utf-8'),h);self.assertEqual((host/'wwwroot'/'joint.mjs').read_text(encoding='utf-8'),j)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

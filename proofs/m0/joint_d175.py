@@ -111,12 +111,15 @@ def preflight(head):
     return m,curl,cache
 
 
-def offline_gate():
+def offline_gate(report=lambda name:None):
     env={k:v for k,v in os.environ.items() if not k.upper().startswith('PYTHON')}
     for name in ('joint_guard.py','joint_policy.py','joint_components.py','joint_run.py','joint_controller.py','joint_launch.py','joint_acquire.py','joint_d173.py','joint_controller_d174.py','joint_d174.py','joint_browser_d175.py','joint_controller_d175.py','joint_d175.py'):
         print('Offline gate: '+name,flush=True)
-        p=subprocess.run([sys.executable,'-B','-E','-s',str(HERE/name)],cwd=HERE,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
-        need(p.returncode==0 and len(p.stdout)<65536,'OFFLINE_GATE')
+        try:p=subprocess.run([sys.executable,'-B','-E','-s',str(HERE/name)],cwd=HERE,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
+        except subprocess.TimeoutExpired:
+            report(name);raise ValueError('OFFLINE_GATE_TIMEOUT') from None
+        if p.returncode!=0 or len(p.stdout)>=65536:
+            report(name);raise ValueError('OFFLINE_GATE')
 
 
 def reserve(root,initial,save):
@@ -147,7 +150,7 @@ def prepare_assets(curl,pins,cache,root,receipt,persist,unpack,tar,*,identity=cu
 def owner(head):
     journal=None;receipt={'id':TASK,'head':head,'authority':'D-175','state':'HELD','code':'PREFLIGHT_HELD','npm_advisory_reserved':0,'npm_archive_reserved':0,'npm':[],'geographic_provider_requests':0,'physical_acceptance':False}
     try:
-        m,curl,cache=preflight(head);offline_gate()
+        m,curl,cache=preflight(head);offline_gate(lambda name:receipt.update(offline_failed_module=name))
         import joint_guard as g
         import joint_launch as old
         import joint_acquire as a
@@ -237,6 +240,16 @@ class Regression(unittest.TestCase):
     def test_prior_d174(self):
         r=dict(id='D174-P014-JOINT-03',head='79b3f7947c69a4c9941e7dc6f2ed7556dfbc8498',state='HELD',npm_advisory_reserved=1,npm_archive_reserved=0,physical_acceptance=False,cache='VERIFIED_HIT',cache_sha256='6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451');prior_d174(json.dumps(r));r['npm_archive_reserved']=1
         with self.assertRaisesRegex(ValueError,'PRIOR_D174_RECEIPT'):prior_d174(json.dumps(r))
+    def test_offline_gate_reports_module(self):
+        report=Mock();ok=subprocess.CompletedProcess([],0,b'ok');bad=subprocess.CompletedProcess([],1,b'private output')
+        with patch.object(subprocess,'run',side_effect=[ok,bad]) as run,patch('builtins.print'):
+            with self.assertRaisesRegex(ValueError,'^OFFLINE_GATE$'):offline_gate(report)
+        report.assert_called_once_with('joint_policy.py');self.assertEqual(run.call_count,2)
+    def test_offline_gate_timeout(self):
+        report=Mock()
+        with patch.object(subprocess,'run',side_effect=subprocess.TimeoutExpired('private',30)) as run,patch('builtins.print'):
+            with self.assertRaisesRegex(ValueError,'^OFFLINE_GATE_TIMEOUT$'):offline_gate(report)
+        report.assert_called_once_with('joint_guard.py');run.assert_called_once()
     def test_curl_pin(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'curl.exe';p.write_bytes(b'x');f=Mock()

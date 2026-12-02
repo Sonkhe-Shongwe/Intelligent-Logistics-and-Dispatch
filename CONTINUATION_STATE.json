@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D175-OWNER-LOCAL-HANDOFF",
-    "parent_sha": "365d78336084f4267e160b54debf12a8eba7cf0e",
+    "id": "LAP-P014-D175-ENCODING-SOURCE",
+    "parent_sha": "19a1a238bbb56172cf8da5ac2b9c7ad0589ffa4c",
     "date": "2026-12-02",
-    "scope": "Exact D-175 browser-diagnostic cache-only activation published; owner-local receipt requested; no physical execution observed",
+    "scope": "Reconcile pre-consent failure and exact tested encoding correction, supersede old activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-175 browser diagnostic recovery source and activation verified, 112 current Python checks across 11 modules, five simulated JS scenarios; physical result outstanding. No archive GET. Prior three consumed.",
-    "next_action": "Owner syncs clean main then executes exact manifest-introducing commit with joint_d175.py in existing Administrator PowerShell. Local preflight matches exact prior three journals, cache, curl identity, 13-module offline tests, explicit START. Open printed loopback URL immediately within 75s in ordinary non-elevated browser; stay visible until page says FINISHED or HELD, then return to PowerShell (leave tab open until instructed), wait for terminal receipt. No replay after START or ambiguous outcome; preserve cache/journals. Review and disarm before further action; no acceptance until actual joint gates reviewed.",
+    "status": "IN_PROGRESS",
+    "scope": "D-175 preflight stopped before consent/journal/traffic, UTF-8 test corrected; 114/114 current available non-UTF-8 checks, owner-local physical allowance unused per evidence.",
+    "next_action": "Publish corrected exact activation under same unused ID only after pin verification; owner local prior-journal absence and all 13 offline gates before START; no repeat of any consumed operation.",
     "read": [
+      "docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md",
       "docs/engineering/m0/P0_14_D175_BROWSER_DIAGNOSTIC_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D174_CACHE_ONLY_PREPARATION_2026-12-02.md",
@@ -185,11 +186,12 @@
       "D-174 separate exact 26-file activation, includes both consumed manifests and all prior D-173 source pins unchanged; source review verified only advisory transfer call in new launcher, no cache writes or GET. Owner-local request only; no new npm/physical execution by assistant. P0.14 NOT_RUN.",
       "D-174 full owner-pasted receipt: VERIFIED_HIT, one empty advisory 828ms, zero archive GET, four build exits0 (8656ms), baseline32 span32467ms, browser events5/end1, joint partial19 span19149ms min1.644GiB, WAIT_HELD stage JOINT, full cleanup true, no full joint or solver evidence. Exact cause unknown, likely begin-index10 wait; consumed/disarmed. No new points. See docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
       "D-175 owner confirms switching away during D-174; likely visibility loss, not conclusively proven. D-175 approval recorded, 112/112 Python tests across 11 exact modules including 36 new-module checks, five mocked JS scenarios PASS after status-overwrite correction. Source only; all prior consumed, no credit.",
-      "D-175 exact 30-pin activation published/requested, including all D-174 pins unchanged and three consumed manifests. One advisory transfer only, no archive GET/cache mutation. Physical test not executed by assistant. P0.14 outstanding."
+      "D-175 exact 30-pin activation published/requested, including all D-174 pins unchanged and three consumed manifests. One advisory transfer only, no archive GET/cache mutation. Physical test not executed by assistant. P0.14 outstanding.",
+      "D-175 original activation pre-consent OFFLINE_GATE; standalone Windows 7/8 test_stage default decode mismatch; reproduced under ASCII then fixed explicit UTF8, 114/114 current available tests exit0, simulated cp437/cp1252 browser8/8 each. Two new failure-module/timeout tests. No journal reserved in shown invocation; no requests. Supersede exact old activation, retain same unused single physical authority. See docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D175-P014-JOINT-04",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "365d78336084f4267e160b54debf12a8eba7cf0e",
       "source_tree": "2792db873355f7226b1fdc0b4ca896143b7fc54c",
       "script": "proofs/m0/joint_d175.py",
@@ -281,6 +283,18 @@
         "review": "HELD_JOINT_BROWSER_PROGRESS",
         "consumed": true,
         "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
+      },
+      "preflight_result": {
+        "activation_sha": "19a1a238bbb56172cf8da5ac2b9c7ad0589ffa4c",
+        "state": "HELD",
+        "code": "OFFLINE_GATE",
+        "module": "joint_browser_d175.py",
+        "standalone": "7/8, test_stage encoding mismatch",
+        "npm_advisory_reserved": 0,
+        "npm_archive_reserved": 0,
+        "physical_started": false,
+        "consumed_by_invocation": false,
+        "evidence": "owner screenshot and pasted test output"
       }
     }
   },
