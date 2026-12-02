@@ -32,7 +32,10 @@ app.Use(async (c, next) => {
 var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
 types.Mappings[".mjs"]="text/javascript";
 app.UseDefaultFiles(); app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider=types });
-app.MapGet("/state", () => Results.Json(new { start=File.Exists(Path.Combine(root,"start")) }));
+app.MapGet("/state", () => {
+    var file=Path.Combine(root,"start");
+    return Results.Json(new { start_ms=File.Exists(file) ? long.Parse(File.ReadAllText(file), System.Globalization.CultureInfo.InvariantCulture) : 0L });
+});
 app.MapPost("/event", async Task<IResult> (HttpContext c) => {
     if (c.Request.Headers.Origin.ToString() != "http://"+c.Request.Host.Value) return Results.StatusCode(403);
     using var doc = await System.Text.Json.JsonDocument.ParseAsync(c.Request.Body);
@@ -52,6 +55,7 @@ const T=Array.from({length:100},(_,i)=>({type:'Feature',id:i,properties:{id:i},g
 const fc=features=>({type:'FeatureCollection',features});
 const list=document.getElementById('list'), status=document.getElementById('status');
 let filter=false, selected=-1, failed=false;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')failed=true});
 const map=new Map({container:'map',center:[28,-26],zoom:9,style:{version:8,sources:{},layers:[{id:'base',type:'background',paint:{'background-color':'#edf3f7'}}]},attributionControl:false,renderWorldCopies:false,interactive:false});
 map.on('error',()=>{failed=true});
 const ids=()=>A.filter(x=>!filter||x.properties.active).map(x=>x.id);
@@ -67,17 +71,19 @@ map.once('load',async()=>{try{
  map.fitBounds([[27.72,-26.25],[28.32,-25.65]],{padding:35,duration:0});update();await idle();
  const gl=document.createElement('canvas').getContext('webgl2');const webgl2=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();
  await event({kind:'ready',webgl2,parity:parity()});
- for(let i=0;i<300;i++){if((await (await fetch('/state')).json()).start)break;if(i===299)throw Error('start');await delay(250)}
+ let gate=0;
+ for(let i=0;i<300;i++){gate=(await (await fetch('/state')).json()).start_ms;if(Number.isFinite(gate)&&gate>0)break;if(i===299)throw Error('start');await delay(250)}
  const start=performance.now();
  for(let i=0;i<100;i++){
   if(failed||document.visibilityState!=='visible')throw Error('visibility');
   await delay(Math.max(0,start+i*550-performance.now()));
   await event({kind:'begin',index:i});const t=performance.now();
   if(i%2===0){const choices=ids().filter(x=>x!==selected);selected=choices[i%choices.length]}else{filter=!filter;if(!ids().includes(selected))selected=-1}
-  update();await idle();const ms=performance.now()-t;if(!parity())throw Error('parity');
-  await event({kind:'end',index:i,action:i%2===0?'list':'filter',ms});status.textContent=(i+1)+'/100';
+  update();await idle();const end=performance.now(), ms=end-t;if(!parity())throw Error('parity');
+  await event({kind:'end',index:i,action:i%2===0?'list':'filter',ms,started_ms:performance.timeOrigin+t,ended_ms:performance.timeOrigin+end});status.textContent=(i+1)+'/100';
  }
- await event({kind:'done',parity:parity(),visible:document.visibilityState==='visible'});status.textContent='Local workload complete. Keep this tab open until instructed.';
+ await delay(Math.max(0,gate+60000-Date.now()));if(failed||document.visibilityState!=='visible')throw Error('visibility');
+ await event({kind:'done',parity:parity(),visible:true});status.textContent='Local workload complete. Keep this tab open until instructed.';
 }catch{failed=true;status.textContent='HELD: local benchmark failed';try{await event({kind:'held'})}catch{}}});
 '''
 NUGET = '<configuration><packageSources><clear /></packageSources><fallbackPackageFolders><clear /></fallbackPackageFolders><auditSources><clear /></auditSources></configuration>'
@@ -102,10 +108,11 @@ def stage(root, asset_dir, source=HERE):
     return host,solver
 
 
-def build(folder,project,dotnet,env,execute=subprocess.run):
+def build(folder,project,dotnet,env,execute=subprocess.run,report=lambda r:None):
     def cmd(args):
         p=execute([str(dotnet),*args],cwd=folder,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90,check=False)
-        if p.returncode: raise ValueError('BUILD_HELD')
+        report({'step':args[0],'exit':p.returncode,'output_bytes':len(p.stdout),'output_sha256':hashlib.sha256(p.stdout).hexdigest(),'diagnostic_codes':sorted({x.decode('ascii') for x in re.findall(rb'\b(?:CS|NU|NETSDK|MSB)\d{4}\b',p.stdout)})[:16]})
+        if p.returncode: raise ValueError('RESTORE_HELD' if args[0]=='restore' else 'BUILD_HELD')
     props=['-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false','-p:RestoreAdditionalProjectSources=','-p:RestoreFallbackFolders=','-p:NuGetAudit=false','-p:UseSharedCompilation=false']
     cmd(['restore',project,'--configfile','NuGet.Config','--no-http-cache','--disable-build-servers',*props])
     components.empty_restore(json.loads((folder/'obj'/'project.assets.json').read_text(encoding='utf-8-sig')))
@@ -128,8 +135,10 @@ def browser_evidence(rows,start_ms,end_ms):
         if x!={'kind':'begin','index':i} or y.get('kind')!='end' or y.get('index')!=i or y.get('action')!=('list' if i%2==0 else 'filter'): raise ValueError('EVENT_ORDER')
         ms=y.get('ms');
         if type(ms) not in (int,float) or not 0<=ms<=3000 or not prior<=t<=z<=end_ms: raise ValueError('EVENT_TIME')
-        prior=z;times.append(ms);intervals.append((t,z))
-    if not prior<=rows[-1]['unix_ms']<=end_ms: raise ValueError('EVENT_TIME')
+        begin,finish=y.get('started_ms'),y.get('ended_ms')
+        if not all(type(v) in (int,float) for v in (begin,finish)) or not t-5<=begin<=finish<=z+5 or not start_ms<=begin<=finish<=end_ms or abs((finish-begin)-ms)>5: raise ValueError('ACTION_TIME')
+        prior=z;times.append(ms);intervals.append((begin,finish))
+    if not prior<=rows[-1]['unix_ms'] or not end_ms<=rows[-1]['unix_ms']<=end_ms+1750: raise ValueError('EVENT_TIME')
     p95=sorted(times)[94]
     if p95>500: raise ValueError('FEEDBACK')
     return {'feedback_p95_ms':p95,'intervals':intervals}
@@ -150,8 +159,8 @@ class Regression(unittest.TestCase):
         rows=[{'seq':1,'unix_ms':0,'data':{'kind':'ready','webgl2':True,'parity':True}}]
         for i in range(100):
             rows.append({'seq':len(rows)+1,'unix_ms':1000+i*550,'data':{'kind':'begin','index':i}})
-            rows.append({'seq':len(rows)+1,'unix_ms':1040+i*550,'data':{'kind':'end','index':i,'action':'list' if i%2==0 else 'filter','ms':40}})
-        rows.append({'seq':202,'unix_ms':56000,'data':{'kind':'done','parity':True,'visible':True}});return rows
+            rows.append({'seq':len(rows)+1,'unix_ms':1040+i*550,'data':{'kind':'end','index':i,'action':'list' if i%2==0 else 'filter','ms':40,'started_ms':1000+i*550,'ended_ms':1040+i*550}})
+        rows.append({'seq':202,'unix_ms':61000,'data':{'kind':'done','parity':True,'visible':True}});return rows
     def test_browser(self): self.assertEqual(browser_evidence(self.fixture(),1000,61000)['feedback_p95_ms'],40)
     def test_overlap(self):
         b=browser_evidence(self.fixture(),1000,61000);self.assertTrue(concurrent(b,1001,1020));self.assertFalse(concurrent(b,1200,1300))
@@ -162,8 +171,15 @@ class Regression(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'EVENT_TIME'):browser_evidence(self.fixture(),1000,10000)
     def test_latency(self):
         r=self.fixture()
-        for i in range(6):r[2+i*2]['data']['ms']=501
+        for i in range(6):
+            row=r[2+i*2];row['unix_ms']+=461;row['data']['ms']=501;row['data']['ended_ms']+=461
         with self.assertRaisesRegex(ValueError,'FEEDBACK'):browser_evidence(r,1000,61000)
+    def test_action_time(self):
+        r=self.fixture();r[2]['data']['started_ms']=0
+        with self.assertRaisesRegex(ValueError,'ACTION_TIME'):browser_evidence(r,1000,61000)
+    def test_visibility_window(self):
+        r=self.fixture();r[-1]['unix_ms']=60000
+        with self.assertRaisesRegex(ValueError,'EVENT_TIME'):browser_evidence(r,1000,61000)
     def test_partial_event(self):
         with tempfile.TemporaryDirectory() as p:
             path=Path(p)/'events';path.write_bytes(b'{"a":1}\n{"a":');self.assertEqual(events(path),[{'a':1}])

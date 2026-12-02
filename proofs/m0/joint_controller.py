@@ -14,6 +14,7 @@ from unittest.mock import Mock
 from concurrent.futures import ThreadPoolExecutor
 import joint_run as local
 import joint_components as components
+import joint_guard as guard
 
 ENABLED = False
 COUNTERS = r'''
@@ -36,7 +37,7 @@ def read_metrics(raw, minimum_seconds):
     import math
     rows=[json.loads(x) for x in raw.splitlines() if x.strip()]
     fields=('unix_ms','available_bytes','commit_bytes','page_reads','cpu_pct','disk_bytes','disk_read_seconds','gpu_max_instance_pct','app_private_bytes','browser_private_bytes','solver_private_bytes')
-    if len(rows)<minimum_seconds or any(not all(type(r.get(k)) in (int,float) and math.isfinite(r[k]) and r[k]>=0 for k in fields) for r in rows): raise ValueError('METRICS_MISSING')
+    if len(rows)<minimum_seconds or any(not guard.valid_row(r) for r in rows): raise ValueError('METRICS_MISSING')
     times=[r['unix_ms'] for r in rows]
     if times[-1]-times[0] < (minimum_seconds-1)*1000-250 or any(not 500<=b-a<=1750 for a,b in zip(times,times[1:])): raise ValueError('METRICS_CADENCE')
     if any(r['cpu_pct']>100 or r['gpu_max_instance_pct']>100 for r in rows): raise ValueError('METRICS_RANGE')
@@ -77,11 +78,12 @@ def wait_for(fn,seconds):
     raise ValueError('WAIT_HELD')
 
 
-def run_candidate(asset_dir):
+def run_candidate(asset_dir,persist=lambda r:None):
     if not ENABLED or sys.platform!='win32':return {'code':'DISABLED','provider_requests':0}
-    # Future activation must bind clean checkout, exact reviewed assets and one-shot journal.
-    receipt={'code':'HELD','provider_requests':0,'physical_acceptance':False,'paging_disposition':'REVIEW_REQUIRED'}
+    # Called only by the reviewed one-use launcher after exact activation and asset gates.
+    receipt={'code':'HELD','provider_requests':0,'physical_acceptance':False,'paging_disposition':'REVIEW_REQUIRED','owned_cleanup':False}
     server=worker=monitor=None
+    phase=None;event_path=None
     try:
         with tempfile.TemporaryDirectory(prefix='lap-joint-') as tmp:
             root=Path(tmp);host,solver=local.stage(root,asset_dir)
@@ -89,8 +91,15 @@ def run_candidate(asset_dir):
             env={k:v for k,v in os.environ.items() if not k.upper().startswith(('NUGET_','MSBUILD','DOTNET_','ASPNETCORE_'))}
             env.update(DOTNET_CLI_HOME=str(root/'home'),DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE='true',DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1',MSBUILDDISABLENODEREUSE='1',NUGET_PACKAGES=str(root/'packages'),NUGET_HTTP_CACHE_PATH=str(root/'http-cache'))
             try:
-                t=time.monotonic();local.build(host,'Joint.csproj',dotnet,env);local.build(solver,'Baseline.csproj',dotnet,env);receipt['build_ms']=(time.monotonic()-t)*1000
-                monitor=sample(root,31);receipt['baseline']=resource_summary(finish_sample(monitor,31));monitor=None
+                t=time.monotonic();receipt['builds']=[]
+                def report_build(name,record):receipt['builds'].append(dict(record,project=name));persist(receipt)
+                local.build(host,'Joint.csproj',dotnet,env,report=lambda r:report_build('host',r))
+                local.build(solver,'Baseline.csproj',dotnet,env,report=lambda r:report_build('solver',r))
+                receipt['build_ms']=(time.monotonic()-t)*1000;persist(receipt)
+                phase='baseline';monitor=sample(root,32);rows=finish_sample(monitor,32);receipt['baseline_samples']=rows;monitor=None
+                receipt['baseline']=resource_summary(rows)
+                if receipt['baseline']['span_ms']<30000:raise ValueError('BASELINE_COVERAGE')
+                persist(receipt)
                 with (root/'host.log').open('wb') as log:
                     server=subprocess.Popen([str(dotnet),str(host/'bin/Release/net10.0/Joint.dll'),'--urls','http://127.0.0.1:0'],cwd=host,env=env,stdout=log,stderr=subprocess.STDOUT)
                     def address():
@@ -98,46 +107,67 @@ def run_candidate(asset_dir):
                     print('Open in an existing ordinary browser: '+wait_for(address,30),flush=True)
                     event_path=host/'events.jsonl';ready=wait_for(lambda:local.events(event_path),75)
                     if len(ready)!=1 or ready[0]['data']!={'kind':'ready','webgl2':True,'parity':True}:raise ValueError('BROWSER_GATE')
-                    monitor=sample(root,62,server.pid)
+                    phase='joint';monitor=sample(root,63,server.pid)
                     wait_for(lambda:monitor[1].stat().st_size>0,15)
-                    start=time.time_ns()//1000000;mono=time.monotonic();(host/'start').touch(exist_ok=False)
+                    start=time.time_ns()//1000000;mono=time.monotonic()
+                    (host/'start.tmp').write_text(str(start),encoding='ascii');os.replace(host/'start.tmp',host/'start')
                     wait_for(lambda:any(x['data']=={'kind':'begin','index':10} for x in local.events(event_path)),20)
                     import hei_stage_c_adapter as adapter
                     def route_work():
-                        start_ms=time.time_ns()//1000000;t=time.monotonic();result=components.adapter_fixture(adapter)
+                        start_ms=time.time_ns()/1000000;t=time.monotonic();result=components.adapter_fixture(adapter)
                         result['elapsed_ms']=(time.monotonic()-t)*1000
-                        return result,start_ms,time.time_ns()//1000000
+                        return result,start_ms,time.time_ns()/1000000
                     with ThreadPoolExecutor(max_workers=1) as pool:
-                        routing=pool.submit(route_work)
-                        wstart=time.time_ns()//1000000;wt=time.monotonic()
+                        wt=time.monotonic()
                         worker=subprocess.Popen([str(dotnet),str(solver/'bin/Release/net10.0/Baseline.dll')],cwd=solver,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-                        (root/'worker.pid').write_text(str(worker.pid));out,err=worker.communicate(timeout=10);wend=time.time_ns()//1000000;worker_ms=(time.monotonic()-wt)*1000;(root/'worker.pid').unlink()
+                        wstart=time.time_ns()/1000000;routing=pool.submit(route_work)
+                        (root/'worker.pid').write_text(str(worker.pid));out,err=worker.communicate(timeout=10);wend=time.time_ns()/1000000;worker_ms=(time.monotonic()-wt)*1000;(root/'worker.pid').unlink()
                         receipt['adapter'],astart,aend=routing.result(timeout=10)
+                        receipt['worker_interval_ms']=[wstart,wend];receipt['adapter_interval_ms']=[astart,aend];receipt['worker_exit']=worker.returncode;persist(receipt)
                     if worker.returncode or err.strip() or len(out)>1048576:raise ValueError('WORKER_HELD')
                     validation_start=time.monotonic();spec=importlib.util.spec_from_file_location('joint_verifier',solver/'independent_validator.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
                     receipt['solver']=components.review_worker(out,v,v.load_fixture(solver/'S25.json'));receipt['solver']['elapsed_ms']=worker_ms+1000*(time.monotonic()-validation_start)
                     if receipt['solver']['elapsed_ms']>10000:raise ValueError('SOLVER_TIME')
                     measured=json.loads(next(x[len('LAP_D145_M03_WORKER '):] for x in out.splitlines() if x.startswith('LAP_D145_M03_WORKER ')))
                     receipt['solver']['peak_working_set_bytes']=measured['peak_working_set_bytes'];receipt['solver']['cpu_ms']=measured['cpu_ms']
-                    wait_for(lambda:len(local.events(event_path))>=202, max(.1,60-(time.monotonic()-mono)))
+                    persist(receipt)
+                    wait_for(lambda:len(local.events(event_path))>=202, max(.1,62-(time.monotonic()-mono)))
                     browser=local.browser_evidence(local.events(event_path),start,start+60000)
-                    if max(wstart,astart)>=min(wend,aend) or not local.concurrent(browser,max(wstart,astart),min(wend,aend)):raise ValueError('NO_CONCURRENT_FEEDBACK')
-                    receipt['feedback_p95_ms']=browser['feedback_p95_ms'];receipt['solver_browser_overlap']=True;receipt['adapter_browser_overlap']=True;receipt['queue_peak']=1
-                    rows=finish_sample(monitor,62);monitor=None
-                    rows=[r for r in rows if start<=r['unix_ms']<=start+62000]
-                    if len(rows)<60 or rows[0]['unix_ms']-start>1750 or rows[-1]['unix_ms']<start+59000:raise ValueError('WINDOW_COVERAGE')
+                    receipt['browser']=browser;receipt['feedback_p95_ms']=browser['feedback_p95_ms']
+                    overlap=max(wstart,astart)<min(wend,aend) and local.concurrent(browser,max(wstart,astart),min(wend,aend))
+                    receipt['three_way_overlap']=overlap;receipt['queue_upper_bound']=1;persist(receipt)
+                    rows=finish_sample(monitor,63);receipt['joint_samples']=rows;monitor=None;persist(receipt)
+                    rows=guard.joint_window(rows,start,start+60000)
+                    receipt['joint_window_ms']=[start,start+60000]
                     receipt['joint']=resource_summary(rows);receipt['headroom_target_met']=receipt['joint']['available_min_bytes']>=1024**3
-                    # Retain bounded metric rows for independent paging/stall review, no process names or paths.
-                    receipt['joint_samples']=rows
+                    receipt['solver_private_nonzero_samples']=sum(r['solver_private_bytes']>0 for r in rows)
+                    persist(receipt)
+                    if not overlap:raise ValueError('NO_CONCURRENT_FEEDBACK')
                     if abs((time.time_ns()//1000000-start)/1000-(time.monotonic()-mono))>1:raise ValueError('CLOCK_DRIFT')
                 stop(server);server=None;print('Close only the joint proof tab.',flush=True)
-                monitor=sample(root,16);receipt['post']=resource_summary(finish_sample(monitor,16));monitor=None
+                phase='post';monitor=sample(root,17);rows=finish_sample(monitor,17);receipt['post_samples']=rows;monitor=None
+                receipt['post']=resource_summary(rows)
+                if receipt['post']['span_ms']<15000:raise ValueError('POST_COVERAGE')
                 receipt['code']='REVIEW_REQUIRED' if receipt['headroom_target_met'] else 'HEADROOM_HELD'
             finally:
-                for p in (worker,server,monitor[0] if monitor is not None else None):stop(p)
+                cleanup=True
+                for p in (worker,server,monitor[0] if monitor is not None else None):
+                    try:stop(p)
+                    except Exception:cleanup=False
+                if monitor is not None and phase is not None:
+                    receipt['partial_metrics']={'phase':phase,**guard.partial_metrics(monitor[1])}
+                if event_path is not None:
+                    try:
+                        events=local.events(event_path)
+                        receipt['browser_event_count']=len(events)
+                        receipt['browser_end_events']=sum(isinstance(x.get('data'),dict) and x['data'].get('kind')=='end' for x in events)
+                    except Exception:receipt['browser_events_held']=True
+                receipt['owned_processes_stopped']=cleanup;persist(receipt)
+                if not cleanup:raise ValueError('CLEANUP_HELD')
         receipt['owned_cleanup']=True
     except (Exception,KeyboardInterrupt) as e:
         receipt['code']='HELD';receipt['reason']=str(e) if isinstance(e,ValueError) and re.fullmatch('[A-Z_]{1,64}',str(e)) else 'RUNTIME_HELD'
+    persist(receipt)
     return receipt
 
 

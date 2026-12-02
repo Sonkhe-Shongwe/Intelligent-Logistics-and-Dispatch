@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D172-PREPARATION",
-    "parent_sha": "98710ab6c45f6c3a8a51f6d4aba6c799503886e1",
+    "id": "LAP-P014-D172-INTEGRATED-SOURCE",
+    "parent_sha": "3a8a136795149f481ea3059f88176bda3b941ebf",
     "date": "2026-12-02",
-    "scope": "Record D-172 exact approval and verified offline guard; activation not issued",
+    "scope": "D-172 integrated launcher and joint controller source correction; activation absent",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "P0.14 D-172 final activation preparation approved. D-171 dormant controller plus tested standalone one-use journal and full-window resource guard. No local execution issued.",
-    "next_action": "Integrate joint_guard into controller, retain failure samples before cleanup, bind exact local source/activation and fresh advisory/conditional archive gate, verify offline integration and publish exact one-shot activation before owner command. No replay or CI. Preserve existing physical thresholds, no live map/routing traffic or credentials. D172-P014-JOINT-01 not issued or consumed; P0.14 NOT_RUN, P0 70%.",
+    "scope": "D-172 integrated source assembled, 16 standalone guard/launcher tests; updated browser/controller offline verification and final activation pending. No owner command issued.",
+    "next_action": "Verify corrected joint_run and joint_controller offline regression and browser module syntax, reconcile exact source tree and publish one-shot manifest if all gates pass; then issue one owner-local command. No new traffic until exact activation and local START.",
     "read": [
       "docs/engineering/m0/P0_14_D172_ACTIVATION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md",
@@ -164,7 +164,8 @@
       "Full pre-audit state, all 22 prior after entries, source identities, evidence and approval history preserved verbatim at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/60a143c62a00a6e36cc0d99b85bd87785005783c/CONTINUATION_STATE.json; see docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md.",
       "D-163 P0.11 bounded physical PASS, Task08 HELD and Task09 recovery accepted separately, both consumed. D-169 P0.10 PASS at revised feasibility scope, 18/18 owner-reported default route responses B+C1, 10/10 synthetic restriction oracle; both activations consumed, actual custom real-road restrictions deferred. D-170 P0.12 PASS at revised managed scope, historical D-145 5/5, six independently validated plans, zero hard violations, same 24/25 service, 280.7182ms hosted benchmark; native hold and broader workload retained.",
       "D-171 P0.14 dormant source preparation, 19+13=32 separate offline tests, exact seven recovered solver blobs and local-only host/browser/sampler/controller prepared; no .NET build, PowerShell sampler, physical joint evidence or new acquisition. ENABLED false. Final one-shot binding, failure receipt, measured coverage and verified asset gate pending. No replay, no key or live geography traffic. P0 14/20 (70%), P0-C4/5; six remaining checks, research19/19, historical packages4/9. Approval for physical execution and bounded npm queries remains outstanding; documentation audit grants none.",
-      "D-172 owner approval recorded verbatim; new joint_guard.py 9/9 synthetic Linux Python3.13.5 tests, source blob 78c824e4cd0a594be5f5e388127211f0fff5fbcf, SHA256 3630e9b01693b6b6516f79a2a84b57d56cebc13e84d0e264cc2d392b61a653a1. No activation, traffic or physical credit."
+      "D-172 owner approval recorded verbatim; new joint_guard.py 9/9 synthetic Linux Python3.13.5 tests, source blob 78c824e4cd0a594be5f5e388127211f0fff5fbcf, SHA256 3630e9b01693b6b6516f79a2a84b57d56cebc13e84d0e264cc2d392b61a653a1. No activation, traffic or physical credit.",
+      "D-172 integrated controller/launcher source checkpoint. Launcher 7/7 offline Linux tests exact blob dec0f666c8e3a81a00b6f841a404a298d7aa7088. Corrected integration tests/JS syntax pending; no manifest or physical execution."
     ],
     "owner_local": {
       "id": "HEIGIT-C1-NATIONAL-01",
