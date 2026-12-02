@@ -1,8 +1,8 @@
 {
   "id": "D176-P014-JOINT-05",
   "authority": "D-176",
-  "status": "SUPERSEDED_PREFLIGHT",
-  "source_commit": "f82fd2e48f266a96fdac5892b043ad6ef4f43f09",
+  "status": "READY",
+  "source_commit": "e2707d753ff63f30a688e5f6c16c5c28567e2759",
   "curl_sha256": "a6092ef37a7f41cc7cf1a8ff1192aa294e82c73fda0fd2143d813c46b81e55a2",
   "curl_version": "8.22.0 Schannel",
   "windows_build": "26300.9974",
@@ -10,7 +10,7 @@
     "proofs/m0/joint_d176.py": "9f3180a13b523ef4b14db191eacec2d83db7eb74",
     "proofs/m0/joint_controller_d176.py": "b863c5eb7172de3fc1ec8f7dcb5b490ef9561be7",
     "proofs/m0/joint_sync_d176.py": "35b9eef9a3cf61ef5e02c61d6f8f2feeabfb066b",
-    "proofs/m0/joint_timing_d176.py": "7922c4fb49cff9547bbbb1e25d3dbe01e9464bd3",
+    "proofs/m0/joint_timing_d176.py": "96a5d9c284848f7231a6d5ceb279fcafaaa1fd26",
     "proofs/m0/joint_activation_d175.json": "96c8c96e7723f9c34a3d9b4568c4dcbf1adb8358",
     "proofs/m0/joint_d175.py": "87f4bb4cfd35d5e53e7ad99d82aa7b3296e1140f",
     "proofs/m0/joint_controller_d175.py": "64d33880afdb56d9084d16ba7a8c6de3278d9669",
@@ -65,6 +65,6 @@
   ],
   "receipt": ".runtime/joint/D176-P014-JOINT-05/receipt.json",
   "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz",
-  "superseded_activation": "3a7b59cd94157ee7c152fbaf9a0380e36a23f6c1",
+  "supersedes_preflight_activation": "3a7b59cd94157ee7c152fbaf9a0380e36a23f6c1",
   "evidence": "docs/engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md"
 }

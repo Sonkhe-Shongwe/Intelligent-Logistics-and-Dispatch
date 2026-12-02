@@ -55,3 +55,5 @@ D-175: original pre-consent offline gate HELD (Windows UTF-8 test readback); cor
 D-175 corrected activation consumed/disarmed: full browser/solver and cache/adapter evidence, exact window coverage held and actual three-way overlap false, no post. Preserve journals/cache; distinct timing correction/recovery approval required. See live state; no replay.
 
 D-176: approved timing/orchestration correction, exact source offline tested; exact owner-local activation requested. Existing verified cache, one advisory at most, no archive GET; original physical gates, actual computation overlap and read-only sampler qualification. D-172–D-175 consumed. See live state.
+
+D-176 original activation held before consent at PDH_CLOCK; owner diagnostic confirmed +7200000ms and absent journal. Corrected exact activation under same unused ID; all 17 offline modules and real qualification mandatory before START. See live state; no replay after START.
