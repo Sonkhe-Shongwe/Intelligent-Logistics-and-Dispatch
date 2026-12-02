@@ -25,6 +25,10 @@ FMT=0x200|0x8000  # DOUBLE | NOCAP100; original range gate rejects out-of-range 
 MORE=0x800007d2
 
 
+class FileTime(C.Structure):
+    _fields_=[('low',U),('high',U)]
+
+
 class Value(C.Structure):
     _fields_=[('status',U),('value',C.c_double)]
 
@@ -43,6 +47,17 @@ class Memory(C.Structure):
 
 def need(ok,code):
     if not ok:raise ValueError(code)
+
+
+def local_stamp_ms(raw,convert,now_ms):
+    need(type(raw) is int and 0<raw<2**63,'PDH_CLOCK')
+    local=FileTime(raw&0xffffffff,raw>>32);utc=FileTime()
+    need(convert(C.byref(local),C.byref(utc)),'PDH_CLOCK')
+    ticks=(utc.high<<32)|utc.low
+    need(0<ticks<2**63,'PDH_CLOCK')
+    ms=ticks//10000-11644473600000
+    need(abs(ms-now_ms)<=1750,'PDH_CLOCK')
+    return ms
 
 
 def bind(dll,name,args,result=U):
@@ -65,6 +80,7 @@ class WindowsCounters:
         self.psapi=C.WinDLL('psapi.dll',winmode=0x800,use_last_error=True)
         self.close=bind(self.pdh,'PdhCloseQuery',[H]);self.query=H();self.handles={}
         self.collect=bind(self.pdh,'PdhCollectQueryDataWithTime',[H,P(C.c_int64)])
+        self.local_to_utc=bind(self.kernel,'LocalFileTimeToFileTime',[P(FileTime),P(FileTime)],C.c_int)
         self.format=bind(self.pdh,'PdhGetFormattedCounterValue',[H,U,P(U),P(Value)])
         self.array=bind(self.pdh,'PdhGetFormattedCounterArrayW',[H,U,P(U),P(U),H])
         self.close_handle=bind(self.kernel,'CloseHandle',[H],C.c_int)
@@ -87,9 +103,7 @@ class WindowsCounters:
 
     def tick(self):
         t=C.c_int64();ok(self.collect(self.query,C.byref(t)))
-        ms=t.value//10000-11644473600000
-        need(abs(ms-time.time_ns()//1000000)<=1750,'PDH_CLOCK')
-        return ms
+        return local_stamp_ms(t.value,self.local_to_utc,time.time_ns()//1000000)
 
     def gpu(self,h):
         size=U();count=U();status=self.array(h,FMT,C.byref(size),C.byref(count),None)
@@ -176,6 +190,26 @@ def fixture_row(t):return dict.fromkeys(guard.FIELDS,1)|{'unix_ms':t}
 class Regression(unittest.TestCase):
     def test_abi(self):
         if C.sizeof(H)==8:self.assertEqual((C.sizeof(Value),C.sizeof(Item),C.sizeof(Entry),C.sizeof(Memory)),(16,24,568,80))
+    def test_clock_offsets(self):
+        now=1796240623043;utc=(now+11644473600000)*10000
+        self.assertEqual(C.sizeof(FileTime),8)
+        for offset in (7200000,-18000000,0,19800000):
+            def convert(src,dst):
+                a=C.cast(src,P(FileTime)).contents;b=C.cast(dst,P(FileTime)).contents
+                ticks=((a.high<<32)|a.low)-offset*10000
+                b.low=ticks&0xffffffff;b.high=ticks>>32;return 1
+            self.assertEqual(local_stamp_ms(utc+offset*10000,convert,now),now)
+    def test_clock_conversion_failure(self):
+        with self.assertRaisesRegex(ValueError,'^PDH_CLOCK$'):local_stamp_ms(133000000000000000,Mock(return_value=0),0)
+        with self.assertRaisesRegex(ValueError,'^PDH_CLOCK$'):local_stamp_ms(0,Mock(),0)
+        with self.assertRaisesRegex(ValueError,'^PDH_CLOCK$'):local_stamp_ms(133000000000000000,Mock(return_value=1),0)
+    def test_clock_tolerance(self):
+        now=1796240623043;utc=(now+11644473600000)*10000
+        def identity(src,dst):
+            C.memmove(dst,src,C.sizeof(FileTime));return 1
+        for delta in (-1750,1750):self.assertEqual(local_stamp_ms(utc+delta*10000,identity,now),now+delta)
+        for delta in (-1751,1751,7200000):
+            with self.assertRaisesRegex(ValueError,'^PDH_CLOCK$'):local_stamp_ms(utc+delta*10000,identity,now)
     def test_status(self):
         self.assertEqual(number(Value(1,23)),23)
         for v in (Value(2,0),Value(0,float('nan')),Value(0,-1)):
