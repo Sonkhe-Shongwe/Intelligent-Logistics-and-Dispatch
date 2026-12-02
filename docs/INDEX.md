@@ -233,3 +233,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-170 managed solver acceptance and P0.14 proposal](engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md): 70% P0, actual hosted managed evidence accepted, physical workload source reuse and exact next scope proposed.
 
 - [D-171 P0.14 joint source preparation](engineering/m0/P0_14_D171_JOINT_SOURCE_PREPARATION_2026-12-02.md): exact D-145 source recovery, offline component and receipt contract tests, joint physical execution held.
+
+- [D-171 joint controller source review](engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md): dormant app/browser/solver/adapter and Windows sampler source; 13/13 offline checks, physical execution separately gated.
