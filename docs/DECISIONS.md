@@ -339,8 +339,10 @@ Owner: "Approve P0.14 final activation preparation, necessary source corrections
 
 D-172 disposition: original operation consumed, incomplete pinned archive, physical NOT_RUN. Duplicate refused. [Owner result and disarm](engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md). No new acquisition or replay authority.
 
-## D-173 | Bounded P0.14 acquisition reliability recovery (OWNER-LOCAL REQUESTED)
+## D-173 | Bounded P0.14 acquisition reliability recovery (CONSUMED, HELD)
 
 Owner: "Approve D-173 bounded P0.14 acquisition reliability recovery using the existing security-reviewed Windows curl.exe and a private, Git-ignored, integrity-verified MapLibre dependency cache. Authorise necessary source preparation, offline fault regression, bounded retention of the exact pinned archive and one fresh uniquely identified owner-local joint proof. Authorise at most one current npm advisory query and one conditional exact archive GET under existing caps. Preserve all integrity, licence, security and physical acceptance requirements, strict R0, existing journals, no automatic retries, redirects, installation, live geography traffic, CI, native OR-Tools or M1. Proceed autonomously." Proposed unique ID D173-P014-JOINT-02. D-172 remains consumed. [Preparation](engineering/m0/P0_14_D173_ACQUISITION_PREPARATION_2026-12-02.md). No actual acquisition, retention or physical run until security and integration gates; no new acceptance.
 
 D-173 scoped curl admission and [integration review](engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md) completed under D-156; exact local gates and new activation requested, not execution. D-172 remains consumed. No acceptance change.
+
+D-173 disposition: exact archive acquisition, verified cache publication, restore/build and baseline succeeded per complete owner receipt; owner-reported interruption before browser opened, no physical joint workload. [Result and disarm](engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md). Both reservations consumed; retain cache and journals; no replay or new authority.

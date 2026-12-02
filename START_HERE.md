@@ -44,4 +44,4 @@ No live task or acceptance totals are maintained here. The live state owns the t
 
 D-172: P0.14 final preparation and one bounded physical proof approved; one-use activation consumed HELD at incomplete archive, now disarmed; physical NOT_RUN. Follow live state; distinct recovery requires approval; no replay.
 
-D-173: scoped curl security review and tested cache integration complete at source level; separate exact one-use activation requested, physical NOT_RUN. See live state. D-172 remains consumed; preserve both journals and any fully verified private cache.
+D-173: scoped curl security review and tested cache integration complete at source level; owner-reported successful acquisition/cache/build/baseline but interrupted before joint browser workload; D-173 consumed/disarmed, physical NOT_RUN. See live state; preserve journals and verified private cache. Distinct recovery requires approval.

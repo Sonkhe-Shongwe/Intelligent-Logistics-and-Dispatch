@@ -1,7 +1,7 @@
 {
   "id": "D173-P014-JOINT-02",
   "authority": "D-173",
-  "status": "READY",
+  "status": "CONSUMED",
   "source_commit": "b7141ba44bbb08d01a9e63732dc4027fe462bb98",
   "curl_sha256": "a6092ef37a7f41cc7cf1a8ff1192aa294e82c73fda0fd2143d813c46b81e55a2",
   "curl_version": "8.22.0 Schannel",
@@ -46,5 +46,8 @@
   },
   "prior_consumed": "D172-P014-JOINT-01",
   "receipt": ".runtime/joint/D173-P014-JOINT-02/receipt.json",
-  "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz"
+  "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz",
+  "disposition": "HELD_OWNER_REPORTED_INTERRUPTION",
+  "consumed_activation": "2f54ea1fa792fc87e6bb7f12f3b4ed57a6c9425f",
+  "evidence": "docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md"
 }

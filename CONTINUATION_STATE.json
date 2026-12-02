@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D173-OWNER-LOCAL-HANDOFF",
-    "parent_sha": "b7141ba44bbb08d01a9e63732dc4027fe462bb98",
+    "id": "LAP-P014-D173-HELD-DISARM",
+    "parent_sha": "2f54ea1fa792fc87e6bb7f12f3b4ed57a6c9425f",
     "date": "2026-12-02",
-    "scope": "Exact D-173 one-use activation prepared; owner-local receipt requested; no new acquisition or physical result",
+    "scope": "Reconcile successful acquisition/cache/build/baseline and interrupted owner-local run; disarm D-173",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-173 integrated acquisition/cache source 21/21 offline tests, conditional scoped curl admission, exact one-use activation requested. Physical NOT_RUN. D-172 remains consumed.",
-    "next_action": "Owner synchronises clean main with guarded helper, runs exact D-173 activation commit in existing Administrator PowerShell with ordinary non-elevated browser. Local gate must match reported curl hash/version, Windows build, consumed D-172 journal and all source pins, and offline tests before START. Await sanitised D-173 receipt and exit code; no repeat after START, HELD or uncertainty. Preserve cache and journals, review actual gates then disarm.",
+    "status": "BLOCKED",
+    "scope": "D-173 acquisition/cache/build/baseline successful per owner-pasted receipt; physical joint workload NOT_RUN after owner-reported interruption. D-173 consumed; no replay.",
+    "next_action": "Seek separate explicit D-174 cache-only physical recovery approval: revalidate exact retained archive and prior journal, at most one fresh current advisory query; no archive GET; preserve original thresholds, improve owner prompt/interruption evidence, verify offline and bind new unique activation. No replay, cache deletion, installation, live geography, CI or M1.",
     "read": [
+      "docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D173_ACQUISITION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
@@ -175,11 +176,12 @@
       "Acquisition research: Task09 exact archive verified in 2172ms; prior TLS/timeout and latest short transfer differentiated; Python3.13.5 in-memory truncated HTTP200 demonstrated read1 short EOF without exception; proposed existing curl and integrity-verified private cache, not approved. See docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
       "D-173 exact approval recorded; joint_acquire.py 10/10 Linux offline mocked tests, blob 892b219f7d43ae6b10836002b447c523662d3d8d; no activation, curl identity/security and integration pending.",
       "D-173 owner-reported curl 8.22.0 Schannel Windows 26300.9974; exact hash recorded, prior asset dir absent. D-156 scope review mapped 21 upstream CVEs; no general patched assertion. 10+11=21 current Linux offline tests; exact blobs verified. Activation pending; see docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md",
-      "D-173 exact 23-pin new activation prepared; owner-local request only. 21 current offline source tests; prior D-172 pins/manifest preserved. No new npm, cache or physical run by assistant; P0.14 NOT_RUN."
+      "D-173 exact 23-pin new activation prepared; owner-local request only. 21 current offline source tests; prior D-172 pins/manifest preserved. No new npm, cache or physical run by assistant; P0.14 NOT_RUN.",
+      "D-173 complete owner-pasted receipt reconciled: advisory empty 687ms, exact archive 6560075 bytes 2000ms, five asset pins match, cache VERIFIED_PUBLISHED, four build exits0 in 9515ms, baseline32 samples span32546ms min1.041GiB, browser events0, HELD RUNTIME_HELD consistent with owner-reported Ctrl+C; owned processes stopped true, full cleanup false; both requests consumed. Disarmed. Physical NOT_RUN; no new credit. See docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D173-P014-JOINT-02",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "b7141ba44bbb08d01a9e63732dc4027fe462bb98",
       "source_tree": "0e5b23d052247b1604cd3d89f67f34ec4a74de4b",
       "script": "proofs/m0/joint_d173.py",
@@ -230,7 +232,14 @@
         "evidence_origin": "owner screenshots transcribed; raw journal and exit code not independently retrieved",
         "review": "HELD_INCOMPLETE_ARCHIVE",
         "consumed": true
-      }
+      },
+      "activation_sha": "2f54ea1fa792fc87e6bb7f12f3b4ed57a6c9425f",
+      "receipt": "docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md",
+      "evidence_origin": "complete owner-pasted JSON; screenshot and owner-reported interruption; no independent device access or exit code",
+      "review": "HELD_OWNER_REPORTED_INTERRUPTION",
+      "consumed": true,
+      "cache_disposition": "VERIFIED_PUBLISHED_OWNER_REPORTED",
+      "archive_sha256": "6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451"
     }
   },
   "operation": {
