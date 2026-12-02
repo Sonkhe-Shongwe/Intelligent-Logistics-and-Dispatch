@@ -42,4 +42,4 @@ Proceed immediately.
 
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
 
-D-172: P0.14 final preparation and one bounded physical proof approved; exact one-use activation published and owner-local receipt requested; physical NOT_RUN. Follow live state; do not replay an unresolved or consumed arm.
+D-172: P0.14 final preparation and one bounded physical proof approved; one-use activation consumed HELD at incomplete archive, now disarmed; physical NOT_RUN. Follow live state; distinct recovery requires approval; no replay.

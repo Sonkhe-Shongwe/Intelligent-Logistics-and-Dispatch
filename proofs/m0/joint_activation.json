@@ -1,7 +1,7 @@
 {
   "id": "D172-P014-JOINT-01",
   "authority": "D-172",
-  "status": "READY",
+  "status": "CONSUMED",
   "source_commit": "f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206",
   "pins": {
     "proofs/m0/joint_launch.py": "dec0f666c8e3a81a00b6f841a404a298d7aa7088",
@@ -37,5 +37,8 @@
     "redirects": 0,
     "additional_cost_zar": 0
   },
-  "receipt": ".runtime/joint/D172-P014-JOINT-01/receipt.json"
+  "receipt": ".runtime/joint/D172-P014-JOINT-01/receipt.json",
+  "disposition": "HELD_INCOMPLETE_ARCHIVE",
+  "consumed_activation": "ecc535b6f6f03433e5995a7a613240a4fea1a923",
+  "evidence": "docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md"
 }
