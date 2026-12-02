@@ -20,3 +20,7 @@
 | G17-12 | F17-08 | Two end-to-end golden path rehearsals including invalid plan, breakdown, cost and audit, reset, restart, offline fixture and technical defence | All core invariants pass; interview-time flow ~10 min proposed; actual receipts and README/video match scope |
 
 Test record: gate ID, commit, test version, fixture ID/hash/seed, environment and dependency versions, start/end, exact operation, expected/observed outputs, elapsed and resource summary, raw evidence path, failure/limitations, review decision and follow-up. Cold/warm repeat counts and cost model in [report](17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md). No passed results here.
+
+## D-169 scoped G17-05 feasibility disposition (2 December 2026)
+
+Original G17-05 row and full operational requirements retained. Under D-155 and explicit D-169 owner review, P0.10's bounded feasibility interpretation is now verified-free hosted default-profile regional and representative national estimates with directional matrix/route parity, independent synthetic restriction-aware dispatch, explicit unknown/incompatible states and documentary quota/coverage limit disposition. [Reconciled evidence](../engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md). Actual custom real-road truck restrictions remain deferred/held, not proven; no full G17-05, M3 or production certification. G17-07 remains unchanged pending a separate P0.12 decision.

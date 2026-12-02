@@ -53,3 +53,5 @@ No live task or acceptance totals are maintained here. The live state owns the t
 **D-167 Stage C:** [research and fixture proposal](docs/engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md) authorises offline preparation only; live execution separately gated, Stage B consumed.
 
 **D-168 C1:** [owner-reported national routing result](docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md) reviewed PASS at 12-response bounded scope; C1 and Stage B consumed. Follow live state for proportionate C2 preparation; no replay or further live authority.
+
+**D-169:** [routing acceptance and solver disposition](docs/engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md) records P0.10 PASS at explicitly revised feasibility scope, actual custom truck routing held. P0.12 native hold retained; follow live state for managed alternative decision. No replay or M1.
