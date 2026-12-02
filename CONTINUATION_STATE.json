@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D172-HELD-DISARM",
-    "parent_sha": "ecc535b6f6f03433e5995a7a613240a4fea1a923",
+    "id": "LAP-P014-ACQUISITION-RESEARCH",
+    "parent_sha": "60c6efb125b9ed53e66056e21b71ff99c46e4a54",
     "date": "2026-12-02",
-    "scope": "Recover owner-reported consumed D-172 receipt; disarm and retain failure; no physical acceptance",
+    "scope": "Read-only acquisition reliability investigation and proposed recovery; consumed activation unchanged",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "BLOCKED",
     "scope": "D-172 consumed HELD on incomplete MapLibre archive; original owner-reported receipt recovered. Physical NOT_RUN. No replay.",
-    "next_action": "Seek distinct explicit approval for a new unique bounded recovery after offline transport diagnostic correction/review, including at most one fresh current npm advisory and conditional one exact archive GET if needed. No retry of D172-P014-JOINT-01, no new traffic, no CI or M1. Preserve existing journal and all physical/integrity gates.",
+    "next_action": "Seek explicit approval of distinct P0.14 recovery and private pinned dependency cache retention under research proposal; offline diagnostic/fault tests, existing curl.exe version/security gate, exact acquisition caps and fresh one-use owner-local proof. No replay, new traffic or cache changes before authority.",
     "read": [
+      "docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
       "docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D172_ACTIVATION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md",
@@ -168,7 +169,8 @@
       "D-172 owner approval recorded verbatim; new joint_guard.py 9/9 synthetic Linux Python3.13.5 tests, source blob 78c824e4cd0a594be5f5e388127211f0fff5fbcf, SHA256 3630e9b01693b6b6516f79a2a84b57d56cebc13e84d0e264cc2d392b61a653a1. No activation, traffic or physical credit.",
       "D-172 integrated controller/launcher source checkpoint. Launcher 7/7 offline Linux tests exact blob dec0f666c8e3a81a00b6f841a404a298d7aa7088. Corrected integration tests/JS syntax pending; no manifest or physical execution.",
       "D-172 corrected exact integration verification: joint_run 10/10, joint_controller 5/5, JS syntax pass; 31 tests on current four modules (not additive to historical totals). Exact 20-file activation bound to source f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206; owner-local request only, no physical execution/acquisition/CI. P0.14 NOT_RUN, P0 14/20 (70%), P0-C 4/5 (80%), R0.",
-      "D-172 owner-reported original HELD: offline/toolchain preflight PASS, advisory HTTP200 empty JSON hash, archive HTTP200 partial 6537153/6560075 bytes in 47734ms, no archive digest/workload. Duplicate invocation ALREADY_CONSUMED, zero requests. Both original reservations consumed. Exact exception unknown, manifest disarmed; no acceptance or repeat. See docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md"
+      "D-172 owner-reported original HELD: offline/toolchain preflight PASS, advisory HTTP200 empty JSON hash, archive HTTP200 partial 6537153/6560075 bytes in 47734ms, no archive digest/workload. Duplicate invocation ALREADY_CONSUMED, zero requests. Both original reservations consumed. Exact exception unknown, manifest disarmed; no acceptance or repeat. See docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md",
+      "Acquisition research: Task09 exact archive verified in 2172ms; prior TLS/timeout and latest short transfer differentiated; Python3.13.5 in-memory truncated HTTP200 demonstrated read1 short EOF without exception; proposed existing curl and integrity-verified private cache, not approved. See docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D172-P014-JOINT-01",
