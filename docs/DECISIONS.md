@@ -347,8 +347,10 @@ D-173 scoped curl admission and [integration review](engineering/m0/P0_14_D173_C
 
 D-173 disposition: exact archive acquisition, verified cache publication, restore/build and baseline succeeded per complete owner receipt; owner-reported interruption before browser opened, no physical joint workload. [Result and disarm](engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md). Both reservations consumed; retain cache and journals; no replay or new authority.
 
-## D-174 | Bounded cache-only P0.14 physical recovery (OWNER-LOCAL REQUESTED)
+## D-174 | Bounded cache-only P0.14 physical recovery (CONSUMED, HELD)
 
 Owner: "Approve D-174 bounded cache-only P0.14 physical recovery. Authorise necessary source corrections, clearer browser instructions, interruption diagnostics, offline verification and one fresh uniquely identified owner-local joint proof using the existing verified MapLibre cache. Authorise at most one current npm advisory query, but no archive GET. Hold if the cache is missing or invalid. Preserve existing journals, original integrity and physical acceptance requirements, strict R0, no automatic retries, redirects, installation, live geography, CI, native OR-Tools or M1. Proceed autonomously." New ID D174-P014-JOINT-03. [Source preparation](engineering/m0/P0_14_D174_CACHE_ONLY_PREPARATION_2026-12-02.md). D-172 and D-173 remain consumed. No physical acceptance or acquisition inferred.
 
 D-174 exact cache-only activation prepared and requested; 24 current scoped offline tests, old manifests/pins unchanged, no new archive GET or cache mutation. Physical result not observed. [Handoff review](engineering/m0/P0_14_D174_CACHE_ONLY_PREPARATION_2026-12-02.md). No acceptance change.
+
+D-174 disposition: verified cache reuse, advisory, build, baseline and browser readiness succeeded; partial joint browser progress HELD, cause unknown, full cleanup reported. [Result and disarm](engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md). Advisory consumed, no archive GET, no new acceptance or replay authority.

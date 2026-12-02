@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D174-OWNER-LOCAL-HANDOFF",
-    "parent_sha": "b2177e35555915d20c31e6ae067ef556dca48e88",
+    "id": "LAP-P014-D174-BROWSER-HOLD-DISARM",
+    "parent_sha": "79b3f7947c69a4c9941e7dc6f2ed7556dfbc8498",
     "date": "2026-12-02",
-    "scope": "Exact cache-only D-174 activation published, owner-local receipt requested; no physical execution observed",
+    "scope": "Reconcile D-174 verified cache reuse and partial joint browser progress; disarm; no physical acceptance",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-174 exact cache-only recovery activation requested, 24 current scoped offline checks; unchanged P0.14 physical gates, no archive GET. D-172/D-173 remain consumed.",
-    "next_action": "Owner syncs clean main then runs exact manifest-introducing commit with joint_d174.py in existing Administrator PowerShell. Local gates verify old journals, existing cache and exact curl identity, then ten-module offline tests before START. Open printed localhost URL immediately in existing ordinary non-elevated browser (75s readiness limit), keep tab visible and PowerShell running until post-monitoring/receipt. Await sanitised full D-174 receipt, no replay after START, HELD or uncertainty. Review/disarm before new action; no acceptance until actual joint gates reviewed.",
+    "status": "BLOCKED",
+    "scope": "D-174 cache hit, advisory, builds, baseline and browser ready passed per owner receipt; joint browser progress HELD (5 events/1 end), 19 partial samples, no solver or full window; consumed/disarmed.",
+    "next_action": "Seek distinct authority for offline diagnostic correction/review and fresh cache-only physical recovery: typed browser reason/index, fail-fast held event, unique controller timeout codes and bounded prefix receipt; preserve visibility and original acceptance, no archive GET, no fresh advisory/physical run until explicit authority. No replay.",
     "read": [
+      "docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D174_CACHE_ONLY_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md",
@@ -180,11 +181,12 @@
       "D-173 exact 23-pin new activation prepared; owner-local request only. 21 current offline source tests; prior D-172 pins/manifest preserved. No new npm, cache or physical run by assistant; P0.14 NOT_RUN.",
       "D-173 complete owner-pasted receipt reconciled: advisory empty 687ms, exact archive 6560075 bytes 2000ms, five asset pins match, cache VERIFIED_PUBLISHED, four build exits0 in 9515ms, baseline32 samples span32546ms min1.041GiB, browser events0, HELD RUNTIME_HELD consistent with owner-reported Ctrl+C; owned processes stopped true, full cleanup false; both requests consumed. Disarmed. Physical NOT_RUN; no new credit. See docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md",
       "D-174 owner approval recorded; new launcher 14/14 and controller 10/10 offline Linux (mock runtime imports/staging/processes, exact guard); 24 tests, both compiled, exact blobs 24d5cc922a279d966e72804caf853fb656d9132c/f71c0b3ea684dd2fccd8c84786e44531dfc9d1f3. Prior manifests remain consumed, no acquisition or physical credit.",
-      "D-174 separate exact 26-file activation, includes both consumed manifests and all prior D-173 source pins unchanged; source review verified only advisory transfer call in new launcher, no cache writes or GET. Owner-local request only; no new npm/physical execution by assistant. P0.14 NOT_RUN."
+      "D-174 separate exact 26-file activation, includes both consumed manifests and all prior D-173 source pins unchanged; source review verified only advisory transfer call in new launcher, no cache writes or GET. Owner-local request only; no new npm/physical execution by assistant. P0.14 NOT_RUN.",
+      "D-174 full owner-pasted receipt: VERIFIED_HIT, one empty advisory 828ms, zero archive GET, four build exits0 (8656ms), baseline32 span32467ms, browser events5/end1, joint partial19 span19149ms min1.644GiB, WAIT_HELD stage JOINT, full cleanup true, no full joint or solver evidence. Exact cause unknown, likely begin-index10 wait; consumed/disarmed. No new points. See docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D174-P014-JOINT-03",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "b2177e35555915d20c31e6ae067ef556dca48e88",
       "source_tree": "0cc0a9ad97bd674596ef84ad85de2ac319399fba",
       "script": "proofs/m0/joint_d174.py",
@@ -256,7 +258,13 @@
         "consumed": true,
         "cache_disposition": "VERIFIED_PUBLISHED_OWNER_REPORTED",
         "archive_sha256": "6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451"
-      }
+      },
+      "activation_sha": "79b3f7947c69a4c9941e7dc6f2ed7556dfbc8498",
+      "receipt": "docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
+      "evidence_origin": "complete owner-pasted JSON, owner screenshot; no independent local device or exit code",
+      "review": "HELD_JOINT_BROWSER_PROGRESS",
+      "consumed": true,
+      "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
     }
   },
   "operation": {

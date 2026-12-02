@@ -46,4 +46,4 @@ D-172: P0.14 final preparation and one bounded physical proof approved; one-use 
 
 D-173: scoped curl security review and tested cache integration complete at source level; owner-reported successful acquisition/cache/build/baseline but interrupted before joint browser workload; D-173 consumed/disarmed, physical NOT_RUN. See live state; preserve journals and verified private cache. Distinct recovery requires approval.
 
-D-174: exact cache-only physical activation requested, source offline-tested; physical NOT_RUN. No archive GET; existing verified cache required; one current advisory, unchanged physical gates. Open localhost on prompt and keep terminal running. D-172/D-173 consumed, no replay. See live state.
+D-174: consumed/disarmed after verified cache hit, successful browser readiness and partial joint browser progress HELD; exact cause unknown. No archive GET. Preserve all journals and cache; distinct diagnostic/recovery authority required. See live state; no replay.
