@@ -73,3 +73,5 @@ Use the [latest dated migration handoff](docs/continuation/MIGRATION_HANDOFF_202
 
 
 D-172: exact P0.14 final activation preparation and one owner-local joint proof approved under D-171; at most one current npm bulk advisory POST (2 MiB) and one conditional exact pinned MapLibre GET (16 MiB, original integrity/expansion); no retry/redirect, installation, live geography, routing keys, CI, native OR-Tools, production or M1. Do not issue until exact activation/source, offline regression, failure retention and coverage reviewed. See live state and D-172 decision.
+
+D-174: distinct bounded cache-only P0.14 proof approved; existing verified archive mandatory, no archive GET or cache mutation, at most one fresh current npm advisory POST (2 MiB), existing integrity/security and physical gates. D-172/D-173 consumed; preserve journals and cache. No retry, redirects, installation, live geography, CI, native OR-Tools, production or M1. Follow live state and exact activation review.
