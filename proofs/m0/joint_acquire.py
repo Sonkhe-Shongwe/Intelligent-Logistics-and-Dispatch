@@ -37,7 +37,7 @@ def regular(path):
 def command(curl, url, output, body=None):
     need((url==ARCHIVE and body is None) or (url==ADVISORY and body is not None),'REQUEST_SCOPE')
     cap, seconds = (16*M,120) if url==ARCHIVE else (2*M,20)
-    args=[str(curl),'-q','--silent','--show-error','--proto','=https','--proto-redir','=https','--max-redirs','0','--retry','0','--proxy','','--noproxy','*','--http1.1','--tlsv1.2','--connect-timeout','20','--max-time',str(seconds),'--max-filesize',str(cap),'--header','Accept-Encoding: identity','--output',str(output),'--write-out',FORMAT]
+    args=[str(curl),'-q','--silent','--show-error','--globoff','--no-netrc','--no-location','--no-ssl-auto-client-cert','--proto','=https','--proto-redir','=https','--max-redirs','0','--retry','0','--proxy','','--noproxy','*','--http1.1','--tlsv1.2','--connect-timeout','20','--max-time',str(seconds),'--max-filesize',str(cap),'--header','Accept-Encoding: identity','--header','Connection: close','--output',str(output),'--write-out',FORMAT]
     if body is not None: args+=['--header','Content-Type: application/json','--data-binary','@'+str(body)]
     args += ['--url',url]
     return args,cap,seconds
@@ -54,7 +54,7 @@ def transfer(curl,url,root,ledger,persist,body=None,execute=subprocess.run):
     rec={'url':url,'bytes':0,'declared_bytes':None,'status':None,'curl_exit':None,'code':'UNKNOWN'}
     ledger.append(rec);persist();start=time.monotonic()
     try:
-        env={k:v for k,v in os.environ.items() if not any(x in k.upper() for x in ('PROXY','CURL','SSL_CERT','SSLKEYLOG','QLOG'))}
+        env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','SYSTEMDRIVE')}
         try:p=execute(args,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=seconds+5,check=False)
         except subprocess.TimeoutExpired:raise ValueError('PROCESS_TIMEOUT') from None
         rec['curl_exit']=p.returncode
@@ -111,7 +111,7 @@ class Regression(unittest.TestCase):
             return subprocess.CompletedProcess(args,code,meta,b'private')
         return Mock(side_effect=execute)
     def test_command(self):
-        a,cap,t=command('curl.exe',ARCHIVE,Path('out'));self.assertEqual((cap,t),(16*M,120));self.assertEqual(a[1],'-q');self.assertNotIn('--location',a);self.assertNotIn('--insecure',a);self.assertEqual(a[a.index('--retry')+1],'0')
+        a,cap,t=command('curl.exe',ARCHIVE,Path('out'));self.assertEqual((cap,t),(16*M,120));self.assertEqual(a[1],'-q');self.assertNotIn('--location',a);self.assertNotIn('--insecure',a);self.assertIn('--no-ssl-auto-client-cert',a);self.assertIn('--no-netrc',a);self.assertIn('--no-location',a);self.assertIn('--http1.1',a);self.assertEqual(a[a.index('--retry')+1],'0')
         with self.assertRaisesRegex(ValueError,'REQUEST_SCOPE'):command('curl.exe','https://example.invalid',Path('out'))
     def test_advisory(self):
         with tempfile.TemporaryDirectory() as d:

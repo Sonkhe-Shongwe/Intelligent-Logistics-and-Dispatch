@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D173-ACQUISITION-PRIMITIVES",
-    "parent_sha": "53b2a9d0e3509143a146990f72ac833906ee78f1",
+    "id": "LAP-P014-D173-INTEGRATED-SOURCE",
+    "parent_sha": "152cdbdc61beb69236d4edff76e0bfb0ede7f5ab",
     "date": "2026-12-02",
-    "scope": "Record D-173 approval, tested dormant acquisition primitives, local curl admission pending",
+    "scope": "Record owner curl diagnostic, bounded security review and exact tested integrated D-173 source; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
-    "scope": "D-173 approved; dormant acquisition primitives tested; curl identity/security and full launcher integration pending. Previous D-172 consumed; new operation not issued.",
-    "next_action": "Obtain read-only fixed system curl.exe version/TLS backend, binary SHA256, Windows build/UBR, known exact local cache/asset existence; review security applicability and servicing, then finish pinned launcher integration and fault regressions, publish fresh activation if all gates pass. No npm or geography traffic before activation and consent. No repeat of D-172.",
+    "scope": "D-173 scoped curl admission conditional on exact runtime identity; integrated source 21/21 current offline checks, activation pending; D-172 consumed.",
+    "next_action": "Verify exact source tree and publish separate D-173 one-use manifest if all gates pass; owner-local offline gate, consent, one advisory and conditional one pinned archive GET, retained cache and unchanged physical proof. No replay or new traffic before activation.",
     "read": [
+      "docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D173_ACQUISITION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
       "docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md",
@@ -172,7 +173,8 @@
       "D-172 corrected exact integration verification: joint_run 10/10, joint_controller 5/5, JS syntax pass; 31 tests on current four modules (not additive to historical totals). Exact 20-file activation bound to source f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206; owner-local request only, no physical execution/acquisition/CI. P0.14 NOT_RUN, P0 14/20 (70%), P0-C 4/5 (80%), R0.",
       "D-172 owner-reported original HELD: offline/toolchain preflight PASS, advisory HTTP200 empty JSON hash, archive HTTP200 partial 6537153/6560075 bytes in 47734ms, no archive digest/workload. Duplicate invocation ALREADY_CONSUMED, zero requests. Both original reservations consumed. Exact exception unknown, manifest disarmed; no acceptance or repeat. See docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md",
       "Acquisition research: Task09 exact archive verified in 2172ms; prior TLS/timeout and latest short transfer differentiated; Python3.13.5 in-memory truncated HTTP200 demonstrated read1 short EOF without exception; proposed existing curl and integrity-verified private cache, not approved. See docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
-      "D-173 exact approval recorded; joint_acquire.py 10/10 Linux offline mocked tests, blob 892b219f7d43ae6b10836002b447c523662d3d8d; no activation, curl identity/security and integration pending."
+      "D-173 exact approval recorded; joint_acquire.py 10/10 Linux offline mocked tests, blob 892b219f7d43ae6b10836002b447c523662d3d8d; no activation, curl identity/security and integration pending.",
+      "D-173 owner-reported curl 8.22.0 Schannel Windows 26300.9974; exact hash recorded, prior asset dir absent. D-156 scope review mapped 21 upstream CVEs; no general patched assertion. 10+11=21 current Linux offline tests; exact blobs verified. Activation pending; see docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D172-P014-JOINT-01",
