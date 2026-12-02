@@ -57,3 +57,5 @@ No live task or acceptance totals are maintained here. The live state owns the t
 **D-169:** [routing acceptance and solver disposition](docs/engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md) records P0.10 PASS at explicitly revised feasibility scope, actual custom truck routing held. P0.12 native hold retained; follow live state for managed alternative decision. No replay or M1.
 
 **D-170:** [managed solver acceptance and joint workload proposal](docs/engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md) records revised P0.12 PASS, native OR-Tools deferred/held, broader requirements retained. Follow live state for P0.14 source/physical proof; no replay or M1.
+
+**D-171:** [P0.14 joint source preparation](docs/engineering/m0/P0_14_D171_JOINT_SOURCE_PREPARATION_2026-12-02.md) records exact managed source recovery and offline contract checks; execution and provider traffic separately gated. Follow live state; no replay.

@@ -231,3 +231,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-169 P0.10 acceptance and P0.12 disposition](engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md): revised routing feasibility accepted, 65% P0; native solver hold retained, managed scope proposal.
 
 - [D-170 managed solver acceptance and P0.14 proposal](engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md): 70% P0, actual hosted managed evidence accepted, physical workload source reuse and exact next scope proposed.
+
+- [D-171 P0.14 joint source preparation](engineering/m0/P0_14_D171_JOINT_SOURCE_PREPARATION_2026-12-02.md): exact D-145 source recovery, offline component and receipt contract tests, joint physical execution held.

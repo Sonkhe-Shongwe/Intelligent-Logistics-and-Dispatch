@@ -1,0 +1,31 @@
+# D-171 | P0.14 joint workload source preparation
+
+2 December 2026. Parent 9cfb956b3fed4ca6c6788ead24e928d10c18e412. [D-170 joint proposal](P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md), [decision register](../../DECISIONS.md). Offline preparation only, R0. P0.14 NOT_RUN. No owner-local execution, new acquisition, provider traffic, CI or native solver.
+
+## Reuse rather than rewrite
+
+Seven exact tracked blobs restored from D-145 historical source [92c23245d2df5eb06fc33d5d2e9ed2c5ba6e88f6](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/tree/92c23245d2df5eb06fc33d5d2e9ed2c5ba6e88f6/proofs/m0/managed-d145) into current proofs/m0/managed-d145, using existing Git blob identities, not new downloaded dependencies. No historical CI controller, workflow, marker or activation restored.
+
+- proofs/m0/managed-d145/Baseline.cs 2664bbc39daee600fb148cab5f68a99e2ee3b304
+- proofs/m0/managed-d145/Baseline.csproj 6d69d432e89bc836f5554720983773e4bc26616d
+- proofs/m0/managed-d145/Program.cs 2c62892f00ccb22c7b3ada8aa8b7d91ad598252c
+- proofs/m0/managed-d145/S25.json cfc356aff3385e47ed5f75b1ad00053f759c0c04
+- proofs/m0/managed-d145/T1.json 3701c8e3ac7bf1b16bf1e983885afda2ae8ce6d6
+- proofs/m0/managed-d145/fixture-manifest.json 041602857daf33f4dea3912f9a15479c58c04116
+- proofs/m0/managed-d145/independent_validator.py 0d64b9b52632f04380bf9f9dc90f6f0b59834733
+
+The original managed worker already runs three paired FIFO/cheapest searches in one invocation. Reuse one worker invocation (six candidate plans) and independent verifier rather than three repeated worker launches. The reviewed historical build used net10.0, runtime10.0.15, SDK10.0.404, exact two compile inputs, empty external restore graph. [Actual source review](P0_D145_M03_M05_SOURCE_REVIEW.md) and [receipt](P0_D145_M03_M05_RECEIPT.json) remain authoritative. No new C# compilation or execution observed; assistant Linux environment lacks dotnet. Recovered source hashes retained in the new component adapter, LF-normalised local checkout comparison; Git identities checked independently after publishing.
+
+[Existing S2 fixture](../../../proofs/m0/map-s2/proof.mjs) starts a local-only 150 asset/100 route WebGL overlay and automatically runs 50 selection and 50 filter interactions after session clock and map readiness. Its snapshot endpoint emits local samples and parity flags but no per-action timestamps suitable for joint overlap; existing session subsequently prompts online. Do not invoke historical S2 launcher or its online endpoints. Reuse its overlay and benchmark logic in a local-only host, clearly label fictional geometry, coordinate the actual joint window and add measured relative timestamps/heartbeat. Existing exact archive MapLibre 6.20.0 and assets pins in [S2 pins](../../../proofs/m0/map-s2/pins.json); prior archive/advisory requests consumed, local archive availability unknown. A fresh asset acquisition/online map arm needs reviewed exact authority, not implicit. Reuse native ASP.NET loopback and offline restore patterns, not a fresh Node build. Existing C1 adapter already supports synthetic HTTPS-mocked full plan; no actual routing traffic or key needed for synthetic CPU workload. Actual selected adapter provider delay remains separate evidence.
+
+## Offline regressions actually executed
+
+Assistant isolated Linux Python3.13.5:
+- [joint_policy.py](../../../proofs/m0/joint_policy.py) blob 26fc3501aec0ff75ea82b7b431a42d18237e1b37 SHA256 5397eaee98ccd7524a88b6aba436062c50a8a359de59f497415ff7addfeacc63. python -B joint_policy.py, 12/12 PASS in 0.002s, exit0. Synthetic receipt acceptance policy only: 1GiB minimum, 60s nominal slots, missing metrics, p95<=500ms, one worker with six validations, elapsed<=10s, explicit unserved, no violation, adapter synthetic mode, overlap, cleanup, paging and queue gates. Even all positive synthetic flags produce REVIEW_REQUIRED_OFFLINE_ONLY. Initial 12-test draft also passed; final revision aligned with one three-pair worker, not counted twice.
+- [joint_components.py](../../../proofs/m0/joint_components.py) blob f50ac4449975b8da9b4ec9e98906df6bef16c457 SHA256 5b5fe66427ec3e8a48a7b485445a5f4e840541f23ded7c119dbbf781a70c7c6b. python -B joint_components.py, 7/7 PASS in 0.004s, exit0. Uses original D-145 worker JSON prefix, fixture identity, six independent verifier calls, fixed objective/service outcomes and search limits; mocks verifier and existing adapter in these tests. Rejects external restore graph and altered source bytes; LF-normalisation test used temporary synthetic file. Existing C1 adapter call contract pinned by prior source evidence, not executed in this turn. No sockets, Windows metrics, solver compilation, browser runtime or physical integration.
+
+The two test modules are prepared building blocks, not another independent acceptance system. Nominal time slots and invented flags are offline input fixtures, not actual sample cadence or paging analysis. Before actual joint receipt, derive fields from sampled monotonic timestamps and validated observed overlap; retain missing/invalid counters as HELD. Offline provider_requests=0 describes this test process, not an audit of a hypothetical receipt. No physical PASS, no actual measured headroom, no source completion percentage.
+
+## Next bounded integration
+
+Complete the one actual disposable ASP.NET local app host, bind S2 local-only assets and actual browser benchmark to the worker/adapter and physical sampler, use the historical exact build isolation and independently validate actual plans. Record real sampling intervals and process overlap, no fabricated timing, GPU or paging metrics. Keep original >=1GiB available target, <=500ms p95 and <=10s small solver, no hard violations, no sustained paging stalls, bounded queue, cleanup; 30s baseline, 60s joint, 15s post-run remain proposed. Reuse existing verified code and avoid further generic verification layers. No new source/owner approval required for remaining D-171 preparation. One exact owner-local activation after review and separately approved necessary provider acquisition/traffic; no replay of S2/B/C1. P0.14 NOT_RUN, P0 14/20=70%, P0-C4/5=80%, research19/19, historical packages4/9. Native security hold retained. No new points, expenditure or M1.
