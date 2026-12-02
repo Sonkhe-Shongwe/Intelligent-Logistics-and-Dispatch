@@ -24,3 +24,7 @@ Test record: gate ID, commit, test version, fixture ID/hash/seed, environment an
 ## D-169 scoped G17-05 feasibility disposition (2 December 2026)
 
 Original G17-05 row and full operational requirements retained. Under D-155 and explicit D-169 owner review, P0.10's bounded feasibility interpretation is now verified-free hosted default-profile regional and representative national estimates with directional matrix/route parity, independent synthetic restriction-aware dispatch, explicit unknown/incompatible states and documentary quota/coverage limit disposition. [Reconciled evidence](../engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md). Actual custom real-road truck restrictions remain deferred/held, not proven; no full G17-05, M3 or production certification. G17-07 remains unchanged pending a separate P0.12 decision.
+
+## D-170 scoped G17-07 feasibility disposition (2 December 2026)
+
+Original G17-07 row retained. Owner-approved bounded P0.12 interpretation: actual managed C# tiny exhaustive oracle, immutable 25/12 same-demand baseline comparison, independent zero-hard-violation validation, explicit unserved/status and measured <=10s small workload. [D-170 evidence reconciliation](../engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md). Native OR-Tools remains held, 100/30 and 300/150 broader workloads and full operational requirements retained. G17-09 physical requirements unchanged; no full G17-07/M3 or production certification.

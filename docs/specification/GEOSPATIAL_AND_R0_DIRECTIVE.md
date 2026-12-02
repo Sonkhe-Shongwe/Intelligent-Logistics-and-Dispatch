@@ -50,3 +50,7 @@ Current next dependency and decisions: [live state](../../CONTINUATION_STATE.jso
 ## 6. D-169 approved routing feasibility amendment (2 December 2026)
 
 [Owner decision and evidence reconciliation](../engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md) supersedes earlier P0.10 readiness statements at feasibility scope only. Verified default-profile hosted road estimates/display, representative regional/national directional parity, separately labelled synthetic restriction-aware dispatch, explicit unknown/incompatible handling and documented coverage/quota limits qualify P0.10. Actual custom height/weight/access restriction enforcement deferred and held for real-road work; no legal navigation assurance, no automatic product adoption or persistent data reuse. All 106 original operational requirements and security/R0 boundaries retained; no full G17-05 or M3 acceptance. P0.12, P0.14, P0.17–20 remain separate. B/C1 consumed, no replay.
+
+## 7. D-170 approved managed solver feasibility amendment (2 December 2026)
+
+[Reconciled D-145 evidence](../engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md) qualifies revised P0.12 managed C# feasibility only. Native OR-Tools remains deferred/held under existing security controls. All operational constraints, independent hard validator, broader workload verification, physical P0.14 and other gates preserved; no native acceptance, full G17-07, product selection or implementation authority.

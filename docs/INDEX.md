@@ -229,3 +229,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-167 C2 scope disposition](engineering/m0/P0_10_HEIGIT_C2_SCOPE_DISPOSITION_2026-12-02.md): 10/10 fictional restriction-policy feasibility checks, proposed bounded hosted-estimate/synthetic-dispatch alternative; no acceptance amendment or live C2 authority.
 
 - [D-169 P0.10 acceptance and P0.12 disposition](engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md): revised routing feasibility accepted, 65% P0; native solver hold retained, managed scope proposal.
+
+- [D-170 managed solver acceptance and P0.14 proposal](engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md): 70% P0, actual hosted managed evidence accepted, physical workload source reuse and exact next scope proposed.
