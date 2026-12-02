@@ -355,10 +355,12 @@ D-174 exact cache-only activation prepared and requested; 24 current scoped offl
 
 D-174 disposition: verified cache reuse, advisory, build, baseline and browser readiness succeeded; partial joint browser progress HELD, cause unknown, full cleanup reported. [Result and disarm](engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md). Advisory consumed, no archive GET, no new acceptance or replay authority.
 
-## D-175 | Bounded cache-only P0.14 browser recovery (OWNER-LOCAL REQUESTED)
+## D-175 | Bounded cache-only P0.14 browser recovery (CONSUMED, HELD)
 
 Owner: "Approve D-175 bounded cache-only P0.14 recovery. Improve browser visibility warnings, live progress, completion messaging, typed browser failure diagnostics and immediate controller failure detection. Perform offline regression and prepare one fresh uniquely identified physical proof. Authorise at most one current npm advisory query and zero archive downloads. Preserve existing journals, cache, visibility requirements, original acceptance thresholds, strict R0 and all existing security and execution restrictions. Proceed autonomously." Distinct D175-P014-JOINT-04. [Preparation and offline evidence](engineering/m0/P0_14_D175_BROWSER_DIAGNOSTIC_PREPARATION_2026-12-02.md). Prior three operations consumed. No physical acceptance inferred.
 
 D-175 exact activation requested after offline tests and source binding. [Handoff review](engineering/m0/P0_14_D175_BROWSER_DIAGNOSTIC_PREPARATION_2026-12-02.md). One advisory, zero archive GET; no physical acceptance until receipt and review. Prior three consumed.
 
 D-175 pre-consent result: original exact activation stopped at offline gate before START and journal reservation; Windows UTF-8 readback test corrected and failure module recorded. [Encoding recovery](engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md). Existing one physical allowance remains unused per observed invocation; corrected exact activation under same ID only after verified pin binding. No new scope or retries of consumed operations.
+
+D-175 corrected activation disposition: complete browser and independently validated solver evidence, cache hit, synthetic adapter, raw joint counters and cleanup; WINDOW_COVERAGE and three-way overlap false, no post. [Owner result and disarm](engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md). Advisory consumed; no archive GET, new acceptance or replay authority.

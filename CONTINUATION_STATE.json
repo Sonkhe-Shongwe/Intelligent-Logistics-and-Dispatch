@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D175-ENCODING-OWNER-LOCAL-HANDOFF",
-    "parent_sha": "81770bc039fe8f3b3af816bd34c669990bffae5f",
+    "id": "LAP-P014-D175-WINDOW-OVERLAP-DISARM",
+    "parent_sha": "4074581c082a444b4cf17e75d53595a08e7f0b87",
     "date": "2026-12-02",
-    "scope": "Exact corrected D-175 activation rebind after pre-consent failure; same unused physical allowance",
+    "scope": "Reconcile D-175 full browser and solver evidence; window and overlap held; disarm",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-175 original pre-consent encoding failure reconciled; corrected exact activation and 114/114 available offline checks; physical proof not run.",
-    "next_action": "Owner syncs exact corrected main and executes corrected manifest-introducing commit once. Prior-journal absence, cache/curl identity and all 13 offline modules must pass before START. Same D175-P014-JOINT-04 unused single allowance, no replay after START or ambiguity, zero archive GET. Stay on proof page until FINISHED or HELD; preserve receipt and return to terminal. Review and disarm.",
+    "status": "BLOCKED",
+    "scope": "D-175 owner receipt confirms cache/advisory/build/baseline, 100 browser interactions, 6 validated plans and synthetic adapter; WINDOW_COVERAGE and false three-way overlap; no post window, physical acceptance false; consumed/disarmed.",
+    "next_action": "Seek distinct approval for bounded timing/orchestration correction and cache-only physical recovery: original sampling density/cadence/60s gate, genuine three-way overlap, exact window diagnostics, unchanged acceptance/security and one fresh current advisory at most; zero archive GET, preserve journals/cache. No replay.",
     "read": [
+      "docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md",
       "docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md",
       "docs/engineering/m0/P0_14_D175_BROWSER_DIAGNOSTIC_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
@@ -188,11 +189,12 @@
       "D-175 owner confirms switching away during D-174; likely visibility loss, not conclusively proven. D-175 approval recorded, 112/112 Python tests across 11 exact modules including 36 new-module checks, five mocked JS scenarios PASS after status-overwrite correction. Source only; all prior consumed, no credit.",
       "D-175 exact 30-pin activation published/requested, including all D-174 pins unchanged and three consumed manifests. One advisory transfer only, no archive GET/cache mutation. Physical test not executed by assistant. P0.14 outstanding.",
       "D-175 original activation pre-consent OFFLINE_GATE; standalone Windows 7/8 test_stage default decode mismatch; reproduced under ASCII then fixed explicit UTF8, 114/114 current available tests exit0, simulated cp437/cp1252 browser8/8 each. Two new failure-module/timeout tests. No journal reserved in shown invocation; no requests. Supersede exact old activation, retain same unused single physical authority. See docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md",
-      "Corrected D-175 exact 30-file activation rebound to source 81770bc039fe8f3b3af816bd34c669990bffae5f; previous source and prior three consumed manifests preserved. No new allowance, no traffic or physical credit."
+      "Corrected D-175 exact 30-file activation rebound to source 81770bc039fe8f3b3af816bd34c669990bffae5f; previous source and prior three consumed manifests preserved. No new allowance, no traffic or physical credit.",
+      "D-175 full owner-pasted receipt: 100/100 browser actions, p95 21.9ms, solver 266ms 6 plans/0 hard violations, synthetic adapter1031ms; raw joint63/65876ms min1.718GiB, exact window omitted and all bracketed possible windows select58; actual common solver/adapter interval misses browser actions; WINDOW_COVERAGE, overlap false, no post, cleanup true. Advisory consumed, zero GET. Disarmed; no acceptance. See docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md"
     ],
     "owner_local": {
       "id": "D175-P014-JOINT-04",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "81770bc039fe8f3b3af816bd34c669990bffae5f",
       "source_tree": "94190fc5e5232a5de3dee8100adf165f13644ee7",
       "script": "proofs/m0/joint_d175.py",
@@ -296,7 +298,13 @@
         "physical_started": false,
         "consumed_by_invocation": false,
         "evidence": "owner screenshot and pasted test output"
-      }
+      },
+      "activation_sha": "4074581c082a444b4cf17e75d53595a08e7f0b87",
+      "receipt": "docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md",
+      "evidence_origin": "complete owner-pasted JSON receipt; attachment SHA256 607c81d4dc23ea56b572578a06df3a0f2799f0f2c9d2196a2fe7a45022fd1b76; no direct device access or exit code",
+      "review": "HELD_WINDOW_AND_OVERLAP",
+      "consumed": true,
+      "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
     }
   },
   "operation": {

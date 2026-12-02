@@ -1,7 +1,7 @@
 {
   "id": "D175-P014-JOINT-04",
   "authority": "D-175",
-  "status": "READY",
+  "status": "CONSUMED",
   "source_commit": "81770bc039fe8f3b3af816bd34c669990bffae5f",
   "curl_sha256": "a6092ef37a7f41cc7cf1a8ff1192aa294e82c73fda0fd2143d813c46b81e55a2",
   "curl_version": "8.22.0 Schannel",
@@ -60,5 +60,7 @@
   "receipt": ".runtime/joint/D175-P014-JOINT-04/receipt.json",
   "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz",
   "supersedes_preflight_activation": "19a1a238bbb56172cf8da5ac2b9c7ad0589ffa4c",
-  "evidence": "docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md"
+  "evidence": "docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md",
+  "disposition": "HELD_WINDOW_AND_OVERLAP",
+  "consumed_activation": "4074581c082a444b4cf17e75d53595a08e7f0b87"
 }
