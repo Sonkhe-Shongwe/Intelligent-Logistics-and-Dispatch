@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current D-155:** [Geospatial and no-billing directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [1 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-01_ROUTING.md) | [D-154 verified receipt](engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json). Older offline proposals/research/receipts and dated handoffs preserved historical evidence; current specification, verification and scorecard govern scope. No archive/graph replay or activation inferred.
+**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [2 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-02.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 consumed; no replay.
 
 | Document | Ownership |
 | --- | --- |
@@ -24,8 +24,8 @@
 ## Current feasibility evidence
 
 - [P0.11 combined physical acceptance](engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md) (D-163 bounded PASS; both sessions consumed).
-- [P0.10 routing comparative feasibility](engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md) (proposal, owner decision pending), [HeiGIT owner plan/terms evidence](engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) (account and runtime gates remain).
-- [P0.12 native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md), [managed reference acceptance](engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md) (native NOT_RUN).
+- [P0.10 routing comparative feasibility](engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md) (historical comparison, D-164 direction and D-169 feasibility disposition supersede pending decision), [HeiGIT owner plan/terms evidence](engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) (owner-confirmed Basic account; bounded live results subsequently accepted, retention remains open).
+- [P0.12 native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md), [managed reference acceptance](engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md) (native NOT_RUN/held; managed P0.12 accepted under D-170).
 - [Focused documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_ROUTING.md), [historical checkpoint log](PROJECT_STATUS_HISTORY_2026-12-01.md).
 
 ## Current engineering specification
@@ -160,7 +160,7 @@ Further research results, specifications, architecture decisions, design and val
 - [Exact offline inspector receipt](engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json) and [inspector source](../proofs/m0/routing_p010_oci_static_ci.py); exact 60-check offline synthetic PASS, not full routing evidence.
 - [Controlled source-build design](engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md): B1 hold, WSL leads and embedded routing comparison. No build authority.
 - [Hardware-aware feasibility research](engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md): current read-only research route, not a new phase or acceptance ledger.
-- [Current documentation audit](engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md): governance reconciliation, preservation and scoped structural checks.
+- [Historical hardware documentation audit](engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md): governance reconciliation, preservation and scoped structural checks.
 
 - [P0.11 map and offline candidate review](engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md) (D-114 read-only preparation, acquisition held; D-115 SQLite reproof, D-116 candidate preparation).
 
@@ -198,11 +198,11 @@ Further research results, specifications, architecture decisions, design and val
 
 - [P0.12 B0 metadata review and native security hold](engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md): successful metadata, native source risk and conditional acquisition gate.
 
-- [P0.12 native alternatives and managed reference proof proposal](engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md): updated upstream evidence, separate bounded managed proof decision; not approved.
+- [P0.12 native alternatives and managed reference proof proposal](engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md): updated upstream evidence, historical proposal; D-145 executed and D-170 revised feasibility accepted.
 
 - [D-164 routing admission review](engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md): direction approved, public caps recovered, signup inspection held; no execution.
 
-- [P0.10 HeiGIT owner account receipt and staged proof proposal](engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md): owner-confirmed no-billing registration and full Basic quota; technical proof not authorised or run.
+- [P0.10 HeiGIT owner account receipt and staged proof proposal](engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md): owner-confirmed no-billing registration and full Basic quota; historical pre-execution proposal; B/C1 later consumed and D-169 accepted.
 
 - [D-165 Stage A initial offline routing proof](engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md): exact tested inert source, 12/12 PASS, unresolved fixture/provenance/transport readiness, zero new points.
 
@@ -216,7 +216,7 @@ Further research results, specifications, architecture decisions, design and val
 
 - [D-166 Stage B launcher review and owner handoff](engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md): exact source, 8/8 offline tests, one-shot local journal, six-request scope; no actual live execution yet.
 
-- [D-166 Stage B owner result and reconciliation](engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md): 6/6 live smoke validation owner-reported, exact source reviewed, activation consumed, P0.10 partial with no points.
+- [D-166 Stage B owner result and reconciliation](engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md): 6/6 live smoke validation owner-reported, exact source reviewed, activation consumed, P0.10 partial at that checkpoint, superseded by D-169.
 
 - [D-167 Stage C research and fixture review](engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md): upstream matrix restriction risk, 12-attempt national proposal, 10/10 inert plan tests; exact restriction geometry and integration held.
 
@@ -224,7 +224,7 @@ Further research results, specifications, architecture decisions, design and val
 
 - [D-168 C1 national activation review](engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md): exact launcher, offline verification, bounded owner-local handoff; no live result.
 
-- [D-168 C1 national owner result and reconciliation](engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md): 12/12 validated live responses, 2/2 sessions, owner-reported; activation consumed, P0.10 partial.
+- [D-168 C1 national owner result and reconciliation](engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md): 12/12 validated live responses, 2/2 sessions, owner-reported; activation consumed, P0.10 partial at that checkpoint, superseded by D-169.
 
 - [D-167 C2 scope disposition](engineering/m0/P0_10_HEIGIT_C2_SCOPE_DISPOSITION_2026-12-02.md): 10/10 fictional restriction-policy feasibility checks, proposed bounded hosted-estimate/synthetic-dispatch alternative; no acceptance amendment or live C2 authority.
 
@@ -235,3 +235,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-171 P0.14 joint source preparation](engineering/m0/P0_14_D171_JOINT_SOURCE_PREPARATION_2026-12-02.md): exact D-145 source recovery, offline component and receipt contract tests, joint physical execution held.
 
 - [D-171 joint controller source review](engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md): dormant app/browser/solver/adapter and Windows sampler source; 13/13 offline checks, physical execution separately gated.
+
+- [2 December full documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) and [migration handoff](continuation/MIGRATION_HANDOFF_2026-12-02.md): current governance, evidence distinctions and next approval boundary.
