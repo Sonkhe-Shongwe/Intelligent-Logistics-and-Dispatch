@@ -43,3 +43,5 @@ Proceed immediately.
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
 
 D-172: P0.14 final preparation and one bounded physical proof approved; one-use activation consumed HELD at incomplete archive, now disarmed; physical NOT_RUN. Follow live state; distinct recovery requires approval; no replay.
+
+D-173: acquisition reliability recovery approved, dormant primitives tested; local curl security identity and launcher integration pending, no activation issued. See live state; D-172 remains consumed.
