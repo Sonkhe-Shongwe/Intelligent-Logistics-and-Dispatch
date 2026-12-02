@@ -41,3 +41,5 @@ Proceed immediately.
 ```
 
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
+
+D-172: P0.14 final preparation and one bounded physical proof approved; not issued at source-preparation checkpoint. Follow live state, not earlier pending-approval snapshots.

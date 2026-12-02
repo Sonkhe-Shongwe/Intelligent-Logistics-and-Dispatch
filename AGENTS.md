@@ -70,3 +70,6 @@ Follow [D-163](docs/DECISIONS.md#d-163--targeted-recovery-and-two-session-eviden
 ## Current continuity boundary (2 December 2026)
 
 Use the [latest dated migration handoff](docs/continuation/MIGRATION_HANDOFF_2026-12-02.md) after resolving live HEAD. D-163 S2, D-166 B and D-168 C1 are consumed; preserve historical receipts and never replay. D-171 joint candidate is dormant; physical run, npm advisory/archive acquisition and any real provider traffic require distinct exact approval. Do not simply enable the controller. Document audit grants no execution authority, scores or M1. Current scorecard and state govern.
+
+
+D-172: exact P0.14 final activation preparation and one owner-local joint proof approved under D-171; at most one current npm bulk advisory POST (2 MiB) and one conditional exact pinned MapLibre GET (16 MiB, original integrity/expansion); no retry/redirect, installation, live geography, routing keys, CI, native OR-Tools, production or M1. Do not issue until exact activation/source, offline regression, failure retention and coverage reviewed. See live state and D-172 decision.
