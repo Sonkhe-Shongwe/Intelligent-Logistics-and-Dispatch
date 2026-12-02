@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D172-INTEGRATED-SOURCE",
-    "parent_sha": "3a8a136795149f481ea3059f88176bda3b941ebf",
+    "id": "LAP-P014-D172-OWNER-LOCAL-HANDOFF",
+    "parent_sha": "f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206",
     "date": "2026-12-02",
-    "scope": "D-172 integrated launcher and joint controller source correction; activation absent",
+    "scope": "Exact one-use D-172 activation published; owner-local physical proof requested, not run",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "IN_PROGRESS",
-    "scope": "D-172 integrated source assembled, 16 standalone guard/launcher tests; updated browser/controller offline verification and final activation pending. No owner command issued.",
-    "next_action": "Verify corrected joint_run and joint_controller offline regression and browser module syntax, reconcile exact source tree and publish one-shot manifest if all gates pass; then issue one owner-local command. No new traffic until exact activation and local START.",
+    "status": "REVIEW",
+    "scope": "D-172 source verified offline: guard 9/9, launcher 7/7, browser 10/10, controller 5/5; one exact owner-local arm. P0.14 physical NOT_RUN.",
+    "next_action": "Await owner-local D172-P014-JOINT-01 receipt or explicit confirmation not run. Owner synchronises clean main using existing guarded helper, then runs exact activation commit in Administrator PowerShell from repository root with an existing ordinary non-elevated browser. No repeat after START or ambiguous outcome; preserve journal and failure evidence; independently review physical gates and disarm before acceptance.",
     "read": [
       "docs/engineering/m0/P0_14_D172_ACTIVATION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md",
@@ -165,30 +165,44 @@
       "D-163 P0.11 bounded physical PASS, Task08 HELD and Task09 recovery accepted separately, both consumed. D-169 P0.10 PASS at revised feasibility scope, 18/18 owner-reported default route responses B+C1, 10/10 synthetic restriction oracle; both activations consumed, actual custom real-road restrictions deferred. D-170 P0.12 PASS at revised managed scope, historical D-145 5/5, six independently validated plans, zero hard violations, same 24/25 service, 280.7182ms hosted benchmark; native hold and broader workload retained.",
       "D-171 P0.14 dormant source preparation, 19+13=32 separate offline tests, exact seven recovered solver blobs and local-only host/browser/sampler/controller prepared; no .NET build, PowerShell sampler, physical joint evidence or new acquisition. ENABLED false. Final one-shot binding, failure receipt, measured coverage and verified asset gate pending. No replay, no key or live geography traffic. P0 14/20 (70%), P0-C4/5; six remaining checks, research19/19, historical packages4/9. Approval for physical execution and bounded npm queries remains outstanding; documentation audit grants none.",
       "D-172 owner approval recorded verbatim; new joint_guard.py 9/9 synthetic Linux Python3.13.5 tests, source blob 78c824e4cd0a594be5f5e388127211f0fff5fbcf, SHA256 3630e9b01693b6b6516f79a2a84b57d56cebc13e84d0e264cc2d392b61a653a1. No activation, traffic or physical credit.",
-      "D-172 integrated controller/launcher source checkpoint. Launcher 7/7 offline Linux tests exact blob dec0f666c8e3a81a00b6f841a404a298d7aa7088. Corrected integration tests/JS syntax pending; no manifest or physical execution."
+      "D-172 integrated controller/launcher source checkpoint. Launcher 7/7 offline Linux tests exact blob dec0f666c8e3a81a00b6f841a404a298d7aa7088. Corrected integration tests/JS syntax pending; no manifest or physical execution.",
+      "D-172 corrected exact integration verification: joint_run 10/10, joint_controller 5/5, JS syntax pass; 31 tests on current four modules (not additive to historical totals). Exact 20-file activation bound to source f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206; owner-local request only, no physical execution/acquisition/CI. P0.14 NOT_RUN, P0 14/20 (70%), P0-C 4/5 (80%), R0."
     ],
     "owner_local": {
-      "id": "HEIGIT-C1-NATIONAL-01",
-      "status": "RECEIVED",
-      "proposal_sha": "6c4c5d0ef20896597b2571b18624d939f417dce6",
-      "source_commit": "0a7dabf6f035803d254b60d8fd8a3be97ef74ca6",
-      "script": "proofs/m0/hei_stage_c1_launch.py",
-      "script_blob": "df465914357d04c9ca5a9c6027c47419fd3e113c",
-      "script_sha256": "9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906",
-      "manifest": "proofs/m0/hei_stage_c1_activation.json",
-      "expected_receipt": ".runtime/routing/HEIGIT-C1-NATIONAL-01/receipt.json",
-      "publication": "owner-pasted sanitised JSON only",
-      "recovery": "Preserve existing local journal and receipt; no replay. Historical activation retained at exact source commit; current main activation disarmed.",
+      "id": "D172-P014-JOINT-01",
+      "status": "REQUESTED",
+      "source_commit": "f1a0f8210f22dfe0a62f9d1ed4ab9d5fde01c206",
+      "source_tree": "e6401891325c471d2c2ed0fadd6cbb84e8d44784",
+      "script": "proofs/m0/joint_launch.py",
+      "script_blob": "dec0f666c8e3a81a00b6f841a404a298d7aa7088",
+      "script_sha256": "ceaf3254c9798cca00dcd57723919ad97facbe3d5b322877c56964b66ebf619b",
+      "manifest": "proofs/m0/joint_activation.json",
+      "expected_receipt": ".runtime/joint/D172-P014-JOINT-01/receipt.json",
+      "publication": "owner-pasted sanitised LAP_D172_JOINT_RECEIPT JSON and exit code only",
+      "recovery": "Exact activation is the commit that introduced this manifest; command must specify its full HEAD. Confirm local outcome and preserve journal before any repeat; no replay after START, HELD, interrupted or uncertain execution. If not run, reconcile exact revision first. Disarm after terminal review. Prior C1 consumed.",
       "previous_consumed": {
-        "id": "HEIGIT-B-SMOKE-01",
-        "source_commit": "23aaed4a5309f2e02baae7ea4920b06693216873",
-        "receipt": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
-        "checkpoint": "6c4c5d0ef20896597b2571b18624d939f417dce6"
-      },
-      "receipt": "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md",
-      "evidence_origin": "owner screenshot transcribed; local journal not independently retrieved",
-      "review": "PASS_BOUNDED_NATIONAL_OWNER_REPORTED",
-      "consumed": true
+        "id": "HEIGIT-C1-NATIONAL-01",
+        "status": "RECEIVED",
+        "proposal_sha": "6c4c5d0ef20896597b2571b18624d939f417dce6",
+        "source_commit": "0a7dabf6f035803d254b60d8fd8a3be97ef74ca6",
+        "script": "proofs/m0/hei_stage_c1_launch.py",
+        "script_blob": "df465914357d04c9ca5a9c6027c47419fd3e113c",
+        "script_sha256": "9375b841f0dded7ad92f7186e34e060f01cc8170b6ceddf6b4becc50cdc77906",
+        "manifest": "proofs/m0/hei_stage_c1_activation.json",
+        "expected_receipt": ".runtime/routing/HEIGIT-C1-NATIONAL-01/receipt.json",
+        "publication": "owner-pasted sanitised JSON only",
+        "recovery": "Preserve existing local journal and receipt; no replay. Historical activation retained at exact source commit; current main activation disarmed.",
+        "previous_consumed": {
+          "id": "HEIGIT-B-SMOKE-01",
+          "source_commit": "23aaed4a5309f2e02baae7ea4920b06693216873",
+          "receipt": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
+          "checkpoint": "6c4c5d0ef20896597b2571b18624d939f417dce6"
+        },
+        "receipt": "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md",
+        "evidence_origin": "owner screenshot transcribed; local journal not independently retrieved",
+        "review": "PASS_BOUNDED_NATIONAL_OWNER_REPORTED",
+        "consumed": true
+      }
     }
   },
   "operation": {
