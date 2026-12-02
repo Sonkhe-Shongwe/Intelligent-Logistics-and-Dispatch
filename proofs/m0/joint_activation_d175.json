@@ -1,15 +1,15 @@
 {
   "id": "D175-P014-JOINT-04",
   "authority": "D-175",
-  "status": "SUPERSEDED_PREFLIGHT",
-  "source_commit": "365d78336084f4267e160b54debf12a8eba7cf0e",
+  "status": "READY",
+  "source_commit": "81770bc039fe8f3b3af816bd34c669990bffae5f",
   "curl_sha256": "a6092ef37a7f41cc7cf1a8ff1192aa294e82c73fda0fd2143d813c46b81e55a2",
   "curl_version": "8.22.0 Schannel",
   "windows_build": "26300.9974",
   "pins": {
-    "proofs/m0/joint_d175.py": "ac500b2ac2b7a57be6cef4230b060985fd2d97a3",
+    "proofs/m0/joint_d175.py": "87f4bb4cfd35d5e53e7ad99d82aa7b3296e1140f",
     "proofs/m0/joint_controller_d175.py": "64d33880afdb56d9084d16ba7a8c6de3278d9669",
-    "proofs/m0/joint_browser_d175.py": "c94d51393f43d92af9d272c954168079feb03170",
+    "proofs/m0/joint_browser_d175.py": "caa190bb8eea82109f7521f3d56d24100416410b",
     "proofs/m0/joint_activation_d174.json": "b2398c75fa70cac81f4b27f22d57e157cddce6aa",
     "proofs/m0/joint_d174.py": "24d5cc922a279d966e72804caf853fb656d9132c",
     "proofs/m0/joint_controller_d174.py": "f71c0b3ea684dd2fccd8c84786e44531dfc9d1f3",
@@ -59,6 +59,6 @@
   ],
   "receipt": ".runtime/joint/D175-P014-JOINT-04/receipt.json",
   "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz",
-  "superseded_activation": "19a1a238bbb56172cf8da5ac2b9c7ad0589ffa4c",
+  "supersedes_preflight_activation": "19a1a238bbb56172cf8da5ac2b9c7ad0589ffa4c",
   "evidence": "docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md"
 }

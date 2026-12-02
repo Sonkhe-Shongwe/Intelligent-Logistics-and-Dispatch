@@ -49,3 +49,5 @@ D-173: scoped curl security review and tested cache integration complete at sour
 D-174: consumed/disarmed after verified cache hit, successful browser readiness and partial joint browser progress HELD; exact cause unknown. No archive GET. Preserve all journals and cache; distinct diagnostic/recovery authority required. See live state; no replay.
 
 D-175: exact browser diagnostic and cache-only activation requested; source tested, physical result outstanding. D-174 owner confirms tab switch; exact historical cause unproven. No archive GET, one advisory, unchanged physical gates, prior journals preserved. See live state.
+
+D-175: original pre-consent offline gate HELD (Windows UTF-8 test readback); corrected exact activation supersedes it, same unused operation ID. All 13 owner offline gates mandatory before START. See live state; no replay after START.
