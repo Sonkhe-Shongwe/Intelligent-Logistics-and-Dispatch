@@ -4,7 +4,7 @@
 
 **Source of truth:** [Live state](CONTINUATION_STATE.json) owns execution; [scorecard](docs/PROJECT_STATUS_CURRENT.md) owns acceptance; [decisions](docs/DECISIONS.md) own approval. [Index](docs/INDEX.md) locates evidence. No production phase or release is authorised merely by a plan.
 
-**Immediate dependency:** Follow the live task. D-191 VERIFY-01 consumed; corrected VERIFY-02 issued under D-143, actual result pending. Follow live state for the exact one-use handoff. [Correction review](docs/engineering/m0/P0_19_D191_VERIFY_02_CORRECTION_2026-12-03.md). Do not replay consumed operations or infer runtime success.
+**Immediate dependency:** Follow the live task. VERIFY-02 consumed: V05 advisory retrieval held; owner snapshot retained, terminal finalisation pending. Follow live state; do not replay. [Snapshot reconciliation](docs/engineering/m0/P0_19_D191_VERIFY_02_RECONCILIATION_2026-12-03.md). Do not replay consumed operations or infer runtime success.
 
 1. Resolve actual main HEAD. Read this entry, [AGENTS.md](AGENTS.md), [live state](CONTINUATION_STATE.json) and [protocol](docs/continuation/PROTOCOL.md) at that revision.
 2. Validate identity, ancestry, scope, authority, pending operation and earned score. Read only active task references; retrieve older evidence when needed using the index or pinned history.
