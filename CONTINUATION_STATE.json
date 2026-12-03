@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D188-POLICY-NONSTART",
-    "parent_sha": "0419faeb098e59dc3a3cd36e8585756388a7b976",
+    "id": "LAP-P019-D188-REMOTESIGNED-DIAGNOSED",
+    "parent_sha": "20e0b679021cfa4cc97b41bce178b869c072325e",
     "date": "2026-12-03",
-    "scope": "D-188 owner screenshot reconciled: unsigned PowerShell file rejected, one attempt consumed; P0.19 NOT_RUN",
+    "scope": "Actual owner policy output confirms RemoteSigned; fresh single-file correction approval pending; original attempt consumed",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "BLOCKED",
-    "scope": "D-188 consumed, unsigned PowerShell invocation rejected before script body; read-only preflight data unavailable; no security relaxation or rerun. P0.19 NOT_RUN.",
-    "next_action": "Review effective PowerShell policy from owner read-only Get-ExecutionPolicy -List output. No policy change, file unblock, execution-policy bypass, script replay or other activation. Determine a policy-compliant read-only inventory route and obtain fresh scoped authority if needed. Preserve all P0.19 criteria and P0.17 holds.",
+    "status": "REVIEW",
+    "scope": "D-188 consumed HELD_POLICY_NONSTART; actual policy scopes confirm RemoteSigned. Fresh explicit one-file internet-origin marker removal and new one-use verified preflight attempt proposed, not authorised; no global/process policy change. P0.19 NOT_RUN.",
+    "next_action": "Owner explicitly approve a new one-use preflight attempt and removal of only the verified preflight file's internet-origin marker under existing RemoteSigned (file metadata exception), no global/process policy change, acquisition/build/host/network or other system changes; or choose manual read-only native cmdlet inventory without metadata changes. After approval prepare exact fresh operation ID/receipt binding and verified write-ahead before issuing command. Original D-188 consumed, no replay.",
     "read": [
+      "docs/engineering/m0/P0_19_D188_POLICY_DIAGNOSIS_2026-12-03.md",
       "docs/engineering/m0/P0_19_D188_PREFLIGHT_NONSTART_2026-12-03.json",
       "docs/engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md",
       "proofs/m0/p019-preflight/D188_PREFLIGHT_WRITE_AHEAD.json",
@@ -212,7 +213,8 @@
       "D-187 approved. Isolated QA source c91c523f44b19844059c21bbb6649dc5ad60d794 (13 files, all old blobs unchanged); guard-disabled host/store/preflight/UI/fixture/receipt source candidate, controller stub; remaining source work under authority, no execution, no points.",
       "D-187 source candidate advanced to 767789e2f2e93aafe70e9b6a5289d499d8c0e0f3 (17 files, 10 affected paths vs initial 13-file checkpoint, no workflow, six disabled guards). Private IPC, restart/backup, audit, medium-token worker, browser observations and receipt oracle prepared; no compile or execution, separate preflight approval pending; R09 cleanup held.",
       "D-188 approved one-use local read-only preflight, exact source standalone script and write-ahead, owner execution not observed.",
-      "D-188 single attempt consumed: owner screenshot SecurityError / UnauthorizedAccess, unsigned file invocation rejected; no preflight JSON; no P0 credit."
+      "D-188 single attempt consumed: owner screenshot SecurityError / UnauthorizedAccess, unsigned file invocation rejected; no preflight JSON; no P0 credit.",
+      "Owner actual Get-ExecutionPolicy -List screenshot: all higher scopes Undefined, LocalMachine RemoteSigned. Diagnosis recorded; proposed specific file metadata exception/new attempt requires explicit approval; no preflight execution or credit."
     ],
     "owner_local": {
       "id": "LAP-P019-PREFLIGHT-01",

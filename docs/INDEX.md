@@ -272,3 +272,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-188 one-use P0.19 preflight](engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md): read-only owner handoff, actual receipt pending; no P0 credit.
 
 - [D-188 actual owner non-start](engineering/m0/P0_19_D188_PREFLIGHT_NONSTART_2026-12-03.json): unsigned PowerShell file blocked; attempt consumed, policy diagnosis pending.
+
+- [D-188 actual policy diagnosis](engineering/m0/P0_19_D188_POLICY_DIAGNOSIS_2026-12-03.md): RemoteSigned confirmed; fresh scoped correction approval pending.
