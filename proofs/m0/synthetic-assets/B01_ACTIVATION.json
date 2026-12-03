@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "GENERATION_COMPLETE_BROWSER_TECHNICAL_PASS_CONFIRMATION_PENDING",
+  "status": "GENERATION_CLOSED_P016_ACCEPTED_REVIEWED_PUBLICATION_PENDING",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 7,
   "max_outputs": 5,
@@ -159,6 +159,7 @@
   "generation_outputs_owner_reported": 1,
   "total_known_submissions_including_owner_reported": 7,
   "total_known_outputs_including_owner_reported": 5,
-  "recovery": "Owner browser run consumed; actual technical browser receipt passes independent manifest/archive comparison. Do not repeat. Receipt explicitly marks ordinary non-elevated browser confirmation REQUIRED; screenshot supports Chrome loopback page PASS, not OS privilege state. Obtain one owner confirmation of ordinary non-elevated browser, then finish bounded rights/manifest/publication review under D-179. No image generation, no new expenditure, no P0.16 points until final gates.",
-  "owner_visual_approval": "I have reviewed and approved the 16 synthetic sample images for visual quality and distinctness, confirm the consolidated archive is saved, and authorise continuation of the remaining bounded browser verification under existing R0 and security requirements."
+  "recovery": "Retain reviewed package and original private archive; publish only exact reviewed optimised sample and manifest via a verified supported transfer when available, no originals. P0.17 broader rights/security inventory next independent feasibility check. No phase advancement.",
+  "owner_visual_approval": "I have reviewed and approved the 16 synthetic sample images for visual quality and distinctness, confirm the consolidated archive is saved, and authorise continuation of the remaining bounded browser verification under existing R0 and security requirements.",
+  "final_acceptance": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
 }

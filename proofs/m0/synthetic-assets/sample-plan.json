@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "B01_ALL16_TECHNICAL_PASS_FINAL_GATES_PENDING",
+  "status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE_PUBLICATION_PENDING",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
@@ -72,10 +72,12 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P02",
@@ -83,10 +85,12 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P03",
@@ -94,10 +98,12 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P04",
@@ -105,10 +111,12 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P05",
@@ -116,10 +124,12 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P06",
@@ -127,10 +137,12 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P07",
@@ -138,10 +150,12 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P08",
@@ -149,10 +163,12 @@
       "type": "portrait",
       "role": "fleet-maintenance",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_REPRODUCED_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
       "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
-      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+      "reproduction_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P09",
@@ -160,9 +176,11 @@
       "type": "portrait",
       "role": "dispatch-planning",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P10",
@@ -170,9 +188,11 @@
       "type": "portrait",
       "role": "administration",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P11",
@@ -180,9 +200,11 @@
       "type": "portrait",
       "role": "management",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-P12",
@@ -190,9 +212,11 @@
       "type": "portrait",
       "role": "finance-analytics",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-V01",
@@ -200,9 +224,11 @@
       "type": "vehicle",
       "vehicle_class": "articulated",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_GOVERNANCE_AND_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-V02",
@@ -210,9 +236,11 @@
       "type": "vehicle",
       "vehicle_class": "medium-rigid",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-V03",
@@ -220,9 +248,11 @@
       "type": "vehicle",
       "vehicle_class": "van",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O04_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O04_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     },
     {
       "asset_id": "P016-V04",
@@ -230,12 +260,25 @@
       "type": "vehicle",
       "vehicle_class": "utility",
       "synthetic": true,
-      "review_status": "PRIVATE_TECHNICAL_PASS_FINAL_REVIEW_PENDING",
+      "review_status": "APPROVED_BOUNDED_FEASIBILITY_SAMPLE",
       "variants": [],
-      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json"
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json",
+      "approved_variants_in_reviewed_package": 2,
+      "final_review": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
     }
   ],
   "candidate_evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
-  "approved_variant_count": 0,
-  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json"
+  "approved_variant_count": 32,
+  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json",
+  "published_variant_count": 0,
+  "reviewed_package": {
+    "name": "LaPioche_P016_Reviewed_Sample.zip",
+    "bytes": 590666,
+    "sha256": "fa133cae2211961642b1d229a58c8559dc579c80b4235a39de87693da1f79917",
+    "files": 34,
+    "manifest_sha256": "32b8555b051cdd5592b17e916de32311ddd67b789c9e62412e647d7e20d4bd0c",
+    "contents": "32 exact optimised WebP variants, sanitised manifest with package-relative URIs, README with AI disclosure and attribution; ZIP CRC and all bytes independently compared. Seven originals and unapproved sources excluded.",
+    "publication": "Prepared and verified in current container; NOT uploaded to repository. GitHub connector requires binary data encoded in tool arguments and does not accept local file references; no verified direct transfer available. Actual repository image publication remains a separate outstanding action. No claim that repository-relative image paths exist."
+  },
+  "final_acceptance": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json"
 }
