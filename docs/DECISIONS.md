@@ -375,6 +375,6 @@ D-176 original activation held before START on PDH_CLOCK. Owner diagnostic confi
 
 D-176 corrected activation disposition: actual exact joint sampling and genuine computation overlap, browser/solver/adapter and post/cleanup evidence succeeded; original 1GiB memory headroom gate HELD. [Owner result](engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md). Advisory consumed, zero archive GET, no acceptance credit or replay. Preserve representative conditions; no machine tuning or relaxed gates.
 
-## D-177 | Representative environment cache-only P0.14 proof (PREPARED, NOT ISSUED)
+## D-177 | Representative environment cache-only P0.14 proof (OWNER-LOCAL REQUESTED, CONSENT CONDITIONAL)
 
 Owner replied "okay lets do it" to proposed fresh proof. [Preparation](engineering/m0/P0_14_D177_REPRESENTATIVE_PROOF_PREPARATION_2026-12-03.md). Same corrected D-176 workload, distinct one-use ID; owner confirms normal working environment and explicit START consent to one fresh advisory and foreground run before reservation. Zero archive GET/cache mutation, no tuning, thresholds unchanged, R0. Prior five operations consumed.
