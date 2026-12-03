@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P017-A-BASELINE",
-    "parent_sha": "e7d59909428c3d67ed0a0aac206761b1f3878420",
+    "id": "LAP-P017-B-LICENSING-PARTIAL",
+    "parent_sha": "f283cf413e6170afc90dbf294ac1d70d2ebe8a72",
     "date": "2026-12-03",
-    "scope": "D-184 seven packages approved; source-pinned P0.17-A dependency baseline",
+    "scope": "D-184 P0.17-B documentary licensing checkpoint; exact notice and composition gaps held",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-08-P017-RIGHTS-SECURITY-INVENTORY",
     "status": "IN_PROGRESS",
-    "scope": "P0.17 A baseline completed: 126 scoped exact-version dependency records, broader component/service/data/own-code inventory; B–G remain. No new acceptance points. P0.16 reviewed binary transfer remains outstanding.",
-    "next_action": "Proceed P0.17-B software licensing review: exact publisher/version/notice and native/transitive distribution obligations, D-156 proportionate assurance. Reuse existing records; public documentary review only unless separate applicable authority. Retain unknown/material rights holds; no actual redistribution or own-code licence choice. P0.16 reviewed binary publication remains separate pending transfer.",
+    "scope": "P0.17 A baseline complete; B partial obligation/publisher review checkpoint; remaining exact native and transitive notices held. C–G open. No new acceptance points. P0.16 reviewed binary transfer separate.",
+    "next_action": "Continue P0.17-B targeted documentary review of exact SQLite 3.54.1 package License Info and observed frontend/embedded publisher/notice gaps; reuse established D-156 MapLibre evidence, preserve release-only holds and original criteria. No acquisition or execution. Then C provider/data rights under existing scope; no actual redistribution or own-code licence choice.",
     "read": [
+      "docs/engineering/m0/P0_17_B_LICENSING_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_17_WORKPLAN.md",
       "docs/engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_17_A_DEPENDENCY_INVENTORY.json",
@@ -232,7 +233,8 @@
       "Owner confirms visual quality/distinctness and consolidated archive saved. New local relay preparation offline checks passed; actual browser NOT_RUN. No repeated sandbox launch or policy bypass.",
       "Owner returned actual passing browser receipt and screenshot. Independent archive/manifest/receipt review: 32/32 SHA/decode/HTTP matches; 8/8 labelled visible fault fallbacks; 45 HTTP requests, 40 200/5 expected 404, 44 resource paths, zero JS errors, lazy deferral/no premature full loading true. Ordinary browser confirmation pending; no rerun or credit.",
       "Owner confirms non-elevated ordinary Chrome. Actual fresh audit and rights review passed bounded P0.16; 16 approved assets/32 variants in verified publication-ready package. Actual Git image transfer not performed. Five earned points, P0 80%; no wider clearance/phase approval.",
-      "D-184 seven internal P0.17 packages approved; A inventory baseline 126 scoped records/121 distinct identities (69 frontend, 13 SQLite, 7 PostgreSQL, 28 map graph +2 possible embedded, 7 native held). No production SBOM, new execution or score. B next; sample binary transfer pending."
+      "D-184 seven internal P0.17 packages approved; A inventory baseline 126 scoped records/121 distinct identities (69 frontend, 13 SQLite, 7 PostgreSQL, 28 map graph +2 possible embedded, 7 native held). No production SBOM, new execution or score. B next; sample binary transfer pending.",
+      "P0.17-B partial review: 126 scoped declarations classified, ten previously undeclared managed scoped rows corroborated; native SQLite exact package notice and remaining exact transitive notices held; MPL build/distribution distinction, D-156 exact MapLibre reconciliation reused. No execution or new points."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
