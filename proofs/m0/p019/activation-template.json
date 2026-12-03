@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "TEMPLATE_ONLY",
+  "activation_enabled": false,
+  "operation_id": null,
+  "source_commit": null,
+  "source_tree": null,
+  "python_executable": null,
+  "python_sha256": null,
+  "parent_sha256": null,
+  "launcher_sha256": null,
+  "worker_sha256": null,
+  "source_hashes": {
+    "fixture.json": null,
+    "web/index.html": null,
+    "web/ui.js": null,
+    "web/ui.css": null
+  },
+  "build_directory": null,
+  "output_hashes": {},
+  "private_session_root": null,
+  "private_parent_acl_admitted": false,
+  "port": null,
+  "certificate_sha256": null,
+  "tls_admitted": false,
+  "fresh_security_admitted": false,
+  "notes": [
+    "Do not rename or activate this template. Separate owner approval and exact source/manifest admission required.",
+    "Future activation must bind actual local manifest bytes, reviewed entrypoints and entire build output; no secret values in Git.",
+    "R09 actual data cleanup requires independently reviewed receipt and separate exact owned-path disposition."
+  ]
+}

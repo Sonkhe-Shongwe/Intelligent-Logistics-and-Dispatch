@@ -59,6 +59,25 @@ class Host:
     def stop(self):
         o=self.command("STOP","STOPPING");self.receive("STOPPED",15)
         need(self.p.wait(timeout=5)==0,"GRACEFUL_EXIT");return o
+
+def validate_review_candidate(r):
+    # Internal structural/oracle check, not independent receipt acceptance.
+    # A successful return never awards a PASS or authorises deletion.
+    need(r["schema_version"]==1 and r["provider_requests"]==0,"RECEIPT_SCOPE")
+    need([x["id"] for x in r["cases"]]==["R0"+str(i) for i in range(1,10)] and all(x["status"]=="REVIEW_REQUIRED" for x in r["cases"]),"RECEIPT_CASES")
+    procs=r["processes"]
+    need(len(procs)==2 and procs[0]["pid"]!=procs[1]["pid"] and all(x["exit"]==0 for x in procs) and 0<=procs[1]["startup_ms"]<=30000,"RECEIPT_PROCESSES")
+    c={x["id"]:x["observed"] for x in r["cases"]}
+    for name,cursor,stock in (("R01",0,10),("R02",1,7),("R04",2,5),("R05",2,5),("R07",3,4),("R08",3,4)):
+        check_state(c[name]["state"],cursor,stock)
+    need(c["R02"]["initial"]==c["R02"]["negative"]==c["R01"]["state"],"RECEIPT_NEGATIVE")
+    need(c["R04"]["state"]==c["R05"]["state"]==c["R06"]["before"]==c["R06"]["duplicate"],"RECEIPT_RESTART")
+    check_state(c["R06"]["after"],3,4)
+    need(c["R06"]["after"]==c["R07"]["state"]==c["R08"]["state"],"RECEIPT_RESTORE_RECONNECT")
+    net=r["network_observations"]
+    need(len(net)>=5 and connected(net[0]) and connected(net[-1]) and all(offline(o) for o in net[1:-1]),"RECEIPT_NETWORK")
+    need(c["R07"]["integrity"] and c["R07"]["foreign_keys"] and c["R07"]["bytes"]>0 and c["R09"]["cleanup_pending"],"RECEIPT_BACKUP_CLEANUP")
+
 def run():
     need(not SOURCE_ONLY,"SOURCE_ONLY")
     spec=json.loads((HERE/"activation.json").read_text(encoding="utf-8"))
@@ -70,10 +89,14 @@ def run():
         need(sha(local(HERE/name))==spec["source_hashes"][name],"SOURCE_HASH")
     build=local(spec["build_directory"]);exe=local(build/"RecoveryProof.exe")
     expected=spec["output_hashes"]
-    actual={p.relative_to(build).as_posix():sha(local(p)) for p in build.rglob("*") if p.is_file()}
+    entries=list(build.rglob("*"))
+    need(len(entries)<=512,"BUILD_ENTRY_CAP")
+    for p in entries:local(p)
+    actual={p.relative_to(build).as_posix():sha(p) for p in entries if p.is_file()}
     need(actual==expected,"BUILD_HASH_SET")
     root=local(spec["private_session_root"])
     need(not root.exists() and root.parent.is_dir(),"NEW_OWNED_ROOT")
+    need(not root.is_relative_to(HERE) and not HERE.is_relative_to(root) and not root.is_relative_to(build) and not build.is_relative_to(root),"PRIVATE_ROOT_SEPARATION")
     # ACL review and same-user medium token are required before activation.
     need(spec["private_parent_acl_admitted"] is True,"PRIVATE_ACL")
     root.mkdir()
@@ -86,7 +109,7 @@ def run():
         os.replace(temp,journal)
     def case(i,obs):receipt["cases"].append({"id":i,"status":"REVIEW_REQUIRED","observed":obs});save()
     def net(expect):
-        o=observed_network();receipt["network_observations"].append(o);save();need(expect(o),"CONNECTIVITY_AMBIGUOUS");return o
+        o=observed_network();receipt["network_observations"].append({"utc":utc(),**o});save();need(expect(o),"CONNECTIVITY_AMBIGUOUS");return o
     def prompt(msg):
         # Parent job owns a hard 900-second deadline. No automatic retries.
         need(time.monotonic()<deadline,"DEADLINE")
@@ -124,7 +147,7 @@ def run():
         for key in ("scope_denied","csrf_denied"):check_delta(a["counts"],neg["counts"],key)
         prompt("Execute E01 and refresh")
         b=snapshot(h,1,7);check_delta(neg["counts"],b["counts"],"committed")
-        case("R02",{"state":b["state"],"scope_denied":True,"csrf_denied":True})
+        case("R02",{"initial":a["state"],"negative":neg["state"],"state":b["state"],"scope_denied":True,"csrf_denied":True,"counts_before":a["counts"],"counts_after_negative":neg["counts"],"counts_after_commit":b["counts"]})
         prompt("Manually disconnect internet while keeping loopback, then record browser connectivity")
         n=net(offline);c=snapshot(h,1,7);check_delta(b["counts"],c["counts"],"browser_offline")
         need(c["state"]==b["state"],"OUTAGE_MUTATION")
@@ -140,7 +163,7 @@ def run():
         persisted=snapshot(h,2,5);need(persisted["counts"].get("read_ok",0)>=1 and persisted["counts"].get("login_ok",0)==0,"PERSISTED_SESSION")
         prompt("Sign out and sign in again offline, then refresh local state")
         e=snapshot(h,2,5);need(e["state"]==persisted["state"] and e["counts"].get("login_ok",0)==1 and e["counts"].get("logout",0)==1,"RESTART_AUTH")
-        case("R05",{"state":e["state"],"new_pid":True,"warm_ms":ms,"graceful_exit":True,"persisted_session_read":True,"fresh_offline_login":True})
+        case("R05",{"state":e["state"],"new_pid":True,"warm_ms":ms,"graceful_exit":True,"persisted_session_read":True,"fresh_offline_login":True,"persisted_counts":persisted["counts"],"fresh_counts":e["counts"]})
         prompt("Replay E02 once and run conflict probe without E03")
         f=snapshot(h,2,5);need(f["state"]==e["state"],"DUPLICATE_MUTATION")
         for key in ("duplicate","conflict"):check_delta(e["counts"],f["counts"],key)
@@ -154,7 +177,9 @@ def run():
         case("R08",{"os":n,"state":k["state"],"browser_online":True,"live_provider_refresh":False})
         stop(h);h=None
         case("R09",{"owned_process_exit":True,"temporary_data_retained_for_review":True,"cleanup_pending":True})
-        receipt["status"]="REVIEW_REQUIRED";receipt["cleanup"]="PENDING_SEPARATE_REVIEW"
+        receipt["cleanup"]="PENDING_SEPARATE_REVIEW"
+        validate_review_candidate(receipt)
+        receipt["status"]="REVIEW_REQUIRED"
     except (Exception,KeyboardInterrupt) as error:
         # Never publish paths, exception messages, credentials or arbitrary output.
         receipt["status"]="HELD"
