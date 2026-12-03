@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P018-LOCAL-FIRST-ACCEPTANCE",
-    "parent_sha": "774503524623c9b0493e999635ea31529f5c8fa7",
+    "id": "LAP-P019-SOURCE-PREPARATION-DECISION",
+    "parent_sha": "306b111224d0c71ad588e4ede5e6867f446b74d1",
     "date": "2026-12-03",
-    "scope": "D-186 local-first approved with future bounded public demonstration; P0.18 original alternate criterion PASS; P0.19 preparation NOT_RUN",
+    "scope": "P0.19 source admission and bounded recovery contract reviewed; source-only preparation approval pending; NOT_RUN",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,24 +148,23 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "READY",
-    "scope": "P0.19 actual local core launch/restart/recovery and internet-off degradation proof preparation only. P0.18 D-186 approved local-only deferral PASS; future same-codebase bounded public demo objective retained. No new execution, acquisition, install, CI, provider traffic, public hosting, production or M1. All P0.17 holds and P0.16 pending sample transfer retained.",
-    "next_action": "Continue P0.19 read-only exact source and cache-admission review and design bounded physical Windows integrated launcher/SQLite/Identity/recovery/disconnected-core proof under original criterion. Identify missing inputs and any necessary separate approved R0 acquisition/build/CI or owner-local activation; preserve Node/Pillow/native holds, no replay or command issuance without applicable authority. No P0.19 credit before actual evidence.",
+    "status": "REVIEW",
+    "scope": "P0.19 R01–09 physical integrated recovery contract and historical exact source/cache admission review complete; source-only preparation approval pending. D-160 Administrator PowerShell, ordinary non-elevated browser, fixed verified lower-privilege child if required, TLS/actual cache holds. No new source/execution/acquisition/CI/provider traffic; P0.19 NOT_RUN zero, P0 90%. Preserve P0.17 holds and P0.16 transfer.",
+    "next_action": "Owner approve isolated disposable P0.19 source-only preparation using reviewed D-118/D-142 sources and narrow Admin-compatible read-only cache/TLS/SDK preflight utility, no actual execution/acquisition/build/CI or device changes. After approval prepare exact source tree and freeze fixture/R01–09/receipt/privilege/TLS gates, then request necessary scoped preflight or activation authority. Do not replay prior proof or issue commands yet.",
     "read": [
+      "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
       "docs/engineering/m0/P0_19_LOCAL_RECOVERY_PREPARATION_2026-12-03.md",
-      "docs/engineering/m0/P0_18_NO_BILLING_DELIVERY_REVIEW_2026-12-03.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
-      "docs/specification/SYSTEM_DESIGN.md",
-      "docs/engineering/m0/P0_A_ACCEPTANCE_REPORT.md",
-      "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
+      "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
+      "docs/engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md",
       "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
       "docs/engineering/m0/P0_13_SIMULATION_ACCEPTANCE_REVIEW.md",
+      "docs/engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json",
       "docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md",
       "docs/engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md",
-      "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
-      "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md"
+      "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md"
     ],
     "after": [
       "Complete prior continuation state, authority and all receipt identities preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/81f2b25a17ee621e64bca9032ad82d9e1112f26f/CONTINUATION_STATE.json. D-178 accepted P0.14; D-179 generation tool error reconciled, zero usable output; no automatic retry.",
@@ -203,7 +202,8 @@
       "P0.17-F documentary review ready: main recursive tree no root licence or WebP/font binary; P0.16 historical sample rights/transfer reconciled; Inter OFL, Lucide ISC/Feather MIT, branding held; options A reserved rights (recommended), B MIT, C Apache-2.0. Owner explicit choice pending; F not closed, G open, no credit.",
       "D-185 explicit owner reserved rights approved; F complete without licence grant. G independent 10/10 source pins and original gate review qualifies P0.17 PASS +5; P0 17/20=85%, P0-E 1/4, A–G 7/7 bounded, no release clearance or source progress; P0.18 read-only next. All prior holds retained.",
       "P0.18 documentary comparison complete: Render/Koyeb no free persistent volume; Northflank/Oracle/Google billing/payment exclusion; MonsterASP.NET 5GB/256MB/.NET10 promising but fair-use additional fees and portfolio-use ambiguity hold; Railway $1 recurring credit/0.5GB volume and retention/entry unresolved. No admitted host, recommend explicit local-only defer; owner choice pending, 0 points.",
-      "D-186 owner supports Option A now, future bounded hybrid same-codebase demo; original P0.18 alternative PASS +5, P0 18/20=90%, P0-E 2/4, no measured hosted proof. P0.19 prior evidence mapped, proposed proof NOT_RUN, exact source/admission review next."
+      "D-186 owner supports Option A now, future bounded hybrid same-codebase demo; original P0.18 alternative PASS +5, P0 18/20=90%, P0-E 2/4, no measured hosted proof. P0.19 prior evidence mapped, proposed proof NOT_RUN, exact source/admission review next.",
+      "P0.19 exact D-118/D-142 historical activation source inspection, 13-package/cache unknown, no Node/Pillow/MapLibre new download, D-160 privilege/TLS correction, R01–09 contract proposed. Source-only approval pending; NOT_RUN no points."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",

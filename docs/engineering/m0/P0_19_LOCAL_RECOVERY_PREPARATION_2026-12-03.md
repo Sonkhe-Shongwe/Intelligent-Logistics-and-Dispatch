@@ -26,3 +26,8 @@
 ## Next dependency
 
 Read-only architecture/source and cache-admission review is next, not command issuance. Design exact bounded integrated harness and evidence contract, reconcile current security and rights holds, identify whether separate approved R0 acquisition/CI preparation is needed; propose one scoped activation for owner approval where required. Physical disconnect and owner-local execution only after verified preparation and specific authority; no claim of actual offline pass. P0.19 NOT_RUN. P0 18/20, P0-E 2/4; P0.20 separate. No production implementation, M1 or additional expenditure.
+
+
+## Follow-up
+
+[Exact source admission review and bounded case contract](P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md) supersedes the preliminary privilege shorthand: D-160 Administrator PowerShell, separately verified non-elevated fixed child where required and existing ordinary browser. Source-only preparation decision pending. No activation or runtime evidence.
