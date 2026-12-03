@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-VERIFY-01",
+  "decision": "D-191",
+  "state": "PREPARED_SOURCE_ONLY",
+  "basis_main": "2dde28749b1230e19aa15a6f056a8d4f8eab0989",
+  "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+  "predecessor": "LAP-P019-ACQUIRE-01",
+  "predecessor_marker_blob": "2061090c2b17a63ad0e31e1244e2fa604109ccf7",
+  "predecessor_receipt_blob": "5e88f90c6b87854a44b5615a3bf53dfd9a3e945e",
+  "historical_signature_receipt_blob": "88ae3e7966bd10994535800fa2731bfa66089e36",
+  "packages": [
+    {
+      "id": "microsoft.aspnetcore.identity.entityframeworkcore",
+      "version": "10.0.15",
+      "bytes": 96814,
+      "raw_sha512": "1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==",
+      "content_sha512": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g=="
+    },
+    {
+      "id": "microsoft.data.sqlite.core",
+      "version": "10.0.15",
+      "bytes": 208451,
+      "raw_sha512": "eGkeotCCTox6XLG5s42KtschJlxmTJnPPzlmdvI8oc8Q4b4eL4Yku8Q39BtzQ04+etzaW34YbdqVsTL5y5zbGA==",
+      "content_sha512": "mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore",
+      "version": "10.0.15",
+      "bytes": 1428052,
+      "raw_sha512": "Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==",
+      "content_sha512": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.abstractions",
+      "version": "10.0.15",
+      "bytes": 54046,
+      "raw_sha512": "oRyWy9Ei2lvt5IILzYbzLrP4xAn6p5GCs3M+bC8l/D4MkxxtUw8+Y6xt9neNW47dAXBT+QRPc+nXDvTm1YlJPA==",
+      "content_sha512": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.analyzers",
+      "version": "10.0.15",
+      "bytes": 52002,
+      "raw_sha512": "R4O1gQkeRva4PBso1KutuZkj6nD++72xFG5xBCJpCjcZiMLrrp+PCdh//2W3VE+oj1XhS8BVU5taQEmWUEynWw==",
+      "content_sha512": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.relational",
+      "version": "10.0.15",
+      "bytes": 1043731,
+      "raw_sha512": "ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==",
+      "content_sha512": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw=="
+    },
+    {
+      "id": "microsoft.entityframeworkcore.sqlite.core",
+      "version": "10.0.15",
+      "bytes": 185880,
+      "raw_sha512": "3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==",
+      "content_sha512": "+StxCQ7r+6JOt37kltnnJo07Ik7KZEPYCNRWgOM0x2Cy4fKYaE8kB3YOwJF//4uIXZdkzvNgtE+6V6HsLZcQMQ=="
+    },
+    {
+      "id": "microsoft.extensions.dependencymodel",
+      "version": "10.0.15",
+      "bytes": 269162,
+      "raw_sha512": "HTnr+2XqwxY4/MGJk0QsyeyYySiB3xZDBGT5sEDFyu32SlM/AdkQlCZlE61VDFtMTs7xi+5JTq51BTkeePuBDw==",
+      "content_sha512": "087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw=="
+    },
+    {
+      "id": "sqlite",
+      "version": "3.54.1",
+      "bytes": 27581786,
+      "raw_sha512": "rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==",
+      "content_sha512": "PVpXeQFwnsQ1vXFEiZR3JYYdzmsPLtxObig62uHVfeVOVX8hAemTpr3bRC1n+eVvrohV2BQ/fuQpXaj59uVnHw=="
+    },
+    {
+      "id": "sqlitepclraw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 16152,
+      "raw_sha512": "EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==",
+      "content_sha512": "SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ=="
+    },
+    {
+      "id": "sqlitepclraw.config.e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 31081,
+      "raw_sha512": "CiXpXuMj3f64/JINJlUbSv7YVKPZ3agzw1BzMasgQ+DJ8W1iwhAFYDc6/CDlTT9p9Cq91tpude99zA6oYbWvEg==",
+      "content_sha512": "aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q=="
+    },
+    {
+      "id": "sqlitepclraw.core",
+      "version": "3.0.5",
+      "bytes": 58944,
+      "raw_sha512": "JCCdZVJ+D4K7ThUbYQGV05y0cyiRzh8OK6CWU3HaOB8eY2zZJWrn3Ft2xgTjbTO3ymOv3gnmqKQKmy/LXwGqAw==",
+      "content_sha512": "k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ=="
+    },
+    {
+      "id": "sqlitepclraw.provider.e_sqlite3",
+      "version": "3.0.5",
+      "bytes": 78260,
+      "raw_sha512": "cW7pWhJGlc5bLiyDRQnmaZFYW1rRhDtMxtE1/geN/i0uhnoug5eN7wm4aRgzNwgDJR95JTflkgNFUFSsJPgsyQ==",
+      "content_sha512": "um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg=="
+    }
+  ],
+  "reviewed_build_documents": {
+    "microsoft.entityframeworkcore/10.0.15/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props": "53aa2060a8bdc73506ff9cec8670f83b31a421c55d1f9578ef50a61e09d24954",
+    "microsoft.extensions.dependencymodel/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyModel.targets": "52b398950c0e7ef4a5c435647914123272315cb5a90872ca42968bcfb881b5ec",
+    "microsoft.extensions.dependencymodel/10.0.15/buildTransitive/net461/Microsoft.Extensions.DependencyModel.targets": "751387c9e54e8edc2e520499aacbf5b9b053900da3bc77aa2d1df1232e07e18e",
+    "sqlite/3.54.1/build/net471/SQLite.props": "6166313f0c08787480713e2ba49553c86a5be00621fc64f105a4f48153d3bd92",
+    "sqlite/3.54.1/build/net471/SQLite.targets": "84caaac85b7444c9c2d2ebc7e86aaa719759c83c00b105abad59ab202c7f6616",
+    "sqlite/3.54.1/buildTransitive/net471/SQLite.props": "6166313f0c08787480713e2ba49553c86a5be00621fc64f105a4f48153d3bd92",
+    "sqlite/3.54.1/buildTransitive/net471/SQLite.targets": "84caaac85b7444c9c2d2ebc7e86aaa719759c83c00b105abad59ab202c7f6616",
+    "sqlite/3.54.1/buildTransitive/net8.0/SQLite.targets": "6fd80ebbc21cecfea7ec5bd89efba03759718511460929dc2ce8df85db551695",
+    "sqlite/3.54.1/buildTransitive/net9.0/SQLite.targets": "9c4fd2ab19c6daa7767c5d2f58c0c6eeec33f883ed068c29c94bdc3a2969c226"
+  },
+  "excluded_analyzer": "microsoft.entityframeworkcore.analyzers/10.0.15/analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll",
+  "native": {
+    "package": "sqlite/3.54.1",
+    "entry": "runtimes/win-x64/native/e_sqlite3.dll",
+    "sha256": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "historical_repository_signer_sha256": [
+    "0E5F38F57DC1BCC806D8494F4F90FBCEDD988B46760709CBEEC6F4219AA6157D",
+    "5A2901D6ADA3D18260B9C6DFE2133C95D74B9EEF6AE0E5DC334C8454D1477DF4",
+    "1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D"
+  ],
+  "limits": {
+    "total_seconds": 1500,
+    "signature_seconds_per_package": 90,
+    "advisory_seconds": 600,
+    "request_seconds": 180,
+    "request_max": 18,
+    "index_max": 1048576,
+    "page_max": 33554432,
+    "body_max": 67108864,
+    "temporary_max": 536870912,
+    "scratch_min": 2147483648,
+    "entry_max_per_archive": 4096,
+    "entry_max_total": 16384,
+    "entry_bytes_max": 67108864,
+    "uncompressed_max": 268435456,
+    "text_bytes_per_asset": 2097152,
+    "text_bytes_total": 16777216,
+    "latest_update_max_days": 7
+  },
+  "scope": "One approved local read-only V01-V06 operation. No package acquisition, extraction, install, restore, build, package-code execution, host activation, provider traffic, CI, policy/trust changes, or redistribution. Prepare and review exact source before issue.",
+  "quarantine_label": "LaPioche_P019_Quarantine_D190_01",
+  "scratch_label": "LaPioche_P019_Review_D191_01",
+  "evidence": "Sanitised LAP_P019_VERIFICATION receipt, private logs and hashes, actual lane statuses; no automatic admission or acceptance",
+  "recovery": "No local operation has been issued. Once issued, preserve scratch and journal; any outcome unknown must reconcile before replay."
+}

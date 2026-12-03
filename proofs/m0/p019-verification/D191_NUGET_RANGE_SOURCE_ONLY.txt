@@ -1,0 +1,95 @@
+# Range comparison for the 13 exact stable pins only.
+# Unrecognised syntax throws; no advisory may be silently ignored.
+function Parse-NuGetEndpoint([string]$value) {
+    $value = $value.Trim()
+    $m = [regex]::Match($value,'^([0-9]+(?:\.[0-9]+){0,3})(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$')
+    if (-not $m.Success) { throw 'UNSUPPORTED_VERSION_ENDPOINT' }
+    $parts = @(0,0,0,0)
+    $i = 0
+    foreach ($x in $m.Groups[1].Value.Split('.')) {
+        $n = 0
+        if (-not [int]::TryParse($x,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$n)) { throw 'VERSION_COMPONENT' }
+        $parts[$i] = $n; $i++
+    }
+    $pre = @()
+    if ($m.Groups[2].Success) { $pre = @($m.Groups[2].Value.Split('.')) }
+    return [pscustomobject]@{number=[Version]::new($parts[0],$parts[1],$parts[2],$parts[3]);pre=$pre}
+}
+function Compare-NuGetEndpoint($a,$b) {
+    $n = $a.number.CompareTo($b.number)
+    if ($n -ne 0) { return $n }
+    if ($a.pre.Count -eq 0 -and $b.pre.Count -eq 0) { return 0 }
+    if ($a.pre.Count -eq 0) { return 1 }
+    if ($b.pre.Count -eq 0) { return -1 }
+    for ($i=0; $i -lt [Math]::Min($a.pre.Count,$b.pre.Count); $i++) {
+        $x = [string]$a.pre[$i]; $y = [string]$b.pre[$i]
+        $xn = $x -match '^[0-9]+$'; $yn = $y -match '^[0-9]+$'
+        if ($xn -and $yn) {
+            # NuGet numeric prerelease components are compared numerically.
+            $xi=0; $yi=0
+            if (-not [int]::TryParse($x,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$xi) -or -not [int]::TryParse($y,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$yi)) { throw 'PRERELEASE_COMPONENT' }
+            $n = $xi.CompareTo($yi)
+        } elseif ($xn -ne $yn) {
+            if ($xn) { return -1 }; return 1
+        } else { $n = [StringComparer]::OrdinalIgnoreCase.Compare($x,$y) }
+        if ($n -ne 0) { return $n }
+    }
+    return $a.pre.Count.CompareTo($b.pre.Count)
+}
+function Test-NuGetStableRange([string]$version,[string]$range) {
+    $v = Parse-NuGetEndpoint $version
+    if ($v.pre.Count -ne 0) { throw 'NON_STABLE_PIN' }
+    $range=$range.Trim()
+    if (-not $range -or $range.Length -gt 512) { throw 'RANGE_LENGTH' }
+    if ($range -match '^\[([^,\[\]\(\)]+)\]$') {
+        return ((Compare-NuGetEndpoint $v (Parse-NuGetEndpoint $Matches[1])) -eq 0)
+    }
+    if ($range -match '^([\[\(])([^,\[\]\(\)]*),([^,\[\]\(\)]*)([\]\)])$') {
+        $left=$Matches[1]; $lower=$Matches[2].Trim(); $upper=$Matches[3].Trim(); $right=$Matches[4]
+        if ((-not $lower -and $left -ne '(') -or (-not $upper -and $right -ne ')') -or (-not $lower -and -not $upper)) { throw 'RANGE_UNBOUNDED' }
+        $l=$null; $u=$null
+        if ($lower) { $l=Parse-NuGetEndpoint $lower }
+        if ($upper) { $u=Parse-NuGetEndpoint $upper }
+        if ($null -ne $l -and $null -ne $u) {
+            $n=Compare-NuGetEndpoint $l $u
+            if ($n -gt 0 -or ($n -eq 0 -and ($left -ne '[' -or $right -ne ']'))) { throw 'RANGE_EMPTY_OR_REVERSED' }
+        }
+        if ($null -ne $l) {
+            $n=Compare-NuGetEndpoint $v $l
+            if ($n -lt 0 -or ($n -eq 0 -and $left -eq '(')) { return $false }
+        }
+        if ($null -ne $u) {
+            $n=Compare-NuGetEndpoint $v $u
+            if ($n -gt 0 -or ($n -eq 0 -and $right -eq ')')) { return $false }
+        }
+        return $true
+    }
+    # A bare NuGet version is an inclusive lower bound. Floating ranges are held.
+    return ((Compare-NuGetEndpoint $v (Parse-NuGetEndpoint $range)) -ge 0)
+}
+function Test-RangeFixtures {
+    $cases = @(
+        @('10.0.15','[10.0.15]',$true), @('10.0.15','[10.0.14]',$false),
+        @('10.0.15','[10.0.0,10.0.15)',$false), @('10.0.15','[10.0.0,10.0.15]',$true),
+        @('10.0.15','(10.0.15,11.0)',$false), @('10.0.15','[10.0.15,11.0)',$true),
+        @('10.0.15','(,10.0.15]',$true), @('10.0.15','(,10.0.15)',$false),
+        @('10.0.15','[10.0.15,)',$true), @('10.0.15','(10.0.15,)',$false),
+        @('10.0.15','10.0.14',$true), @('10.0.15','10.0.16',$false),
+        @('3.54.1','[3.54.01.0]',$true), @('3.0.5','[3.0.5+metadata]',$true),
+        @('3.0.5','[3.0.5-rc.2,3.0.5)',$false), @('3.0.5','[3.0.5-rc.2,3.0.5]',$true),
+        @('3.0.5','[3.0.5,3.0.6-rc.1)',$true), @('3.0.5','(,3.0.5-rc.1]',$false),
+        @('3.0.5','[3.0.4-rc.10,3.0.5]',$true), @('3.0.5','[3.0.5.1,)',$false)
+    )
+    $passed=0
+    foreach($c in $cases) {
+        if ((Test-NuGetStableRange $c[0] $c[1]) -ne $c[2]) { throw 'RANGE_FIXTURE' }
+        $passed++
+    }
+    foreach($bad in @('*','3.*','(3.0.5)','[3.0.6,3.0.5]','[3.0.5,3.0.5)','[3.0.5,,3.0.6]','[3.0.5,]','[,3.0.5]','(,)','[x]')) {
+        $failed=$false
+        try { [void](Test-NuGetStableRange '3.0.5' $bad) } catch { $failed=$true }
+        if (-not $failed) { throw 'RANGE_REJECTION_FIXTURE' }
+        $passed++
+    }
+    return $passed
+}
