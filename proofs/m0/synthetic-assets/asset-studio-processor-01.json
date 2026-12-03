@@ -1,0 +1,19 @@
+{
+  "id": "AS-P016-PROCESSOR-01",
+  "authority": "Owner explicitly approved Asset Studio v0.1, bounded offline preparation and testing, B01 batch-level governance with durable per-slot journaling; generation held until processor verified",
+  "status": "ISSUED_PENDING_RESULT",
+  "expected_parent_sha": "a6c70a2a0550b4e8f35556230c49765f1f987cfc",
+  "scope": "Existing installed Pillow and Python only; offline synthetic fixtures plus exact recovered R01/R02 originals. No excluded image processing, generation, network, installation, image binary publication, or M1.",
+  "source_pins": {
+    "asset_studio.py": {
+      "sha256": "6d785cc002fe04ffa1e57246e2227e3f2191a8e520372aad684b0f0b0d0020a7",
+      "git_blob": "ca1d49d348f193303cbdc74d509b41df0c1bc9bd"
+    },
+    "test_asset_studio.py": {
+      "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+      "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+    }
+  },
+  "expected": "Actual test results and source hashes, recovered source pins, decoded private variants, receipt integrity and recovery checks; no P0 acceptance until original gate",
+  "recovery": "Reconcile actual test outcome; hold generation, publication and unrelated execution; preserve prior records; corrective edits require new pins and recorded evidence."
+}
