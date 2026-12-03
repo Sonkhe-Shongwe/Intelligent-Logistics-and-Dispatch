@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-VERIFY-02-REPLAY-GUARD-OBSERVED",
-    "parent_sha": "78f1fac334319cf7d8a3df68f61c8d9a05862ee7",
+    "id": "LAP-P019-VERIFY-03-TARGETED-SOURCE-PREPARED",
+    "parent_sha": "a4530cba130cdd0970296a8f9262886021130f94",
     "date": "2026-12-03",
-    "scope": "Record actual blocked duplicate submission; original VERIFY-02 terminal finalisation remains unknown; no new execution or acceptance",
+    "scope": "Reconcile VERIFY-02 held work with explicitly unavailable original terminal evidence; prepare targeted V05/V06 correction under D-143; no new activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,15 +148,15 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "BLOCKED",
-    "scope": "VERIFY-02 consumed, owner snapshot retained: V01–04 REVIEW_REQUIRED, V05 HELD AUDIT_HTTP_OR_ENCODING, V06 NOT_RUN; terminal finalisation unverified. No dependency admission or new activation.",
-    "next_action": "Recover original VERIFY-02 terminal output from existing scrollback (search receipt_sha256; original started 18:59:56Z, not blocked 19:03:17Z submission), or report unavailable. No command rerun. Then reconcile terminal limitation and review targeted V05/V06 continuation within existing authority.",
+    "status": "REVIEW",
+    "scope": "VERIFY-02 consumed/reconciled HELD with terminal finalisation unavailable/not attested. VERIFY-03 targeted prior evidence revalidation and missing V05/V06 source prepared only.",
+    "next_action": "Independently verify targeted source preparation commit and exact inputs, then issue fresh one-use VERIFY-03 write-ahead under D-143/D-191/D-192. Owner-local command not yet issued.",
     "read": [
+      "docs/engineering/m0/P0_19_D191_VERIFY_03_TARGETED_RECOVERY_2026-12-03.md",
+      "proofs/m0/p019-verification/D191_VERIFY_03_INPUTS.json",
+      "proofs/m0/p019-verification/D191_VERIFY_03_ADVISORY_INTERACTIVE.txt",
       "docs/engineering/m0/P0_19_D191_VERIFY_02_RECONCILIATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_D191_VERIFY_02_OWNER_SNAPSHOT_2026-12-03.json",
-      "proofs/m0/p019-verification/D191_VERIFY_02_SUPERVISED_INTERACTIVE.txt",
-      "proofs/m0/p019-verification/D191_VERIFY_02_WRITE_AHEAD.json",
-      "docs/engineering/m0/P0_19_D191_VERIFY_02_CORRECTION_2026-12-03.md",
       "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
       "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
       "docs/PROJECT_STATUS_CURRENT.md"
@@ -172,7 +172,8 @@
       "D-143 VERIFY-02 source correction prepared with exact observed CoreCLR metadata/hash and checked host identities; original signer checks and limits unchanged, 20/20 decision-model fixtures, no Windows execution.",
       "D-143 exact corrected VERIFY-02 write-ahead issued at verified preparation commit 0b103157e45c1523a69d81ec150f8aee688db792; source a3748687786c6e9c7b8530f058b91b19b08e21e1, body 6e275666485919bde5dfc83bfa479d0557d1089c, original trust/limits unchanged. Windows parser/runtime not yet observed; no P0 credit.",
       "VERIFY-02 actual owner snapshot 19,932 bytes, SHA256 e885f00299cc6915f77b22e007bd69f9ed9cc2b95ba4a15c89559c58db46e45a; 13/13 raw/post/content hashes, 14/14 valid tool signatures and exit-zero commands; V05 HELD line 548 after one successful service request, two requests total, V06 NOT_RUN. Consumed; terminal finalisation/digest pending; no replay or new acceptance.",
-      "Owner screenshot: duplicate VERIFY-02 submission held by existing reservation at PRECHECK line 598 after 0.118s, zero requests/lanes/receipt writes; original finalisation still unverified. Preserve both outcomes; no replay."
+      "Owner screenshot: duplicate VERIFY-02 submission held by existing reservation at PRECHECK line 598 after 0.118s, zero requests/lanes/receipt writes; original finalisation still unverified. Preserve both outcomes; no replay.",
+      "Owner agreed proceed with missing VERIFY-02 terminal output documented. Reconciled consumed HELD work, original terminal finalisation not attested. Targeted VERIFY-03 source prepared: standard gzip HTTP handler with status/residual encoding diagnostics, no repeated SDK or signature process, 13/13 decision-model checks, independent source/body/input Git hash recomputation; Windows runtime NOT_RUN."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-02",
@@ -183,7 +184,7 @@
       "script_blob": "a3748687786c6e9c7b8530f058b91b19b08e21e1",
       "manifest": "proofs/m0/p019-verification/D191_VERIFY_02_WRITE_AHEAD.json",
       "expected_receipt": "Complete LAP_P019_VERIFICATION terminal JSON (or saved snapshot plus terminal receipt digest/finalisation evidence), exact VERIFY-02 source, 13 package rows if reached, actual V01–V06 outcomes, verified tool/signature/hash/advisory metadata, caps, policy, private ACL and finalisation status. Preserve private logs; no automatic admission.",
-      "recovery": "Consumed VERIFY-02, V05 held; terminal finalisation/digest not received. No replay or new activation. Preserve existing scratch, private logs and quarantine; reconcile terminal evidence before scoped corrective review.",
+      "recovery": "Consumed, work outcome reconciled HELD. Preserve original evidence and terminal limitation. No replay. Targeted D-143 continuation prepared only; revalidate previous snapshot/package/tool/inventory/log identities and missing V05/V06 under unchanged D191/D192 caps.",
       "previous_consumed": {
         "id": "LAP-P019-VERIFY-01",
         "status": "RECEIVED",
@@ -460,12 +461,12 @@
       },
       "receipt_path": "docs/engineering/m0/P0_19_D191_VERIFY_02_OWNER_SNAPSHOT_2026-12-03.json",
       "receipt_blob": "286a247a860fd5d0a8ce2b96121e6e7f43ee1899",
-      "review": "SNAPSHOT_HELD_TERMINAL_PENDING"
+      "review": "HELD_WORK_RECONCILED_TERMINAL_UNAVAILABLE_NOT_ATTESTED"
     }
   },
   "operation": {
     "id": "LAP-P019-VERIFY-02",
-    "state": "UNKNOWN",
+    "state": "RECONCILED",
     "authority": "I approve preparation and one bounded P0.19 V01–V06 quarantine security verification operation under the existing verification plan, including official vulnerability metadata retrieval and normal certificate chain and revocation verification. Preserve strict R0, RemoteSigned, existing trust settings, all caps and security holds. No further package acquisition, installation, restore, build or host activation. D-143 standing material correction within existing authorised scope, D-192 monitoring limits.",
     "branch": "main",
     "expected_parent_sha": "0b103157e45c1523a69d81ec150f8aee688db792",
@@ -474,7 +475,7 @@
     "source_blob": "a3748687786c6e9c7b8530f058b91b19b08e21e1",
     "source_path": "proofs/m0/p019-verification/D191_VERIFY_02_SUPERVISED_INTERACTIVE.txt",
     "expected_evidence": "Complete LAP_P019_VERIFICATION terminal JSON (or saved snapshot plus terminal receipt digest/finalisation evidence), exact VERIFY-02 source, 13 package rows if reached, actual V01–V06 outcomes, verified tool/signature/hash/advisory metadata, caps, policy, private ACL and finalisation status. Preserve private logs; no automatic admission.",
-    "recovery": "Consumed VERIFY-02, V05 held; terminal finalisation/digest not received. No replay or new activation. Preserve existing scratch, private logs and quarantine; reconcile terminal evidence before scoped corrective review.",
+    "recovery": "Consumed, work outcome reconciled HELD. Preserve original evidence and terminal limitation. No replay. Targeted D-143 continuation prepared only; revalidate previous snapshot/package/tool/inventory/log identities and missing V05/V06 under unchanged D191/D192 caps.",
     "execution_issued": true,
     "consumed": true,
     "previous_operation": {
@@ -2295,7 +2296,7 @@
     },
     "inputs_blob": "05eb726cf9e4147136758298b3b13803bdeb4bab",
     "inputs_path": "proofs/m0/p019-verification/D191_VERIFY_02_INPUTS.json",
-    "disposition": "HELD_V05_AUDIT_HTTP_OR_ENCODING_SNAPSHOT_TERMINAL_PENDING",
+    "disposition": "HELD_V05_ORIGINAL_TERMINAL_UNAVAILABLE_NOT_ATTESTED",
     "result_receipt": "docs/engineering/m0/P0_19_D191_VERIFY_02_OWNER_SNAPSHOT_2026-12-03.json",
     "result_receipt_blob": "286a247a860fd5d0a8ce2b96121e6e7f43ee1899",
     "result_review": "docs/engineering/m0/P0_19_D191_VERIFY_02_RECONCILIATION_2026-12-03.md",
@@ -2313,6 +2314,22 @@
       "receipt_written": false,
       "policy_unchanged": true,
       "lanes": "ALL_NOT_RUN"
+    },
+    "terminal_evidence": "UNAVAILABLE_NOT_ATTESTED; owner agreed proceed with documented limitation; exact saved snapshot retained and work outcome HELD; no original terminal digest or total elapsed claimed",
+    "prepared_correction": {
+      "id": "LAP-P019-VERIFY-03",
+      "state": "PREPARED",
+      "source_path": "proofs/m0/p019-verification/D191_VERIFY_03_ADVISORY_INTERACTIVE.txt",
+      "source_blob": "157f4f29aa55210c80055738cff4cdba66682785",
+      "source_bytes": 56788,
+      "literal_body_blob": "8493ddca10fe3c32df9b2639a48ec784c89f114d",
+      "literal_body_bytes": 54114,
+      "inputs_path": "proofs/m0/p019-verification/D191_VERIFY_03_INPUTS.json",
+      "inputs_blob": "25e75abaae3b0433925c39228909c0adb605ef29",
+      "review_path": "docs/engineering/m0/P0_19_D191_VERIFY_03_TARGETED_RECOVERY_2026-12-03.md",
+      "review_blob": "99a61a9f71854b0cedae52e69d385dcbc7f7b2a5",
+      "marker_path": "proofs/m0/p019-verification/D191_VERIFY_03_WRITE_AHEAD.json",
+      "predecessor": "LAP-P019-VERIFY-02"
     }
   },
   "authority": {
