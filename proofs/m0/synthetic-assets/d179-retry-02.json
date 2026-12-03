@@ -1,7 +1,7 @@
 {
   "id": "D179-P016-SAMPLE-02",
   "authority": "D-179 plus explicit owner retry request on 2026-12-03",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_PARTIAL_HELD",
   "expected_parent_sha": "11643d1339661031b191adf7178401332b8eb531",
   "previous_marker": "proofs/m0/synthetic-assets/d179-generation.json",
   "plan": "proofs/m0/synthetic-assets/sample-plan.json",
@@ -16,5 +16,25 @@
   },
   "method": "Included ChatGPT Images only; single 4x4 equal-cell contact sheet, row-major P01–P12 then V01–V04; fictional adults, generic vehicles; no real references or registrations; provisional Precision livery. Use actual output dimensions; do not upscale to fabricate resolution.",
   "expected": "Actual image bytes, hash, dimensions, candidate and derivative review, rights/linkage/loading/fallback evidence",
-  "recovery": "Inspect actual tool outcome and bytes; no blind retry. If inaccessible, preserve in chat and request owner upload. No paid fallback, publication without review, or automatic acceptance."
+  "recovery": "Inspect actual tool outcome and bytes; no blind retry. If inaccessible, preserve in chat and request owner upload. No paid fallback, publication without review, or automatic acceptance.",
+  "result": {
+    "tool_outcome": "OUTPUT_RETURNED",
+    "source_sha256": "956172aa2a742e9acb62a5211c047ca318a1ab25fba0c0d56392359640bae55e",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bytes": 2373733,
+    "generation_id": "53cdfd22-4461-4995-94c1-4fd45be307c9",
+    "candidate_crops": 16,
+    "webp_previews": 16,
+    "portrait_thumb_dimension_byte_pass": 12,
+    "full_size_target_pass": 0,
+    "approved_variants": 0,
+    "published_assets": 0,
+    "quota_consumption": "UNKNOWN",
+    "retry_consumed": true,
+    "additional_cost_zar": 0
+  },
+  "evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json"
 }

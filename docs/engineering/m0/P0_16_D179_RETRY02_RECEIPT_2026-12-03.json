@@ -1,0 +1,502 @@
+{
+  "schema": 1,
+  "operation_id": "D179-P016-SAMPLE-02",
+  "date": "2026-12-03",
+  "authority": "D-179 plus explicit owner retry request",
+  "write_ahead_sha": "347149d333e3982453d7c5a9aa09b76e0a5d45e7",
+  "previous_attempt": "P0_16_D179_GENERATION_HOLD_2026-12-03.md",
+  "disposition": "PARTIAL_HELD_RESOLUTION_RIGHTS_AND_FULL_LOADING",
+  "generation": {
+    "invocations": 1,
+    "tool_outcome": "OUTPUT_RETURNED",
+    "method": "Built-in ChatGPT Images; no paid API or account; no external reference",
+    "model_version": "UNKNOWN",
+    "tool_reported_metadata_label": "DALL-E generation metadata",
+    "generation_id": "53cdfd22-4461-4995-94c1-4fd45be307c9",
+    "prompt_reference": "proofs/m0/synthetic-assets/d179-retry-02.json",
+    "source_format": "PNG",
+    "source_dimensions": [
+      1254,
+      1254
+    ],
+    "source_bytes": 2373733,
+    "source_sha256": "956172aa2a742e9acb62a5211c047ca318a1ab25fba0c0d56392359640bae55e",
+    "source_retention": "Original chat attachment a_clean_studio_composite_image_a_4x4_grid_collage.png; actual bytes verified in session runtime; no image binary in Git",
+    "quota_consumption": "UNKNOWN",
+    "added_expenditure_zar": 0
+  },
+  "processing": {
+    "environment": "Session Linux container, Pillow 12.3.0; not owner Windows",
+    "x_boundaries": [
+      0,
+      314,
+      627,
+      941,
+      1254
+    ],
+    "y_boundaries": [
+      0,
+      313,
+      627,
+      940,
+      1254
+    ],
+    "method": "Detect seams by pixel differences, trim 3 pixels on internal edges, square centre crop without enlargement, LANCZOS to portrait 128x128, WebP quality 88 method 6. Keep vehicle preview square to avoid further clipping. Actual output decoded and hashed; no upscaling.",
+    "crop_count": 16,
+    "webp_preview_count": 16,
+    "decode_pass": "16/16 PNG and 16/16 WebP",
+    "unique_crop_hashes": 16,
+    "unique_preview_hashes": 16,
+    "unique_asset_ids": 16,
+    "unique_entity_ids": 16,
+    "portrait_thumb_dimension_and_byte_budget_pass": 12,
+    "vehicle_thumb_dimension_pass": 0,
+    "full_size_target_pass": 0,
+    "preview_bytes_total": 85282,
+    "approved_variants": 0,
+    "actual_browser_lazy_load_and_missing_corrupt_fallback": "NOT_RUN",
+    "published_asset_files": 0,
+    "derivative_retention": "Temporary private review workspace only; receipt records observed bytes; reconstruct from original chat attachment if necessary. No published relative asset URIs."
+  },
+  "review": {
+    "visual": "Preliminary row-major role/class allocation and visibly distinct candidate portraits; no biometric verification or real-person reference. Crops 307–311 px; vehicle edge framing and apparent manufacturer-like grille emblems require review or replacement. All full variants unavailable at declared 512x512 / 960x640 targets; vehicle preview does not satisfy 320x213 target. No silent enlargement, target relaxation, or rights clearance.",
+    "rights_basis": "OpenAI Terms of Use effective 1 January 2026, content ownership and similarity sections, reviewed 3 December 2026: https://openai.com/policies/terms-of-use/. As between user and provider, applicable-law-limited assignment of output; non-uniqueness and third-party rights review remain. No real reference supplied; no exclusivity or public redistribution clearance. Vehicle emblems unresolved; hold all imagery until complete review.",
+    "loading": "Decoded local bytes only; no browser loading/fallback claim, no production integration.",
+    "acceptance": "P0.16 PARTIAL, zero points; P0 15/20=75%, P0-D 1/2, historical packages 4/9. No M1.",
+    "recovery": "Retry02 consumed. Preserve original and actual evidence. Request explicit owner approval for revised generation layout (three 2x2 portrait sheets and four individual vehicles, maximum seven included-allowance outputs, same 16 subjects, no paid fallback) or a separately justified revised target decision. No automatic generation or target reduction."
+  },
+  "candidates": [
+    {
+      "asset_id": "P016-P01",
+      "entity_id": "P016-EMP-01",
+      "synthetic": true,
+      "crop_box": [
+        0,
+        0,
+        311,
+        310
+      ],
+      "crop_dimensions": [
+        310,
+        310
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "7c2872e19044b4ea56ab6b0be8df78bd95f0469d440305d8de38dbde2772e60c",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3390,
+      "preview_sha256": "a725fb9c7ea02babf432911986f4f34ce8c20b87348af46282e58a4369392d43",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P02",
+      "entity_id": "P016-EMP-02",
+      "synthetic": true,
+      "crop_box": [
+        317,
+        0,
+        624,
+        310
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "760e7f861820a9cd34e2dbf67f334d719eeb652730212195233a9dbb82d60cdb",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3388,
+      "preview_sha256": "08d6b2d34c01410bc2eaf15b1eac5020a745fa40f873eb4818a8c98a0895ec3a",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P03",
+      "entity_id": "P016-EMP-03",
+      "synthetic": true,
+      "crop_box": [
+        630,
+        0,
+        938,
+        310
+      ],
+      "crop_dimensions": [
+        308,
+        308
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "2b84f115b92cfeb89aca11882ff10d1e5ac3e23fec7b55f613f38915c52d5c97",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3200,
+      "preview_sha256": "0fabae60b30477e1ac1244ce9d5029de59b854ab1d80e8ebc14d9364beabc94e",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P04",
+      "entity_id": "P016-EMP-04",
+      "synthetic": true,
+      "crop_box": [
+        944,
+        0,
+        1254,
+        310
+      ],
+      "crop_dimensions": [
+        310,
+        310
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "327de29f664ccbcc4ae56a0ccfbbde70a61b38f6d27ac9c6e50cf3cdfd7765e8",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3488,
+      "preview_sha256": "22c6c121682d8d604e416bebba5a8301481def56080f76eb16acb78de50b01fa",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P05",
+      "entity_id": "P016-EMP-05",
+      "synthetic": true,
+      "crop_box": [
+        0,
+        316,
+        311,
+        624
+      ],
+      "crop_dimensions": [
+        308,
+        308
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "af95cab596be4268ff95a5205d49c10207dc0e70c65693eabad1eb362b09fe84",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3564,
+      "preview_sha256": "1eb12ece32ef1fbf65c6144f59c01a14eff1c6ca1266a89eba63d87d0d13f57a",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P06",
+      "entity_id": "P016-EMP-06",
+      "synthetic": true,
+      "crop_box": [
+        317,
+        316,
+        624,
+        624
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "d882911315e34d4ecc6ffad4a840ded9cc0c573f9891501efafda27333c15694",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3456,
+      "preview_sha256": "59580a7e6da4bd6207f762910a15a98ded81ce879ba8af26830b880fcd67010d",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P07",
+      "entity_id": "P016-EMP-07",
+      "synthetic": true,
+      "crop_box": [
+        630,
+        316,
+        938,
+        624
+      ],
+      "crop_dimensions": [
+        308,
+        308
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "e08608366d78c0ab6c700f439dc3e137fd2e5184cee811282404269675e128d1",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3598,
+      "preview_sha256": "e722057125284664d339b70963a976f64e17ae9e21625e50bfe68cba57ec5224",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P08",
+      "entity_id": "P016-EMP-08",
+      "synthetic": true,
+      "crop_box": [
+        944,
+        316,
+        1254,
+        624
+      ],
+      "crop_dimensions": [
+        308,
+        308
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "b6a2b16b0bb8ca01bfe356b86062721bec6ce7525b66fbbf7ea2d02180ac6f44",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3818,
+      "preview_sha256": "46e05d50b1c333b7ff2f59327c85c15daec22a8acf08b67dc15ec9ce950c952e",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P09",
+      "entity_id": "P016-EMP-09",
+      "synthetic": true,
+      "crop_box": [
+        0,
+        630,
+        311,
+        937
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "64e6ba91f60a821910309c50a9bf280687c7457869c9a87c3870150620cbf9a7",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3698,
+      "preview_sha256": "baee32f289ebdc67309fa1055e6b9347b48653c009a2c4d8513a9424517cf80d",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P10",
+      "entity_id": "P016-EMP-10",
+      "synthetic": true,
+      "crop_box": [
+        317,
+        630,
+        624,
+        937
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "5b88ff13b10f307382fb7c0b687400e92e9b9078996064c3df70f7d36f86f08d",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3134,
+      "preview_sha256": "a23ee6f31db89aa4c4f64b519c6622959699a27ab2cf982128b0d5e194dc80c7",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P11",
+      "entity_id": "P016-EMP-11",
+      "synthetic": true,
+      "crop_box": [
+        630,
+        630,
+        938,
+        937
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "8e4e5ceae2e3caa6b3d100e11ee8e4652d914038cc6e99a66f40b0eaadfb8e2c",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 3010,
+      "preview_sha256": "b823e8683ad02c50416208ce3a417c02ad449fb8e9eed1946623e4ead80c0340",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-P12",
+      "entity_id": "P016-EMP-12",
+      "synthetic": true,
+      "crop_box": [
+        944,
+        630,
+        1254,
+        937
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "b0915ea6df00f0636ddfcf2c67f416930a6c2ad911d1708c36f8460b10687a98",
+      "preview_dimensions": [
+        128,
+        128
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 2914,
+      "preview_sha256": "24883a7e4be1e7ee03f12bf2dbb496cb2a2733858e7e9851256b608838a75fc3",
+      "preview_quality": 88,
+      "preview_disposition": "THUMB_SIZE_BUDGET_PASS_CANDIDATE_ONLY",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-V01",
+      "entity_id": "P016-FLEET-01",
+      "synthetic": true,
+      "crop_box": [
+        0,
+        943,
+        311,
+        1254
+      ],
+      "crop_dimensions": [
+        311,
+        311
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "4e9992c3e4a0942974831ba762ff011145866fae157077905c8df99016a6e510",
+      "preview_dimensions": [
+        311,
+        311
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 12524,
+      "preview_sha256": "01ede1dfc69689497ab8b515311b8cb86a8d27bd09d956e976ab40db3ea34886",
+      "preview_quality": 88,
+      "preview_disposition": "NONCONFORMING_VEHICLE_PREVIEW",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-V02",
+      "entity_id": "P016-FLEET-02",
+      "synthetic": true,
+      "crop_box": [
+        317,
+        943,
+        624,
+        1254
+      ],
+      "crop_dimensions": [
+        307,
+        307
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "6eb61ab90d03a17af1e209f4b7d7149677ee045fe9a581e6bb850db718a2b87f",
+      "preview_dimensions": [
+        307,
+        307
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 11336,
+      "preview_sha256": "df8e45b8ca135eb00e53ac00bf47f52a49e65492a192e3c3b98fef3a7ad245b0",
+      "preview_quality": 88,
+      "preview_disposition": "NONCONFORMING_VEHICLE_PREVIEW",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-V03",
+      "entity_id": "P016-FLEET-03",
+      "synthetic": true,
+      "crop_box": [
+        630,
+        943,
+        938,
+        1254
+      ],
+      "crop_dimensions": [
+        308,
+        308
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "93377786b426aa0b0dfc4af53a67f7c28db4f43e239cce0667a934aaff8f53de",
+      "preview_dimensions": [
+        308,
+        308
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 10222,
+      "preview_sha256": "a850051b2babfed3a3d85af6b056f3480348799407974e4f1579bdf0cfaa29fb",
+      "preview_quality": 88,
+      "preview_disposition": "NONCONFORMING_VEHICLE_PREVIEW",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    },
+    {
+      "asset_id": "P016-V04",
+      "entity_id": "P016-FLEET-04",
+      "synthetic": true,
+      "crop_box": [
+        944,
+        943,
+        1254,
+        1254
+      ],
+      "crop_dimensions": [
+        310,
+        310
+      ],
+      "crop_mime": "image/png",
+      "crop_sha256": "7bee576f65073ab32c0e5d96f19d2ca0b759b612528b314f5669e6c711c7d523",
+      "preview_dimensions": [
+        310,
+        310
+      ],
+      "preview_mime": "image/webp",
+      "preview_bytes": 10542,
+      "preview_sha256": "90e015ed1a862081a4c14bb17c370ad7aeabec352d04a8e621f3236f64804b56",
+      "preview_quality": 88,
+      "preview_disposition": "NONCONFORMING_VEHICLE_PREVIEW",
+      "review_status": "HELD_FULL_SIZE_AND_PUBLICATION"
+    }
+  ]
+}

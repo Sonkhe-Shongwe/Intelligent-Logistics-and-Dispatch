@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [3 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 and D-172–D-177 consumed; no replay. D-179 generation held; new explicit retry request required.
+**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [3 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) | [3 December audit handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 and D-172–D-177 consumed; no replay. D-179 retry02 consumed; actual candidate imagery held for resolution/rights/loading; new explicit revised method approval required.
 
 | Document | Ownership |
 | --- | --- |
@@ -244,5 +244,5 @@ Further research results, specifications, architecture decisions, design and val
 - [Resource diagnostic](engineering/m0/P0_14_RESOURCE_PRESSURE_DIAGNOSTIC_2026-12-03.md): representative environment investigation.
 - [D-177 receipt and paging review](engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md): successful bounded physical proof, consumed.
 - [D-178 acceptance and P0.16 plan](engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md): approved scope, sample preparation.
-- [D-179 generation hold](engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md), [marker](../proofs/m0/synthetic-assets/d179-generation.json) and [sample plan](../proofs/m0/synthetic-assets/sample-plan.json): zero usable output, no retry without new request.
+- [D-179 first generation hold](engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md), [first marker](../proofs/m0/synthetic-assets/d179-generation.json), [retry02 actual receipt](engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json), [retry02 marker](../proofs/m0/synthetic-assets/d179-retry-02.json) and [sample plan](../proofs/m0/synthetic-assets/sample-plan.json): 16 actual candidates, 12 portrait thumbnail budgets pass, full-size/rights/loading held; no automatic regeneration.
 - [3 December documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) and [handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md): active-document reconciliation and migration snapshot.

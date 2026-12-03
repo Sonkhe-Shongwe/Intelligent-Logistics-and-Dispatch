@@ -2,7 +2,7 @@
 
 A planned internal logistics and distribution platform for a fictional South African company, developed as a flagship graduate software engineering portfolio project for 2027 applications and 2028 intakes.
 
-**Start here:** [START_HERE.md](START_HERE.md) | [Current engineering status](docs/PROJECT_STATUS_CURRENT.md) | [Latest migration handoff](docs/continuation/MIGRATION_HANDOFF_2026-12-03.md). M0 feasibility/design only; no production application, live fleet, deployment or M1 authority. The [live state](CONTINUATION_STATE.json) controls the next authorised task.
+**Start here:** [START_HERE.md](START_HERE.md) | [Current engineering status](docs/PROJECT_STATUS_CURRENT.md) | [3 December audit handoff](docs/continuation/MIGRATION_HANDOFF_2026-12-03.md). M0 feasibility/design only; no production application, live fleet, deployment or M1 authority. The [live state](CONTINUATION_STATE.json) controls the next authorised task.
 
 ## Product direction
 
