@@ -1,0 +1,185 @@
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-StrictMode -Version Latest
+    $op = 'LAP-P019-ACQUIRE-01'
+    $baseline = '767789e2f2e93aafe70e9b6a5289d499d8c0e0f3'
+    $r = [ordered]@{operation_id=$op;source_baseline=$baseline;started_utc=[DateTime]::UtcNow.ToString('o');status='HELD';reason='PRECHECK';requests=0;body_bytes=0L;verified_bytes=0L;packages=@();private_acl_verified=$false;quarantine_created=$false;receipt_written=$false;policy_unchanged=$false;installations=0;restores=0;builds=0;archive_executions=0;provider_requests=0;additional_expenditure_zar=0}
+    $owned = $false; $root = $null; $client = $null; $handler = $null; $deadline = $null
+    $before = $null; $phase = 'PRECHECK'
+    function FixedLocal([string]$p) {
+        if ($p -notmatch '^[A-Za-z]:\\') { throw 'PATH' }
+        $p = [IO.Path]::GetFullPath($p)
+        $drive = [IO.Path]::GetPathRoot($p)
+        if ([IO.DriveInfo]::new($drive).DriveType -ne [IO.DriveType]::Fixed) { throw 'DRIVE' }
+        $part = $drive
+        foreach ($piece in ($p.Substring($drive.Length) -split '\\' | Where-Object { $_ })) {
+            $part = Join-Path $part $piece
+            if (Test-Path -LiteralPath $part) {
+                if ((Get-Item -LiteralPath $part -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'REPARSE' }
+            }
+        }
+        return $p
+    }
+    function SaveNew([string]$path,[string]$value) {
+        $f = [IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        try { $b = [Text.UTF8Encoding]::new($false).GetBytes($value); $f.Write($b,0,$b.Length); $f.Flush($true) }
+        finally { $f.Dispose() }
+    }
+    function ReceiveBounded([string]$url,[IO.Stream]$dest,[long]$limit,[bool]$exact) {
+        $u = [Uri]$url
+        if ($u.Scheme -cne 'https' -or $u.Host -cne 'api.nuget.org' -or -not $u.IsDefaultPort -or $u.UserInfo -or $u.Query -or $u.Fragment) { throw 'URL' }
+        if ($deadline.IsCancellationRequested -or $r.requests -ge 14) { throw 'REQUEST_CAP' }
+        $cts = [Threading.CancellationTokenSource]::CreateLinkedTokenSource($deadline.Token,[Threading.CancellationToken]::None)
+        $cts.CancelAfter(180000)
+        $response = $null; $stream = $null
+        try {
+            $r.requests++
+            $response = $client.GetAsync($u,[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$cts.Token).GetAwaiter().GetResult()
+            if ([int]$response.StatusCode -ne 200 -or $response.Content.Headers.ContentEncoding.Count -ne 0) { throw 'HTTP_OR_ENCODING' }
+            $len = $response.Content.Headers.ContentLength
+            if ($null -ne $len -and ($len -gt $limit -or ($exact -and $len -ne $limit))) { throw 'LENGTH_HEADER' }
+            $stream = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+            $buf = [byte[]]::new(65536); $n = 0L
+            while ($true) {
+                if ($cts.IsCancellationRequested) { throw 'DEADLINE' }
+                $wanted = [int][Math]::Min([long]$buf.Length,($limit-$n+1))
+                $read = $stream.ReadAsync($buf,0,$wanted,$cts.Token)
+                if (-not $read.Wait(20000)) { $cts.Cancel(); throw 'READ_TIMEOUT' }
+                $k = $read.GetAwaiter().GetResult()
+                if ($k -eq 0) { break }
+                $r.body_bytes += $k; $n += $k
+                if ($n -gt $limit -or $r.body_bytes -gt 128MB) { throw 'BYTE_CAP' }
+                $dest.Write($buf,0,$k)
+            }
+            if ($exact -and $n -ne $limit) { throw 'LENGTH_BODY' }
+            return $n
+        } finally {
+            if ($null -ne $stream) { $stream.Dispose() }
+            if ($null -ne $response) { $response.Dispose() }
+            $cts.Dispose()
+        }
+    }
+    try {
+        $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+        $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+        if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or -not [Environment]::Is64BitProcess -or $PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'ADMIN_WINPS51' }
+        $before = @(Get-ExecutionPolicy -List)
+        if ((Get-ExecutionPolicy) -ne 'RemoteSigned' -or @($before | Where-Object { $_.Scope -ne 'LocalMachine' -and $_.ExecutionPolicy -ne 'Undefined' }).Count -ne 0) { throw 'POLICY' }
+        $r.policy_unchanged = $true
+        $phase = 'PRIVATE_STORAGE'
+        $parent = FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData))
+        if (-not [IO.Directory]::Exists($parent)) { throw 'PARENT' }
+        $sid = $identity.User
+        $system = [Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+        $admins = [Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+        $allowed = @($sid.Value,$system.Value,$admins.Value)
+        $parentAcl = Get-Acl -LiteralPath $parent
+        if ($parentAcl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $allowed) { throw 'PARENT_OWNER' }
+        $writeMask = [Security.AccessControl.FileSystemRights]'Write,Delete,DeleteSubdirectoriesAndFiles,ChangePermissions,TakeOwnership'
+        foreach ($ace in $parentAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+            if ($ace.AccessControlType -eq 'Allow' -and ($ace.FileSystemRights -band $writeMask) -and $ace.IdentityReference.Value -notin $allowed) { throw 'PARENT_WRITABLE' }
+        }
+        $root = FixedLocal (Join-Path $parent 'LaPioche_P019_Quarantine_D190_01')
+        if (Test-Path -LiteralPath $root) { throw 'ALREADY_RESERVED' }
+        $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($root))
+        if ($drive.AvailableFreeSpace -lt 2GB) { throw 'SCRATCH' }
+        $acl = [Security.AccessControl.DirectorySecurity]::new()
+        $acl.SetOwner($sid); $acl.SetAccessRuleProtection($true,$false)
+        foreach ($who in @($sid,$system)) {
+            $rule = [Security.AccessControl.FileSystemAccessRule]::new($who,[Security.AccessControl.FileSystemRights]::FullControl,[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit',[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow)
+            $acl.AddAccessRule($rule)
+        }
+        [void][IO.Directory]::CreateDirectory($root,$acl)
+        $root = FixedLocal $root
+        $actualAcl = Get-Acl -LiteralPath $root
+        $rules = @($actualAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
+        if (-not $actualAcl.AreAccessRulesProtected -or $actualAcl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $sid.Value -or $rules.Count -ne 2 -or @($rules | Where-Object { $_.IsInherited -or $_.AccessControlType -ne 'Allow' -or $_.FileSystemRights -ne [Security.AccessControl.FileSystemRights]::FullControl -or $_.IdentityReference.Value -notin @($sid.Value,$system.Value) }).Count -ne 0 -or @($rules.IdentityReference.Value | Select-Object -Unique).Count -ne 2) { throw 'PRIVATE_ACL' }
+        $owned = $true; $r.private_acl_verified = $true; $r.quarantine_created = $true
+        SaveNew (Join-Path $root 'operation.json') ('{"operation_id":"LAP-P019-ACQUIRE-01","status":"RESERVED_NO_REPLAY"}')
+        $phase = 'MANIFEST'
+        $pinText = @'
+microsoft.aspnetcore.identity.entityframeworkcore|10.0.15|96814|1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==
+microsoft.data.sqlite.core|10.0.15|208451|eGkeotCCTox6XLG5s42KtschJlxmTJnPPzlmdvI8oc8Q4b4eL4Yku8Q39BtzQ04+etzaW34YbdqVsTL5y5zbGA==
+microsoft.entityframeworkcore|10.0.15|1428052|Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==
+microsoft.entityframeworkcore.abstractions|10.0.15|54046|oRyWy9Ei2lvt5IILzYbzLrP4xAn6p5GCs3M+bC8l/D4MkxxtUw8+Y6xt9neNW47dAXBT+QRPc+nXDvTm1YlJPA==
+microsoft.entityframeworkcore.analyzers|10.0.15|52002|R4O1gQkeRva4PBso1KutuZkj6nD++72xFG5xBCJpCjcZiMLrrp+PCdh//2W3VE+oj1XhS8BVU5taQEmWUEynWw==
+microsoft.entityframeworkcore.relational|10.0.15|1043731|ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==
+microsoft.entityframeworkcore.sqlite.core|10.0.15|185880|3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==
+microsoft.extensions.dependencymodel|10.0.15|269162|HTnr+2XqwxY4/MGJk0QsyeyYySiB3xZDBGT5sEDFyu32SlM/AdkQlCZlE61VDFtMTs7xi+5JTq51BTkeePuBDw==
+sqlite|3.54.1|27581786|rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==
+sqlitepclraw.bundle_e_sqlite3|3.0.5|16152|EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==
+sqlitepclraw.config.e_sqlite3|3.0.5|31081|CiXpXuMj3f64/JINJlUbSv7YVKPZ3agzw1BzMasgQ+DJ8W1iwhAFYDc6/CDlTT9p9Cq91tpude99zA6oYbWvEg==
+sqlitepclraw.core|3.0.5|58944|JCCdZVJ+D4K7ThUbYQGV05y0cyiRzh8OK6CWU3HaOB8eY2zZJWrn3Ft2xgTjbTO3ymOv3gnmqKQKmy/LXwGqAw==
+sqlitepclraw.provider.e_sqlite3|3.0.5|78260|cW7pWhJGlc5bLiyDRQnmaZFYW1rRhDtMxtE1/geN/i0uhnoug5eN7wm4aRgzNwgDJR95JTflkgNFUFSsJPgsyQ==
+'@
+        $pins = @($pinText -split '\r?\n' | Where-Object { $_ })
+        if ($pins.Count -ne 13) { throw 'PIN_COUNT' }
+        $sum = 0L
+        foreach ($line in $pins) {
+            $name,$ver,$size,$hash = $line.Split('|')
+            if ($name -notmatch '^[a-z0-9._-]+$' -or $ver -notmatch '^[0-9.]+$' -or [Convert]::FromBase64String($hash).Length -ne 64 -or [long]$size -le 0) { throw 'PIN_FORMAT' }
+            $sum += [long]$size
+        }
+        if ($sum -ne 31104361 -or $sum -gt 128MB) { throw 'PIN_SUM' }
+        $phase = 'HTTP_SETUP'
+        Add-Type -AssemblyName System.Net.Http
+        $handler = [Net.Http.HttpClientHandler]::new()
+        $handler.AllowAutoRedirect = $false; $handler.UseProxy = $false; $handler.UseCookies = $false; $handler.UseDefaultCredentials = $false
+        $client = [Net.Http.HttpClient]::new($handler)
+        $client.Timeout = [TimeSpan]::FromSeconds(180)
+        $deadline = [Threading.CancellationTokenSource]::new(600000)
+        $phase = 'SERVICE_INDEX'
+        $ms = [IO.MemoryStream]::new()
+        try {
+            [void](ReceiveBounded 'https://api.nuget.org/v3/index.json' $ms 1MB $false)
+            $index = [Text.Encoding]::UTF8.GetString($ms.ToArray()) | ConvertFrom-Json
+            $resource = @($index.resources | Where-Object { @($_.'@type') -contains 'PackageBaseAddress/3.0.0' -and $_.'@id' -ceq 'https://api.nuget.org/v3-flatcontainer/' })
+            if ($resource.Count -ne 1) { throw 'BASE_ADDRESS' }
+        } finally { $ms.Dispose() }
+        $phase = 'ARCHIVE'
+        foreach ($line in $pins) {
+            $name,$ver,$size,$hash = $line.Split('|')
+            $expected = [long]$size
+            $row = [ordered]@{id=$name;version=$ver;expected_bytes=$expected;actual_bytes=$null;raw_sha512_match=$false;status='HELD'}
+            $r.packages += $row
+            if ($drive.AvailableFreeSpace -lt 2GB) { throw 'SCRATCH' }
+            $stem = $name+'.'+$ver+'.nupkg'
+            $part = FixedLocal (Join-Path $root ($stem+'.partial'))
+            $final = FixedLocal (Join-Path $root $stem)
+            if ((Test-Path -LiteralPath $part) -or (Test-Path -LiteralPath $final)) { throw 'EXISTING_FILE' }
+            $f = [IO.File]::Open($part,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+            try {
+                $row.actual_bytes = ReceiveBounded ('https://api.nuget.org/v3-flatcontainer/'+$name+'/'+$ver+'/'+$stem) $f $expected $true
+                $f.Flush($true)
+            } finally { $f.Dispose() }
+            $f = [IO.File]::OpenRead($part); $sha = [Security.Cryptography.SHA512]::Create()
+            try { $actual = [Convert]::ToBase64String($sha.ComputeHash($f)) }
+            finally { $sha.Dispose(); $f.Dispose() }
+            if ($actual -cne $hash -or (Get-Item -LiteralPath $part).Length -ne $expected) { throw 'ARCHIVE_IDENTITY' }
+            $row.raw_sha512_match = $true
+            [IO.File]::Move($part,$final)
+            $row.status = 'MATCHED_QUARANTINED'; $r.verified_bytes += $expected
+            Write-Host ('Verified archive '+$r.packages.Count+'/13')
+        }
+        $phase = 'FINAL_REVIEW'
+        if ($r.requests -ne 14 -or $r.verified_bytes -ne 31104361 -or @($r.packages | Where-Object { $_.status -ne 'MATCHED_QUARANTINED' }).Count -ne 0) { throw 'FINAL_COUNT' }
+        $r.status = 'REVIEW_REQUIRED'; $r.reason = 'ARCHIVES_ONLY'
+    } catch { $r.status = 'HELD'; $r.reason = $phase }
+    finally {
+        if ($null -ne $deadline) { $deadline.Dispose() }
+        if ($null -ne $client) { $client.Dispose() } elseif ($null -ne $handler) { $handler.Dispose() }
+        if ($null -ne $before) {
+            try { $r.policy_unchanged = ((Get-ExecutionPolicy) -eq 'RemoteSigned' -and -not (Compare-Object $before @(Get-ExecutionPolicy -List) -Property Scope,ExecutionPolicy)) }
+            catch { $r.policy_unchanged = $false }
+        }
+        if (-not $r.policy_unchanged) { $r.status = 'HELD'; $r.reason = 'POLICY_REVIEW' }
+        $r.finished_utc = [DateTime]::UtcNow.ToString('o')
+        if ($owned) {
+            try {
+                $r.receipt_written = $true
+                SaveNew (Join-Path $root 'receipt.json') ($r | ConvertTo-Json -Depth 8 -Compress)
+            } catch { $r.receipt_written = $false; $r.status = 'HELD'; $r.reason = 'RECEIPT_WRITE' }
+        }
+        Write-Output ('LAP_P019_ACQUISITION '+($r | ConvertTo-Json -Depth 8 -Compress))
+    }
+}

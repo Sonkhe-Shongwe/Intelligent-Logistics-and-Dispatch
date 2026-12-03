@@ -488,3 +488,12 @@ D-188: one-use owner-local read-only preflight approved through Administrator Po
 D-189: owner explicitly approves removal of only Zone.Identifier from the exact verified D-188 local preflight file and one fresh bounded attempt, under unchanged RemoteSigned and all other security settings. No change to file contents, other streams/files, policy scopes, trust store, acquisition, install, build, controller activation, network requests, or M1. D-188 original attempt remains consumed. New wrapper attempt LAP-P019-PREFLIGHT-02 binds legacy embedded script operation LAP-P019-PREFLIGHT-01; no ambiguity or automatic retry.
 
 [Correction handoff](engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md).
+
+
+## D-190 | Bounded P0.19 archive-only acquisition (APPROVED)
+
+3 December 2026. Owner: "I approve one bounded P0.19 archive-only acquisition of the 13 exact NuGet packages through the official free HTTPS source into isolated private storage, under the proposed size and integrity limits. Preserve strict R0, RemoteSigned and all security holds. No installation, restore, build or host activation."
+
+D-190: owner approves one bounded archive-only P0.19 acquisition, 13 exact historical NuGet archive identities, official api.nuget.org HTTPS service index and flatcontainer only, exact lengths/raw SHA512, 128 MiB body cap, 512 MiB temporary ceiling, >=2 GiB free scratch, one new private quarantine; no installation, extraction, restore, build, execution of package code, global cache change, file unblock, policy/trust change, provider traffic, deployment or M1. New reviewed interactive Administrator Windows PowerShell 5.1 command (not invocation of a downloaded script); no bypass of D-188/D-189 or policy. Existing internet connection, no paid service. Separate current signature/audit/import/runtime/TLS admission after actual receipt.
+
+[Acquisition handoff](engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md).

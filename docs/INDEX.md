@@ -280,3 +280,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-189 actual preflight receipt](engineering/m0/P0_19_D189_PREFLIGHT_OWNER_RECEIPT_2026-12-03.json): screenshot-derived evidence, 0/13 default cache archives, inventory complete, admission held.
 
 - [P0.19 exact-version dependency review and archive-only acquisition plan](engineering/m0/P0_19_DEPENDENCY_ADMISSION_AND_ACQUISITION_PLAN_2026-12-03.md): 13 conditional identities, CLI exclusion, approval pending; fresh security/build admission held.
+
+- [D-190 bounded acquisition handoff](engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md): one-use exact archive acquisition, actual owner receipt pending.
