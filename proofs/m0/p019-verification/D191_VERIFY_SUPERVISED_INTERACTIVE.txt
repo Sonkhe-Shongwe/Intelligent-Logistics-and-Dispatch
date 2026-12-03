@@ -1,0 +1,845 @@
+& {
+    $ErrorActionPreference='Stop'
+    $operationClock=[Diagnostics.Stopwatch]::StartNew()
+    $verifiedBodyBlob=$null
+    $bodyEntered=$false
+    $payload = {
+    # D-191/D-192 monitored verification body. Run only through the reviewed interactive wrapper.
+    $ErrorActionPreference = 'Stop'
+    Set-StrictMode -Version Latest
+    # D-191; one-use source candidate. Read the issued marker before activation.
+    $op = 'LAP-P019-VERIFY-01'
+    $basis = '2dde28749b1230e19aa15a6f056a8d4f8eab0989'
+    $manifestBlob = '877937375d8ce281162cb9cf61780f682cf40498'
+    $r = [ordered]@{
+        schema_version=1;operation_id=$op;basis_main=$basis;manifest_blob=$manifestBlob;
+        started_utc=[DateTime]::UtcNow.ToString('o');status='HELD';reason='PRECHECK';failed_lane='PRECHECK';
+        lanes=[ordered]@{V01='NOT_RUN';V02='NOT_RUN';V03='NOT_RUN';V04='NOT_RUN';V05='NOT_RUN';V06='NOT_RUN'};
+        packages=@();commands=@();tools=@();pages=@();advisories=@();range_fixtures=0;requests=0;body_bytes=0L;
+        declared_bytes=0L;streamed_bytes=0L;entry_count=0;review_text_bytes=0L;build_documents=@();
+        sdk_provenance='NOT_RUN';policy_unchanged=$false;private_acl_verified=$false;quarantine_read_only=$true;
+        archive_downloads=0;installations=0;restores=0;builds=0;package_executions=0;provider_requests=0;
+        additional_expenditure_zar=0;receipt_written=$false;reserved=$false
+    }
+    $sw=$operationClock
+    $r.source_body_git_blob=$verifiedBodyBlob
+    $r.source_parser_errors=0
+    $r.trust_and_storage_limitations='Synchronous OS calls and tool-created transient writes are not hard-quota isolated; fixed child exit only, OS activity not measured.'
+    $r.monitoring='OBSERVED_LIMITS_NOT_HARD_OS_ISOLATION'
+    $r.peak_observed_scratch_bytes=0L
+    $r.child_exit_unknown=$false
+    $r.work_cutoff_seconds=1440
+    $r.max_elapsed_seconds=1500
+    $r.work_budget_bytes=480MB
+    $r.max_observed_scratch_bytes=512MB
+    $r.receipt_finalisation_reserve_bytes=32MB
+    $scratch=$null; $before=$null; $owned=$false; $phase='PRECHECK'; $client=$null; $handler=$null
+    $globalDeadline=$null; $auditDeadline=$null; $held=@(); $assetReview=@()
+    $sourceJson=@'
+{"schema_version":1,"operation_id":"LAP-P019-VERIFY-01","decision":"D-191","state":"PREPARED_SOURCE_ONLY","basis_main":"2dde28749b1230e19aa15a6f056a8d4f8eab0989","source_baseline":"767789e2f2e93aafe70e9b6a5289d499d8c0e0f3","predecessor":"LAP-P019-ACQUIRE-01","predecessor_marker_blob":"2061090c2b17a63ad0e31e1244e2fa604109ccf7","predecessor_receipt_blob":"5e88f90c6b87854a44b5615a3bf53dfd9a3e945e","historical_signature_receipt_blob":"88ae3e7966bd10994535800fa2731bfa66089e36","packages":[{"id":"microsoft.aspnetcore.identity.entityframeworkcore","version":"10.0.15","bytes":96814,"raw_sha512":"1sPd+vja6FAden0wA3EVn8X4gCqXGLxYgIQu8ixhTjYCyYXLGjZC8d3GnPHqQeSFtlFrlws33+u5RYFmA9I0mw==","content_sha512":"vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g=="},{"id":"microsoft.data.sqlite.core","version":"10.0.15","bytes":208451,"raw_sha512":"eGkeotCCTox6XLG5s42KtschJlxmTJnPPzlmdvI8oc8Q4b4eL4Yku8Q39BtzQ04+etzaW34YbdqVsTL5y5zbGA==","content_sha512":"mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A=="},{"id":"microsoft.entityframeworkcore","version":"10.0.15","bytes":1428052,"raw_sha512":"Mdz83qbhBlsHidzLGR9Yn4fti3mR5BYmo7DnIrfVK/bZ8fvXxExQ1Ohn/LQjtfQZsXGtMHtADlj3NKZtW8Xeaw==","content_sha512":"cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw=="},{"id":"microsoft.entityframeworkcore.abstractions","version":"10.0.15","bytes":54046,"raw_sha512":"oRyWy9Ei2lvt5IILzYbzLrP4xAn6p5GCs3M+bC8l/D4MkxxtUw8+Y6xt9neNW47dAXBT+QRPc+nXDvTm1YlJPA==","content_sha512":"aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ=="},{"id":"microsoft.entityframeworkcore.analyzers","version":"10.0.15","bytes":52002,"raw_sha512":"R4O1gQkeRva4PBso1KutuZkj6nD++72xFG5xBCJpCjcZiMLrrp+PCdh//2W3VE+oj1XhS8BVU5taQEmWUEynWw==","content_sha512":"13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA=="},{"id":"microsoft.entityframeworkcore.relational","version":"10.0.15","bytes":1043731,"raw_sha512":"ZwyzheFgjM/FJuPJePTaS3OeX36qe1nZRRInQEKvMF0kfdpi+WGs6Gh51bw9yCBHzl2iRmzXmzBuYurYw3dfJw==","content_sha512":"8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw=="},{"id":"microsoft.entityframeworkcore.sqlite.core","version":"10.0.15","bytes":185880,"raw_sha512":"3sYUy+3YNo85uqP1w/yZ3tZtSCgToPAR6aBYqZDuDdoRprXxbqXiO08Llcu7ZwJ5FDL9gtyeSCRLIbkE1Bt3WA==","content_sha512":"+StxCQ7r+6JOt37kltnnJo07Ik7KZEPYCNRWgOM0x2Cy4fKYaE8kB3YOwJF//4uIXZdkzvNgtE+6V6HsLZcQMQ=="},{"id":"microsoft.extensions.dependencymodel","version":"10.0.15","bytes":269162,"raw_sha512":"HTnr+2XqwxY4/MGJk0QsyeyYySiB3xZDBGT5sEDFyu32SlM/AdkQlCZlE61VDFtMTs7xi+5JTq51BTkeePuBDw==","content_sha512":"087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw=="},{"id":"sqlite","version":"3.54.1","bytes":27581786,"raw_sha512":"rXvPt6zM1qg3cdynrl/X+Bz7Idgpe4TL/v65t3XfcsQ1ZaktBxhJAJEWEj0C+j5NO75F49PGegoSM0c5xqyRDg==","content_sha512":"PVpXeQFwnsQ1vXFEiZR3JYYdzmsPLtxObig62uHVfeVOVX8hAemTpr3bRC1n+eVvrohV2BQ/fuQpXaj59uVnHw=="},{"id":"sqlitepclraw.bundle_e_sqlite3","version":"3.0.5","bytes":16152,"raw_sha512":"EvmAAUwl8MPiDHszFBiTP8hMdjW2VZfOqwnCDqAMBVBDyGa++GFOprw416SE2P8znUOHu+dgvIkvTicCzSOrLw==","content_sha512":"SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ=="},{"id":"sqlitepclraw.config.e_sqlite3","version":"3.0.5","bytes":31081,"raw_sha512":"CiXpXuMj3f64/JINJlUbSv7YVKPZ3agzw1BzMasgQ+DJ8W1iwhAFYDc6/CDlTT9p9Cq91tpude99zA6oYbWvEg==","content_sha512":"aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q=="},{"id":"sqlitepclraw.core","version":"3.0.5","bytes":58944,"raw_sha512":"JCCdZVJ+D4K7ThUbYQGV05y0cyiRzh8OK6CWU3HaOB8eY2zZJWrn3Ft2xgTjbTO3ymOv3gnmqKQKmy/LXwGqAw==","content_sha512":"k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ=="},{"id":"sqlitepclraw.provider.e_sqlite3","version":"3.0.5","bytes":78260,"raw_sha512":"cW7pWhJGlc5bLiyDRQnmaZFYW1rRhDtMxtE1/geN/i0uhnoug5eN7wm4aRgzNwgDJR95JTflkgNFUFSsJPgsyQ==","content_sha512":"um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg=="}],"reviewed_build_documents":{"microsoft.entityframeworkcore/10.0.15/buildTransitive/net10.0/Microsoft.EntityFrameworkCore.props":"53aa2060a8bdc73506ff9cec8670f83b31a421c55d1f9578ef50a61e09d24954","microsoft.extensions.dependencymodel/10.0.15/buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyModel.targets":"52b398950c0e7ef4a5c435647914123272315cb5a90872ca42968bcfb881b5ec","microsoft.extensions.dependencymodel/10.0.15/buildTransitive/net461/Microsoft.Extensions.DependencyModel.targets":"751387c9e54e8edc2e520499aacbf5b9b053900da3bc77aa2d1df1232e07e18e","sqlite/3.54.1/build/net471/SQLite.props":"6166313f0c08787480713e2ba49553c86a5be00621fc64f105a4f48153d3bd92","sqlite/3.54.1/build/net471/SQLite.targets":"84caaac85b7444c9c2d2ebc7e86aaa719759c83c00b105abad59ab202c7f6616","sqlite/3.54.1/buildTransitive/net471/SQLite.props":"6166313f0c08787480713e2ba49553c86a5be00621fc64f105a4f48153d3bd92","sqlite/3.54.1/buildTransitive/net471/SQLite.targets":"84caaac85b7444c9c2d2ebc7e86aaa719759c83c00b105abad59ab202c7f6616","sqlite/3.54.1/buildTransitive/net8.0/SQLite.targets":"6fd80ebbc21cecfea7ec5bd89efba03759718511460929dc2ce8df85db551695","sqlite/3.54.1/buildTransitive/net9.0/SQLite.targets":"9c4fd2ab19c6daa7767c5d2f58c0c6eeec33f883ed068c29c94bdc3a2969c226"},"excluded_analyzer":"microsoft.entityframeworkcore.analyzers/10.0.15/analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll","native":{"package":"sqlite/3.54.1","entry":"runtimes/win-x64/native/e_sqlite3.dll","sha256":"922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"},"sdk":"10.0.404","runtime":"10.0.15","historical_repository_signer_sha256":["0E5F38F57DC1BCC806D8494F4F90FBCEDD988B46760709CBEEC6F4219AA6157D","5A2901D6ADA3D18260B9C6DFE2133C95D74B9EEF6AE0E5DC334C8454D1477DF4","1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D"],"limits":{"total_seconds":1500,"signature_seconds_per_package":90,"advisory_seconds":600,"request_seconds":180,"request_max":18,"index_max":1048576,"page_max":33554432,"body_max":67108864,"temporary_max":536870912,"scratch_min":2147483648,"entry_max_per_archive":4096,"entry_max_total":16384,"entry_bytes_max":67108864,"uncompressed_max":268435456,"text_bytes_per_asset":2097152,"text_bytes_total":16777216,"latest_update_max_days":7},"scope":"One approved local read-only V01-V06 operation. No package acquisition, extraction, install, restore, build, package-code execution, host activation, provider traffic, CI, policy/trust changes, or redistribution. Prepare and review exact source before issue.","quarantine_label":"LaPioche_P019_Quarantine_D190_01","scratch_label":"LaPioche_P019_Review_D191_01","evidence":"Sanitised LAP_P019_VERIFICATION receipt, private logs and hashes, actual lane statuses; no automatic admission or acceptance","recovery":"No local operation has been issued. Once issued, preserve scratch and journal; any outcome unknown must reconcile before replay."}
+'@
+    $pins=ConvertFrom-Json -InputObject $sourceJson
+    function FixedLocal([string]$p) {
+        if ($p -notmatch '^[A-Za-z]:\\') { throw 'PATH' }
+        $p = [IO.Path]::GetFullPath($p)
+        $drive = [IO.Path]::GetPathRoot($p)
+        if ([IO.DriveInfo]::new($drive).DriveType -ne [IO.DriveType]::Fixed) { throw 'DRIVE' }
+        $part = $drive
+        foreach ($piece in ($p.Substring($drive.Length) -split '\\' | Where-Object { $_ })) {
+            $part = Join-Path $part $piece
+            if (Test-Path -LiteralPath $part) {
+                if ((Get-Item -LiteralPath $part -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'REPARSE' }
+            }
+        }
+        return $p
+    }
+    function SaveNew([string]$path,[string]$value) {
+        $b=[Text.UTF8Encoding]::new($false).GetBytes($value)
+        if ($null -eq $scratch -or -not $owned -or ((Scratch-Check)+$b.Length) -gt 480MB) { throw 'SCRATCH_PREWRITE_CAP' }
+        $f = [IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        try { $f.Write($b,0,$b.Length); $f.Flush($true) }
+        finally { $f.Dispose() }
+    }
+
+# Range comparison for the 13 exact stable pins only.
+# Unrecognised syntax throws; no advisory may be silently ignored.
+function Parse-NuGetEndpoint([string]$value) {
+    $value = $value.Trim()
+    $m = [regex]::Match($value,'^([0-9]+(?:\.[0-9]+){0,3})(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$')
+    if (-not $m.Success) { throw 'UNSUPPORTED_VERSION_ENDPOINT' }
+    $parts = @(0,0,0,0)
+    $i = 0
+    foreach ($x in $m.Groups[1].Value.Split('.')) {
+        $n = 0
+        if (-not [int]::TryParse($x,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$n)) { throw 'VERSION_COMPONENT' }
+        $parts[$i] = $n; $i++
+    }
+    $pre = @()
+    if ($m.Groups[2].Success) { $pre = @($m.Groups[2].Value.Split('.')) }
+    return [pscustomobject]@{number=[Version]::new($parts[0],$parts[1],$parts[2],$parts[3]);pre=$pre}
+}
+function Compare-NuGetEndpoint($a,$b) {
+    $n = $a.number.CompareTo($b.number)
+    if ($n -ne 0) { return $n }
+    if ($a.pre.Count -eq 0 -and $b.pre.Count -eq 0) { return 0 }
+    if ($a.pre.Count -eq 0) { return 1 }
+    if ($b.pre.Count -eq 0) { return -1 }
+    for ($i=0; $i -lt [Math]::Min($a.pre.Count,$b.pre.Count); $i++) {
+        $x = [string]$a.pre[$i]; $y = [string]$b.pre[$i]
+        $xn = $x -match '^[0-9]+$'; $yn = $y -match '^[0-9]+$'
+        if ($xn -and $yn) {
+            # NuGet numeric prerelease components are compared numerically.
+            $xi=0; $yi=0
+            if (-not [int]::TryParse($x,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$xi) -or -not [int]::TryParse($y,[Globalization.NumberStyles]::None,[Globalization.CultureInfo]::InvariantCulture,[ref]$yi)) { throw 'PRERELEASE_COMPONENT' }
+            $n = $xi.CompareTo($yi)
+        } elseif ($xn -ne $yn) {
+            if ($xn) { return -1 }; return 1
+        } else { $n = [StringComparer]::OrdinalIgnoreCase.Compare($x,$y) }
+        if ($n -ne 0) { return $n }
+    }
+    return $a.pre.Count.CompareTo($b.pre.Count)
+}
+function Test-NuGetStableRange([string]$version,[string]$range) {
+    $v = Parse-NuGetEndpoint $version
+    if ($v.pre.Count -ne 0) { throw 'NON_STABLE_PIN' }
+    $range=$range.Trim()
+    if (-not $range -or $range.Length -gt 512) { throw 'RANGE_LENGTH' }
+    if ($range -match '^\[([^,\[\]\(\)]+)\]$') {
+        return ((Compare-NuGetEndpoint $v (Parse-NuGetEndpoint $Matches[1])) -eq 0)
+    }
+    if ($range -match '^([\[\(])([^,\[\]\(\)]*),([^,\[\]\(\)]*)([\]\)])$') {
+        $left=$Matches[1]; $lower=$Matches[2].Trim(); $upper=$Matches[3].Trim(); $right=$Matches[4]
+        if ((-not $lower -and $left -ne '(') -or (-not $upper -and $right -ne ')') -or (-not $lower -and -not $upper)) { throw 'RANGE_UNBOUNDED' }
+        $l=$null; $u=$null
+        if ($lower) { $l=Parse-NuGetEndpoint $lower }
+        if ($upper) { $u=Parse-NuGetEndpoint $upper }
+        if ($null -ne $l -and $null -ne $u) {
+            $n=Compare-NuGetEndpoint $l $u
+            if ($n -gt 0 -or ($n -eq 0 -and ($left -ne '[' -or $right -ne ']'))) { throw 'RANGE_EMPTY_OR_REVERSED' }
+        }
+        if ($null -ne $l) {
+            $n=Compare-NuGetEndpoint $v $l
+            if ($n -lt 0 -or ($n -eq 0 -and $left -eq '(')) { return $false }
+        }
+        if ($null -ne $u) {
+            $n=Compare-NuGetEndpoint $v $u
+            if ($n -gt 0 -or ($n -eq 0 -and $right -eq ')')) { return $false }
+        }
+        return $true
+    }
+    # A bare NuGet version is an inclusive lower bound. Floating ranges are held.
+    return ((Compare-NuGetEndpoint $v (Parse-NuGetEndpoint $range)) -ge 0)
+}
+function Test-RangeFixtures {
+    $cases = @(
+        @('10.0.15','[10.0.15]',$true), @('10.0.15','[10.0.14]',$false),
+        @('10.0.15','[10.0.0,10.0.15)',$false), @('10.0.15','[10.0.0,10.0.15]',$true),
+        @('10.0.15','(10.0.15,11.0)',$false), @('10.0.15','[10.0.15,11.0)',$true),
+        @('10.0.15','(,10.0.15]',$true), @('10.0.15','(,10.0.15)',$false),
+        @('10.0.15','[10.0.15,)',$true), @('10.0.15','(10.0.15,)',$false),
+        @('10.0.15','10.0.14',$true), @('10.0.15','10.0.16',$false),
+        @('3.54.1','[3.54.01.0]',$true), @('3.0.5','[3.0.5+metadata]',$true),
+        @('3.0.5','[3.0.5-rc.2,3.0.5)',$false), @('3.0.5','[3.0.5-rc.2,3.0.5]',$true),
+        @('3.0.5','[3.0.5,3.0.6-rc.1)',$true), @('3.0.5','(,3.0.5-rc.1]',$false),
+        @('3.0.5','[3.0.4-rc.10,3.0.5]',$true), @('3.0.5','[3.0.5.1,)',$false)
+    )
+    $passed=0
+    foreach($c in $cases) {
+        if ((Test-NuGetStableRange $c[0] $c[1]) -ne $c[2]) { throw 'RANGE_FIXTURE' }
+        $passed++
+    }
+    foreach($bad in @('*','3.*','(3.0.5)','[3.0.6,3.0.5]','[3.0.5,3.0.5)','[3.0.5,,3.0.6]','[3.0.5,]','[,3.0.5]','(,)','[x]')) {
+        $failed=$false
+        try { [void](Test-NuGetStableRange '3.0.5' $bad) } catch { $failed=$true }
+        if (-not $failed) { throw 'RANGE_REJECTION_FIXTURE' }
+        $passed++
+    }
+    return $passed
+}
+
+
+    function Need-Time {
+        if ($sw.Elapsed.TotalSeconds -ge 1440) { throw 'WORK_DEADLINE' }
+    }
+    function Remaining-Ms([int]$limitSeconds) {
+        Need-Time
+        return [int][Math]::Max(1,[Math]::Min($limitSeconds*1000,1440000-$sw.ElapsedMilliseconds))
+    }
+    function Hash-File([string]$p,[string]$algorithm) {
+        Need-Time
+        $stream=[IO.File]::Open($p,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+        try {
+            if ($algorithm -eq 'SHA512') { $h=[Security.Cryptography.SHA512]::Create() } else { $h=[Security.Cryptography.SHA256]::Create() }
+            try {
+                $buffer=[byte[]]::new(65536)
+                while (($n=$stream.Read($buffer,0,$buffer.Length)) -gt 0) {
+                    Need-Time
+                    [void]$h.TransformBlock($buffer,0,$n,$buffer,0)
+                }
+                [void]$h.TransformFinalBlock([byte[]]::new(0),0,0)
+                if ($algorithm -eq 'SHA512') { return [Convert]::ToBase64String($h.Hash) }
+                return ([BitConverter]::ToString($h.Hash).Replace('-','').ToLowerInvariant())
+            } finally { $h.Dispose() }
+        } finally { $stream.Dispose() }
+    }
+    function Hash-Bytes([byte[]]$bytes) {
+        $h=[Security.Cryptography.SHA256]::Create()
+        try { return [BitConverter]::ToString($h.ComputeHash($bytes)).Replace('-','').ToLowerInvariant() } finally { $h.Dispose() }
+    }
+    # Conservative strict JSON grammar, duplicate and case-collision guard.
+    function Assert-StrictJson([string]$json,[bool]$checkAuditDeadline) {
+        if (-not $json -or $json.Length -gt 32MB) { throw 'JSON_LENGTH' }
+        $lexer=[regex]::new('\G(?:[ \t\r\n]+|"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false|null|[\[\]{}:,])',[Text.RegularExpressions.RegexOptions]::CultureInvariant,[TimeSpan]::FromSeconds(2))
+        $stack=[Collections.Generic.Stack[object]]::new()
+        $stack.Push(@{kind='root';state='value';keys=$null})
+        $offset=0;$tokens=0
+        while($offset -lt $json.Length) {
+            if (($tokens % 256) -eq 0) {
+                Need-Time
+                if ($checkAuditDeadline -and ($null -eq $auditDeadline -or $auditDeadline.IsCancellationRequested)) { throw 'AUDIT_JSON_DEADLINE' }
+            }
+            $m=$lexer.Match($json,$offset)
+            if (-not $m.Success -or $m.Index -ne $offset -or $m.Length -le 0) { throw 'JSON_TOKEN' }
+            $offset += $m.Length;$tokens++
+            if ($tokens -gt 2000000) { throw 'JSON_TOKEN_CAP' }
+            $t=$m.Value
+            if ($t[0] -in @(' ',[char]9,[char]10,[char]13)) { continue }
+            $frame=$stack.Peek()
+            if ($frame.state -eq 'done') { throw 'JSON_TRAILING' }
+            if ($frame.state -in @('key','keyOrEnd')) {
+                if ($t -ceq '}' -and $frame.state -eq 'keyOrEnd') { [void]$stack.Pop();continue }
+                if ($t[0] -ne '"' -or $t.Length -lt 3) { throw 'JSON_KEY' }
+                $name=$t.Substring(1,$t.Length-2)
+                if ($name -notmatch '^[A-Za-z0-9_@.$-]{1,512}$' -or -not $frame.keys.Add($name)) { throw 'JSON_DUPLICATE_OR_UNSUPPORTED_KEY' }
+                $frame.state='colon';continue
+            }
+            if ($frame.state -eq 'colon') {
+                if ($t -cne ':') { throw 'JSON_COLON' }
+                $frame.state='value';continue
+            }
+            if ($frame.state -eq 'commaOrEnd') {
+                if (($frame.kind -eq 'object' -and $t -ceq '}') -or ($frame.kind -eq 'array' -and $t -ceq ']')) { [void]$stack.Pop();continue }
+                if ($t -cne ',') { throw 'JSON_COMMA_OR_END' }
+                if ($frame.kind -eq 'object') { $frame.state='key' } else { $frame.state='value' }
+                continue
+            }
+            if ($frame.state -eq 'valueOrEnd' -and $t -ceq ']') { [void]$stack.Pop();continue }
+            if ($frame.state -notin @('value','valueOrEnd')) { throw 'JSON_STATE' }
+            if ($frame.kind -eq 'root') { $frame.state='done' } else { $frame.state='commaOrEnd' }
+            if ($t -ceq '{') {
+                $stack.Push(@{kind='object';state='keyOrEnd';keys=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)})
+            } elseif ($t -ceq '[') {
+                $stack.Push(@{kind='array';state='valueOrEnd';keys=$null})
+            } elseif ($t -in @('}',']',':',',')) { throw 'JSON_VALUE' }
+            if ($stack.Count -gt 64) { throw 'JSON_DEPTH' }
+        }
+        if ($stack.Count -ne 1 -or $stack.Peek().state -ne 'done') { throw 'JSON_INCOMPLETE' }
+    }
+    function Test-JsonGuardFixtures {
+        $valid=@('{}','[]','{"a":1,"b":[true,false,null,{"a":"escaped \" quote"}]}','{"a":1,"b":{"a":2}}','{"@name":"base","@updated":"2026-12-03T00:00:00Z"}','{"id":[{"severity":0,"url":"https://example.invalid/advisory","versions":"(, 2.0.0)"}]}','{"a":-1.25e+3}','{"a":"\u0061"}',' [ ] ','{"a":{"b":[]},"A2":{}}')
+        $invalid=@('{"a":1,"a":2}','{"a":1,"A":2}','{"a":1,"\u0061":2}','{"x":{"a":1,"a":2}}','{"a":1,}','[1,]','{"a":01}','{"a":true false}','{"a" 1}','{"a":}','{"a":"\x41"}','{"a":1}[]','{"":1}','{"a":1 /*x*/}','{"a":[1,2}','[1 2]','{"a":+1}','{"a":1.}','{"a":NaN}','{"a":Infinity}')
+        $n=0
+        foreach($x in $valid) { Assert-StrictJson $x $false;$n++ }
+        foreach($x in $invalid) {
+            $rejected=$false
+            try { Assert-StrictJson $x $false } catch { $rejected=$true }
+            if (-not $rejected) { throw 'JSON_REJECTION_FIXTURE' }
+            $n++
+        }
+        return $n
+    }
+    function Read-PeX64([string]$path) {
+        Need-Time
+        $fs=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+        try {
+            $br=[IO.BinaryReader]::new($fs,[Text.Encoding]::UTF8,$true)
+            try {
+                if ($fs.Length -lt 512 -or $br.ReadUInt16() -ne 0x5a4d) { throw 'PE_DOS_HEADER' }
+                $fs.Position=0x3c;$off=$br.ReadUInt32()
+                if ($off -lt 64 -or $off -gt 1MB -or ([long]$off+26) -gt $fs.Length) { throw 'PE_OFFSET' }
+                $fs.Position=$off
+                if ($br.ReadUInt32() -ne 0x4550 -or $br.ReadUInt16() -ne 0x8664) { throw 'PE_MACHINE_NOT_X64' }
+                $fs.Position=[long]$off+20;$optionalSize=$br.ReadUInt16()
+                if ($optionalSize -lt 112 -or ([long]$off+24+$optionalSize) -gt $fs.Length) { throw 'PE_OPTIONAL_SIZE' }
+                $fs.Position=[long]$off+24
+                if ($br.ReadUInt16() -ne 0x20b) { throw 'PE_NOT_PE32_PLUS' }
+                return 'AMD64_PE32_PLUS'
+            } finally { $br.Dispose() }
+        } finally { $fs.Dispose() }
+    }
+    function Small-Json([string]$p,[int]$cap) {
+        $p=FixedLocal $p
+        $it=Get-Item -LiteralPath $p -Force
+        if ($it.PSIsContainer -or $it.Length -le 0 -or $it.Length -gt $cap) { throw 'JSON_FILE_SIZE' }
+        $json=[Text.UTF8Encoding]::new($false,$true).GetString([IO.File]::ReadAllBytes($p))
+        Assert-StrictJson $json $false
+        return ConvertFrom-Json -InputObject $json
+    }
+    function Check-Acl([string]$p,[string[]]$owners,[string[]]$writers,[bool]$protected) {
+        Need-Time
+        $p=FixedLocal $p
+        $acl=Get-Acl -LiteralPath $p
+        if ($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $owners) { throw 'ACL_OWNER' }
+        if ($protected -and -not $acl.AreAccessRulesProtected) { throw 'ACL_INHERITANCE' }
+        $mask=[Security.AccessControl.FileSystemRights]'Write,Delete,DeleteSubdirectoriesAndFiles,ChangePermissions,TakeOwnership'
+        $rules=@($acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
+        foreach($ace in $rules) {
+            if ($ace.AccessControlType -eq 'Allow' -and ($ace.FileSystemRights -band $mask) -and
+                -not ($ace.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly) -and
+                $ace.IdentityReference.Value -notin $writers) { throw 'ACL_UNEXPECTED_WRITER' }
+        }
+        if ($protected) {
+            if ($rules.Count -ne 2 -or @($rules | Where-Object { $_.IsInherited -or $_.AccessControlType -ne 'Allow' -or $_.FileSystemRights -ne [Security.AccessControl.FileSystemRights]::FullControl -or $_.IdentityReference.Value -notin $writers }).Count -ne 0 -or @($rules.IdentityReference.Value | Select-Object -Unique).Count -ne 2) { throw 'PRIVATE_ACL' }
+        }
+    }
+    function Scratch-Check([switch]$Final) {
+        if ($Final) { if ($sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_DEADLINE' } } else { Need-Time }
+        $cap=480MB
+        if ($Final) { $cap=512MB }
+        if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($scratch)).AvailableFreeSpace -lt 2GB) { throw 'FREE_SPACE' }
+        $q=[Collections.Generic.Queue[string]]::new();$q.Enqueue($scratch)
+        $sum=0L;$count=0
+        while ($q.Count) {
+            if ($Final) { if ($sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_DEADLINE' } } else { Need-Time }
+            foreach($it in @(Get-ChildItem -LiteralPath ($q.Dequeue()) -Force)) {
+                if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'SCRATCH_REPARSE' }
+                $count++; if ($count -gt 8192) { throw 'SCRATCH_COUNT' }
+                if ($it.PSIsContainer) { $q.Enqueue($it.FullName) } else { $sum += $it.Length }
+                if ($sum -gt $r.peak_observed_scratch_bytes) { $r.peak_observed_scratch_bytes=$sum }
+                if ($sum -gt $cap) { throw 'SCRATCH_CAP' }
+            }
+        }
+        return $sum
+    }
+    function Inspect-Archive($pin,$row,[IO.Stream]$stream) {
+        Need-Time
+        $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Read,$true)
+        try {
+            if ($zip.Entries.Count -lt 1 -or $zip.Entries.Count -gt 4096) { throw 'ENTRY_COUNT' }
+            $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+            $items=@();$spec=@();$signature=0;$texts=@()
+            foreach($e in $zip.Entries) {
+                Need-Time
+                $name=$e.FullName
+                if ($name.Length -gt 512 -or $name -match '[\\:\x00-\x1f\x7f]' -or $name.StartsWith('/') -or $name -match '(^|/)(\.{1,2})(/|$)' -or $name -match '//' -or -not $seen.Add($name.TrimEnd('/'))) { throw 'ENTRY_PATH_OR_COLLISION' }
+                $unix=($e.ExternalAttributes -shr 16) -band 61440
+                if ($unix -notin @(0,16384,32768) -or ($e.ExternalAttributes -band 1024)) { throw 'ENTRY_TYPE' }
+                $directory=$name.EndsWith('/')
+                if ($directory -and $e.Length -ne 0) { throw 'DIRECTORY_LENGTH' }
+                if ($e.Length -lt 0 -or $e.Length -gt 64MB -or $e.CompressedLength -lt 0 -or $e.CompressedLength -gt $pin.bytes) { throw 'ENTRY_SIZE' }
+                $r.entry_count++;$r.declared_bytes += $e.Length
+                if ($r.entry_count -gt 16384 -or $r.declared_bytes -gt 256MB) { throw 'ARCHIVE_AGGREGATE_CAP' }
+                if ($directory) { continue }
+                $isSpec=($name -match '^[^/]+\.nuspec$')
+                $isText=($isSpec -or $name -match '(?i)(^|/)[^/]*(licen[cs]e|copying|notice|copyright|third.party)[^/]*$' -or $name -match '(?i)\.(props|targets|tasks|proj|ps1|cmd|bat|sh|csx|fsx)$')
+                $isBuild=($name -match '(?i)\.(props|targets|tasks|proj|ps1|cmd|bat|sh|csx|fsx)$')
+                if ($isText -and ($e.Length -gt 2MB -or ($r.review_text_bytes+$e.Length) -gt 16MB)) { throw 'TEXT_CAP' }
+                $data=$null; if ($isText) { $data=[IO.MemoryStream]::new() }
+                $h=[Security.Cryptography.SHA256]::Create()
+                $z=$e.Open();$n=0L;$buf=[byte[]]::new(65536)
+                try {
+                    while (($k=$z.Read($buf,0,$buf.Length)) -gt 0) {
+                        Need-Time
+                        $n+=$k;$r.streamed_bytes+=$k
+                        if ($n -gt $e.Length -or $n -gt 64MB -or $r.streamed_bytes -gt 256MB) { throw 'STREAM_CAP' }
+                        [void]$h.TransformBlock($buf,0,$k,$buf,0)
+                        if ($null -ne $data) { $data.Write($buf,0,$k) }
+                    }
+                    if ($n -ne $e.Length) { throw 'STREAM_LENGTH' }
+                    [void]$h.TransformFinalBlock([byte[]]::new(0),0,0)
+                    $sha=[BitConverter]::ToString($h.Hash).Replace('-','').ToLowerInvariant()
+                    $entry=[ordered]@{path=$name;bytes=$n;sha256=$sha}
+                    $items+= $entry
+                    if ($isText) {
+                        $r.review_text_bytes+=$n
+                        $raw=$data.ToArray()
+                        # Text is retained as data in a private review JSON, never evaluated or extracted.
+                        try { $entry.text=[Text.UTF8Encoding]::new($false,$true).GetString($raw) }
+                        catch { $entry.text_encoding='NON_UTF8_BASE64_REVIEW_REQUIRED';$entry.text_base64=[Convert]::ToBase64String($raw) }
+                        if ($isSpec) {
+                            $settings=[Xml.XmlReaderSettings]::new();$settings.DtdProcessing=[Xml.DtdProcessing]::Prohibit;$settings.XmlResolver=$null;$settings.MaxCharactersInDocument=2MB
+                            $data.Position=0;$reader=[Xml.XmlReader]::Create($data,$settings)
+                            try { $doc=[Xml.XmlDocument]::new();$doc.XmlResolver=$null;$doc.Load($reader) } finally { $reader.Dispose() }
+                            $meta=@($doc.SelectNodes("/*[local-name()='package']/*[local-name()='metadata']"))
+                            if ($meta.Count -ne 1) { throw 'NUSPEC_METADATA' }
+                            $ids=@($meta[0].SelectNodes("*[local-name()='id']"));$vers=@($meta[0].SelectNodes("*[local-name()='version']"))
+                            if ($ids.Count -ne 1 -or $vers.Count -ne 1 -or $ids[0].InnerText.Trim() -ine $pin.id -or $vers[0].InnerText.Trim() -cne $pin.version) { throw 'NUSPEC_IDENTITY' }
+                            $lic=@($meta[0].SelectNodes("*[local-name()='license']"))
+                            if ($lic.Count -gt 1) { throw 'NUSPEC_LICENCE' }
+                            $spec+= $name
+                            if ($lic.Count -eq 1) { $row.licence_type=$lic[0].GetAttribute('type');$row.licence_value=$lic[0].InnerText.Trim() }
+                        }
+                    }
+                    $key=$pin.id+'/'+$pin.version+'/'+$name
+                    if ($isBuild) {
+                        $docPin=$pins.reviewed_build_documents.PSObject.Properties[$key]
+                        if ($null -eq $docPin -or $docPin.Value -cne $sha) { throw 'UNREVIEWED_BUILD_DOCUMENT' }
+                        $r.build_documents+= [ordered]@{path=$key;sha256=$sha}
+                    }
+                    if ($name -match '(?i)^(analyzers|tools|build|buildtransitive|buildmultitargeting|contentfiles)/.*\.(dll|exe|so|dylib|ps1|cmd|bat|sh|csx|fsx)$') {
+                        if ($key -cne $pins.excluded_analyzer) { throw 'UNREVIEWED_BUILD_EXECUTABLE' }
+                        $row.analyzer_excluded=$true
+                    }
+                    if ($name -ceq '.signature.p7s') { $signature++ }
+                    if (($pin.id+'/'+$pin.version) -ceq $pins.native.package -and $name -ceq $pins.native.entry) {
+                        if ($sha -cne $pins.native.sha256) { throw 'NATIVE_X64_HASH' }
+                        $row.native_x64_hash_match=$true
+                    }
+                } finally { $z.Dispose();$h.Dispose();if ($null -ne $data) { $data.Dispose() } }
+            }
+            if ($signature -ne 1 -or $spec.Count -ne 1) { throw 'SIGNATURE_OR_NUSPEC_ENTRY' }
+            if ($row.licence_type -eq 'file' -and -not $seen.Contains($row.licence_value)) { throw 'LICENCE_FILE_MISSING' }
+            $row.entry_count=$zip.Entries.Count;$row.archive_structure='REVIEW_REQUIRED'
+            # Every entry hash plus all bounded reviewed text remains private.
+            $private=[ordered]@{id=$pin.id;version=$pin.version;entries=$items}
+            $path=Join-Path $scratch ($pin.id+'.'+$pin.version+'.inventory.json')
+            SaveNew $path ($private | ConvertTo-Json -Depth 8 -Compress)
+            $row.inventory_sha256=Hash-File $path 'SHA256'
+        } finally { $zip.Dispose() }
+    }
+    function Check-ToolTree([string]$root,[string[]]$owners,[string[]]$writers) {
+        $q=[Collections.Generic.Queue[string]]::new();$q.Enqueue($root);$n=0
+        while ($q.Count) {
+            $p=$q.Dequeue();Check-Acl $p $owners $writers $false
+            foreach($it in @(Get-ChildItem -LiteralPath $p -Force)) {
+                Need-Time
+                $n++;if ($n -gt 25000) { throw 'TOOL_TREE_COUNT' }
+                if ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'TOOL_REPARSE' }
+                if ($it.PSIsContainer) { $q.Enqueue($it.FullName) } else { Check-Acl $it.FullName $owners $writers $false }
+            }
+        }
+        return $n
+    }
+    function Check-Tool([string]$p,[string]$label,[bool]$requireSigned,[string]$expectedVersion) {
+        Need-Time
+        $p=FixedLocal $p
+        if (-not [IO.File]::Exists($p)) { throw 'TOOL_MISSING' }
+        $machine='MANAGED_OR_UNCHECKED'
+        if ($requireSigned) { $machine=Read-PeX64 $p }
+        $info=[Diagnostics.FileVersionInfo]::GetVersionInfo($p)
+        $trustBeg=$sw.ElapsedMilliseconds
+        $sig=Get-AuthenticodeSignature -LiteralPath $p
+        $trustElapsed=$sw.ElapsedMilliseconds-$trustBeg
+        Need-Time
+        if ($trustElapsed -gt 90000) { throw 'TRUST_CALL_OBSERVED_DEADLINE' }
+        $row=[ordered]@{label=$label;sha256=(Hash-File $p 'SHA256');product_version=$info.ProductVersion;company=$info.CompanyName;signature_status=[string]$sig.Status;signer_sha256=$null;pe_machine=$machine;trust_elapsed_ms=$trustElapsed}
+        $r.tools+= $row
+        if ($info.CompanyName -notmatch '^Microsoft Corporation$' -or ($expectedVersion -and $info.ProductVersion -notmatch ('^'+[regex]::Escape($expectedVersion)+'(?:$|[.+ -])'))) { throw 'TOOL_IDENTITY' }
+        if ($sig.Status -eq 'Valid') {
+            if ($null -eq $sig.SignerCertificate -or $sig.SignerCertificate.Subject -notmatch '(?:^|,\s*)O=Microsoft Corporation(?:,|$)') { throw 'TOOL_SIGNER' }
+            $row.signer_sha256=Hash-Bytes $sig.SignerCertificate.RawData
+        } elseif ($requireSigned -or $sig.Status -ne 'NotSigned') { throw 'TOOL_SIGNATURE' }
+        # Unsigned protected managed components are recorded, not independently attested.
+    }
+    function Quote-Arg([string]$s) {
+        if ($s -match '["\r\n]' -or $s.EndsWith('\')) { throw 'UNSAFE_ARGUMENT' }
+        return '"'+$s+'"'
+    }
+    function Invoke-VerifiedDotnet([string[]]$argv,[string]$label,[int]$seconds) {
+        Need-Time
+        $psi=[Diagnostics.ProcessStartInfo]::new()
+        $psi.FileName=$dotnet;$psi.Arguments=(($argv | ForEach-Object { Quote-Arg $_ }) -join ' ')
+        $psi.WorkingDirectory=$scratch;$psi.UseShellExecute=$false;$psi.CreateNoWindow=$true
+        $psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true
+        $psi.StandardOutputEncoding=[Text.Encoding]::UTF8;$psi.StandardErrorEncoding=[Text.Encoding]::UTF8
+        $psi.EnvironmentVariables.Clear()
+        foreach($key in @('SystemRoot','windir','SystemDrive','ComSpec','OS','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','ProgramFiles','ProgramW6432')) {
+            $value=[Environment]::GetEnvironmentVariable($key)
+            if ($value) { $psi.EnvironmentVariables[$key]=$value }
+        }
+        $psi.EnvironmentVariables['PATH']=(Join-Path $windows 'System32')+';'+$dotnetRoot
+        foreach($key in @('DOTNET_CLI_HOME','USERPROFILE','HOME','APPDATA','LOCALAPPDATA','TEMP','TMP','NUGET_PACKAGES','NUGET_HTTP_CACHE_PATH','NUGET_PLUGINS_CACHE_PATH','NUGET_SCRATCH')) {
+            $psi.EnvironmentVariables[$key]=Join-Path $scratch ('env_'+$key)
+        }
+        foreach($key in @('DOTNET_CLI_TELEMETRY_OPTOUT','DOTNET_SKIP_FIRST_TIME_EXPERIENCE','DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE','MSBUILDDISABLENODEREUSE')) { $psi.EnvironmentVariables[$key]='1' }
+        $psi.EnvironmentVariables['DOTNET_GENERATE_ASPNET_CERTIFICATE']='false'
+        $psi.EnvironmentVariables['DOTNET_CLI_UI_LANGUAGE']='en-US'
+        $psi.EnvironmentVariables['NUGET_CERT_REVOCATION_MODE']='online'
+        $psi.EnvironmentVariables['DOTNET_ROOT']=$dotnetRoot
+        $psi.EnvironmentVariables['DOTNET_MULTILEVEL_LOOKUP']='0'
+        $proc=[Diagnostics.Process]::new();$proc.StartInfo=$psi
+        $row=[ordered]@{label=$label;exit_code=$null;log_sha256=$null;status='HELD'}
+        $r.commands+= $row
+        $beg=$sw.ElapsedMilliseconds;$max=Remaining-Ms $seconds;$started=$false
+        $row.exit_confirmed=$false;$row.termination_requested=$false
+        try {
+            if (-not $proc.Start()) { throw 'TOOL_START' }
+            $started=$true
+            $stdout=[Text.StringBuilder]::new();$stderr=[Text.StringBuilder]::new()
+            $ob=[char[]]::new(4096);$eb=[char[]]::new(4096)
+            $ot=$proc.StandardOutput.ReadAsync($ob,0,$ob.Length);$et=$proc.StandardError.ReadAsync($eb,0,$eb.Length)
+            $lastScratchPoll=0L
+            while ($null -ne $ot -or $null -ne $et -or -not $proc.HasExited) {
+                Need-Time
+                if (($sw.ElapsedMilliseconds-$beg) -ge $max) { throw 'TOOL_DEADLINE' }
+                if ($null -ne $ot -and $ot.IsCompleted) {
+                    $n=$ot.GetAwaiter().GetResult()
+                    if ($n -eq 0) { $ot=$null } else { [void]$stdout.Append($ob,0,$n);$ot=$proc.StandardOutput.ReadAsync($ob,0,$ob.Length) }
+                }
+                if ($null -ne $et -and $et.IsCompleted) {
+                    $n=$et.GetAwaiter().GetResult()
+                    if ($n -eq 0) { $et=$null } else { [void]$stderr.Append($eb,0,$n);$et=$proc.StandardError.ReadAsync($eb,0,$eb.Length) }
+                }
+                if (($stdout.Length+$stderr.Length) -gt 2MB) { throw 'TOOL_OUTPUT_CAP' }
+                if (($sw.ElapsedMilliseconds-$lastScratchPoll) -ge 1000) { [void](Scratch-Check);$lastScratchPoll=$sw.ElapsedMilliseconds }
+                [Threading.Thread]::Sleep(20)
+            }
+            $row.exit_code=$proc.ExitCode
+            $row.exit_confirmed=$true
+            $out=$stdout.ToString()+[Environment]::NewLine+$stderr.ToString()
+            $log=Join-Path $scratch ($label+'.log')
+            SaveNew $log $out;$row.log_sha256=Hash-File $log 'SHA256'
+            if ($row.exit_code -ne 0 -or $out -match '(?im)(\bNU[0-9]{4}\b|^\s*(warning|error)\s*[: ])') { throw 'TOOL_WARNING_OR_EXIT' }
+            $row.status='REVIEW_REQUIRED'
+            $row.warning_disposition='NO_WARNING_PATTERN_MATCH_REVIEW_PRIVATE_LOG'
+            [void](Scratch-Check)
+            return $out
+        } finally {
+            if ($started) {
+                try {
+                    if (-not $proc.HasExited) {
+                        $row.termination_requested=$true
+                        $proc.Kill()
+                        $wait=[int][Math]::Max(0,[Math]::Min(5000,1490000-$sw.ElapsedMilliseconds))
+                        if ($wait -gt 0) { [void]$proc.WaitForExit($wait) }
+                    }
+                    $row.exit_confirmed=$proc.HasExited
+                    if ($row.exit_confirmed) { $row.exit_code=$proc.ExitCode }
+                } catch { $row.exit_confirmed=$false }
+                if (-not $row.exit_confirmed) { $r.child_exit_unknown=$true;$row.status='UNKNOWN' }
+            }
+            $row.elapsed_ms=$sw.ElapsedMilliseconds-$beg
+            $proc.Dispose()
+            if ($r.child_exit_unknown) { throw 'CHILD_EXIT_UNKNOWN' }
+        }
+    }
+    function Get-OfficialPage([string]$url,[long]$limit,[string]$kind) {
+        Need-Time
+        if ($auditDeadline.IsCancellationRequested -or $r.requests -ge 18) { throw 'AUDIT_REQUEST_CAP' }
+        $u=[Uri]$url
+        if ($u.Scheme -cne 'https' -or $u.Host -notin @('data.nuget.org','api.nuget.org') -or -not $u.IsDefaultPort -or $u.UserInfo -or $u.Query -or $u.Fragment -or $u.OriginalString -cne $u.AbsoluteUri) { throw 'AUDIT_URL' }
+        if ($kind -eq 'service') {
+            if ($url -cne 'https://data.nuget.org/v3/index.json') { throw 'AUDIT_SERVICE_URL' }
+        } elseif ($kind -eq 'index') {
+            if ($u.AbsolutePath -cne '/v3/vulnerabilities/index.json') { throw 'AUDIT_INDEX_URL' }
+        } elseif ($kind -eq 'page') {
+            if ($u.AbsolutePath -notmatch '^/v3-vulnerabilities/[0-9.]+/(?:[0-9.]+/)?vulnerability\.(base|update)\.json$') { throw 'AUDIT_PAGE_URL' }
+        } else { throw 'AUDIT_KIND' }
+        $cts=[Threading.CancellationTokenSource]::CreateLinkedTokenSource($globalDeadline.Token,$auditDeadline.Token)
+        $requestClock=[Diagnostics.Stopwatch]::StartNew()
+        $requestLimit=Remaining-Ms 180
+        $cts.CancelAfter($requestLimit)
+        $response=$null;$stream=$null;$ms=[IO.MemoryStream]::new()
+        try {
+            $r.requests++
+            $req=$client.GetAsync($u,[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$cts.Token)
+            if (-not $req.Wait($requestLimit) -or $cts.IsCancellationRequested) { $cts.Cancel();throw 'AUDIT_HEADER_TIMEOUT' }
+            $response=$req.GetAwaiter().GetResult()
+            if ([int]$response.StatusCode -ne 200 -or $response.Content.Headers.ContentEncoding.Count -ne 0) { throw 'AUDIT_HTTP_OR_ENCODING' }
+            $len=$response.Content.Headers.ContentLength
+            if ($null -ne $len -and ($len -gt $limit -or $len -gt (64MB-$r.body_bytes))) { throw 'AUDIT_LENGTH' }
+            $get=$response.Content.ReadAsStreamAsync()
+            $left=[int][Math]::Max(0,$requestLimit-$requestClock.ElapsedMilliseconds)
+            if ($left -le 0 -or -not $get.Wait($left) -or $cts.IsCancellationRequested) { $cts.Cancel();throw 'AUDIT_STREAM_TIMEOUT' }
+            $stream=$get.GetAwaiter().GetResult();$buf=[byte[]]::new(65536)
+            while ($true) {
+                Need-Time
+                if ($cts.IsCancellationRequested) { throw 'AUDIT_DEADLINE' }
+                $wanted=[int][Math]::Min($buf.Length,[Math]::Min(($limit-$ms.Length),(64MB-$r.body_bytes)))
+                if ($wanted -le 0) { throw 'AUDIT_CAP_AT_BOUNDARY' }
+                $read=$stream.ReadAsync($buf,0,$wanted,$cts.Token)
+                $left=[int][Math]::Max(0,$requestLimit-$requestClock.ElapsedMilliseconds)
+                if ($left -le 0 -or -not $read.Wait([Math]::Min(20000,$left)) -or $cts.IsCancellationRequested) { $cts.Cancel();throw 'AUDIT_READ_TIMEOUT' }
+                $n=$read.GetAwaiter().GetResult()
+                if ($n -eq 0) { break }
+                $ms.Write($buf,0,$n);$r.body_bytes+=$n
+            }
+            if ($null -ne $len -and $ms.Length -ne $len) { throw 'AUDIT_TRUNCATED' }
+            if ($requestClock.ElapsedMilliseconds -ge $requestLimit -or $cts.IsCancellationRequested) { throw 'AUDIT_REQUEST_DEADLINE' }
+            $raw=$ms.ToArray();$text=[Text.UTF8Encoding]::new($false,$true).GetString($raw)
+            $page=[ordered]@{kind=$kind;url=$url;bytes=$raw.Length;sha256=(Hash-Bytes $raw);updated=$null;elapsed_ms=$requestClock.ElapsedMilliseconds}
+            $r.pages+= $page
+            SaveNew (Join-Path $scratch ('advisory_'+$r.requests+'.json')) $text
+            [void](Scratch-Check)
+            return [pscustomobject]@{record=$page;text=$text}
+        } finally {
+            $ms.Dispose();if ($null -ne $stream) { $stream.Dispose() };if ($null -ne $response) { $response.Dispose() };$cts.Dispose()
+        }
+    }
+    try {
+        $id=[Security.Principal.WindowsIdentity]::GetCurrent()
+        $principal=[Security.Principal.WindowsPrincipal]::new($id)
+        if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or -not [Environment]::Is64BitProcess -or $PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'ADMIN_WINPS51' }
+        $before=@(Get-ExecutionPolicy -List)
+        if ((Get-ExecutionPolicy) -ne 'RemoteSigned' -or @($before | Where-Object { $_.Scope -ne 'LocalMachine' -and $_.ExecutionPolicy -ne 'Undefined' }).Count -ne 0) { throw 'POLICY' }
+        if ($pins.operation_id -cne $op -or $pins.basis_main -cne $basis -or $pins.packages.Count -ne 13 -or ($pins.packages | Measure-Object -Property bytes -Sum).Sum -ne 31104361) { throw 'MANIFEST' }
+        $r.range_fixtures=Test-RangeFixtures
+        if ($r.range_fixtures -ne 30) { throw 'RANGE_FIXTURES' }
+        $r.json_guard_fixtures=Test-JsonGuardFixtures
+        if ($r.json_guard_fixtures -ne 30) { throw 'JSON_GUARD_FIXTURES' }
+        $globalDeadline=[Threading.CancellationTokenSource]::new((Remaining-Ms 1500))
+        $sid=$id.User;$system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+        $admins='S-1-5-32-544';$private=@($sid.Value,$system.Value);$parentAllowed=@($sid.Value,$system.Value,$admins)
+        $parent=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData))
+        Check-Acl $parent $parentAllowed $parentAllowed $false
+        $quarantine=FixedLocal (Join-Path $parent 'LaPioche_P019_Quarantine_D190_01')
+        Check-Acl $quarantine @($sid.Value) $private $true
+        $scratch=FixedLocal (Join-Path $parent 'LaPioche_P019_Review_D191_01')
+        if (Test-Path -LiteralPath $scratch) { throw 'ALREADY_RESERVED_NO_REPLAY' }
+        if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($scratch)).AvailableFreeSpace -lt 2GB) { throw 'FREE_SPACE' }
+        $acl=[Security.AccessControl.DirectorySecurity]::new()
+        $acl.SetOwner($sid);$acl.SetAccessRuleProtection($true,$false)
+        foreach($who in @($sid,$system)) {
+            $rule=[Security.AccessControl.FileSystemAccessRule]::new($who,[Security.AccessControl.FileSystemRights]::FullControl,[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit',[Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow)
+            $acl.AddAccessRule($rule)
+        }
+        [void][IO.Directory]::CreateDirectory($scratch,$acl)
+        Check-Acl $scratch @($sid.Value) $private $true
+        $owned=$true;$r.reserved=$true;$r.private_acl_verified=$true
+        SaveNew (Join-Path $scratch 'operation.json') ('{"operation_id":"LAP-P019-VERIFY-01","status":"RESERVED_NO_REPLAY"}')
+        $phase='V01';$r.lanes.V01='RUNNING'
+        $expected=@('operation.json','receipt.json')+@($pins.packages | ForEach-Object { $_.id+'.'+$_.version+'.nupkg' })
+        $files=@(Get-ChildItem -LiteralPath $quarantine -Force)
+        if ($files.Count -ne 15 -or @($files | Where-Object { $_.PSIsContainer -or $_.Name -cnotin $expected -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count -ne 0) { throw 'QUARANTINE_SET' }
+        foreach($it in $files) {
+            Check-Acl $it.FullName @($sid.Value,$system.Value,$admins) $private $false
+            $fileAcl=Get-Acl -LiteralPath $it.FullName
+            foreach($ace in $fileAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+                if ($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -notin $private) { throw 'QUARANTINE_FILE_PRIVATE_ACL' }
+            }
+            $held+= [IO.File]::Open($it.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+        }
+        $reservation=Small-Json (Join-Path $quarantine 'operation.json') 1MB
+        $prior=Small-Json (Join-Path $quarantine 'receipt.json') 1MB
+        if ($reservation.operation_id -cne 'LAP-P019-ACQUIRE-01' -or $reservation.status -cne 'RESERVED_NO_REPLAY' -or $prior.operation_id -cne 'LAP-P019-ACQUIRE-01' -or $prior.source_baseline -cne $pins.source_baseline -or $prior.status -cne 'REVIEW_REQUIRED' -or $prior.reason -cne 'ARCHIVES_ONLY' -or $prior.packages.Count -ne 13 -or $prior.verified_bytes -ne 31104361 -or $prior.requests -ne 14 -or -not $prior.private_acl_verified -or -not $prior.policy_unchanged -or -not $prior.receipt_written) { throw 'D190_RECEIPT' }
+        $r.predecessor_receipt_sha256=Hash-File (Join-Path $quarantine 'receipt.json') 'SHA256'
+        foreach($p in $pins.packages) {
+            Need-Time
+            $path=Join-Path $quarantine ($p.id+'.'+$p.version+'.nupkg')
+            $matches=@($prior.packages | Where-Object { $_.id -ceq $p.id -and $_.version -ceq $p.version })
+            if ($matches.Count -ne 1 -or $matches[0].actual_bytes -ne $p.bytes -or $matches[0].expected_bytes -ne $p.bytes -or -not $matches[0].raw_sha512_match -or $matches[0].status -cne 'MATCHED_QUARANTINED') { throw 'D190_ROW' }
+            $row=[ordered]@{id=$p.id;version=$p.version;bytes=$p.bytes;raw_hash_match=$false;post_hash_match=$false;entry_count=0;archive_structure='NOT_RUN';licence_type=$null;licence_value=$null;inventory_sha256=$null;analyzer_excluded=$false;native_x64_hash_match=$false;signature='NOT_RUN';content_hash_match=$false;advisory='NOT_RUN'}
+            $r.packages+= $row
+            if ((Get-Item -LiteralPath $path).Length -ne $p.bytes -or (Hash-File $path 'SHA512') -cne $p.raw_sha512) { throw 'ARCHIVE_HASH' }
+            $row.raw_hash_match=$true
+        }
+        $r.lanes.V01='REVIEW_REQUIRED'
+        Write-Host 'V01: 13 quarantined archives rehashed; no acquisition'
+        $phase='V02';$r.lanes.V02='RUNNING'
+        Add-Type -AssemblyName System.IO.Compression
+        for($i=0;$i -lt 13;$i++) {
+            $p=$pins.packages[$i];$row=$r.packages[$i]
+            $path=Join-Path $quarantine ($p.id+'.'+$p.version+'.nupkg')
+            $fs=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            try { Inspect-Archive $p $row $fs } finally { $fs.Dispose() }
+            [void](Scratch-Check)
+        }
+        if ($r.build_documents.Count -ne 9 -or @($r.build_documents.path | Select-Object -Unique).Count -ne 9 -or @($r.packages | Where-Object { $_.native_x64_hash_match }).Count -ne 1 -or @($r.packages | Where-Object { $_.analyzer_excluded }).Count -ne 1 -or $r.declared_bytes -ne $r.streamed_bytes) { throw 'ASSET_RECONCILIATION' }
+        $r.lanes.V02='REVIEW_REQUIRED'
+        Write-Host 'V02: static inventory retained; native and build pins reconciled'
+        $phase='V03';$r.lanes.V03='RUNNING'
+        $windows=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::Windows))
+        $pf=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles))
+        $dotnetRoot=FixedLocal (Join-Path $pf 'dotnet')
+        $dotnet=FixedLocal (Join-Path $dotnetRoot 'dotnet.exe')
+        $trustedInstaller='S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464'
+        $trusted=@($system.Value,$admins,$trustedInstaller)
+        foreach($p in @($pf,$dotnetRoot,(Join-Path $dotnetRoot 'host'),(Join-Path $dotnetRoot 'host\fxr'),(Join-Path $dotnetRoot 'sdk'),(Join-Path $dotnetRoot 'shared'),(Join-Path $dotnetRoot 'shared\Microsoft.NETCore.App'))) { Check-Acl $p $trusted $trusted $false }
+        $sdk=FixedLocal (Join-Path $dotnetRoot 'sdk\10.0.404')
+        $fxrRoot=FixedLocal (Join-Path $dotnetRoot 'host\fxr')
+        $rtRoot=FixedLocal (Join-Path $dotnetRoot 'shared\Microsoft.NETCore.App')
+        # Avoid selecting a different host/runtime: any newer or ambiguous candidate holds.
+        foreach($p in @($fxrRoot,$rtRoot)) {
+            foreach($it in @(Get-ChildItem -LiteralPath $p -Directory -Force)) {
+                if ($it.Name -notmatch '^\d+\.\d+\.\d+$' -or ($it.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'RUNTIME_RESOLUTION_AMBIGUITY' }
+                if (($p -ceq $fxrRoot -or $it.Name.StartsWith('10.')) -and [Version]$it.Name -gt [Version]'10.0.15') { throw 'RUNTIME_RESOLUTION_NEWER' }
+            }
+        }
+        $fxr=FixedLocal (Join-Path $fxrRoot '10.0.15')
+        $rt=FixedLocal (Join-Path $rtRoot '10.0.15')
+        $r.tool_tree_entries=0
+        foreach($p in @($sdk,$fxr,$rt)) { $r.tool_tree_entries += Check-ToolTree $p $trusted $trusted }
+        Check-Acl $dotnet $trusted $trusted $false
+        Check-Tool $dotnet 'dotnet_host' $true '10.0.15'
+        Check-Tool (Join-Path $fxr 'hostfxr.dll') 'hostfxr' $true '10.0.15'
+        Check-Tool (Join-Path $rt 'hostpolicy.dll') 'hostpolicy' $true '10.0.15'
+        Check-Tool (Join-Path $rt 'coreclr.dll') 'coreclr' $true '10.0.15'
+        Check-Tool (Join-Path $sdk 'dotnet.dll') 'sdk_dotnet' $false '10.0.404'
+        foreach($n in @('NuGet.Commands','NuGet.Packaging','NuGet.Versioning','NuGet.Protocol','NuGet.Configuration','NuGet.Common','NuGet.Frameworks','NuGet.Credentials','NuGet.ProjectModel')) {
+            Check-Tool (Join-Path $sdk ($n+'.dll')) $n $false ''
+        }
+        $r.sdk_provenance='PROTECTED_INSTALLATION_AND_SIGNED_HOST_REVIEW_REQUIRED'
+        SaveNew (Join-Path $scratch 'global.json') '{"sdk":{"version":"10.0.404","rollForward":"disable","allowPrerelease":false}}'
+        $certs=($pins.historical_repository_signer_sha256 | ForEach-Object { '<certificate fingerprint="'+$_+'" hashAlgorithm="SHA256" allowUntrustedRoot="false" />' }) -join ''
+        $cfg=Join-Path $scratch 'NuGet.Config'
+        SaveNew $cfg ('<?xml version="1.0" encoding="utf-8"?><configuration><config><add key="signatureValidationMode" value="require" /></config><packageSources><clear /></packageSources><auditSources><clear /></auditSources><fallbackPackageFolders><clear /></fallbackPackageFolders><trustedSigners><clear /><repository name="nuget.org" serviceIndex="https://api.nuget.org/v3/index.json">'+$certs+'</repository></trustedSigners></configuration>')
+        foreach($key in @('DOTNET_CLI_HOME','USERPROFILE','HOME','APPDATA','LOCALAPPDATA','TEMP','TMP','NUGET_PACKAGES','NUGET_HTTP_CACHE_PATH','NUGET_PLUGINS_CACHE_PATH','NUGET_SCRATCH')) {
+            [void][IO.Directory]::CreateDirectory((Join-Path $scratch ('env_'+$key)))
+        }
+        $actual=Invoke-VerifiedDotnet @('--version') 'sdk_version' 30
+        if ($actual.Trim() -cne '10.0.404') { throw 'SDK_VERSION' }
+        $r.lanes.V03='REVIEW_REQUIRED'
+        Write-Host 'V03: protected installed tool identity and SDK version recorded'
+        $phase='V04';$r.lanes.V04='RUNNING'
+        for($i=0;$i -lt 13;$i++) {
+            $p=$pins.packages[$i];$row=$r.packages[$i]
+            $path=Join-Path $quarantine ($p.id+'.'+$p.version+'.nupkg')
+            if ((Hash-File $path 'SHA512') -cne $p.raw_sha512) { throw 'PRE_VERIFY_HASH' }
+            $out=Invoke-VerifiedDotnet @('nuget','verify',$path,'--all','--verbosity','detailed','--configfile',$cfg) ('verify_'+($i+1)) 90
+            $hashes=@([regex]::Matches($out,'(?im)content hash\s*:\s*([A-Za-z0-9+/]{86}==)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+            if ($hashes.Count -ne 1 -or $hashes[0] -cne $p.content_sha512) { throw 'SIGNED_CONTENT_HASH' }
+            $row.signature='REVIEW_REQUIRED';$row.content_hash_match=$true
+            $row.signature_evidence='VERIFIER_EXIT_CONTENT_HASH_AND_PRIVATE_LOG_REVIEW_REQUIRED'
+            if ((Hash-File $path 'SHA512') -cne $p.raw_sha512) { throw 'POST_VERIFY_HASH' }
+            $row.post_hash_match=$true
+            Write-Host ('V04: signature result '+($i+1)+'/13')
+        }
+        $r.lanes.V04='REVIEW_REQUIRED'
+        $phase='V05';$r.lanes.V05='RUNNING'
+        Add-Type -AssemblyName System.Net.Http
+        $handler=[Net.Http.HttpClientHandler]::new()
+        $handler.AllowAutoRedirect=$false;$handler.UseProxy=$false;$handler.UseCookies=$false;$handler.UseDefaultCredentials=$false
+        $handler.CheckCertificateRevocationList=$true
+        $client=[Net.Http.HttpClient]::new($handler);$client.Timeout=[TimeSpan]::FromSeconds(180)
+        $auditDeadline=[Threading.CancellationTokenSource]::new((Remaining-Ms 600))
+        $service=Get-OfficialPage 'https://data.nuget.org/v3/index.json' 1MB 'service'
+        Assert-StrictJson $service.text $true
+        $index=ConvertFrom-Json -InputObject $service.text
+        if ($index.version -isnot [string] -or $index.version -notmatch '^3\.[0-9]+\.[0-9]+$' -or $index.resources -isnot [Array]) { throw 'SERVICE_INDEX_SCHEMA' }
+        $resources=@($index.resources | Where-Object { @($_.'@type') -contains 'VulnerabilityInfo/6.7.0' })
+        if ($resources.Count -ne 1) { throw 'VULNERABILITY_RESOURCE' }
+        $idx=Get-OfficialPage $resources[0].'@id' 1MB 'index'
+        if (-not $idx.text.TrimStart().StartsWith('[')) { throw 'VULNERABILITY_INDEX_SHAPE' }
+        Assert-StrictJson $idx.text $true
+        $advertised=@(ConvertFrom-Json -InputObject $idx.text)
+        if ($advertised.Count -lt 1 -or $advertised.Count -gt 16) { throw 'VULNERABILITY_PAGE_COUNT' }
+        $names=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        $urls=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        $latest=[DateTimeOffset]::MinValue;$now=[DateTimeOffset]::UtcNow
+        foreach($ad in $advertised) {
+            if ($ad.'@name' -notmatch '^[A-Za-z0-9_-]{1,32}$' -or -not $names.Add($ad.'@name') -or -not $urls.Add($ad.'@id')) { throw 'VULNERABILITY_INDEX_ID' }
+            if ($ad.'@updated' -isnot [string] -or $ad.'@updated' -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|[+-]\d{2}:\d{2})$' -or $ad.'@id' -isnot [string] -or $ad.'@name' -isnot [string]) { throw 'ADVISORY_INDEX_FIELDS' }
+            $stamp=[DateTimeOffset]::Parse($ad.'@updated',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::None)
+            if ($stamp -gt $now) { throw 'ADVISORY_FUTURE' };if ($stamp -gt $latest) { $latest=$stamp }
+        }
+        if (($now-$latest).TotalDays -gt 7) { throw 'ADVISORY_STALE' }
+        foreach($ad in $advertised) {
+            $page=Get-OfficialPage $ad.'@id' 32MB 'page'
+            $page.record.updated=[string]$ad.'@updated'
+            $body=$page.text.Trim()
+            Assert-StrictJson $body $true
+            if ($body -match '^\[\s*\]$') { continue }
+            if (-not $body.StartsWith('{') -or -not $body.EndsWith('}')) { throw 'ADVISORY_PAGE_SHAPE' }
+            $doc=ConvertFrom-Json -InputObject $body
+            foreach($prop in $doc.PSObject.Properties) {
+                Need-Time
+                if ($auditDeadline.IsCancellationRequested) { throw 'AUDIT_DEADLINE' }
+                if ($prop.Name -cne $prop.Name.ToLowerInvariant() -or $prop.Name -notmatch '^[a-z0-9._-]+$' -or $prop.Value -isnot [Array] -or $prop.Value.Count -lt 1) { throw 'ADVISORY_PACKAGE_SHAPE' }
+                foreach($adv in $prop.Value) {
+                    if ($null -eq $adv -or ($adv.severity -isnot [int] -and $adv.severity -isnot [long]) -or $adv.severity -notin @(0,1,2,3) -or $adv.url -isnot [string] -or $adv.versions -isnot [string] -or -not $adv.versions.Trim()) { throw 'ADVISORY_ROW_SHAPE' }
+                    $uri=$null
+                    if (-not [Uri]::TryCreate($adv.url,[UriKind]::Absolute,[ref]$uri) -or $uri.Scheme -cne 'https' -or $uri.UserInfo) { throw 'ADVISORY_REFERENCE' }
+                }
+                for($i=0;$i -lt 13;$i++) {
+                    $p=$pins.packages[$i]
+                    if ($prop.Name -cne $p.id) { continue }
+                    foreach($adv in $prop.Value) {
+                        if (Test-NuGetStableRange $p.version $adv.versions) {
+                            $r.advisories+= [ordered]@{id=$p.id;version=$p.version;severity=[int]$adv.severity;url=$adv.url;range=$adv.versions;page_sha256=$page.record.sha256}
+                        }
+                    }
+                }
+            }
+        }
+        if ($r.pages.Count -ne ($advertised.Count+2) -or $r.requests -ne $r.pages.Count -or $auditDeadline.IsCancellationRequested) { throw 'ADVISORY_COVERAGE' }
+        foreach($row in $r.packages) {
+            if (@($r.advisories | Where-Object { $_.id -ceq $row.id -and $_.version -ceq $row.version }).Count) { $row.advisory='MATCH_REVIEW_REQUIRED' } else { $row.advisory='NO_MATCH_IN_RETRIEVED_FEED' }
+        }
+        $r.lanes.V05='REVIEW_REQUIRED'
+        $phase='V06';$r.lanes.V06='RUNNING'
+        Check-Acl $quarantine @($sid.Value) $private $true
+        Check-Acl $scratch @($sid.Value) $private $true
+        foreach($p in $pins.packages) {
+            if ((Hash-File (Join-Path $quarantine ($p.id+'.'+$p.version+'.nupkg')) 'SHA512') -cne $p.raw_sha512) { throw 'FINAL_ARCHIVE_HASH' }
+        }
+        $r.scratch_bytes=Scratch-Check
+        if ($r.child_exit_unknown) { throw 'CHILD_EXIT_UNKNOWN' }
+        Need-Time
+        if (@($r.packages | Where-Object { -not $_.raw_hash_match -or -not $_.post_hash_match -or -not $_.content_hash_match -or $_.signature -ne 'REVIEW_REQUIRED' -or $_.advisory -eq 'NOT_RUN' }).Count -ne 0) { throw 'FINAL_PACKAGE_COUNT' }
+        $r.lanes.V06='REVIEW_REQUIRED'
+        if ($r.advisories.Count -gt 0) { $r.reason='ADVISORY_MATCH_REVIEW_REQUIRED' } else { $r.reason='COMPLETE_EVIDENCE_REVIEW_REQUIRED' }
+        $r.status='REVIEW_REQUIRED';$r.failed_lane=$null
+    } catch {
+        $r.status='HELD';$r.failed_lane=$phase
+        if ($phase -in @('V01','V02','V03','V04','V05','V06')) { $r.lanes[$phase]='HELD' }
+        $msg=$_.Exception.Message
+        if ($msg -match '^[A-Z][A-Z0-9_]{2,100}$') { $r.reason=$msg } else { $r.reason='UNEXPECTED_'+$_.Exception.GetType().Name }
+        $r.error_line=$_.InvocationInfo.ScriptLineNumber
+    } finally {
+        foreach($stream in $held) { try { $stream.Dispose() } catch {} }
+        if ($null -ne $auditDeadline) { $auditDeadline.Dispose() }
+        if ($null -ne $globalDeadline) { $globalDeadline.Dispose() }
+        if ($null -ne $client) { $client.Dispose() } elseif ($null -ne $handler) { $handler.Dispose() }
+        if ($null -ne $before) {
+            try { $r.policy_unchanged=((Get-ExecutionPolicy) -eq 'RemoteSigned' -and -not (Compare-Object $before @(Get-ExecutionPolicy -List) -Property Scope,ExecutionPolicy)) } catch { $r.policy_unchanged=$false }
+        }
+        if (-not $r.policy_unchanged) { $r.status='HELD';$r.reason='POLICY_REVIEW' }
+        if ($r.child_exit_unknown) { $r.status='HELD';$r.reason='CHILD_EXIT_UNKNOWN' }
+        $r.work_finished_utc=[DateTime]::UtcNow.ToString('o')
+        $r.before_receipt_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        if ($r.before_receipt_seconds -ge 1500) { $r.status='HELD';$r.reason='SESSION_CAP_EXCEEDED' }
+        if ($owned) {
+            try {
+                # Separate finalisation allowance: retain failure evidence after work cutoff.
+                $observed=Scratch-Check -Final
+                $r.scratch_bytes=$observed
+                $r.receipt_written=$true
+                $r.receipt_state='PRE_FINALISATION_SNAPSHOT_REQUIRES_TERMINAL_RECEIPT'
+                $b=[Text.UTF8Encoding]::new($false).GetBytes(($r | ConvertTo-Json -Depth 12 -Compress))
+                if ($b.Length -gt 32MB -or ($observed+$b.Length) -gt 512MB -or $sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_RECEIPT_CAP' }
+                $rf=[IO.File]::Open((Join-Path $scratch 'receipt.json'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                try { $rf.Write($b,0,$b.Length);$rf.Flush($true) } finally { $rf.Dispose() }
+                $r.scratch_bytes=Scratch-Check -Final
+                $r.receipt_state='SNAPSHOT_WRITTEN_TERMINAL_FINAL'
+                $r.receipt_sha256=Hash-Bytes $b
+            } catch { $r.receipt_written=$false;$r.status='HELD';$r.reason='RECEIPT_FINALISATION_HOLD' }
+        }
+        $r.finished_utc=[DateTime]::UtcNow.ToString('o')
+        $r.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        if ($r.elapsed_seconds -gt 1500) { $r.status='HELD';$r.reason='SESSION_CAP_EXCEEDED' }
+        Write-Output ('LAP_P019_VERIFICATION '+($r | ConvertTo-Json -Depth 12 -Compress))
+    }
+}
+    try {
+        # This is a literal interactive command, not evaluation of file contents.
+        # Normalise only CRLF to LF; never execute mismatched pasted source.
+        $expected='c35815c507490ad3c6eb9bf067dc6ff372babca1'
+        $expectedBytes=63144
+        $candidates=@($payload.Ast.Extent.Text,('{'+$payload.ToString()+'}'))
+        $canonical=$null
+        foreach($candidate in $candidates) {
+            $candidate=$candidate.Replace(([string][char]13+[char]10),[string][char]10)
+            $b=[Text.UTF8Encoding]::new($false,$true).GetBytes($candidate)
+            if ($b.Length -ne $expectedBytes) { continue }
+            $header=[Text.Encoding]::ASCII.GetBytes(('blob '+$b.Length)+[char]0)
+            $git=[byte[]]::new($header.Length+$b.Length)
+            [Array]::Copy($header,0,$git,0,$header.Length)
+            [Array]::Copy($b,0,$git,$header.Length,$b.Length)
+            $hash=[Security.Cryptography.SHA1]::Create()
+            try { $actual=[BitConverter]::ToString($hash.ComputeHash($git)).Replace('-','').ToLowerInvariant() } finally { $hash.Dispose() }
+            if ($actual -ceq $expected) { $verifiedBodyBlob=$actual;$canonical=$candidate;break }
+        }
+        if ($null -eq $canonical) { throw 'PASTED_SOURCE_IDENTITY_HOLD' }
+        $tokens=$null;$errors=$null
+        $null=[System.Management.Automation.Language.Parser]::ParseInput(('& '+$canonical),[ref]$tokens,[ref]$errors)
+        if (@($errors).Count -ne 0) { throw 'PASTED_SOURCE_PARSE_HOLD' }
+        if ($operationClock.Elapsed.TotalSeconds -ge 1440) { throw 'WORK_DEADLINE' }
+        $bodyEntered=$true
+        & $payload
+    } catch {
+        $msg=$_.Exception.Message
+        if ($msg -notmatch '^[A-Z][A-Z0-9_]{2,100}$') { $msg='UNEXPECTED_'+$_.Exception.GetType().Name }
+        $result=[ordered]@{operation_id='LAP-P019-VERIFY-01';source_body_git_blob=$verifiedBodyBlob;status='HELD';reason=$msg;failed_lane='WRAPPER';body_entered=$bodyEntered;elapsed_seconds=[Math]::Round($operationClock.Elapsed.TotalSeconds,3);receipt_written=$false;recovery='DO_NOT_REPEAT_RECONCILE_ACTUAL_OUTCOME'}
+        Write-Output ('LAP_P019_VERIFICATION '+($result | ConvertTo-Json -Compress))
+    }
+}
