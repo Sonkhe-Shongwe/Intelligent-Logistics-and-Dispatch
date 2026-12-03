@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "AS-P016-B01-OWNER-BROWSER-02",
+  "status": "PREPARED_AWAITING_OWNER_LOCAL_EXECUTION",
+  "expected_parent_sha": "a895da213c9e9af59b517f18d590e6053f218577",
+  "authority": "I have reviewed and approved the 16 synthetic sample images for visual quality and distinctness, confirm the consolidated archive is saved, and authorise continuation of the remaining bounded browser verification under existing R0 and security requirements.",
+  "prior_browser_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_FINAL_REVIEW_2026-12-03.json",
+  "visual_review": "OWNER_APPROVED_16_SYNTHETIC_ASSETS_VISUAL_QUALITY_AND_DISTINCTNESS",
+  "archive_retention": "OWNER_CONFIRMED_SAVED; owner-device bytes not independently checked",
+  "archive_sha256": "0ffe9c824ec50f21f876309be9bb2c53958c5ffdae8a198ea2aad77547ee094e",
+  "private_manifest_sha256": "4e18f99d5d4391d6811a7d9a9205fcf02d7e4c7cb2ce6f98d1499051c09c8a55",
+  "handoff": {
+    "filename": "LaPioche_P016_Browser_Check.py",
+    "bytes": 816151,
+    "sha256": "7a32185bc8d9e24b7ec08632c4bedd17ca8e48baf1c941ecaff410f745c0d2f5",
+    "requirements": "Existing Python 3 standard library and existing ordinary browser only; no install if missing. One foreground bounded loopback relay from Administrator PowerShell; never launch/elevate browser.",
+    "command": "python \"$HOME\\Downloads\\LaPioche_P016_Browser_Check.py\"",
+    "scope": "Exact 32 embedded approved-review WebP bytes, eight intentional fault cases, fixed allowlisted GET routes and receipt POST, loopback-only random port, 300-second bound, 160 GET cap, no external resources, local receipt only, no original images in handoff.",
+    "offline_checks": "Fresh archive/manifest hashes, 32 decoded exact variants and byte/hash matches, 8 fault responses, synthetic valid receipt acceptance and missing request/wrong dimensions/lazy false rejection, traversal denied, JS syntax check PASS. No actual browser run in this turn.",
+    "actual_owner_browser": "NOT_RUN"
+  },
+  "expected_evidence": "Return actual generated LaPioche_P016_Browser_Receipt_*.json plus ordinary non-elevated browser confirmation. Independently check exact script/archive pins, 32 HTTP path responses/decoded dimensions, initial lazy deferral, no premature full load, eight visible labelled missing/corrupt fallbacks, page resource confinement, no script errors and scope. Provider terms previously reviewed; no blanket third-party rights guarantee, final rights/manifest/publication review remaining.",
+  "recovery": "One run only. Stop on unavailable existing Python, policy restriction, timeout or failure; no install, retry or security bypass. Reconcile exact receipt before further execution. P0.16 remains partial, P0 75%, no generation or publication."
+}

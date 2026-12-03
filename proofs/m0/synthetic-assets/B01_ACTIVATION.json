@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "GENERATION_COMPLETE_FINAL_BROWSER_HELD_HUMAN_REVIEW_PENDING",
+  "status": "GENERATION_COMPLETE_OWNER_VISUAL_APPROVED_BROWSER_PENDING",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 7,
   "max_outputs": 5,
@@ -150,7 +150,7 @@
   "expected_parent_sha": "8804722733199534160dad070ef34c22ffdb88e1",
   "batch_write_ahead_locator": "Commit creating this record; resolve its actual SHA from Git history, not self-reference.",
   "authority": "D-180 conditional B01 approval; owner reports downloading private workspace on 2026-12-03.",
-  "private_retention": "Owner reported initial ZIP saved; O01 supplement owner retention not confirmed; remain in same conversation and preserve private attachments; consolidated archive at meaningful milestone. Git per-slot fallback.",
+  "private_retention": "Owner confirms consolidated 16-candidate archive saved; exact local bytes not independently measured.",
   "journal_method": "D-180 approved per-operation Git write-ahead fallback. No owner JSON editing; local working journal not independently established. Git records each slot before submission and actual reconciliation before next.",
   "allowance_status": "Owner reports O01 used included allowance at no additional cost; actual remaining quota unknown; O02 permitted only within included allowance.",
   "generation_submissions_observed": 6,
@@ -159,5 +159,6 @@
   "generation_outputs_owner_reported": 1,
   "total_known_submissions_including_owner_reported": 7,
   "total_known_outputs_including_owner_reported": 5,
-  "recovery": "B01 remains closed to generation. Owner review the single full-size private HTML gallery and confirm distinctness, role/class, absence of objectionable marks, rights/provenance and retention of the consolidated private archive. Browser proof HELD by sandbox environment administrator policy; do not bypass. Prepare a bounded ordinary-browser local proof using existing owner browser only if required; verify actual loading and fallback, then final evidence review and approved sample publication under D-179. No P0.16 credit before all gates."
+  "recovery": "One run only. Stop on unavailable existing Python, policy restriction, timeout or failure; no install, retry or security bypass. Reconcile exact receipt before further execution. P0.16 remains partial, P0 75%, no generation or publication.",
+  "owner_visual_approval": "I have reviewed and approved the 16 synthetic sample images for visual quality and distinctness, confirm the consolidated archive is saved, and authorise continuation of the remaining bounded browser verification under existing R0 and security requirements."
 }
