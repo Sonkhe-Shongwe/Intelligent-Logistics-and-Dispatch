@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P016-D179-GENERATION-HOLD",
-    "parent_sha": "f2f405b0bd8fd8666896598961416a4102442ee5",
+    "id": "LAP-DOC-AUDIT-20261203-D179",
+    "parent_sha": "81f2b25a17ee621e64bca9032ad82d9e1112f26f",
     "date": "2026-12-03",
-    "scope": "Reconcile actual generation error and preserve bounded sample; no usable outputs",
+    "scope": "Documentation audit after D-178 acceptance and reconciled D-179 generation hold",
     "state": "RECONCILED"
   },
   "phase": {
@@ -154,20 +154,15 @@
     "read": [
       "docs/engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md",
       "proofs/m0/synthetic-assets/d179-generation.json",
-      "docs/engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md",
       "proofs/m0/synthetic-assets/sample-plan.json",
       "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
+      "docs/engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md",
       "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
-      "docs/engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/DECISIONS.md"
+      "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md"
     ],
     "after": [
-      "Prior P0.14 continuation and all owner-local receipts preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/1c3c2c609900c4f48beb26b348baf087a3705e51/CONTINUATION_STATE.json. D-177 consumed, no replay.",
-      "D-178 explicit owner bounded acceptance; exactly5 points P0.14, P0 15/20=75%, P0-C5/5; actual provider latency/broader integration deferred, no new execution.",
-      "P0.16 proposal: 16 distinct draft IDs, 12 adult portraits and four vehicle classes, zero generated images, structural plan validated; actual generation/allowance/rights approval outstanding.",
-      "D-179 exact approval recorded; write-ahead sample generation prepared, no output yet. All prior P0.14 evidence preserved.",
-      "D-179 first invocation explicitly not started; requested explicit prompt retry returned generation error, no usable output. No further retry until new request; quota consumption unknown; no new points."
+      "Complete prior continuation state, authority and all receipt identities preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/81f2b25a17ee621e64bca9032ad82d9e1112f26f/CONTINUATION_STATE.json. D-178 accepted P0.14; D-179 generation tool error reconciled, zero usable output; no automatic retry.",
+      "3 December audit: updated active documentation and compacted stale startup history; no generation, new traffic or acceptance credit. Next action unchanged."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",

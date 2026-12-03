@@ -1,8 +1,8 @@
 # LaPioché Logistique | Start or resume
 
-**Current direction:** [D-155/D-169/D-170 geospatial, managed solver and strict no-billing directive](docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). [Live state](CONTINUATION_STATE.json) owns execution and [scorecard](docs/PROJECT_STATUS_CURRENT.md) owns earned acceptance. [Latest migration handoff](docs/continuation/MIGRATION_HANDOFF_2026-12-02.md) is a dated snapshot; [latest audit](docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) records preservation.
+**Current direction:** [Connected local-first, strict R0 and approved feasibility scope](docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md). [Live state](CONTINUATION_STATE.json) owns execution; [scorecard](docs/PROJECT_STATUS_CURRENT.md) owns acceptance. [Latest dated handoff](docs/continuation/MIGRATION_HANDOFF_2026-12-03.md) | [Latest audit](docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md).
 
-**Key decisions:** D-156 proportionate assurance without waiving security/rights; D-159/D-161 bounded workspace and split verification; D-160 Administrator PowerShell with ordinary browser; D-163 map accepted at bounded physical scope, S2 consumed; D-164 conditional HeiGIT direction, D-166/B and D-168/C1 consumed; D-169 revised routing feasibility accepted, actual custom truck restrictions deferred; D-170 revised managed solver feasibility accepted, native OR-Tools security hold retained; D-171 offline physical joint source preparation only. See [decision register](docs/DECISIONS.md), [joint controller review](docs/engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md), and live state. No replay, acquisition, new provider traffic, owner-local execution or M1 inferred from this entry.
+**Current boundaries:** D-169 routing, D-170 managed solver and D-178 physical feasibility accepted at bounded scope. D-179 approved the 12-portrait/four-vehicle sample; generation held with zero usable output. New explicit user request required to retry. Full integrated workload, live provider latency, custom road restrictions, native OR-Tools, release rights, deployment and M1 remain outside accepted scope. [Decisions](docs/DECISIONS.md).
 
 Use this repository as the authoritative continuity source. Canonical continuity branch: `main`. Isolated engineering/QA branches may be used within approved scope; verify their actual heads separately. Do not resume from remembered chat summaries alone.
 
@@ -42,26 +42,7 @@ Proceed immediately.
 
 No live task or acceptance totals are maintained here. The live state owns the task and authority routing; the scorecard owns earned acceptance.
 
-D-172: P0.14 final preparation and one bounded physical proof approved; one-use activation consumed HELD at incomplete archive, now disarmed; physical NOT_RUN. Follow live state; distinct recovery requires approval; no replay.
 
-D-173: scoped curl security review and tested cache integration complete at source level; owner-reported successful acquisition/cache/build/baseline but interrupted before joint browser workload; D-173 consumed/disarmed, physical NOT_RUN. See live state; preserve journals and verified private cache. Distinct recovery requires approval.
+## Historical execution record
 
-D-174: consumed/disarmed after verified cache hit, successful browser readiness and partial joint browser progress HELD; exact cause unknown. No archive GET. Preserve all journals and cache; distinct diagnostic/recovery authority required. See live state; no replay.
-
-D-175: exact browser diagnostic and cache-only activation requested; source tested, physical result outstanding. D-174 owner confirms tab switch; exact historical cause unproven. No archive GET, one advisory, unchanged physical gates, prior journals preserved. See live state.
-
-D-175: original pre-consent offline gate HELD (Windows UTF-8 test readback); corrected exact activation supersedes it, same unused operation ID. All 13 owner offline gates mandatory before START. See live state; no replay after START.
-
-D-175 corrected activation consumed/disarmed: full browser/solver and cache/adapter evidence, exact window coverage held and actual three-way overlap false, no post. Preserve journals/cache; distinct timing correction/recovery approval required. See live state; no replay.
-
-D-176: approved timing/orchestration correction, exact source offline tested; exact owner-local activation requested. Existing verified cache, one advisory at most, no archive GET; original physical gates, actual computation overlap and read-only sampler qualification. D-172–D-175 consumed. See live state.
-
-D-176 original activation held before consent at PDH_CLOCK; owner diagnostic confirmed +7200000ms and absent journal. Corrected exact activation under same unused ID; all 17 offline modules and real qualification mandatory before START. See live state; no replay after START.
-
-D-176 corrected activation consumed/disarmed: actual exact window and compute overlap passed, full browser/solver/post evidence, memory HEADROOM_HELD (0.695GiB vs 1GiB). Preserve journals/cache; normal resource-pressure review, no machine tuning or new physical authority. See live state.
-
-D-177: unchanged D-176 workload, new exact conditional cache-only activation. All previous five consumed, normal environment confirmation and explicit START consent required before reservation. One current advisory, zero archive GET/cache mutations, original acceptance; no tuning, no replay. See live state.
-
-D-177 consumed/disarmed; local physical workload and paging PASS, original 1GiB threshold exceeded (2.031GiB min). Separate provider-delay scope decision pending, full P0.14 PARTIAL. No replay, no new traffic. See live state.
-
-D-178: bounded P0.14 accepted after D-177 actual physical/paging PASS and prior P0.10 live correctness; provider latency and broader integration deferred. All joint operations consumed, no replay. P0.16 exact sample preparation next, generation method/count/allowance and rights approval required; see live state.
+D-172–D-177 joint proofs all consumed; preserve journals/cache, do not replay. D-178 accepted P0.14 after D-177. Exact previous startup notes, failed attempts and original limits remain in the [immutable prior entry](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/81f2b25a17ee621e64bca9032ad82d9e1112f26f/START_HERE.md), [decision register](docs/DECISIONS.md) and [D-177 receipt review](docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md). D-179 [generation hold](docs/engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md) is reconciled, not pending execution. Await new explicit retry request; no automatic generation or paid fallback.

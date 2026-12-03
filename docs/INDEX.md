@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [2 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-02.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 consumed; no replay.
+**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [3 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) | [Latest handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 and D-172–D-177 consumed; no replay. D-179 generation held; new explicit retry request required.
 
 | Document | Ownership |
 | --- | --- |
@@ -236,4 +236,13 @@ Further research results, specifications, architecture decisions, design and val
 
 - [D-171 joint controller source review](engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md): dormant app/browser/solver/adapter and Windows sampler source; 13/13 offline checks, physical execution separately gated.
 
-- [2 December full documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) and [migration handoff](continuation/MIGRATION_HANDOFF_2026-12-02.md): current governance, evidence distinctions and next approval boundary.
+- [2 December full documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md) and [migration handoff](continuation/MIGRATION_HANDOFF_2026-12-02.md): historical governance, evidence distinctions and then-current approval boundary.
+
+## 3 December | Current feasibility and asset proof
+
+- [D-176 physical result](engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md): timing/concurrency passed, headroom held; consumed.
+- [Resource diagnostic](engineering/m0/P0_14_RESOURCE_PRESSURE_DIAGNOSTIC_2026-12-03.md): representative environment investigation.
+- [D-177 receipt and paging review](engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md): successful bounded physical proof, consumed.
+- [D-178 acceptance and P0.16 plan](engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md): approved scope, sample preparation.
+- [D-179 generation hold](engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md), [marker](../proofs/m0/synthetic-assets/d179-generation.json) and [sample plan](../proofs/m0/synthetic-assets/sample-plan.json): zero usable output, no retry without new request.
+- [3 December documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) and [handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md): active-document reconciliation and migration snapshot.

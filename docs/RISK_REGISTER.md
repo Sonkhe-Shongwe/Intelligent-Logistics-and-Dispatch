@@ -221,15 +221,15 @@ D-142 native diagnostic and actual integrated short pilot/1x/10x/60x sustained p
 
 Task05 online rendering and receipt transport observed, final browser evidence absent at timeout. Owner reports excessive manual testing. D-161 [split method](continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) and [offline regression](continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json) mitigate burden and deadline-evidence risks at source/fixture scope only. Physical timing and live recovery remain open; no provider outage inferred, no risk closure or hosting clearance.
 
-## Current risk disposition (2 December 2026)
+## Current risk disposition (3 December 2026)
 
 | Risk group | Evidence and mitigation | Residual / next dependency |
 | --- | --- | --- |
 | R-01/R-02/R-140 | [D-169](engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md) accepted default routing estimates and separately fictional restriction cases; [D-170](engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md) accepted bounded managed solver | Actual custom road restrictions held, no real dispatch legality, independent hard validator and broader workloads retained |
 | R-06/R-139/R-142 | Owner-reported free Basic entitlement, default routing parity, stated quotas; conditional provider direction only | Current terms, actual enforcement, retention/share-alike and no-billing recheck; P0.17/18 open |
-| R-32/R-129 | D-163 physical map PASS at bounded scope, D-145 hosted solver evidence; [D-171 joint candidate](engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md) dormant | Physical 1GiB headroom, paging, concurrency, actual Windows build/counters and local assets unresolved; no purchase or upgrade inferred |
-| R-127/R-135 | Native OR-Tools security hold retained, managed dependency-free alternative; exact archive/advisory and one-shot local gate still pending | No native acquisition, unverified package, automatic execution or production security clearance |
-| R-113/R-114/R-132 | Historical workflows reconciled; S2/B/C1 consumed, 32 offline P0.14 checks at source/fixture scope | Keep assurance proportionate; no replay; preserve failure receipt and exact approval before physical run |
-| R-130/R-131/R-136/R-137/R-138 | Local-first core and no-billing direction, P0.15 visual proof | P0.16 sample, P0.17 rights, P0.18 hosting/defer, P0.19 actual core recovery and P0.20 final packet outstanding |
+| R-32/R-129 | [D-177](engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md) actual local joint workload, 2.031GiB minimum, no sustained paging-related stall evidenced; [D-178](engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md) accepted bounded scope | Normal environment variability, broader database/simulation/integrated workload and hosted delay remain open; no universal hardware guarantee or RAM purchase inferred |
+| R-127/R-135 | Native OR-Tools security hold retained, managed dependency-free alternative; exact D-177 cache/advisory/one-shot gate passed at bounded scope, consumed | No native acquisition, unverified package, automatic execution or production security clearance |
+| R-113/R-114/R-132 | Historical workflows reconciled; S2/B/C1 and all six joint operations consumed | Keep assurance proportionate; no replay; preserve failure receipts, exact approval before new physical/provider runs; D-179 generation held, no retry without new request |
+| R-130/R-131/R-136/R-137/R-138 | Local-first core and no-billing direction, P0.15 visual proof | D-179 sample approved but generation held; quota deduction unknown, actual bytes/quality/rights/loading outstanding; P0.17 rights, P0.18 hosting/defer, P0.19 actual core recovery and P0.20 final packet outstanding |
 
 No risk closure or measured residual likelihood claimed. [Scorecard](PROJECT_STATUS_CURRENT.md) controls acceptance; [live state](../CONTINUATION_STATE.json) controls authority. Historical narratives remain evidence.
