@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "AS-P016-B01-O03-SPLIT-01",
+  "status": "PREPARED_AWAITING_EXPLICIT_IMAGE_ONLY_ACTIVATION",
+  "expected_parent_sha": "3ad85b2ac995c4b9e281bb309c957661e0a33eb2",
+  "authority": "Owner accepted proposed split-turn workflow by saying 'okay lets do that' immediately after proposal to prepare and verify GitHub checkpoint, then click Generate image for image-only response. Single corrective O03 activation requires that explicit click/message; no automatic retry or cap extension. D-182 limits retained.",
+  "slot": "O03",
+  "asset_ids": [
+    "P016-V02"
+  ],
+  "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of a fictional logistics medium rigid delivery truck. A generic two-axle cab-over medium-duty truck with an enclosed rectangular cargo box permanently mounted on the same chassis, not an articulated tractor or trailer. Entire truck and wheels visible, front three-quarter view, neutral light-grey studio background, restrained navy, white and blue geometric livery matching the approved articulated truck style, realistic lighting and accurate generic geometry. Generous crop margins, no other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
+  "prepared_at_utc": "2026-12-03T11:03:11.251Z",
+  "generation_submissions_this_preparation": 0,
+  "outputs_this_preparation": 0,
+  "max_submissions": 6,
+  "max_outputs": 5,
+  "prior_recorded_submissions": 4,
+  "prior_recorded_outputs": 2,
+  "allowed_submissions_this_activation": 1,
+  "allowed_outputs_this_activation": 1,
+  "additional_expenditure_zar": 0,
+  "automatic_retries": 0,
+  "activation": "Owner clicks Generate image and explicitly requests the single prepared image in next turn. No Git operations in generation turn; inspect result and reconcile actual bytes/count in next engineering turn before any further request.",
+  "recovery": "No duplicate click or replay. If unknown, non-start, excess, missing original, cost or mismatch, stop. Actual quota unknown. Prior counts are conservative recorded counts; no independent re-verification of previous tool failures in this turn. One more submission would remain after activation, insufficient for both remaining classes if O03 passes; cap change requires separate authority."
+}

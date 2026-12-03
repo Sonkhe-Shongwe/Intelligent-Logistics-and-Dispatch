@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "HELD_O03_NON_START",
+  "status": "O03_SPLIT_TURN_PREPARED",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 6,
   "max_outputs": 5,
@@ -82,19 +82,27 @@
       "asset_ids": [
         "P016-V02"
       ],
-      "status": "HELD_TOOL_NON_START",
+      "status": "PREPARED_SPLIT_TURN",
       "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of a fictional logistics medium rigid delivery truck. A generic two-axle cab-over medium-duty truck with an enclosed rectangular cargo box permanently mounted on the same chassis, not an articulated tractor or trailer. Entire truck and wheels visible, front three-quarter view, neutral light-grey studio background, restrained navy, white and blue geometric livery matching the approved articulated truck style, realistic lighting and accurate generic geometry. Generous crop margins, no other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
       "issued_at_utc": "2026-12-03T10:59:30.018Z",
       "source_name": null,
       "source_sha256": null,
       "observed_outputs": 0,
       "receipt_sha256": null,
-      "hold_reason": "Image generation has not started. Retry the image tool call.",
+      "hold_reason": "Await explicit image-only activation; previous attempt remains consumed.",
       "expected_source_name": "O03.png",
       "recovery": "One included ChatGPT Images submission only. Stop on non-start, error, extra output, missing bytes, cost or invalid geometry/resolution. Reconcile actual outcome before O04. No automatic retry.",
       "observed_invocations": 1,
       "consumed": true,
-      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_RECEIPT_2026-12-03.json"
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_RECEIPT_2026-12-03.json",
+      "prior_attempt": {
+        "status": "HELD_TOOL_NON_START",
+        "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_RECEIPT_2026-12-03.json",
+        "recorded_invocations": 1,
+        "recorded_outputs": 0,
+        "consumed": true
+      },
+      "corrective_write_ahead": "proofs/m0/synthetic-assets/B01_O03_SPLIT_TURN_WRITE_AHEAD.json"
     },
     {
       "slot": "O04",
@@ -137,5 +145,5 @@
   "generation_outputs_owner_reported": 1,
   "total_known_submissions_including_owner_reported": 4,
   "total_known_outputs_including_owner_reported": 2,
-  "recovery": "Stop after the actual O03 tool non-start; no automatic retry or other slot generation. Preserve O01/O02 and all existing receipts. Two of six submission slots remain, three successful outputs still needed; finishing original sample requires an explicit owner-approved revised cap or method with fresh verified write-ahead. No paid fallback, no weakened criteria. Quota consumption unknown."
+  "recovery": "No duplicate click or replay. If unknown, non-start, excess, missing original, cost or mismatch, stop. Actual quota unknown. Prior counts are conservative recorded counts; no independent re-verification of previous tool failures in this turn. One more submission would remain after activation, insufficient for both remaining classes if O03 passes; cap change requires separate authority."
 }
