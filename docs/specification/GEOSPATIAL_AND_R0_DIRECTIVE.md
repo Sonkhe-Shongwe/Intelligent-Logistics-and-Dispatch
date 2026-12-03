@@ -54,3 +54,7 @@ Current next dependency and decisions: [live state](../../CONTINUATION_STATE.jso
 ## 7. D-170 approved managed solver feasibility amendment (2 December 2026)
 
 [Reconciled D-145 evidence](../engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md) qualifies revised P0.12 managed C# feasibility only. Native OR-Tools remains deferred/held under existing security controls. All operational constraints, independent hard validator, broader workload verification, physical P0.14 and other gates preserved; no native acceptance, full G17-07, product selection or implementation authority.
+
+## 8. D-178 approved bounded joint feasibility amendment (3 December 2026)
+
+[Reconciliation](../engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md): D-177 actual local physical proof and paging review plus existing P0.10 real routing correctness satisfy bounded P0.14. Original local thresholds retained; actual hosted-provider latency and broader integrated workload deferred to later authorised integration, not proven. Full G17-09 and all106 operational requirements retained; no new traffic, native acceptance, production, M1 or relaxed security/R0.

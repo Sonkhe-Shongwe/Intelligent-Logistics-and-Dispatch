@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_AUTHORISED_FOR_GENERATION",
+  "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
+  "method": "Proposed built-in ChatGPT Images within existing included allowance; no API or extra paid credits",
+  "limits": {
+    "portrait_count": 12,
+    "vehicle_count": 4,
+    "total_candidate_images": 16,
+    "additional_cost_zar": 0,
+    "paid_api_calls": 0,
+    "new_accounts": 0
+  },
+  "visual": {
+    "direction": "B Precision (preference only)",
+    "portrait": "Consistent neutral studio lighting and crop; varied adult appearances and role-appropriate attire; no real person reference",
+    "vehicle": "Consistent three-quarter studio view, neutral background, candidate deep navy/white/blue livery, no real marks or registrations; apply exact fictional ID/wordmark separately if needed"
+  },
+  "variant_targets": {
+    "portrait": {
+      "full": {
+        "width": 512,
+        "height": 512,
+        "max_bytes": 80000
+      },
+      "thumb": {
+        "width": 128,
+        "height": 128,
+        "max_bytes": 16000
+      }
+    },
+    "vehicle": {
+      "full": {
+        "width": 960,
+        "height": 640,
+        "max_bytes": 200000
+      },
+      "thumb": {
+        "width": 320,
+        "height": 213,
+        "max_bytes": 40000
+      }
+    },
+    "mime": "image/webp",
+    "status": "PROPOSED_TARGETS"
+  },
+  "required_completed_fields": [
+    "asset_id",
+    "entity_id",
+    "type",
+    "synthetic",
+    "review_status",
+    "generation_method",
+    "generation_tool_version_or_unknown",
+    "prompt_reference",
+    "original_sha256",
+    "rights_basis",
+    "variants"
+  ],
+  "required_variant_fields": [
+    "relative_uri",
+    "sha256",
+    "width",
+    "height",
+    "mime",
+    "bytes"
+  ],
+  "assets": [
+    {
+      "asset_id": "P016-P01",
+      "entity_id": "P016-EMP-01",
+      "type": "portrait",
+      "role": "driver",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P02",
+      "entity_id": "P016-EMP-02",
+      "type": "portrait",
+      "role": "driver",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P03",
+      "entity_id": "P016-EMP-03",
+      "type": "portrait",
+      "role": "driver",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P04",
+      "entity_id": "P016-EMP-04",
+      "type": "portrait",
+      "role": "driver",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P05",
+      "entity_id": "P016-EMP-05",
+      "type": "portrait",
+      "role": "warehouse",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P06",
+      "entity_id": "P016-EMP-06",
+      "type": "portrait",
+      "role": "warehouse",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P07",
+      "entity_id": "P016-EMP-07",
+      "type": "portrait",
+      "role": "warehouse",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P08",
+      "entity_id": "P016-EMP-08",
+      "type": "portrait",
+      "role": "fleet-maintenance",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P09",
+      "entity_id": "P016-EMP-09",
+      "type": "portrait",
+      "role": "dispatch-planning",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P10",
+      "entity_id": "P016-EMP-10",
+      "type": "portrait",
+      "role": "administration",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P11",
+      "entity_id": "P016-EMP-11",
+      "type": "portrait",
+      "role": "management",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-P12",
+      "entity_id": "P016-EMP-12",
+      "type": "portrait",
+      "role": "finance-analytics",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-V01",
+      "entity_id": "P016-FLEET-01",
+      "type": "vehicle",
+      "vehicle_class": "articulated",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-V02",
+      "entity_id": "P016-FLEET-02",
+      "type": "vehicle",
+      "vehicle_class": "medium-rigid",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-V03",
+      "entity_id": "P016-FLEET-03",
+      "type": "vehicle",
+      "vehicle_class": "van",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    },
+    {
+      "asset_id": "P016-V04",
+      "entity_id": "P016-FLEET-04",
+      "type": "vehicle",
+      "vehicle_class": "utility",
+      "synthetic": true,
+      "review_status": "NOT_GENERATED",
+      "variants": []
+    }
+  ]
+}

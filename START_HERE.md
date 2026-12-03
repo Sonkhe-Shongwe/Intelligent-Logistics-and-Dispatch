@@ -63,3 +63,5 @@ D-176 corrected activation consumed/disarmed: actual exact window and compute ov
 D-177: unchanged D-176 workload, new exact conditional cache-only activation. All previous five consumed, normal environment confirmation and explicit START consent required before reservation. One current advisory, zero archive GET/cache mutations, original acceptance; no tuning, no replay. See live state.
 
 D-177 consumed/disarmed; local physical workload and paging PASS, original 1GiB threshold exceeded (2.031GiB min). Separate provider-delay scope decision pending, full P0.14 PARTIAL. No replay, no new traffic. See live state.
+
+D-178: bounded P0.14 accepted after D-177 actual physical/paging PASS and prior P0.10 live correctness; provider latency and broader integration deferred. All joint operations consumed, no replay. P0.16 exact sample preparation next, generation method/count/allowance and rights approval required; see live state.

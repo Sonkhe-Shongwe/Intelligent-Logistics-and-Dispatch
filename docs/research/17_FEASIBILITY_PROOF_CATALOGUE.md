@@ -28,3 +28,7 @@ Original G17-05 row and full operational requirements retained. Under D-155 and 
 ## D-170 scoped G17-07 feasibility disposition (2 December 2026)
 
 Original G17-07 row retained. Owner-approved bounded P0.12 interpretation: actual managed C# tiny exhaustive oracle, immutable 25/12 same-demand baseline comparison, independent zero-hard-violation validation, explicit unserved/status and measured <=10s small workload. [D-170 evidence reconciliation](../engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md). Native OR-Tools remains held, 100/30 and 300/150 broader workloads and full operational requirements retained. G17-09 physical requirements unchanged; no full G17-07/M3 or production certification.
+
+## D-178 scoped G17-09 feasibility disposition (3 December 2026)
+
+Original G17-09 row retained. Owner-approved bounded P0.14 uses D-177 real Windows joint app/browser/managed solver/synthetic routing adapter proof and separate P0.10 live correctness. [Evidence and scope](../engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md). Original measured headroom/paging/timing criteria retained, actual hosted delay and broader integrated workload remain later verification; no full G17-09 or production PASS.
