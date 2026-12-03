@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-O02",
+  "batch": "AS-P016-B01",
+  "slot": "O02",
+  "date": "2026-12-03",
+  "write_ahead_sha": "92836cb52b53883d6d5e57dff409295d616f539f",
+  "authority": "D-180/D-181 and explicit owner confirmation/proceed O02 in same conversation",
+  "disposition": "HELD_TOOL_REPORTED_NON_START_NO_OUTPUT",
+  "generation": {
+    "invocations_observed": 1,
+    "returned_outputs": 0,
+    "tool_outcome": "Image generation has not started. Retry the image tool call.",
+    "automatic_retries": 0,
+    "quota_consumption": "UNKNOWN",
+    "actual_image_bytes": "NOT_RETURNED",
+    "paid_api_calls": 0,
+    "additional_expenditure_initiated_zar": 0
+  },
+  "prior_slot": "O01 owner confirms one request, one original output and no additional charge; twelve private technical portrait candidates retained. O01 supplement owner retention not independently confirmed.",
+  "tests": {
+    "actual_source_decode": "NOT_RUN",
+    "vehicle_class_layout": "NOT_RUN",
+    "resolution_and_variants": "NOT_RUN",
+    "new_candidates": 0,
+    "published_assets": 0
+  },
+  "acceptance": "P0.16 PARTIAL; 12/16 technical candidates, 24 private variants, P0 15/20 = 75%; no additional points.",
+  "recovery": "Stop B01 under D-180 no automatic retry. O02 invocation consumed, no output. Explicit owner-approved revised attempt or method required before another invocation; retain total batch maximum five submissions unless owner explicitly revises it. No paid fallback or new generation of other slots until reconciled and authorised. Do not equate tool-reported non-start with guaranteed quota non-consumption."
+}

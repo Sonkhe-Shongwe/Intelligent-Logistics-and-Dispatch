@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "O02_ISSUED_PENDING_RESULT",
+  "status": "HELD_O02_NON_START",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 5,
   "max_outputs": 5,
@@ -39,16 +39,19 @@
       "asset_ids": [
         "P016-V01"
       ],
-      "status": "ISSUED",
+      "status": "HELD_TOOL_NON_START",
       "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of one fictional logistics articulated truck: a generic heavy tractor unit coupled to a full-length enclosed box semi-trailer, shown in a front three-quarter view with the entire vehicle, all wheels and trailer inside the frame. Restrained navy, white and blue geometric corporate livery, neutral light-grey studio background, realistic lighting, accurate vehicle geometry, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native landscape resolution, at least 960 × 640 pixels without upscaling. Return exactly one image, not a contact sheet.",
       "issued_at_utc": "2026-12-03T10:40:45.374Z",
       "source_name": null,
       "source_sha256": null,
-      "observed_outputs": null,
+      "observed_outputs": 0,
       "receipt_sha256": null,
-      "hold_reason": null,
+      "hold_reason": "Image generation has not started. Retry the image tool call.",
       "expected_source_name": "O02.png",
-      "recovery": "Exactly one built-in included ChatGPT Images invocation; inspect actual returned count and bytes before any subsequent slot. No retry, no excess reuse, no paid fallback, no publication without final gates. Hold on error, quota, layout, dimensions or missing bytes."
+      "recovery": "Exactly one built-in included ChatGPT Images invocation; inspect actual returned count and bytes before any subsequent slot. No retry, no excess reuse, no paid fallback, no publication without final gates. Hold on error, quota, layout, dimensions or missing bytes.",
+      "observed_invocations": 1,
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_RECEIPT_2026-12-03.json",
+      "consumed": true
     },
     {
       "slot": "O03",
@@ -99,8 +102,11 @@
   "private_retention": "Owner reported initial ZIP saved; O01 supplement owner retention not confirmed; remain in same conversation and preserve private attachments; consolidated archive at meaningful milestone. Git per-slot fallback.",
   "journal_method": "D-180 approved per-operation Git write-ahead fallback. No owner JSON editing; local working journal not independently established. Git records each slot before submission and actual reconciliation before next.",
   "allowance_status": "Owner reports O01 used included allowance at no additional cost; actual remaining quota unknown; O02 permitted only within included allowance.",
-  "generation_submissions_observed": 0,
+  "generation_submissions_observed": 1,
   "generation_outputs_observed": 0,
   "generation_submissions_owner_reported": 1,
-  "generation_outputs_owner_reported": 1
+  "generation_outputs_owner_reported": 1,
+  "total_known_submissions_including_owner_reported": 2,
+  "total_known_outputs_including_owner_reported": 1,
+  "recovery": "Stop B01 under D-180 no automatic retry. O02 invocation consumed, no output. Explicit owner-approved revised attempt or method required before another invocation; retain total batch maximum five submissions unless owner explicitly revises it. No paid fallback or new generation of other slots until reconciled and authorised. Do not equate tool-reported non-start with guaranteed quota non-consumption."
 }
