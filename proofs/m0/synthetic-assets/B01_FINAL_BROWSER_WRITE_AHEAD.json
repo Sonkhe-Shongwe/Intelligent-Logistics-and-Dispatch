@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "AS-P016-B01-FINAL-BROWSER-01",
+  "status": "ISSUED",
+  "authority": "D-179/D-180 bounded G18-04 final static browser verification; owner continuation 'next'; no generation, implementation or image publication",
+  "expected_parent_sha": "f7736e1ac79ff01aee3843f692d320a1b6c8ff99",
+  "archive_sha256": "0ffe9c824ec50f21f876309be9bb2c53958c5ffdae8a198ea2aad77547ee094e",
+  "pins": {
+    "prepare_review.py": "6214dc3c09abf34cfce0711fb71ed6b7fed12816105d3e24d0bdd416212600e7",
+    "test_browser.py": "5168e347d450444ba4dcc13b9e583587b6d1e5f63c498d33f99d6cb754a9c484",
+    "private_manifest.json": "4e18f99d5d4391d6811a7d9a9205fcf02d7e4c7cb2ce6f98d1499051c09c8a55",
+    "fixture.html": "de5bab93bf58b8758e4317c3d165b290c6e4eec18dc8e6b48e7b810d0f671573",
+    "fixture.css": "f8d112f96a75eaadfe906d607a6c5c98eee162dc8d26a7f7d1a4788fa93502dc",
+    "fixture.js": "5888fd5290af4a4423d59d362bfa656b1f7bd70385c824b01cae3cb232cb6b18"
+  },
+  "scope": "Existing non-root oai account, installed Chromium/Playwright, chromium_sandbox=True; local loopback-only exact asset fixture; actual lazy deferral, 32 decoded variants and eight intended missing/corrupt fallback cases, HTTP evidence. No sandbox bypass, install, paid service, new generation, owner device, or publication of imagery.",
+  "expected_evidence": "Actual browser result and request log, precise failures if held; owner visual review and rights remain separate",
+  "recovery": "Stop if sandbox cannot launch or actual test fails. Preserve exact evidence; no unsafe fallback. P0.16 remains partial until original gates and owner human review pass."
+}
