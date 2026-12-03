@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D191-SOURCE-GUARD-REVIEW-R02",
-    "parent_sha": "ef8d0efcf346b1b4d6fa0d623d5f2c5f1fb46ca6",
+    "id": "LAP-P019-D191-EXECUTION-BOUNDARY-R03",
+    "parent_sha": "3ded00d4461e38e157be9b864c54c2ab022a1b0e",
     "date": "2026-12-03",
-    "scope": "D-191 R02 source-only JSON/PE/ACL/scratch guard improvements and 72/72 independent reference-model assertions; hard deadline/Windows execution holds, no command; P0.19 NOT_RUN",
+    "scope": "D-191 unused; verified hard-time/instantaneous scratch isolation limitation and receipt defect; proposed monitored method plus read-only compatibility check, owner decision pending; P0.19 NOT_RUN",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "IN_PROGRESS",
-    "scope": "D-191 approved and unused. R02 guard-disabled source includes strict JSON/PE/ACL/scratch checks; 72/72 independent JS reference-model assertions (30 range,32 JSON,10 synthetic PE); actual PS5.1/NuGet tests not run. Hard time and storage supervision/compatibility still held; no command issued; D-190 consumed.",
-    "next_action": "Close D-191 pre-issue hard deadline/scratch and Windows PowerShell 5.1 compatibility holds with simpler reviewed trusted existing Windows verification supervision, preserving caps and policy. Source review R02 actual 72/72 independent reference-model checks only, no PS runtime. Prepare exact executable activation/write-ahead only once safe; no repeated approval required for in-scope preparation. If exact strict caps cannot be implemented without new authority, present specific technical boundary rather than unsafe command or repeated cosmetic checkpoints. No further acquisition, package execution, restore/build, CI/host/provider activation, trust/policy change or M1. D-191 remains unconsumed.",
+    "status": "REVIEW",
+    "scope": "D-191 R03 decision boundary: Windows PS5.1 unavailable in engineering environment; hard wall-clock/instantaneous folder quota unverified under current authority; additional timeout receipt defect found. R02 guard and 72/72 model evidence retained; exact proposed supervised method and separate read-only syntax/API check require owner approval. No command issued or consumption.",
+    "next_action": "Owner choose A (recommended): explicitly approve proposed separate read-only Windows PS5.1 compatibility check and practical supervised 25-minute/512-MiB maximum observed limit method with conservative margins, disclosed OS/tool-write limitations and fail-closed handling; preserve all other caps and security holds. Or B: retain strict hard isolation, hold until verified authorised mechanism. Do not replay D-190, issue D-191 or publish another cosmetic blocked checkpoint. After A approval, prepare pinned parse-only handoff/write-ahead; no source invocation; independently reconcile, correct and prepare exact supervised one-use verification under approved bounds.",
     "read": [
+      "docs/engineering/m0/P0_19_D191_EXECUTION_BOUNDARY_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_19_D191_SOURCE_GUARD_REVIEW_2026-12-03.md",
       "proofs/m0/p019-verification/D191_SOURCE_GUARD_MODEL_RECEIPT.json",
       "docs/engineering/m0/P0_19_D191_SECURITY_VERIFICATION_SOURCE_PREPARATION_2026-12-03.md",
@@ -238,7 +239,8 @@
       "D-190 actual screenshot-derived receipt reconciled: 13/13 exact archive lengths/raw hash comparisons reported true, 31,104,361 verified bytes, 31,113,792 body bytes, 14 requests, protected ACL and receipt, RemoteSigned unchanged, zero installations/restores/builds/archive execution/provider requests/R0. Acquisition consumed; retain quarantine; fresh admission preparation next, no points.",
       "V01–06 documentary verification plan prepared from D-190 actual receipt, historical D-118 signature/import evidence, exact 13 lock pins and official NuGet signature/vulnerability-only docs. Owner approval pending; no execution or fresh advisory result, no acceptance credit.",
       "D-191 owner approves preparation and one bounded V01–V06 local operation under existing plan. 13/13 D-118/D-190 raw/content pins and nine historical build document pins reconciled. Guard-disabled source candidate and 30 unrun fixtures prepared; PS5.1/dotnet unavailable in Linux, deadline/PE/advisory parser/scratch/receipt pre-issue holds explicitly recorded. No command, execution or new acceptance credit; approved operation unused.",
-      "D-191 R02 corrected strict JSON duplicate/case/grammar guard, native x64 PE check, private file ACL and scratch pre-write/periodic monitor. 72/72 actual independent JS model assertions (30 range,32 JSON,10 PE). PS5.1/dotnet unavailable; no AST/runtime, owner-local operation or advisory request. Hard deadline/strict process storage/receipt holds remain; no new acceptance or consumed operation."
+      "D-191 R02 corrected strict JSON duplicate/case/grammar guard, native x64 PE check, private file ACL and scratch pre-write/periodic monitor. 72/72 actual independent JS model assertions (30 range,32 JSON,10 PE). PS5.1/dotnet unavailable; no AST/runtime, owner-local operation or advisory request. Hard deadline/strict process storage/receipt holds remain; no new acceptance or consumed operation.",
+      "R03 actual Linux tool inventory unavailable (PS/.NET/parser); official Windows time/quota/PowerShell method review distinguished CPU vs wall time and per-user volume vs folder quota. Found timeout receipt finalisation defect. Specific A monitored-method/parse-only owner decision proposed, guard unchanged, D-191 unused, no P0 credit or local execution."
     ],
     "owner_local": {
       "id": "LAP-P019-ACQUIRE-01",
@@ -486,7 +488,7 @@
     "source_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
     "source_path": "proofs/m0/p019-verification/D191_VERIFY_INTERACTIVE_SOURCE_ONLY.txt",
     "expected_evidence": "LAP_P019_VERIFICATION; REVIEW_REQUIRED or HELD; exact identity, V01–V06 actual results, 13 rows, bounded logs/digests and advisory coverage, no auto admission",
-    "recovery": "Still PREPARED, not issued or consumed. Complete hard deadline/scratch supervision and Windows PS5.1 compatibility review within D-191; no command until exact reviewed source activation, independent write-ahead verification, and owner-local handoff. No new approval for in-scope preparation. Preserve D-190 quarantine and holds.",
+    "recovery": "R03 owner decision pending: see docs/engineering/m0/P0_19_D191_EXECUTION_BOUNDARY_REVIEW_2026-12-03.md. Existing source guard, limits, approval and PREPARED status remain. No command or separate parse-only operation issued. No replay, no automatic scope change.",
     "execution_issued": false,
     "consumed": false,
     "previous_operation": {

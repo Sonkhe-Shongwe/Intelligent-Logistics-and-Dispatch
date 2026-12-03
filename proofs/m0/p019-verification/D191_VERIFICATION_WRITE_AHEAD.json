@@ -45,7 +45,7 @@
   "execution_issued": false,
   "execution_observed": false,
   "receipt_expected": "LAP_P019_VERIFICATION; REVIEW_REQUIRED or HELD; exact identity, V01–V06 actual results, 13 rows, bounded logs/digests and advisory coverage, no auto admission",
-  "recovery": "Still PREPARED, not issued or consumed. Complete hard deadline/scratch supervision and Windows PS5.1 compatibility review within D-191; no command until exact reviewed source activation, independent write-ahead verification, and owner-local handoff. No new approval for in-scope preparation. Preserve D-190 quarantine and holds.",
+  "recovery": "R03 owner decision pending: see docs/engineering/m0/P0_19_D191_EXECUTION_BOUNDARY_REVIEW_2026-12-03.md. Existing source guard, limits, approval and PREPARED status remain. No command or separate parse-only operation issued. No replay, no automatic scope change.",
   "source_review_receipt_path": "proofs/m0/p019-verification/D191_SOURCE_GUARD_MODEL_RECEIPT.json",
   "source_review_receipt_blob": "22d90721dccb03761452831ee32ccf3196c7639f",
   "previous_source_blob": "4af74c54928808e0ff8667a28fa5e7ecf81fb105",
