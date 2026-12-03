@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-O02-CORRECTIVE-INTAKE",
+  "batch": "AS-P016-B01",
+  "slot": "O02",
+  "date": "2026-12-03",
+  "offline_write_ahead_sha": "ba926da0437354a434eae7a051903f07d0d4e180",
+  "generation": {
+    "pre_invocation_git_write_ahead": "MISSING",
+    "observed_outputs": 1,
+    "generation_id": "9cc5aaf5-8e75-4233-9260-9f3bd87946ec",
+    "provider_prompt_metadata": "EMPTY",
+    "source_sha256": "33450fb5d23a52efa7896fc3977565bb753fc9717ffac10ce42084f344e3ed30",
+    "source_bytes": 1919929,
+    "source_format": "PNG",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_mode": "RGB",
+    "quota_consumption": "UNKNOWN",
+    "additional_paid_api_calls": 0
+  },
+  "disposition": "TECHNICAL_PASS_PRIVATE_GOVERNANCE_DEVIATION_HELD",
+  "source_pins": {
+    "processor_git_blob": "67121b9824aaaa96e4660885df1746d4309a1435",
+    "test_git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927"
+  },
+  "actual_processing": {
+    "environment": "Existing Python/Pillow 12.3.0, libwebp 1.6.0; no installation",
+    "prior_archives": "Both exact SHA256 pins and ZIP integrity verified",
+    "prior_files_unchanged": 30,
+    "prior_candidates": 12,
+    "prior_variants": 24,
+    "layout_review": "One generic tractor and enclosed semi-trailer, navy/white/blue, complete silhouette and neutral background, no visible readable branding or plate; final rights review pending",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "no_upscaling": true,
+    "new_candidates": 1,
+    "new_variants": 2,
+    "new_variant_bytes": 55270,
+    "cumulative_candidates": 13,
+    "cumulative_variants": 26,
+    "cumulative_variant_bytes": 405016,
+    "receipt_sha256": "76ce0a260cb90eba3b0e2ed1ccad3acafb6392d2e621a5b56969a228e0126546",
+    "audit_sha256": "46731256bb1dcb891c1084a6d4b8402d4206006bd4815105f9875eed916714a7",
+    "fixture_tests_this_turn": "NOT_RUN; existing verified 20/20 record unchanged"
+  },
+  "asset": {
+    "asset_id": "P016-V01",
+    "entity_id": "P016-FLEET-01",
+    "synthetic": true,
+    "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+    "crop_box": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "crop_sha256": "4e8693acf778310880389b86abacdaee08ee2dc28b920c3b4cebb26d3ceba23a",
+    "variants": {
+      "full": {
+        "width": 960,
+        "height": 640,
+        "bytes": 46384,
+        "sha256": "1db34765a579aa49513189c3835f675be9789e8674bfe17b54222d3da1e83718",
+        "mime": "image/webp",
+        "quality": 88
+      },
+      "thumb": {
+        "width": 320,
+        "height": 213,
+        "bytes": 8886,
+        "sha256": "4003f53850a1d87cc6480d3268a3cd779d78670d3322fcc035472fd06b1a7995",
+        "mime": "image/webp",
+        "quality": 88
+      }
+    }
+  },
+  "private_archive": {
+    "name": "LaPioche_Asset_Studio_Private_13_Candidates.zip",
+    "bytes": 6681714,
+    "sha256": "3b6ff268fcb82dcd35f17c128a4c50f6edbccc8477c98781f788e61713e1834c",
+    "files": 37,
+    "integrity": "PASS",
+    "owner_retention": "UNCONFIRMED; no download requested until consolidated milestone"
+  },
+  "acceptance": "P0.16 PARTIAL; P0 75/100 unchanged; no published imagery",
+  "recovery": "Preserve previous failure evidence. Reconcile actual offline result before next slot. Hold generation pending owner acknowledgement of missing corrective write-ahead."
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "O02_CORRECTIVE_RECEIVED_OFFLINE_INTAKE",
+  "status": "O02_TECHNICAL_PASS_GOVERNANCE_HOLD",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 6,
   "max_outputs": 5,
@@ -39,18 +39,18 @@
       "asset_ids": [
         "P016-V01"
       ],
-      "status": "CORRECTIVE_RECEIVED",
+      "status": "TECHNICAL_PASS_PRIVATE_GOVERNANCE_HOLD",
       "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of one fictional logistics articulated truck: a generic heavy tractor unit coupled to a full-length enclosed box semi-trailer, shown in a front three-quarter view with the entire vehicle, all wheels and trailer inside the frame. Restrained navy, white and blue geometric corporate livery, neutral light-grey studio background, realistic lighting, accurate vehicle geometry, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native landscape resolution, at least 960 × 640 pixels without upscaling. Return exactly one image, not a contact sheet.",
       "issued_at_utc": "2026-12-03T10:40:45.374Z",
-      "source_name": null,
-      "source_sha256": null,
+      "source_name": "O02.png",
+      "source_sha256": "33450fb5d23a52efa7896fc3977565bb753fc9717ffac10ce42084f344e3ed30",
       "observed_outputs": 0,
-      "receipt_sha256": null,
-      "hold_reason": "Corrective generation returned; missing write-ahead must be disclosed and reconciled.",
+      "receipt_sha256": "76ce0a260cb90eba3b0e2ed1ccad3acafb6392d2e621a5b56969a228e0126546",
+      "hold_reason": "Corrective image generation preceded required write-ahead; owner acknowledgement pending; no retry.",
       "expected_source_name": "O02.png",
       "recovery": "Exactly one built-in included ChatGPT Images invocation; inspect actual returned count and bytes before any subsequent slot. No retry, no excess reuse, no paid fallback, no publication without final gates. Hold on error, quota, layout, dimensions or missing bytes.",
       "observed_invocations": 1,
-      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_RECEIPT_2026-12-03.json",
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json",
       "consumed": true,
       "previous_attempt": {
         "status": "HELD_TOOL_NON_START",
@@ -72,7 +72,8 @@
         ],
         "source_mode": "RGB",
         "quota_consumption": "UNKNOWN",
-        "additional_paid_api_calls": 0
+        "additional_paid_api_calls": 0,
+        "consumed": true
       }
     },
     {
