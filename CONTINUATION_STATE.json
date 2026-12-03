@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D187-SOURCE-PARTIAL",
-    "parent_sha": "0db4e5748f836284d4ab20e0f9d4e4aba04c7546",
+    "id": "LAP-P019-D187-CONTROLLER-CANDIDATE",
+    "parent_sha": "ba28b29b4aac6d923dc3541b49a07d5b13c88c37",
     "date": "2026-12-03",
-    "scope": "D-187 source-only approved; isolated 13-file source candidate verified; remaining controller/source review pending; NOT_RUN",
+    "scope": "D-187 guarded 17-file source candidate verified; separate owner read-only preflight approval pending; physical P0.19 NOT_RUN",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "IN_PROGRESS",
-    "scope": "P0.19 isolated source-only preparation D-187 in progress. Branch qa/p0-19-recovery-source-20261203 at c91c523f44b19844059c21bbb6649dc5ad60d794; 13 files, no workflows/activation/build/test. Host/store/static browser/preflight/fixture/receipt candidate exists, controller graceful shutdown/backup/medium-token/evidence integration incomplete. All previous holds preserved; P0.19 NOT_RUN.",
-    "next_action": "Continue D-187 autonomously: verify isolated QA branch qa/p0-19-recovery-source-20261203 at c91c523f44b19844059c21bbb6649dc5ad60d794, complete static source review and fixed controller/IPC/privilege/TLS/receipt integration under source-only scope. Preserve hard-disabled guards and all original R01–09 criteria. No build/test/preflight execution, acquisition, install, CI, provider traffic or device action. After source complete and independently verified request only necessary separately scoped preflight/activation approval.",
+    "status": "REVIEW",
+    "scope": "P0.19 D-187 guarded controller/IPC/store/browser/receipt source candidate at qa/p0-19-recovery-source-20261203 767789e2f2e93aafe70e9b6a5289d499d8c0e0f3 (17 files); all guards disabled, no active manifest. Separate read-only preflight approval pending; actual cache/TLS/ACL/security/build/medium-token/physical recovery and reviewed cleanup unverified. No new execution or acquisition; P0.19 NOT_RUN, P0 90%. Preserve P0.17 holds and P0.16 pending sample transfer.",
+    "next_action": "Owner approve one-use exact source-bound Administrator PowerShell-compatible read-only P0.19 preflight preparation and owner-local execution only (13 exact cache archive/sidecar hashes, existing SDK/runtime directory presence, scratch headroom, localhost certificate candidate count; sanitised receipt). No host/controller activation, package acquisition, restore/build/CI, network or provider traffic from script, trust/setting change, private key access, or M1. After approval prepare separately pinned preflight activation and exact command, reconcile actual result before further admission. D-187 source corrections remain authorised; no blind replay.",
     "read": [
+      "docs/engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_D187_SOURCE_PREPARATION_CHECKPOINT_2026-12-03.md",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
       "docs/engineering/m0/P0_19_LOCAL_RECOVERY_PREPARATION_2026-12-03.md",
@@ -205,7 +206,8 @@
       "P0.18 documentary comparison complete: Render/Koyeb no free persistent volume; Northflank/Oracle/Google billing/payment exclusion; MonsterASP.NET 5GB/256MB/.NET10 promising but fair-use additional fees and portfolio-use ambiguity hold; Railway $1 recurring credit/0.5GB volume and retention/entry unresolved. No admitted host, recommend explicit local-only defer; owner choice pending, 0 points.",
       "D-186 owner supports Option A now, future bounded hybrid same-codebase demo; original P0.18 alternative PASS +5, P0 18/20=90%, P0-E 2/4, no measured hosted proof. P0.19 prior evidence mapped, proposed proof NOT_RUN, exact source/admission review next.",
       "P0.19 exact D-118/D-142 historical activation source inspection, 13-package/cache unknown, no Node/Pillow/MapLibre new download, D-160 privilege/TLS correction, R01–09 contract proposed. Source-only approval pending; NOT_RUN no points.",
-      "D-187 approved. Isolated QA source c91c523f44b19844059c21bbb6649dc5ad60d794 (13 files, all old blobs unchanged); guard-disabled host/store/preflight/UI/fixture/receipt source candidate, controller stub; remaining source work under authority, no execution, no points."
+      "D-187 approved. Isolated QA source c91c523f44b19844059c21bbb6649dc5ad60d794 (13 files, all old blobs unchanged); guard-disabled host/store/preflight/UI/fixture/receipt source candidate, controller stub; remaining source work under authority, no execution, no points.",
+      "D-187 source candidate advanced to 767789e2f2e93aafe70e9b6a5289d499d8c0e0f3 (17 files, 10 affected paths vs initial 13-file checkpoint, no workflow, six disabled guards). Private IPC, restart/backup, audit, medium-token worker, browser observations and receipt oracle prepared; no compile or execution, separate preflight approval pending; R09 cleanup held."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
