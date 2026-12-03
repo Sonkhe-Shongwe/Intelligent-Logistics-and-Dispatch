@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "O03_ISSUED_PENDING_RESULT",
+  "status": "HELD_O03_NON_START",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 6,
   "max_outputs": 5,
@@ -82,16 +82,19 @@
       "asset_ids": [
         "P016-V02"
       ],
-      "status": "ISSUED",
+      "status": "HELD_TOOL_NON_START",
       "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of a fictional logistics medium rigid delivery truck. A generic two-axle cab-over medium-duty truck with an enclosed rectangular cargo box permanently mounted on the same chassis, not an articulated tractor or trailer. Entire truck and wheels visible, front three-quarter view, neutral light-grey studio background, restrained navy, white and blue geometric livery matching the approved articulated truck style, realistic lighting and accurate generic geometry. Generous crop margins, no other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
       "issued_at_utc": "2026-12-03T10:59:30.018Z",
       "source_name": null,
       "source_sha256": null,
-      "observed_outputs": null,
+      "observed_outputs": 0,
       "receipt_sha256": null,
-      "hold_reason": null,
+      "hold_reason": "Image generation has not started. Retry the image tool call.",
       "expected_source_name": "O03.png",
-      "recovery": "One included ChatGPT Images submission only. Stop on non-start, error, extra output, missing bytes, cost or invalid geometry/resolution. Reconcile actual outcome before O04. No automatic retry."
+      "recovery": "One included ChatGPT Images submission only. Stop on non-start, error, extra output, missing bytes, cost or invalid geometry/resolution. Reconcile actual outcome before O04. No automatic retry.",
+      "observed_invocations": 1,
+      "consumed": true,
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_RECEIPT_2026-12-03.json"
     },
     {
       "slot": "O04",
@@ -128,11 +131,11 @@
   "private_retention": "Owner reported initial ZIP saved; O01 supplement owner retention not confirmed; remain in same conversation and preserve private attachments; consolidated archive at meaningful milestone. Git per-slot fallback.",
   "journal_method": "D-180 approved per-operation Git write-ahead fallback. No owner JSON editing; local working journal not independently established. Git records each slot before submission and actual reconciliation before next.",
   "allowance_status": "Owner reports O01 used included allowance at no additional cost; actual remaining quota unknown; O02 permitted only within included allowance.",
-  "generation_submissions_observed": 2,
+  "generation_submissions_observed": 3,
   "generation_outputs_observed": 1,
   "generation_submissions_owner_reported": 1,
   "generation_outputs_owner_reported": 1,
-  "total_known_submissions_including_owner_reported": 3,
+  "total_known_submissions_including_owner_reported": 4,
   "total_known_outputs_including_owner_reported": 2,
-  "recovery": "One included ChatGPT Images submission only. Stop on non-start, error, extra output, missing bytes, cost or invalid geometry/resolution. Reconcile actual outcome before O04. No automatic retry."
+  "recovery": "Stop after the actual O03 tool non-start; no automatic retry or other slot generation. Preserve O01/O02 and all existing receipts. Two of six submission slots remain, three successful outputs still needed; finishing original sample requires an explicit owner-approved revised cap or method with fresh verified write-ahead. No paid fallback, no weakened criteria. Quota consumption unknown."
 }

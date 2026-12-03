@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-O03",
+  "batch": "AS-P016-B01",
+  "slot": "O03",
+  "date": "2026-12-03",
+  "write_ahead_sha": "a6822fd17064705e6eb0e82ec4697feb80159655",
+  "authority": "Acknowledge the O02 checkpoint deviation. Retain the technically verified truck and proceed to O03 under existing D-182 limits, with verified write-ahead before generation.",
+  "disposition": "HELD_TOOL_REPORTED_NON_START_NO_OUTPUT",
+  "generation": {
+    "invocations_observed_this_turn": 1,
+    "returned_outputs": 0,
+    "tool_outcome": "Image generation has not started. Retry the image tool call.",
+    "automatic_retries": 0,
+    "quota_consumption": "UNKNOWN",
+    "actual_image_bytes": "NOT_RETURNED",
+    "paid_api_calls": 0,
+    "additional_expenditure_initiated_zar": 0
+  },
+  "batch_counts": {
+    "max_submissions": 6,
+    "max_outputs": 5,
+    "recorded_submissions_including_owner_reported": 4,
+    "recorded_outputs_including_owner_reported": 2,
+    "remaining_submissions": 2,
+    "remaining_required_outputs": 3
+  },
+  "tests": {
+    "source_decode": "NOT_RUN",
+    "class_review": "NOT_RUN",
+    "variants": "NOT_RUN"
+  },
+  "prior_evidence": "O02 deviation owner acknowledged; prior 13 technical candidates and 26 private variants retained as recorded, not re-tested this turn.",
+  "acceptance": "P0.16 PARTIAL; P0 15/20=75%; no additional points.",
+  "recovery": "Stop after the actual O03 tool non-start; no automatic retry or other slot generation. Preserve O01/O02 and all existing receipts. Two of six submission slots remain, three successful outputs still needed; finishing original sample requires an explicit owner-approved revised cap or method with fresh verified write-ahead. No paid fallback, no weakened criteria. Quota consumption unknown."
+}
