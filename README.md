@@ -19,3 +19,8 @@ Actual bounded evidence includes [native web](docs/engineering/m0/P0_A_ACCEPTANC
 [Documentation index](docs/INDEX.md) | [Decision register](docs/DECISIONS.md) | [Risk register](docs/RISK_REGISTER.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md) | [Research programme](docs/research/MASTER_RESEARCH_PLAN.md). Original research and 106 requirements retained; use current approved interpretations, not superseded proposals.
 
 [Cloud-first engineering](docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md) and [local fallback](docs/continuation/LOCAL_WORKFLOW.md) retain strict R0, exact bounded approvals, actual evidence and no automatic push. [Workspace V2.1](docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md) is reconciled; historical S2, routing and joint activations consumed, no replay. For owner-local commands use Administrator PowerShell and an existing ordinary browser when required. [Latest audit](docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) records preservation and current documentation checks.
+
+
+## Project rights
+
+Under [D-185](docs/DECISIONS.md#d-185--own-code-reserved-rights-posture-approved), the owner retains reserved rights in owner-controlled original material to the extent legally protectable. No general open-source licence is granted. Public repository visibility and GitHub's applicable viewing/forking rights are unchanged. Third-party code, data, notices, assets and existing permissions remain governed by their own applicable terms. This is not a claim of ownership of third-party material, nor release or redistribution clearance.

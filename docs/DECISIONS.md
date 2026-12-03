@@ -443,3 +443,12 @@ Approve the proposed seven P0.17 internal work packages. Begin P0.17-A technolog
 D-184: Owner approves P0.17 internal A–G workplan and autonomous A inventory using existing evidence. D-156 proportionate licensing assurance, original P0.17 criteria, security and strict R0 unchanged. No new acquisition, installation, CI, provider traffic, project licence selection, actual redistribution, production stack lock, M1, deployment or automatic acceptance. A is a baseline inventory of bounded proof evidence and explicit gaps; not a release SBOM. Follow-on B–G are planned subdivisions, not separate P-series credits or execution authority beyond standing scope.
 
 [Workplan](engineering/m0/P0_17_WORKPLAN.md); [A review](engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md). P0.17 PARTIAL, zero points, P0 80%.
+
+
+## D-185 | Own-code reserved-rights posture (APPROVED)
+
+3 December 2026. Owner: "I explicitly approve option A: retain reserved rights and no open-source licence grant. Continue P0.17-F and G under existing authority."
+
+D-185: Owner explicitly approves option A, retain reserved rights and no open-source licence grant, and authorises continuation of P0.17-F and G under existing authority. Record chosen posture for owner-controlled original software and materials where legally protectable; public GitHub viewing/forking rights, statutory exceptions, valid existing permissions and third-party licence/notice obligations are unaffected. No new root licence grant, claim of exclusive AI-output copyright, trademark clearance, distribution, dependency adoption, acquisition, execution, deployment or M1. Original P0.17 criterion and D-156 material holds retained; acceptance requires G review.
+
+[Decision packet and F disposition](engineering/m0/P0_17_F_OWN_CODE_ASSET_RIGHTS_2026-12-03.md); [G consolidated review](engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md).

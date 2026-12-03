@@ -1,6 +1,6 @@
 # P0.17-F | Own-code and asset rights, owner decision packet
 
-3 December 2026; basis main 97c8e2d914904076c74fcc93b4adfae6529798bb. D-184/D-156. Documentary review ready; owner own-code licence choice outstanding. F not closed. No new licence grant, copyright claim over third-party work, image acquisition/generation, asset distribution, trademark registration, dependency selection, implementation or additional expenditure. G separate.
+3 December 2026; basis main 97c8e2d914904076c74fcc93b4adfae6529798bb. D-184/D-156. Documentary review complete under D-185 owner reserved-rights decision; original decision packet preserved below. No new licence grant, copyright claim over third-party work, image acquisition/generation, asset distribution, trademark registration, dependency selection, implementation or additional expenditure. G separate.
 
 ## 1. Actual repository and rights boundary
 
@@ -35,4 +35,11 @@ Public documentary recheck: [applicable non-Europe OpenAI terms](https://openai.
 
 Retain A–E scope/holds. Maintain future distinct own-code licence declaration, third-party notices, asset/source provenance manifest, provider/data terms and attribution; cover actual versions, notice obligations and redistribution scope. No blanket project licence over all repo contents. F documentary review ready, owner decision remains outstanding. Preserve P0.17 PARTIAL, 0 points, P0 16/20 80%, internal completed A–E 5/7; F decision pending, G open. No deployment, production source or M1. R0.
 
-Next explicit owner decision: A retain reserved rights (recommended); B MIT; C Apache-2.0. No generic next constitutes permission to grant rights. Once recorded, finish F with exact scope/rights boundary and continue G independent criterion review; no automatic P0.17 acceptance. Actual binary transfer remains separate.
+Historical decision request: A retain reserved rights (recommended); B MIT; C Apache-2.0. Superseded by explicit decision recorded below. Actual binary transfer remains separate.
+
+
+## 5. D-185 owner decision and final F disposition
+
+3 December 2026. Owner: "I explicitly approve option A: retain reserved rights and no open-source licence grant. Continue P0.17-F and G under existing authority." D-185: Owner explicitly approves option A, retain reserved rights and no open-source licence grant, and authorises continuation of P0.17-F and G under existing authority. Record chosen posture for owner-controlled original software and materials where legally protectable; public GitHub viewing/forking rights, statutory exceptions, valid existing permissions and third-party licence/notice obligations are unaffected. No new root licence grant, claim of exclusive AI-output copyright, trademark clearance, distribution, dependency adoption, acquisition, execution, deployment or M1. Original P0.17 criterion and D-156 material holds retained; acceptance requires G review.
+
+F complete at bounded documentary scope. No new licence file or licence grant; existing third-party rights unchanged. Reviewed asset transfer and exact future asset/release holds remain. See [G consolidated review](P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md) for independent P0.17 disposition.
