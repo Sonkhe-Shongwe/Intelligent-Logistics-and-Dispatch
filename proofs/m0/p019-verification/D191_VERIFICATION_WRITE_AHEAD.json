@@ -7,7 +7,7 @@
   "expected_parent_sha": "2dde28749b1230e19aa15a6f056a8d4f8eab0989",
   "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
   "source_path": "proofs/m0/p019-verification/D191_VERIFY_INTERACTIVE_SOURCE_ONLY.txt",
-  "source_blob": "4af74c54928808e0ff8667a28fa5e7ecf81fb105",
+  "source_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
   "source_guard": "SOURCE_ONLY_D191_NOT_ISSUED_DO_NOT_RUN",
   "inputs_path": "proofs/m0/p019-verification/D191_VERIFICATION_INPUTS.json",
   "inputs_blob": "877937375d8ce281162cb9cf61780f682cf40498",
@@ -36,15 +36,18 @@
   },
   "scope": "One approved local read-only V01-V06 operation. No package acquisition, extraction, install, restore, build, package-code execution, host activation, provider traffic, CI, policy/trust changes, or redistribution. Prepare and review exact source before issue.",
   "source_review_gaps": [
-    "Windows PowerShell 5.1 and dotnet are not available in the current Linux execution environment; no PowerShell AST parse or runtime self-test has been performed.",
-    "Current synchronous Get-AuthenticodeSignature and filesystem/ACL calls are checked before/after but not under an interruptible hard session supervisor. Do not issue until the approved 1500-second total bound is enforced for the consequential tool/trust path; do not bypass revocation or add a policy exception.",
-    "V03 draft lacks explicit PE x64 machine verification for dotnet host, hostfxr, hostpolicy and coreclr. Protected ancestry and signer metadata are not the same as verified executable architecture or complete SDK provenance. Complete guard review before invocation.",
-    "V05 draft uses a purpose-built stable-pin NuGet interval evaluator; 30 fixture cases are prepared, not executed. Independently validate exact stable-version semantics including normalisation, prerelease, malformed and unsupported ranges. PowerShell ConvertFrom-Json duplicate-key behaviour and full page/schema/freshness handling need fail-closed review; do not claim complete advisory coverage.",
-    "V04 tool output and V05 network data are bounded in draft; temporary disk usage is checked after tool calls, not continuously, and normal OS chain traffic is not counted by application GET limits. Complete per-process storage/deadline controls and explicit limitation handling before issue.",
-    "Receipt currently records all entry hashes and retained text but needs final notice/licence/native exclusion disposition review; no blanket dependency admission. Material warnings and advisory matches must remain held/reviewed."
+    "Windows PowerShell 5.1, .NET SDK and actual owner-machine executable identity remain unverified. Linux environment has no pwsh, powershell, dotnet or installed PowerShell parser; do not claim AST/runtime tests. Explicit PE source guard now added.",
+    "Hard 1500-second session bound remains unresolved for synchronous Windows trust/ACL/filesystem calls. Do not invoke Get-AuthenticodeSignature or issue source until reviewed interruptible supervision is available; do not bypass trust/revocation or change policy.",
+    "NuGet stable-range source and strict JSON guard passed independent JS reference models, not PowerShell execution or official NuGet.Versioning comparison. Actual API/page discovery, fresh coverage, schema/decoder compatibility and all 13 vulnerability results remain NOT_RUN. Unsupported keys/ranges fail closed; no false negative clearance.",
+    "Scratch writes now precheck budget and active tool loop polls at one-second intervals; instantaneous process-created storage and OS cache side effects cannot be guaranteed by polling. Review strict process and scratch ceilings and deadline receipt handling before issue.",
+    "Actual archive licence/notice content, executable provenance/signatures and native/import dispositions remain owner-local evidence and independent review; no admission, no installation, no physical proof."
   ],
   "execution_issued": false,
   "execution_observed": false,
   "receipt_expected": "LAP_P019_VERIFICATION; REVIEW_REQUIRED or HELD; exact identity, V01–V06 actual results, 13 rows, bounded logs/digests and advisory coverage, no auto admission",
-  "recovery": "Source-only checkpoint, no local activation or consumption. Complete guard and compatibility review within D-191, create exact reviewed activation/source and verify write-ahead before issuing a single owner-local command. Preserve D-190 quarantine, all historical receipts and holds; no replay or expansion. If any operation later becomes unknown, reconcile before retry."
+  "recovery": "Still PREPARED, not issued or consumed. Complete hard deadline/scratch supervision and Windows PS5.1 compatibility review within D-191; no command until exact reviewed source activation, independent write-ahead verification, and owner-local handoff. No new approval for in-scope preparation. Preserve D-190 quarantine and holds.",
+  "source_review_receipt_path": "proofs/m0/p019-verification/D191_SOURCE_GUARD_MODEL_RECEIPT.json",
+  "source_review_receipt_blob": "22d90721dccb03761452831ee32ccf3196c7639f",
+  "previous_source_blob": "4af74c54928808e0ff8667a28fa5e7ecf81fb105",
+  "source_revision": "R02_SOURCE_GUARD_REVIEW"
 }

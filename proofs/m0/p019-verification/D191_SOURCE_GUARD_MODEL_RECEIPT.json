@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-VERIFY-01",
+  "source_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+  "method": "Independent JavaScript reference models of source logic, lexer regex extracted from guarded source, JSON fixtures extracted from exact source. PE fixtures are synthetic, not actual binaries. Not Windows PowerShell execution, not actual NuGet SDK differential verification.",
+  "range_model": {
+    "expected": 30,
+    "passed": 30,
+    "source_blob": "3b38f91c6ee5e13b39211abc4a0aaccaf1e0a501",
+    "basis": "Earlier actual JS execution this session: 20 positive/negative membership cases and 10 rejection cases matched."
+  },
+  "json_model": {
+    "expected": 32,
+    "passed": 32,
+    "fixtures": [
+      {
+        "input": "{}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "[]",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":1,\"b\":[true,false,null,{\"a\":\"escaped \\\" quote\"}]}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":1,\"b\":{\"a\":2}}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"@name\":\"base\",\"@updated\":\"2026-12-03T00:00:00Z\"}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"id\":[{\"severity\":0,\"url\":\"https://example.invalid/advisory\",\"versions\":\"(, 2.0.0)\"}]}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":-1.25e+3}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":\"\\u0061\"}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": " [ ] ",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":{\"b\":[]},\"A2\":{}}",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "input": "{\"a\":1,\"a\":2}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "duplicate"
+      },
+      {
+        "input": "{\"a\":1,\"A\":2}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "duplicate"
+      },
+      {
+        "input": "{\"a\":1,\"\\u0061\":2}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "duplicate"
+      },
+      {
+        "input": "{\"x\":{\"a\":1,\"a\":2}}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "duplicate"
+      },
+      {
+        "input": "{\"a\":1,}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "key"
+      },
+      {
+        "input": "[1,]",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "value"
+      },
+      {
+        "input": "{\"a\":01}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "comma"
+      },
+      {
+        "input": "{\"a\":true false}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "comma"
+      },
+      {
+        "input": "{\"a\" 1}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "colon"
+      },
+      {
+        "input": "{\"a\":}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "value"
+      },
+      {
+        "input": "{\"a\":\"\\x41\"}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "{\"a\":1}[]",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "trailing"
+      },
+      {
+        "input": "{\"\":1}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "key"
+      },
+      {
+        "input": "{\"a\":1 /*x*/}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "{\"a\":[1,2}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "comma"
+      },
+      {
+        "input": "[1 2]",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "comma"
+      },
+      {
+        "input": "{\"a\":+1}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "{\"a\":1.}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "{\"a\":NaN}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "{\"a\":Infinity}",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "token"
+      },
+      {
+        "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+        "expected": false,
+        "actual": false,
+        "match": true,
+        "reason": "depth"
+      },
+      {
+        "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+        "expected": true,
+        "actual": true,
+        "match": true
+      }
+    ]
+  },
+  "pe_model": {
+    "expected": 10,
+    "passed": 10,
+    "fixtures": [
+      {
+        "id": "x64",
+        "expected": true,
+        "actual": true,
+        "match": true
+      },
+      {
+        "id": "x86",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "arm64",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "PE32",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "oversized offset",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "truncated",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "invalid DOS",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "invalid signature",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "short optional header",
+        "expected": false,
+        "actual": false,
+        "match": true
+      },
+      {
+        "id": "out of bounds optional header",
+        "expected": false,
+        "actual": false,
+        "match": true
+      }
+    ]
+  },
+  "windows_powershell_parse": "NOT_RUN",
+  "windows_runtime": "NOT_RUN",
+  "advisory_retrieval": "NOT_RUN",
+  "actual_local_operation": "NOT_ISSUED"
+}

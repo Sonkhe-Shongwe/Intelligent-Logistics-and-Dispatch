@@ -1,0 +1,25 @@
+# P0.19 | D-191 source guard review R02
+
+3 December 2026. Verified basis main ef8d0efcf346b1b4d6fa0d623d5f2c5f1fb46ca6. D-191 remains APPROVED, operation LAP-P019-VERIFY-01 PREPARED, NOT_ISSUED, unconsumed. No local action, new archive acquisition, package execution, restore/build/CI, host activation or provider requests. P0.19 NOT_RUN; 90/100.
+
+## Material corrective preparation
+
+- Preserve the exact earlier [source preparation checkpoint](P0_19_D191_SECURITY_VERIFICATION_SOURCE_PREPARATION_2026-12-03.md) and source blob 4af74c54928808e0ff8667a28fa5e7ecf81fb105. Revised guarded source 464f30fc01d7ca674c79962df8a813fcfc873372 (747 lines) retains unconditional source-only throw.
+- Add strict bounded JSON token and grammar checks before PS5.1 decoding of the predecessor receipt and all advisory service/index/page JSON. Reject duplicate or case-colliding object keys, escaped/nonconforming property keys, invalid grammar, trailing content, depth over 64 and over 2,000,000 tokens. Conservative ASCII-key subset; unsupported official data is a HOLD. Accept whitespace in the specified empty array. Require service version/array, typed fields, explicit ISO8601 timezone and integer severity. No live feed request. NuGet public method reference accessed 3 December: https://learn.microsoft.com/en-us/nuget/api/vulnerability-info ; https://learn.microsoft.com/en-us/nuget/api/service-index ; https://learn.microsoft.com/en-us/nuget/concepts/package-versioning . Microsoft documents ZipArchiveEntry.ExternalAttributes for .NET Framework 4.7.2+ (https://learn.microsoft.com/en-us/dotnet/api/system.io.compression.ziparchiveentry.externalattributes); actual framework support remains to check.
+- Require AMD64 machine 0x8664, PE32+ magic 0x20b, valid DOS/PE headers, bounded offsets and optional-header length for native signed host/hostfxr/hostpolicy/coreclr. Managed components retain explicit provenance limitations. Architecture does not establish authenticity.
+- Reject non-private allow ACEs on quarantine files. Add pre-write scratch accounting and periodic (one-second) active process scratch check, retaining original caps. These are cooperative checks, not proven hard process/disk isolation.
+- Source-edit attempt 01 failed an exact replacement assertion because JS replacement interpolation expanded a regex dollar sequence. Nothing was published or executed from that attempt. Corrected with literal callback replacement and exact source/delta checks. No owner-local operation consumed.
+
+## Actual independent evidence
+
+[Reference-model receipt](../../../proofs/m0/p019-verification/D191_SOURCE_GUARD_MODEL_RECEIPT.json), blob 22d90721dccb03761452831ee32ccf3196c7639f. JavaScript models executed against exact frozen range fixtures and revised JSON lexer/fixtures plus synthetic PE fixtures. Range membership 20/20 and rejection 10/10; JSON 32/32 (30 exact source fixtures plus two depth boundaries); PE 10/10. Total 72/72 reference-model assertions. Not PowerShell execution, AST validation, NuGet SDK differential test, actual binary inspection or fresh advisory results. Linux availability probe found no pwsh, powershell, dotnet or installed PowerShell grammar/parser. No new tool installed.
+
+## Remaining pre-issue holds
+
+1. Windows PowerShell 5.1, .NET SDK and actual owner-machine executable identity remain unverified. Linux environment has no pwsh, powershell, dotnet or installed PowerShell parser; do not claim AST/runtime tests. Explicit PE source guard now added.
+2. Hard 1500-second session bound remains unresolved for synchronous Windows trust/ACL/filesystem calls. Do not invoke Get-AuthenticodeSignature or issue source until reviewed interruptible supervision is available; do not bypass trust/revocation or change policy.
+3. NuGet stable-range source and strict JSON guard passed independent JS reference models, not PowerShell execution or official NuGet.Versioning comparison. Actual API/page discovery, fresh coverage, schema/decoder compatibility and all 13 vulnerability results remain NOT_RUN. Unsupported keys/ranges fail closed; no false negative clearance.
+4. Scratch writes now precheck budget and active tool loop polls at one-second intervals; instantaneous process-created storage and OS cache side effects cannot be guaranteed by polling. Review strict process and scratch ceilings and deadline receipt handling before issue.
+5. Actual archive licence/notice content, executable provenance/signatures and native/import dispositions remain owner-local evidence and independent review; no admission, no installation, no physical proof.
+
+Do not remove guard or issue any verification command solely on model results. The approved hard caps and policy cannot be weakened silently. Prefer simpler reviewed supervision of the existing trusted Windows verification tool, with bounded child cancellation and exact process identity, without an execution-policy bypass. No repeated approval request for in-scope source work. Actual signature and advisory results, TLS/locked restore/build and R01–09 remain separate gates. D-190 consumed; D-191 unconsumed. R0 additional expenditure.

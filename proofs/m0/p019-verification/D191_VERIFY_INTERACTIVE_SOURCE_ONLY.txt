@@ -38,8 +38,10 @@
         return $p
     }
     function SaveNew([string]$path,[string]$value) {
+        $b=[Text.UTF8Encoding]::new($false).GetBytes($value)
+        if ($null -eq $scratch -or -not $owned -or ((Scratch-Check)+$b.Length) -gt 512MB) { throw 'SCRATCH_PREWRITE_CAP' }
         $f = [IO.File]::Open($path,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
-        try { $b = [Text.UTF8Encoding]::new($false).GetBytes($value); $f.Write($b,0,$b.Length); $f.Flush($true) }
+        try { $f.Write($b,0,$b.Length); $f.Flush($true) }
         finally { $f.Dispose() }
     }
 
@@ -168,11 +170,94 @@ function Test-RangeFixtures {
         $h=[Security.Cryptography.SHA256]::Create()
         try { return [BitConverter]::ToString($h.ComputeHash($bytes)).Replace('-','').ToLowerInvariant() } finally { $h.Dispose() }
     }
+    # Conservative strict JSON grammar, duplicate and case-collision guard.
+    function Assert-StrictJson([string]$json,[bool]$checkAuditDeadline) {
+        if (-not $json -or $json.Length -gt 32MB) { throw 'JSON_LENGTH' }
+        $lexer=[regex]::new('\G(?:[ \t\r\n]+|"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false|null|[\[\]{}:,])',[Text.RegularExpressions.RegexOptions]::CultureInvariant,[TimeSpan]::FromSeconds(2))
+        $stack=[Collections.Generic.Stack[object]]::new()
+        $stack.Push(@{kind='root';state='value';keys=$null})
+        $offset=0;$tokens=0
+        while($offset -lt $json.Length) {
+            if (($tokens % 256) -eq 0) {
+                Need-Time
+                if ($checkAuditDeadline -and ($null -eq $auditDeadline -or $auditDeadline.IsCancellationRequested)) { throw 'AUDIT_JSON_DEADLINE' }
+            }
+            $m=$lexer.Match($json,$offset)
+            if (-not $m.Success -or $m.Index -ne $offset -or $m.Length -le 0) { throw 'JSON_TOKEN' }
+            $offset += $m.Length;$tokens++
+            if ($tokens -gt 2000000) { throw 'JSON_TOKEN_CAP' }
+            $t=$m.Value
+            if ($t[0] -in @(' ',[char]9,[char]10,[char]13)) { continue }
+            $frame=$stack.Peek()
+            if ($frame.state -eq 'done') { throw 'JSON_TRAILING' }
+            if ($frame.state -in @('key','keyOrEnd')) {
+                if ($t -ceq '}' -and $frame.state -eq 'keyOrEnd') { [void]$stack.Pop();continue }
+                if ($t[0] -ne '"' -or $t.Length -lt 3) { throw 'JSON_KEY' }
+                $name=$t.Substring(1,$t.Length-2)
+                if ($name -notmatch '^[A-Za-z0-9_@.$-]{1,512}$' -or -not $frame.keys.Add($name)) { throw 'JSON_DUPLICATE_OR_UNSUPPORTED_KEY' }
+                $frame.state='colon';continue
+            }
+            if ($frame.state -eq 'colon') {
+                if ($t -cne ':') { throw 'JSON_COLON' }
+                $frame.state='value';continue
+            }
+            if ($frame.state -eq 'commaOrEnd') {
+                if (($frame.kind -eq 'object' -and $t -ceq '}') -or ($frame.kind -eq 'array' -and $t -ceq ']')) { [void]$stack.Pop();continue }
+                if ($t -cne ',') { throw 'JSON_COMMA_OR_END' }
+                if ($frame.kind -eq 'object') { $frame.state='key' } else { $frame.state='value' }
+                continue
+            }
+            if ($frame.state -eq 'valueOrEnd' -and $t -ceq ']') { [void]$stack.Pop();continue }
+            if ($frame.state -notin @('value','valueOrEnd')) { throw 'JSON_STATE' }
+            if ($frame.kind -eq 'root') { $frame.state='done' } else { $frame.state='commaOrEnd' }
+            if ($t -ceq '{') {
+                $stack.Push(@{kind='object';state='keyOrEnd';keys=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)})
+            } elseif ($t -ceq '[') {
+                $stack.Push(@{kind='array';state='valueOrEnd';keys=$null})
+            } elseif ($t -in @('}',']',':',',')) { throw 'JSON_VALUE' }
+            if ($stack.Count -gt 64) { throw 'JSON_DEPTH' }
+        }
+        if ($stack.Count -ne 1 -or $stack.Peek().state -ne 'done') { throw 'JSON_INCOMPLETE' }
+    }
+    function Test-JsonGuardFixtures {
+        $valid=@('{}','[]','{"a":1,"b":[true,false,null,{"a":"escaped \" quote"}]}','{"a":1,"b":{"a":2}}','{"@name":"base","@updated":"2026-12-03T00:00:00Z"}','{"id":[{"severity":0,"url":"https://example.invalid/advisory","versions":"(, 2.0.0)"}]}','{"a":-1.25e+3}','{"a":"\u0061"}',' [ ] ','{"a":{"b":[]},"A2":{}}')
+        $invalid=@('{"a":1,"a":2}','{"a":1,"A":2}','{"a":1,"\u0061":2}','{"x":{"a":1,"a":2}}','{"a":1,}','[1,]','{"a":01}','{"a":true false}','{"a" 1}','{"a":}','{"a":"\x41"}','{"a":1}[]','{"":1}','{"a":1 /*x*/}','{"a":[1,2}','[1 2]','{"a":+1}','{"a":1.}','{"a":NaN}','{"a":Infinity}')
+        $n=0
+        foreach($x in $valid) { Assert-StrictJson $x $false;$n++ }
+        foreach($x in $invalid) {
+            $rejected=$false
+            try { Assert-StrictJson $x $false } catch { $rejected=$true }
+            if (-not $rejected) { throw 'JSON_REJECTION_FIXTURE' }
+            $n++
+        }
+        return $n
+    }
+    function Read-PeX64([string]$path) {
+        Need-Time
+        $fs=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+        try {
+            $br=[IO.BinaryReader]::new($fs,[Text.Encoding]::UTF8,$true)
+            try {
+                if ($fs.Length -lt 512 -or $br.ReadUInt16() -ne 0x5a4d) { throw 'PE_DOS_HEADER' }
+                $fs.Position=0x3c;$off=$br.ReadUInt32()
+                if ($off -lt 64 -or $off -gt 1MB -or ([long]$off+26) -gt $fs.Length) { throw 'PE_OFFSET' }
+                $fs.Position=$off
+                if ($br.ReadUInt32() -ne 0x4550 -or $br.ReadUInt16() -ne 0x8664) { throw 'PE_MACHINE_NOT_X64' }
+                $fs.Position=[long]$off+20;$optionalSize=$br.ReadUInt16()
+                if ($optionalSize -lt 112 -or ([long]$off+24+$optionalSize) -gt $fs.Length) { throw 'PE_OPTIONAL_SIZE' }
+                $fs.Position=[long]$off+24
+                if ($br.ReadUInt16() -ne 0x20b) { throw 'PE_NOT_PE32_PLUS' }
+                return 'AMD64_PE32_PLUS'
+            } finally { $br.Dispose() }
+        } finally { $fs.Dispose() }
+    }
     function Small-Json([string]$p,[int]$cap) {
         $p=FixedLocal $p
         $it=Get-Item -LiteralPath $p -Force
         if ($it.PSIsContainer -or $it.Length -le 0 -or $it.Length -gt $cap) { throw 'JSON_FILE_SIZE' }
-        return ConvertFrom-Json -InputObject ([Text.UTF8Encoding]::new($false,$true).GetString([IO.File]::ReadAllBytes($p)))
+        $json=[Text.UTF8Encoding]::new($false,$true).GetString([IO.File]::ReadAllBytes($p))
+        Assert-StrictJson $json $false
+        return ConvertFrom-Json -InputObject $json
     }
     function Check-Acl([string]$p,[string[]]$owners,[string[]]$writers,[bool]$protected) {
         Need-Time
@@ -310,10 +395,12 @@ function Test-RangeFixtures {
         Need-Time
         $p=FixedLocal $p
         if (-not [IO.File]::Exists($p)) { throw 'TOOL_MISSING' }
+        $machine='MANAGED_OR_UNCHECKED'
+        if ($requireSigned) { $machine=Read-PeX64 $p }
         $info=[Diagnostics.FileVersionInfo]::GetVersionInfo($p)
         $sig=Get-AuthenticodeSignature -LiteralPath $p
         Need-Time
-        $row=[ordered]@{label=$label;sha256=(Hash-File $p 'SHA256');product_version=$info.ProductVersion;company=$info.CompanyName;signature_status=[string]$sig.Status;signer_sha256=$null}
+        $row=[ordered]@{label=$label;sha256=(Hash-File $p 'SHA256');product_version=$info.ProductVersion;company=$info.CompanyName;signature_status=[string]$sig.Status;signer_sha256=$null;pe_machine=$machine}
         $r.tools+= $row
         if ($info.CompanyName -notmatch '^Microsoft Corporation$' -or ($expectedVersion -and $info.ProductVersion -notmatch ('^'+[regex]::Escape($expectedVersion)+'(?:$|[.+ -])'))) { throw 'TOOL_IDENTITY' }
         if ($sig.Status -eq 'Valid') {
@@ -357,6 +444,7 @@ function Test-RangeFixtures {
             $stdout=[Text.StringBuilder]::new();$stderr=[Text.StringBuilder]::new()
             $ob=[char[]]::new(4096);$eb=[char[]]::new(4096)
             $ot=$proc.StandardOutput.ReadAsync($ob,0,$ob.Length);$et=$proc.StandardError.ReadAsync($eb,0,$eb.Length)
+            $lastScratchPoll=0L
             while ($null -ne $ot -or $null -ne $et -or -not $proc.HasExited) {
                 Need-Time
                 if (($sw.ElapsedMilliseconds-$beg) -ge $max) { throw 'TOOL_DEADLINE' }
@@ -369,6 +457,7 @@ function Test-RangeFixtures {
                     if ($n -eq 0) { $et=$null } else { [void]$stderr.Append($eb,0,$n);$et=$proc.StandardError.ReadAsync($eb,0,$eb.Length) }
                 }
                 if (($stdout.Length+$stderr.Length) -gt 2MB) { throw 'TOOL_OUTPUT_CAP' }
+                if (($sw.ElapsedMilliseconds-$lastScratchPoll) -ge 1000) { [void](Scratch-Check);$lastScratchPoll=$sw.ElapsedMilliseconds }
                 [Threading.Thread]::Sleep(20)
             }
             $row.exit_code=$proc.ExitCode
@@ -441,6 +530,8 @@ function Test-RangeFixtures {
         if ($pins.operation_id -cne $op -or $pins.basis_main -cne $basis -or $pins.packages.Count -ne 13 -or ($pins.packages | Measure-Object -Property bytes -Sum).Sum -ne 31104361) { throw 'MANIFEST' }
         $r.range_fixtures=Test-RangeFixtures
         if ($r.range_fixtures -ne 30) { throw 'RANGE_FIXTURES' }
+        $r.json_guard_fixtures=Test-JsonGuardFixtures
+        if ($r.json_guard_fixtures -ne 30) { throw 'JSON_GUARD_FIXTURES' }
         $globalDeadline=[Threading.CancellationTokenSource]::new((Remaining-Ms 1500))
         $sid=$id.User;$system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
         $admins='S-1-5-32-544';$private=@($sid.Value,$system.Value);$parentAllowed=@($sid.Value,$system.Value,$admins)
@@ -467,6 +558,10 @@ function Test-RangeFixtures {
         if ($files.Count -ne 15 -or @($files | Where-Object { $_.PSIsContainer -or $_.Name -cnotin $expected -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count -ne 0) { throw 'QUARANTINE_SET' }
         foreach($it in $files) {
             Check-Acl $it.FullName @($sid.Value,$system.Value,$admins) $private $false
+            $fileAcl=Get-Acl -LiteralPath $it.FullName
+            foreach($ace in $fileAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+                if ($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -notin $private) { throw 'QUARANTINE_FILE_PRIVATE_ACL' }
+            }
             $held+= [IO.File]::Open($it.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
         }
         $reservation=Small-Json (Join-Path $quarantine 'operation.json') 1MB
@@ -561,11 +656,14 @@ function Test-RangeFixtures {
         $client=[Net.Http.HttpClient]::new($handler);$client.Timeout=[TimeSpan]::FromSeconds(180)
         $auditDeadline=[Threading.CancellationTokenSource]::new((Remaining-Ms 600))
         $service=Get-OfficialPage 'https://data.nuget.org/v3/index.json' 1MB 'service'
+        Assert-StrictJson $service.text $true
         $index=ConvertFrom-Json -InputObject $service.text
+        if ($index.version -isnot [string] -or $index.version -notmatch '^3\.[0-9]+\.[0-9]+$' -or $index.resources -isnot [Array]) { throw 'SERVICE_INDEX_SCHEMA' }
         $resources=@($index.resources | Where-Object { @($_.'@type') -contains 'VulnerabilityInfo/6.7.0' })
         if ($resources.Count -ne 1) { throw 'VULNERABILITY_RESOURCE' }
         $idx=Get-OfficialPage $resources[0].'@id' 1MB 'index'
         if (-not $idx.text.TrimStart().StartsWith('[')) { throw 'VULNERABILITY_INDEX_SHAPE' }
+        Assert-StrictJson $idx.text $true
         $advertised=@(ConvertFrom-Json -InputObject $idx.text)
         if ($advertised.Count -lt 1 -or $advertised.Count -gt 16) { throw 'VULNERABILITY_PAGE_COUNT' }
         $names=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
@@ -573,7 +671,8 @@ function Test-RangeFixtures {
         $latest=[DateTimeOffset]::MinValue;$now=[DateTimeOffset]::UtcNow
         foreach($ad in $advertised) {
             if ($ad.'@name' -notmatch '^[A-Za-z0-9_-]{1,32}$' -or -not $names.Add($ad.'@name') -or -not $urls.Add($ad.'@id')) { throw 'VULNERABILITY_INDEX_ID' }
-            $stamp=[DateTimeOffset]::Parse([string]$ad.'@updated',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind)
+            if ($ad.'@updated' -isnot [string] -or $ad.'@updated' -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?(?:Z|[+-]\d{2}:\d{2})$' -or $ad.'@id' -isnot [string] -or $ad.'@name' -isnot [string]) { throw 'ADVISORY_INDEX_FIELDS' }
+            $stamp=[DateTimeOffset]::Parse($ad.'@updated',[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::None)
             if ($stamp -gt $now) { throw 'ADVISORY_FUTURE' };if ($stamp -gt $latest) { $latest=$stamp }
         }
         if (($now-$latest).TotalDays -gt 7) { throw 'ADVISORY_STALE' }
@@ -581,7 +680,8 @@ function Test-RangeFixtures {
             $page=Get-OfficialPage $ad.'@id' 32MB 'page'
             $page.record.updated=[string]$ad.'@updated'
             $body=$page.text.Trim()
-            if ($body -ceq '[]') { continue }
+            Assert-StrictJson $body $true
+            if ($body -match '^\[\s*\]$') { continue }
             if (-not $body.StartsWith('{') -or -not $body.EndsWith('}')) { throw 'ADVISORY_PAGE_SHAPE' }
             $doc=ConvertFrom-Json -InputObject $body
             foreach($prop in $doc.PSObject.Properties) {
@@ -589,7 +689,7 @@ function Test-RangeFixtures {
                 if ($auditDeadline.IsCancellationRequested) { throw 'AUDIT_DEADLINE' }
                 if ($prop.Name -cne $prop.Name.ToLowerInvariant() -or $prop.Name -notmatch '^[a-z0-9._-]+$' -or $prop.Value -isnot [Array] -or $prop.Value.Count -lt 1) { throw 'ADVISORY_PACKAGE_SHAPE' }
                 foreach($adv in $prop.Value) {
-                    if ($null -eq $adv -or $adv.severity -isnot [ValueType] -or $adv.severity -notin @(0,1,2,3) -or $adv.url -isnot [string] -or $adv.versions -isnot [string] -or -not $adv.versions.Trim()) { throw 'ADVISORY_ROW_SHAPE' }
+                    if ($null -eq $adv -or ($adv.severity -isnot [int] -and $adv.severity -isnot [long]) -or $adv.severity -notin @(0,1,2,3) -or $adv.url -isnot [string] -or $adv.versions -isnot [string] -or -not $adv.versions.Trim()) { throw 'ADVISORY_ROW_SHAPE' }
                     $uri=$null
                     if (-not [Uri]::TryCreate($adv.url,[UriKind]::Absolute,[ref]$uri) -or $uri.Scheme -cne 'https' -or $uri.UserInfo) { throw 'ADVISORY_REFERENCE' }
                 }
