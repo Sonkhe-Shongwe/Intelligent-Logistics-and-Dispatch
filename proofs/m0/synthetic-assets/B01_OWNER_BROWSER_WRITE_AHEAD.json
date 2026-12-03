@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "AS-P016-B01-OWNER-BROWSER-02",
-  "status": "PREPARED_AWAITING_OWNER_LOCAL_EXECUTION",
+  "status": "RECONCILED_BROWSER_TECHNICAL_PASS_CONFIRMATION_PENDING",
   "expected_parent_sha": "a895da213c9e9af59b517f18d590e6053f218577",
   "authority": "I have reviewed and approved the 16 synthetic sample images for visual quality and distinctness, confirm the consolidated archive is saved, and authorise continuation of the remaining bounded browser verification under existing R0 and security requirements.",
   "prior_browser_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_FINAL_REVIEW_2026-12-03.json",
@@ -20,5 +20,8 @@
     "actual_owner_browser": "NOT_RUN"
   },
   "expected_evidence": "Return actual generated LaPioche_P016_Browser_Receipt_*.json plus ordinary non-elevated browser confirmation. Independently check exact script/archive pins, 32 HTTP path responses/decoded dimensions, initial lazy deferral, no premature full load, eight visible labelled missing/corrupt fallbacks, page resource confinement, no script errors and scope. Provider terms previously reviewed; no blanket third-party rights guarantee, final rights/manifest/publication review remaining.",
-  "recovery": "One run only. Stop on unavailable existing Python, policy restriction, timeout or failure; no install, retry or security bypass. Reconcile exact receipt before further execution. P0.16 remains partial, P0 75%, no generation or publication."
+  "recovery": "One run only. Stop on unavailable existing Python, policy restriction, timeout or failure; no install, retry or security bypass. Reconcile exact receipt before further execution. P0.16 remains partial, P0 75%, no generation or publication.",
+  "actual_owner_browser": "PASS_BOUNDED_OWNER_BROWSER_REPORTED_AND_INDEPENDENTLY_REVIEWED; ordinary browser confirmation pending",
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_OWNER_BROWSER_RECEIPT_REVIEW_2026-12-03.json",
+  "consumed": true
 }
