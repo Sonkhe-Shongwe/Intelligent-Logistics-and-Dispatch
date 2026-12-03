@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-O03-SPLIT-01",
+  "batch": "AS-P016-B01",
+  "slot": "O03",
+  "date": "2026-12-03",
+  "write_ahead_sha": "5d12140cbfb97ef571e6618ee56f29fabd168090",
+  "disposition": "TECHNICAL_PASS_PRIVATE",
+  "generation": {
+    "invocations_observed": 1,
+    "returned_outputs": 1,
+    "generation_id": "c07ad924-8178-4fb0-bb28-5b99d9fa0cb9",
+    "provider_prompt_metadata": "EMPTY",
+    "source_sha256": "201cb019f3e3e71353bc24b629751545f7958bebeae4594b2b73b52120705180",
+    "source_bytes": 1937204,
+    "source_format": "PNG",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_mode": "RGB",
+    "quota_consumption": "UNKNOWN",
+    "paid_api_calls": 0,
+    "automatic_retries": 0
+  },
+  "source_pins": {
+    "processor_git_blob": "67121b9824aaaa96e4660885df1746d4309a1435",
+    "test_git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927"
+  },
+  "actual_processing": {
+    "environment": "Python 3.13.5/Pillow 12.3.0/libwebp 1.6.0; existing environment",
+    "prior_archive_sha256": "3b6ff268fcb82dcd35f17c128a4c50f6edbccc8477c98781f788e61713e1834c",
+    "prior_archive_integrity": "PASS",
+    "prior_files_unchanged": 34,
+    "prior_candidates": 13,
+    "prior_variants": 26,
+    "layout_review": "One rigid cab-over two-axle box truck, whole vehicle visible, navy/white/blue livery, no visible readable marks or plates; final rights review pending.",
+    "new_candidates": 1,
+    "new_variants": 2,
+    "new_variant_bytes": 53154,
+    "cumulative_candidates": 14,
+    "cumulative_variants": 28,
+    "cumulative_variant_bytes": 458170,
+    "no_upscaling": true,
+    "receipt_sha256": "bf8745b6625382259d11c384bf641b489c2cc25747050c02a8280d6ee8f8f1e7",
+    "audit_sha256": "a4e812022fdf76460ca4859b043171b3d827b0fc8bd2f3b2276e92c46c57ffd7",
+    "fixture_tests_this_turn": "NOT_RUN; existing record unchanged"
+  },
+  "asset": {
+    "asset_id": "P016-V02",
+    "entity_id": "P016-FLEET-02",
+    "synthetic": true,
+    "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+    "crop_box": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "crop_sha256": "96aaafc94811bcf8064ef17921575e2abfb4ac4852aa8858bec0daf30bb0518f",
+    "variants": {
+      "full": {
+        "width": 960,
+        "height": 640,
+        "bytes": 43708,
+        "sha256": "af84f53f5686163effc8ef36c013f4cd9cfb9750b7bf56e8e860a9c88eb5f5db",
+        "mime": "image/webp",
+        "quality": 88
+      },
+      "thumb": {
+        "width": 320,
+        "height": 213,
+        "bytes": 9446,
+        "sha256": "59cd866d2b977636d7cbdbca7536e27fda9fac3b218ea96f686819b65bfcb713",
+        "mime": "image/webp",
+        "quality": 88
+      }
+    }
+  },
+  "private_archive": {
+    "name": "LaPioche_Asset_Studio_Private_14_Candidates.zip",
+    "bytes": 8503107,
+    "sha256": "68ad6fed5873563e7ccabfdc9982a5a6f8e52d715e83b5c0aa2f9b3e1c77f368",
+    "files": 41,
+    "integrity": "PASS",
+    "owner_retention": "UNCONFIRMED; consolidation at milestone"
+  },
+  "acceptance": "P0.16 PARTIAL; P0 75/100 unchanged; no image publication"
+}

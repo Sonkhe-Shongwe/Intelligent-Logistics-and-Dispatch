@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "D182_O02_TECHNICAL_PASS_GOVERNANCE_HOLD",
+  "status": "B01_O03_TECHNICAL_PASS_O04_PREPARED",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
@@ -210,8 +210,9 @@
       "type": "vehicle",
       "vehicle_class": "medium-rigid",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_TECHNICAL_PASS_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-V03",
@@ -234,5 +235,5 @@
   ],
   "candidate_evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
   "approved_variant_count": 0,
-  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json"
+  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json"
 }

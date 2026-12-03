@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "AS-P016-B01-O03-SPLIT-01",
-  "status": "PREPARED_AWAITING_EXPLICIT_IMAGE_ONLY_ACTIVATION",
+  "status": "RECONCILED_TECHNICAL_PASS",
   "expected_parent_sha": "3ad85b2ac995c4b9e281bb309c957661e0a33eb2",
   "authority": "Owner accepted proposed split-turn workflow by saying 'okay lets do that' immediately after proposal to prepare and verify GitHub checkpoint, then click Generate image for image-only response. Single corrective O03 activation requires that explicit click/message; no automatic retry or cap extension. D-182 limits retained.",
   "slot": "O03",
@@ -21,5 +21,9 @@
   "additional_expenditure_zar": 0,
   "automatic_retries": 0,
   "activation": "Owner clicks Generate image and explicitly requests the single prepared image in next turn. No Git operations in generation turn; inspect result and reconcile actual bytes/count in next engineering turn before any further request.",
-  "recovery": "No duplicate click or replay. If unknown, non-start, excess, missing original, cost or mismatch, stop. Actual quota unknown. Prior counts are conservative recorded counts; no independent re-verification of previous tool failures in this turn. One more submission would remain after activation, insufficient for both remaining classes if O03 passes; cap change requires separate authority."
+  "recovery": "No duplicate click or replay. If unknown, non-start, excess, missing original, cost or mismatch, stop. Actual quota unknown. Prior counts are conservative recorded counts; no independent re-verification of previous tool failures in this turn. One more submission would remain after activation, insufficient for both remaining classes if O03 passes; cap change requires separate authority.",
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json",
+  "actual_invocations": 1,
+  "actual_outputs": 1,
+  "consumed": true
 }

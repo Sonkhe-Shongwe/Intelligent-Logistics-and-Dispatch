@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "AS-P016-B01-O04-SPLIT-01",
+  "status": "PREPARED_AWAITING_EXPLICIT_IMAGE_ONLY_ACTIVATION",
+  "expected_parent_sha": "5d12140cbfb97ef571e6618ee56f29fabd168090",
+  "authority": "D-180/D-182 and owner-approved split-turn workflow, next request after successful O03; explicit image-only activation required. No cap extension.",
+  "slot": "O04",
+  "asset_ids": [
+    "P016-V03"
+  ],
+  "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio image of a fictional logistics cargo delivery van. One generic medium-sized high-roof panel van with enclosed cargo compartment, no side cargo windows, complete vehicle and wheels visible, front three-quarter view, neutral light-grey background, restrained navy, white and blue geometric livery consistent with the two preceding truck images, realistic generic geometry and lighting, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
+  "prepared_at_utc": "2026-12-03T11:07:35.466Z",
+  "generation_submissions_this_preparation": 0,
+  "outputs_this_preparation": 0,
+  "max_submissions": 6,
+  "max_outputs": 5,
+  "prior_recorded_submissions": 5,
+  "prior_recorded_outputs": 3,
+  "allowed_submissions_this_activation": 1,
+  "allowed_outputs_this_activation": 1,
+  "additional_expenditure_zar": 0,
+  "automatic_retries": 0,
+  "activation": "Owner requests exactly one prepared O04 image in next image-only turn. No Git operations in generation turn; reconcile actual source bytes and outcome in next engineering turn.",
+  "recovery": "Stop on non-start, excess, unknown, cost, rights or invalid source; no automatic retry or duplicate click. After this activation the six-submission cap is exhausted; O05 needs separate cap authority. Preserve all previous evidence."
+}
