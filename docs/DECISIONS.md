@@ -479,3 +479,12 @@ D-187: Owner approves isolated P0.19 source-only preparation under R01–R09, in
 D-188: one-use owner-local read-only preflight approved through Administrator PowerShell, 13 pinned historical cache archive/sidecar reads, default x64 SDK/runtime directory metadata, scratch capacity and localhost certificate candidate metadata only; no acquisition, installation, build, host/controller activation, network requests or system changes. No trust change/private-key retrieval, no actual runtime/security clearance or P0 acceptance. Stop on mismatch or error; no replay. File handoff through chat only, no Git fetch or network command required. Existing D-187 guarded source unchanged.
 
 [Preflight handoff](engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md).
+
+
+## D-189 | Exact-file RemoteSigned correction and single preflight attempt (APPROVED)
+
+3 December 2026. Owner: "I approve removal of the internet-origin marker from only the exact hash-verified P0.19 preflight file and one new verified preflight attempt. Preserve RemoteSigned, strict R0 and all other security settings."
+
+D-189: owner explicitly approves removal of only Zone.Identifier from the exact verified D-188 local preflight file and one fresh bounded attempt, under unchanged RemoteSigned and all other security settings. No change to file contents, other streams/files, policy scopes, trust store, acquisition, install, build, controller activation, network requests, or M1. D-188 original attempt remains consumed. New wrapper attempt LAP-P019-PREFLIGHT-02 binds legacy embedded script operation LAP-P019-PREFLIGHT-01; no ambiguity or automatic retry.
+
+[Correction handoff](engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md).

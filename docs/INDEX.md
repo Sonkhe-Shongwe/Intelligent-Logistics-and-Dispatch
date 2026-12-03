@@ -274,3 +274,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-188 actual owner non-start](engineering/m0/P0_19_D188_PREFLIGHT_NONSTART_2026-12-03.json): unsigned PowerShell file blocked; attempt consumed, policy diagnosis pending.
 
 - [D-188 actual policy diagnosis](engineering/m0/P0_19_D188_POLICY_DIAGNOSIS_2026-12-03.md): RemoteSigned confirmed; fresh scoped correction approval pending.
+
+- [D-189 exact-file correction](engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md): fresh verified attempt 02 issued; owner result pending.
