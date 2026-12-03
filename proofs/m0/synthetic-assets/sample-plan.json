@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED_FOR_GENERATION",
+  "status": "APPROVED_D179_NOT_GENERATED",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
-  "method": "Proposed built-in ChatGPT Images within existing included allowance; no API or extra paid credits",
+  "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
     "portrait_count": 12,
     "vehicle_count": 4,
