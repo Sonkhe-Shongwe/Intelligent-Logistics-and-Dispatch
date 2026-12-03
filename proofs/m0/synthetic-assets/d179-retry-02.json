@@ -1,0 +1,20 @@
+{
+  "id": "D179-P016-SAMPLE-02",
+  "authority": "D-179 plus explicit owner retry request on 2026-12-03",
+  "status": "ISSUED_PENDING_RESULT",
+  "expected_parent_sha": "11643d1339661031b191adf7178401332b8eb531",
+  "previous_marker": "proofs/m0/synthetic-assets/d179-generation.json",
+  "plan": "proofs/m0/synthetic-assets/sample-plan.json",
+  "limits": {
+    "portrait_count": 12,
+    "vehicle_count": 4,
+    "total_candidate_images": 16,
+    "additional_cost_zar": 0,
+    "paid_api_calls": 0,
+    "new_accounts": 0,
+    "generation_invocations": 1
+  },
+  "method": "Included ChatGPT Images only; single 4x4 equal-cell contact sheet, row-major P01–P12 then V01–V04; fictional adults, generic vehicles; no real references or registrations; provisional Precision livery. Use actual output dimensions; do not upscale to fabricate resolution.",
+  "expected": "Actual image bytes, hash, dimensions, candidate and derivative review, rights/linkage/loading/fallback evidence",
+  "recovery": "Inspect actual tool outcome and bytes; no blind retry. If inaccessible, preserve in chat and request owner upload. No paid fallback, publication without review, or automatic acceptance."
+}
