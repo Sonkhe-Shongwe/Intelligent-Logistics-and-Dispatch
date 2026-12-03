@@ -1,0 +1,55 @@
+{
+  "id": "D179-P016-SAMPLE-03",
+  "authority": "D-179 plus explicit owner revised-method approval",
+  "status": "ISSUED_PENDING_RESULT",
+  "expected_parent_sha": "1ff180067a099eba4eb0254f4acdf5149df1201f",
+  "previous_marker": "proofs/m0/synthetic-assets/d179-retry-02.json",
+  "plan": "proofs/m0/synthetic-assets/sample-plan.json",
+  "limits": {
+    "portrait_count": 12,
+    "vehicle_count": 4,
+    "generation_outputs_max": 7,
+    "additional_cost_zar": 0,
+    "paid_api_calls": 0,
+    "new_accounts": 0
+  },
+  "outputs": [
+    {
+      "id": "S01",
+      "subjects": "P01–P04, four distinct fictional drivers",
+      "layout": "2x2 square, equal cells"
+    },
+    {
+      "id": "S02",
+      "subjects": "P05–P07 warehouse, P08 fleet-maintenance",
+      "layout": "2x2 square, equal cells"
+    },
+    {
+      "id": "S03",
+      "subjects": "P09 dispatch, P10 administration, P11 management, P12 finance",
+      "layout": "2x2 square, equal cells"
+    },
+    {
+      "id": "S04",
+      "subjects": "V01 articulated truck",
+      "layout": "individual landscape"
+    },
+    {
+      "id": "S05",
+      "subjects": "V02 medium rigid truck",
+      "layout": "individual landscape"
+    },
+    {
+      "id": "S06",
+      "subjects": "V03 delivery van",
+      "layout": "individual landscape"
+    },
+    {
+      "id": "S07",
+      "subjects": "V04 utility pickup",
+      "layout": "individual landscape"
+    }
+  ],
+  "method": "Built-in included ChatGPT Images only. Original targets unchanged. No real references, marks, plates or manufacturer-like emblems. Fictional Precision navy/white/blue livery. No upscaling, no automatic regeneration.",
+  "recovery": "Reconcile exact returned outputs before any retry. Stop on error, quota or cost hold. Preserve original bytes privately; do not publish until quality, rights, linkage, optimisation and actual browser loading/fallback checks pass."
+}
