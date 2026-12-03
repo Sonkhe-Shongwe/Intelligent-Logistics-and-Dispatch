@@ -1,0 +1,37 @@
+{
+  "id": "D179-P016-ISOLATED-06",
+  "authority": "Explicit owner acknowledgement of isolated05 output-count deviation and authorisation of one isolated P09–P12 2x2 sheet",
+  "status": "ISSUED_PENDING_RESULT",
+  "expected_parent_sha": "223f79ab70ab4cd9e3e8622c22d06c6d8f34b653",
+  "plan": "proofs/m0/synthetic-assets/sample-plan.json",
+  "prior_deviation": "Acknowledged by owner; excluded second isolated05 image preserved without reuse; no retroactive scope change",
+  "limits": {
+    "generation_outputs_max": 1,
+    "portrait_count": 4,
+    "additional_cost_zar": 0,
+    "paid_api_calls": 0,
+    "new_accounts": 0,
+    "automatic_retries": 0
+  },
+  "subjects": [
+    {
+      "id": "P016-P09",
+      "role": "dispatch planning"
+    },
+    {
+      "id": "P016-P10",
+      "role": "administration"
+    },
+    {
+      "id": "P016-P11",
+      "role": "management"
+    },
+    {
+      "id": "P016-P12",
+      "role": "finance analytics"
+    }
+  ],
+  "layout": "One standalone square 2x2, row-major; four distinct fictional adults in professional office attire, neutral studio background, no vehicles, other people, text, logos, or real references; crop-ready quadrants at least 512x512",
+  "method": "Included ChatGPT Images only; one output; actual bytes verified; no enlargement or automatic retry. Original target and publication boundaries unchanged.",
+  "recovery": "Inspect actual outcome; stop on failure, excess output, quota, cost, or nonconformity. No retry or excess-output reuse. Preserve originals privately; no publication until final rights and loading/fallback gates."
+}
