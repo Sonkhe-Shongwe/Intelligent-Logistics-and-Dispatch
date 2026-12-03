@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "operation_id": "D179-P016-ISOLATED-06",
+  "date": "2026-12-03",
+  "authority": "Explicit owner acknowledgement of isolated05 output-count deviation and authorisation of one isolated P09–P12 2x2 sheet",
+  "write_ahead_sha": "920ac330e8491721c383fe654127d17c2b603664",
+  "disposition": "RECONCILED_HELD_GENERATION_NOT_STARTED",
+  "prior_deviation": "Owner acknowledged isolated05 deviation; excluded output preserved without reuse.",
+  "generation": {
+    "method": "Built-in ChatGPT Images",
+    "authorised_outputs": 1,
+    "invocations_observed": 1,
+    "returned_outputs": 0,
+    "tool_response": "Image generation has not started. Retry the image tool call.",
+    "tool_requested_explicit_prompt": true,
+    "backend_or_quota_consumption": "UNKNOWN",
+    "actual_image_bytes": "NOT_RETURNED",
+    "automatic_retries": 0,
+    "additional_paid_api_calls": 0,
+    "new_accounts": 0,
+    "additional_expenditure_initiated_zar": 0
+  },
+  "tests": {
+    "image_decode": "NOT_RUN",
+    "layout": "NOT_RUN",
+    "crop_dimensions": "NOT_RUN",
+    "webp_variants": "NOT_RUN",
+    "final_rights_loading_fallback": "NOT_RUN",
+    "new_candidates": 0,
+    "published_assets": 0
+  },
+  "acceptance": "P0.16 PARTIAL; prior eight private candidates and sixteen technical-budget-passing variants retained without new credit. P0 15/20=75%, P0-D1/2. No M1.",
+  "recovery": "Owner explicitly prohibited automatic retry. Stop and reconcile. New explicit isolated P09–P12 request required before any invocation, with fresh write-ahead; no paid fallback or excess-output reuse."
+}

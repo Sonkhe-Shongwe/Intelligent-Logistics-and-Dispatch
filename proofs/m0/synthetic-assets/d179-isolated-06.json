@@ -1,7 +1,7 @@
 {
   "id": "D179-P016-ISOLATED-06",
   "authority": "Explicit owner acknowledgement of isolated05 output-count deviation and authorisation of one isolated P09–P12 2x2 sheet",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_HELD_GENERATION_NOT_STARTED",
   "expected_parent_sha": "223f79ab70ab4cd9e3e8622c22d06c6d8f34b653",
   "plan": "proofs/m0/synthetic-assets/sample-plan.json",
   "prior_deviation": "Acknowledged by owner; excluded second isolated05 image preserved without reuse; no retroactive scope change",
@@ -33,5 +33,17 @@
   ],
   "layout": "One standalone square 2x2, row-major; four distinct fictional adults in professional office attire, neutral studio background, no vehicles, other people, text, logos, or real references; crop-ready quadrants at least 512x512",
   "method": "Included ChatGPT Images only; one output; actual bytes verified; no enlargement or automatic retry. Original target and publication boundaries unchanged.",
-  "recovery": "Inspect actual outcome; stop on failure, excess output, quota, cost, or nonconformity. No retry or excess-output reuse. Preserve originals privately; no publication until final rights and loading/fallback gates."
+  "recovery": "Inspect actual outcome; stop on failure, excess output, quota, cost, or nonconformity. No retry or excess-output reuse. Preserve originals privately; no publication until final rights and loading/fallback gates.",
+  "result": {
+    "invocations_observed": 1,
+    "returned_outputs": 0,
+    "tool_outcome": "NOT_STARTED_REPORTED",
+    "automatic_retries": 0,
+    "new_candidates": 0,
+    "approved_published_variants": 0,
+    "quota_consumption": "UNKNOWN",
+    "additional_expenditure_initiated_zar": 0,
+    "consumed": true
+  },
+  "evidence": "docs/engineering/m0/P0_16_D179_ISOLATED06_RECEIPT_2026-12-03.json"
 }
