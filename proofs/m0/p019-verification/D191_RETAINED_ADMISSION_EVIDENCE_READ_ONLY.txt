@@ -1,0 +1,76 @@
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-StrictMode -Version Latest
+    $result = [ordered]@{ schema_version=1; evidence_id='LAP-P019-ADMISSION-READ-01'; status='HELD'; reason='READ_ONLY_EVIDENCE'; source_operation='LAP-P019-VERIFY-02'; source_snapshot_sha256='e885f00299cc6915f77b22e007bd69f9ed9cc2b95ba4a15c89559c58db46e45a'; packages=@(); build_documents=@(); sqlite_licence=$null; network_requests=0; signature_invocations=0; archive_reads=0; installations=0; restores=0; builds=0; additional_expenditure_zar=0 }
+    try {
+        if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'WINDOWS_POWERSHELL_51_REQUIRED' }
+        $root = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)) 'LaPioche_P019_Review_D191_02'
+        $item = Get-Item -LiteralPath $root -Force
+        if (-not $item.PSIsContainer) { throw 'ROOT_TYPE' }
+        for ($ancestor=$item; $null -ne $ancestor; $ancestor=$ancestor.Parent) {
+            if ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'REPARSE_PATH' }
+        }
+        function Read-Bound([string]$name,[string]$expected,[long]$cap) {
+            if ($name -notmatch '^[A-Za-z0-9_.-]+$' -or $expected -notmatch '^[a-fA-F0-9]{64}$') { throw 'FILE_BINDING' }
+            $path = Join-Path $root $name
+            $it = Get-Item -LiteralPath $path -Force
+            if ($it.PSIsContainer -or ($it.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $it.Length -le 0 -or $it.Length -gt $cap) { throw 'FILE_LIMIT_OR_TYPE' }
+            $stream=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+            try {
+                if ($stream.Length -le 0 -or $stream.Length -gt $cap) { throw 'STREAM_LIMIT' }
+                $bytes=[byte[]]::new([int]$stream.Length);$offset=0
+                while($offset -lt $bytes.Length) {
+                    $n=$stream.Read($bytes,$offset,$bytes.Length-$offset)
+                    if ($n -le 0) { throw 'SHORT_READ' }
+                    $offset+=$n
+                }
+                $hash=[Security.Cryptography.SHA256]::Create()
+                try { $actual=[BitConverter]::ToString($hash.ComputeHash($bytes)).Replace('-','').ToLowerInvariant() } finally { $hash.Dispose() }
+                if ($actual -cne $expected.ToLowerInvariant()) { throw 'FILE_HASH_MISMATCH' }
+                return [Text.UTF8Encoding]::new($false,$true).GetString($bytes)
+            } finally { $stream.Dispose() }
+        }
+        $prior=ConvertFrom-Json -InputObject (Read-Bound 'receipt.json' $result.source_snapshot_sha256 1MB)
+        if ($prior.operation_id -cne $result.source_operation -or $prior.packages.Count -ne 13 -or $prior.commands.Count -ne 14 -or $prior.build_documents.Count -ne 9) { throw 'SNAPSHOT_SCOPE' }
+        $i=0
+        foreach($pkg in $prior.packages) {
+            $i++
+            if ($pkg.id -notmatch '^[a-z0-9._-]+$' -or $pkg.version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'PACKAGE_IDENTITY' }
+            $label='verify_'+$i
+            $cmd=@($prior.commands | Where-Object { $_.label -ceq $label })
+            if ($cmd.Count -ne 1 -or $cmd[0].exit_code -ne 0 -or -not $cmd[0].exit_confirmed) { throw 'LOG_SCOPE' }
+            $log=Read-Bound ($label+'.log') $cmd[0].log_sha256 2MB
+            $selected=@($log -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^(Signature type:|Signature Hash Algorithm:|Subject Name:|Issued by:|Valid from:|Timestamp:|SHA256 hash:|Service index:|Successfully verified package |Verifying (the )?(author|repository) .+with (timestamping service )?certificate:$)' })
+            if ($selected.Count -gt 160) { throw 'SIGNATURE_LINE_CAP' }
+            $safe=@($selected | ForEach-Object {
+                if ($_.Length -gt 600 -or $_ -match '(?i)([a-z]:[\\/]|\\\\|/Users/|/home/|@|[?&](token|key|password)=)') { '[REDACTED_PUBLIC_FIELD_REVIEW_REQUIRED]' } else { $_ }
+            })
+            $inv=ConvertFrom-Json -InputObject (Read-Bound ($pkg.id+'.'+$pkg.version+'.inventory.json') $pkg.inventory_sha256 2MB)
+            if ($inv.id -cne $pkg.id -or $inv.version -cne $pkg.version -or $inv.entries.Count -ne $pkg.entry_count) { throw 'INVENTORY_SCOPE' }
+            $notices=@($inv.entries | Where-Object { $_.path -match '(?i)(^|/)[^/]*(licen[cs]e|copying|notice|copyright|third.party)[^/]*$' } | ForEach-Object { [ordered]@{path=$_.path;bytes=$_.bytes;sha256=$_.sha256} })
+            $result.packages+= [ordered]@{id=$pkg.id;version=$pkg.version;log_sha256=$cmd[0].log_sha256;inventory_sha256=$pkg.inventory_sha256;signature_lines=$safe;warning_pattern_match=($log -match '(?im)(\bNU[0-9]{4}\b|^\s*(warning|error)\s*[: ])');diagnostic_keyword_count=[regex]::Matches($log,'(?i)\b(?:warning|error|failed|failure|untrusted|revoked|unable|not trusted)\b').Count;notices=$notices}
+            foreach($d in @($prior.build_documents | Where-Object { $_.path.StartsWith($pkg.id+'/'+$pkg.version+'/',[StringComparison]::Ordinal) })) {
+                $rel=$d.path.Substring(($pkg.id+'/'+$pkg.version+'/').Length)
+                $entry=@($inv.entries | Where-Object { $_.path -ceq $rel })
+                if ($entry.Count -ne 1 -or $entry[0].sha256 -cne $d.sha256 -or $entry[0].bytes -gt 65536 -or $null -eq $entry[0].PSObject.Properties['text']) { throw 'BUILD_TEXT_SCOPE' }
+                $result.build_documents+= [ordered]@{path=$d.path;sha256=$d.sha256;text=$entry[0].text}
+            }
+            if ($pkg.id -ceq 'sqlite') {
+                $lic=@($inv.entries | Where-Object { $_.path -ceq $pkg.licence_value })
+                if ($lic.Count -ne 1 -or $lic[0].bytes -gt 65536 -or $null -eq $lic[0].PSObject.Properties['text']) { throw 'SQLITE_LICENCE_SCOPE' }
+                $result.sqlite_licence=[ordered]@{path=$lic[0].path;sha256=$lic[0].sha256;text=$lic[0].text}
+            }
+        }
+        if ($result.packages.Count -ne 13 -or $result.build_documents.Count -ne 9 -or $null -eq $result.sqlite_licence) { throw 'EVIDENCE_COUNT' }
+        $result.status='REVIEW_REQUIRED'
+        $result.reason='RETAINED_EVIDENCE_EXTRACTED'
+    } catch {
+        $m=$_.Exception.Message
+        $result.reason=if ($m -match '^[A-Z_0-9]{3,100}$') { $m } else { 'READ_ONLY_EXCEPTION' }
+        $result.error_type=$_.Exception.GetType().Name
+    }
+    $out='LAP_P019_ADMISSION_EVIDENCE '+($result | ConvertTo-Json -Depth 10 -Compress)
+    if ($out.Length -gt 262144) { $out='LAP_P019_ADMISSION_EVIDENCE {"status":"HELD","reason":"OUTPUT_CAP"}' }
+    try { Set-Clipboard -Value $out -ErrorAction Stop } catch { Write-Host 'CLIPBOARD UNAVAILABLE - copy terminal output manually' }
+    Write-Output $out
+}

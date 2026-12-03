@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-VERIFY-04-RECONCILED",
-    "parent_sha": "b08c4b1f481b533c02db7cdc6cadd42550d18ee5",
+    "id": "LAP-P019-ADMISSION-REVIEW-READ-ONLY-HANDOFF",
+    "parent_sha": "8279ba1777386b36999e0f013f6a3201b21fb2ca",
     "date": "2026-12-03",
-    "scope": "Successful six-lane verification evidence collected; exact owner terminal reconciled, full advertised advisory coverage reports no matches; independent admission review outstanding",
+    "scope": "Exact historic identity and build/native pins reconciled; minimal read-only retained evidence export prepared and requested; no new verification activation or acceptance",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,16 +149,17 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "REVIEW",
-    "scope": "VERIFY-04 consumed/reconciled all six lanes REVIEW_REQUIRED; 13 exact pins no matches in retrieved feed, 69 runtime fixtures, no execution holds. Independent admission review outstanding.",
-    "next_action": "Consolidate proportionate admission review against D-191 plan and D-156 using retained evidence, historical reviewed import/native pins and minimal privacy-safe read-only signer/timestamp/licence/build evidence if needed; review exact remaining SDK/runtime/native advisory requirements. No replay, no new network/technical operation without applicable authority. Prepare bounded next decision for TLS/Python/privilege and locked restore/build only after admission review.",
+    "scope": "Consolidated admission review: exact 13 historical/current identity pins, nine build hashes and native hash reconciled, current package advisory coverage complete. Remaining actual signer/timestamp/licence/import text review via one read-only retained data export.",
+    "next_action": "Owner copy exact pinned D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt into Administrator Windows PowerShell 5.1 once and paste clipboard result. Read-only existing evidence export, not VERIFY-04 replay; no network/archive/tool invocation or new technical activation. Review material fields privately; then prepare separately authorised next admission/build decision.",
     "read": [
+      "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
+      "proofs/m0/p019-verification/D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt",
       "docs/engineering/m0/P0_19_D191_VERIFY_04_RECONCILIATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_D191_VERIFY_04_OWNER_TERMINAL_2026-12-03.txt",
       "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
-      "docs/engineering/m0/P0_19_D191_VERIFY_02_OWNER_SNAPSHOT_2026-12-03.json",
-      "proofs/m0/p019-verification/D191_VERIFY_04_INPUTS.json",
-      "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
+      "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+      "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
@@ -179,7 +180,8 @@
       "Exact retained public 507-byte advisory index SHA256 b297cdc50f5edcb3bbd8563d03eb0a738b784e29155e5dc713946ce78663a478 matched owner terminal digest; both valid raw ISO timestamps and expected URLs, runtime decoded type/guard cause unconfirmed. Read-only diagnostic only.",
       "Owner diagnostic reports System.Object[] for all three fields, confirming nested array capture, not malformed timestamps. Prepared VERIFY-04 assignment-first direct-element enumeration and nine actual Windows fixture checks before network; fixtures not yet executed. Downstream validation unchanged.",
       "VERIFY-04 issued under D-143/D-191/D-192 after exact owner parser diagnostic; Git source/body/inputs and unchanged downstream guards verified. Nine Windows fixtures run before network, actual execution NOT_RUN; no acceptance credit.",
-      "VERIFY-04 actual terminal reconciled: all six lanes REVIEW_REQUIRED, 69 runtime fixtures, 4 HTTP 200 responses and both exact advertised pages, 13/13 no match in retrieved feed, 4.017s, R0, no new signature commands. Independent admission review remains; no P0 credit, no replay."
+      "VERIFY-04 actual terminal reconciled: all six lanes REVIEW_REQUIRED, 69 runtime fixtures, 4 HTTP 200 responses and both exact advertised pages, 13/13 no match in retrieved feed, 4.017s, R0, no new signature commands. Independent admission review remains; no P0 credit, no replay.",
+      "Consolidated admission review: 13/13 historical exact D118 identity pins, nine document pins, two historical selected import paths and native hash reconciled; remaining retained public metadata/text review. Read-only export source pinned, no new verification or acceptance; actual runtime NOT_RUN."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -496,6 +498,14 @@
       "receipt_path": "docs/engineering/m0/P0_19_D191_VERIFY_04_OWNER_TERMINAL_2026-12-03.txt",
       "receipt_blob": "21d27ff6cccf7badf35476adc76516eb87b4ad7a",
       "review": "SIX_LANES_REVIEW_REQUIRED_NO_MATCH_IN_RETRIEVED_FEED"
+    },
+    "retained_evidence_read": {
+      "id": "LAP-P019-ADMISSION-READ-01",
+      "status": "REQUESTED",
+      "path": "proofs/m0/p019-verification/D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt",
+      "blob": "18a1f4b806a3b1e6b3c0fbaea583eaf8429721a7",
+      "source_snapshot_sha256": "e885f00299cc6915f77b22e007bd69f9ed9cc2b95ba4a15c89559c58db46e45a",
+      "scope": "read-only fixed retained evidence, no network or external tools; clipboard only"
     }
   },
   "operation": {
