@@ -15,3 +15,7 @@ D-179 approves bounded sample only, within included ChatGPT Images allowance, 12
 Latest D-179 [revised03 receipt](../engineering/m0/P0_16_D179_REVISED03_RECEIPT_2026-12-03.json): owner authorised seven outputs, actual first output was a 1536x1024 montage rather than a standalone portrait sheet. Six outputs not run, no new approved imagery, prior evidence unchanged. New isolated generation request required before another attempt; no automatic repeat, target reduction or paid fallback.
 
 Latest D-179 [isolated04 actual receipt](../engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json): four driver candidates, eight private WebP variants meet size and byte budgets; no approved publication or extra acceptance points. Prior generation occurred before write-ahead; retrospective reconciliation only. Next isolated P05–P08 request requires explicit authority and pre-execution record. Live state owns current routing; earlier holds are historical.
+
+## Asset Studio workflow proposal (3 December 2026)
+
+[Asset Studio production proposal](ASSET_STUDIO_PRODUCTION_PROPOSAL.md) consolidates the ChatGPT-only research, eight recorded technical candidate passes, focused prompts, proposed offline processing and bounded five-output completion batch. Proposal only; no scope/governance change or generation authority inferred. Isolated06 remains consumed; current D-179 restrictions and P0.16 acceptance unchanged.

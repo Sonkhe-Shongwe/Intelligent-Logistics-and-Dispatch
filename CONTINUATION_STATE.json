@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D179-ISOLATED06-RECONCILED",
-    "parent_sha": "920ac330e8491721c383fe654127d17c2b603664",
+    "id": "LAP-ASSET-STUDIO-PROPOSAL-20261203",
+    "parent_sha": "638b323d14e0730701c7c431d0892d1f78d7c9b9",
     "date": "2026-12-03",
-    "scope": "Record actual tool non-start, no returned image, honour no automatic retry",
+    "scope": "Document ChatGPT-only Asset Studio production proposal, preserve existing operation and acceptance",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-07-SYNTHETIC-ASSET-PROOF-PREPARATION",
     "status": "BLOCKED",
-    "scope": "Isolated06 tool reported not started and returned no image; no retry. Prior eight private conforming candidates preserved, final rights/loading/publication outstanding.",
-    "next_action": "Await new explicit isolated P09–P12 request before another generation invocation; fresh write-ahead required, one output only, strict R0 and no automatic retry. Do not replay isolated06 or reuse excluded isolated05 output.",
+    "scope": "P0.16 PARTIAL: eight historical technical candidate passes; isolated06 consumed, no new output. Asset Studio workflow proposal prepared; revised B01 batch and governance not authorised.",
+    "next_action": "Review and explicitly approve or amend docs/specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md, including bounded B01 five-submission/five-output interactive batch, durable per-slot journal, and exact authority for minimal offline processing preparation/testing. No generation or workflow amendment inferred. Existing isolated06 consumed; no replay, excluded isolated05 output never reuse; strict R0. Recover original bytes before publication.",
     "read": [
+      "docs/specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md",
       "docs/engineering/m0/P0_16_D179_ISOLATED06_RECEIPT_2026-12-03.json",
       "proofs/m0/synthetic-assets/d179-isolated-06.json",
       "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
@@ -176,7 +177,8 @@
       "Revised03 consumed: one returned nonconforming 1536x1024 montage, actual PNG decoded and hashed; remaining six outputs not run, no new approved assets/credit.",
       "Isolated04 actual four-driver sheet passed dimension/byte budgets, eight private variants, no new acceptance points. Prior turn omitted write-ahead; reconciled retrospectively, no replay.",
       "Isolated05: first sheet 4 candidates/8 budget-passing private variants; second output exceeded cap and held, no derivatives or publication from extra. No additional P0 credit.",
-      "Isolated06: verified write-ahead; one invocation reported not started; zero outputs, no retry, prior deviation acknowledged, prior candidates preserved, no new acceptance credit."
+      "Isolated06: verified write-ahead; one invocation reported not started; zero outputs, no retry, prior deviation acknowledged, prior candidates preserved, no new acceptance credit.",
+      "Asset Studio proposal prepared from official source research and D-179 receipts; proposed B01, no new approval or execution, P0 unchanged."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
