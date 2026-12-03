@@ -1,0 +1,35 @@
+{
+  "id": "D179-P016-ISOLATED-05",
+  "authority": "Explicit owner authorisation of one isolated P05–P08 2x2 sheet",
+  "status": "ISSUED_PENDING_RESULT",
+  "expected_parent_sha": "9197538a00247e9b3b318a94523c3c85b9a1a8ba",
+  "plan": "proofs/m0/synthetic-assets/sample-plan.json",
+  "limits": {
+    "generation_outputs_max": 1,
+    "portrait_count": 4,
+    "additional_cost_zar": 0,
+    "paid_api_calls": 0,
+    "new_accounts": 0
+  },
+  "subjects": [
+    {
+      "id": "P016-P05",
+      "role": "warehouse"
+    },
+    {
+      "id": "P016-P06",
+      "role": "warehouse"
+    },
+    {
+      "id": "P016-P07",
+      "role": "warehouse"
+    },
+    {
+      "id": "P016-P08",
+      "role": "fleet-maintenance"
+    }
+  ],
+  "layout": "Standalone square 2x2, row-major; four distinct fictional adults, no vehicles, other employees, text, real references or marks; neutral studio background and navy workwear; warehouse PPE and maintenance attire; crop-ready quadrants at least 512x512",
+  "method": "Included ChatGPT Images only. Actual output bytes and dimensions verified, no enlargement. Original target and publication boundaries unchanged.",
+  "recovery": "Inspect actual returned output before repeat; stop if error, quota, cost or nonconformity. No automatic retry. Preserve original privately and review derivatives; no publication until final rights and loading/fallback gates."
+}
