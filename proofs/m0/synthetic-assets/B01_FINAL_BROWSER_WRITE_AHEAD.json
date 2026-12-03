@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "AS-P016-B01-FINAL-BROWSER-01",
-  "status": "ISSUED",
+  "status": "RECONCILED_HELD_ADMINISTRATOR_POLICY",
   "authority": "D-179/D-180 bounded G18-04 final static browser verification; owner continuation 'next'; no generation, implementation or image publication",
   "expected_parent_sha": "f7736e1ac79ff01aee3843f692d320a1b6c8ff99",
   "archive_sha256": "0ffe9c824ec50f21f876309be9bb2c53958c5ffdae8a198ea2aad77547ee094e",
@@ -15,5 +15,7 @@
   },
   "scope": "Existing non-root oai account, installed Chromium/Playwright, chromium_sandbox=True; local loopback-only exact asset fixture; actual lazy deferral, 32 decoded variants and eight intended missing/corrupt fallback cases, HTTP evidence. No sandbox bypass, install, paid service, new generation, owner device, or publication of imagery.",
   "expected_evidence": "Actual browser result and request log, precise failures if held; owner visual review and rights remain separate",
-  "recovery": "Stop if sandbox cannot launch or actual test fails. Preserve exact evidence; no unsafe fallback. P0.16 remains partial until original gates and owner human review pass."
+  "recovery": "Stop if sandbox cannot launch or actual test fails. Preserve exact evidence; no unsafe fallback. P0.16 remains partial until original gates and owner human review pass.",
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_FINAL_REVIEW_2026-12-03.json",
+  "consumed": true
 }

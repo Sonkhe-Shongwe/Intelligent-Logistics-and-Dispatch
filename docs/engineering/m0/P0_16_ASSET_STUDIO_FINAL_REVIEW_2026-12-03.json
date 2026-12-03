@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-FINAL-BROWSER-01",
+  "date": "2026-12-03",
+  "write_ahead_sha": "a1d70d0ba9a0635be43ff499ea70ebfda8e8906f",
+  "disposition": "PRIVATE_MANIFEST_AND_TECHNICAL_AUDIT_PASS_BROWSER_HELD_HUMAN_REVIEW_PENDING",
+  "archive": {
+    "name": "LaPioche_Asset_Studio_Private_16_Candidates.zip",
+    "bytes": 12222932,
+    "sha256": "0ffe9c824ec50f21f876309be9bb2c53958c5ffdae8a198ea2aad77547ee094e",
+    "files": 50,
+    "zip_integrity": "PASS",
+    "owner_retention": "UNCONFIRMED"
+  },
+  "technical": {
+    "processor_git_blob": "67121b9824aaaa96e4660885df1746d4309a1435",
+    "test_git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927",
+    "fixture_tests": "20/20 PASS; 1.798 seconds",
+    "audit": "Fresh processor audit PASS; 16 assets, 32 variants; 580512 bytes",
+    "manifest": "PRIVATE_REVIEW_ONLY_NOT_PUBLICATION_MANIFEST; unique asset/entity/crop hashes (16 each), 32 unique variant URIs and SHA256, source hashes/decoded dimensions/size verified",
+    "manifest_sha256": "4e18f99d5d4391d6811a7d9a9205fcf02d7e4c7cb2ce6f98d1499051c09c8a55",
+    "visual": "Preliminary AI-assisted cross-sheet inspection of 16-image reduced grid: consistent style, distinct appearances, expected roles/classes, no obvious readable marks or plates; similar styling of P01/P05 and P02/P08 warrants human review. Not full-size human review or proof of uniqueness; no biometric identity matching."
+  },
+  "rights": {
+    "status": "PROVIDER_TERMS_REVIEWED_HUMAN_AND_THIRD_PARTY_REVIEW_PENDING",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_effective": "2026-01-01",
+    "sharing_url": "https://openai.com/policies/sharing-publication-policy/",
+    "findings": "As between user and OpenAI, output owned by user to extent permitted by law; output may be non-unique, rights of others and human appropriateness review remain. Sharing policy requires manual review, attribution and clear AI disclosure. No exclusive copyright, trademark or redistribution clearance inferred. Source generation version UNKNOWN where unverified. Final owner review and publication decision pending."
+  },
+  "browser": {
+    "status": "HELD_ADMINISTRATOR_POLICY",
+    "version": "Chromium 144.0.7559.96",
+    "uid": 1000,
+    "sandbox_requested": true,
+    "actual_launch": true,
+    "navigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR at loopback fixture",
+    "http_requests": 0,
+    "external_page_requests": 0,
+    "page_errors": 0,
+    "checks": "NOT_RUN: lazy deferral, full/thumb loading, missing/corrupt fallback",
+    "result_sha256": "e337f836bcf6858f666688c1563b4f7370fda5b2e4a892171df196f3c88b8e6f",
+    "attempts": 1,
+    "unsafe_fallback": false,
+    "owner_windows_run": "NOT_RUN"
+  },
+  "private_evidence": {
+    "name": "LaPioche_P016_Final_Review_Evidence.zip",
+    "bytes": 1377050,
+    "sha256": "38fdfb308cf72b79f2f74e8506f446d2668bf6a57d658bd8a62ae261f91baa40",
+    "integrity": "PASS",
+    "gallery": {
+      "name": "LaPioche_Private_Asset_Review.html",
+      "bytes": 672359,
+      "sha256": "ec8d4b672c8ce74f6104523a9e57aa5ba0593b1fe2e3bfce2fb2174df05e2326"
+    },
+    "source_pins": {
+      "prepare_review.py": "6214dc3c09abf34cfce0711fb71ed6b7fed12816105d3e24d0bdd416212600e7",
+      "test_browser.py": "5168e347d450444ba4dcc13b9e583587b6d1e5f63c498d33f99d6cb754a9c484",
+      "private_manifest.json": "4e18f99d5d4391d6811a7d9a9205fcf02d7e4c7cb2ce6f98d1499051c09c8a55",
+      "fixture.html": "de5bab93bf58b8758e4317c3d165b290c6e4eec18dc8e6b48e7b810d0f671573",
+      "fixture.css": "f8d112f96a75eaadfe906d607a6c5c98eee162dc8d26a7f7d1a4788fa93502dc",
+      "fixture.js": "5888fd5290af4a4423d59d362bfa656b1f7bd70385c824b01cae3cb232cb6b18"
+    },
+    "retention": "Session artifacts; owner retention unknown."
+  },
+  "generation": "NOT_RUN; closed batch 7 recorded submissions and 5 outputs retained",
+  "published_images": 0,
+  "additional_expenditure_initiated_zar": 0,
+  "acceptance": "P0.16 PARTIAL, P0 15/20=75/100; no new acceptance points",
+  "next": "B01 remains closed to generation. Owner review the single full-size private HTML gallery and confirm distinctness, role/class, absence of objectionable marks, rights/provenance and retention of the consolidated private archive. Browser proof HELD by sandbox environment administrator policy; do not bypass. Prepare a bounded ordinary-browser local proof using existing owner browser only if required; verify actual loading and fallback, then final evidence review and approved sample publication under D-179. No P0.16 credit before all gates."
+}

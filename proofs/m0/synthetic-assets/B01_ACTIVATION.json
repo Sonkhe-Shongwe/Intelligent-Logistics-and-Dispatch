@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "GENERATION_COMPLETE_TECHNICAL_PASS_FINAL_GATES_PENDING",
+  "status": "GENERATION_COMPLETE_FINAL_BROWSER_HELD_HUMAN_REVIEW_PENDING",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 7,
   "max_outputs": 5,
@@ -159,5 +159,5 @@
   "generation_outputs_owner_reported": 1,
   "total_known_submissions_including_owner_reported": 7,
   "total_known_outputs_including_owner_reported": 5,
-  "recovery": "All B01 slots consumed; seven recorded submissions and five outputs (includes owner-reported O01 and prior recorded non-starts). No further generation. Preserve and audit consolidated private archive; final cross-sheet visual distinctness, rights/provenance review, complete manifest and actual browser thumbnail/full/lazy-loading and missing/corrupt fallback proof before acceptance or reviewed sample publication. Owner archive retention not yet confirmed. No M1 or new spending."
+  "recovery": "B01 remains closed to generation. Owner review the single full-size private HTML gallery and confirm distinctness, role/class, absence of objectionable marks, rights/provenance and retention of the consolidated private archive. Browser proof HELD by sandbox environment administrator policy; do not bypass. Prepare a bounded ordinary-browser local proof using existing owner browser only if required; verify actual loading and fallback, then final evidence review and approved sample publication under D-179. No P0.16 credit before all gates."
 }
