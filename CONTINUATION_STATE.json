@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D190-ACQUISITION-RECONCILED",
-    "parent_sha": "66e382b26d8fdfc27cf11d9e2e64bff28f4988bd",
+    "id": "LAP-P019-QUARANTINE-VERIFICATION-DECISION",
+    "parent_sha": "cf30b2795271e12700f2d5ebc5fc6859e5e79416",
     "date": "2026-12-03",
-    "scope": "Actual owner D-190 acquisition receipt reconciled, 13/13 matched quarantined, admission preparation next; P0.19 NOT_RUN",
+    "scope": "Bounded V01–V06 quarantine/security verification plan prepared, fresh owner approval pending, P0.19 NOT_RUN",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "READY",
-    "scope": "D-190 archive acquisition reconciled and consumed, 13/13 exact archives reported matched and quarantined. Next read-only preparation of exact structure/content-signature/notice/native/import and fresh complete audit admission; actual tool/TLS/ACL recheck pending. No further owner-local action, download, trust change, restore/build/CI/host activation or M1 yet. P0.19 NOT_RUN.",
-    "next_action": "Prepare separately authorised bounded archive-only security admission verification plan: rehash exact D-190 private quarantine and inspect ZIP structure, limits, notices, native win-x64/CLI exclusion, NuGet import/assets and signed content/signatures; verify actual trusted SDK/tool identity before executing any tool; plan fresh official complete exact 13-identity advisory check and scoped chain/revocation/audit traffic without restore or package execution. Clarify actual TLS candidate separately. Read-only documentary/source preparation under existing authority, no owner-local command or new network operation until explicit approval; no acquisition replay, deletion, restore, build, CI or host activation. Preserve all P0.17 holds.",
+    "status": "REVIEW",
+    "scope": "P0.19 V01–06 bounded quarantine structure/signature/advisory verification plan ready; D-190 consumed 13/13 matched archives, fresh owner scope pending. Existing trusted SDK/tool identity, private scratch, normal signature trust validation and vulnerability-only feed proposed; no actual local operation, archive download, restore/build/CI, provider traffic or M1. P0.19 NOT_RUN.",
+    "next_action": "Owner explicitly approve preparation and one bounded P0.19 local archive/security verification operation V01–V06: rehash and inspect D-190 quarantine read-only, protected private review scratch, verify existing trusted SDK identity and fresh NuGet signatures/content hashes, retrieve official vulnerability-only metadata and evaluate all 13 exact identities, permit normal existing-trust certificate chain/revocation traffic under proposed scope/caps. No further package downloads, install, restore, build, execution of package code, policy/trust changes, provider traffic or host activation. After approval prepare exact guarded source and write-ahead before issuing any command; reconcile actual receipt before further admission. No D-190 replay or deletion; preserve all P0.17 holds.",
     "read": [
+      "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
       "docs/engineering/m0/P0_19_D190_ACQUISITION_OWNER_RECEIPT_2026-12-03.json",
       "docs/engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md",
       "proofs/m0/p019-acquisition/D190_ACQUISITION_WRITE_AHEAD.json",
@@ -227,7 +228,8 @@
       "D-189 actual owner screenshot reviewed: both outputs, exact hash, RemoteSigned unchanged, one ADS removed, 13/13 ID/version matches, 0/13 archives, SDK/runtime/ASP.NET directories and host present, scratch threshold met, one TLS candidate, no security/trust clearance. Consumed; no P0 points.",
       "Public exact version listings 13/13; .NET 10.0.15/SDK10.0.404 current LTS publisher evidence, SQLite 3.54.1 source ID retained, CVE-2026-119586 shell-only exclusion against reviewed BackupDatabase source. No fresh complete audit. Archive-only acquisition plan pending owner approval, no P0 credit.",
       "D-190 owner approval and write-ahead for one bounded archive-only acquisition, exact interactive source prepared and pinned in Git. Owner actual execution pending, no fresh signature/audit or physical credit.",
-      "D-190 actual screenshot-derived receipt reconciled: 13/13 exact archive lengths/raw hash comparisons reported true, 31,104,361 verified bytes, 31,113,792 body bytes, 14 requests, protected ACL and receipt, RemoteSigned unchanged, zero installations/restores/builds/archive execution/provider requests/R0. Acquisition consumed; retain quarantine; fresh admission preparation next, no points."
+      "D-190 actual screenshot-derived receipt reconciled: 13/13 exact archive lengths/raw hash comparisons reported true, 31,104,361 verified bytes, 31,113,792 body bytes, 14 requests, protected ACL and receipt, RemoteSigned unchanged, zero installations/restores/builds/archive execution/provider requests/R0. Acquisition consumed; retain quarantine; fresh admission preparation next, no points.",
+      "V01–06 documentary verification plan prepared from D-190 actual receipt, historical D-118 signature/import evidence, exact 13 lock pins and official NuGet signature/vulnerability-only docs. Owner approval pending; no execution or fresh advisory result, no acceptance credit."
     ],
     "owner_local": {
       "id": "LAP-P019-ACQUIRE-01",

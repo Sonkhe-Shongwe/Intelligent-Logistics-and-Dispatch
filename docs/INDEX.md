@@ -284,3 +284,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-190 bounded acquisition handoff](engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md): one-use exact archive acquisition, actual owner receipt pending.
 
 - [D-190 actual archive acquisition receipt](engineering/m0/P0_19_D190_ACQUISITION_OWNER_RECEIPT_2026-12-03.json): 13/13 matched quarantined, acquisition consumed, fresh admission held.
+
+- [P0.19 bounded quarantine security verification plan](engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md): V01–V06, owner approval pending, no fresh admission evidence.
