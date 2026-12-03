@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "D179_ISOLATED04_PARTIAL",
+  "status": "D179_ISOLATED05_PARTIAL_SCOPE_HOLD",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
@@ -112,8 +112,9 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_OPERATION_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P06",
@@ -121,8 +122,9 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_OPERATION_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P07",
@@ -130,8 +132,9 @@
       "type": "portrait",
       "role": "warehouse",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_OPERATION_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P08",
@@ -139,8 +142,9 @@
       "type": "portrait",
       "role": "fleet-maintenance",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_OPERATION_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P09",
@@ -217,5 +221,5 @@
   ],
   "candidate_evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
   "approved_variant_count": 0,
-  "latest_candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
+  "latest_candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
 }

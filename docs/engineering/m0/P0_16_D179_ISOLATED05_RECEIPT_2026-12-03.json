@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "operation_id": "D179-P016-ISOLATED-05",
+  "date": "2026-12-03",
+  "authority": "Explicit owner authorisation of one isolated P05–P08 2x2 sheet",
+  "write_ahead_sha": "ac3c5fa01c8e319a0bed44c4e016ec08175207c0",
+  "disposition": "RECONCILED_TECHNICAL_CANDIDATES_PASS_OPERATION_SCOPE_DEVIATION_HELD",
+  "generation": {
+    "method": "Built-in ChatGPT Images only; tool model version unknown",
+    "authorised_outputs": 1,
+    "observed_outputs": 2,
+    "scope_check": "FAIL",
+    "source": {
+      "generation_id": "382b4482-1e33-4ab7-95ad-bcae91e37f61",
+      "attachment": "a_clean_professional_studio_like_composite_portra.png",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2264696,
+      "sha256": "9ee94d4df6492d8915cbed6457b8ffa37f181d603a3df49100b0576555a8e322",
+      "decoded": true,
+      "disposition": "FIRST_OUTPUT_PRIVATE_CANDIDATE_REVIEW_ONLY"
+    },
+    "extra": {
+      "generation_id": "dbdcadc4-f79d-43da-9890-f836e1105069",
+      "attachment": "a_clean_professional_composite_portrait_photo_arr.png",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2552246,
+      "sha256": "68a0e0953abb6606da292579dbc8e5821bdda3773a3e08b6ba8ea5752974fadf",
+      "decoded": true,
+      "disposition": "EXCESS_OUTPUT_HELD_NOT_SELECTED_NOT_PROCESSED_NOT_PUBLISHED"
+    },
+    "governance": "Write-ahead was verified before generation. Two actual outputs returned against maximum one. Earlier commentary that generation had not started cannot establish non-consumption; actual returned bytes govern. Excess output is a scope deviation, not additional approved work. Stop; no replay or additional generation. Actual quota deduction unknown.",
+    "quota_consumption": "UNKNOWN",
+    "additional_paid_api_calls": 0,
+    "new_accounts": 0,
+    "additional_expenditure_initiated_zar": 0
+  },
+  "processing": {
+    "environment": "Session Linux container, Pillow 12.3.0",
+    "method": "First source only: split at 627, trim 10px per edge, LANCZOS downsample, WebP quality88 method6; actual output decode and hash; no enlargement",
+    "candidates": 4,
+    "variants": 8,
+    "decoded": 8,
+    "unique_variant_hashes": 8,
+    "dimension_and_byte_budget_pass": 8,
+    "total_bytes": 137962,
+    "approved_published_variants": 0
+  },
+  "candidates": [
+    {
+      "asset_id": "P016-P05",
+      "entity_id": "P016-EMP-05",
+      "crop_box": [
+        10,
+        10,
+        617,
+        617
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 28188,
+          "sha256": "aff187c0ff1770dc611ca3cb89a13ff69b54b25a72511935c9f5ef66bd7cb800",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 4124,
+          "sha256": "d541089f648c83a6b905963ca73422fe95282aee28089c03597731b0ee2544e4",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P06",
+      "entity_id": "P016-EMP-06",
+      "crop_box": [
+        637,
+        10,
+        1244,
+        617
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 28738,
+          "sha256": "1170c4855f4149c35f86b95f5b09bb81b1f2e13f058c2ac61309e72d50d207a4",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3868,
+          "sha256": "1086a0e89bae1d63598e747843ab13759e06d244074d57324a153dff8bcbd7b7",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P07",
+      "entity_id": "P016-EMP-07",
+      "crop_box": [
+        10,
+        637,
+        617,
+        1244
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 35280,
+          "sha256": "ea0d744838d97eee17509deca8f4c4b6bce28319cc0774d591686e731e4fab68",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 4238,
+          "sha256": "3aff131fe93641d00c82995058211e694117dedd0785efe7ba3f18b4c2db30e4",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P08",
+      "entity_id": "P016-EMP-08",
+      "crop_box": [
+        637,
+        637,
+        1244,
+        1244
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 29826,
+          "sha256": "d51718ad0abcc4f50a7a682f41e676aac598acf2b62472dafc715bb59a21505e",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3700,
+          "sha256": "d4c59109049d7e85163547994ee7eb0c3a4b0ab659a86731b6ef7df79bfa6e8b",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    }
+  ],
+  "review": {
+    "visual": "First output has correct 2x2 layout, three warehouse PPE portraits and one maintenance portrait, four visually distinct panels within sheet, consistent neutral backgrounds. No visible logos or actual identity references; cross-sheet distinctness and final visual/rights review outstanding. Extra output includes generated branding and signage, excluded.",
+    "rights": "No final rights or redistribution clearance; no production identity claim.",
+    "loading": "Actual browser lazy-loading and missing/corrupt fallback NOT_RUN",
+    "scope": "One-output cap exceeded; no approval inferred for extra image. Hold further generation at owner boundary."
+  },
+  "acceptance": "P0.16 PARTIAL; four additional private candidates pass size/byte budgets only. Cumulative eight of sixteen candidates meet size budgets; 16 private derivatives. No approval or image publication; P0 15/20=75%, P0-D1/2. No M1.",
+  "recovery": "No replay. Preserve both original chat attachments and first-output review evidence. Explicit owner acknowledgement of output-count deviation and new isolated authorisation required before P09–P12. Hold extra output; never silently reuse."
+}

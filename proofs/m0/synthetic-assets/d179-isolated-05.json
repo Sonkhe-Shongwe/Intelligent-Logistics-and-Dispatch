@@ -1,7 +1,7 @@
 {
   "id": "D179-P016-ISOLATED-05",
   "authority": "Explicit owner authorisation of one isolated P05–P08 2x2 sheet",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_SCOPE_DEVIATION_HELD",
   "expected_parent_sha": "9197538a00247e9b3b318a94523c3c85b9a1a8ba",
   "plan": "proofs/m0/synthetic-assets/sample-plan.json",
   "limits": {
@@ -31,5 +31,19 @@
   ],
   "layout": "Standalone square 2x2, row-major; four distinct fictional adults, no vehicles, other employees, text, real references or marks; neutral studio background and navy workwear; warehouse PPE and maintenance attire; crop-ready quadrants at least 512x512",
   "method": "Included ChatGPT Images only. Actual output bytes and dimensions verified, no enlargement. Original target and publication boundaries unchanged.",
-  "recovery": "Inspect actual returned output before repeat; stop if error, quota, cost or nonconformity. No automatic retry. Preserve original privately and review derivatives; no publication until final rights and loading/fallback gates."
+  "recovery": "Inspect actual returned output before repeat; stop if error, quota, cost or nonconformity. No automatic retry. Preserve original privately and review derivatives; no publication until final rights and loading/fallback gates.",
+  "result": {
+    "authorised_outputs": 1,
+    "observed_outputs": 2,
+    "scope_check": "FAIL",
+    "first_source_sha256": "9ee94d4df6492d8915cbed6457b8ffa37f181d603a3df49100b0576555a8e322",
+    "extra_source_sha256": "68a0e0953abb6606da292579dbc8e5821bdda3773a3e08b6ba8ea5752974fadf",
+    "dimension_and_byte_budget_pass": 8,
+    "new_private_candidates": 4,
+    "approved_published_variants": 0,
+    "additional_expenditure_initiated_zar": 0,
+    "quota_consumption": "UNKNOWN",
+    "consumed": true
+  },
+  "evidence": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json"
 }
