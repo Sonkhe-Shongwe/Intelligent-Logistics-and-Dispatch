@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "provenance": "Owner-submitted terminal screenshot; manually transcribed visible LAP_P019_COMPAT JSON. No direct owner-device access, raw file or machine path retained.",
+  "handoff_commit": "2049d8d8dbdb9c2fd6f3cfed3c0c2cd7b51a34b2",
+  "command_blob": "373a56e0b2c5ef48ea31ac8db8851063b24601bf",
+  "receipt": {
+    "operation_id": "LAP-P019-COMPAT-01",
+    "decision": "D-192",
+    "source_commit": "aa5e55006456764fb1e3a0f59dfb990fa852789d",
+    "expected_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+    "actual_blob": null,
+    "bytes": 0,
+    "sha256": null,
+    "status": "HELD",
+    "stage": "SOURCE_IDENTITY",
+    "ps_version": "5.1.26100.9818",
+    "x64": true,
+    "admin": true,
+    "policy_unchanged": true,
+    "guard_present": false,
+    "parser_errors": [],
+    "api": [],
+    "source_invoked": false,
+    "network_requested": false,
+    "failure_type": "ItemNotFoundException"
+  },
+  "review": {
+    "result": "HELD_SOURCE_IDENTITY",
+    "consumed": true,
+    "parser_check": "NOT_RUN",
+    "framework_api_checks": "NOT_RUN",
+    "source_identity": "NOT_VERIFIED",
+    "cause": "A required path component was not found at the fixed Downloads target. Exact missing component and actual file location are unverified.",
+    "policy": "RemoteSigned unchanged, owner-reported",
+    "scope": "No guarded source invocation or network request reported; no dependency or acceptance result."
+  }
+}
