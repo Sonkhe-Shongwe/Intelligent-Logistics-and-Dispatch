@@ -282,3 +282,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [P0.19 exact-version dependency review and archive-only acquisition plan](engineering/m0/P0_19_DEPENDENCY_ADMISSION_AND_ACQUISITION_PLAN_2026-12-03.md): 13 conditional identities, CLI exclusion, approval pending; fresh security/build admission held.
 
 - [D-190 bounded acquisition handoff](engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md): one-use exact archive acquisition, actual owner receipt pending.
+
+- [D-190 actual archive acquisition receipt](engineering/m0/P0_19_D190_ACQUISITION_OWNER_RECEIPT_2026-12-03.json): 13/13 matched quarantined, acquisition consumed, fresh admission held.

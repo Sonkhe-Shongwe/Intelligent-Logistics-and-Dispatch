@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "decision": "D-190",
+  "operation_id": "LAP-P019-ACQUIRE-01",
+  "basis_commit": "66e382b26d8fdfc27cf11d9e2e64bff28f4988bd",
+  "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+  "command_git_blob": "7bcdbc4f9069a127726d715d901c267d6ba62e17",
+  "evidence_origin": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION_AND_REPOSITORY_RECONCILIATION",
+  "status": "RECONCILED_ARCHIVES_MATCHED_QUARANTINED",
+  "attempt_consumed": true,
+  "observed_receipt": {
+    "operation_id": "LAP-P019-ACQUIRE-01",
+    "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+    "started_utc": "2026-12-03T15:38:26.2621766Z",
+    "status": "REVIEW_REQUIRED",
+    "reason": "ARCHIVES_ONLY",
+    "requests": 14,
+    "body_bytes": 31113792,
+    "verified_bytes": 31104361,
+    "packages": [
+      {
+        "id": "microsoft.aspnetcore.identity.entityframeworkcore",
+        "version": "10.0.15",
+        "expected_bytes": 96814,
+        "actual_bytes": 96814,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.data.sqlite.core",
+        "version": "10.0.15",
+        "expected_bytes": 208451,
+        "actual_bytes": 208451,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.entityframeworkcore",
+        "version": "10.0.15",
+        "expected_bytes": 1428052,
+        "actual_bytes": 1428052,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.entityframeworkcore.abstractions",
+        "version": "10.0.15",
+        "expected_bytes": 54046,
+        "actual_bytes": 54046,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.entityframeworkcore.analyzers",
+        "version": "10.0.15",
+        "expected_bytes": 52002,
+        "actual_bytes": 52002,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.entityframeworkcore.relational",
+        "version": "10.0.15",
+        "expected_bytes": 1043731,
+        "actual_bytes": 1043731,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.entityframeworkcore.sqlite.core",
+        "version": "10.0.15",
+        "expected_bytes": 185880,
+        "actual_bytes": 185880,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "microsoft.extensions.dependencymodel",
+        "version": "10.0.15",
+        "expected_bytes": 269162,
+        "actual_bytes": 269162,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "sqlite",
+        "version": "3.54.1",
+        "expected_bytes": 27581786,
+        "actual_bytes": 27581786,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "sqlitepclraw.bundle_e_sqlite3",
+        "version": "3.0.5",
+        "expected_bytes": 16152,
+        "actual_bytes": 16152,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "sqlitepclraw.config.e_sqlite3",
+        "version": "3.0.5",
+        "expected_bytes": 31081,
+        "actual_bytes": 31081,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "sqlitepclraw.core",
+        "version": "3.0.5",
+        "expected_bytes": 58944,
+        "actual_bytes": 58944,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      },
+      {
+        "id": "sqlitepclraw.provider.e_sqlite3",
+        "version": "3.0.5",
+        "expected_bytes": 78260,
+        "actual_bytes": 78260,
+        "raw_sha512_match": true,
+        "status": "MATCHED_QUARANTINED"
+      }
+    ],
+    "private_acl_verified": true,
+    "quarantine_created": true,
+    "receipt_written": true,
+    "policy_unchanged": true,
+    "installations": 0,
+    "restores": 0,
+    "builds": 0,
+    "archive_executions": 0,
+    "provider_requests": 0,
+    "additional_expenditure_zar": 0,
+    "finished_utc": "2026-12-03T15:39:02.6328369Z"
+  },
+  "review": {
+    "expected_id_and_baseline_match": true,
+    "package_id_version_size_matches": 13,
+    "reported_raw_sha512_matches": 13,
+    "verified_archive_bytes": 31104361,
+    "reported_total_response_body_bytes": 31113792,
+    "derived_non_archive_response_bytes": 9431,
+    "reported_http_requests": 14,
+    "derived_elapsed_seconds": 36.3706603,
+    "within_issued_request_and_body_caps": true,
+    "quarantine_acl_and_receipt_reported": true,
+    "policy_unchanged_reported": true,
+    "scope": "Archive acquisition only; all 13 rows and flags visually transcribed from supplied screenshot and compared to issued marker and QA pins. No original machine-readable local receipt or archive bytes available to assistant; hash matches and ACL are owner command's reported results, not independent local file rehash or ACL inspection. No independent HTTP trace or OS-wide network counters. Temporary ceiling not separately measured; reported response bytes are below cap and source streams one archive at a time. No current signature verification, package content-hash recomputation, archive entry/import/notice review, fresh advisory audit, actual SDK/runtime/interpreter verification, TLS admission, restore/build or physical proof."
+  },
+  "retention": "Preserve exact D-190 private quarantine, operation.json and receipt.json; do not rerun acquisition, delete files, extract into runtime or upload archives. No automatic cleanup.",
+  "next": "Read-only design and documentary review for a separately authorised exact archive structure/notice/native and signed-content/signature verification plus complete fresh official advisory review. Revalidate quarantine identity and actual SDK tooling before invoking verified tools, bound official audit/chain traffic; no package execution, restore/build, acquisition or policy/trust change until separately approved. Preserve P0.17 holds, no P0.19 credit.",
+  "acceptance": {
+    "p019": "NOT_RUN",
+    "p0_pass": 18,
+    "p0_total": 20,
+    "additional_expenditure_zar_reported": 0
+  }
+}
