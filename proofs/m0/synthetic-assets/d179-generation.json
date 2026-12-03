@@ -1,7 +1,7 @@
 {
   "id": "D179-P016-SAMPLE-01",
   "authority": "D-179",
-  "status": "PREPARED",
+  "status": "HELD_GENERATION_TOOL_ERROR",
   "parent": "81f0886714eab6d5108a2c0b6210736f12ed9b81",
   "plan": "proofs/m0/synthetic-assets/sample-plan.json",
   "limits": {
@@ -15,5 +15,14 @@
   "method": "ChatGPT Images included allowance only",
   "input": "16 approved fictional asset subjects; use a single 4x4 contact sheet with equal cells, row-major P01–P12 then V01–V04; no external reference or real identity. Crop each into individual candidate asset; review actual resolution and reject poor crops. Original sheet provenance retained. No regeneration or paid fallback inferred.",
   "expected": "Actual output image bytes, hash, dimensions, individual derived assets, quality and rights review, manifest and loading/fallback evidence",
-  "recovery": "Inspect actual generated output and accessible bytes; do not blindly repeat. If bytes inaccessible, preserve generated output in chat and request owner upload; do not claim asset bytes, publish unreviewed images or award points."
+  "recovery": "Inspect actual generated output and accessible bytes; do not blindly repeat. If bytes inaccessible, preserve generated output in chat and request owner upload; do not claim asset bytes, publish unreviewed images or award points.",
+  "result": {
+    "first_invocation": "NOT_STARTED_EXPLICIT_PROMPT_REQUIRED",
+    "second_invocation": "GENERATION_ERROR_NO_OUTPUT",
+    "usable_images": 0,
+    "derived_variants": 0,
+    "quota_consumption": "UNKNOWN",
+    "retry_requires_new_user_request": true
+  },
+  "evidence": "docs/engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md"
 }

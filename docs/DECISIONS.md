@@ -388,3 +388,5 @@ Owner: "Approve P0.14 bounded feasibility acceptance using the successful D-177 
 ## D-179 | Bounded P0.16 synthetic asset sample (APPROVED)
 
 Owner: "Approve D-179 bounded P0.16 synthetic asset generation using ChatGPT Images within the existing included allowance. Authorise 12 fictional employee portraits and four branded vehicle images, optimisation, manifest linkage, visual and rights review, loading verification and publication of the reviewed sample. Preserve strict R0, no paid API, additional credits, new accounts, mass generation or M1 implementation. Proceed autonomously." [Write-ahead generation record](../proofs/m0/synthetic-assets/d179-generation.json). Exactly 12 fictional portraits and four vehicle classes; one contact-sheet generation candidate, no paid API, new accounts or mass generation. Actual bytes, optimisation, quality/rights and loading review mandatory. P0.16 remains NOT_RUN until qualifying evidence. No M1.
+
+D-179 generation attempt held: [actual tool error reconciliation](engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md). No usable images or proof, no auto retry, new user request required. R0 limits unchanged.

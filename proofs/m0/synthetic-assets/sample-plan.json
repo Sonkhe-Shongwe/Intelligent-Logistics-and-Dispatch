@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_D179_NOT_GENERATED",
+  "status": "APPROVED_D179_GENERATION_HELD",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
