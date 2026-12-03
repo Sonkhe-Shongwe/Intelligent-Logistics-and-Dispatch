@@ -296,3 +296,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-192 compatibility handoff](engineering/m0/P0_19_D192_COMPATIBILITY_HANDOFF_2026-12-03.md): approved monitored method, one read-only exact-source parser/API diagnostic, actual owner receipt pending.
 
 - [D-192 attempt 01 reconciliation](engineering/m0/P0_19_D192_COMPAT_01_RECONCILIATION_2026-12-03.md): owner-reported path hold, no parser/API execution; consumed.
+
+- [D-192 corrected 02 handoff](engineering/m0/P0_19_D192_COMPAT_02_CORRECTION_HANDOFF_2026-12-03.md): D-143 exact path selection correction, same guarded source and scope, actual receipt pending.

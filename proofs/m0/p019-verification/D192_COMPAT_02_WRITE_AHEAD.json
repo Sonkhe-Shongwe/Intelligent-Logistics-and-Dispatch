@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "decision": "D-192",
+  "operation_id": "LAP-P019-COMPAT-02",
+  "state": "ISSUED",
+  "owner_approval": "I approve one read-only Windows PowerShell 5.1 compatibility check of the pinned guarded D-191 source, and the practical supervised verification method proposed in the execution boundary review. Keep 25 minutes and 512 MiB as maximum acceptable observed limits, with conservative stopping margins and fail-closed handling. Disclose that Windows system operations and tool-created writes are not hard-quota isolated. Preserve RemoteSigned, trust and revocation checks, all other D-191 caps, strict R0 and security holds. No further package acquisition, installation, restore, build, CI or host activation.",
+  "expected_parent_sha": "7fbf97d4ea0be3483407fd66218d90130d4e24b8",
+  "target_source_commit": "aa5e55006456764fb1e3a0f59dfb990fa852789d",
+  "target_source_path": "proofs/m0/p019-verification/D191_VERIFY_INTERACTIVE_SOURCE_ONLY.txt",
+  "target_source_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+  "target_source_bytes": 59063,
+  "command_path": "proofs/m0/p019-verification/D192_COMPAT_02_INTERACTIVE.txt",
+  "command_blob": "5263d139cdfbda264cfc015c9fff7d73527cb5dc",
+  "scope": "One corrected owner-local read-only exact-source path selection and same PS5.1 AST/API metadata check. Explicit user-selected fixed local absolute path with exact filename, no directory scan or other file inspection. Same source bytes/hash/guard and all D-192 restrictions. No policy or trust change, acquisition, certificate check, network by diagnostic, script invocation, installation, restore, build, CI or host activation.",
+  "expected_evidence": "LAP_P019_COMPAT JSON with exact source blob/size, PS version, admin/x64, guard, parse error IDs and locations, 12 API presence flags, policy unchanged, source_invoked=false/network_requested=false; REVIEW_REQUIRED or HELD",
+  "recovery": "Return exact LAP_P019_COMPAT JSON or report nonstart/unknown; do not repeat. D-191 remains PREPARED and unused.",
+  "suspended_verification_id": "LAP-P019-VERIFY-01",
+  "corrective_authority": "D-143 standing material correction within existing D-192 scope; attempt 01 consumed before source read, actual compatibility check NOT_RUN. No replay or expanded actual checks.",
+  "previous_operation_id": "LAP-P019-COMPAT-01",
+  "previous_receipt_path": "docs/engineering/m0/P0_19_D192_COMPAT_01_OWNER_RECEIPT_2026-12-03.json",
+  "previous_receipt_blob": "428d1ae92a42c86b9a9d45b0c5af3e730b8a8464"
+}
