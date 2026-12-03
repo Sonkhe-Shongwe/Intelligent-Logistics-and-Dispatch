@@ -1,0 +1,18 @@
+{
+  "operation_id": "LAP-P019-PREFLIGHT-01",
+  "decision": "D-188",
+  "state": "ISSUED",
+  "owner_approval": "I approve one-use P0.19 read-only preflight preparation and owner-local execution through Administrator PowerShell. Preserve strict R0, exact source verification and existing security holds. No acquisition, installation, build, host activation, network requests or system changes.",
+  "expected_parent_sha": "53fa2864c76247ac1ac60d4d87d7bdb3983c104f",
+  "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+  "script": "proofs/m0/p019-preflight/LaPioche_P019_Preflight_D188.ps1",
+  "script_git_blob": "5244e484e1a92e2592ad3671a2c05618378114db",
+  "script_sha256": "e5db0322935f103339d0a47b4759113b5504764b4b200cebdbb89f7406538442",
+  "script_bytes": 8742,
+  "expected_package_count": 13,
+  "expected_archive_total_bytes": 31104361,
+  "scope": "D-188: one-use owner-local read-only preflight approved through Administrator PowerShell, 13 pinned historical cache archive/sidecar reads, default x64 SDK/runtime directory metadata, scratch capacity and localhost certificate candidate metadata only; no acquisition, installation, build, host/controller activation, network requests or system changes. No trust change/private-key retrieval, no actual runtime/security clearance or P0 acceptance. Stop on mismatch or error; no replay. File handoff through chat only, no Git fetch or network command required. Existing D-187 guarded source unchanged.",
+  "execution_count_authorised": 1,
+  "expected_receipt": "LAP_P019_PREFLIGHT JSON REVIEW_REQUIRED or HELD; actual owner output, matching operation/baseline/hash on success, all 13 rows and booleans, no private paths; error before script receipt separately reported.",
+  "recovery": "No repeat or bypass. Reconcile actual owner output or explicit non-start first; exact one-use scope. No persistent local journal because read-only; one-use enforced through owner instruction and live operation state. Do not activate other source guards."
+}

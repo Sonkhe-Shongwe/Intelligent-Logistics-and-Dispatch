@@ -470,3 +470,12 @@ D-186: Owner approves the immediately preceding recommendation, Option A now wit
 D-187: Owner approves isolated P0.19 source-only preparation under R01–R09, including Administrator PowerShell-compatible read-only preflight utility. Preserve strict R0, D-160 privilege, ordinary browser, P0.17 security/rights holds and all original acceptance requirements. Authorises source preparation and static source inspection only, not execution of preflight, compilation/tests, acquisition, install, CI, device changes, activation, provider traffic, deployment or M1. Proceed autonomously with remaining source preparation; actual preflight and proof require separately scoped authority.
 
 [Source checkpoint](engineering/m0/P0_19_D187_SOURCE_PREPARATION_CHECKPOINT_2026-12-03.md).
+
+
+## D-188 | One-use P0.19 read-only preflight (APPROVED)
+
+3 December 2026. Owner: "I approve one-use P0.19 read-only preflight preparation and owner-local execution through Administrator PowerShell. Preserve strict R0, exact source verification and existing security holds. No acquisition, installation, build, host activation, network requests or system changes."
+
+D-188: one-use owner-local read-only preflight approved through Administrator PowerShell, 13 pinned historical cache archive/sidecar reads, default x64 SDK/runtime directory metadata, scratch capacity and localhost certificate candidate metadata only; no acquisition, installation, build, host/controller activation, network requests or system changes. No trust change/private-key retrieval, no actual runtime/security clearance or P0 acceptance. Stop on mismatch or error; no replay. File handoff through chat only, no Git fetch or network command required. Existing D-187 guarded source unchanged.
+
+[Preflight handoff](engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md).
