@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "O01_TECHNICAL_PASS_CONFIRMATION_PENDING",
-  "batch_write_ahead_commit": null,
+  "status": "O02_ISSUED_PENDING_RESULT",
+  "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 5,
   "max_outputs": 5,
   "automatic_retries": 0,
@@ -16,33 +16,39 @@
         "P016-P11",
         "P016-P12"
       ],
-      "status": "TECHNICAL_PASS_PRIVATE_CONFIRMATION_PENDING",
+      "status": "TECHNICAL_PASS_PRIVATE_OWNER_CONFIRMED",
       "prompt": "Create exactly one standalone square 2×2 contact sheet of four distinct fictional adult logistics office professionals. Top left: dispatch planner. Top right: administrator. Bottom left: manager. Bottom right: finance analyst. Four separate equal-sized cells, one person centred per cell, head-and-shoulders professional studio portraits, consistent light-grey backgrounds, soft neutral lighting, varied appearances and navy role-appropriate office attire. Keep generous crop margins so each cell supports a clean 512 × 512 pixel crop without enlargement. Use the highest available native square resolution. No vehicles, extra people, text, logos, watermarks or reference to previous collages. Return exactly one image.",
       "issued_at_utc": null,
       "source_name": "O01.webp",
       "source_sha256": "336404ed84982d5720ac5c281a8a50684e0c611e963816d80c1846e0ef2b404c",
       "observed_outputs": null,
       "receipt_sha256": "98e1dcd89a9c3ad17a404ca165545f939aadd63e02443141f8b40313cc6cce6e",
-      "hold_reason": "Owner confirmation required: exactly one generation submission and output, uploaded file is original saved output, existing included allowance only, supplement retained. No new generation until confirmed.",
+      "hold_reason": null,
       "expected_source_name": "O01.png",
       "recovery": "Owner may submit the exact prompt once in a fresh image-only chat only if included allowance is available without additional cost. Save returned original(s) privately and return actual original bytes in engineering chat. If no output, error, extra output or unknown outcome, report it and stop. Do not retry or submit another slot. Actual submission time/outcome not yet observed.",
       "observed_uploaded_files": 1,
-      "actual_generation_output_count": "UNKNOWN_PENDING_OWNER",
-      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
+      "actual_generation_output_count": 1,
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "owner_reported_submissions": 1,
+      "owner_reported_outputs": 1,
+      "owner_confirmation": "Yes, O01 was one request and one original image at no additional cost. Proceed with O02 in this conversation under D-180 and D-181.",
+      "provenance_status": "OWNER_CONFIRMED_ORIGINAL; uploaded bytes independently hashed; final rights review pending"
     },
     {
       "slot": "O02",
       "asset_ids": [
         "P016-V01"
       ],
-      "status": "PLANNED",
-      "prompt": null,
-      "issued_at_utc": null,
+      "status": "ISSUED",
+      "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of one fictional logistics articulated truck: a generic heavy tractor unit coupled to a full-length enclosed box semi-trailer, shown in a front three-quarter view with the entire vehicle, all wheels and trailer inside the frame. Restrained navy, white and blue geometric corporate livery, neutral light-grey studio background, realistic lighting, accurate vehicle geometry, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native landscape resolution, at least 960 × 640 pixels without upscaling. Return exactly one image, not a contact sheet.",
+      "issued_at_utc": "2026-12-03T10:40:45.374Z",
       "source_name": null,
       "source_sha256": null,
       "observed_outputs": null,
       "receipt_sha256": null,
-      "hold_reason": null
+      "hold_reason": null,
+      "expected_source_name": "O02.png",
+      "recovery": "Exactly one built-in included ChatGPT Images invocation; inspect actual returned count and bytes before any subsequent slot. No retry, no excess reuse, no paid fallback, no publication without final gates. Hold on error, quota, layout, dimensions or missing bytes."
     },
     {
       "slot": "O03",
@@ -90,9 +96,11 @@
   "expected_parent_sha": "8804722733199534160dad070ef34c22ffdb88e1",
   "batch_write_ahead_locator": "Commit creating this record; resolve its actual SHA from Git history, not self-reference.",
   "authority": "D-180 conditional B01 approval; owner reports downloading private workspace on 2026-12-03.",
-  "private_retention": "OWNER_REPORTED_ARCHIVE_DOWNLOADED; no independent local-device verification; existing original pins retained.",
+  "private_retention": "Owner reported initial ZIP saved; O01 supplement owner retention not confirmed; remain in same conversation and preserve private attachments; consolidated archive at meaningful milestone. Git per-slot fallback.",
   "journal_method": "D-180 approved per-operation Git write-ahead fallback. No owner JSON editing; local working journal not independently established. Git records each slot before submission and actual reconciliation before next.",
-  "allowance_status": "PENDING_OWNER_UI_CHECK: use ordinary included ChatGPT Images only; stop if unavailable, quota warning, upgrade, payment or any additional charge requested. Remaining quota unknown.",
+  "allowance_status": "Owner reports O01 used included allowance at no additional cost; actual remaining quota unknown; O02 permitted only within included allowance.",
   "generation_submissions_observed": 0,
-  "generation_outputs_observed": 0
+  "generation_outputs_observed": 0,
+  "generation_submissions_owner_reported": 1,
+  "generation_outputs_owner_reported": 1
 }
