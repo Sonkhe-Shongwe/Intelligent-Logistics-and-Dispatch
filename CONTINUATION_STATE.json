@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P017-E-BOUNDED-DISPOSITION",
-    "parent_sha": "d0ed86854c6985d28e4a98619f63bcdb7706146b",
+    "id": "LAP-P017-F-OWNER-LICENCE-DECISION",
+    "parent_sha": "97c8e2d914904076c74fcc93b4adfae6529798bb",
     "date": "2026-12-03",
-    "scope": "P0.17-E bounded privacy documentary review complete with integrated proof and real-data holds; F next",
+    "scope": "P0.17-F documentary rights review ready, owner own-code licence decision pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-08-P017-RIGHTS-SECURITY-INVENTORY",
     "status": "IN_PROGRESS",
-    "scope": "P0.17 A baseline and B–E bounded documentary reviews complete with rights/security/privacy holds; F next, G open. Node/Pillow held for further applicable use, native OR-Tools excluded. P0.17 PARTIAL, zero points; P0.16 binary transfer separate.",
-    "next_action": "Proceed P0.17-F own-code and asset rights documentary review: reconcile P0.16 final approved sample and actual publication status, exact candidate font/icon/brand rights and project licence options. Owner own-code licence choice requires explicit decision; no automatic licence selection, image generation, new acquisition, redistribution or implementation. Preserve B–E holds.",
+    "scope": "P0.17 A–E bounded reviews complete; F documentary review ready, explicit owner own-code licensing choice pending; G open. P0.17 PARTIAL, zero new points. Reviewed P0.16 binary transfer separate; B–E holds retained.",
+    "next_action": "Owner explicitly choose A retain reserved rights (recommended), B MIT for eligible original software, or C Apache-2.0 for eligible original software. No automatic licence grant or generic next authority. After explicit choice reconcile scope/rights and finish F, then G independent original-criterion review. No new acquisition, execution, redistribution, deployment or M1.",
     "read": [
+      "docs/engineering/m0/P0_17_F_OWN_CODE_ASSET_RIGHTS_2026-12-03.md",
       "docs/engineering/m0/P0_17_E_PRIVACY_DATA_PROTECTION_2026-12-03.md",
       "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json",
       "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
@@ -248,7 +249,8 @@
       "P0.17-B targeted review recovered all 11 historical missing licence declarations incl SQLite public domain from signed-package review; exact native archive and loaded DLL hashes corroborated, 3 runtime/21 build/45 not observed frontend split. B bounded documentary review complete, exact release notices/composition held; C next, no acceptance credit.",
       "P0.17-C bounded documentary complete: OpenFreeMap ordinary display R0, OSM/OMT attribution and data obligations, HeiGIT owner terms/entitlement evidence reused (public plans/ToS still unreadable), persistent reuse/public key scope held, optional weather/geocoder/data excluded/deferred. D next, no runtime or credit.",
       "P0.17-D targeted documentary review complete with gaps: Node 24.22.0 and Pillow 12.3.0 held for new applicable use pending reviewed patched toolchain; native OR-Tools hold retained. Historical proof receipts unchanged, no fresh exhaustive audit or execution. E next, no credit.",
-      "P0.17-E bounded privacy documentary review complete: POPIA provisions/regulator guidance, actual D-118 9/9 scope, synthetic data and provider metadata/egress, retention, backup and incident mapping; real-data and integrated proof held. F next, no tests or points."
+      "P0.17-E bounded privacy documentary review complete: POPIA provisions/regulator guidance, actual D-118 9/9 scope, synthetic data and provider metadata/egress, retention, backup and incident mapping; real-data and integrated proof held. F next, no tests or points.",
+      "P0.17-F documentary review ready: main recursive tree no root licence or WebP/font binary; P0.16 historical sample rights/transfer reconciled; Inter OFL, Lucide ISC/Feather MIT, branding held; options A reserved rights (recommended), B MIT, C Apache-2.0. Owner explicit choice pending; F not closed, G open, no credit."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
