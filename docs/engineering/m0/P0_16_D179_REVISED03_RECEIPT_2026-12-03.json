@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "operation_id": "D179-P016-SAMPLE-03",
+  "date": "2026-12-03",
+  "write_ahead_sha": "8ee1d89a03eec65cb03b5c37741c2a779a4e1a12",
+  "authority": "D-179 plus explicit owner revised-method approval",
+  "disposition": "HELD_GENERATION_LAYOUT_MISMATCH",
+  "expected_first_output": {
+    "id": "S01",
+    "subjects": "P01–P04, four distinct fictional drivers",
+    "layout": "2x2 square, equal cells"
+  },
+  "observed": {
+    "returned_outputs": 1,
+    "maximum_authorised_outputs": 7,
+    "remaining_planned_outputs_not_run": 6,
+    "generation_id": "42216d1c-8326-4ca7-8597-d90b8387db0c",
+    "tool_model_version": "UNKNOWN",
+    "source_format": "PNG",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2523750,
+    "source_sha256": "ecd4e69c44884b4fdd20fa99cce818f85580b45b2c62fafe921d0d164ad362a0",
+    "source_attachment": "a_high_resolution_realistic_corporate_industrial.png",
+    "source_decoded": true,
+    "layout": "Unexpected single montage: 12 portrait panels in two rows of six, four vehicles in bottom row; not separately returned 2x2 sheet or individual landscape images",
+    "measured_gutter_rows": [
+      [
+        0,
+        9
+      ],
+      [
+        652,
+        652
+      ],
+      [
+        654,
+        664
+      ],
+      [
+        1003,
+        1023
+      ]
+    ],
+    "portrait_group_gutters": [
+      [
+        0,
+        7
+      ],
+      [
+        506,
+        519
+      ],
+      [
+        1018,
+        1030
+      ],
+      [
+        1531,
+        1535
+      ]
+    ],
+    "assessment": "Two portraits per roughly 500px-wide group; each portrait about 250x320. Four vehicles share 1536px width, each roughly 380px wide. Neither provides original full-size targets without enlargement. Apparent grille emblems still unresolved. No approved derivative generated from this output.",
+    "quota_consumption": "UNKNOWN",
+    "additional_cost_zar": 0
+  },
+  "tests": {
+    "actual_png_decode": "PASS",
+    "approved_output_layout": "FAIL",
+    "full_size_targets": "FAIL_AT_SOURCE_LAYOUT",
+    "visual_and_rights_clearance": "HELD",
+    "derivative_optimisation": "NOT_RUN_FOR_NONCONFORMING_OUTPUT",
+    "browser_loading_fallback": "NOT_RUN",
+    "new_approved_variants": 0,
+    "published_asset_binaries": 0
+  },
+  "recovery": "Stop batch after nonconforming first output. No automatic repeat or substitution. Preserve prior evidence and original chat attachment. For a new explicitly authorised operation, request one isolated standalone image at a time (first P01–P04 2x2 portrait sheet) with no prior montage reference; verify format and actual dimensions before any further output. A fresh dedicated generation request may be necessary to isolate the intended output. No guarantee of tool compliance. Existing targets unchanged, R0, no paid fallback or M1.",
+  "acceptance": "P0.16 remains PARTIAL with 0 points, P0 15/20=75%; prior retry02 evidence retained."
+}

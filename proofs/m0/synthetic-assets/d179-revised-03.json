@@ -1,7 +1,7 @@
 {
   "id": "D179-P016-SAMPLE-03",
   "authority": "D-179 plus explicit owner revised-method approval",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_HELD_LAYOUT_MISMATCH",
   "expected_parent_sha": "1ff180067a099eba4eb0254f4acdf5149df1201f",
   "previous_marker": "proofs/m0/synthetic-assets/d179-retry-02.json",
   "plan": "proofs/m0/synthetic-assets/sample-plan.json",
@@ -51,5 +51,22 @@
     }
   ],
   "method": "Built-in included ChatGPT Images only. Original targets unchanged. No real references, marks, plates or manufacturer-like emblems. Fictional Precision navy/white/blue livery. No upscaling, no automatic regeneration.",
-  "recovery": "Reconcile exact returned outputs before any retry. Stop on error, quota or cost hold. Preserve original bytes privately; do not publish until quality, rights, linkage, optimisation and actual browser loading/fallback checks pass."
+  "recovery": "Reconcile exact returned outputs before any retry. Stop on error, quota or cost hold. Preserve original bytes privately; do not publish until quality, rights, linkage, optimisation and actual browser loading/fallback checks pass.",
+  "result": {
+    "returned_outputs": 1,
+    "planned_outputs_not_run": 6,
+    "source_sha256": "ecd4e69c44884b4fdd20fa99cce818f85580b45b2c62fafe921d0d164ad362a0",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2523750,
+    "generation_id": "42216d1c-8326-4ca7-8597-d90b8387db0c",
+    "approved_variants": 0,
+    "published_assets": 0,
+    "quota_consumption": "UNKNOWN",
+    "additional_cost_zar": 0,
+    "consumed": true
+  },
+  "evidence": "docs/engineering/m0/P0_16_D179_REVISED03_RECEIPT_2026-12-03.json"
 }

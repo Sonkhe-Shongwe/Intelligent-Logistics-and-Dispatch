@@ -246,3 +246,5 @@ Further research results, specifications, architecture decisions, design and val
 - [D-178 acceptance and P0.16 plan](engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md): approved scope, sample preparation.
 - [D-179 first generation hold](engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md), [first marker](../proofs/m0/synthetic-assets/d179-generation.json), [retry02 actual receipt](engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json), [retry02 marker](../proofs/m0/synthetic-assets/d179-retry-02.json) and [sample plan](../proofs/m0/synthetic-assets/sample-plan.json): 16 actual candidates, 12 portrait thumbnail budgets pass, full-size/rights/loading held; no automatic regeneration.
 - [3 December documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) and [handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md): active-document reconciliation and migration snapshot.
+
+- [D-179 revised03 actual result](engineering/m0/P0_16_D179_REVISED03_RECEIPT_2026-12-03.json): first output layout mismatch, six outputs not run; isolated generation request required.
