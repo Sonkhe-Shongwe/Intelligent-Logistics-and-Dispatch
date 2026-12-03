@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P017-D-BOUNDED-DISPOSITION",
-    "parent_sha": "915ef525f40d53420f9a6ebafc656c71096f7ce5",
+    "id": "LAP-P017-E-BOUNDED-DISPOSITION",
+    "parent_sha": "d0ed86854c6985d28e4a98619f63bcdb7706146b",
     "date": "2026-12-03",
-    "scope": "P0.17-D targeted documentary review; Node/Pillow security holds, audit gaps retained; E next",
+    "scope": "P0.17-E bounded privacy documentary review complete with integrated proof and real-data holds; F next",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,13 @@
   "task": {
     "id": "M0-08-P017-RIGHTS-SECURITY-INVENTORY",
     "status": "IN_PROGRESS",
-    "scope": "P0.17 A baseline and B–D bounded documentary reviews complete with rights/security holds; E next, F–G open. Node 24.22.0 and Pillow 12.3.0 held for further use pending reviewed patched versions; native OR-Tools excluded. P0.17 PARTIAL, zero new points; P0.16 binary transfer separate.",
-    "next_action": "Proceed P0.17-E privacy and data protection documentary review: B16/POPIA applicability, synthetic-only data, Identity and workspace scoping, secrets, retention, egress, provider privacy, future proof obligations. Preserve B–D release/security holds and no real data, new execution, deployment or legal certification.",
+    "scope": "P0.17 A baseline and B–E bounded documentary reviews complete with rights/security/privacy holds; F next, G open. Node/Pillow held for further applicable use, native OR-Tools excluded. P0.17 PARTIAL, zero points; P0.16 binary transfer separate.",
+    "next_action": "Proceed P0.17-F own-code and asset rights documentary review: reconcile P0.16 final approved sample and actual publication status, exact candidate font/icon/brand rights and project licence options. Owner own-code licence choice requires explicit decision; no automatic licence selection, image generation, new acquisition, redistribution or implementation. Preserve B–E holds.",
     "read": [
+      "docs/engineering/m0/P0_17_E_PRIVACY_DATA_PROTECTION_2026-12-03.md",
+      "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json",
+      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
+      "docs/engineering/m0/P0_17_WORKPLAN.md",
       "docs/engineering/m0/P0_17_D_DEPENDENCY_SECURITY_2026-12-03.md",
       "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
       "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
@@ -167,11 +171,9 @@
       "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/engineering/m0/P0_17_B_LICENSING_REVIEW_2026-12-03.md",
-      "docs/engineering/m0/P0_17_WORKPLAN.md",
       "docs/engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md",
       "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_NOTICE_RECEIPT.json",
-      "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json",
       "docs/engineering/m0/P0_16_ASSET_STUDIO_OWNER_BROWSER_RECEIPT_REVIEW_2026-12-03.json",
       "proofs/m0/synthetic-assets/B01_OWNER_BROWSER_WRITE_AHEAD.json",
       "docs/engineering/m0/P0_16_ASSET_STUDIO_FINAL_REVIEW_2026-12-03.json",
@@ -186,7 +188,6 @@
       "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json",
       "proofs/m0/synthetic-assets/B01_O02_CORRECTIVE_INTAKE.json",
       "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_RECEIPT_2026-12-03.json",
-      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
       "docs/specification/SYSTEM_DESIGN.md",
       "docs/DECISIONS.md",
       "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
@@ -246,7 +247,8 @@
       "P0.17-B partial review: 126 scoped declarations classified, ten previously undeclared managed scoped rows corroborated; native SQLite exact package notice and remaining exact transitive notices held; MPL build/distribution distinction, D-156 exact MapLibre reconciliation reused. No execution or new points.",
       "P0.17-B targeted review recovered all 11 historical missing licence declarations incl SQLite public domain from signed-package review; exact native archive and loaded DLL hashes corroborated, 3 runtime/21 build/45 not observed frontend split. B bounded documentary review complete, exact release notices/composition held; C next, no acceptance credit.",
       "P0.17-C bounded documentary complete: OpenFreeMap ordinary display R0, OSM/OMT attribution and data obligations, HeiGIT owner terms/entitlement evidence reused (public plans/ToS still unreadable), persistent reuse/public key scope held, optional weather/geocoder/data excluded/deferred. D next, no runtime or credit.",
-      "P0.17-D targeted documentary review complete with gaps: Node 24.22.0 and Pillow 12.3.0 held for new applicable use pending reviewed patched toolchain; native OR-Tools hold retained. Historical proof receipts unchanged, no fresh exhaustive audit or execution. E next, no credit."
+      "P0.17-D targeted documentary review complete with gaps: Node 24.22.0 and Pillow 12.3.0 held for new applicable use pending reviewed patched toolchain; native OR-Tools hold retained. Historical proof receipts unchanged, no fresh exhaustive audit or execution. E next, no credit.",
+      "P0.17-E bounded privacy documentary review complete: POPIA provisions/regulator guidance, actual D-118 9/9 scope, synthetic data and provider metadata/egress, retention, backup and incident mapping; real-data and integrated proof held. F next, no tests or points."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
