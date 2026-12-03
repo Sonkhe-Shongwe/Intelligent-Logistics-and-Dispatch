@@ -263,4 +263,6 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 
 - [P0.19 local recovery preparation](engineering/m0/P0_19_LOCAL_RECOVERY_PREPARATION_2026-12-03.md): original gate and prior receipt boundaries, proposed physical disconnected-core proof, NOT_RUN.
 
-- [P0.19 exact source admission and proof contract](engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md): historical source inspection, cache/privilege/TLS gates and R01–09 physical evidence design; source-only approval pending, NOT_RUN.
+- [P0.19 exact source admission and proof contract](engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md): historical source inspection, cache/privilege/TLS gates and R01–09 physical evidence design; D-187 source-only approved, NOT_RUN.
+
+- [D-187 isolated P0.19 source checkpoint](engineering/m0/P0_19_D187_SOURCE_PREPARATION_CHECKPOINT_2026-12-03.md): 13 new files on isolated QA branch, guards disabled, controller integration incomplete, no execution.

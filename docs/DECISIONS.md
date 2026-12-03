@@ -461,3 +461,12 @@ D-185: Owner explicitly approves option A, retain reserved rights and no open-so
 D-186: Owner approves the immediately preceding recommendation, Option A now with the hybrid strategy as the eventual delivery objective, by saying "okay i support your opinion". Explicitly defer optional public hosting for P0/M0 and first local demonstrable delivery. Preserve a single cloud-ready codebase, full local operational scope and all 106 requirements, genuine local authentication, connected online map/routing subject to existing rights and security, strict R0/no-billing and mandatory actual local degraded-mode recovery P0.19. Future optional bounded public demonstration remains an objective, with measured workload, isolated/read-only or specifically approved visitor permissions and provider admission; exact limits and deployment need separate approval. No new account, payment, acquisition, execution, CI, public exposure, deployment, stack lock, licence grant or M1. Original P0.18 alternative disposition assessed against the constraint evidence, not a measured hosted PASS.
 
 [Delivery review and acceptance](engineering/m0/P0_18_NO_BILLING_DELIVERY_REVIEW_2026-12-03.md); [P0.19 preparation](engineering/m0/P0_19_LOCAL_RECOVERY_PREPARATION_2026-12-03.md).
+
+
+## D-187 | P0.19 isolated recovery source-only preparation (APPROVED)
+
+3 December 2026. Owner: "I approve isolated P0.19 source-only preparation under the proposed R01–R09 recovery contract, including the Administrator PowerShell-compatible read-only preflight utility. Preserve strict R0, existing security holds and all original acceptance requirements. Proceed autonomously within this scope."
+
+D-187: Owner approves isolated P0.19 source-only preparation under R01–R09, including Administrator PowerShell-compatible read-only preflight utility. Preserve strict R0, D-160 privilege, ordinary browser, P0.17 security/rights holds and all original acceptance requirements. Authorises source preparation and static source inspection only, not execution of preflight, compilation/tests, acquisition, install, CI, device changes, activation, provider traffic, deployment or M1. Proceed autonomously with remaining source preparation; actual preflight and proof require separately scoped authority.
+
+[Source checkpoint](engineering/m0/P0_19_D187_SOURCE_PREPARATION_CHECKPOINT_2026-12-03.md).
