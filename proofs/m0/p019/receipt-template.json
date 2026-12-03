@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "NOT_RUN",
+  "operation_id": null,
+  "source_commit": null,
+  "source_tree": null,
+  "source_blobs": null,
+  "fixture_sha256": null,
+  "execution_enabled": false,
+  "started_utc": null,
+  "finished_utc": null,
+  "environment": {
+    "sdk": null,
+    "runtime": null,
+    "native_version": null,
+    "native_sha256": null,
+    "admin_shell": null,
+    "child_same_user_session_medium": null,
+    "ordinary_browser_attested": null,
+    "tls_verified": null
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "status": "NOT_RUN",
+      "expected": "Cold launch and local auth",
+      "observed": null
+    },
+    {
+      "id": "R02",
+      "status": "NOT_RUN",
+      "expected": "Scope and CSRF; E01 stock 7",
+      "observed": null
+    },
+    {
+      "id": "R03",
+      "status": "NOT_RUN",
+      "expected": "Physical disconnect observed",
+      "observed": null
+    },
+    {
+      "id": "R04",
+      "status": "NOT_RUN",
+      "expected": "Offline E02 stock 5",
+      "observed": null
+    },
+    {
+      "id": "R05",
+      "status": "NOT_RUN",
+      "expected": "New process within 30s; persisted login",
+      "observed": null
+    },
+    {
+      "id": "R06",
+      "status": "NOT_RUN",
+      "expected": "Duplicate no mutation; E03 stock 4",
+      "observed": null
+    },
+    {
+      "id": "R07",
+      "status": "NOT_RUN",
+      "expected": "Isolated consistent restore",
+      "observed": null
+    },
+    {
+      "id": "R08",
+      "status": "NOT_RUN",
+      "expected": "Reconnect and no duplicate facts",
+      "observed": null
+    },
+    {
+      "id": "R09",
+      "status": "NOT_RUN",
+      "expected": "Owned cleanup",
+      "observed": null
+    }
+  ],
+  "processes": [],
+  "network_observations": [],
+  "state_digests": [],
+  "backup": null,
+  "provider_requests": null,
+  "additional_expenditure_zar": null,
+  "cleanup": null,
+  "limitations": [
+    "Source only; no physical evidence"
+  ]
+}
