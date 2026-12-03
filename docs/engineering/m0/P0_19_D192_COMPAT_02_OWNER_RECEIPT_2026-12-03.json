@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "provenance": "Owner-submitted terminal screenshot, manually transcribed visible LAP_P019_COMPAT JSON. No direct device access or raw screenshot publication; private machine path omitted.",
+  "handoff_commit": "e7e9ecfde5abed7de45e3eeace4874e8b5b4bcb9",
+  "command_blob": "5263d139cdfbda264cfc015c9fff7d73527cb5dc",
+  "receipt": {
+    "operation_id": "LAP-P019-COMPAT-02",
+    "decision": "D-192",
+    "source_commit": "aa5e55006456764fb1e3a0f59dfb990fa852789d",
+    "expected_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+    "actual_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+    "bytes": 59063,
+    "sha256": "0108eae8bf7b4b6716c8f583d47fc73f927d6f28897fce143802b764bbef3d1a",
+    "status": "REVIEW_REQUIRED",
+    "stage": "COMPLETE",
+    "ps_version": "5.1.26100.9818",
+    "x64": true,
+    "admin": true,
+    "policy_unchanged": true,
+    "guard_present": true,
+    "parser_errors": [],
+    "api": [
+      {
+        "name": "ZipExternalAttributes",
+        "present": true
+      },
+      {
+        "name": "ZipReadConstructor",
+        "present": true
+      },
+      {
+        "name": "StreamReadAsync",
+        "present": true
+      },
+      {
+        "name": "TextReadAsync",
+        "present": true
+      },
+      {
+        "name": "FileFlush",
+        "present": true
+      },
+      {
+        "name": "DirectoryAclConstructor",
+        "present": true
+      },
+      {
+        "name": "HttpGetAsync",
+        "present": true
+      },
+      {
+        "name": "HttpReadStream",
+        "present": true
+      },
+      {
+        "name": "LinkedCancellation",
+        "present": true
+      },
+      {
+        "name": "ProcessEnvironment",
+        "present": true
+      },
+      {
+        "name": "ProcessWait",
+        "present": true
+      },
+      {
+        "name": "ProcessKill",
+        "present": true
+      }
+    ],
+    "source_invoked": false,
+    "network_requested": false
+  },
+  "review": {
+    "result": "PASS_BOUNDED_SYNTAX_API_METADATA",
+    "consumed": true,
+    "source_hash_independently_recomputed": true,
+    "source_sha256_reference_fixture": "SHA256 abc matched known standard digest in independent JS implementation",
+    "api_present": 12,
+    "parser_errors": 0,
+    "actual_guarded_source_execution": "NOT_RUN",
+    "actual_nuget_verification": "NOT_RUN",
+    "acceptance_delta": 0
+  }
+}

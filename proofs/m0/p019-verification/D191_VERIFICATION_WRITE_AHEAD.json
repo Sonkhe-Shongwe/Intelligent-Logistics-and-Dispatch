@@ -45,10 +45,12 @@
   "execution_issued": false,
   "execution_observed": false,
   "receipt_expected": "LAP_P019_VERIFICATION; REVIEW_REQUIRED or HELD; exact identity, V01–V06 actual results, 13 rows, bounded logs/digests and advisory coverage, no auto admission",
-  "recovery": "D-192 monitored-method approved. Separate LAP-P019-COMPAT-01 issued; reconcile actual receipt first. D-191 still PREPARED, guard intact, no verification command issued. Preserve all caps and security holds; no replay.",
+  "recovery": "D-192 compatibility 02 reconciled; prepare supervised source under approved monitored limits, verify exact activation/write-ahead before issue. D-191 still unused, no replay.",
   "source_review_receipt_path": "proofs/m0/p019-verification/D191_SOURCE_GUARD_MODEL_RECEIPT.json",
   "source_review_receipt_blob": "22d90721dccb03761452831ee32ccf3196c7639f",
   "previous_source_blob": "4af74c54928808e0ff8667a28fa5e7ecf81fb105",
   "source_revision": "R02_SOURCE_GUARD_REVIEW",
-  "supervision_decision": "D-192"
+  "supervision_decision": "D-192",
+  "compatibility_receipt": "docs/engineering/m0/P0_19_D192_COMPAT_02_OWNER_RECEIPT_2026-12-03.json",
+  "compatibility_receipt_blob": "145f73eaf4e3d2902236d654b3d7a6c036297ae8"
 }
