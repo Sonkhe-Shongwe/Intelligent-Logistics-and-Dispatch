@@ -49,7 +49,8 @@ CREATE TABLE p_pending(seq INTEGER PRIMARY KEY,event_id TEXT UNIQUE NOT NULL,tic
 CREATE TABLE p_receipt(event_id TEXT PRIMARY KEY,payload_hash TEXT NOT NULL,seq INTEGER UNIQUE NOT NULL);
 CREATE TABLE p_ledger(seq INTEGER PRIMARY KEY,event_id TEXT UNIQUE NOT NULL REFERENCES p_receipt(event_id),delta INTEGER NOT NULL,actor TEXT NOT NULL);
 CREATE TABLE p_outbox(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id TEXT UNIQUE NOT NULL);
-CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT NULL,digest TEXT NOT NULL);");
+CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT NULL,digest TEXT NOT NULL);
+CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id TEXT UNIQUE NOT NULL,actor TEXT NOT NULL,kind TEXT NOT NULL);");
             Exec(c,t,"INSERT INTO p_meta VALUES(1,$p0,$p1,0,0,$p2)",fixtureHash,fixture.workspace,fixture.initial_stock);
             for(int i=0;i<fixture.events.Length;i++) {
                 var e=fixture.events[i];
@@ -69,6 +70,7 @@ CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT 
         Need(Scalar(c,t,"SELECT workspace FROM p_meta WHERE id=1")==fixture.workspace,"WORKSPACE");
         var st=Read(c,t);
         Need(st.cursor>=0&&st.cursor<=fixture.events.Length&&st.receipts==st.cursor&&st.ledger==st.cursor&&st.outbox==st.cursor,"COUNTS");
+        Need(Num(c,t,"SELECT count(*) FROM p_audit")==st.cursor,"AUDIT_COUNT");
         Need(Num(c,t,"SELECT count(*) FROM p_pending")==fixture.events.Length-st.cursor,"PENDING");
         Need(st.stock==(st.cursor==0?fixture.initial_stock:fixture.events[st.cursor-1].stock_after),"STOCK");
         Need(st.tick==(st.cursor==0?0:fixture.events[st.cursor-1].tick),"TICK");
@@ -80,6 +82,7 @@ CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT 
                 Need(Scalar(c,t,"SELECT payload_hash FROM p_receipt WHERE seq=$p0",seq)==PayloadHash(e),"RECEIPT_PAYLOAD");
                 Need(Num(c,t,"SELECT delta FROM p_ledger WHERE seq=$p0",seq)==-e.quantity,"LEDGER");
                 Need(Scalar(c,t,"SELECT event_id FROM p_outbox WHERE seq=$p0",seq)==e.id,"OUTBOX");
+                Need(Scalar(c,t,"SELECT event_id FROM p_audit WHERE seq=$p0",seq)==e.id&&Scalar(c,t,"SELECT actor FROM p_audit WHERE seq=$p0",seq)==Scalar(c,t,"SELECT actor FROM p_ledger WHERE seq=$p0",seq)&&Scalar(c,t,"SELECT kind FROM p_audit WHERE seq=$p0",seq)=="dispatch","AUDIT");
             } else {
                 Need(Scalar(c,t,"SELECT event_id FROM p_pending WHERE seq=$p0",seq)==e.id&&Num(c,t,"SELECT quantity FROM p_pending WHERE seq=$p0",seq)==e.quantity&&Num(c,t,"SELECT tick FROM p_pending WHERE seq=$p0",seq)==e.tick,"PENDING_EVENT");
             }
@@ -100,6 +103,7 @@ CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT 
             "SELECT seq||'|'||event_id||'|'||payload_hash FROM p_receipt ORDER BY seq",
             "SELECT seq||'|'||event_id||'|'||delta||'|'||actor FROM p_ledger ORDER BY seq",
             "SELECT seq||'|'||event_id FROM p_outbox ORDER BY seq",
+            "SELECT seq||'|'||event_id||'|'||actor||'|'||kind FROM p_audit ORDER BY seq",
             "SELECT seq||'|'||event_id||'|'||tick||'|'||quantity FROM p_pending ORDER BY seq"})
         {
             using var cmd=Command(c,t,sql);using var r=cmd.ExecuteReader();while(r.Read())ordered.Add(r.GetString(0));
@@ -108,7 +112,7 @@ CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT 
         var digest=Hash(JsonSerializer.Serialize(new {fixtureHash,cursor,stock,tick,receipts,ledger,outbox,ordered}));
         return new State(cursor,stock,receipts,ledger,outbox,tick,digest);
     }
-    public State Snapshot(){using var c=Open();using var t=c.BeginTransaction(deferred:true);var st=Read(c,t);t.Commit();return st;}
+    public State Snapshot(){using var c=Open();Verify(c);using var t=c.BeginTransaction(deferred:true);var st=Read(c,t);t.Commit();return st;}
     public (string outcome,State state) Step(string eventId,int quantity,string actor)
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
@@ -122,6 +126,7 @@ CREATE TABLE p_checkpoint(id INTEGER PRIMARY KEY CHECK(id=1),cursor INTEGER NOT 
         Exec(c,t,"INSERT INTO p_receipt VALUES($p0,$p1,$p2)",e.id,PayloadHash(e),seq);
         Exec(c,t,"INSERT INTO p_ledger VALUES($p0,$p1,$p2,$p3)",seq,e.id,-quantity,actor);
         Exec(c,t,"INSERT INTO p_outbox VALUES($p0,$p1)",seq,e.id);
+        Exec(c,t,"INSERT INTO p_audit VALUES($p0,$p1,$p2,'dispatch')",seq,e.id,actor);
         Exec(c,t,"DELETE FROM p_pending WHERE seq=$p0",seq);
         Exec(c,t,"UPDATE p_meta SET cursor=$p0,tick=$p1,stock=stock-$p2 WHERE id=1",seq,e.tick,quantity);
         var after=Read(c,t);

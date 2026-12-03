@@ -22,3 +22,5 @@ $("read").addEventListener("click",()=>action(show));
 $("denial").addEventListener("click",()=>action(async()=>{$("status").textContent="Denied workspace HTTP "+(await request("/api/state/W2")).status;}));
 $("no-csrf").addEventListener("click",()=>action(async()=>{$("status").textContent="Missing CSRF HTTP "+(await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false)).status;}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});$("status").textContent="Step HTTP "+r.status+" "+(r.data?.outcome||"");$("state").textContent=JSON.stringify(r.data?.state??null,null,2);})));
+
+$("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});$("status").textContent="Browser observation HTTP "+r.status;await show();}));

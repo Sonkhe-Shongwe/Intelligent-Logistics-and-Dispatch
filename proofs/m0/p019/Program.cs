@@ -18,10 +18,13 @@ using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
+using System.Xml.Linq;
 
 sealed class ProofDb(DbContextOptions<ProofDb> options):IdentityDbContext<IdentityUser>(options) { }
 sealed record LoginBody(string user,string password);
 sealed record StepBody(string eventId,int quantity);
+sealed record Observation(bool online);
 static class Program
 {
     static bool SourceOnly()=>true; // A separately authorised activation must replace the guard.
@@ -34,6 +37,7 @@ static class Program
         using var identity=WindowsIdentity.GetCurrent();
         Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"PRIVILEGE");
         Need(args.Length==5,"ARGUMENTS");
+        Need(System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","RUNTIME_IDENTITY");
         var root=Path.GetFullPath(args[0]);var fixturePath=Path.GetFullPath(args[1]);var webRoot=Path.GetFullPath(args[2]);
         int port=int.Parse(args[3],System.Globalization.CultureInfo.InvariantCulture);
         Need(port>=49152&&port<=65535,"PORT");
@@ -54,6 +58,8 @@ static class Program
         // Root, web and key paths must have been validated private, non-reparse,
         // separate from source/static roots by reviewed controller.
         Need(Directory.Exists(root)&&Directory.Exists(webRoot),"ROOT");
+        Need(!Path.GetFullPath(root).StartsWith(Path.GetFullPath(webRoot)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"PRIVATE_ROOT");
+        foreach(var p in new[]{root,webRoot,fixturePath})Need((File.GetAttributes(p)&FileAttributes.ReparsePoint)==0,"REPARSE");
         var dbPath=Path.Combine(root,"proof.db");var keys=Path.Combine(root,"keys");
         var marker=Path.Combine(root,"initialised");
         var fresh=!File.Exists(dbPath);
@@ -84,8 +90,13 @@ static class Program
             o.Events.OnRedirectToAccessDenied=c=>{c.Response.StatusCode=403;return Task.CompletedTask;};
         });
         b.Services.AddAntiforgery(o=>{o.HeaderName="X-Lap-CSRF";o.Cookie.Name="__Host-LapP019Csrf";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;});
+        b.Services.AddAuthorization();
         var app=b.Build();
         var store=new RecoveryStore(connection,fixture,hash);
+        var gate=new SemaphoreSlim(1,1);
+        var counts=new ConcurrentDictionary<string,int>();
+        void Count(string name)=>counts.AddOrUpdate(name,1,(_,n)=>checked(n+1));
+        bool stopping=false;
         using(var scope=app.Services.CreateScope()){
             var db=scope.ServiceProvider.GetRequiredService<ProofDb>();
             var users=scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
@@ -99,9 +110,13 @@ static class Program
                 var u=new IdentityUser{UserName="fictional-writer"};
                 Need((await users.CreateAsync(u,pw!)).Succeeded&& (await users.AddToRoleAsync(u,"writer")).Succeeded,"USER_SEED");
                 store.Initialise(true);
-                File.WriteAllText(marker,hash);
+                using(var m=new FileStream(marker,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                    var bytes=System.Text.Encoding.UTF8.GetBytes(hash);m.Write(bytes);m.Flush(true);
+                }
             } else {
-                Need(await users.FindByNameAsync("fictional-writer") is not null,"USER_MISSING");
+                var existing=await users.FindByNameAsync("fictional-writer");
+                Need(existing is not null&&await users.IsInRoleAsync(existing,"writer"),"USER_MISSING");
+                Need(Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret")),"KEYS_NOT_PROTECTED");
                 store.Initialise(false);
             }
         }
@@ -124,27 +139,75 @@ static class Program
         app.MapGet("/csrf",(HttpContext ctx,IAntiforgery anti)=>Results.Json(new{token=anti.GetAndStoreTokens(ctx).RequestToken}));
         app.MapPost("/login",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign,LoginBody body)=>{
             if(!await Csrf(ctx,anti))return Results.StatusCode(403);
-            var result=await sign.PasswordSignInAsync(body.user,body.password,false,true);
-            return result.Succeeded?Results.NoContent():Results.StatusCode(401);
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var result=await sign.PasswordSignInAsync(body.user,body.password,false,true);
+                Count(result.Succeeded?"login_ok":"login_denied");
+                return result.Succeeded?Results.NoContent():Results.StatusCode(401);
+            }finally{gate.Release();}
         });
         app.MapPost("/logout",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign)=>{
             if(!await Csrf(ctx,anti))return Results.StatusCode(403);
-            await sign.SignOutAsync();return Results.NoContent();
+            await sign.SignOutAsync();Count("logout");return Results.NoContent();
         }).RequireAuthorization();
-        app.MapGet("/api/state/{workspace}",(string workspace,HttpContext ctx)=>
-            workspace=="W1"&&ctx.User.IsInRole("writer")?Results.Json(store.Snapshot()):Results.StatusCode(403)).RequireAuthorization();
+        app.MapGet("/api/state/{workspace}",async (string workspace,HttpContext ctx)=>{
+            if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                Count("read_ok");return Results.Json(store.Snapshot());
+            }finally{gate.Release();}
+        }).RequireAuthorization();
         app.MapPost("/api/step/{workspace}",async (string workspace,HttpContext ctx,IAntiforgery anti,StepBody body)=>{
-            if(workspace!="W1"||!ctx.User.IsInRole("writer")||!await Csrf(ctx,anti))return Results.StatusCode(403);
+            if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
+            if(!await Csrf(ctx,anti)){Count("csrf_denied");return Results.StatusCode(403);}
             var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
             if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
-            var result=store.Step(body.eventId,body.quantity,actor);
-            return Results.Json(new{result.outcome,result.state},statusCode:result.outcome=="conflict"?409:200);
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var result=store.Step(body.eventId,body.quantity,actor);
+                Count(result.outcome);return Results.Json(new{result.outcome,result.state},statusCode:result.outcome=="conflict"?409:200);
+            }finally{gate.Release();}
         }).RequireAuthorization();
-        // Shutdown/backup are controller-owned operations in the next reviewed
-        // source revision, not unauthenticated web routes. No external networking.
+        // Control plane is the owned child's redirected stdin/stdout only.
+        // It has no HTTP route, arbitrary filename or arbitrary command.
+        app.MapPost("/api/observe",async (HttpContext ctx,IAntiforgery anti,Observation body)=>{
+            if(!ctx.User.IsInRole("writer")||!await Csrf(ctx,anti))return Results.StatusCode(403);
+            Count(body.online?"browser_online":"browser_offline");return Results.NoContent();
+        }).RequireAuthorization();
+        void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value));
+        bool KeysProtected()=>Directory.EnumerateFiles(keys,"*.xml").Any()&&Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret"));
         await app.StartAsync();
-        Console.WriteLine(JsonSerializer.Serialize(new{stage="READY_REVIEW_REQUIRED",pid=Environment.ProcessId,fixture_hash=hash,port}));
-        await app.WaitForShutdownAsync();await app.DisposeAsync();
-        return 0;
+        Emit(new{stage="READY",pid=Environment.ProcessId,fixture_hash=hash,state=store.Snapshot(),keys_protected=KeysProtected(),fresh});
+        using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(900));
+        try {
+            while(!deadline.IsCancellationRequested){
+                var command=await Console.In.ReadLineAsync(deadline.Token);
+                if(command is null)throw new InvalidOperationException("CONTROLLER_PIPE_CLOSED");
+                await gate.WaitAsync(deadline.Token);
+                try {
+                    switch(command){
+                        case "SNAPSHOT":
+                            Emit(new{stage="SNAPSHOT",state=store.Snapshot(),counts=counts.ToDictionary(x=>x.Key,x=>x.Value),keys_protected=KeysProtected()});break;
+                        case "BACKUP":
+                            Need(!stopping,"STOPPING");
+                            var dest=Path.Combine(root,"isolated-backup.db");
+                            var sw=Stopwatch.StartNew();var restored=store.BackupTo(dest);
+                            Emit(new{stage="BACKUP",state=restored,bytes=new FileInfo(dest).Length,elapsed_ms=sw.ElapsedMilliseconds,integrity=true,foreign_keys=true});break;
+                        case "STOP":
+                            stopping=true;
+                            Emit(new{stage="STOPPING",state=store.Snapshot()});break;
+                        default:throw new InvalidOperationException("UNKNOWN_CONTROL");
+                    }
+                }finally{gate.Release();}
+                if(stopping)break;
+            }
+            Need(stopping,"SESSION_TIMEOUT");
+            using var shutdown=new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            await app.StopAsync(shutdown.Token);
+            Emit(new{stage="STOPPED",pid=Environment.ProcessId});
+            return 0;
+        }catch{Emit(new{stage="HELD",code="CONTROLLER_OR_RUNTIME_FAILURE"});return 2;}
+        finally{await app.DisposeAsync();gate.Dispose();}
+
     }
 }
