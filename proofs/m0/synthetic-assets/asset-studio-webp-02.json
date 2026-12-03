@@ -1,0 +1,30 @@
+{
+  "id": "AS-P016-WEBP-02",
+  "status": "ISSUED_PENDING_RESULT",
+  "authority": "D-180 bounded offline processing preparation/testing; existing O01 returned source; no new generation",
+  "expected_parent_sha": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
+  "source_pins": {
+    "asset_studio.py": {
+      "sha256": "e61a67a33f236de7b7df040b95431bfafe7865f16f0b5d66a0a56251eb6c2829",
+      "git_blob": "67121b9824aaaa96e4660885df1746d4309a1435"
+    },
+    "test_asset_studio.py": {
+      "sha256": "7145dc40c16320a2dc88504e6a03e829209ccf92ed137d13733e55a0310069ec",
+      "git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927"
+    }
+  },
+  "input": {
+    "sha256": "336404ed84982d5720ac5c281a8a50684e0c611e963816d80c1846e0ef2b404c",
+    "format": "WEBP",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 142556,
+    "frames": 1,
+    "mode": "RGB",
+    "uploaded_files_observed": 1,
+    "actual_generation_output_count": "UNKNOWN_PENDING_OWNER",
+    "provenance": "User-returned O01 attachment; exact original generation bytes not independently established"
+  },
+  "scope": "Allow single-frame WebP inputs alongside PNG/JPEG while retaining size, RGB, integrity, orientation and frame guards. Run existing and added fixtures, audit prior recovered images, process O01 privately if tests pass. No generation or image publication.",
+  "recovery": "Stop if failed; preserve exact source bytes and prior proof; do not activate O02 before reconciliation and owner confirms actual output count/allowance."
+}

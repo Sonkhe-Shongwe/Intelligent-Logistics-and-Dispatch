@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "CONDITIONAL_WRITE_AHEAD_OWNER_HANDOFF",
+  "status": "O01_RECEIVED_REVIEW",
   "batch_write_ahead_commit": null,
   "max_submissions": 5,
   "max_outputs": 5,
@@ -16,16 +16,18 @@
         "P016-P11",
         "P016-P12"
       ],
-      "status": "CONDITIONAL_OWNER_HANDOFF_PREPARED",
+      "status": "RECEIVED_TECHNICAL_REVIEW",
       "prompt": "Create exactly one standalone square 2×2 contact sheet of four distinct fictional adult logistics office professionals. Top left: dispatch planner. Top right: administrator. Bottom left: manager. Bottom right: finance analyst. Four separate equal-sized cells, one person centred per cell, head-and-shoulders professional studio portraits, consistent light-grey backgrounds, soft neutral lighting, varied appearances and navy role-appropriate office attire. Keep generous crop margins so each cell supports a clean 512 × 512 pixel crop without enlargement. Use the highest available native square resolution. No vehicles, extra people, text, logos, watermarks or reference to previous collages. Return exactly one image.",
       "issued_at_utc": null,
-      "source_name": null,
-      "source_sha256": null,
+      "source_name": "O01.webp",
+      "source_sha256": "336404ed84982d5720ac5c281a8a50684e0c611e963816d80c1846e0ef2b404c",
       "observed_outputs": null,
       "receipt_sha256": null,
-      "hold_reason": null,
+      "hold_reason": "Source WebP unsupported by v0.1; bounded correction and offline verification before progression; actual submission/output count and included allowance confirmation pending.",
       "expected_source_name": "O01.png",
-      "recovery": "Owner may submit the exact prompt once in a fresh image-only chat only if included allowance is available without additional cost. Save returned original(s) privately and return actual original bytes in engineering chat. If no output, error, extra output or unknown outcome, report it and stop. Do not retry or submit another slot. Actual submission time/outcome not yet observed."
+      "recovery": "Owner may submit the exact prompt once in a fresh image-only chat only if included allowance is available without additional cost. Save returned original(s) privately and return actual original bytes in engineering chat. If no output, error, extra output or unknown outcome, report it and stop. Do not retry or submit another slot. Actual submission time/outcome not yet observed.",
+      "observed_uploaded_files": 1,
+      "actual_generation_output_count": "UNKNOWN_PENDING_OWNER"
     },
     {
       "slot": "O02",

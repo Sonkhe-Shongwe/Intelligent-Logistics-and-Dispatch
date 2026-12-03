@@ -37,6 +37,23 @@ class ProcessorTests(unittest.TestCase):
         self.assertEqual(a.audit(self.root)["variant_count"], 8)
         self.assertEqual(r["assets"][0]["crop_box"], [10, 10, 617, 617])
 
+    def test_valid_webp_source(self):
+        self.fixture()
+        with Image.open(self.intake / "sheet.png") as im:
+            im.save(self.intake / "sheet.webp", format="WEBP", quality=90)
+        p = self.intake / "sheet.webp"
+        r = a.process(self.root, "O01", p.name, a.digest(p.read_bytes()), True)
+        self.assertEqual(len(r["assets"]), 4)
+        self.assertEqual(a.audit(self.root)["variant_count"], 8)
+
+    def test_animated_webp_source_rejected(self):
+        p = self.intake / "animated.webp"
+        one = Image.new("RGB", (1254, 1254), "red")
+        two = Image.new("RGB", (1254, 1254), "blue")
+        one.save(p, format="WEBP", save_all=True, append_images=[two], duration=100, loop=0)
+        with self.assertRaisesRegex(ValueError, "unsupported source"):
+            a.process(self.root, "O01", p.name, a.digest(p.read_bytes()), True)
+
     def test_valid_vehicle(self):
         sha = self.fixture("vehicle.png", (1536, 1024))
         r = a.process(self.root, "O02", "vehicle.png", sha, True)

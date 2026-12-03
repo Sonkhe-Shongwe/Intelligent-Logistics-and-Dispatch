@@ -62,7 +62,7 @@ def read_source(intake, slot, name, sha):
     data = p.read_bytes()
     require(len(data) <= MAX_BYTES and digest(data) == sha, "source hash mismatch")
     with Image.open(io.BytesIO(data)) as im:
-        require(im.format in ("PNG", "JPEG") and getattr(im, "n_frames", 1) == 1, "unsupported source")
+        require(im.format in ("PNG", "JPEG", "WEBP") and getattr(im, "n_frames", 1) == 1, "unsupported source")
         require(im.width * im.height <= MAX_PIXELS, "pixel limit")
         im.verify()
     with Image.open(io.BytesIO(data)) as im:
