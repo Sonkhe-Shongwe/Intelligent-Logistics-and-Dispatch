@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-PROCESSOR-01",
+  "date": "2026-12-03",
+  "authority": "Owner explicitly approved Asset Studio v0.1, bounded offline preparation and testing, B01 batch-level governance with durable per-slot journaling; generation held until processor verified",
+  "write_ahead_commits": [
+    "6e9358036922fead63efdde15edf8cc53fd097b6",
+    "fb5b9d3d25229ba988749e77c1d8846ddce63cd4"
+  ],
+  "disposition": "RECONCILED_OFFLINE_PROCESSOR_PASS",
+  "environment": {
+    "python": "3.13.5",
+    "os": "Linux sandbox",
+    "pillow": "12.3.0",
+    "pillow_installed_license_metadata": "MIT-CMU",
+    "libwebp": "1.6.0",
+    "installed_existing": true,
+    "dependency_installation": false,
+    "owner_windows": "NOT_RUN"
+  },
+  "source_pins": {
+    "asset_studio.py": {
+      "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
+      "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
+    },
+    "test_asset_studio.py": {
+      "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+      "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_pins": {
+        "asset_studio.py": {
+          "sha256": "6d785cc002fe04ffa1e57246e2227e3f2191a8e520372aad684b0f0b0d0020a7",
+          "git_blob": "ca1d49d348f193303cbdc74d509b41df0c1bc9bd"
+        },
+        "test_asset_studio.py": {
+          "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+          "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+        }
+      },
+      "outcome": "FAIL",
+      "test_count": 18,
+      "passed": 9,
+      "errors": 9,
+      "exit_code": 1,
+      "log_sha256": "ed974c31611d7a68fd6308aa7d1ab292354d1f822d32f51db9f728600aea8054",
+      "cause": "Pillow PNG getexif before verify triggers RuntimeError: verify must be called directly after open."
+    },
+    {
+      "attempt": 2,
+      "source_pins": {
+        "asset_studio.py": {
+          "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
+          "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
+        },
+        "test_asset_studio.py": {
+          "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+          "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+        }
+      },
+      "outcome": "PASS",
+      "test_count": 18,
+      "passed": 18,
+      "errors": 0,
+      "exit_code": 0,
+      "elapsed_s": 1.668,
+      "log_sha256": "39608d7dc5f41a7682394ed34d036d3c35a1fca05f09accc30d7a12b161b0527"
+    }
+  ],
+  "correction": "Verify PNG immediately after open; check EXIF orientation in separately reopened image before load. Repeat exact offline tests within owner-authorised scope.",
+  "fixture_tests": [
+    {
+      "name": "budget_fail",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt_input",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupted_variant",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate_crop_atomic_hold",
+      "status": "PASS"
+    },
+    {
+      "name": "escaping_filename",
+      "status": "PASS"
+    },
+    {
+      "name": "excluded_source",
+      "status": "PASS"
+    },
+    {
+      "name": "hash_mismatch",
+      "status": "PASS"
+    },
+    {
+      "name": "historical_pin",
+      "status": "PASS"
+    },
+    {
+      "name": "idempotent",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupted_stage_holds",
+      "status": "PASS"
+    },
+    {
+      "name": "layout_attestation_required",
+      "status": "PASS"
+    },
+    {
+      "name": "non_square_montage",
+      "status": "PASS"
+    },
+    {
+      "name": "short_sheet",
+      "status": "PASS"
+    },
+    {
+      "name": "tampered_id",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown_slot",
+      "status": "PASS"
+    },
+    {
+      "name": "valid_sheet",
+      "status": "PASS"
+    },
+    {
+      "name": "valid_vehicle",
+      "status": "PASS"
+    },
+    {
+      "name": "vehicle_wrong_aspect",
+      "status": "PASS"
+    }
+  ],
+  "actual_sources": [
+    {
+      "slot": "R01",
+      "source_sha256": "63de2b8a98cb1c30f672270eeac698f9f10382e0e38e8c77e36ca8945e3f0de6",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 2277908,
+      "private_variant_bytes": 125064
+    },
+    {
+      "slot": "R02",
+      "source_sha256": "9ee94d4df6492d8915cbed6457b8ffa37f181d603a3df49100b0576555a8e322",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 2264696,
+      "private_variant_bytes": 137962
+    }
+  ],
+  "excluded_source": {
+    "sha256": "68a0e0953abb6606da292579dbc8e5821bdda3773a3e08b6ba8ea5752974fadf",
+    "hash_verified": true,
+    "processed": false,
+    "reused": false
+  },
+  "assets": [
+    {
+      "asset_id": "P016-P01",
+      "entity_id": "P016-EMP-01",
+      "slot": "R01",
+      "crop_box": [
+        10,
+        10,
+        617,
+        617
+      ],
+      "crop_pixel_sha256": "e086d90fb677c82f77c825e6eeebbb8df820d6aad5abbce4814af1bbf06b3c13",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 27002,
+          "sha256": "2c7d2ccd7aad26177cb2268b2c88fa6a5fbdb9bd7c0340f2a12d2e7f0dc056b8",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3360,
+          "sha256": "77cb448b295cbee2d17f54a32f87c383a35293bcbfd95ebd303cb5461f22c0ae",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P02",
+      "entity_id": "P016-EMP-02",
+      "slot": "R01",
+      "crop_box": [
+        637,
+        10,
+        1244,
+        617
+      ],
+      "crop_pixel_sha256": "198645ba3ea8ab917c9ccea0515c5e03df3183273b92f837afaab6249c1a0bf6",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 26156,
+          "sha256": "4e25ae5d54b1ffb34cd218f3b6f01ddfe8667c80591d0e6c21e00a965b4fd219",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3010,
+          "sha256": "d9b31563ecd7a7a6d462a4a8358eda6b27f7b0e0f3db32d35f73853ba02d8058",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P03",
+      "entity_id": "P016-EMP-03",
+      "slot": "R01",
+      "crop_box": [
+        10,
+        637,
+        617,
+        1244
+      ],
+      "crop_pixel_sha256": "07975c1ab5177cd9eb9a04898ad9f43746b8b0fa2b2224e97cd85b1a15b82c9f",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 30268,
+          "sha256": "b7548865f51840dce7cbe2e7792b79e8989c86915617ae4db7d9a629d2cd2d21",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3122,
+          "sha256": "2bbf13d4cc2a7d16c55f0058e3096fd4f551457d25d1097c70f0766be68bdeae",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P04",
+      "entity_id": "P016-EMP-04",
+      "slot": "R01",
+      "crop_box": [
+        637,
+        637,
+        1244,
+        1244
+      ],
+      "crop_pixel_sha256": "9de04a857837e8effca0a9052db9eaa1f55b2699dc9cc9ada5b1413ad5e0f7d4",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 28802,
+          "sha256": "5b6822dcca3ee85fe19dab7cea4aa369c0b03975c2e943b08dbc14d92dc5a5d1",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3344,
+          "sha256": "d1838596dcc9d79efcb2cd9adb3013fab630fedee2fb14201b3b438c555ce7c5",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P05",
+      "entity_id": "P016-EMP-05",
+      "slot": "R02",
+      "crop_box": [
+        10,
+        10,
+        617,
+        617
+      ],
+      "crop_pixel_sha256": "dc1bd3e6373d6fcba1ba6306dc3976901fc68190a78a0dbcf8f5f897ac97798b",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 28188,
+          "sha256": "aff187c0ff1770dc611ca3cb89a13ff69b54b25a72511935c9f5ef66bd7cb800",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 4124,
+          "sha256": "d541089f648c83a6b905963ca73422fe95282aee28089c03597731b0ee2544e4",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P06",
+      "entity_id": "P016-EMP-06",
+      "slot": "R02",
+      "crop_box": [
+        637,
+        10,
+        1244,
+        617
+      ],
+      "crop_pixel_sha256": "6e6a86a2c546e65e2788eac3cad53a77db73ecf831eea8926aa48a623fc45ce9",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 28738,
+          "sha256": "1170c4855f4149c35f86b95f5b09bb81b1f2e13f058c2ac61309e72d50d207a4",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3868,
+          "sha256": "1086a0e89bae1d63598e747843ab13759e06d244074d57324a153dff8bcbd7b7",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P07",
+      "entity_id": "P016-EMP-07",
+      "slot": "R02",
+      "crop_box": [
+        10,
+        637,
+        617,
+        1244
+      ],
+      "crop_pixel_sha256": "a4de4584e1b28a17257da40be4e3a04a7141c8319d0331e1862fb19d76a1e6ff",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 35280,
+          "sha256": "ea0d744838d97eee17509deca8f4c4b6bce28319cc0774d591686e731e4fab68",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 4238,
+          "sha256": "3aff131fe93641d00c82995058211e694117dedd0785efe7ba3f18b4c2db30e4",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P08",
+      "entity_id": "P016-EMP-08",
+      "slot": "R02",
+      "crop_box": [
+        637,
+        637,
+        1244,
+        1244
+      ],
+      "crop_pixel_sha256": "00eb611c4ebb213be94784ebfa618c5099c1680eccc78efad0dba718135483bb",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 29826,
+          "sha256": "d51718ad0abcc4f50a7a682f41e676aac598acf2b62472dafc715bb59a21505e",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 3700,
+          "sha256": "d4c59109049d7e85163547994ee7eb0c3a4b0ab659a86731b6ef7df79bfa6e8b",
+          "quality": 88
+        }
+      ]
+    }
+  ],
+  "actual_audit": {
+    "status": "TECHNICAL_ONLY",
+    "asset_count": 8,
+    "variant_count": 16,
+    "byte_total": 263026,
+    "all_historical_hash_and_byte_matches": true,
+    "audit_json_sha256": "1c0d214fd2110249f69adf6424ad04c39f9e52da7a8441d07b4337b5df90f9f3"
+  },
+  "private_recovery_package": {
+    "name": "LaPioche_Asset_Studio_Private_Workspace.zip",
+    "sha256": "8b331673f47d5d497ad79648cc4411b58be7174fae1f84ed20c9bebb6a7c8479",
+    "bytes": 4648261,
+    "files": 26,
+    "zip_integrity": "PASS",
+    "contains": "Two selected originals, sixteen private WebP variants, receipts, source/tests, passing log, journal template and instructions. No excluded image.",
+    "retention": "Provided as private conversation artifact, not GitHub. Owner durable retention unconfirmed; no assumption of future sandbox access."
+  },
+  "limitations": [
+    "Initial failed run preserved; corrected source and tests exactly matched Git blobs.",
+    "Equal-cell 2x2 layout manually reviewed; no semantic or automatic seam detection.",
+    "Exact hash screening, not perceptual/identity recognition.",
+    "No generation-journal automation or activation; template only; durable owner copy required before batch.",
+    "No actual vehicle photograph tested, synthetic 3:2 geometry fixture only.",
+    "Visual distinctness, rights, final manifest fields, approved URIs, browser loading/fallback and Windows execution outstanding.",
+    "No network generation, dependency installation, CI, paid API, published image binaries or M1."
+  ],
+  "cost": {
+    "additional_expenditure_zar": 0,
+    "new_image_generation": 0
+  },
+  "acceptance": "P0.16 PARTIAL, zero additional points; P0 15/20 = 75%, P0-D 1/2."
+}

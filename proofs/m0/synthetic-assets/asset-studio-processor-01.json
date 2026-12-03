@@ -1,7 +1,7 @@
 {
   "id": "AS-P016-PROCESSOR-01",
   "authority": "Owner explicitly approved Asset Studio v0.1, bounded offline preparation and testing, B01 batch-level governance with durable per-slot journaling; generation held until processor verified",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_OFFLINE_PROCESSOR_PASS",
   "expected_parent_sha": "a6c70a2a0550b4e8f35556230c49765f1f987cfc",
   "scope": "Existing installed Pillow and Python only; offline synthetic fixtures plus exact recovered R01/R02 originals. No excluded image processing, generation, network, installation, image binary publication, or M1.",
   "source_pins": {
@@ -21,8 +21,8 @@
       "attempt": 1,
       "source_pins": {
         "asset_studio.py": {
-          "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
-          "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
+          "sha256": "6d785cc002fe04ffa1e57246e2227e3f2191a8e520372aad684b0f0b0d0020a7",
+          "git_blob": "ca1d49d348f193303cbdc74d509b41df0c1bc9bd"
         },
         "test_asset_studio.py": {
           "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
@@ -36,8 +36,42 @@
       "exit_code": 1,
       "log_sha256": "ed974c31611d7a68fd6308aa7d1ab292354d1f822d32f51db9f728600aea8054",
       "cause": "Pillow PNG getexif before verify triggers RuntimeError: verify must be called directly after open."
+    },
+    {
+      "attempt": 2,
+      "source_pins": {
+        "asset_studio.py": {
+          "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
+          "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
+        },
+        "test_asset_studio.py": {
+          "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+          "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+        }
+      },
+      "outcome": "PASS",
+      "test_count": 18,
+      "passed": 18,
+      "errors": 0,
+      "exit_code": 0,
+      "elapsed_s": 1.668,
+      "log_sha256": "39608d7dc5f41a7682394ed34d036d3c35a1fca05f09accc30d7a12b161b0527"
     }
   ],
   "correction": "Verify PNG immediately after open; check EXIF orientation in separately reopened image before load. Repeat exact offline tests within owner-authorised scope.",
-  "attempt": 2
+  "attempt": 2,
+  "result": {
+    "fixture_tests_passed": 18,
+    "fixture_tests_total": 18,
+    "originals_verified": 2,
+    "private_candidates": 8,
+    "private_variants": 16,
+    "historical_variant_hash_matches": 16,
+    "private_variant_bytes": 263026,
+    "generation_outputs": 0,
+    "published_image_binaries": 0,
+    "additional_expenditure_zar": 0,
+    "consumed": true
+  },
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
 }

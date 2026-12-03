@@ -252,3 +252,5 @@ Further research results, specifications, architecture decisions, design and val
 Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json): four driver candidates, eight private WebP variants meet size and byte budgets; no approved publication or extra acceptance points. Prior generation occurred before write-ahead; retrospective reconciliation only. Next isolated P05–P08 request requires explicit authority and pre-execution record. Live state owns current routing; earlier holds are historical.
 
 - [Asset Studio production proposal](specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md): ChatGPT-only workflow, original targets, proposed B01 batch and governance amendment, approval pending.
+
+- [D-180 verified Asset Studio processor](engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json): 18/18 corrected fixture checks, two originals and sixteen private derivatives reproduced; B01 unactivated. [Instructions](../proofs/m0/synthetic-assets/ASSET_STUDIO_README.md).

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "batch_id": "AS-P016-B01",
+  "status": "NOT_ACTIVATED",
+  "batch_write_ahead_commit": null,
+  "max_submissions": 5,
+  "max_outputs": 5,
+  "automatic_retries": 0,
+  "additional_expenditure_zar": 0,
+  "slots": [
+    {
+      "slot": "O01",
+      "asset_ids": [
+        "P016-P09",
+        "P016-P10",
+        "P016-P11",
+        "P016-P12"
+      ],
+      "status": "PLANNED",
+      "prompt": null,
+      "issued_at_utc": null,
+      "source_name": null,
+      "source_sha256": null,
+      "observed_outputs": null,
+      "receipt_sha256": null,
+      "hold_reason": null
+    },
+    {
+      "slot": "O02",
+      "asset_ids": [
+        "P016-V01"
+      ],
+      "status": "PLANNED",
+      "prompt": null,
+      "issued_at_utc": null,
+      "source_name": null,
+      "source_sha256": null,
+      "observed_outputs": null,
+      "receipt_sha256": null,
+      "hold_reason": null
+    },
+    {
+      "slot": "O03",
+      "asset_ids": [
+        "P016-V02"
+      ],
+      "status": "PLANNED",
+      "prompt": null,
+      "issued_at_utc": null,
+      "source_name": null,
+      "source_sha256": null,
+      "observed_outputs": null,
+      "receipt_sha256": null,
+      "hold_reason": null
+    },
+    {
+      "slot": "O04",
+      "asset_ids": [
+        "P016-V03"
+      ],
+      "status": "PLANNED",
+      "prompt": null,
+      "issued_at_utc": null,
+      "source_name": null,
+      "source_sha256": null,
+      "observed_outputs": null,
+      "receipt_sha256": null,
+      "hold_reason": null
+    },
+    {
+      "slot": "O05",
+      "asset_ids": [
+        "P016-V04"
+      ],
+      "status": "PLANNED",
+      "prompt": null,
+      "issued_at_utc": null,
+      "source_name": null,
+      "source_sha256": null,
+      "observed_outputs": null,
+      "receipt_sha256": null,
+      "hold_reason": null
+    }
+  ]
+}
