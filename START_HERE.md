@@ -61,3 +61,5 @@ D-176 original activation held before consent at PDH_CLOCK; owner diagnostic con
 D-176 corrected activation consumed/disarmed: actual exact window and compute overlap passed, full browser/solver/post evidence, memory HEADROOM_HELD (0.695GiB vs 1GiB). Preserve journals/cache; normal resource-pressure review, no machine tuning or new physical authority. See live state.
 
 D-177: unchanged D-176 workload, new exact conditional cache-only activation. All previous five consumed, normal environment confirmation and explicit START consent required before reservation. One current advisory, zero archive GET/cache mutations, original acceptance; no tuning, no replay. See live state.
+
+D-177 consumed/disarmed; local physical workload and paging PASS, original 1GiB threshold exceeded (2.031GiB min). Separate provider-delay scope decision pending, full P0.14 PARTIAL. No replay, no new traffic. See live state.

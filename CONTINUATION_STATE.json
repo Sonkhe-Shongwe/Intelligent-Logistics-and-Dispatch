@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D177-OWNER-LOCAL-HANDOFF",
-    "parent_sha": "974c137184e58ce1dfd63069a9d1fac3161e8e0c",
+    "id": "LAP-P014-D177-LOCAL-PASS-DISARM",
+    "parent_sha": "4f54b4977c8b3674ebb19fc4658eabc3731db7eb",
     "date": "2026-12-03",
-    "scope": "Exact D-177 conditional activation; representative environment and consent before execution",
+    "scope": "Reconcile successful local physical proof and paging; separate provider latency scope decision pending; disarm",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-177 unchanged physical benchmark prepared, 37 source pins, focused3/3 tests, prior actual receipt guard PASS; owner environment and consent, complete local regression/qualification and physical result outstanding.",
-    "next_action": "Owner sync exact main, run D177-P014-JOINT-06 once at manifest-introducing commit. All18 offline modules and read-only qualification before NORMAL categories confirmation and explicit START consent to one advisory and physical run. Keep ordinary browser visible, close only proof tab when instructed, complete post, return full receipt. No replay.",
+    "status": "BLOCKED",
+    "scope": "D-177 local physical workload PASS, exact window61/60s, headroom2.031GiB, browser100 p95 20.6ms, solver203ms6/6, genuine overlap8.9ms, paging review favourable and post/cleanup PASS. Original full P0.14 PARTIAL pending provider delay scope disposition; actual live delay not measured.",
+    "next_action": "Seek explicit P0.14 bounded scope acceptance using D-177 physical local PASS and existing P0.10 18/18 live routing correctness, defer actual hosted delay and broader integrated scope to later authorised verification; alternatively separately authorise exact provider timing arm. No rerun of successful local proof. Preserve all thresholds and journals/cache; no new traffic or M1.",
     "read": [
+      "docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md",
       "docs/engineering/m0/P0_14_D177_REPRESENTATIVE_PROOF_PREPARATION_2026-12-03.md",
       "docs/engineering/m0/P0_14_RESOURCE_PRESSURE_DIAGNOSTIC_2026-12-03.md",
       "docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
@@ -203,11 +204,12 @@
       "D-176 receipt reconciled 2026-12-03: qualification8/7007ms, browser100 p95 21ms, solver266ms6/6, actual compute overlap6ms, exact window61/60223ms, post17/15991ms, cleanup true. All61 joint samples below1GiB, min746647552B shortfall311.941MiB, baseline31/32 below1GiB. HEADROOM_HELD, paging REVIEW_REQUIRED, one advisory consumed zero GET; disarmed, no points. docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
       "Read-only diagnostic 2026-12-03: 300 readings/60 timestamps, min1776MiB, mean1862.867MiB, all60 above1GiB; paging burst peak4778.762 reads/s, disk read latency max3.879ms, 55/60 output zero; baseline only, app changes unknown, no physical acceptance. docs/engineering/m0/P0_14_RESOURCE_PRESSURE_DIAGNOSTIC_2026-12-03.md",
       "D-177 owner go-ahead to recommended preparation; actual D-176 receipt guard PASS and 3/3 focused tests; only new launcher, same 35 prior pins, environment attestation and START before reservation, no new physical evidence. docs/engineering/m0/P0_14_D177_REPRESENTATIVE_PROOF_PREPARATION_2026-12-03.md",
-      "D-177 exact 37-pin activation prepared; 35 prior pins unchanged plus consumed D-176 manifest and new launcher. Conditional owner confirmation and consent before reservation. No physical result/acceptance."
+      "D-177 exact 37-pin activation prepared; 35 prior pins unchanged plus consumed D-176 manifest and new launcher. Conditional owner confirmation and consent before reservation. No physical result/acceptance.",
+      "D-177 owner receipt reconciled: local physical PASS, baseline32/31130ms, joint61/60235ms min2180325376B, p95 20.6ms, solver203ms6/6, overlap8.9ms, post17/16102ms, cleanup true; paging review PASS bounded. One advisory consumed zero GET. Provider elapsed not measured, P0.14 PARTIAL pending explicit scope disposition; no points. docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md"
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "974c137184e58ce1dfd63069a9d1fac3161e8e0c",
       "source_tree": "8a84b1b12c507fdffd1bbb0c2be1956d1e4f2bcf",
       "script": "proofs/m0/joint_d177.py",
@@ -374,7 +376,13 @@
         "review": "HELD_HEADROOM",
         "consumed": true,
         "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
-      }
+      },
+      "activation_sha": "4f54b4977c8b3674ebb19fc4658eabc3731db7eb",
+      "receipt": "docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md",
+      "evidence_origin": "owner-pasted complete JSON SHA256 62a9cc147207a63c500a745d8a8be582286dbf38f6e7032669a77aca50c06d64; no direct device access/exit code",
+      "review": "LOCAL_PHYSICAL_PASS_PROVIDER_SCOPE_PENDING",
+      "consumed": true,
+      "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
     }
   },
   "operation": {
