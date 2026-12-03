@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "D179_RETRY02_CANDIDATES_HELD",
+  "status": "D179_ISOLATED04_PARTIAL",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
@@ -72,8 +72,9 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P02",
@@ -81,8 +82,9 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P03",
@@ -90,8 +92,9 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P04",
@@ -99,8 +102,9 @@
       "type": "portrait",
       "role": "driver",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_DIMENSION_AND_BYTE_BUDGET_PASS_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P05",
@@ -212,5 +216,6 @@
     }
   ],
   "candidate_evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
-  "approved_variant_count": 0
+  "approved_variant_count": 0,
+  "latest_candidate_evidence": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json"
 }

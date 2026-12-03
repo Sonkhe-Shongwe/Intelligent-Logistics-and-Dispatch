@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "operation_id": "D179-P016-ISOLATED-04",
+  "authority": "Explicit owner request for one isolated 2x2 sheet P01–P04, strict R0",
+  "date": "2026-12-03",
+  "disposition": "RECONCILED_FOUR_PORTRAIT_CANDIDATES_PASS_DIMENSION_AND_BYTE_BUDGET",
+  "governance": "Generation occurred in preceding chat turn before repository write-ahead checkpoint. This is retrospective reconciliation, not pre-execution record; no replay. Record procedural deviation; future consequential operations require pre-execution checkpoint.",
+  "source": {
+    "generation_id": "2a8c0281-d8b6-4a10-9a84-586d48687172",
+    "method": "Built-in ChatGPT Images; model version unknown",
+    "attachment": "four_drivers_one_professional_team.png",
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2277908,
+    "sha256": "63de2b8a98cb1c30f672270eeac698f9f10382e0e38e8c77e36ca8945e3f0de6",
+    "decoded": true,
+    "outputs_returned": 1,
+    "quota_consumption": "UNKNOWN",
+    "additional_cost_zar": 0
+  },
+  "processing": {
+    "environment": "Session container, Pillow",
+    "method": "Split at 627 pixels, trim 10 pixels per edge, downsample LANCZOS, WebP quality88 method6, decode each output; no enlargement",
+    "candidates": 4,
+    "variants": 8,
+    "decoded": 8,
+    "dimension_and_byte_budget_pass": 8,
+    "total_bytes": 125064,
+    "approved_published_variants": 0
+  },
+  "visual_review": "Four distinct fictional adult driver portraits, navy workwear, no obvious marks, correct quadrant layout. Preliminary visual review only; final rights and browser loading/fallback not certified. No real identity reference requested.",
+  "candidates": [
+    {
+      "asset_id": "P016-P01",
+      "entity_id": "P016-EMP-01",
+      "crop_box": [
+        10,
+        10,
+        617,
+        617
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "bytes": 27002,
+          "sha256": "2c7d2ccd7aad26177cb2268b2c88fa6a5fbdb9bd7c0340f2a12d2e7f0dc056b8",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "bytes": 3360,
+          "sha256": "77cb448b295cbee2d17f54a32f87c383a35293bcbfd95ebd303cb5461f22c0ae",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P02",
+      "entity_id": "P016-EMP-02",
+      "crop_box": [
+        637,
+        10,
+        1244,
+        617
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "bytes": 26156,
+          "sha256": "4e25ae5d54b1ffb34cd218f3b6f01ddfe8667c80591d0e6c21e00a965b4fd219",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "bytes": 3010,
+          "sha256": "d9b31563ecd7a7a6d462a4a8358eda6b27f7b0e0f3db32d35f73853ba02d8058",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P03",
+      "entity_id": "P016-EMP-03",
+      "crop_box": [
+        10,
+        637,
+        617,
+        1244
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "bytes": 30268,
+          "sha256": "b7548865f51840dce7cbe2e7792b79e8989c86915617ae4db7d9a629d2cd2d21",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "bytes": 3122,
+          "sha256": "2bbf13d4cc2a7d16c55f0058e3096fd4f551457d25d1097c70f0766be68bdeae",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P04",
+      "entity_id": "P016-EMP-04",
+      "crop_box": [
+        637,
+        637,
+        1244,
+        1244
+      ],
+      "crop_dimensions": [
+        607,
+        607
+      ],
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "bytes": 28802,
+          "sha256": "5b6822dcca3ee85fe19dab7cea4aa369c0b03975c2e943b08dbc14d92dc5a5d1",
+          "quality": 88,
+          "budget_pass": true
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "bytes": 3344,
+          "sha256": "d1838596dcc9d79efcb2cd9adb3013fab630fedee2fb14201b3b438c555ce7c5",
+          "quality": 88,
+          "budget_pass": true
+        }
+      ]
+    }
+  ],
+  "remaining": "P05–P12 and V01–V04 require conforming full-size candidates. All final rights, browser loading/fallback and publication gates remain; no binary publication. Preserve original chat attachment and private derivatives, reconstruct from exact source if needed.",
+  "acceptance": "P0.16 PARTIAL, 0 additional points; P0 75/100, P0-D 1/2; no M1."
+}
