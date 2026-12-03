@@ -431,3 +431,7 @@ P0.16 remains the original sample and acceptance gate, including unique sample s
 ## D-182 | One corrective articulated truck attempt (APPROVED)
 
 D-182: Authorise one corrective O02 articulated truck generation attempt in this conversation. Extend the B01 submission limit from five to six while preserving the five-output maximum, strict R0 and all quality requirements. No automatic retry. Owner explicitly authorised this limited correction. One actual corrective output returned. Generation preceded the required Git write-ahead; record the deviation retrospectively, never represent it as pre-execution. No replay; no further scope extension. Offline intake under existing authority; further generation held pending acknowledgement of write-ahead deviation.
+
+## D-183 | Final utility pickup submission (APPROVED)
+
+D-183: Authorise one additional B01 submission for O05 utility pickup, increasing the total submission cap to seven while retaining five outputs maximum, strict R0, verified split-turn write-ahead and no automatic retry. Scope is one final utility pickup (P016-V04), existing included ChatGPT Images allowance only. Preserve D-179 sample, D-180 evidence gates, D-181 visual planning direction, previous receipts, no excess reuse or publication before final approval. No new provider, full population generation, implementation or additional spend. The owner activates generation in a separate image-only turn following verified preparation.

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "HELD_SUBMISSION_CAP_O05_PENDING",
+  "status": "O05_SPLIT_TURN_PREPARED",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
-  "max_submissions": 6,
+  "max_submissions": 7,
   "max_outputs": 5,
   "automatic_retries": 0,
   "additional_expenditure_zar": 0,
@@ -133,14 +133,15 @@
       "asset_ids": [
         "P016-V04"
       ],
-      "status": "PLANNED",
-      "prompt": null,
+      "status": "PREPARED_SPLIT_TURN",
+      "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of a fictional logistics utility pickup truck (bakkie). One generic two-axle double-cab pickup with an open rear cargo bed, practical commercial fleet specification, complete vehicle and wheels visible, front three-quarter view, neutral light-grey studio background, restrained navy, white and blue geometric livery consistent with the preceding logistics vehicles, realistic generic geometry and lighting, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
       "issued_at_utc": null,
       "source_name": null,
       "source_sha256": null,
       "observed_outputs": null,
       "receipt_sha256": null,
-      "hold_reason": null
+      "hold_reason": "Await explicit image-only activation",
+      "write_ahead": "proofs/m0/synthetic-assets/B01_O05_SPLIT_TURN_WRITE_AHEAD.json"
     }
   ],
   "expected_parent_sha": "8804722733199534160dad070ef34c22ffdb88e1",
@@ -155,5 +156,5 @@
   "generation_outputs_owner_reported": 1,
   "total_known_submissions_including_owner_reported": 6,
   "total_known_outputs_including_owner_reported": 4,
-  "recovery": "O04 consumed, actual technical pass. Six of six authorised submissions recorded and four of five outputs. O05 requires explicit owner approval for one additional submission (seven total, five outputs unchanged) before fresh split-turn write-ahead. No automatic retry, paid fallback, scope extension or image publication. Final rights, visual review, manifest/loading/fallback and P0.16 acceptance remain pending."
+  "recovery": "Stop on non-start, excess, unknown, cost, rights, missing source or invalid source; no automatic retry or duplicate click. After activation seven-submission cap exhausted. Reconcile actual result, preserve private originals and prior evidence. Final review, rights, manifest and actual loading/fallback remain mandatory; no automatic publication or new acceptance."
 }
