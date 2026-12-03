@@ -19,7 +19,7 @@ Hard admission condition for NEW services: R0 additional charge, NO billing-enab
 | openrouteservice (HeiGIT) | Conditional preferred hosted routing candidate; [owner-supplied Standard plan/terms](../engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md) and [comparative review](../engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md); owner-confirmed Basic entitlement and representative default car/HGV parity D-166/D-168, [D-169 revised feasibility PASS](../engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md); actual custom restrictions and retention held; no production selection |
 | Managed C# / Google OR-Tools | [D-170 bounded managed C# feasibility PASS](../engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md); native OR-Tools deferred under D-144 security HOLD, separate from Google Maps Platform; broader workload proof retained |
 | Simulation/analytics | Retain own deterministic engine and business/KPI rules; P0.13 bounded PASS |
-| Hosting | Optional durable no-billing profile or explicit local-only deferral; P0.18 OPEN |
+| Hosting | P0.18 PASS under D-186 explicit local-only deferral; optional future durable no-billing public demo, no admitted host or measured deployment |
 
 Exclude Google Maps Platform or other billing-enabled services even if nominal free quota. Basemap does not calculate routes, road engine does not replace VRP solver. No mandatory cloud login/DB, no separate codebase or silent sync. Valhalla/PMTiles historical alternatives deferred, not removed.
 

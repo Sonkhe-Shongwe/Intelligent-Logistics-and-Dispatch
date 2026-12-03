@@ -1,6 +1,6 @@
 # P-style phase workflow | proposed v2 (D-155)
 
-D-155 [directive](GEOSPATIAL_AND_R0_DIRECTIVE.md), as amended by D-169/D-170/D-178: P0.11 map, P0.10 bounded routing, P0.12 managed solver and P0.13 simulation accepted; D-178 bounded P0.14 accepted; next D-179 authorised P0.16 sample (D-180 B01; O01 confirmation and four vehicles pending; D-181 reduces future visual population only), P0.17–20 rights/cost/recovery/decision. Parallel independent read-only review, one consequential operation at a time. P1–P6 not started/unauthorised. Current scorecard owns totals; IDs/weights retained.
+D-155 [directive](GEOSPATIAL_AND_R0_DIRECTIVE.md), as amended by D-169/D-170/D-178: P0.11 map, P0.10 bounded routing, P0.12 managed solver and P0.13 simulation accepted; D-178 bounded P0.14 accepted; P0.16 bounded sample accepted (binary publication pending; D-181 reduces future visual population only); P0.17 bounded inventory/rights disposition and P0.18 approved local-only deferral accepted; remaining P0.19 local recovery and P0.20 final decision packet. Parallel independent read-only review, one consequential operation at a time. P1–P6 not started/unauthorised. Current scorecard owns totals; IDs/weights retained.
 
 Owner requested comprehensive transparent PilotODIN-style reporting. P identifiers are visible aliases for existing M0–M6; do not rename or break historical requirements, proof IDs, milestones or live task IDs. [Current acceptance scorecard](../PROJECT_STATUS_CURRENT.md) owns earned points; [implementation roadmap](../research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md) retains detailed scope, effort assumptions and gates. P0 active only. Future packages below are planning, not approval, and exact acceptance checklist frozen before each phase begins. Implementation sequence simple to complex, early proof of high-risk dependencies. No automatic phase advancement.
 
@@ -16,7 +16,11 @@ Owner requested comprehensive transparent PilotODIN-style reporting. P identifie
 
 For P0, package acceptance counts come directly from 20 checks in [scorecard](../PROJECT_STATUS_CURRENT.md). Each checkpoint: inspect pinned HEAD and task; define scope/expected result and authority; execute only permitted operations; record exact success/failure evidence; validate changed files; publish non-force expected HEAD; verify remote; recalculate points; record next dependency. Source closed is not runtime accepted. Owner signoff separate. No broad new research, no repeat unchanged tests merely to accumulate points. Use R0 target and low-memory native-first constraints.
 
-## Engineering execution direction, 29 November 2026
+## Engineering execution direction
+
+D-193 [delivery policy](../continuation/DELIVERY_EXECUTION_POLICY.md) prioritises completion of existing exit checks, standard tooling, coherent bounded packages, reviewed reuse and incremental integrated delivery. No new phase or CI authority. D-106/107/108 and D-161 remain binding.
+
+### 29 November 2026 baseline
 
 D-106/107/108 establish PilotODIN-style [cloud-first engineering and strict R0 controls](../continuation/CLOUD_ENGINEERING_WORKFLOW.md) across P0–P6. CI is a supporting execution lane, not a new phase or acceptance check. Use equivalent actual runtime evidence for platform-neutral checks; retain explicitly physical/local acceptance (P0.14/19 and any other applicable requirement). P0.08 compare same declared conditions and disclose hardware scope. Preserve existing P0-A local evidence and all 20 checks. CI activation and cloud deployment are separate authorities; no phase progression implied.
 

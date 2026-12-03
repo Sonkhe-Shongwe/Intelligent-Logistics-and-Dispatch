@@ -18,6 +18,8 @@
 
 ## Project progress
 
+- [D-193 delivery policy and project health remediation](continuation/DELIVERY_EXECUTION_POLICY.md): approved process improvements, archived live-state route and unchanged execution boundaries.
+
 - [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
 - [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).
 

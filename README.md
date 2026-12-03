@@ -6,7 +6,7 @@ A planned internal logistics and distribution platform for a fictional South Afr
 
 ## Product direction
 
-Nationwide fictional distribution: orders, fleet and workforce, roster and inventory, dispatch and validated optimisation, labelled telemetry simulation, operational recovery and analytics. One desktop-first full-stack web application, genuine simple local username/password for fictional accounts, scoped permissions, controlled local data, optional installable PWA. No mandatory external identity, real customer/employee data or anonymous public writes. Distinctive professional workflow-specific design, no mandatory dark theme; D-139 Precision visual preference, final design review and synthetic image sample still outstanding. See [product vision](docs/company/PRODUCT_VISION.md), [current specification](docs/specification/README.md) and [requirements traceability](docs/specification/REQUIREMENTS_TRACEABILITY.md).
+Nationwide fictional distribution: orders, fleet and workforce, roster and inventory, dispatch and validated optimisation, labelled telemetry simulation, operational recovery and analytics. One desktop-first full-stack web application, genuine simple local username/password for fictional accounts, scoped permissions, controlled local data, optional installable PWA. No mandatory external identity, real customer/employee data or anonymous public writes. Distinctive professional workflow-specific design, no mandatory dark theme; D-139 Precision visual preference; P0.16 bounded sample accepted (16 assets, 32 variants), reviewed binary publication pending; final production design remains subject to approval. See [product vision](docs/company/PRODUCT_VISION.md), [current specification](docs/specification/README.md) and [requirements traceability](docs/specification/REQUIREMENTS_TRACEABILITY.md).
 
 ## Technical direction and evidence
 
@@ -16,7 +16,7 @@ Actual bounded evidence includes [native web](docs/engineering/m0/P0_A_ACCEPTANC
 
 ## Development and continuation
 
-[Documentation index](docs/INDEX.md) | [Decision register](docs/DECISIONS.md) | [Risk register](docs/RISK_REGISTER.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md) | [Research programme](docs/research/MASTER_RESEARCH_PLAN.md). Original research and 106 requirements retained; use current approved interpretations, not superseded proposals.
+[D-193 delivery policy](docs/continuation/DELIVERY_EXECUTION_POLICY.md) | [Documentation index](docs/INDEX.md) | [Decision register](docs/DECISIONS.md) | [Risk register](docs/RISK_REGISTER.md) | [Phase workflow](docs/specification/PHASE_WORKFLOW.md) | [Research programme](docs/research/MASTER_RESEARCH_PLAN.md). Original research and 106 requirements retained; use current approved interpretations, not superseded proposals.
 
 [Cloud-first engineering](docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md) and [local fallback](docs/continuation/LOCAL_WORKFLOW.md) retain strict R0, exact bounded approvals, actual evidence and no automatic push. [Workspace V2.1](docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md) is reconciled; historical S2, routing and joint activations consumed, no replay. For owner-local commands use Administrator PowerShell and an existing ordinary browser when required. [Latest audit](docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) records preservation and current documentation checks.
 

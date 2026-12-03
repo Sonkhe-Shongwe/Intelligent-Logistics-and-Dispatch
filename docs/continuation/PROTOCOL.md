@@ -73,3 +73,7 @@ Follow [cloud-first engineering and R0 execution](CLOUD_ENGINEERING_WORKFLOW.md)
 ## Progressive disclosure and D-161 verification
 
 Keep live task read references scoped and recent after entries concise. Before compacting, preserve the complete prior state at an exact immutable Git commit and link it in the audit/handoff. Never remove live authority, unresolved operations or receipt identities. Read older evidence when relevant, not by default. Automate repetitive local-only engineering wherever authorised; keep personal consent and meaningful manual live verification, original caps and evidence distinctions. Follow [D-161](WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md) and live state; never replay historical commands.
+
+## D-193 delivery-focused execution
+
+Apply [delivery policy](DELIVERY_EXECUTION_POLICY.md) at each task boundary. Material checkpoint and write-ahead requirements remain; avoid cosmetic repeated hold commits. Use one coherent bounded package where possible, with existing authority and exact stop/evidence rules. Prefer standard tools and reviewed source reuse. After two consecutive failures for the same objective, review root cause and simpler alternative before further material corrections; never replay consumed or unknown work. Compact live references and after entries only with exact immutable history, preserve all pending operation/receipt/authority fields and test any later schema migration. No D-193 expansion of execution scope or phase authority.
