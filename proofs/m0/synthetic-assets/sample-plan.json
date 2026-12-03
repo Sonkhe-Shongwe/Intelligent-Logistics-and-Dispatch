@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "D180_PROCESSOR_VERIFIED_B01_UNACTIVATED",
+  "status": "D180_B01_O01_TECHNICAL_PASS_CONFIRMATION_PENDING",
   "scope": "P0.16 feasibility only; temporary synthetic proof IDs, not production records",
   "method": "ChatGPT Images included allowance only (D-179)",
   "limits": {
@@ -160,8 +160,9 @@
       "type": "portrait",
       "role": "dispatch-planning",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P10",
@@ -169,8 +170,9 @@
       "type": "portrait",
       "role": "administration",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P11",
@@ -178,8 +180,9 @@
       "type": "portrait",
       "role": "management",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-P12",
@@ -187,8 +190,9 @@
       "type": "portrait",
       "role": "finance-analytics",
       "synthetic": true,
-      "review_status": "CANDIDATE_HELD_FULL_SIZE_RIGHTS_AND_LOADING",
-      "variants": []
+      "review_status": "PRIVATE_TECHNICAL_PASS_PROVENANCE_AND_FINAL_REVIEW_PENDING",
+      "variants": [],
+      "candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
     },
     {
       "asset_id": "P016-V01",
@@ -229,5 +233,5 @@
   ],
   "candidate_evidence": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
   "approved_variant_count": 0,
-  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json"
+  "latest_candidate_evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
 }

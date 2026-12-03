@@ -1,6 +1,6 @@
 {
   "id": "AS-P016-WEBP-02",
-  "status": "ISSUED_PENDING_RESULT",
+  "status": "RECONCILED_OFFLINE_TEST_PASS",
   "authority": "D-180 bounded offline processing preparation/testing; existing O01 returned source; no new generation",
   "expected_parent_sha": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "source_pins": {
@@ -26,5 +26,15 @@
     "provenance": "User-returned O01 attachment; exact original generation bytes not independently established"
   },
   "scope": "Allow single-frame WebP inputs alongside PNG/JPEG while retaining size, RGB, integrity, orientation and frame guards. Run existing and added fixtures, audit prior recovered images, process O01 privately if tests pass. No generation or image publication.",
-  "recovery": "Stop if failed; preserve exact source bytes and prior proof; do not activate O02 before reconciliation and owner confirms actual output count/allowance."
+  "recovery": "Stop if failed; preserve exact source bytes and prior proof; do not activate O02 before reconciliation and owner confirms actual output count/allowance.",
+  "result": {
+    "fixture_pass": 20,
+    "fixture_total": 20,
+    "private_new_candidates": 4,
+    "private_new_variants": 8,
+    "prior_receipts_identical": true,
+    "consumed": true,
+    "published_image_binaries": 0
+  },
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json"
 }

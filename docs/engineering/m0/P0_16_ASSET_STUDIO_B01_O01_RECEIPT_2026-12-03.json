@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-WEBP-02",
+  "batch": "AS-P016-B01",
+  "slot": "O01",
+  "date": "2026-12-03",
+  "write_ahead_sha": "74bb0d604a1770f2e5c29a5897608fc34d618269",
+  "disposition": "TECHNICAL_PASS_PRIVATE_GENERATION_COUNT_AND_PROVENANCE_CONFIRMATION_PENDING",
+  "input": {
+    "sha256": "336404ed84982d5720ac5c281a8a50684e0c611e963816d80c1846e0ef2b404c",
+    "format": "WEBP",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 142556,
+    "frames": 1,
+    "mode": "RGB",
+    "uploaded_files_observed": 1,
+    "actual_generation_output_count": "UNKNOWN_PENDING_OWNER",
+    "provenance": "User-returned O01 attachment; exact original generation bytes not independently established"
+  },
+  "source_pins": {
+    "asset_studio.py": {
+      "sha256": "e61a67a33f236de7b7df040b95431bfafe7865f16f0b5d66a0a56251eb6c2829",
+      "git_blob": "67121b9824aaaa96e4660885df1746d4309a1435"
+    },
+    "test_asset_studio.py": {
+      "sha256": "7145dc40c16320a2dc88504e6a03e829209ccf92ed137d13733e55a0310069ec",
+      "git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927"
+    }
+  },
+  "environment": "Session Linux, existing Pillow 12.3.0 and libwebp 1.6.0; no install, owner Windows not tested",
+  "correction": "Accept single-frame WebP alongside PNG/JPEG; unchanged limits, orientation, RGB, frames, decoding, safe paths, integrity and no upscaling. Exact uploaded bytes retained.",
+  "tests": {
+    "count": 20,
+    "passed": 20,
+    "exit_code": 0,
+    "elapsed_s": 1.92,
+    "log_sha256": "55ebefa3e11f4d91c583118ab8b5c4c6f4d543e469f324af99d73ee790333358",
+    "added": [
+      "test_valid_webp_source",
+      "test_animated_webp_source_rejected"
+    ]
+  },
+  "actual_processing": {
+    "layout_review": "Four equal cells, appropriate office clothing, no obvious marks or additional people; role mapping row-major; final visual distinctness/rights still pending",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "crop_size": [
+      607,
+      607
+    ],
+    "no_upscaling": true,
+    "new_candidates": 4,
+    "new_variants": 8,
+    "variant_bytes": 86720,
+    "prior_receipts_identical": true,
+    "cumulative_candidates": 12,
+    "cumulative_variants": 24,
+    "cumulative_variant_bytes": 349746,
+    "local_receipt_sha256": "98e1dcd89a9c3ad17a404ca165545f939aadd63e02443141f8b40313cc6cce6e",
+    "audit_sha256": "b30585cfcc6cd26d2fd1cf44651b5a7f48b6a271038cce1a1213d3db6f19735c"
+  },
+  "assets": [
+    {
+      "asset_id": "P016-P09",
+      "entity_id": "P016-EMP-09",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "crop_box": [
+        10,
+        10,
+        617,
+        617
+      ],
+      "crop_pixel_sha256": "de8167620cf67198cc90982548d2b26e3807b6d529e5b13f5069dd31a012234d",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 18624,
+          "sha256": "202c58de878fbfa739c3f60aa2838974687ae98de0af7a9d109961b9890e42a9",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 2460,
+          "sha256": "2df176e1d028cb5782d6aaf34abb5b5d0d4103a64dae964a5bca9a5e950114fd",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P10",
+      "entity_id": "P016-EMP-10",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "crop_box": [
+        637,
+        10,
+        1244,
+        617
+      ],
+      "crop_pixel_sha256": "5bed08e1d4a343078d72982c6b6d7167f80c2f24397c108d7361adc99ab88886",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 17576,
+          "sha256": "d43b8eba8df4d1525443c3ad0dbe216ca5ea719bf953ab00fa611f453a77136d",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 2602,
+          "sha256": "81858b30011bc42346fbc5eb6badc1724977f343f6a7cfc8e6ff3ee0bfdb1fc0",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P11",
+      "entity_id": "P016-EMP-11",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "crop_box": [
+        10,
+        637,
+        617,
+        1244
+      ],
+      "crop_pixel_sha256": "a08269c2076db05d30a24107b57d5079c590c7659759758db1713d0c082f0817",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 21746,
+          "sha256": "1b8bec823ab743b71275e849de297868f929668fa4044a67d5ddf167d3fe3049",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 2948,
+          "sha256": "67ed833e527f56f21f6c0e6660cabeb8dad4c9a0b2b4b7888b4789e6ef2d631b",
+          "quality": 88
+        }
+      ]
+    },
+    {
+      "asset_id": "P016-P12",
+      "entity_id": "P016-EMP-12",
+      "synthetic": true,
+      "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+      "crop_box": [
+        637,
+        637,
+        1244,
+        1244
+      ],
+      "crop_pixel_sha256": "b839c343b93736dc23f11405f488a8ea5fe5efb5cd5ed02c36c0725a98471ef1",
+      "variants": [
+        {
+          "kind": "full",
+          "width": 512,
+          "height": 512,
+          "mime": "image/webp",
+          "bytes": 18108,
+          "sha256": "368d2d472a66484d46c51902b0462b34d6132d6bab8e8859f80f243170cbbe60",
+          "quality": 88
+        },
+        {
+          "kind": "thumb",
+          "width": 128,
+          "height": 128,
+          "mime": "image/webp",
+          "bytes": 2656,
+          "sha256": "8f29b33b01b87f7a1ee9531039bf182d4f2b6b5c15c3b5c0bb9c2a6aba510153",
+          "quality": 88
+        }
+      ]
+    }
+  ],
+  "private_supplement": {
+    "name": "LaPioche_Asset_Studio_O01_Supplement.zip",
+    "bytes": 241720,
+    "files": 15,
+    "sha256": "636357167a59668e5b3fa37e43d5596cf0a4ed2d25f2b187b521bc5059daff47",
+    "integrity": "PASS",
+    "owner_retention": "UNCONFIRMED"
+  },
+  "generation_scope": "One attachment observed; user-side submissions, actual returned output count, exact source provenance and included allowance not independently observable. No assistant image invocation, no further slot until owner confirmation.",
+  "acceptance": "P0.16 PARTIAL; no new approved/published imagery or points. P0 15/20=75%.",
+  "additional_expenditure_initiated_zar": 0
+}
