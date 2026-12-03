@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-VERIFY-03-RECONCILED",
-    "parent_sha": "aa09c37ad35ba2d9a4e0c686afdc63d28ca818ae",
+    "id": "LAP-P019-VERIFY-03-INDEX-EVIDENCE",
+    "parent_sha": "c8ae33a7f2d3d61dd4e9ebbb4117cf970bf123e8",
     "date": "2026-12-03",
-    "scope": "Actual VERIFY-03 terminal HELD at advisory index fields, HTTP retrieval and retained evidence revalidation achieved; no new execution or acceptance",
+    "scope": "Recovered exact public advisory index; raw fields and source regex/URL conditions match; runtime field type diagnostic pending; no new activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "REVIEW",
-    "scope": "VERIFY-03 consumed HELD V05 index fields after successful HTTP 200 on both indexes and retained evidence checks; V06 NOT_RUN; actual terminal reconciled.",
-    "next_action": "Read exact saved 507-byte VERIFY-03 advisory_2.json from owner-local review scratch, verify SHA256 b297cdc50f5edcb3bbd8563d03eb0a738b784e29155e5dc713946ce78663a478, capture raw public index and Windows PowerShell @updated/@name/@id types. No new network or replay. Review all schema/path/coverage guards and simpler standard tools before any new activation.",
+    "scope": "VERIFY-03 held V05; exact public index recovered and independently hash matched, both raw timestamp strings satisfy intended regex. Runtime field conversion/guard cause pending.",
+    "next_action": "Owner read-only diagnostic of exact hash-verified 507-byte retained advisory_2.json: actual ConvertFrom-Json @updated/@id/@name types, timestamp regex and original combined field guard results. No fresh network or verification; then material correction review.",
     "read": [
+      "docs/engineering/m0/P0_19_D191_VERIFY_03_RETAINED_ADVISORY_INDEX_2026-12-03.json",
       "docs/engineering/m0/P0_19_D191_VERIFY_03_RECONCILIATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_D191_VERIFY_03_OWNER_TERMINAL_2026-12-03.txt",
       "proofs/m0/p019-verification/D191_VERIFY_03_ADVISORY_INTERACTIVE.txt",
@@ -175,7 +176,8 @@
       "Owner screenshot: duplicate VERIFY-02 submission held by existing reservation at PRECHECK line 598 after 0.118s, zero requests/lanes/receipt writes; original finalisation still unverified. Preserve both outcomes; no replay.",
       "Owner agreed proceed with missing VERIFY-02 terminal output documented. Reconciled consumed HELD work, original terminal finalisation not attested. Targeted VERIFY-03 source prepared: standard gzip HTTP handler with status/residual encoding diagnostics, no repeated SDK or signature process, 13/13 decision-model checks, independent source/body/input Git hash recomputation; Windows runtime NOT_RUN.",
       "Targeted VERIFY-03 issued under D-143/D-191/D-192 with exact prepared source 157f4f29aa55210c80055738cff4cdba66682785 and body 8493ddca10fe3c32df9b2639a48ec784c89f114d; read-only prior evidence revalidation, standard gzip handler/status diagnostics, terminal clipboard. Actual runtime NOT_RUN, no acceptance credit.",
-      "VERIFY-03 terminal received HELD ADVISORY_INDEX_FIELDS V05 line 551, elapsed 2.396s, finalisation reported. 13 inventory,14 tool,14 logs and previous snapshot identities matched; two HTTP 200 indexes, 941 decoded bytes, no advisory pages or repeated commands. Consumed/reconciled, no replay. Retrieve exact retained index to resolve actual schema failure."
+      "VERIFY-03 terminal received HELD ADVISORY_INDEX_FIELDS V05 line 551, elapsed 2.396s, finalisation reported. 13 inventory,14 tool,14 logs and previous snapshot identities matched; two HTTP 200 indexes, 941 decoded bytes, no advisory pages or repeated commands. Consumed/reconciled, no replay. Retrieve exact retained index to resolve actual schema failure.",
+      "Exact retained public 507-byte advisory index SHA256 b297cdc50f5edcb3bbd8563d03eb0a738b784e29155e5dc713946ce78663a478 matched owner terminal digest; both valid raw ISO timestamps and expected URLs, runtime decoded type/guard cause unconfirmed. Read-only diagnostic only."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-03",
@@ -491,7 +493,7 @@
     "source_blob": "157f4f29aa55210c80055738cff4cdba66682785",
     "source_path": "proofs/m0/p019-verification/D191_VERIFY_03_ADVISORY_INTERACTIVE.txt",
     "expected_evidence": "Complete terminal LAP_P019_VERIFICATION JSON copied automatically to clipboard; paste into chat after command exits. Expected new operation/source/manifest, actual retained evidence counts, current raw hashes, HTTP attempts/status/residual encodings, all feed pages and advisory results, final ACL/hash checks, observed bounds, terminal receipt digest and finalisation. If held or clipboard unavailable, return actual terminal output or failure; preserve all prior/new scratch and no replay.",
-    "recovery": "Consumed VERIFY-03, terminal HELD at line 551. Preserve all scratch and quarantine. Retrieve only exact saved public index and decoded field types, no network, before material corrective review; no replay/admission.",
+    "recovery": "Consumed VERIFY-03. Exact public index recovered and SHA256 matched terminal digest. Actual PowerShell decoded types/individual guard booleans pending. No network, replay, admission or new activation.",
     "execution_issued": true,
     "consumed": true,
     "previous_operation": {
