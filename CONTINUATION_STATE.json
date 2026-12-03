@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P017-B-BOUNDED-DISPOSITION",
-    "parent_sha": "7cbe2b29af6518bda5eb90e4dff0c9a6ba846347",
+    "id": "LAP-P017-C-BOUNDED-DISPOSITION",
+    "parent_sha": "4cef46fbf97798c8fc5c1eae2951d8e7c735441f",
     "date": "2026-12-03",
-    "scope": "P0.17-B targeted historical declaration reconciliation; bounded documentary review complete, release holds retained; C next",
+    "scope": "P0.17-C provider/data rights documentary review complete with explicit holds; D next",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,14 @@
   "task": {
     "id": "M0-08-P017-RIGHTS-SECURITY-INVENTORY",
     "status": "IN_PROGRESS",
-    "scope": "P0.17 A baseline complete; B bounded documentary review complete with explicit release notice/composition holds; C next, D–G open. P0.17 PARTIAL, no new points; P0.16 binary transfer separate.",
-    "next_action": "Proceed P0.17-C provider and data rights documentary review under standing scope: reuse owner HeiGIT terms/account and accepted routing/map evidence, verify current public terms, attribution/cache/reuse, optional external data and R0 restrictions. No new traffic, account, acquisition, execution or redistribution. B release holds remain for G review.",
+    "scope": "P0.17 A baseline, B and C bounded documentary reviews complete with release/use holds; D next, E–G open. P0.17 PARTIAL, zero new points; P0.16 binary transfer separate.",
+    "next_action": "Proceed P0.17-D exact-version dependency security documentary review: reuse A inventory, historical advisory receipts and D-144 native security hold, review current public advisories and native/embedded applicability. Preserve dated evidence and unresolved risks; no automated advisory API, acquisition, install, execution or CI without separate authority.",
     "read": [
+      "docs/engineering/m0/P0_17_C_PROVIDER_DATA_RIGHTS_2026-12-03.md",
+      "docs/engineering/m0/P0_17_A_DEPENDENCY_INVENTORY.json",
+      "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
+      "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+      "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
       "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
       "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
       "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
@@ -160,13 +165,10 @@
       "docs/engineering/m0/P0_17_B_LICENSING_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_17_WORKPLAN.md",
       "docs/engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md",
-      "docs/engineering/m0/P0_17_A_DEPENDENCY_INVENTORY.json",
       "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
       "docs/specification/VERIFICATION_AND_SECURITY.md",
       "docs/engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md",
-      "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
       "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_NOTICE_RECEIPT.json",
-      "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
       "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json",
       "docs/engineering/m0/P0_16_ASSET_STUDIO_OWNER_BROWSER_RECEIPT_REVIEW_2026-12-03.json",
       "proofs/m0/synthetic-assets/B01_OWNER_BROWSER_WRITE_AHEAD.json",
@@ -240,7 +242,8 @@
       "Owner confirms non-elevated ordinary Chrome. Actual fresh audit and rights review passed bounded P0.16; 16 approved assets/32 variants in verified publication-ready package. Actual Git image transfer not performed. Five earned points, P0 80%; no wider clearance/phase approval.",
       "D-184 seven internal P0.17 packages approved; A inventory baseline 126 scoped records/121 distinct identities (69 frontend, 13 SQLite, 7 PostgreSQL, 28 map graph +2 possible embedded, 7 native held). No production SBOM, new execution or score. B next; sample binary transfer pending.",
       "P0.17-B partial review: 126 scoped declarations classified, ten previously undeclared managed scoped rows corroborated; native SQLite exact package notice and remaining exact transitive notices held; MPL build/distribution distinction, D-156 exact MapLibre reconciliation reused. No execution or new points.",
-      "P0.17-B targeted review recovered all 11 historical missing licence declarations incl SQLite public domain from signed-package review; exact native archive and loaded DLL hashes corroborated, 3 runtime/21 build/45 not observed frontend split. B bounded documentary review complete, exact release notices/composition held; C next, no acceptance credit."
+      "P0.17-B targeted review recovered all 11 historical missing licence declarations incl SQLite public domain from signed-package review; exact native archive and loaded DLL hashes corroborated, 3 runtime/21 build/45 not observed frontend split. B bounded documentary review complete, exact release notices/composition held; C next, no acceptance credit.",
+      "P0.17-C bounded documentary complete: OpenFreeMap ordinary display R0, OSM/OMT attribution and data obligations, HeiGIT owner terms/entitlement evidence reused (public plans/ToS still unreadable), persistent reuse/public key scope held, optional weather/geocoder/data excluded/deferred. D next, no runtime or credit."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
