@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "AS-P016-B01-O04-SPLIT-01",
-  "status": "PREPARED_AWAITING_EXPLICIT_IMAGE_ONLY_ACTIVATION",
+  "status": "RECONCILED_TECHNICAL_PASS",
   "expected_parent_sha": "5d12140cbfb97ef571e6618ee56f29fabd168090",
   "authority": "D-180/D-182 and owner-approved split-turn workflow, next request after successful O03; explicit image-only activation required. No cap extension.",
   "slot": "O04",
@@ -21,5 +21,9 @@
   "additional_expenditure_zar": 0,
   "automatic_retries": 0,
   "activation": "Owner requests exactly one prepared O04 image in next image-only turn. No Git operations in generation turn; reconcile actual source bytes and outcome in next engineering turn.",
-  "recovery": "Stop on non-start, excess, unknown, cost, rights or invalid source; no automatic retry or duplicate click. After this activation the six-submission cap is exhausted; O05 needs separate cap authority. Preserve all previous evidence."
+  "recovery": "Stop on non-start, excess, unknown, cost, rights or invalid source; no automatic retry or duplicate click. After this activation the six-submission cap is exhausted; O05 needs separate cap authority. Preserve all previous evidence.",
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O04_RECEIPT_2026-12-03.json",
+  "actual_invocations": 1,
+  "actual_outputs": 1,
+  "consumed": true
 }

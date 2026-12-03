@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "operation_id": "AS-P016-B01-O04-SPLIT-01",
+  "batch": "AS-P016-B01",
+  "slot": "O04",
+  "date": "2026-12-03",
+  "write_ahead_sha": "c0446e9a04811391a4c22e8c8aa2ab4d48e6e973",
+  "disposition": "TECHNICAL_PASS_PRIVATE",
+  "generation": {
+    "invocations_observed": 1,
+    "returned_outputs": 1,
+    "generation_id": "fa4015ca-e8a3-4a42-b172-d5cd9cdd318d",
+    "provider_prompt_metadata": "EMPTY",
+    "source_sha256": "6f6d20232a2ee6bf9efbebe74b6613358cb0dac7b621d804529525501b13d524",
+    "source_bytes": 1906438,
+    "source_format": "PNG",
+    "source_dimensions": [
+      1536,
+      1024
+    ],
+    "source_mode": "RGB",
+    "quota_consumption": "UNKNOWN",
+    "paid_api_calls": 0,
+    "automatic_retries": 0,
+    "additional_expenditure_initiated_zar": 0
+  },
+  "source_pins": {
+    "processor_git_blob": "67121b9824aaaa96e4660885df1746d4309a1435",
+    "test_git_blob": "b413cc7afe93671d34959c6150e4c51f1a7a5927"
+  },
+  "actual_processing": {
+    "environment": "Python 3.13.5/Pillow 12.3.0/libwebp 1.6.0; no installation",
+    "prior_archive_sha256": "68ad6fed5873563e7ccabfdc9982a5a6f8e52d715e83b5c0aa2f9b3e1c77f368",
+    "prior_archive_integrity": "PASS",
+    "prior_files_unchanged": 38,
+    "prior_candidates": 14,
+    "prior_variants": 28,
+    "layout_review": "One high-roof cargo panel van, entire vehicle visible, enclosed cargo area without side cargo windows, navy/white/blue livery; no visible readable logos or plates. Final rights and visual review pending.",
+    "new_candidates": 1,
+    "new_variants": 2,
+    "new_variant_bytes": 56202,
+    "cumulative_candidates": 15,
+    "cumulative_variants": 30,
+    "cumulative_variant_bytes": 514372,
+    "no_upscaling": true,
+    "receipt_sha256": "88a626f6b57b0dc670dc5941feb5cb6034e2eaf0c0be7ea3c57a7abce0e40960",
+    "audit_sha256": "b81c90acf32b3070be4b211d04364e4ce0daac3be1c92c6875c4212083690553",
+    "fixture_tests_this_turn": "NOT_RUN; historical 20/20 record unchanged"
+  },
+  "asset": {
+    "asset_id": "P016-V03",
+    "entity_id": "P016-FLEET-03",
+    "synthetic": true,
+    "review_status": "PENDING_VISUAL_RIGHTS_LOADING",
+    "crop_box": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "crop_sha256": "2df50793a929f46bcc30fae4ac17097b4d91df2bd596921444fe10af2ec87efd",
+    "variants": {
+      "full": {
+        "width": 960,
+        "height": 640,
+        "bytes": 46256,
+        "sha256": "9c41a118d6852fb7393bb7cfb84991e5a2b17ff28585b73eba9f3c3a54df6af3",
+        "mime": "image/webp",
+        "quality": 88
+      },
+      "thumb": {
+        "width": 320,
+        "height": 213,
+        "bytes": 9946,
+        "sha256": "e2f0a7dee86bec6311cb69734fbcb2ab77758ae6aadcc7d94bc67ab5bfa363a2",
+        "mime": "image/webp",
+        "quality": 88
+      }
+    }
+  },
+  "private_archive": {
+    "name": "LaPioche_Asset_Studio_Private_15_Candidates.zip",
+    "bytes": 10298571,
+    "sha256": "4e476ae3ce5563760e4a76bf8ef5bce3428faacc28ddd1595c9e9f1e391573ba",
+    "files": 45,
+    "integrity": "PASS",
+    "owner_retention": "UNCONFIRMED; consolidate at milestone"
+  },
+  "batch_counts": {
+    "recorded_submissions": 6,
+    "recorded_outputs": 4,
+    "max_submissions": 6,
+    "max_outputs": 5
+  },
+  "acceptance": "P0.16 PARTIAL; P0 75/100 unchanged; no image publication",
+  "recovery": "O04 consumed, actual technical pass. Six of six authorised submissions recorded and four of five outputs. O05 requires explicit owner approval for one additional submission (seven total, five outputs unchanged) before fresh split-turn write-ahead. No automatic retry, paid fallback, scope extension or image publication. Final rights, visual review, manifest/loading/fallback and P0.16 acceptance remain pending."
+}
