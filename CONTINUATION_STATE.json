@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-AS-P016-PROCESSOR01-WRITE-AHEAD",
-    "parent_sha": "a6c70a2a0550b4e8f35556230c49765f1f987cfc",
+    "id": "LAP-AS-P016-PROCESSOR01-CORRECTION",
+    "parent_sha": "6e9358036922fead63efdde15edf8cc53fd097b6",
     "date": "2026-12-03",
-    "scope": "Owner approval and pinned offline processor test execution",
+    "scope": "Reconcile failed fixture run and pin reviewed correction for offline retest",
     "state": "ISSUED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-07-SYNTHETIC-ASSET-PROOF-PREPARATION",
     "status": "IN_PROGRESS",
     "scope": "Existing installed Pillow and Python only; offline synthetic fixtures plus exact recovered R01/R02 originals. No excluded image processing, generation, network, installation, image binary publication, or M1.",
-    "next_action": "Run pinned offline processor tests and recover verified existing sheets; reconcile before any further generation.",
+    "next_action": "Run corrected pinned offline processor fixtures, then authorised recovered sheets if fixtures pass. No generation.",
     "read": [
       "proofs/m0/synthetic-assets/asset-studio-processor-01.json",
       "docs/specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md",
@@ -364,7 +364,7 @@
     "id": "AS-P016-PROCESSOR-01",
     "authority": "Owner explicitly approved Asset Studio v0.1, bounded offline preparation and testing, B01 batch-level governance with durable per-slot journaling; generation held until processor verified",
     "branch": "main",
-    "expected_parent_sha": "a6c70a2a0550b4e8f35556230c49765f1f987cfc",
+    "expected_parent_sha": "6e9358036922fead63efdde15edf8cc53fd097b6",
     "scope": "Existing installed Pillow and Python only; offline synthetic fixtures plus exact recovered R01/R02 originals. No excluded image processing, generation, network, installation, image binary publication, or M1.",
     "marker_path": "proofs/m0/synthetic-assets/asset-studio-processor-01.json",
     "expected_evidence": "Actual test results and source hashes, recovered source pins, decoded private variants, receipt integrity and recovery checks; no P0 acceptance until original gate",

@@ -6,8 +6,8 @@
   "scope": "Existing installed Pillow and Python only; offline synthetic fixtures plus exact recovered R01/R02 originals. No excluded image processing, generation, network, installation, image binary publication, or M1.",
   "source_pins": {
     "asset_studio.py": {
-      "sha256": "6d785cc002fe04ffa1e57246e2227e3f2191a8e520372aad684b0f0b0d0020a7",
-      "git_blob": "ca1d49d348f193303cbdc74d509b41df0c1bc9bd"
+      "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
+      "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
     },
     "test_asset_studio.py": {
       "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
@@ -15,5 +15,29 @@
     }
   },
   "expected": "Actual test results and source hashes, recovered source pins, decoded private variants, receipt integrity and recovery checks; no P0 acceptance until original gate",
-  "recovery": "Reconcile actual test outcome; hold generation, publication and unrelated execution; preserve prior records; corrective edits require new pins and recorded evidence."
+  "recovery": "Reconcile actual test outcome; hold generation, publication and unrelated execution; preserve prior records; corrective edits require new pins and recorded evidence.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_pins": {
+        "asset_studio.py": {
+          "sha256": "a134c7b7f49ecd0a621e605093fd6beb5f3fcb77816bc4e5e8564890d9e52108",
+          "git_blob": "4e4d34140194c1da6d91fc4ebdb7c186b0841b17"
+        },
+        "test_asset_studio.py": {
+          "sha256": "c2bf6a183992dd69b00c503a109b627a695e1b7a768388456e3d03ac0e2b210a",
+          "git_blob": "e47ee35d9c878182a47a326ac354a470bd645618"
+        }
+      },
+      "outcome": "FAIL",
+      "test_count": 18,
+      "passed": 9,
+      "errors": 9,
+      "exit_code": 1,
+      "log_sha256": "ed974c31611d7a68fd6308aa7d1ab292354d1f822d32f51db9f728600aea8054",
+      "cause": "Pillow PNG getexif before verify triggers RuntimeError: verify must be called directly after open."
+    }
+  ],
+  "correction": "Verify PNG immediately after open; check EXIF orientation in separately reopened image before load. Repeat exact offline tests within owner-authorised scope.",
+  "attempt": 2
 }
