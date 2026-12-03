@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P014-D176-CLOCK-HANDOFF",
-    "parent_sha": "e2707d753ff63f30a688e5f6c16c5c28567e2759",
-    "date": "2026-12-02",
-    "scope": "Corrected exact activation bound to unused D-176 allowance",
+    "id": "LAP-P014-D176-HEADROOM-DISARM",
+    "parent_sha": "21a217eff1e4ac169f1b7f21771747ee17dabd88",
+    "date": "2026-12-03",
+    "scope": "Reconcile real sampling and compute overlap success; actual headroom gate held; disarm",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-05-GEOSPATIAL-PROOF-PREPARATION",
-    "status": "REVIEW",
-    "scope": "D-176 clock correction targeted 3/3 offline tests, same unused exact activation requested; actual full suite, Windows qualification and physical result pending.",
-    "next_action": "Owner syncs corrected exact main and runs corrected manifest-introducing SHA once. All 17 offline modules and real 8-row qualification before START; if held submit stdout, no rerun. After START ordinary visible browser, one advisory maximum, zero archive GET, preserve journal/cache; review result.",
+    "status": "BLOCKED",
+    "scope": "D-176 complete owner receipt: exact window61, genuine6ms three-way compute overlap, browser100/100, solver6/6, post and cleanup passed; HEADROOM_HELD min0.695GiB, all61 qualifying samples below1GiB; paging review outstanding; consumed/disarmed.",
+    "next_action": "Review normal representative resource pressure and existing hardware feasibility evidence without machine tuning or terminating unrelated apps. Seek distinct bounded authority for any new physical proof or changed deployment/representative scope; no fresh advisory/GET or replay. Preserve threshold and journals/cache.",
     "read": [
+      "docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
       "docs/engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md",
       "docs/engineering/m0/P0_14_D176_TIMING_ORCHESTRATION_PREPARATION_2026-12-02.md",
       "docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md",
@@ -196,11 +197,12 @@
       "D-176 exact owner approval; D-175 full receipt replay all1751 WINDOW_COVERAGE, 223 bracketed select58, overlap false; 157 available exact Linux checks, 43 D-176; PDH same counters at >=1s query cadence, genuine solver compute marker, original guard plus measured compute overlap, qualification before consent. Windows and C# runtime unverified. See docs/engineering/m0/P0_14_D176_TIMING_ORCHESTRATION_PREPARATION_2026-12-02.md",
       "D-176 exact 35-file activation prepared, prior30 pins plus consumed D-175 manifest and four tested new modules. All four previous manifests consumed, no workflows, advisory-only acquisition; no execution or acceptance credit.",
       "D-176 pre-consent PDH_CLOCK after 17 offline gates; owner diagnostic status0 twice, +7200000ms twice, journal absent; native local-to-UTC correction and 3/3 focused mock tests, full updated suite/Windows qualification outstanding. docs/engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md",
-      "Corrected D-176 exact 35-pin activation rebound; one sampler source blob changed, limits unchanged. No new traffic/physical acceptance."
+      "Corrected D-176 exact 35-pin activation rebound; one sampler source blob changed, limits unchanged. No new traffic/physical acceptance.",
+      "D-176 receipt reconciled 2026-12-03: qualification8/7007ms, browser100 p95 21ms, solver266ms6/6, actual compute overlap6ms, exact window61/60223ms, post17/15991ms, cleanup true. All61 joint samples below1GiB, min746647552B shortfall311.941MiB, baseline31/32 below1GiB. HEADROOM_HELD, paging REVIEW_REQUIRED, one advisory consumed zero GET; disarmed, no points. docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md"
     ],
     "owner_local": {
       "id": "D176-P014-JOINT-05",
-      "status": "REQUESTED",
+      "status": "RECEIVED",
       "source_commit": "e2707d753ff63f30a688e5f6c16c5c28567e2759",
       "source_tree": "28894e51e25dbfc3a451f306a15fa45245be23b5",
       "script": "proofs/m0/joint_d176.py",
@@ -348,7 +350,13 @@
         ],
         "journal_exists": false,
         "evidence": "owner screenshot and pasted diagnostic"
-      }
+      },
+      "activation_sha": "21a217eff1e4ac169f1b7f21771747ee17dabd88",
+      "receipt": "docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
+      "evidence_origin": "owner-pasted full JSON, attachment SHA256 e9dd7b8d0d7f3fc50ed93db82b4829a34f8856c3e383dd21fe78102e3dadc5de; no independent device access or exit code",
+      "review": "HELD_HEADROOM",
+      "consumed": true,
+      "cache_disposition": "VERIFIED_HIT_OWNER_REPORTED"
     }
   },
   "operation": {

@@ -1,7 +1,7 @@
 {
   "id": "D176-P014-JOINT-05",
   "authority": "D-176",
-  "status": "READY",
+  "status": "CONSUMED",
   "source_commit": "e2707d753ff63f30a688e5f6c16c5c28567e2759",
   "curl_sha256": "a6092ef37a7f41cc7cf1a8ff1192aa294e82c73fda0fd2143d813c46b81e55a2",
   "curl_version": "8.22.0 Schannel",
@@ -66,5 +66,7 @@
   "receipt": ".runtime/joint/D176-P014-JOINT-05/receipt.json",
   "cache": ".runtime/dependencies/maplibre-6.20.0/6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451.tgz",
   "supersedes_preflight_activation": "3a7b59cd94157ee7c152fbaf9a0380e36a23f6c1",
-  "evidence": "docs/engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md"
+  "evidence": "docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
+  "disposition": "HELD_HEADROOM",
+  "consumed_activation": "21a217eff1e4ac169f1b7f21771747ee17dabd88"
 }

@@ -57,3 +57,5 @@ D-175 corrected activation consumed/disarmed: full browser/solver and cache/adap
 D-176: approved timing/orchestration correction, exact source offline tested; exact owner-local activation requested. Existing verified cache, one advisory at most, no archive GET; original physical gates, actual computation overlap and read-only sampler qualification. D-172–D-175 consumed. See live state.
 
 D-176 original activation held before consent at PDH_CLOCK; owner diagnostic confirmed +7200000ms and absent journal. Corrected exact activation under same unused ID; all 17 offline modules and real qualification mandatory before START. See live state; no replay after START.
+
+D-176 corrected activation consumed/disarmed: actual exact window and compute overlap passed, full browser/solver/post evidence, memory HEADROOM_HELD (0.695GiB vs 1GiB). Preserve journals/cache; normal resource-pressure review, no machine tuning or new physical authority. See live state.

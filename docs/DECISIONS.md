@@ -365,10 +365,12 @@ D-175 pre-consent result: original exact activation stopped at offline gate befo
 
 D-175 corrected activation disposition: complete browser and independently validated solver evidence, cache hit, synthetic adapter, raw joint counters and cleanup; WINDOW_COVERAGE and three-way overlap false, no post. [Owner result and disarm](engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md). Advisory consumed; no archive GET, new acceptance or replay authority.
 
-## D-176 | Bounded P0.14 timing and orchestration recovery (OWNER-LOCAL REQUESTED)
+## D-176 | Bounded P0.14 timing and orchestration recovery (CONSUMED, HELD)
 
 Owner: "Approve D-176 bounded P0.14 timing and orchestration recovery. Correct resource sampling density, genuine three-way workload synchronisation and exact measurement-window diagnostics. Reproduce D-175 timing failures offline and perform regression verification before preparing one fresh uniquely identified cache-only physical proof. Authorise at most one current npm advisory query and zero archive downloads. Preserve original acceptance thresholds, actual workload integrity, existing journals, cache, strict R0 and all existing security and execution restrictions. No artificial concurrency, fabricated measurements or lowered thresholds. Proceed autonomously." Distinct ID D176-P014-JOINT-05. [Source preparation](engineering/m0/P0_14_D176_TIMING_ORCHESTRATION_PREPARATION_2026-12-02.md). Direct existing Windows PDH and genuine computation coordination, no change to thresholds or algorithms; no new acceptance. Previous operations remain consumed.
 
 D-176 exact activation prepared and requested; 157 current available offline checks, all prior source pins retained, no new archive GET or cache mutation. Read-only counter qualification required before consent. Physical result not observed. [Preparation and handoff](engineering/m0/P0_14_D176_TIMING_ORCHESTRATION_PREPARATION_2026-12-02.md). No acceptance change.
 
 D-176 original activation held before START on PDH_CLOCK. Owner diagnostic confirmed local-to-UTC discrepancy and absent journal. [Correction](engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md), same unused physical allowance, no new scope. Original activation superseded; prior consumed operations unchanged.
+
+D-176 corrected activation disposition: actual exact joint sampling and genuine computation overlap, browser/solver/adapter and post/cleanup evidence succeeded; original 1GiB memory headroom gate HELD. [Owner result](engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md). Advisory consumed, zero archive GET, no acceptance credit or replay. Preserve representative conditions; no machine tuning or relaxed gates.
