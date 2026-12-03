@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "decision": "D-189",
+  "operation_id": "LAP-P019-PREFLIGHT-02",
+  "basis_commit": "0fbe1960ea0c74fa8556b556e4e7772bf5fdd1b7",
+  "evidence_origin": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION_AND_REPOSITORY_RECONCILIATION",
+  "status": "RECONCILED_INVENTORY_COMPLETED_DEPENDENCIES_HELD",
+  "attempt_consumed": true,
+  "observed_attempt": {
+    "attempt_id": "LAP-P019-PREFLIGHT-02",
+    "script_operation_id": "LAP-P019-PREFLIGHT-01",
+    "script_sha256": "e5db0322935f103339d0a47b4759113b5504764b4b200cebdbb89f7406538442",
+    "zone_before": true,
+    "zone_after": false,
+    "policy": "RemoteSigned",
+    "policy_scopes_unchanged": true,
+    "utc": "2026-12-03T15:18:23Z"
+  },
+  "observed_preflight": {
+    "operation_id": "LAP-P019-PREFLIGHT-01",
+    "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+    "script_sha256": "e5db0322935f103339d0a47b4759113b5504764b4b200cebdbb89f7406538442",
+    "started_utc": "2026-12-03T15:18:23Z",
+    "finished_utc": "2026-12-03T15:18:24Z",
+    "status": "REVIEW_REQUIRED",
+    "admin_shell": true,
+    "process_64bit": true,
+    "cache_override": false,
+    "packages": [
+      {
+        "id": "microsoft.aspnetcore.identity.entityframeworkcore",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.data.sqlite.core",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.entityframeworkcore",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.entityframeworkcore.abstractions",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.entityframeworkcore.analyzers",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.entityframeworkcore.relational",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.entityframeworkcore.sqlite.core",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "microsoft.extensions.dependencymodel",
+        "version": "10.0.15",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "sqlite",
+        "version": "3.54.1",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "sqlitepclraw.bundle_e_sqlite3",
+        "version": "3.0.5",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "sqlitepclraw.config.e_sqlite3",
+        "version": "3.0.5",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "sqlitepclraw.core",
+        "version": "3.0.5",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      },
+      {
+        "id": "sqlitepclraw.provider.e_sqlite3",
+        "version": "3.0.5",
+        "present": false,
+        "size_match": false,
+        "raw_match": false,
+        "sidecar_match": false
+      }
+    ],
+    "matching_archives": 0,
+    "historical_sdk_directory": true,
+    "historical_runtime_directory": true,
+    "historical_aspnet_directory": true,
+    "dotnet_host_present": true,
+    "scratch_free_sufficient": true,
+    "localhost_certificate_candidates": 1,
+    "tls_trust_verified": false,
+    "actual_runtime_verified": false,
+    "fresh_security_admitted": false,
+    "signature_verified_this_run": false,
+    "package_requests": 0,
+    "provider_requests": 0,
+    "script_writes": 0
+  },
+  "review": {
+    "timestamp_precision": "Seconds only; fractions omitted rather than claim original machine-readable receipt",
+    "expected_attempt_and_script_id_match": true,
+    "expected_hash_match": true,
+    "expected_baseline_match": true,
+    "package_id_version_matches": 13,
+    "present": 0,
+    "missing": 13,
+    "matching": 0,
+    "historical_archive_bytes_if_same_versions_admitted": 31104361,
+    "policy_preserved_reported": true,
+    "approved_single_file_marker_removed_reported": true,
+    "limits": "Screenshot evidence, not original JSON file or independent device access. Zero script request/write counters reported; wrapper removed one approved ADS. No independent network trace, actual runtime identity, TLS trust, package signature, security audit, build or recovery proof. Only default cache inspected; other caches unknown."
+  },
+  "next": "Read-only exact-version fresh dependency/runtime rights/security/admission and acquisition plan review under existing documentary scope; no new download/build until explicitly authorised. Evaluate actual trusted existing localhost certificate separately. Do not rerun consumed attempts 01/02.",
+  "acceptance": {
+    "p019": "NOT_RUN",
+    "p0_pass": 18,
+    "p0_total": 20,
+    "additional_expenditure_zar": 0
+  }
+}

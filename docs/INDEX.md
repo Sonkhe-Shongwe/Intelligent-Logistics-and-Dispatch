@@ -276,3 +276,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-188 actual policy diagnosis](engineering/m0/P0_19_D188_POLICY_DIAGNOSIS_2026-12-03.md): RemoteSigned confirmed; fresh scoped correction approval pending.
 
 - [D-189 exact-file correction](engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md): fresh verified attempt 02 issued; owner result pending.
+
+- [D-189 actual preflight receipt](engineering/m0/P0_19_D189_PREFLIGHT_OWNER_RECEIPT_2026-12-03.json): screenshot-derived evidence, 0/13 default cache archives, inventory complete, admission held.
