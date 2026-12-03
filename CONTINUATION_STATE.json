@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D189-PREFLIGHT-RECONCILED",
-    "parent_sha": "0fbe1960ea0c74fa8556b556e4e7772bf5fdd1b7",
+    "id": "LAP-P019-DEPENDENCY-ACQUISITION-DECISION",
+    "parent_sha": "939655f1395ae6323d5a72aeb101d3260e9de10b",
     "date": "2026-12-03",
-    "scope": "Actual screenshot-derived preflight reconciled; 13 missing cache archives, dependency admission review next; P0.19 NOT_RUN",
+    "scope": "Read-only current exact-version and archive acquisition plan review; owner bounded archive-only approval pending, P0.19 NOT_RUN",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "READY",
-    "scope": "D-189 actual read-only preflight complete, attempt consumed. 13 historical exact archives missing in default cache; .NET directories present, scratch sufficient, one localhost certificate candidate unverified. Read-only current exact-version security/rights and bounded acquisition admission review next; no download/build/CI/host activation or trust change. P0.19 NOT_RUN.",
-    "next_action": "Continue read-only current exact-version dependency/runtime security, publisher/rights/notice and R0 source acquisition/admission review for missing P0.19 cache inputs; reconcile SDK/native versions and propose only needed bounded acquisition (or held/version correction), isolated feed, TLS trust verification and exact build plan. No acquisition, install, build, CI, local action, trust change or host activation before specific authority. D-188/D-189 consumed, no rerun. Preserve P0.17 holds and R01–09.",
+    "status": "REVIEW",
+    "scope": "P0.19 exact-version documentary review complete; 13 historical archives absent, retained conditional candidates; SQLite CLI CVE-2026-119586 excluded from proof, fresh audit/signature/actual SDK/runtime/Python/TLS/ACL/imports/build held. Proposed 13 exact archives, expected 31,104,361 bytes, 128MiB compressed/512MiB temporary/2GiB scratch, owner approval pending. No acquisition/build/CI/host activation or M1.",
+    "next_action": "Owner explicitly approve preparation and one owner-local bounded archive-only acquisition of 13 exact P0.19 NuGet archives via official free HTTPS source into new isolated private quarantine, historical sizes/raw SHA512, 128MiB compressed/512MiB temporary/2GiB scratch, no installation, extraction into runtime, restore, build, execution of downloaded code, policy/trust changes or provider traffic. After approval prepare exact source-bound utility and write-ahead, verify paths and hashes; separately reconcile actual receipt before fresh signature/audit/build admission. No replay of D-188/D-189. Preserve strict R0 and all holds.",
     "read": [
+      "docs/engineering/m0/P0_19_DEPENDENCY_ADMISSION_AND_ACQUISITION_PLAN_2026-12-03.md",
       "docs/engineering/m0/P0_19_D189_PREFLIGHT_OWNER_RECEIPT_2026-12-03.json",
       "docs/engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md",
       "proofs/m0/p019-preflight/D189_PREFLIGHT_WRITE_AHEAD.json",
@@ -219,7 +220,8 @@
       "D-188 single attempt consumed: owner screenshot SecurityError / UnauthorizedAccess, unsigned file invocation rejected; no preflight JSON; no P0 credit.",
       "Owner actual Get-ExecutionPolicy -List screenshot: all higher scopes Undefined, LocalMachine RemoteSigned. Diagnosis recorded; proposed specific file metadata exception/new attempt requires explicit approval; no preflight execution or credit.",
       "D-189 explicit single-file exception and fresh attempt 02 issued; original 01 consumed; original bytes and Git identity verified independently. Actual local outcome pending.",
-      "D-189 actual owner screenshot reviewed: both outputs, exact hash, RemoteSigned unchanged, one ADS removed, 13/13 ID/version matches, 0/13 archives, SDK/runtime/ASP.NET directories and host present, scratch threshold met, one TLS candidate, no security/trust clearance. Consumed; no P0 points."
+      "D-189 actual owner screenshot reviewed: both outputs, exact hash, RemoteSigned unchanged, one ADS removed, 13/13 ID/version matches, 0/13 archives, SDK/runtime/ASP.NET directories and host present, scratch threshold met, one TLS candidate, no security/trust clearance. Consumed; no P0 points.",
+      "Public exact version listings 13/13; .NET 10.0.15/SDK10.0.404 current LTS publisher evidence, SQLite 3.54.1 source ID retained, CVE-2026-119586 shell-only exclusion against reviewed BackupDatabase source. No fresh complete audit. Archive-only acquisition plan pending owner approval, no P0 credit."
     ],
     "owner_local": {
       "id": "LAP-P019-PREFLIGHT-02",
