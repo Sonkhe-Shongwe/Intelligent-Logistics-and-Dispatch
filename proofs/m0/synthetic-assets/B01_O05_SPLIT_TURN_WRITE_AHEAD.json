@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "AS-P016-B01-O05-SPLIT-01",
-  "status": "PREPARED_AWAITING_EXPLICIT_IMAGE_ONLY_ACTIVATION",
+  "status": "RECONCILED_TECHNICAL_PASS",
   "expected_parent_sha": "b5962502c4c076835cdb1d75e35efcebfbb7cc5a",
   "authority": "D-183: Authorise one additional B01 submission for O05 utility pickup, increasing the total submission cap to seven while retaining five outputs maximum, strict R0, verified split-turn write-ahead and no automatic retry.",
   "slot": "O05",
@@ -21,5 +21,9 @@
   "additional_expenditure_zar": 0,
   "automatic_retries": 0,
   "activation": "Owner explicitly requests exactly one prepared O05 image in next image-only turn. No Git operations in generation turn; reconcile actual source bytes and outcome in next engineering turn.",
-  "recovery": "Stop on non-start, excess, unknown, cost, rights, missing source or invalid source; no automatic retry or duplicate click. After activation seven-submission cap exhausted. Reconcile actual result, preserve private originals and prior evidence. Final review, rights, manifest and actual loading/fallback remain mandatory; no automatic publication or new acceptance."
+  "recovery": "Stop on non-start, excess, unknown, cost, rights, missing source or invalid source; no automatic retry or duplicate click. After activation seven-submission cap exhausted. Reconcile actual result, preserve private originals and prior evidence. Final review, rights, manifest and actual loading/fallback remain mandatory; no automatic publication or new acceptance.",
+  "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json",
+  "actual_invocations": 1,
+  "actual_outputs": 1,
+  "consumed": true
 }

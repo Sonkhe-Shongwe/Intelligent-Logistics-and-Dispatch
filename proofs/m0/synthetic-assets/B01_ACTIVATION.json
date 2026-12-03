@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "batch_id": "AS-P016-B01",
-  "status": "O05_SPLIT_TURN_PREPARED",
+  "status": "GENERATION_COMPLETE_TECHNICAL_PASS_FINAL_GATES_PENDING",
   "batch_write_ahead_commit": "c79cd714a5b5f9f430963019b1795d9500abc0a6",
   "max_submissions": 7,
   "max_outputs": 5,
@@ -133,15 +133,18 @@
       "asset_ids": [
         "P016-V04"
       ],
-      "status": "PREPARED_SPLIT_TURN",
+      "status": "TECHNICAL_PASS_PRIVATE",
       "prompt": "Create exactly one standalone landscape 3:2 photorealistic studio photograph of a fictional logistics utility pickup truck (bakkie). One generic two-axle double-cab pickup with an open rear cargo bed, practical commercial fleet specification, complete vehicle and wheels visible, front three-quarter view, neutral light-grey studio background, restrained navy, white and blue geometric livery consistent with the preceding logistics vehicles, realistic generic geometry and lighting, generous crop margins. No other vehicles, people, text, logos, manufacturer emblems, registration plates or watermarks. Highest available native resolution, at least 960 × 640 pixels without enlargement. Return exactly one image, not a collage.",
       "issued_at_utc": null,
-      "source_name": null,
-      "source_sha256": null,
-      "observed_outputs": null,
-      "receipt_sha256": null,
-      "hold_reason": "Await explicit image-only activation",
-      "write_ahead": "proofs/m0/synthetic-assets/B01_O05_SPLIT_TURN_WRITE_AHEAD.json"
+      "source_name": "O05.png",
+      "source_sha256": "9f5d72452e9523fae5e55a3b0e1eb1e92d159bb4a022bb6bdc922674ebb384fb",
+      "observed_outputs": 1,
+      "receipt_sha256": "c9db1cee26d52150577af24bfd6336cbc3acd08af870ed9d935c33e9aff574f3",
+      "hold_reason": null,
+      "write_ahead": "proofs/m0/synthetic-assets/B01_O05_SPLIT_TURN_WRITE_AHEAD.json",
+      "observed_invocations": 1,
+      "evidence": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json",
+      "consumed": true
     }
   ],
   "expected_parent_sha": "8804722733199534160dad070ef34c22ffdb88e1",
@@ -150,11 +153,11 @@
   "private_retention": "Owner reported initial ZIP saved; O01 supplement owner retention not confirmed; remain in same conversation and preserve private attachments; consolidated archive at meaningful milestone. Git per-slot fallback.",
   "journal_method": "D-180 approved per-operation Git write-ahead fallback. No owner JSON editing; local working journal not independently established. Git records each slot before submission and actual reconciliation before next.",
   "allowance_status": "Owner reports O01 used included allowance at no additional cost; actual remaining quota unknown; O02 permitted only within included allowance.",
-  "generation_submissions_observed": 5,
-  "generation_outputs_observed": 3,
+  "generation_submissions_observed": 6,
+  "generation_outputs_observed": 4,
   "generation_submissions_owner_reported": 1,
   "generation_outputs_owner_reported": 1,
-  "total_known_submissions_including_owner_reported": 6,
-  "total_known_outputs_including_owner_reported": 4,
-  "recovery": "Stop on non-start, excess, unknown, cost, rights, missing source or invalid source; no automatic retry or duplicate click. After activation seven-submission cap exhausted. Reconcile actual result, preserve private originals and prior evidence. Final review, rights, manifest and actual loading/fallback remain mandatory; no automatic publication or new acceptance."
+  "total_known_submissions_including_owner_reported": 7,
+  "total_known_outputs_including_owner_reported": 5,
+  "recovery": "All B01 slots consumed; seven recorded submissions and five outputs (includes owner-reported O01 and prior recorded non-starts). No further generation. Preserve and audit consolidated private archive; final cross-sheet visual distinctness, rights/provenance review, complete manifest and actual browser thumbnail/full/lazy-loading and missing/corrupt fallback proof before acceptance or reviewed sample publication. Owner archive retention not yet confirmed. No M1 or new spending."
 }
