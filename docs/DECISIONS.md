@@ -435,3 +435,11 @@ D-182: Authorise one corrective O02 articulated truck generation attempt in this
 ## D-183 | Final utility pickup submission (APPROVED)
 
 D-183: Authorise one additional B01 submission for O05 utility pickup, increasing the total submission cap to seven while retaining five outputs maximum, strict R0, verified split-turn write-ahead and no automatic retry. Scope is one final utility pickup (P016-V04), existing included ChatGPT Images allowance only. Preserve D-179 sample, D-180 evidence gates, D-181 visual planning direction, previous receipts, no excess reuse or publication before final approval. No new provider, full population generation, implementation or additional spend. The owner activates generation in a separate image-only turn following verified preparation.
+
+## D-184 | P0.17 internal workplan and dependency baseline (APPROVED)
+
+Approve the proposed seven P0.17 internal work packages. Begin P0.17-A technology and dependency inventory autonomously, reuse existing evidence, preserve D-156 proportionate assurance, strict R0 and all original acceptance and security requirements.
+
+D-184: Owner approves P0.17 internal A–G workplan and autonomous A inventory using existing evidence. D-156 proportionate licensing assurance, original P0.17 criteria, security and strict R0 unchanged. No new acquisition, installation, CI, provider traffic, project licence selection, actual redistribution, production stack lock, M1, deployment or automatic acceptance. A is a baseline inventory of bounded proof evidence and explicit gaps; not a release SBOM. Follow-on B–G are planned subdivisions, not separate P-series credits or execution authority beyond standing scope.
+
+[Workplan](engineering/m0/P0_17_WORKPLAN.md); [A review](engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md). P0.17 PARTIAL, zero points, P0 80%.

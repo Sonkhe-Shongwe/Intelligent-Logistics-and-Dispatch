@@ -1,0 +1,4715 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-03",
+  "basis_commit": "e7d59909428c3d67ed0a0aac206761b1f3878420",
+  "status": "M0_SCOPED_DEPENDENCY_INVENTORY_NOT_RELEASE_SBOM",
+  "scope": "Historical proof dependency rows, including alternatives and build/platform entries. Not a final selected stack or runtime installation inventory. No current external licence/advisory verification in A. No production adoption inferred.",
+  "source_pins": [
+    {
+      "path": "proofs/m0/react_fixture/package-lock.json",
+      "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+      "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+    },
+    {
+      "path": "proofs/m0/sqlite_restore_observed_lock.json",
+      "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+    },
+    {
+      "path": "proofs/m0/postgresql_restore_observed_lock.json",
+      "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+      "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+      "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+      "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+      "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+      "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+    },
+    {
+      "path": "proofs/m0/map-s2/pins.json",
+      "git_blob": "87d86e67f733901811d0d7789f5e58a2fc3fa059"
+    }
+  ],
+  "stats": {
+    "records": 126,
+    "counts": {
+      "react_fixture": 69,
+      "sqlite_conditional_primary": 13,
+      "postgresql_comparator": 7,
+      "maplibre_graph": 28,
+      "maplibre_possible_embedded": 2,
+      "native_solver_deferred": 7
+    },
+    "react_installed": 24,
+    "map_reachable": 25,
+    "map_edges": 35,
+    "map_possible_embedded": 2,
+    "unique_scope_keys": 126,
+    "unique_ecosystem_name_version": 121,
+    "declared_license_unknown": 11
+  },
+  "records": [
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@oxc-project/types",
+      "ecosystem": "npm",
+      "name": "@oxc-project/types",
+      "version": "0.160.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
+      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-android-arm-eabi",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
+      "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-android-arm64",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.3.4.tgz",
+      "integrity": "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-darwin-arm64",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.3.4.tgz",
+      "integrity": "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-darwin-x64",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.3.4.tgz",
+      "integrity": "sha512-zNPJVVPUaDEj+L0lImoK3rFv2b+Z5gNijI6DWu/fcD3/1TfmRXKb9ZyxbSN+2AhlctqjbNzUvCsMa+EBhnEM4Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-freebsd-x64",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.3.4.tgz",
+      "integrity": "sha512-upP6g7ZIRy5by1RDQ/EphHIdJ5xK0eUD7sUgfZFWJ49s4XdbYsIvIlAPtrFpayR70Hhf9J22lb4Pm8/9FhrZmg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.3.4.tgz",
+      "integrity": "sha512-SAX5C5+poMLCxu8dkPF6h5yst40rkzs+9Y3cbPn2OFSydmHjAEprrGi64zGgnYyPIVZfdGUFqJ2fJbfbnHI+mA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.3.4.tgz",
+      "integrity": "sha512-nwHqdlRZS6GWBef3dG5/pMY6RNTBBUjj7s0Da+m6xsFpe7jx6IC46SLZcCu8f46JOfCovZmwnrz51EzGE+7Fyw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.3.4.tgz",
+      "integrity": "sha512-Gr78X2ur/AgLCkmZgHffk/FerIX8S5zb/eII4bCcvJo0ANzeXhTShahdNbpnY6bpiszIAgIfiuKS9ziziWsamw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.3.4.tgz",
+      "integrity": "sha512-o9Wcn8nWrsQasaBRYM4d//FwhlBsTJYWkPVlhlt6FwzpwEoovY4IopRZjk5Fq3+ntRuSDORJjF/nA8sFeF2q6w==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "s390x"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.3.4.tgz",
+      "integrity": "sha512-UDWu4jkVcx2kiBKm3Ec//4lVCbeTWj8gmJ9SyLWCdLWtTlyq7fQVeVV/14nXvRtSLErvJ2+yA/Ux5taS31Y17Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.3.4.tgz",
+      "integrity": "sha512-W9mGtTa0w4fWh8RLMNPyaEhhcuqUfO07Q4I1bBc4PDMNg7gQSw0yPQNQ3D0qwbkXwxbyL4YrIzc8n6k1vuFExQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-linux-x64-musl",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.3.4.tgz",
+      "integrity": "sha512-8B+ofyQZ7/aCmkqnyMonPr5zKLqMVNczhRGFNtdIuItiwNn8iQWJawMq2E58r7bxD1XEbtRRsULY/eCWwZQ01Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-openharmony-arm64",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.3.4.tgz",
+      "integrity": "sha512-TlD0FSZaC7o2B4NCe9V5N11ugTnhzTM9ksj4sgRLvrKosDzjEkvlsTX3ehkw4ZlPv8AADimZZTvJGEa16pfXug==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-wasm32-wasi",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [],
+      "cpu": [
+        "wasm32"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.3.4.tgz",
+      "integrity": "sha512-jwO8P3o53ygo7b5061B7BeaJ1BGv3BKZ6jroFdw/01qWry7Z+qNBlDvulzbTle5s/A0Fc1FRgsTxrke9DvsSbA==",
+      "dependencies": {
+        "@oxc-project/types": "0.160.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.3.4.tgz",
+      "integrity": "sha512-8adGMrNtrdzi2WD1ozhYapER59gD8Q/DV6SCKJlyG2HqULPdeQUBvMa33lTsiEYwIqTZUaIU2MmvPp5f1wbtXA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "ecosystem": "npm",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.4.tgz",
+      "integrity": "sha512-rIMjtESdXJCIoOiUTroQ1Y1rjVDZkuUVRUxs3APX2vNv175D7TDWvzdELiIhzGq9cUNUFat+co+PTmPHPqSREg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@rolldown/pluginutils",
+      "ecosystem": "npm",
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.1",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.1.tgz",
+      "integrity": "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@types/react",
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "version": "19.3.3",
+      "relationship": "direct",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+      "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==",
+      "dependencies": {
+        "csstype": "^3.2.2"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@types/react-dom",
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "relationship": "direct",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+      "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {
+        "@types/react": "^19.3.0"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-aix-ppc64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-aix-ppc64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "aix"
+      ],
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz",
+      "integrity": "sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-darwin-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-darwin-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz",
+      "integrity": "sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-darwin-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-darwin-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.0.2.tgz",
+      "integrity": "sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-freebsd-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-freebsd-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.0.2.tgz",
+      "integrity": "sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-freebsd-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-freebsd-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.0.2.tgz",
+      "integrity": "sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-arm",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-arm",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.0.2.tgz",
+      "integrity": "sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.0.2.tgz",
+      "integrity": "sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-loong64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-loong64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "loong64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.0.2.tgz",
+      "integrity": "sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-mips64el",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-mips64el",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "mips64el"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.0.2.tgz",
+      "integrity": "sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-ppc64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-ppc64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.0.2.tgz",
+      "integrity": "sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-riscv64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-riscv64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "riscv64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.0.2.tgz",
+      "integrity": "sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-s390x",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-s390x",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "s390x"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.0.2.tgz",
+      "integrity": "sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-linux-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-linux-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz",
+      "integrity": "sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-netbsd-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-netbsd-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.0.2.tgz",
+      "integrity": "sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-netbsd-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-netbsd-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.0.2.tgz",
+      "integrity": "sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-openbsd-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-openbsd-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.0.2.tgz",
+      "integrity": "sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-openbsd-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-openbsd-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.0.2.tgz",
+      "integrity": "sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-sunos-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-sunos-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "sunos"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.0.2.tgz",
+      "integrity": "sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-win32-arm64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-win32-arm64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.0.2.tgz",
+      "integrity": "sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/@typescript/typescript-win32-x64",
+      "ecosystem": "npm",
+      "name": "@typescript/typescript-win32-x64",
+      "version": "7.0.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.0.2.tgz",
+      "integrity": "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/csstype",
+      "ecosystem": "npm",
+      "name": "csstype",
+      "version": "3.2.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+      "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/detect-libc",
+      "ecosystem": "npm",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/fdir",
+      "ecosystem": "npm",
+      "name": "fdir",
+      "version": "6.5.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {
+        "picomatch": "^3 || ^4"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/fsevents",
+      "ecosystem": "npm",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss",
+      "ecosystem": "npm",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+      "integrity": "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==",
+      "dependencies": {
+        "detect-libc": "^2.0.3"
+      },
+      "optional_dependencies": {
+        "lightningcss-android-arm64": "1.33.0",
+        "lightningcss-darwin-arm64": "1.33.0",
+        "lightningcss-darwin-x64": "1.33.0",
+        "lightningcss-freebsd-x64": "1.33.0",
+        "lightningcss-linux-arm-gnueabihf": "1.33.0",
+        "lightningcss-linux-arm64-gnu": "1.33.0",
+        "lightningcss-linux-arm64-musl": "1.33.0",
+        "lightningcss-linux-x64-gnu": "1.33.0",
+        "lightningcss-linux-x64-musl": "1.33.0",
+        "lightningcss-win32-arm64-msvc": "1.33.0",
+        "lightningcss-win32-x64-msvc": "1.33.0"
+      },
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-android-arm64",
+      "ecosystem": "npm",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz",
+      "integrity": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-darwin-arm64",
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz",
+      "integrity": "sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-darwin-x64",
+      "ecosystem": "npm",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz",
+      "integrity": "sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-freebsd-x64",
+      "ecosystem": "npm",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz",
+      "integrity": "sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-linux-arm-gnueabihf",
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+      "integrity": "sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-linux-arm64-gnu",
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz",
+      "integrity": "sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-linux-arm64-musl",
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz",
+      "integrity": "sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-linux-x64-gnu",
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz",
+      "integrity": "sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-linux-x64-musl",
+      "ecosystem": "npm",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+      "integrity": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-win32-arm64-msvc",
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "LOCKED_NOT_OBSERVED_INSTALLED",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz",
+      "integrity": "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/lightningcss-win32-x64-msvc",
+      "ecosystem": "npm",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [],
+      "declared_license": "MPL-2.0",
+      "registry_uri": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz",
+      "integrity": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/nanoid",
+      "ecosystem": "npm",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/napi-windows-process-start-time",
+      "ecosystem": "npm",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64",
+        "arm64"
+      ],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+      "integrity": "sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/picocolors",
+      "ecosystem": "npm",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/picomatch",
+      "ecosystem": "npm",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/postcss",
+      "ecosystem": "npm",
+      "name": "postcss",
+      "version": "8.5.34",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
+      "integrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
+      "dependencies": {
+        "nanoid": "^3.3.20",
+        "picocolors": "^1.1.1",
+        "source-map-js": "^1.2.4"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/react",
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.1",
+      "relationship": "direct",
+      "usage": "runtime_candidate",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/react-dom",
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "relationship": "direct",
+      "usage": "runtime_candidate",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {
+        "react": "^19.3.1"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/rolldown",
+      "ecosystem": "npm",
+      "name": "rolldown",
+      "version": "1.3.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
+      "integrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
+      "dependencies": {
+        "@oxc-project/types": "=0.160.0",
+        "@rolldown/pluginutils": "^1.0.0"
+      },
+      "optional_dependencies": {
+        "@rolldown/binding-android-arm-eabi": "1.3.4",
+        "@rolldown/binding-android-arm64": "1.3.4",
+        "@rolldown/binding-darwin-arm64": "1.3.4",
+        "@rolldown/binding-darwin-x64": "1.3.4",
+        "@rolldown/binding-freebsd-x64": "1.3.4",
+        "@rolldown/binding-linux-arm-gnueabihf": "1.3.4",
+        "@rolldown/binding-linux-arm64-gnu": "1.3.4",
+        "@rolldown/binding-linux-arm64-musl": "1.3.4",
+        "@rolldown/binding-linux-ppc64-gnu": "1.3.4",
+        "@rolldown/binding-linux-s390x-gnu": "1.3.4",
+        "@rolldown/binding-linux-x64-gnu": "1.3.4",
+        "@rolldown/binding-linux-x64-musl": "1.3.4",
+        "@rolldown/binding-openharmony-arm64": "1.3.4",
+        "@rolldown/binding-wasm32-wasi": "1.3.4",
+        "@rolldown/binding-win32-arm64-msvc": "1.3.4",
+        "@rolldown/binding-win32-x64-msvc": "1.3.4"
+      },
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/scheduler",
+      "ecosystem": "npm",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "relationship": "transitive",
+      "usage": "runtime_candidate",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/source-map-js",
+      "ecosystem": "npm",
+      "name": "source-map-js",
+      "version": "1.2.4",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.4.tgz",
+      "integrity": "sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/tinyglobby",
+      "ecosystem": "npm",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "relationship": "transitive",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "dependencies": {
+        "fdir": "^6.5.0",
+        "picomatch": "^4.0.4"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/typescript",
+      "ecosystem": "npm",
+      "name": "typescript",
+      "version": "7.0.2",
+      "relationship": "direct",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "Apache-2.0",
+      "registry_uri": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+      "integrity": "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==",
+      "dependencies": {},
+      "optional_dependencies": {
+        "@typescript/typescript-aix-ppc64": "7.0.2",
+        "@typescript/typescript-darwin-arm64": "7.0.2",
+        "@typescript/typescript-darwin-x64": "7.0.2",
+        "@typescript/typescript-freebsd-arm64": "7.0.2",
+        "@typescript/typescript-freebsd-x64": "7.0.2",
+        "@typescript/typescript-linux-arm": "7.0.2",
+        "@typescript/typescript-linux-arm64": "7.0.2",
+        "@typescript/typescript-linux-loong64": "7.0.2",
+        "@typescript/typescript-linux-mips64el": "7.0.2",
+        "@typescript/typescript-linux-ppc64": "7.0.2",
+        "@typescript/typescript-linux-riscv64": "7.0.2",
+        "@typescript/typescript-linux-s390x": "7.0.2",
+        "@typescript/typescript-linux-x64": "7.0.2",
+        "@typescript/typescript-netbsd-arm64": "7.0.2",
+        "@typescript/typescript-netbsd-x64": "7.0.2",
+        "@typescript/typescript-openbsd-arm64": "7.0.2",
+        "@typescript/typescript-openbsd-x64": "7.0.2",
+        "@typescript/typescript-sunos-x64": "7.0.2",
+        "@typescript/typescript-win32-arm64": "7.0.2",
+        "@typescript/typescript-win32-x64": "7.0.2"
+      },
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "react_fixture",
+      "key": "node_modules/vite",
+      "ecosystem": "npm",
+      "name": "vite",
+      "version": "8.4.0",
+      "relationship": "direct",
+      "usage": "build_or_dev",
+      "status": "OBSERVED_INSTALLED_BOUNDED_PROOF",
+      "optional": false,
+      "os": [],
+      "cpu": [],
+      "libc": [],
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==",
+      "dependencies": {
+        "lightningcss": "^1.33.0",
+        "picomatch": "^4.0.7",
+        "postcss": "^8.5.33",
+        "rolldown": "~1.3.2",
+        "tinyglobby": "^0.2.17"
+      },
+      "optional_dependencies": {
+        "fsevents": "~2.3.3",
+        "napi-windows-process-start-time": "^0.1.0"
+      },
+      "peer_dependencies": {
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "sass-embedded": "^1.70.0",
+        "stylus": ">=0.54.8",
+        "sugarss": "^5.0.0",
+        "terser": "^5.16.0",
+        "tsx": "^4.8.1",
+        "yaml": "^2.4.2"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/react_fixture/package-lock.json",
+          "git_blob": "6095bf7a2e26e9d4f2e8bd9529c80662cb8a65cb"
+        },
+        {
+          "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+          "git_blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.aspnetcore.identity.entityframeworkcore@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore.Relational": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.entityframeworkcore@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore.Abstractions": "10.0.15",
+        "Microsoft.EntityFrameworkCore.Analyzers": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.entityframeworkcore.relational@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.entityframeworkcore.sqlite.core@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "+StxCQ7r+6JOt37kltnnJo07Ik7KZEPYCNRWgOM0x2Cy4fKYaE8kB3YOwJF//4uIXZdkzvNgtE+6V6HsLZcQMQ==",
+      "dependencies": {
+        "Microsoft.Data.Sqlite.Core": "10.0.15",
+        "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+        "Microsoft.Extensions.DependencyModel": "10.0.15",
+        "SQLitePCLRaw.core": "2.1.13"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "sqlite@3.54.1",
+      "ecosystem": "nuget",
+      "name": "SQLite",
+      "version": "3.54.1",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0",
+        "net10.0/win-x64"
+      ],
+      "declared_license": null,
+      "license_uri": "https://aka.ms/deprecateLicenseUrl",
+      "integrity": "PVpXeQFwnsQ1vXFEiZR3JYYdzmsPLtxObig62uHVfeVOVX8hAemTpr3bRC1n+eVvrohV2BQ/fuQpXaj59uVnHw==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "sqlitepclraw.bundle_e_sqlite3@3.0.5",
+      "ecosystem": "nuget",
+      "name": "SQLitePCLRaw.bundle_e_sqlite3",
+      "version": "3.0.5",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "integrity": "SW8iASIyWMrLzqabUHYQRvALhvD4ylSBsj4PgEVGwc36kQjc9xT5kSV/XQ9rU7nIpBWD+LPyX3Hlw5FzyUzGeQ==",
+      "dependencies": {
+        "SQLite": "3.53.4",
+        "SQLitePCLRaw.config.e_sqlite3": "3.0.5"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.data.sqlite.core@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Data.Sqlite.Core",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A==",
+      "dependencies": {
+        "SQLitePCLRaw.core": "2.1.13"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.entityframeworkcore.abstractions@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Abstractions",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.entityframeworkcore.analyzers@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Analyzers",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "microsoft.extensions.dependencymodel@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.DependencyModel",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "087ome/PndkacsUGmB6OoTyhQ3UwoSRqv9odKbvdD4h3o6TqSIVIK/v1WaNKZ/oiMUVuMcV0l2yXdt55RHRxGw==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "sqlitepclraw.config.e_sqlite3@3.0.5",
+      "ecosystem": "nuget",
+      "name": "SQLitePCLRaw.config.e_sqlite3",
+      "version": "3.0.5",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "aSk8WE5tF2MybESMgtZAEyMVCAWA0nBqOMc48HFoa9UoSdtm3goDXVzNRnefeKIwE6bV9NaNXptn1F9ReMQI0Q==",
+      "dependencies": {
+        "SQLitePCLRaw.provider.e_sqlite3": "3.0.5"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "sqlitepclraw.core@3.0.5",
+      "ecosystem": "nuget",
+      "name": "SQLitePCLRaw.core",
+      "version": "3.0.5",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "k81AYXXRCw3Zj8rOhyBoCsx/U97KYDFI2CSKr/ijl5BwpsW/hX/4kBiDmerFaoust8nxBwa0IHQFw8MmSHRtnQ==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "sqlite_conditional_primary",
+      "key": "sqlitepclraw.provider.e_sqlite3@3.0.5",
+      "ecosystem": "nuget",
+      "name": "SQLitePCLRaw.provider.e_sqlite3",
+      "version": "3.0.5",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "OBSERVED_RESTORE_BOUNDED_PROOF",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "um8YSWduhhuskTG2bHfZrBqMNQOydfU8pcseT+cu5RivOGyoUbCrGXxgoRNTmRYw2VbMWnEZVVFcneZT/5dsBg==",
+      "dependencies": {
+        "SQLitePCLRaw.core": "3.0.5"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/sqlite_restore_observed_lock.json",
+          "git_blob": "914b02a5e07b4ad73a883809ca7ea3318b213369"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+          "git_blob": "88ae3e7966bd10994535800fa2731bfa66089e36"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "microsoft.aspnetcore.identity.entityframeworkcore@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "vazYMsviWu/+efWfWiD95ZHZZ/SUf10MAfWeJ8ADK8oa5SjLO41NE7ii0eVQhHqWBBXh4s0zMQor2F8J25Oh5g==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore.Relational": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "microsoft.entityframeworkcore@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore.Abstractions": "10.0.15",
+        "Microsoft.EntityFrameworkCore.Analyzers": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "microsoft.entityframeworkcore.relational@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Relational",
+      "version": "10.0.15",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "MIT",
+      "license_uri": "https://licenses.nuget.org/MIT",
+      "integrity": "8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore": "10.0.15"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "npgsql.entityframeworkcore.postgresql@10.0.4",
+      "ecosystem": "nuget",
+      "name": "Npgsql.EntityFrameworkCore.PostgreSQL",
+      "version": "10.0.4",
+      "relationship": "Direct",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": "PostgreSQL",
+      "license_uri": "https://licenses.nuget.org/PostgreSQL",
+      "integrity": "KRFbmHOn260bgSSQTKZsKtvEFW1k1AaZUtb/IPmW31M47qMkzAOglP7FHQgMeqpZeMJ2rjRwczfEUP5lyWUAdA==",
+      "dependencies": {
+        "Microsoft.EntityFrameworkCore": "[10.0.15, 11.0.0)",
+        "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, 11.0.0)",
+        "Npgsql": "10.0.4"
+      },
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        },
+        {
+          "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+          "git_blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "microsoft.entityframeworkcore.abstractions@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Abstractions",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "microsoft.entityframeworkcore.analyzers@10.0.15",
+      "ecosystem": "nuget",
+      "name": "Microsoft.EntityFrameworkCore.Analyzers",
+      "version": "10.0.15",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "13C007jEmO1JVsoJ+Vvn0AzOaR5bpGsDsaOB9nQt6denQR8hmv1eWmQ0qGarvz+1Zu5b511uF74A90BQigdYHA==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "postgresql_comparator",
+      "key": "npgsql@10.0.4",
+      "ecosystem": "nuget",
+      "name": "Npgsql",
+      "version": "10.0.4",
+      "relationship": "Transitive",
+      "usage": "runtime_or_build_candidate",
+      "status": "HISTORICAL_COMPARATOR_RESTORE",
+      "targets": [
+        "net10.0"
+      ],
+      "declared_license": null,
+      "license_uri": null,
+      "integrity": "m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==",
+      "dependencies": {},
+      "sources": [
+        {
+          "path": "proofs/m0/postgresql_restore_observed_lock.json",
+          "git_blob": "0a1c379435206c6c6ebccaa6786b7fe44134af71"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@protomaps/basemaps@5.7.2",
+      "ecosystem": "npm",
+      "name": "@protomaps/basemaps",
+      "version": "5.7.2",
+      "relationship": "historical_alternative",
+      "status": "DEFERRED_OUTSIDE_ACTIVE_GRAPH",
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+      "integrity": "sha512-K1Yk6bWdULulYg+R2QRVXx4NzJZan5YQhpejEG0c1/sXruJrfPIPZuakpf3jwAgVmjIRVQwAv+yRafDeN0aaUQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "EXCLUDED_PENDING_RESELECTION",
+      "security_status": "EXCLUDED_PENDING_RESELECTION"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "maplibre-gl@6.20.0",
+      "ecosystem": "npm",
+      "name": "maplibre-gl",
+      "version": "6.20.0",
+      "relationship": "direct",
+      "status": "BOUNDED_RUNTIME_ARCHIVE_VERIFIED",
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.20.0.tgz",
+      "integrity": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+      "dependencies": {
+        "pbf": "^5.2.0",
+        "earcut": "^3.2.4",
+        "kdbush": "^4.1.0",
+        "bidi-js": "^1.1.0",
+        "potpack": "^2.1.0",
+        "zustand": "^5.1.0",
+        "gl-matrix": "^3.4.4",
+        "tinyqueue": "^3.0.0",
+        "quickselect": "^3.0.0",
+        "@maplibre/mlt": "^1.3.0",
+        "murmurhash-js": "^1.0.0",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/tiny-sdf": "^2.3.0",
+        "@maplibre/vt-pbf": "^4.3.3",
+        "@mapbox/unitbezier": "^1.0.0",
+        "@mapbox/vector-tile": "^3.0.0",
+        "@maplibre/geojson-vt": "^7.0.1",
+        "@mapbox/point-geometry": "^1.1.0",
+        "@maplibre/maplibre-gl-style-spec": "^26.11.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        },
+        {
+          "path": "proofs/m0/map-s2/pins.json",
+          "git_blob": "87d86e67f733901811d0d7789f5e58a2fc3fa059"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "pmtiles@4.5.0",
+      "ecosystem": "npm",
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "relationship": "historical_alternative",
+      "status": "DEFERRED_OUTSIDE_ACTIVE_GRAPH",
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+      "integrity": "sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==",
+      "dependencies": {
+        "fflate": "^0.8.2"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "EXCLUDED_PENDING_RESELECTION",
+      "security_status": "EXCLUDED_PENDING_RESELECTION"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@mapbox/point-geometry@1.1.0",
+      "ecosystem": "npm",
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz",
+      "integrity": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@mapbox/tiny-sdf@2.3.0",
+      "ecosystem": "npm",
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "BSD-2-Clause",
+      "registry_uri": "https://registry.npmjs.org/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz",
+      "integrity": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@mapbox/unitbezier@1.0.0",
+      "ecosystem": "npm",
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "BSD-2-Clause",
+      "registry_uri": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz",
+      "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@mapbox/vector-tile@3.0.0",
+      "ecosystem": "npm",
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-3.0.0.tgz",
+      "integrity": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+      "dependencies": {
+        "pbf": "^5.0.0",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/point-geometry": "~1.1.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@maplibre/geojson-vt@7.0.1",
+      "ecosystem": "npm",
+      "name": "@maplibre/geojson-vt",
+      "version": "7.0.1",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-7.0.1.tgz",
+      "integrity": "sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==",
+      "dependencies": {
+        "kdbush": "^4.1.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "ecosystem": "npm",
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "26.11.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-26.11.0.tgz",
+      "integrity": "sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==",
+      "dependencies": {
+        "minimist": "^1.2.8",
+        "tinyqueue": "^3.0.0",
+        "quickselect": "^3.0.0",
+        "@mapbox/unitbezier": "^1.0.0",
+        "json-stringify-pretty-compact": "^4.0.0",
+        "@mapbox/jsonlint-lines-primitives": "^2.0.3"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@maplibre/mlt@1.4.0",
+      "ecosystem": "npm",
+      "name": "@maplibre/mlt",
+      "version": "1.4.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "(MIT OR Apache-2.0)",
+      "registry_uri": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.4.0.tgz",
+      "integrity": "sha512-kDjapA8mGAkSAAZr+ZF875w38PdJg7xS79oEADD7S/QdXELmd4hNHgZR/o5WRkWLBgWjKHJdHj/yRyYmU9Inbg==",
+      "dependencies": {
+        "@mapbox/point-geometry": "^1.1.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@maplibre/vt-pbf@4.3.3",
+      "ecosystem": "npm",
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.3",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@maplibre/vt-pbf/-/vt-pbf-4.3.3.tgz",
+      "integrity": "sha512-dEe5XUd64RQbxNxy2OzIkJnwNDWjVmSXjCd0A7zLirm7QJ/WWbmtDFIkfsiM4yt1cplqzG6oSivRYeWx1SM1yg==",
+      "dependencies": {
+        "pbf": "^5.1.2",
+        "@types/geojson": "^7946.0.16",
+        "@mapbox/point-geometry": "^1.1.0"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@types/geojson@7946.0.16",
+      "ecosystem": "npm",
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz",
+      "integrity": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "bidi-js@1.1.0",
+      "ecosystem": "npm",
+      "name": "bidi-js",
+      "version": "1.1.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/bidi-js/-/bidi-js-1.1.0.tgz",
+      "integrity": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==",
+      "dependencies": {
+        "require-from-string": "^2.0.2"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "earcut@3.2.4",
+      "ecosystem": "npm",
+      "name": "earcut",
+      "version": "3.2.4",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/earcut/-/earcut-3.2.4.tgz",
+      "integrity": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "gl-matrix@3.4.4",
+      "ecosystem": "npm",
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/gl-matrix/-/gl-matrix-3.4.4.tgz",
+      "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "kdbush@4.1.0",
+      "ecosystem": "npm",
+      "name": "kdbush",
+      "version": "4.1.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/kdbush/-/kdbush-4.1.0.tgz",
+      "integrity": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "murmurhash-js@1.0.0",
+      "ecosystem": "npm",
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/murmurhash-js/-/murmurhash-js-1.0.0.tgz",
+      "integrity": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "pbf@5.2.1",
+      "ecosystem": "npm",
+      "name": "pbf",
+      "version": "5.2.1",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "BSD-3-Clause",
+      "registry_uri": "https://registry.npmjs.org/pbf/-/pbf-5.2.1.tgz",
+      "integrity": "sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==",
+      "dependencies": {
+        "protocol-buffers-schema": "^3.6.1"
+      },
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "potpack@2.1.0",
+      "ecosystem": "npm",
+      "name": "potpack",
+      "version": "2.1.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/potpack/-/potpack-2.1.0.tgz",
+      "integrity": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "quickselect@3.0.0",
+      "ecosystem": "npm",
+      "name": "quickselect",
+      "version": "3.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/quickselect/-/quickselect-3.0.0.tgz",
+      "integrity": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "tinyqueue@3.0.0",
+      "ecosystem": "npm",
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "ISC",
+      "registry_uri": "https://registry.npmjs.org/tinyqueue/-/tinyqueue-3.0.0.tgz",
+      "integrity": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "zustand@5.1.0",
+      "ecosystem": "npm",
+      "name": "zustand",
+      "version": "5.1.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz",
+      "integrity": "sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {
+        "immer": ">=9.0.6",
+        "react": ">=18.0.0",
+        "@types/react": ">=18.0.0",
+        "use-sync-external-store": ">=1.2.0"
+      },
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "fflate@0.8.3",
+      "ecosystem": "npm",
+      "name": "fflate",
+      "version": "0.8.3",
+      "relationship": "historical_alternative",
+      "status": "DEFERRED_OUTSIDE_ACTIVE_GRAPH",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz",
+      "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "EXCLUDED_PENDING_RESELECTION",
+      "security_status": "EXCLUDED_PENDING_RESELECTION"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "@mapbox/jsonlint-lines-primitives@2.0.3",
+      "ecosystem": "npm",
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/@mapbox/jsonlint-lines-primitives/-/jsonlint-lines-primitives-2.0.3.tgz",
+      "integrity": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "json-stringify-pretty-compact@4.0.0",
+      "ecosystem": "npm",
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/json-stringify-pretty-compact/-/json-stringify-pretty-compact-4.0.0.tgz",
+      "integrity": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "minimist@1.2.8",
+      "ecosystem": "npm",
+      "name": "minimist",
+      "version": "1.2.8",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "require-from-string@2.0.2",
+      "ecosystem": "npm",
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+      "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_graph",
+      "key": "protocol-buffers-schema@3.6.1",
+      "ecosystem": "npm",
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_GRAPH_CANDIDATE_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "MIT",
+      "registry_uri": "https://registry.npmjs.org/protocol-buffers-schema/-/protocol-buffers-schema-3.6.1.tgz",
+      "integrity": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+      "dependencies": {},
+      "optional_dependencies": {},
+      "peer_dependencies": {},
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+          "git_blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6"
+        },
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_possible_embedded",
+      "key": "@maplibre/mlt@1.3.0",
+      "ecosystem": "npm",
+      "name": "@maplibre/mlt",
+      "version": "1.3.0",
+      "relationship": "possible_embedded_source",
+      "status": "POSSIBLE_EMBEDDED_VERSION_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "(MIT OR Apache-2.0)",
+      "integrity": "sha512-7M2O7ABM80Oi8XPkfkrjKB8mOBIxGoVgkA52Mu4RMWoBvvMdagQ522+WxVYujZsMpqIr3BpzrTbXrm4k8lCzCQ==",
+      "dependencies": {
+        "@mapbox/point-geometry": "^1.1.0"
+      },
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "maplibre_possible_embedded",
+      "key": "pbf@5.2.0",
+      "ecosystem": "npm",
+      "name": "pbf",
+      "version": "5.2.0",
+      "relationship": "possible_embedded_source",
+      "status": "POSSIBLE_EMBEDDED_VERSION_NOT_PROVEN_EXECUTABLE_CLOSURE",
+      "declared_license": "BSD-3-Clause",
+      "integrity": "sha512-R6YptaRZl0t9SVO6MllszYq1IkaOQawzprndmvQxEoFrtvX7fT+oNIPoVD152NOllmLWEC3ThxzUTqBX12q5FQ==",
+      "dependencies": {
+        "protocol-buffers-schema": "^3.6.1"
+      },
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+          "git_blob": "da50e4f07047f7a0f794533e801aba134b19b125"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_B",
+      "rights_status": "REVIEW_REQUIRED_B",
+      "security_status": "REVIEW_REQUIRED_D"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools",
+      "version": "9.15.6755",
+      "relationship": "direct_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools/9.15.6755/google.ortools.9.15.6755.nupkg",
+      "integrity": "oq6w3El1YwL1ic6Mk++XUdXxdmrHNSDcCxJoEKfoCuHcZjKJVcZrKWuGnRC2JYuTMGRBODs+Md+qlemaN/sDCQ==",
+      "dependencies": [
+        {
+          "tfm": ".NETFramework4.6.2",
+          "dependencies": [
+            {
+              "id": "Google.OrTools.runtime.linux-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.linux-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.win-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.Protobuf",
+              "range": "[3.33.1, )"
+            }
+          ]
+        },
+        {
+          "tfm": "net8.0",
+          "dependencies": [
+            {
+              "id": "Google.OrTools.runtime.linux-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.linux-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-arm64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.osx-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.OrTools.runtime.win-x64",
+              "range": "[9.15.6755, )"
+            },
+            {
+              "id": "Google.Protobuf",
+              "range": "[3.33.1, )"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools.runtime.win-x64@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools.runtime.win-x64",
+      "version": "9.15.6755",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.win-x64/9.15.6755/google.ortools.runtime.win-x64.9.15.6755.nupkg",
+      "integrity": "/pqiWcsVC8UMDpbCp1Be3BLwLVv88Wy54yPTREp/iw0Lba3Le9W1AXgPVfgNFtJMR/rOnPRF8ixnmPmeY2yXDw==",
+      "dependencies": [
+        {
+          "tfm": ".NETFramework4.6.2",
+          "dependencies": []
+        },
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools.runtime.linux-x64@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools.runtime.linux-x64",
+      "version": "9.15.6755",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-x64/9.15.6755/google.ortools.runtime.linux-x64.9.15.6755.nupkg",
+      "integrity": "3qberDaqRROr8OSuVY7HIhTH9Q4C44kI7IX4mOL9ZJrRMQ1dV7XZAkiBHDi3KXqN8FJVrbg8YAPqO42xg+Gyvg==",
+      "dependencies": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools.runtime.linux-arm64@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools.runtime.linux-arm64",
+      "version": "9.15.6755",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.linux-arm64/9.15.6755/google.ortools.runtime.linux-arm64.9.15.6755.nupkg",
+      "integrity": "zKQM5brwFftB0dm/TfwBRHudImfB9s+LfCWGyjkuD4GpwOMUEjcgoWHJd7XlpMiWuLIbO1NWpXRZhkLBMxrUcg==",
+      "dependencies": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools.runtime.osx-x64@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools.runtime.osx-x64",
+      "version": "9.15.6755",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-x64/9.15.6755/google.ortools.runtime.osx-x64.9.15.6755.nupkg",
+      "integrity": "1Df8btVnZ//3CeJ5pOzXJlVwgAThq/9poaam5OVvn93MAHyokOvFb2FXt+8e/0wLYQdIiS1EOFhXQP9rwzRPTw==",
+      "dependencies": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.ortools.runtime.osx-arm64@9.15.6755",
+      "ecosystem": "nuget",
+      "name": "google.ortools.runtime.osx-arm64",
+      "version": "9.15.6755",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "Apache-2.0",
+      "license_uri": "https://licenses.nuget.org/Apache-2.0",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.ortools.runtime.osx-arm64/9.15.6755/google.ortools.runtime.osx-arm64.9.15.6755.nupkg",
+      "integrity": "5JkyGjL74p5bBG1in6ZIKMmi6SxM/QP4MS0+JvhCDi5tkQMKmz7vLpLy8MpSffN7SCXNUsAyWiD16nLZv+VTXQ==",
+      "dependencies": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    },
+    {
+      "scope": "native_solver_deferred",
+      "key": "google.protobuf@3.36.2",
+      "ecosystem": "nuget",
+      "name": "google.protobuf",
+      "version": "3.36.2",
+      "relationship": "transitive_candidate",
+      "status": "METADATA_ONLY_SECURITY_HELD_EXCLUDED",
+      "declared_license": "BSD-3-Clause",
+      "license_uri": "https://licenses.nuget.org/BSD-3-Clause",
+      "registry_uri": "https://api.nuget.org/v3-flatcontainer/google.protobuf/3.36.2/google.protobuf.3.36.2.nupkg",
+      "integrity": "EmqX4khA/D63NGBn4GYxc6wJjrCeJqx6dbk6rFBudIR987jsq5r1YGRWRrLwyy7qDu4y1/5To/pdDbWwEgekpA==",
+      "dependencies": [
+        {
+          "tfm": "net8.0",
+          "dependencies": []
+        },
+        {
+          "tfm": ".NETStandard2.0",
+          "dependencies": [
+            {
+              "id": "System.Memory",
+              "range": "[4.5.3, )"
+            },
+            {
+              "id": "System.Runtime.CompilerServices.Unsafe",
+              "range": "[4.5.2, )"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+          "git_blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b"
+        }
+      ],
+      "publisher_status": "REVIEW_REQUIRED_IF_RESELECTED",
+      "rights_status": "HELD_NATIVE_NOTICES",
+      "security_status": "HELD_NATIVE_ZLIB_PROVENANCE"
+    }
+  ],
+  "map_graph_edges": [
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/tiny-sdf@2.3.0",
+      "name": "@mapbox/tiny-sdf",
+      "range": "^2.3.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/unitbezier@1.0.0",
+      "name": "@mapbox/unitbezier",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@mapbox/vector-tile@3.0.0",
+      "name": "@mapbox/vector-tile",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/geojson-vt@7.0.1",
+      "name": "@maplibre/geojson-vt",
+      "range": "^7.0.1"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "range": "^26.11.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/mlt@1.4.0",
+      "name": "@maplibre/mlt",
+      "range": "^1.3.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@maplibre/vt-pbf@4.3.3",
+      "name": "@maplibre/vt-pbf",
+      "range": "^4.3.3"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "bidi-js@1.1.0",
+      "name": "bidi-js",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "earcut@3.2.4",
+      "name": "earcut",
+      "range": "^3.2.4"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "gl-matrix@3.4.4",
+      "name": "gl-matrix",
+      "range": "^3.4.4"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "kdbush@4.1.0",
+      "name": "kdbush",
+      "range": "^4.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "murmurhash-js@1.0.0",
+      "name": "murmurhash-js",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.2.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "potpack@2.1.0",
+      "name": "potpack",
+      "range": "^2.1.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "quickselect@3.0.0",
+      "name": "quickselect",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "tinyqueue@3.0.0",
+      "name": "tinyqueue",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "maplibre-gl@6.20.0",
+      "to": "zustand@5.1.0",
+      "name": "zustand",
+      "range": "^5.1.0"
+    },
+    {
+      "from": "pmtiles@4.5.0",
+      "to": "fflate@0.8.3",
+      "name": "fflate",
+      "range": "^0.8.2"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "~1.1.0"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "@mapbox/vector-tile@3.0.0",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.0.0"
+    },
+    {
+      "from": "@maplibre/geojson-vt@7.0.1",
+      "to": "kdbush@4.1.0",
+      "name": "kdbush",
+      "range": "^4.1.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "@mapbox/jsonlint-lines-primitives@2.0.3",
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "range": "^2.0.3"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "@mapbox/unitbezier@1.0.0",
+      "name": "@mapbox/unitbezier",
+      "range": "^1.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "json-stringify-pretty-compact@4.0.0",
+      "name": "json-stringify-pretty-compact",
+      "range": "^4.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "minimist@1.2.8",
+      "name": "minimist",
+      "range": "^1.2.8"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "quickselect@3.0.0",
+      "name": "quickselect",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "@maplibre/maplibre-gl-style-spec@26.11.0",
+      "to": "tinyqueue@3.0.0",
+      "name": "tinyqueue",
+      "range": "^3.0.0"
+    },
+    {
+      "from": "@maplibre/mlt@1.4.0",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "@mapbox/point-geometry@1.1.0",
+      "name": "@mapbox/point-geometry",
+      "range": "^1.1.0"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "@types/geojson@7946.0.16",
+      "name": "@types/geojson",
+      "range": "^7946.0.16"
+    },
+    {
+      "from": "@maplibre/vt-pbf@4.3.3",
+      "to": "pbf@5.2.1",
+      "name": "pbf",
+      "range": "^5.1.2"
+    },
+    {
+      "from": "bidi-js@1.1.0",
+      "to": "require-from-string@2.0.2",
+      "name": "require-from-string",
+      "range": "^2.0.2"
+    },
+    {
+      "from": "pbf@5.2.1",
+      "to": "protocol-buffers-schema@3.6.1",
+      "name": "protocol-buffers-schema",
+      "range": "^3.6.1"
+    }
+  ],
+  "verified_map_archive": {
+    "sha256": "6e38bea528895e64b5c9fd14971233bb863566a627b97073c0e18c567c277451",
+    "sha512": "sha512-7manvqXeNoN0mKRzenYDopkb3VW9j7iag45RvopkOVFZ7c+La7CBWtK8eBS5bKrI6NyxqAIxPxIG1PMcotcY1w==",
+    "bytes": 6560075,
+    "files": [
+      [
+        "package/LICENSE.txt",
+        5984,
+        "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+      ],
+      [
+        "package/dist/maplibre-gl-shared.mjs",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "package/dist/maplibre-gl-worker.mjs",
+        556631,
+        "03106a5a6e0cff7d459d36f6ca0c3fdea15cfcacec85b5ad19370a49512de598"
+      ],
+      [
+        "package/dist/maplibre-gl.css",
+        71596,
+        "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20"
+      ],
+      [
+        "package/dist/maplibre-gl.mjs",
+        1120720,
+        "3e7652abcc851c11130c2cf8420466a6406fa21005b7dead60c3cbd822daf5f9"
+      ]
+    ]
+  },
+  "sqlite_evidence": {
+    "acquisition_count": 13,
+    "locked_restore_complete": true,
+    "build_complete": true,
+    "raw_status": "REVIEW_REQUIRED"
+  },
+  "gaps": [
+    "Publisher and applicable licence/notice evidence requires B; metadata expressions are not legal conclusions.",
+    "MapLibre nested provenance and possible old embedded versions not a proven full executable closure; keep both identities in review.",
+    "Platform-specific frontend lock alternatives are not installed on the Windows proof; eventual release build selection unknown.",
+    "Native OR-Tools and comparator PostgreSQL excluded from current conditional primary; no silent adoption.",
+    "Final integration build and production lockfiles absent; regenerate release SBOM from actual release build after M1 authority.",
+    "Supporting tools, service/data/own-code and unselected libraries separately inventoried in P0.17-A report."
+  ]
+}
