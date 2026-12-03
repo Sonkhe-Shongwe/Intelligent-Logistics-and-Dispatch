@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision": "D-192",
+  "operation_id": "LAP-P019-COMPAT-01",
+  "state": "ISSUED",
+  "owner_approval": "I approve one read-only Windows PowerShell 5.1 compatibility check of the pinned guarded D-191 source, and the practical supervised verification method proposed in the execution boundary review. Keep 25 minutes and 512 MiB as maximum acceptable observed limits, with conservative stopping margins and fail-closed handling. Disclose that Windows system operations and tool-created writes are not hard-quota isolated. Preserve RemoteSigned, trust and revocation checks, all other D-191 caps, strict R0 and security holds. No further package acquisition, installation, restore, build, CI or host activation.",
+  "expected_parent_sha": "aa5e55006456764fb1e3a0f59dfb990fa852789d",
+  "target_source_commit": "aa5e55006456764fb1e3a0f59dfb990fa852789d",
+  "target_source_path": "proofs/m0/p019-verification/D191_VERIFY_INTERACTIVE_SOURCE_ONLY.txt",
+  "target_source_blob": "464f30fc01d7ca674c79962df8a813fcfc873372",
+  "target_source_bytes": 59063,
+  "command_path": "proofs/m0/p019-verification/D192_COMPAT_INTERACTIVE.txt",
+  "command_blob": "373a56e0b2c5ef48ea31ac8db8851063b24601bf",
+  "scope": "One owner-local x64 Administrator Windows PowerShell 5.1 read-only exact-source identity, AST parser and 12 selected framework API metadata checks; no source invocation, network by diagnostic, archive reads, certificate checks, dotnet CLI, installs, policy/trust change, restore/build or host activation. Manual pinned source text transfer through browser before command is not package acquisition. No diagnostic files written.",
+  "expected_evidence": "LAP_P019_COMPAT JSON with exact source blob/size, PS version, admin/x64, guard, parse error IDs and locations, 12 API presence flags, policy unchanged, source_invoked=false/network_requested=false; REVIEW_REQUIRED or HELD",
+  "recovery": "Return exact output or report nonstart/unknown. No repeat. D-191 main operation remains PREPARED unused; reconcile diagnostic before correcting supervisor and issuing later verification.",
+  "suspended_verification_id": "LAP-P019-VERIFY-01"
+}

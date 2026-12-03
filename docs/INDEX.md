@@ -292,3 +292,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-191 R02 source guard review](engineering/m0/P0_19_D191_SOURCE_GUARD_REVIEW_2026-12-03.md): strict JSON/PE/ACL/scratch guards, independent model evidence, hard cap and compatibility holds; no local activation.
 
 - [D-191 R03 execution boundary review](engineering/m0/P0_19_D191_EXECUTION_BOUNDARY_REVIEW_2026-12-03.md): concrete monitored-method and read-only compatibility decision; no activation.
+
+- [D-192 compatibility handoff](engineering/m0/P0_19_D192_COMPATIBILITY_HANDOFF_2026-12-03.md): approved monitored method, one read-only exact-source parser/API diagnostic, actual owner receipt pending.
