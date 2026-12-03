@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-PREFLIGHT-01",
+  "decision": "D-188",
+  "basis_commit": "0419faeb098e59dc3a3cd36e8585756388a7b976",
+  "source_baseline": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+  "date": "2026-12-03",
+  "evidence_origin": "OWNER_PROVIDED_SCREENSHOTS_REVIEWED",
+  "status": "HELD_POLICY_NONSTART",
+  "attempt_consumed": true,
+  "observed": {
+    "administrator_powershell_title": true,
+    "downloaded_script_visible": true,
+    "invocation_reached": true,
+    "error_message": "The file is not digitally signed. You cannot run this script on the current system.",
+    "category": "SecurityError",
+    "error_id": "UnauthorizedAccess",
+    "preflight_json_returned": false
+  },
+  "inferred": {
+    "preceding_path_and_hash_guards_did_not_stop_command": true,
+    "actual_hash_not_printed": true,
+    "script_body_not_started": true
+  },
+  "unknown": [
+    "effective execution policy and contributing scopes",
+    "actual package availability",
+    "SDK/runtime presence",
+    "disk threshold",
+    "localhost certificate candidates"
+  ],
+  "expected_script_sha256": "e5db0322935f103339d0a47b4759113b5504764b4b200cebdbb89f7406538442",
+  "expected_script_blob": "5244e484e1a92e2592ad3671a2c05618378114db",
+  "scope": "Owner screenshot shows rejection at invocation; no actual preflight receipt. Do not publish screenshot, user paths or unrelated directory contents. No additional execution or security change authorised.",
+  "recovery": "D-188 single attempt consumed, no rerun or bypass. Read-only Get-ExecutionPolicy -List output may clarify effective policy; do not change any scope, unblock, sign with an untrusted certificate, or execute downloaded source through another mechanism to circumvent policy. Consider existing policy-compliant manual metadata checks or separately approved trusted signing path after review. No build/acquisition/host activation. P0.19 NOT_RUN."
+}

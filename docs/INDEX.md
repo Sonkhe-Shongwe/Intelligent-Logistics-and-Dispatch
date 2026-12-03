@@ -270,3 +270,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [D-187 controller integration and preflight decision](engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md): 17-file isolated source candidate; six disabled guards, source inspection only, read-only preflight approval pending; no physical acceptance.
 
 - [D-188 one-use P0.19 preflight](engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md): read-only owner handoff, actual receipt pending; no P0 credit.
+
+- [D-188 actual owner non-start](engineering/m0/P0_19_D188_PREFLIGHT_NONSTART_2026-12-03.json): unsigned PowerShell file blocked; attempt consumed, policy diagnosis pending.
