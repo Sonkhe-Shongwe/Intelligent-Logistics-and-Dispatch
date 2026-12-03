@@ -1,5 +1,5 @@
 """D-187 source-only P0.19 controller. No live activation exists."""
-import datetime, getpass, hashlib, json, os, pathlib, queue, re, subprocess, threading, time, uuid
+import ctypes, datetime, getpass, hashlib, json, os, pathlib, queue, re, subprocess, threading, time, uuid
 SOURCE_ONLY=True
 HERE=pathlib.Path(__file__).resolve().parent
 class Hold(RuntimeError):pass
@@ -11,6 +11,7 @@ def sha(p):
 def local(p):
     p=pathlib.Path(os.path.abspath(p))
     need(p.drive and not str(p).startswith("\\\\"),"LOCAL_PATH")
+    need(ctypes.windll.kernel32.GetDriveTypeW(str(pathlib.Path(p.anchor)))==3,"FIXED_DRIVE")
     for q in (p,*p.parents):
         if q.exists():
             need(not getattr(q.stat(follow_symlinks=False),"st_file_attributes",0)&1024,"REPARSE")
@@ -18,7 +19,7 @@ def local(p):
 def observed_network():
     # Query local Windows configuration only. No address/name output or endpoint probe.
     ps=local(pathlib.Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe")
-    script="$ErrorActionPreference='Stop'; $p=@(Get-NetConnectionProfile); $r=@(Get-NetRoute -DestinationPrefix '0.0.0.0/0','::/0' -ErrorAction SilentlyContinue); [pscustomobject]@{internet=[bool](@($p|Where-Object {$_.IPv4Connectivity -eq 'Internet' -or $_.IPv6Connectivity -eq 'Internet'}).Count);default_route=[bool]$r.Count}|ConvertTo-Json -Compress"
+    script="$ErrorActionPreference='Stop'; $p=@(Get-NetConnectionProfile); $r=@(Get-NetRoute | Where-Object {$_.DestinationPrefix -eq '0.0.0.0/0' -or $_.DestinationPrefix -eq '::/0'}); [pscustomobject]@{internet=[bool](@($p|Where-Object {$_.IPv4Connectivity -eq 'Internet' -or $_.IPv6Connectivity -eq 'Internet'}).Count);default_route=[bool]$r.Count}|ConvertTo-Json -Compress"
     q=subprocess.run([str(ps),"-NoProfile","-NonInteractive","-Command",script],capture_output=True,text=True,timeout=10,check=False)
     need(q.returncode==0 and len(q.stdout)<2048,"NETWORK_QUERY")
     o=json.loads(q.stdout);need(set(o)=={"internet","default_route"} and all(type(v) is bool for v in o.values()),"NETWORK_SCHEMA")
@@ -26,7 +27,7 @@ def observed_network():
 def offline(o):return not o["internet"] and not o["default_route"]
 def connected(o):return o["internet"] and o["default_route"]
 def check_state(o,cursor,stock):
-    need(o["cursor"]==cursor and o["stock"]==stock and o["receipts"]==cursor and o["ledger"]==cursor and o["outbox"]==cursor and o["tick"]==cursor*10 and bool(re.fullmatch("[a-f0-9]{64}",o["digest"])),"STATE_ORACLE")
+    need(o["cursor"]==cursor and o["stock"]==stock and o["receipts"]==cursor and o["ledger"]==cursor and o["outbox"]==cursor and o["audit"]==cursor and o["tick"]==cursor*10 and bool(re.fullmatch("[a-f0-9]{64}",o["digest"])),"STATE_ORACLE")
 def check_delta(a,b,key,n=1):need(b.get(key,0)-a.get(key,0)==n,"BROWSER_EVIDENCE_"+key.upper())
 class Host:
     def __init__(self,exe,root,fixture,web,port,cert,password,deadline):
@@ -76,7 +77,7 @@ def run():
     # ACL review and same-user medium token are required before activation.
     need(spec["private_parent_acl_admitted"] is True,"PRIVATE_ACL")
     root.mkdir()
-    receipt={"operation_id":spec["operation_id"],"source_commit":spec["source_commit"],"source_tree":spec["source_tree"],"status":"IN_PROGRESS","started_utc":utc(),"cases":[],"processes":[],"network_observations":[],"state_digests":[],"provider_requests":0,"cleanup":None}
+    receipt={"schema_version":1,"operation_id":spec["operation_id"],"source_commit":spec["source_commit"],"source_tree":spec["source_tree"],"fixture_sha256":spec["source_hashes"]["fixture.json"],"status":"IN_PROGRESS","started_utc":utc(),"cases":[],"processes":[],"network_observations":[],"state_digests":[],"provider_requests":0,"cleanup":None,"limitations":["Owner observations and local OS state; no live provider probe","Cleanup pending independent receipt review","Not production or full release proof"]}
     journal=root/"receipt.json"
     def save():
         temp=root/"receipt.tmp"
@@ -95,11 +96,13 @@ def run():
         o=h.snap();check_state(o["state"],cursor,stock)
         receipt["state_digests"].append(o["state"]["digest"]);save();return o
     def start(password,expected_fresh):
+        nonlocal h
         t=time.monotonic()
         h=Host(exe,root,HERE/"fixture.json",HERE/"web",spec["port"],spec["certificate_sha256"],password,deadline)
+        receipt["processes"].append({"pid":h.p.pid,"startup_ms":None,"exit":None});save()
         o=h.receive("READY",30);ms=round((time.monotonic()-t)*1000)
         need(o["pid"]==h.p.pid and o["fresh"]==expected_fresh and o["fixture_hash"]==spec["source_hashes"]["fixture.json"],"HOST_IDENTITY")
-        receipt["processes"].append({"pid":h.p.pid,"startup_ms":ms,"exit":None});save()
+        receipt["processes"][-1]["startup_ms"]=ms;save()
         return h,o,ms
     def stop(h):
         o=h.stop();receipt["processes"][-1]["exit"]=0;save();return o
@@ -116,9 +119,11 @@ def run():
         prompt("Verify trusted HTTPS, sign in as fictional-writer, refresh local state")
         a=snapshot(h,0,10);need(a["counts"].get("login_ok",0)==1 and a["counts"].get("read_ok",0)>=1 and a["keys_protected"],"AUTH")
         case("R01",{"state":a["state"],"trusted_https_owner_attested":True,"ordinary_browser_attested":True,"keys_protected":True})
-        prompt("Check denied workspace and missing CSRF, then execute E01 and refresh")
-        b=snapshot(h,1,7)
-        for key in ("scope_denied","csrf_denied","committed"):check_delta(a["counts"],b["counts"],key)
+        prompt("Check denied workspace and missing CSRF; do not execute E01 yet")
+        neg=snapshot(h,0,10);need(neg["state"]==a["state"],"NEGATIVE_MUTATION")
+        for key in ("scope_denied","csrf_denied"):check_delta(a["counts"],neg["counts"],key)
+        prompt("Execute E01 and refresh")
+        b=snapshot(h,1,7);check_delta(neg["counts"],b["counts"],"committed")
         case("R02",{"state":b["state"],"scope_denied":True,"csrf_denied":True})
         prompt("Manually disconnect internet while keeping loopback, then record browser connectivity")
         n=net(offline);c=snapshot(h,1,7);check_delta(b["counts"],c["counts"],"browser_offline")
@@ -131,9 +136,11 @@ def run():
         before=stop(h);need(before["state"]==d["state"],"STOP_STATE")
         pid=h.p.pid;h,ready,ms=start(None,False);net(offline)
         need(h.p.pid!=pid and ms<=30000 and ready["state"]==d["state"] and ready["keys_protected"],"RESTART")
-        prompt("Reload page without signing in first, refresh local state, then sign out and sign in again")
-        e=snapshot(h,2,5);need(e["counts"].get("read_ok",0)>=1 and e["counts"].get("login_ok",0)==1 and e["counts"].get("logout",0)==1,"RESTART_AUTH")
-        case("R05",{"state":e["state"],"new_pid":True,"warm_ms":ms,"graceful_exit":True,"session_and_login_review_required":True})
+        prompt("Reload page without signing in first; refresh local state")
+        persisted=snapshot(h,2,5);need(persisted["counts"].get("read_ok",0)>=1 and persisted["counts"].get("login_ok",0)==0,"PERSISTED_SESSION")
+        prompt("Sign out and sign in again offline, then refresh local state")
+        e=snapshot(h,2,5);need(e["state"]==persisted["state"] and e["counts"].get("login_ok",0)==1 and e["counts"].get("logout",0)==1,"RESTART_AUTH")
+        case("R05",{"state":e["state"],"new_pid":True,"warm_ms":ms,"graceful_exit":True,"persisted_session_read":True,"fresh_offline_login":True})
         prompt("Replay E02 once and run conflict probe without E03")
         f=snapshot(h,2,5);need(f["state"]==e["state"],"DUPLICATE_MUTATION")
         for key in ("duplicate","conflict"):check_delta(e["counts"],f["counts"],key)

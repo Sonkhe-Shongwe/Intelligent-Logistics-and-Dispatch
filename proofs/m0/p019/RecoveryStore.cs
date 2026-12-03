@@ -6,7 +6,7 @@ using System.Text.Json;
 
 internal sealed record EventSpec(string id, int tick, int quantity, int stock_after);
 internal sealed record Scenario(string fixture_id, bool fictional, string workspace, string denied_workspace, int initial_stock, int initial_cursor, EventSpec[] events);
-internal sealed record State(int cursor,int stock,int receipts,int ledger,int outbox,int tick,string digest);
+internal sealed record State(int cursor,int stock,int receipts,int ledger,int outbox,int audit,int tick,string digest);
 internal sealed class RecoveryStore(string connection, Scenario fixture, string fixtureHash)
 {
     SqliteConnection Open()
@@ -70,7 +70,9 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
         Need(Scalar(c,t,"SELECT workspace FROM p_meta WHERE id=1")==fixture.workspace,"WORKSPACE");
         var st=Read(c,t);
         Need(st.cursor>=0&&st.cursor<=fixture.events.Length&&st.receipts==st.cursor&&st.ledger==st.cursor&&st.outbox==st.cursor,"COUNTS");
-        Need(Num(c,t,"SELECT count(*) FROM p_audit")==st.cursor,"AUDIT_COUNT");
+        Need(st.audit==st.cursor,"AUDIT_COUNT");
+        Need(Num(c,t,"SELECT count(*) FROM AspNetUsers WHERE UserName='fictional-writer' AND PasswordHash IS NOT NULL")==1,"IDENTITY_USER");
+        Need(Num(c,t,"SELECT count(*) FROM AspNetUserRoles ur JOIN AspNetUsers u ON ur.UserId=u.Id JOIN AspNetRoles r ON ur.RoleId=r.Id WHERE u.UserName='fictional-writer' AND r.Name='writer'")==1,"IDENTITY_ROLE");
         Need(Num(c,t,"SELECT count(*) FROM p_pending")==fixture.events.Length-st.cursor,"PENDING");
         Need(st.stock==(st.cursor==0?fixture.initial_stock:fixture.events[st.cursor-1].stock_after),"STOCK");
         Need(st.tick==(st.cursor==0?0:fixture.events[st.cursor-1].tick),"TICK");
@@ -98,6 +100,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
         var receipts=Num(c,t,"SELECT count(*) FROM p_receipt");
         var ledger=Num(c,t,"SELECT count(*) FROM p_ledger");
         var outbox=Num(c,t,"SELECT count(*) FROM p_outbox");
+        var audit=Num(c,t,"SELECT count(*) FROM p_audit");
         var ordered=new List<string>();
         foreach(var sql in new[]{
             "SELECT seq||'|'||event_id||'|'||payload_hash FROM p_receipt ORDER BY seq",
@@ -109,8 +112,8 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
             using var cmd=Command(c,t,sql);using var r=cmd.ExecuteReader();while(r.Read())ordered.Add(r.GetString(0));
             ordered.Add("#");
         }
-        var digest=Hash(JsonSerializer.Serialize(new {fixtureHash,cursor,stock,tick,receipts,ledger,outbox,ordered}));
-        return new State(cursor,stock,receipts,ledger,outbox,tick,digest);
+        var digest=Hash(JsonSerializer.Serialize(new {fixtureHash,cursor,stock,tick,receipts,ledger,outbox,audit,ordered}));
+        return new State(cursor,stock,receipts,ledger,outbox,audit,tick,digest);
     }
     public State Snapshot(){using var c=Open();Verify(c);using var t=c.BeginTransaction(deferred:true);var st=Read(c,t);t.Commit();return st;}
     public (string outcome,State state) Step(string eventId,int quantity,string actor)

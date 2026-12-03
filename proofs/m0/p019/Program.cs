@@ -174,7 +174,7 @@ static class Program
             if(!ctx.User.IsInRole("writer")||!await Csrf(ctx,anti))return Results.StatusCode(403);
             Count(body.online?"browser_online":"browser_offline");return Results.NoContent();
         }).RequireAuthorization();
-        void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value));
+        void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
         bool KeysProtected()=>Directory.EnumerateFiles(keys,"*.xml").Any()&&Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret"));
         await app.StartAsync();
         Emit(new{stage="READY",pid=Environment.ProcessId,fixture_hash=hash,state=store.Snapshot(),keys_protected=KeysProtected(),fresh});
