@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P017-G-BOUNDED-ACCEPTANCE",
-    "parent_sha": "57a6988cd3311aa066952e0593dcf058a5a2f8e0",
+    "id": "LAP-P018-DELIVERY-OWNER-DECISION",
+    "parent_sha": "42a010c0c2167be36add8798d008c2ea3b467347",
     "date": "2026-12-03",
-    "scope": "D-185 reserved rights approved; P0.17-F/G reviewed and original bounded inventory gate PASS; P0.18 next",
+    "scope": "P0.18 no-billing hosting comparative review ready, owner explicit local-only defer or further clarification decision pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-08-P018-DELIVERY-FEASIBILITY",
-    "status": "READY",
-    "scope": "P0.17 original bounded inventory criterion PASS (A–G complete); P0.18 read-only no-billing delivery feasibility next. All B–F rights/security/privacy holds retained; Node 24.22.0/Pillow 12.3.0 held for new applicable use, OR-Tools excluded. P0.16 reviewed binary transfer separate. No production selection, deployment or M1.",
-    "next_action": "Review P0.18 strict R0/no-billing delivery feasibility: current public no-payment terms/quotas and durable single-instance SQLite storage/key persistence/resource constraints; compare historical hosting alternatives without dual-engine adoption. Present exact bounded proof or explicit local-only defer decision for owner approval. No signup, provisioning, deployment, acquisition, execution or billing path; preserve P0.17 holds.",
+    "status": "REVIEW",
+    "scope": "P0.18 documentary review complete; MonsterASP.NET conditional reserve (fair-use fee and intended-use hold), Railway conditional reserve (credit/persistence/entry hold), no admitted hosted profile. Explicit owner local-only delivery deferral recommended. P0.18 OPEN zero points; P0 85%, P0.17 holds and P0.16 binary transfer preserved.",
+    "next_action": "Owner explicitly choose A defer optional public hosting for P0/M0 and first local demonstrable delivery under original P0.18 alternate criterion (recommended), retain connected online map/routing and mandatory P0.19 offline core; or B retain P0.18 OPEN for further documentary clarification only. No generic next grants deferral, signup, provider contact, provisioning, deployment or M1. After A review exact evidence and record disposition before P0.19.",
     "read": [
+      "docs/engineering/m0/P0_18_NO_BILLING_DELIVERY_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md",
       "docs/engineering/m0/P0_17_F_OWN_CODE_ASSET_RIGHTS_2026-12-03.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -196,7 +197,8 @@
       "P0.17-D targeted documentary review complete with gaps: Node 24.22.0 and Pillow 12.3.0 held for new applicable use pending reviewed patched toolchain; native OR-Tools hold retained. Historical proof receipts unchanged, no fresh exhaustive audit or execution. E next, no credit.",
       "P0.17-E bounded privacy documentary review complete: POPIA provisions/regulator guidance, actual D-118 9/9 scope, synthetic data and provider metadata/egress, retention, backup and incident mapping; real-data and integrated proof held. F next, no tests or points.",
       "P0.17-F documentary review ready: main recursive tree no root licence or WebP/font binary; P0.16 historical sample rights/transfer reconciled; Inter OFL, Lucide ISC/Feather MIT, branding held; options A reserved rights (recommended), B MIT, C Apache-2.0. Owner explicit choice pending; F not closed, G open, no credit.",
-      "D-185 explicit owner reserved rights approved; F complete without licence grant. G independent 10/10 source pins and original gate review qualifies P0.17 PASS +5; P0 17/20=85%, P0-E 1/4, A–G 7/7 bounded, no release clearance or source progress; P0.18 read-only next. All prior holds retained."
+      "D-185 explicit owner reserved rights approved; F complete without licence grant. G independent 10/10 source pins and original gate review qualifies P0.17 PASS +5; P0 17/20=85%, P0-E 1/4, A–G 7/7 bounded, no release clearance or source progress; P0.18 read-only next. All prior holds retained.",
+      "P0.18 documentary comparison complete: Render/Koyeb no free persistent volume; Northflank/Oracle/Google billing/payment exclusion; MonsterASP.NET 5GB/256MB/.NET10 promising but fair-use additional fees and portfolio-use ambiguity hold; Railway $1 recurring credit/0.5GB volume and retention/entry unresolved. No admitted host, recommend explicit local-only defer; owner choice pending, 0 points."
     ],
     "owner_local": {
       "id": "D177-P014-JOINT-06",
