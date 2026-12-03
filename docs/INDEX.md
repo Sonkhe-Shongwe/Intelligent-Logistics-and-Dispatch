@@ -254,3 +254,5 @@ Latest D-179 [isolated04 actual receipt](engineering/m0/P0_16_D179_ISOLATED04_RE
 - [Asset Studio production proposal](specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md): ChatGPT-only workflow, original targets, proposed B01 batch and governance amendment, approval pending.
 
 - [D-180 verified Asset Studio processor](engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json): 18/18 corrected fixture checks, two originals and sixteen private derivatives reproduced; B01 unactivated. [Instructions](../proofs/m0/synthetic-assets/ASSET_STUDIO_README.md).
+
+- [D-181 reduced visual population](DECISIONS.md#d-181--reduced-visual-population-and-reusable-fleet-model-imagery-approved): 143 planned assets, reusable vehicle model imagery, unchanged operational scale and P0.16 sample. [Visual specification](specification/VISUAL_AND_SYNTHETIC_ASSETS.md).

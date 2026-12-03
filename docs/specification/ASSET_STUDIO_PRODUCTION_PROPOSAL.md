@@ -4,7 +4,7 @@
 
 ## 1. Problem and evidence
 
-The goal is realistic distinct fictional employees and fleet imagery, with local prebuilt assets, not a runtime generation service. The 667-asset population (450 portraits, 150 vehicles, 12 facilities, 40 products, 15 brand assets) is illustrative, not approved production scope. The present sample remains exactly 12 portraits and four fleet classes. The previous workflow conflated visual generation, technical processing and Git operations.
+The goal is realistic distinct fictional employees and fleet imagery, with local prebuilt assets, not a runtime generation service. The historical illustrative 667-asset population was superseded by D-181's 143-asset planning target (80 portraits, 16 reusable vehicle-model images, 12 facilities, 20 products, 15 brand assets). Neither full-scale generation nor production implementation is authorised. The present sample remains exactly 12 portraits and four fleet classes. The previous workflow conflated visual generation, technical processing and Git operations.
 
 | Evidence at parent | Implication |
 | --- | --- |
@@ -102,3 +102,8 @@ Approve or amend the narrow Asset Studio workflow and B01 batch authority. Propo
 ## 10. D-180 approval and verified offline processing
 
 Owner explicitly approved v0.1, bounded offline processor preparation and testing and B01 batch-level governance with durable per-slot journaling. Generation held until utility verified. [Decision](../DECISIONS.md#d-180--asset-studio-workflow-and-bounded-offline-processor-approved). [Actual processor receipt](../engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json): initial 9/18 pass and 9 errors, corrected 18/18, two recovered original hashes match, sixteen private derivative hashes and byte counts match historical receipts (263026 bytes). Source and test Git blobs pinned. No new image or publication. No change to P0.16 original acceptance. Previous provisional statements above are historical where superseded by D-180. B01 remains unactivated: private owner-held workspace/journal, included allowance confirmation and verified batch write-ahead still required. No automatic retry or further authorisation per successful slot within exact approved batch. [Processor instructions](../../proofs/m0/synthetic-assets/ASSET_STUDIO_README.md).
+
+
+## 11. D-181 reduced visual population
+
+The [approved visual direction](VISUAL_AND_SYNTHETIC_ASSETS.md) reduces the future image workload without reducing the 450-employee/150-powered-asset operational scenario candidate. Minimum successful request arithmetic is now 83 (20 portrait sheets, 16 model images, 12 facilities, 20 products, 15 branding), not a quota or throughput guarantee. Preserve the existing processor, exact P0.16 sample, B01 journal, all source/rights/loading gates and original excluded output. One approved vehicle model image can serve multiple compatible fleet records; employee faces remain individual. No full population generation, new account, paid service or M1 authority. O01 provenance/count/allowance remains pending and O02 not issued. Historical estimates above remain historical.
