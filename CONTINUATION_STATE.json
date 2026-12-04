@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D195-AUDIT-INTEGRATION",
-    "parent_sha": "6d13b1fa04a624b408f1f44c7a9b43744eb28c6b",
+    "id": "LAP-P019-D194-FEED-STAGING",
+    "parent_sha": "709fda86454903e96c6abdd030a5f785fc4ab1e7",
     "date": "2026-12-04",
-    "scope": "Record narrow audit approval and prepare mandatory audit source component, no activation",
+    "scope": "Source-only archive lease and isolated feed staging integration; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D-194/D-195 approved; bounded audit source and frozen input manifest prepared; integrate remaining platform/privilege/staging/restore/build guards before issuance.",
-    "next_action": "Integrate exact bounded audit and archive guards with platform/TLS/Python admission, medium-integrity fixed child and isolated locked restore/build, source binding and terminal evidence. Verify complete source and publish one-use write-ahead only when ready; no independent component execution or repeat approval.",
+    "scope": "D-194/D-195 approved; bounded audit and archive-to-private-feed source prepared; integrate remaining source/platform/privilege/restore/build guards before issuance.",
+    "next_action": "Integrate exact source transfer and platform/TLS/Python admission, semantic XML and staged-input revalidation, medium-integrity fixed child and isolated locked restore/build, terminal evidence. Reuse the guarded archive lease and D195 audit; ensure caller finally closes leases. Verify complete source and publish one-use write-ahead only when ready; no independent component execution or repeat approval.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -183,7 +183,8 @@
       "Consolidated admission review: 13/13 historical exact D118 identity pins, nine document pins, two historical selected import paths and native hash reconciled; remaining retained public metadata/text review. Read-only export source pinned, no new verification or acceptance; actual runtime NOT_RUN.",
       "4 December: retained evidence export reconciled (13/13 matching log and inventory digest labels, all signature success, Microsoft and NuGet published fingerprints corroborated, SQLite licence text hash independently matched). Nine build labels match, seven reconstructed text hashes match, two WASM text reconstruction differences retained as pre-evaluation hold. Next bounded preflight/locked restore/compile proposal awaits explicit authority; no execution or new points.",
       "D-194 explicit approval recorded. Frozen QA 17-file source manifest, 6 direct and 13 exact lock identities verified; inert D194 direct archive-entry guard prepared. Built-in NuGet audit request/decoded-body cap method unverified, pre-issue hold; no new execution or acceptance.",
-      "D-195 approved narrow mandatory bounded audit method; exact VERIFY-04 audit routines reused in inert component, frozen manifest amended; no execution or acceptance."
+      "D-195 approved narrow mandatory bounded audit method; exact VERIFY-04 audit routines reused in inert component, frozen manifest amended; no execution or acceptance.",
+      "4 December: source-only archive property count corrected, held archive lease and audit-gated isolated feed staging prepared; no execution or new acceptance. See D194 build boundary review."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -523,13 +524,14 @@
       "manifest_path": "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
       "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
       "guard_path": "proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1",
-      "guard_blob": "3bbcb627820f154717a2c750b3767a779b4b4e1b",
+      "guard_blob": "c10140b3a35420dffabce2d52c1d1e35deb3d2d7",
       "review_path": "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "source_commit": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
       "transport_blocker": null,
       "audit_decision": "D-195",
       "audit_path": "proofs/m0/p019-build/D195_BOUNDED_AUDIT_SOURCE_ONLY.ps1",
-      "audit_blob": "986f8eb2e15208baa82576d5c402c8311b40e693"
+      "audit_blob": "986f8eb2e15208baa82576d5c402c8311b40e693",
+      "archive_staging": "SOURCE_ONLY_HELD_READ_LEASE_AND_AUDIT_GATED_CREATE_NEW_FEED"
     }
   },
   "operation": {

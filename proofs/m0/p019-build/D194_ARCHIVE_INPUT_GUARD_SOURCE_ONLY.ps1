@@ -1,5 +1,5 @@
 # D-194 source-only component; not a runnable owner handoff.
-# Reuses reviewed D-191 helpers and exact D-194 manifest; no writes or execution.
+# Reuses reviewed D-191 helpers and exact D-194 manifest; standalone entry remains inert.
 throw 'SOURCE_ONLY: D194 archive input guard not activated'
     function FixedLocal([string]$p) {
         if ($p -notmatch '^[A-Za-z]:\\') { throw 'PATH' }
@@ -59,7 +59,7 @@ throw 'SOURCE_ONLY: D194 archive input guard not activated'
 
 function Test-D194ArchiveInputs($pins) {
     # Integrator must bind exact manifest bytes and initialise $sw before invocation.
-    if ($pins.decision -cne 'D-194' -or $pins.packages.Count -ne 13 -or $pins.reviewed_build_documents.PSObject.Properties.Count -ne 9) { throw 'MANIFEST_SCOPE' }
+    if ($pins.decision -cne 'D-194' -or $pins.packages.Count -ne 13 -or @($pins.reviewed_build_documents.PSObject.Properties).Count -ne 9) { throw 'MANIFEST_SCOPE' }
     $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
     $sid=$identity.User.Value
     $system='S-1-5-18';$admins='S-1-5-32-544'
@@ -71,7 +71,8 @@ function Test-D194ArchiveInputs($pins) {
     $expected=@('operation.json','receipt.json')+@($pins.packages | ForEach-Object { $_.id+'.'+$_.version+'.nupkg' })
     $files=@(Get-ChildItem -LiteralPath $q -Force)
     if ($files.Count -ne 15 -or @($files | Where-Object { $_.PSIsContainer -or $_.Name -cnotin $expected -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count) { throw 'QUARANTINE_SET' }
-    $held=[Collections.Generic.List[IO.FileStream]]::new()
+    $held=[Collections.Generic.Dictionary[string,IO.FileStream]]::new([StringComparer]::Ordinal)
+    $transferred=$false
     $output=[ordered]@{raw_hashes=@();build_document_hashes=@();quarantine_receipt_match=$false;native_hash_match=$false}
     try {
         foreach($it in $files) {
@@ -79,7 +80,7 @@ function Test-D194ArchiveInputs($pins) {
             foreach($ace in (Get-Acl -LiteralPath $it.FullName).GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
                 if ($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -notin $private) { throw 'PRIVATE_FILE_ACL' }
             }
-            [void]$held.Add([IO.File]::Open($it.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read))
+            $held.Add($it.Name,[IO.File]::Open($it.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read))
         }
         if ((Hash-File (Join-Path $q 'receipt.json') 'SHA256') -cne $pins.quarantine_receipt_sha256) { throw 'D190_RECEIPT_CHANGED' }
         $output.quarantine_receipt_match=$true
@@ -139,6 +140,79 @@ function Test-D194ArchiveInputs($pins) {
             } finally { $stream.Dispose() }
         }
         if ($output.raw_hashes.Count -ne 13 -or $output.build_document_hashes.Count -ne 9 -or -not $output.native_hash_match) { throw 'INPUT_COVERAGE' }
-        return $output
-    } finally { foreach($stream in $held) { $stream.Dispose() } }
+        # Transfer the read leases only on complete preflight; the caller must close in finally.
+        $lease=[ordered]@{handles=$held;evidence=$output;sid=$sid;staged=$false;closed=$false}
+        $transferred=$true
+        return $lease
+    } finally { if (-not $transferred) { foreach($stream in $held.Values) { $stream.Dispose() } } }
+}
+
+# The integrator must keep the returned lease through mandatory audit and staging.
+# Do not serialise the lease; only its evidence is suitable for a sanitised receipt.
+function Close-D194ArchiveLease($lease) {
+    if ($null -ne $lease -and -not $lease.closed) {
+        foreach($stream in $lease.handles.Values) { $stream.Dispose() }
+        $lease.closed=$true
+    }
+}
+function Copy-D194ArchiveFeed($pins,$lease,[System.Collections.IDictionary]$auditResult,[System.Collections.IDictionary]$stageResult) {
+    # Caller owns fixed private scratch, stopwatch, Scratch-Check and partial receipt.
+    # No alternate source, overwrite, extraction, restore, network or cleanup.
+    if ($null -eq $lease -or $lease.closed -or $lease.staged -or $lease.handles.Count -ne 15 -or
+        $lease.evidence.raw_hashes.Count -ne 13 -or $lease.evidence.build_document_hashes.Count -ne 9 -or
+        -not $lease.evidence.quarantine_receipt_match -or -not $lease.evidence.native_hash_match) { throw 'ARCHIVE_LEASE' }
+    if ($auditResult.gate -isnot [bool] -or -not $auditResult.gate -or $auditResult.advisories.Count -ne 0 -or
+        $auditResult.packages.Count -ne 13 -or $auditResult.pages.Count -lt 3 -or
+        $auditResult.pages.Count -gt 18 -or $auditResult.requests -ne $auditResult.pages.Count) { throw 'AUDIT_GATE' }
+    if ($stageResult.gate -ne $false -or $stageResult.packages.Count -ne 0) { throw 'STAGE_INITIAL_STATE' }
+    $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    if ($sid -cne $lease.sid) { throw 'LEASE_OWNER' }
+    $private=@($sid,'S-1-5-18')
+    $root=FixedLocal $scratch
+    $local=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData))
+    if (-not [string]::Equals([IO.Path]::GetDirectoryName($root),$local,[StringComparison]::OrdinalIgnoreCase)) { throw 'STAGE_ROOT' }
+    Check-Acl $root @($sid) $private $true
+    $feed=FixedLocal (Join-Path $root 'feed')
+    Check-Acl $feed @($sid) $private $true
+    if (-not (Get-Item -LiteralPath $feed -Force).PSIsContainer -or @(Get-ChildItem -LiteralPath $feed -Force).Count -ne 0) { throw 'FEED_NOT_EMPTY' }
+    foreach($p in $pins.packages) {
+        $a=@($auditResult.packages | Where-Object { $_.id -ceq $p.id -and $_.version -ceq $p.version -and $_.advisory -ceq 'NO_MATCH_IN_RETRIEVED_FEED' })
+        if ($a.Count -ne 1) { throw 'AUDIT_PIN' }
+    }
+    # Consume this in-memory staging lease before the first write; never retry partial work.
+    $lease.staged=$true
+    foreach($p in $pins.packages) {
+        Need-Time
+        $used=[long](Scratch-Check)
+        if ($used + [long]$p.bytes -gt 480MB) { throw 'STAGE_SCRATCH_CAP' }
+        $name=$p.id+'.'+$p.version+'.nupkg'
+        if (-not $lease.handles.ContainsKey($name)) { throw 'STAGE_SOURCE_PIN' }
+        $archiveStream=$lease.handles[$name]
+        if ($archiveStream.Length -ne $p.bytes) { throw 'STAGE_SOURCE_SIZE' }
+        $archiveStream.Position=0
+        $target=FixedLocal (Join-Path $feed $name)
+        $row=[ordered]@{id=$p.id;version=$p.version;bytes=0;matched=$false}
+        $stageResult.packages+= $row
+        $out=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        try {
+            $buf=[byte[]]::new(65536)
+            while (($n=$archiveStream.Read($buf,0,$buf.Length)) -gt 0) {
+                Need-Time
+                if ($row.bytes+$n -gt $p.bytes) { throw 'STAGE_SOURCE_EXTRA' }
+                $out.Write($buf,0,$n);$row.bytes+=$n
+            }
+            $out.Flush($true)
+        } finally { $out.Dispose() }
+        Check-Acl $target @($sid) $private $false
+        foreach($ace in (Get-Acl -LiteralPath $target).GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+            if ($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -notin $private) { throw 'STAGE_FILE_ACL' }
+        }
+        if ($row.bytes -ne $p.bytes -or (Get-Item -LiteralPath $target).Length -ne $p.bytes -or
+            (Hash-File $target 'SHA512') -cne $p.raw_sha512) { throw 'STAGE_RAW_IDENTITY' }
+        $row.matched=$true
+        [void](Scratch-Check)
+    }
+    if ($stageResult.packages.Count -ne 13 -or @($stageResult.packages | Where-Object { -not $_.matched }).Count -ne 0 -or
+        @(Get-ChildItem -LiteralPath $feed -Force).Count -ne 13) { throw 'STAGE_COVERAGE' }
+    $stageResult.gate=$true
 }
