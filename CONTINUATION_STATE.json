@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-EXTRACTED-ASSETS",
-    "parent_sha": "496e787020d847b25358872d5fd30eac5b2bbc78",
+    "id": "LAP-P019-D194-PARENT-PREPARATION",
+    "parent_sha": "54ac8be055008a96891658189f487f3282051470",
     "date": "2026-12-04",
-    "scope": "Precompile extracted package byte-integrity guard, 21 synthetic fixture checks and updated worker identity pins; no activation",
+    "scope": "Inert parent reservation, staged read-lease and audit evidence binding preparation; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D-194/D-195 approved; inert archive/audit, source/platform, build worker, medium supervisor and extracted-byte comparison prepared; actual admission and parent-child binding pending.",
-    "next_action": "Consolidate exact parent/child binding and one-use reservation, ACL/read leases and shared deadline, actual compiler/framework/Python provenance, non-exporting medium TLS key access and nine XML semantic review. Enforce per-command job quiescence and final receipt sanitisation; verify actual SDK asset/cache schema assumptions and integrated source before one-use write-ahead. No independent component execution or host activation.",
+    "scope": "D-194/D-195 approved; parent preparation coordinator, archive/audit, source/platform, build worker and supervisor prepared; actual admission and end-to-end child binding pending.",
+    "next_action": "Resolve actual platform/Python provenance/security and nine XML semantic review, implement non-exporting medium TLS key-access check and per-command descendant quiescence. Bind parent coordinator's exact issued marker/components, audit freshness, staged leases/shared QPC deadline to child admission and terminal reconciliation; review integrated source before one-use write-ahead. Do not invoke inert components or consume fresh audit before admission.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -161,6 +161,7 @@
       "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
       "proofs/m0/p019-build/D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py",
       "proofs/m0/p019-build/D194_BUILD_CHILD_SOURCE_ONLY.py",
+      "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
       "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
@@ -193,7 +194,8 @@
       "4 December: exact 17/17 QA source blobs independently recomputed and frozen in portable payload; inert source transfer and .NET/TLS metadata component prepared, no platform admission or execution.",
       "4 December: inert fixed build worker prepared with exact D118-derived graph/import/native checks, source/feed revalidation, isolated restore-only audit override and compile output manifest. No execution, admission or acceptance.",
       "4 December: inert fixed medium launcher and command/receipt supervisor prepared. Exact final child blob parsed and 17/17 portable fixture checks passed; no Windows child or .NET execution, no acceptance.",
-      "4 December: extracted cache comparison guard integrated into inert build worker; exact helper fragment passed 21/21 synthetic fixture cases. Launcher/child pins updated only. No actual Windows extraction, execution or acceptance."
+      "4 December: extracted cache comparison guard integrated into inert build worker; exact helper fragment passed 21/21 synthetic fixture cases. Launcher/child pins updated only. No actual Windows extraction, execution or acceptance.",
+      "4 December: inert parent preparation coordinator binds eight component/input identities and prepares fixed reservation, read leases and audit body binding; explicit hold before audit/child, no local operation or acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -555,7 +557,10 @@
       "build_child_blob": "90eacc523317d3ef1a8f0512652c91065fc3e2d9",
       "supervisor_state": "SOURCE_ONLY_PREVIOUS_CHILD_FIXTURES_17_OF_17_PIN_ONLY_UPDATE_WINDOWS_NOT_RUN",
       "asset_comparison_fragment_blob": "efff9318db8e08b166bb2be434fb26fb2bd22755",
-      "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS"
+      "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS",
+      "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
+      "parent_preparation_blob": "6c30a3789ba43d311d0c7a71703d373a8c93c84a",
+      "parent_preparation_state": "SOURCE_ONLY_RESERVATION_LEASE_AUDIT_BINDING_PREPARED_CHILD_NOT_WIRED"
     }
   },
   "operation": {
