@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-BUILD-WORKER",
-    "parent_sha": "fea8f60271a0b66b63bae931af870672df18fa12",
+    "id": "LAP-P019-D194-MEDIUM-SUPERVISOR",
+    "parent_sha": "9a8b2625638db1a5310872e30804e0fab5b8ab08",
     "date": "2026-12-04",
-    "scope": "Inert fixed locked restore, import and compile/output worker candidate; no activation",
+    "scope": "Inert fixed medium launcher, command/receipt supervision and 17 offline fixture checks; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D-194/D-195 approved; archive/audit, exact source transfer/platform metadata and fixed restore/build worker components prepared; complete admission and supervisor integration before issuance.",
-    "next_action": "Complete compiler/framework and existing Python provenance/security admission, non-exporting medium TLS key check and original build XML semantic review. Integrate the existing reviewed medium-token launcher with the fixed D194 build worker and actual one-use reservation, ACL/leases, audit freshness, bounded job/command monitoring and terminal receipt. Review complete integrated source and exact SDK assumptions before issuing one-use write-ahead. No independent component run or host activation.",
+    "scope": "D-194/D-195 approved; inert archive/audit, source/platform, build worker and medium supervisor prepared; complete actual admission and parent-child binding before issuance.",
+    "next_action": "Complete platform/Python security provenance, actual non-exporting medium TLS key access and original nine XML semantic review; bind exact parent-derived reservation, ACL/source/feed leases, fresh audit, shared deadline and child admission with fixed environment, per-command job quiescence, extracted selected asset integrity and terminal sanitisation. Review and test integrated source before one-use write-ahead; no independent component run or host activation.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -159,6 +159,8 @@
       "proofs/m0/p019-build/D194_FROZEN_SOURCE_PAYLOAD.json",
       "proofs/m0/p019-build/D194_PLATFORM_AND_SOURCE_SOURCE_ONLY.ps1",
       "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
+      "proofs/m0/p019-build/D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py",
+      "proofs/m0/p019-build/D194_BUILD_CHILD_SOURCE_ONLY.py",
       "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
       "docs/engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
@@ -189,7 +191,8 @@
       "D-195 approved narrow mandatory bounded audit method; exact VERIFY-04 audit routines reused in inert component, frozen manifest amended; no execution or acceptance.",
       "4 December: source-only archive property count corrected, held archive lease and audit-gated isolated feed staging prepared; no execution or new acceptance. See D194 build boundary review.",
       "4 December: exact 17/17 QA source blobs independently recomputed and frozen in portable payload; inert source transfer and .NET/TLS metadata component prepared, no platform admission or execution.",
-      "4 December: inert fixed build worker prepared with exact D118-derived graph/import/native checks, source/feed revalidation, isolated restore-only audit override and compile output manifest. No execution, admission or acceptance."
+      "4 December: inert fixed build worker prepared with exact D118-derived graph/import/native checks, source/feed revalidation, isolated restore-only audit override and compile output manifest. No execution, admission or acceptance.",
+      "4 December: inert fixed medium launcher and command/receipt supervisor prepared. Exact final child blob parsed and 17/17 portable fixture checks passed; no Windows child or .NET execution, no acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -544,7 +547,12 @@
       "platform_state": "SOURCE_ONLY_METADATA_NOT_ADMITTED",
       "build_worker_path": "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
       "build_worker_blob": "6212da2f04abd4f7c79ffa0c392d87108797a2a3",
-      "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_GRAPH_OUTPUT_GUARDS"
+      "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_GRAPH_OUTPUT_GUARDS",
+      "medium_launcher_path": "proofs/m0/p019-build/D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py",
+      "medium_launcher_blob": "13659f2644159b2159701d88c68b185bf2ee44fe",
+      "build_child_path": "proofs/m0/p019-build/D194_BUILD_CHILD_SOURCE_ONLY.py",
+      "build_child_blob": "f7271a41b70ab509c05ab98e7bad5313724d476c",
+      "supervisor_state": "SOURCE_ONLY_CHILD_FIXTURES_17_OF_17_WINDOWS_NOT_RUN"
     }
   },
   "operation": {
