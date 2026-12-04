@@ -239,12 +239,20 @@
   "work_margin_bytes": 503316480,
   "network": {
     "approved_source": "https://data.nuget.org/v3/index.json",
-    "native_audit_enabled": true,
-    "transport_status": "HELD_CLIENT_REQUEST_DECODED_BODY_CAP_NOT_ESTABLISHED"
+    "native_audit_enabled": false,
+    "transport_status": "APPROVED_BOUNDED_DIRECT_AUDIT_REQUIRED",
+    "native_audit_override_scope": "isolated locked restore only after fresh mandatory audit, no source/global setting change",
+    "audit_component": {
+      "path": "proofs/m0/p019-build/D195_BOUNDED_AUDIT_SOURCE_ONLY.ps1",
+      "blob": "986f8eb2e15208baa82576d5c402c8311b40e693",
+      "source_blob": "cacccbaf1935f428b14c4899f11cc6711718ecb7"
+    },
+    "audit_gate": "fresh full coverage, zero matches, exact 13 pins, fail closed"
   },
   "execution_enabled": false,
   "restore_enabled": false,
   "build_enabled": false,
   "host_enabled": false,
-  "additional_expenditure_zar": 0
+  "additional_expenditure_zar": 0,
+  "audit_decision": "D-195"
 }
