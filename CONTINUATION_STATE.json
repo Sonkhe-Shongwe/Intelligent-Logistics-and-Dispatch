@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-PARENT-DEFECT-REPAIR",
-    "parent_sha": "9894e2ea957f09cf77e92ba0833452b1e5df275a",
+    "id": "LAP-P019-D194-PYTHON-METADATA",
+    "parent_sha": "e5a86978dcbecfa849f343f1759de25d00610d2b",
     "date": "2026-12-04",
-    "scope": "Repair reproduced TLS source corruption and exact manifest lexer incompatibility; no activation",
+    "scope": "Reconcile owner-reported current Python file metadata; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-194/D-195 one conditional build operation; finish existing admission and end-to-end binding only, no separate new feasibility milestones or standalone harnesses.",
-    "next_action": "Finish existing parent-child executable binding and exact XML review, with actual current Python/platform evidence and Windows conditional checks. No issue until reviewed integrated source and verified write-ahead. A simple current interpreter file-version observation can narrow the security review without invoking Python or consuming D-194. Do not introduce standalone custom milestones or replay verification.",
+    "next_action": "Complete the consolidated parent-child binding and nine XML byte/semantic review. Current Python 3.12.3 metadata received; review exact scope and applicable security, fixed isolation and credible executable provenance or report concrete hold/seek separately authorised supported alternative. No repeat metadata request, no installation under D-194, no new standalone milestone. Verify integrated source and write-ahead before any one-use execution.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -197,7 +197,8 @@
       "4 December: extracted cache comparison guard integrated into inert build worker; exact helper fragment passed 21/21 synthetic fixture cases. Launcher/child pins updated only. No actual Windows extraction, execution or acceptance.",
       "4 December: inert parent preparation coordinator binds eight component/input identities and prepares fixed reservation, read leases and audit body binding; explicit hold before audit/child, no local operation or acceptance.",
       "4 December: reconciled remaining two scorecard rows and D-193/194/195 scope; existing child implements silent non-exporting TLS key-access source, exact DER metadata binding prepared. Historical Python 3.12.3 not current admission; actual execution not run. No new acceptance or standalone milestone.",
-      "4 December: reproduced and repaired assistant TLS replacement corruption plus nine manifest-key/advisory lexer incompatibility. Static assertions only; actual local execution not run, end-to-end source binding incomplete, no acceptance."
+      "4 December: reproduced and repaired assistant TLS replacement corruption plus nine manifest-key/advisory lexer incompatibility. Static assertions only; actual local execution not run, end-to-end source binding incomplete, no acceptance.",
+      "4 December: owner supplied current Python 3.12.3 file/product version and PSF company metadata; not security admission. No operation consumed or acceptance gained."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -563,7 +564,17 @@
       "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
       "parent_preparation_blob": "31f5446a1389b4f6c43380c382e4f77cf38df048",
       "parent_preparation_state": "SOURCE_ONLY_TWO_REPRODUCED_STATIC_DEFECTS_REPAIRED_CHILD_BINDING_INCOMPLETE",
-      "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS"
+      "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS",
+      "python_metadata_observation": {
+        "date": "2026-12-04",
+        "source": "OWNER_POWERSHELL_SCREENSHOT",
+        "file_version": "3.12.3",
+        "product_version": "3.12.3",
+        "company": "Python Software Foundation",
+        "observed_rows": 1,
+        "signature_verified": false,
+        "security_admitted": false
+      }
     }
   },
   "operation": {
