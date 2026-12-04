@@ -8,10 +8,10 @@ $D194ManifestBlob='a9668e1cdcd8e4b765cce6da930641b867853e9a'
 $D194PayloadBlob='9d8a8080e11069b33307b5d24b137ce0e08ea4c3'
 $D194GuardBlob='c10140b3a35420dffabce2d52c1d1e35deb3d2d7'
 $D194AuditBlob='986f8eb2e15208baa82576d5c402c8311b40e693'
-$D194PlatformBlob='e5dc75f9946644ef1fb43aaf2def9c91fdcf4145'
+$D194PlatformBlob='ef5517d8fad865855d07e895fdbf9c0732e71d78'
 $D194WorkerBlob='f83846392873effc893604ac2e3e1982fb729f75'
 $D194LauncherBlob='a3ca83bdb4ac572e48c68a832573ea779d751830'
-$D194ChildBlob='90eacc523317d3ef1a8f0512652c91065fc3e2d9'
+$D194ChildBlob='f763827c542866c3ed5b9663852116d6453aa0ff'
 
     function Scratch-Check([switch]$Final) {
         if ($Final) { if ($sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_DEADLINE' } } else { Need-Time }
@@ -214,7 +214,31 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
         $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;platform_admitted=$false}
         $supervision.platform=$platform
         Test-D194InstalledDotnet $pins $platform
-        # Platform/Python admission, medium TLS and semantic XML are still unresolved.
+        $supervision.phase='TLS_METADATA'
+        $tls=[ordered]@{metadata_gate=$false;medium_key_access=$false;browser_trust_verified=$false}
+        $supervision.tls=$tls
+        $tlsInternal=Test-D194TlsMetadata $tls
+        if (-not $tls.metadata_gate -or $tlsInternal.der_sha256 -notmatch '^[a-f0-9]{64}
+        # Do not consume the fresh advisory lane until these prerequisites are wired.
+        throw 'INTEGRATION_HOLD_PLATFORM_PYTHON_XML_TLS'
+        # Reviewed future continuation order, deliberately unreachable at this revision:
+        # 1. Acquire archive read lease and complete exact document semantic review.
+        # 2. Obtain source staging and current platform admission, then supervised D195 audit.
+        # 3. Bind the audit bodies with Get-D194BoundAudit; stage feed from held archive.
+        # 4. Hold-D194StagedInputs; verify child identities, actual token/TLS and fixed environment.
+        # 5. Launch one child within the shared QPC deadline; reconcile terminal/owned-job exit.
+        # 6. Close all read leases only after child exit or explicit unknown-outcome hold.
+    } finally {
+        if ($null -ne $archiveLease) { Close-D194ArchiveLease $archiveLease }
+        foreach($stream in $held) { $stream.Dispose() }
+        foreach($stream in $auditHeld) { $stream.Dispose() }
+        $supervision.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        # No cleanup, overwrite, replay or assertion of terminal success.
+    }
+}
+) { throw 'TLS_METADATA' }
+        # Keep the DER identity internal and bind it to the eventual medium child.
+        # Platform/Python admission, actual medium TLS and semantic XML are still unresolved.
         # Do not consume the fresh advisory lane until these prerequisites are wired.
         throw 'INTEGRATION_HOLD_PLATFORM_PYTHON_XML_TLS'
         # Reviewed future continuation order, deliberately unreachable at this revision:

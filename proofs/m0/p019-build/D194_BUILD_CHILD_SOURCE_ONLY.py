@@ -154,6 +154,88 @@ def save_terminal(root, result):
         os.fsync(f.fileno())
     return hashlib.sha256(data).hexdigest()
 
+def medium_tls_key_access(expected_cert_sha256, check):
+    """Use the existing CurrentUser MY store, exact parent-selected public DER
+    identity, no export/signing, no healing, no trust or certificate mutation.
+    Caller must already verify this child's actual same-user medium token.
+    A successful handle acquisition is not browser/host TLS acceptance.
+    """
+    need(not SOURCE_ONLY, "SOURCE_ONLY")
+    need(os.name == "nt" and re.fullmatch(r"[0-9a-f]{64}", expected_cert_sha256)
+         is not None, "TLS_KEY_INPUT")
+    import ctypes as C
+    from ctypes import wintypes as W
+    class CertContext(C.Structure):
+        _fields_ = [("encoding", W.DWORD), ("encoded", C.POINTER(C.c_ubyte)),
+                    ("length", W.DWORD), ("info", C.c_void_p), ("store", C.c_void_p)]
+    P = C.POINTER(CertContext)
+    # Restrict library loads to the Windows system directory.
+    crypt = C.WinDLL("crypt32.dll", use_last_error=True, winmode=0x800)
+    adv = C.WinDLL("advapi32.dll", use_last_error=True, winmode=0x800)
+    ncrypt = C.WinDLL("ncrypt.dll", use_last_error=True, winmode=0x800)
+    def bind(lib, name, result, *args):
+        f = getattr(lib, name)
+        f.restype, f.argtypes = result, args
+        return f
+    open_store = bind(crypt, "CertOpenStore", C.c_void_p, C.c_void_p,
+                      W.DWORD, C.c_void_p, W.DWORD, C.c_void_p)
+    close_store = bind(crypt, "CertCloseStore", W.BOOL, C.c_void_p, W.DWORD)
+    next_cert = bind(crypt, "CertEnumCertificatesInStore", P, C.c_void_p, P)
+    duplicate = bind(crypt, "CertDuplicateCertificateContext", P, P)
+    free_cert = bind(crypt, "CertFreeCertificateContext", W.BOOL, P)
+    acquire = bind(crypt, "CryptAcquireCertificatePrivateKey", W.BOOL,
+                   P, W.DWORD, C.c_void_p, C.POINTER(C.c_size_t),
+                   C.POINTER(W.DWORD), C.POINTER(W.BOOL))
+    release_capi = bind(adv, "CryptReleaseContext", W.BOOL, C.c_size_t, W.DWORD)
+    release_cng = bind(ncrypt, "NCryptFreeObject", W.LONG, C.c_size_t)
+    # SYSTEM_W, CURRENT_USER, OPEN_EXISTING, READONLY.
+    name = C.create_unicode_buffer("MY")
+    store = open_store(C.c_void_p(10), 0, None, 0x10000 | 0x4000 | 0x8000,
+                       C.cast(name, C.c_void_p))
+    need(bool(store), "TLS_STORE")
+    cursor, matched = P(), P()
+    handle, key_spec, caller_free = C.c_size_t(), W.DWORD(), W.BOOL()
+    acquired = False
+    try:
+        count = 0
+        while True:
+            check()
+            # Enumeration frees the previous context, including at end/error.
+            cursor = next_cert(store, cursor)
+            if not cursor:
+                need((C.get_last_error() & 0xffffffff) == 0x80092004, "TLS_STORE_ENUM")
+                break
+            count += 1
+            need(count <= 1024, "TLS_STORE_CAP")
+            cert = cursor.contents
+            need(bool(cert.encoded) and 0 < cert.length <= 1024 * 1024, "TLS_DER_SIZE")
+            if hashlib.sha256(C.string_at(cert.encoded, cert.length)).hexdigest() == expected_cert_sha256:
+                need(not matched, "TLS_CERT_DUPLICATE")
+                matched = duplicate(cursor)
+                need(bool(matched), "TLS_CERT_CONTEXT")
+        need(bool(matched), "TLS_CERT_NOT_FOUND")
+        check()
+        # COMPARE_KEY, NO_HEALING, SILENT, ALLOW_NCRYPT; no cache flag.
+        acquired = bool(acquire(matched, 0x4 | 0x8 | 0x40 | 0x10000, None,
+                                C.byref(handle), C.byref(key_spec), C.byref(caller_free)))
+        need(acquired and handle.value and key_spec.value in (1, 2, 0xffffffff),
+             "TLS_KEY_ACCESS")
+        # A cached/non-owned handle is not positive comparison evidence.
+        need(bool(caller_free.value), "TLS_KEY_HANDLE_NOT_OWNED")
+        check()
+    finally:
+        cleanup = True
+        if acquired and handle.value and caller_free.value:
+            cleanup = (release_cng(handle) == 0 if key_spec.value == 0xffffffff
+                       else bool(release_capi(handle, 0))) and cleanup
+        if cursor:
+            cleanup = bool(free_cert(cursor)) and cleanup
+        if matched:
+            cleanup = bool(free_cert(matched)) and cleanup
+        cleanup = bool(close_store(store, 0)) and cleanup
+        need(cleanup, "TLS_CONTEXT_RELEASE")
+    return True
+
 # Deliberately no activation main, no automatic import of staged Python,
 # no caller-controlled admission JSON, and no execution outside final integration.
 # Final integration must establish real medium TLS key access and token, bound

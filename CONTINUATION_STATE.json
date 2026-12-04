@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-PARENT-PREPARATION",
-    "parent_sha": "54ac8be055008a96891658189f487f3282051470",
+    "id": "LAP-P019-D194-TLS-SCOPE",
+    "parent_sha": "df2f663a2973aaee0579b0f8ff92fae30939e005",
     "date": "2026-12-04",
-    "scope": "Inert parent reservation, staged read-lease and audit evidence binding preparation; no activation",
+    "scope": "Existing TLS key-access source and approved-scope reconciliation, no new acceptance steps or activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D-194/D-195 approved; parent preparation coordinator, archive/audit, source/platform, build worker and supervisor prepared; actual admission and end-to-end child binding pending.",
-    "next_action": "Resolve actual platform/Python provenance/security and nine XML semantic review, implement non-exporting medium TLS key-access check and per-command descendant quiescence. Bind parent coordinator's exact issued marker/components, audit freshness, staged leases/shared QPC deadline to child admission and terminal reconciliation; review integrated source before one-use write-ahead. Do not invoke inert components or consume fresh audit before admission.",
+    "scope": "D-194/D-195 one conditional build operation; finish existing admission and end-to-end binding only, no separate new feasibility milestones or standalone harnesses.",
+    "next_action": "Consolidate the existing guarded components into one reviewed conditional D-194/D-195 handoff: actual existing .NET/Python provenance and security/applicability, exact nine XML byte/semantic checks, medium child with exact TLS key-access routine, fixed command supervision and receipt. Preserve approved limits, no new acquisition/install, no host or phase activation. No more independent preparation milestones; report an exact blocker if a mandatory gate cannot be met. Verify write-ahead before issuing once.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -195,7 +195,8 @@
       "4 December: inert fixed build worker prepared with exact D118-derived graph/import/native checks, source/feed revalidation, isolated restore-only audit override and compile output manifest. No execution, admission or acceptance.",
       "4 December: inert fixed medium launcher and command/receipt supervisor prepared. Exact final child blob parsed and 17/17 portable fixture checks passed; no Windows child or .NET execution, no acceptance.",
       "4 December: extracted cache comparison guard integrated into inert build worker; exact helper fragment passed 21/21 synthetic fixture cases. Launcher/child pins updated only. No actual Windows extraction, execution or acceptance.",
-      "4 December: inert parent preparation coordinator binds eight component/input identities and prepares fixed reservation, read leases and audit body binding; explicit hold before audit/child, no local operation or acceptance."
+      "4 December: inert parent preparation coordinator binds eight component/input identities and prepares fixed reservation, read leases and audit body binding; explicit hold before audit/child, no local operation or acceptance.",
+      "4 December: reconciled remaining two scorecard rows and D-193/194/195 scope; existing child implements silent non-exporting TLS key-access source, exact DER metadata binding prepared. Historical Python 3.12.3 not current admission; actual execution not run. No new acceptance or standalone milestone."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -546,21 +547,22 @@
       "source_payload_path": "proofs/m0/p019-build/D194_FROZEN_SOURCE_PAYLOAD.json",
       "source_payload_blob": "9d8a8080e11069b33307b5d24b137ce0e08ea4c3",
       "platform_path": "proofs/m0/p019-build/D194_PLATFORM_AND_SOURCE_SOURCE_ONLY.ps1",
-      "platform_blob": "e5dc75f9946644ef1fb43aaf2def9c91fdcf4145",
-      "platform_state": "SOURCE_ONLY_METADATA_NOT_ADMITTED",
+      "platform_blob": "ef5517d8fad865855d07e895fdbf9c0732e71d78",
+      "platform_state": "SOURCE_ONLY_TLS_METADATA_DER_BINDING_NOT_ADMITTED",
       "build_worker_path": "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
       "build_worker_blob": "f83846392873effc893604ac2e3e1982fb729f75",
       "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_EXTRACTED_ASSET_GUARD",
       "medium_launcher_path": "proofs/m0/p019-build/D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py",
       "medium_launcher_blob": "a3ca83bdb4ac572e48c68a832573ea779d751830",
       "build_child_path": "proofs/m0/p019-build/D194_BUILD_CHILD_SOURCE_ONLY.py",
-      "build_child_blob": "90eacc523317d3ef1a8f0512652c91065fc3e2d9",
-      "supervisor_state": "SOURCE_ONLY_PREVIOUS_CHILD_FIXTURES_17_OF_17_PIN_ONLY_UPDATE_WINDOWS_NOT_RUN",
+      "build_child_blob": "f763827c542866c3ed5b9663852116d6453aa0ff",
+      "supervisor_state": "SOURCE_ONLY_TLS_KEY_ACCESS_IMPLEMENTED_NOT_WIRED_OR_RUN",
       "asset_comparison_fragment_blob": "efff9318db8e08b166bb2be434fb26fb2bd22755",
       "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS",
       "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
-      "parent_preparation_blob": "6c30a3789ba43d311d0c7a71703d373a8c93c84a",
-      "parent_preparation_state": "SOURCE_ONLY_RESERVATION_LEASE_AUDIT_BINDING_PREPARED_CHILD_NOT_WIRED"
+      "parent_preparation_blob": "ccdb791cca5c8c97e452d63ecad4492936d0922e",
+      "parent_preparation_state": "SOURCE_ONLY_TLS_METADATA_WIRED_CHILD_PENDING",
+      "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS"
     }
   },
   "operation": {

@@ -200,5 +200,5 @@ function Test-D194TlsMetadata([System.Collections.IDictionary]$result) {
     } finally { $chain.Dispose() }
     $result.metadata_gate=$true
     $result.medium_key_access=$false;$result.browser_trust_verified=$false
-    return $cert # internal only; never serialise
+    return [pscustomobject]@{certificate=$cert;der_sha256=(Hash-Bytes $cert.RawData)} # internal only; never serialise
 }
