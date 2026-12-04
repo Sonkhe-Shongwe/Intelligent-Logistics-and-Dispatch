@@ -276,6 +276,112 @@ def check_imports(source, cache, pins, check):
     need(sorted(imported) == sorted(PINNED_IMPORTS), "IMPORT_COVERAGE")
     return imported
 
+# D-194: compare actual extracted package bytes to the admitted local archives.
+ASSET_GROUPS = {"compile", "runtime", "native", "resource", "runtimeTargets",
+                "build", "buildMultiTargeting", "buildTransitive", "contentFiles", "analyzers"}
+ASSET_METADATA = {"type", "dependencies", "frameworkAssemblies", "frameworkReferences"}
+
+def asset_path(value):
+    need(isinstance(value, str) and 0 < len(value) <= 1024 and
+         "\\" not in value and ":" not in value and "\0" not in value, "ASSET_PATH")
+    parts = value.split("/")
+    need(all(p and p not in (".", "..") and p == p.rstrip(" .") and
+             not any(ord(c) < 32 or c in '<>"|?*' for c in p) and
+             not re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])", p.split(".")[0])
+             for p in parts), "ASSET_PATH")
+    return value.lower()
+
+def asset_walk_error(error):
+    raise error
+
+def validate_extracted_assets(cache, feed, assets, pins, check):
+    rows = package_rows(pins)
+    selected = {key: set() for key in rows}
+    libraries = assets["libraries"]
+    need(len(libraries) == 13, "ASSET_LIBRARY_COUNT")
+    for name, library in libraries.items():
+        key = name.lower()
+        need(key in rows and library["type"] == "package" and
+             library["path"].lower() == key and library["sha512"] == rows[key]["content_sha512"],
+             "ASSET_LIBRARY_IDENTITY")
+    for target in assets["targets"].values():
+        need(len(target) == 13, "ASSET_TARGET_COUNT")
+        for name, groups in target.items():
+            key = name.lower()
+            need(key in rows and set(groups) <= ASSET_GROUPS | ASSET_METADATA,
+                 "ASSET_UNREVIEWED_GROUP")
+            for group in ASSET_GROUPS & set(groups):
+                need(isinstance(groups[group], dict), "ASSET_GROUP_SHAPE")
+                for name in groups[group]:
+                    rel = asset_path(name)
+                    if group.startswith("build"):
+                        need(key + "/" + rel in {x.lower() for x in pins["expected_imports"]}
+                             or rel.endswith("/_._"), "ASSET_BUILD_SELECTION")
+                    if group == "analyzers":
+                        need(key + "/" + rel == pins["excluded_analyzer"].lower(),
+                             "ASSET_ANALYZER_SELECTION")
+                    selected[key].add(rel)
+    total = files = selected_count = 0
+    evidence = []
+    for key, pin in sorted(rows.items()):
+        check()
+        base = no_link(cache / key)
+        name = key.replace("/", ".") + ".nupkg"
+        archive = no_link(feed / name)
+        need(archive.stat().st_size == pin["bytes"] and
+             digest(archive, "sha512", check) == pin["raw_sha512"], "ASSET_ARCHIVE_HASH")
+        generated = {name, name + ".sha512", ".nupkg.metadata"}
+        observed = set()
+        package_files = package_bytes = 0
+        with zipfile.ZipFile(archive) as z:
+            inventory = {}
+            for info in z.infolist():
+                check()
+                if info.is_dir():
+                    continue
+                rel = asset_path(info.filename)
+                need(rel not in inventory and rel not in generated, "ASSET_ARCHIVE_ALIAS")
+                inventory[rel] = info
+            need(len(inventory) <= pins["limits"]["entry_max_per_archive"], "ASSET_ARCHIVE_COUNT")
+            for folder, dirs, names in os.walk(base, followlinks=False, onerror=asset_walk_error):
+                for directory in dirs:
+                    no_link(Path(folder) / directory)
+                for filename in names:
+                    check()
+                    path = no_link(Path(folder) / filename)
+                    rel = asset_path(path.relative_to(base).as_posix())
+                    need(rel not in observed and path.is_file(), "ASSET_CACHE_ALIAS")
+                    observed.add(rel)
+                    if rel in generated:
+                        continue  # checked by the raw archive/sidecar/metadata gate
+                    need(rel in inventory, "ASSET_UNEXPECTED_EXTRACTED_FILE")
+                    info = inventory[rel]
+                    size = path.stat().st_size
+                    need(size == info.file_size and size <= pins["limits"]["entry_bytes_max"],
+                         "ASSET_EXTRACTED_SIZE")
+                    total += size
+                    files += 1
+                    need(total <= pins["limits"]["uncompressed_max"] and
+                         files <= pins["limits"]["entry_max_total"], "ASSET_COMPARE_CAP")
+                    with z.open(info) as expected, path.open("rb") as actual:
+                        compared = 0
+                        while True:
+                            check()
+                            a, b = expected.read(65536), actual.read(65536)
+                            need(a == b, "ASSET_EXTRACTED_BYTES")
+                            if not a:
+                                break
+                            compared += len(a)
+                        need(compared == size, "ASSET_COMPARE_SIZE")
+                    package_files += 1
+                    package_bytes += size
+        need(generated <= observed and selected[key] <= observed - generated, "ASSET_SELECTED_MISSING")
+        selected_count += len(selected[key])
+        evidence.append({"id": key, "files": package_files, "bytes": package_bytes,
+                         "selected_paths": len(selected[key])})
+    return {"packages": evidence, "files": files, "bytes": total,
+            "selected_paths": selected_count, "gate": True}
+
 def validate_restore(source, root, pins, check):
     # Compare exact frozen lock bytes (not a re-created dependency graph).
     lock = read_bounded(source / "packages.lock.json", 65536)
@@ -319,11 +425,12 @@ def validate_restore(source, root, pins, check):
                  os.path.normcase(os.path.normpath(str(feed))), "CACHE_SIGNED_CONTENT_SOURCE")
             found.add(key)
     need(found == set(rows), "CACHE_COVERAGE")
+    extracted = validate_extracted_assets(cache, feed, assets, pins, check)
     imports = check_imports(source, cache, pins, check)
     native = cache / pins["native"]["package"] / pins["native"]["entry"]
     need(digest(native, check=check) == PINNED_NATIVE, "RESTORED_NATIVE_HASH")
     return {"packages": len(found), "targets": sorted(TARGETS), "imports": imports,
-            "native_sha256": PINNED_NATIVE}
+            "native_sha256": PINNED_NATIVE, "extracted_assets": extracted}
 
 def verify_output(source, check):
     out = no_link(source / "bin" / "Release" / "net10.0" / "win-x64")

@@ -123,7 +123,7 @@ def choose(A,parent_token,parent):
 SOURCE_ONLY = True
 FIXED_ENTRY = "D194_BUILD_CHILD_SOURCE_ONLY.py"
 FIXED_WORKER = "D194_BUILD_WORKER_SOURCE_ONLY.py"
-WORKER_BLOB = "6212da2f04abd4f7c79ffa0c392d87108797a2a3"
+WORKER_BLOB = "f83846392873effc893604ac2e3e1982fb729f75"
 
 def file_hash(path):
     h = hashlib.sha256()
