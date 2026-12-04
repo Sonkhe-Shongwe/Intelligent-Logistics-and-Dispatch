@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-ADMISSION-REVIEW-READ-ONLY-HANDOFF",
-    "parent_sha": "8279ba1777386b36999e0f013f6a3201b21fb2ca",
-    "date": "2026-12-03",
-    "scope": "Exact historic identity and build/native pins reconciled; minimal read-only retained evidence export prepared and requested; no new verification activation or acceptance",
+    "id": "LAP-P019-ADMISSION-EVIDENCE-RECONCILED",
+    "parent_sha": "26a660a25a753429783a984073c2c81b5438ebc8",
+    "date": "2026-12-04",
+    "scope": "Retained signer/licence/import evidence reviewed; two chat-text reconstruction discrepancies and platform/privilege/TLS gates preserved; bounded next-stage decision proposed, not authorised",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,18 +148,16 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "REVIEW",
-    "scope": "Consolidated admission review: exact 13 historical/current identity pins, nine build hashes and native hash reconciled, current package advisory coverage complete. Remaining actual signer/timestamp/licence/import text review via one read-only retained data export.",
-    "next_action": "Owner copy exact pinned D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt into Administrator Windows PowerShell 5.1 once and paste clipboard result. Read-only existing evidence export, not VERIFY-04 replay; no network/archive/tool invocation or new technical activation. Review material fields privately; then prepare separately authorised next admission/build decision.",
+    "status": "BLOCKED",
+    "scope": "Retained evidence export received and reconciled; signer/licence review supports bounded candidate, nine build labels matched, seven reconstructed text hashes matched and two unresolved text reconstruction discrepancies require actual entry-byte checks before evaluation; platform/TLS/privilege/locked restore/build not authorised.",
+    "next_action": "Owner decision on proposed bounded source-preparation and conditional owner-local preflight/locked restore/compile package in consolidated admission review. No activation without explicit scoped approval and verified source/write-ahead. Resolve two SQLite WASM target text reconstruction discrepancies by direct actual bytes before any evaluation; no host activation or replay.",
     "read": [
       "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
-      "proofs/m0/p019-verification/D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt",
-      "docs/engineering/m0/P0_19_D191_VERIFY_04_RECONCILIATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_D191_VERIFY_04_OWNER_TERMINAL_2026-12-03.txt",
-      "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
+      "docs/engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
-      "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
-      "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
+      "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
+      "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
@@ -181,7 +179,8 @@
       "Owner diagnostic reports System.Object[] for all three fields, confirming nested array capture, not malformed timestamps. Prepared VERIFY-04 assignment-first direct-element enumeration and nine actual Windows fixture checks before network; fixtures not yet executed. Downstream validation unchanged.",
       "VERIFY-04 issued under D-143/D-191/D-192 after exact owner parser diagnostic; Git source/body/inputs and unchanged downstream guards verified. Nine Windows fixtures run before network, actual execution NOT_RUN; no acceptance credit.",
       "VERIFY-04 actual terminal reconciled: all six lanes REVIEW_REQUIRED, 69 runtime fixtures, 4 HTTP 200 responses and both exact advertised pages, 13/13 no match in retrieved feed, 4.017s, R0, no new signature commands. Independent admission review remains; no P0 credit, no replay.",
-      "Consolidated admission review: 13/13 historical exact D118 identity pins, nine document pins, two historical selected import paths and native hash reconciled; remaining retained public metadata/text review. Read-only export source pinned, no new verification or acceptance; actual runtime NOT_RUN."
+      "Consolidated admission review: 13/13 historical exact D118 identity pins, nine document pins, two historical selected import paths and native hash reconciled; remaining retained public metadata/text review. Read-only export source pinned, no new verification or acceptance; actual runtime NOT_RUN.",
+      "4 December: retained evidence export reconciled (13/13 matching log and inventory digest labels, all signature success, Microsoft and NuGet published fingerprints corroborated, SQLite licence text hash independently matched). Nine build labels match, seven reconstructed text hashes match, two WASM text reconstruction differences retained as pre-evaluation hold. Next bounded preflight/locked restore/compile proposal awaits explicit authority; no execution or new points."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -501,11 +500,19 @@
     },
     "retained_evidence_read": {
       "id": "LAP-P019-ADMISSION-READ-01",
-      "status": "REQUESTED",
+      "status": "RECEIVED_RECONCILED",
       "path": "proofs/m0/p019-verification/D191_RETAINED_ADMISSION_EVIDENCE_READ_ONLY.txt",
       "blob": "18a1f4b806a3b1e6b3c0fbaea583eaf8429721a7",
       "source_snapshot_sha256": "e885f00299cc6915f77b22e007bd69f9ed9cc2b95ba4a15c89559c58db46e45a",
-      "scope": "read-only fixed retained evidence, no network or external tools; clipboard only"
+      "scope": "read-only fixed retained evidence, no network or external tools; clipboard only",
+      "review_path": "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
+      "result": "RETAINED_EVIDENCE_EXTRACTED",
+      "log_identity_matches": 13,
+      "inventory_identity_matches": 13,
+      "signature_success_rows": 13,
+      "build_text_reconstructed_hash_matches": 7,
+      "build_text_reconstruction_discrepancies": 2,
+      "sqlite_licence_hash_match": true
     }
   },
   "operation": {
