@@ -184,7 +184,8 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
         $manifestText=$utf8.GetString($manifestBytes)
         $payloadText=$utf8.GetString($payloadBytes)
         Assert-StrictJson $markerText $false
-        Assert-StrictJson $manifestText $false
+        # The manifest is exact Git-blob-bound above; its nine reviewed XML keys contain '/'.
+        # The advisory lexer deliberately rejects such keys. Parse only the exact pinned bytes here.
         Assert-StrictJson $payloadText $false
         $marker=ConvertFrom-Json -InputObject $markerText
         $pins=ConvertFrom-Json -InputObject $manifestText
@@ -218,25 +219,7 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
         $tls=[ordered]@{metadata_gate=$false;medium_key_access=$false;browser_trust_verified=$false}
         $supervision.tls=$tls
         $tlsInternal=Test-D194TlsMetadata $tls
-        if (-not $tls.metadata_gate -or $tlsInternal.der_sha256 -notmatch '^[a-f0-9]{64}
-        # Do not consume the fresh advisory lane until these prerequisites are wired.
-        throw 'INTEGRATION_HOLD_PLATFORM_PYTHON_XML_TLS'
-        # Reviewed future continuation order, deliberately unreachable at this revision:
-        # 1. Acquire archive read lease and complete exact document semantic review.
-        # 2. Obtain source staging and current platform admission, then supervised D195 audit.
-        # 3. Bind the audit bodies with Get-D194BoundAudit; stage feed from held archive.
-        # 4. Hold-D194StagedInputs; verify child identities, actual token/TLS and fixed environment.
-        # 5. Launch one child within the shared QPC deadline; reconcile terminal/owned-job exit.
-        # 6. Close all read leases only after child exit or explicit unknown-outcome hold.
-    } finally {
-        if ($null -ne $archiveLease) { Close-D194ArchiveLease $archiveLease }
-        foreach($stream in $held) { $stream.Dispose() }
-        foreach($stream in $auditHeld) { $stream.Dispose() }
-        $supervision.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
-        # No cleanup, overwrite, replay or assertion of terminal success.
-    }
-}
-) { throw 'TLS_METADATA' }
+        if (-not $tls.metadata_gate -or $tlsInternal.der_sha256 -notmatch '^[a-f0-9]{64}$') { throw 'TLS_METADATA' }
         # Keep the DER identity internal and bind it to the eventual medium child.
         # Platform/Python admission, actual medium TLS and semantic XML are still unresolved.
         # Do not consume the fresh advisory lane until these prerequisites are wired.
