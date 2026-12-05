@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "CLOUD-V3-CONSOLIDATION-DOC-CI03",
-    "parent_sha": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
+    "id": "CLOUD-V3-VERIFIED",
+    "parent_sha": "9903e259a83e43c27cb466cb1fd63a3c66460d9f",
     "date": "2026-12-05",
-    "scope": "Reconcile 42-case milestone; consolidate CI governance and validate documentation",
+    "scope": "Reconcile successful consolidated documentation validation; no new trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,18 +150,17 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Reconcile fresh documentation CI03 for the consolidated guidance, then review delivery sequencing with owner. No P0.19 replay or formal phase advancement.",
+    "next_action": "Review delivery sequencing for owner decision: P0.19 deferred, P0.20 open, formal P1 not authorised. Propose smallest useful functional delivery package and applicable acceptance boundary; no phase advancement or D214 replay.",
     "read": [
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
       "docs/continuation/DOCUMENT_HEALTH_V3.md",
-      "docs/continuation/MILESTONE_CI_01_RESULT.json",
-      "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
+      "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md"
     ],
     "after": [
-      "Milestone CI01 verified: 42/42, 84s, one audited build, 1291ms hosted restart, no artifacts.",
-      "Five lanes consolidated; exact prior CI state preserved at 8a0824b0576a5a45bcb976ba261c7a29ad89b5c3. Fresh documentation-only validation requested."
+      "Five CI lanes verified; Milestone 42/42, one build, 84s, 1291ms hosted restart.",
+      "Documentation CI03 PASS: 671 files, 2480 links, 106 requirements; both negative fixtures, zero artifacts. Infrastructure remediation concluded at inspected scope."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -512,14 +511,18 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "DOCUMENT-HEALTH-CI-03",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-    "additional_expenditure_zar": 0,
-    "source_basis": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
-    "previous_verified_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json"
+    "result": "PASS",
+    "tested_head": "9903e259a83e43c27cb466cb1fd63a3c66460d9f",
+    "run_id": 47559471319,
+    "job_id": 145797150127,
+    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json",
+    "artifacts": 0,
+    "additional_expenditure_zar": 0
   },
   "fast_ci": {
     "authority": "D-217",
