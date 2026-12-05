@@ -9,7 +9,7 @@ function clear(){
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
-    document.querySelectorAll("#dispatch [data-id]").forEach(el=>{el.dataset.allowed="false";el.disabled=true;});
+    document.querySelectorAll("#dispatch [data-id], [data-proof-id]").forEach(el=>{el.dataset.allowed="false";el.disabled=true;});
 }
 function mode(next){
     current=next;
@@ -32,6 +32,7 @@ function render(s){
     $("verified-at").textContent="Fresh authorised response";
     ids.forEach((id,i)=>{$("event-"+id).textContent=i<s.cursor?"Committed":i===s.cursor?"Next":"Pending";});
     document.querySelectorAll("#dispatch [data-id]").forEach(el=>{el.dataset.allowed=String(ids[s.cursor]===el.dataset.id);el.disabled=busy||el.dataset.allowed!=="true";});
+    document.querySelectorAll("[data-proof-id]").forEach(el=>{el.dataset.allowed=String(s.cursor===2);el.disabled=busy||el.dataset.allowed!=="true";});
     $("state").textContent=JSON.stringify(s,null,2);mode("ready");
 }
 function denied(r){
@@ -54,5 +55,6 @@ $("read").addEventListener("click",()=>action(()=>show()));
 $("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
 $("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});if(denied(r))return;await show("Event response: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200?"success":r.status===409?"warning":"error");})));
+document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 action(()=>show());

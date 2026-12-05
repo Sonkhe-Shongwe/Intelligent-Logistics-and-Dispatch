@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D211-LOCAL-LAUNCHER-PROCESS-PREPARED",
-    "parent_sha": "bca76abba3de850ec5bd8c7feea5ca60d4011698",
+    "id": "LAP-D211-LOCAL-FOREGROUND-WORKFLOW-PREPARED",
+    "parent_sha": "311da263f1d51a6e260245c7fe69a56899376105",
     "date": "2026-12-05",
-    "scope": "Source-only direct apphost process/token/controller component prepared; no new execution or activation",
+    "scope": "Dormant foreground workflow, fixed child dispatcher candidate and replay/conflict browser controls prepared; runtime admission and activation not installed",
     "state": "PREPARED"
   },
   "phase": {
@@ -149,9 +149,11 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D213 local compile accepted at owner-reported scope; D211 direct launcher owned-process/token component prepared, source-only. P0 90/100.",
-    "next_action": "Complete minimal guarded foreground GUI controller and fixed child dispatcher source, private activation/identity/output/root and TLS/current process safety integration, R01–09 orchestration and receipt design. Reuse D211_LOCAL_LAUNCHER_PROCESS_PREPARATION.md and original physical contract. No build or launch until separate authority; no owner action now.",
+    "scope": "D213 consumed compile receipt retained. D211 dormant foreground workflow and physical browser probe controls prepared, not compiled or activated. P0 90/100.",
+    "next_action": "Review and complete the exact activation admission/receipt loader, current D202 process-safety and TLS readiness path, conservative physical route evidence and end-to-end time/cleanup handling; seal source-only dispatcher and decision-ready bounded compile/activation proposal. Use D211_LOCAL_FOREGROUND_WORKFLOW_PREPARATION.md and original R01–09 contract. No owner action or execution now.",
     "read": [
+      "docs/engineering/D211_LOCAL_FOREGROUND_WORKFLOW_PREPARATION.md",
+      "src/LaPioche.Recovery/LocalRecoveryForeground.cs",
       "docs/engineering/D211_LOCAL_LAUNCHER_PROCESS_PREPARATION.md",
       "src/LaPioche.Recovery/LocalRecoveryProcess.cs",
       "docs/engineering/D213_LOCAL_COMPILE_01_RESULT.json",
@@ -296,7 +298,8 @@
       "D213 explicit owner approval recorded. Exact archive invocation uses command-scoped EOL settings; raw hash gate unchanged with relative mismatch name. Independent disposable Linux Git 2.47.3 fixture rerun 4/9 baseline, 9/9 corrected, configuration bytes unchanged. No target Windows compile or parser test. Source prepared only.",
       "D213 independently verified 13 source/structural checks, 22 original recovery blobs unchanged, exact scoped archive correction, reverse source/template, all task references, no main workflow. One exact unique compile-only write-ahead issued. Actual Windows execution pending, no acceptance, R0.",
       "D213 owner screenshot actual COMPLETE compile PASS, audit/locked restore PASS, 13 archives/9 build docs/native, 20 output hashes, 11090ms/156901161 peak bytes/exit 0. Independent exact source and marker review, native pin and four static hashes matched. Local binary bytes not independently measured. D213 consumed, no replay; SourceOnly guard retained and actual host/physical NOT_RUN. D211 authorised launcher source prep next. P0 90/100, R0.",
-      "D211 source-only launcher preparation: added dormant LocalRecoveryProcess.cs for direct apphost fixed child, actual token/session/user check, independent handshake, exact apphost pin, bounded control and owned exit; D208 oracle/decoder reused via partial adapter. 9 static literal/scope checks, no C# compile/runtime; Program/CI/project/lock unchanged, SourceOnly true. GUI/activation/TLS/current safety/physical orchestration next. D213 consumed, R0, P0 90/100."
+      "D211 source-only launcher preparation: added dormant LocalRecoveryProcess.cs for direct apphost fixed child, actual token/session/user check, independent handshake, exact apphost pin, bounded control and owned exit; D208 oracle/decoder reused via partial adapter. 9 static literal/scope checks, no C# compile/runtime; Program/CI/project/lock unchanged, SourceOnly true. GUI/activation/TLS/current safety/physical orchestration next. D213 consumed, R0, P0 90/100.",
+      "D211 source-only foreground workflow prepared: native fixed prompts, dormant child dispatcher, connected/offline/restart/restore/reconnect candidate reusing D208 oracle/backup, dedicated post-restart replay/conflict controls preserving existing hosted selectors, fresh-only longer seed dialog timeout. 17 static source checks; no compilation, browser/interop/runtime tests. Exact admission loader, OS route/current safety/TLS and global deadline/receipt/cleanup integration pending. SourceOnly true, D213 consumed, P0 90/100, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

@@ -141,9 +141,10 @@ internal static class LocalRecoveryProcess
             await Child.StandardInput.FlushAsync();
             return await Read(stage);
         }
-        internal async Task<State> Ready(bool fresh,State expected)
+        internal async Task<State> Ready(bool fresh,State expected,int seconds=30)
         {
-            var ready=await Read("READY");
+            Need(seconds>=1&&seconds<=(fresh?120:30),"LOCAL_READY_TIMEOUT");
+            var ready=await Read("READY",seconds);
             var state=CiSynthetic.LocalProofReadState(ready);
             Need(ready.GetProperty("pid").GetInt32()==Child.Id&&Child.Id!=Environment.ProcessId
                 &&ready.GetProperty("fresh").GetBoolean()==fresh&&state==expected,"LOCAL_READY");
