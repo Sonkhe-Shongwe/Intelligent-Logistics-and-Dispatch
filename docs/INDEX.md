@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current navigation:** [Geospatial/R0 and revised feasibility directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [3 December audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) | [3 December audit handoff](continuation/MIGRATION_HANDOFF_2026-12-03.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md). Earlier reports, proposals and handoffs are dated evidence, not live authority. S2/B/C1 and D-172–D-177 consumed; no replay. D-179 retry02 consumed; actual candidate imagery held for resolution/rights/loading; new explicit revised method approval required.
+**Current navigation:** [Geospatial/R0 directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json). Earlier reports, proposals, commands and migration handoffs are dated evidence, not live authority. P0.16 bounded sample accepted, binary publication pending; prior generation holds are historical. P0.19 simplification review is active; D-194/D-195/D-196 approved/unissued, D-196 paused. No replay.
 
 | Document | Ownership |
 | --- | --- |
@@ -18,7 +18,8 @@
 
 ## Project progress
 
-- [D-193 delivery policy and project health remediation](continuation/DELIVERY_EXECUTION_POLICY.md): approved process improvements, archived live-state route and unchanged execution boundaries.
+- [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md): current process, technology stability, archive route and unchanged execution boundaries.
+- [P0.19 simplification review](engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md#5-december--d-197-delivery-reset-and-simplification-review): current next dependency; preceding handoffs and proposals historical.
 
 - [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
 - [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).

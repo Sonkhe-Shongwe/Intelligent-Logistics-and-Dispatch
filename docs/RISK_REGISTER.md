@@ -237,3 +237,7 @@ No risk closure or measured residual likelihood claimed. [Scorecard](PROJECT_STA
 ## D-193 delivery risk disposition (3 December 2026)
 
 R-10/R-12/R-25/R-63/R-66/R-132: [delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) addresses excessive feasibility tooling, repeated owner handoffs, documentation growth and delayed integration. Evidence at audit baseline: 39 P0.19-related files, 846-line issued command, nine commits after archive acquisition and no actual local recovery result. This is a process risk, not a demonstrated product runtime defect. Retain original functional and security holds; do not infer risk closure. Pending D-191 must be reconciled; no new operation or M1 authority.
+
+## D-197 delivery and technology drift (5 December 2026)
+
+R-10/R-12/R-25/R-63/R-66/R-132: repeated assurance work and version churn threaten the graduate portfolio delivery objective. [Stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) requires demonstrated necessity, actual exposure and minimal change. P0.19: D-191 consumed/reconciled; D-194/D-195 approved/unissued; D-196 paused/unconsumed. Prior download-link request superseded by necessity review. No inference of existing Python safety, package/runtime admission or risk closure; exact security/rights/privilege holds and release requirements remain. No new risk ID, no new execution or phase authority.
