@@ -1,0 +1,29 @@
+{
+  "id": "LAP-D205-P1-PERSISTENCE-01",
+  "state": "PREPARED",
+  "authority": "D-205",
+  "transport": "STANDARD_PUBLIC_WINDOWS_CI_LOGS_ONLY",
+  "source_sha": "ad155078d7ca04bf500fbbe68ced6ed52cb530fe",
+  "source_tree": "915379fa9d70f18795a9092eec87b86d5ae84279",
+  "script_path": "src/LaPioche.Recovery/ci-build.ps1",
+  "script_blob": "022748094b661d984d7e2fb437c3ccda7144ea08",
+  "activation_sha": "4ea4fca5dc14194a920ab991214b08cf2e4a9af1",
+  "activation_tree": "2d5cc078181711e44119e352d9923a5c6d9d889a",
+  "workflow_path": ".github/workflows/d205-p1-persistence-01.yml",
+  "workflow_blob": "0bf43e81e14815b212865062f4fa5f30b7f45d39",
+  "branch": "qa/d205-p1-persistence-01",
+  "expected_parent_sha": "ad155078d7ca04bf500fbbe68ced6ed52cb530fe",
+  "marker_path": "docs/engineering/D205_PERSISTENCE_01_WRITE_AHEAD.json",
+  "execution_issued": false,
+  "consumed": false,
+  "scope": "One first-attempt public windows-2025 x64 job, 15 minutes, reviewed 13 packages and existing pins, fresh fail-closed audit, locked restore, compile, six M cases plus nine S regression cases. Synthetic loopback only; no artifact/cache, deployment, local execution, phase acceptance or new dependency.",
+  "expected_evidence": "Exact activation, one run/job attempt, source/lock/native pins, audit coverage, compiler outcome, each M01–06 and S01–09 marker, cleanup and no artifacts. Reconcile and disarm before any new execution.",
+  "recovery": "If activation outcome unknown, inspect exact branch and run; no replay, no rerun. Disarm workflow by forward commit after terminal evidence. Preserve prior local unknown child.",
+  "additional_expenditure_zar": 0,
+  "previous_operation": {
+    "id": "LAP-D204-LOCAL-READY-01",
+    "state": "RECONCILED",
+    "consumed": true
+  },
+  "r0_basis": "Public repository verified, ordinary standard windows-2025 runner, no paid runner, no artifact/cache, existing D203 method; no account billing audit."
+}
