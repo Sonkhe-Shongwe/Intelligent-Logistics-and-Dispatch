@@ -627,3 +627,8 @@ D-211: one narrow exact reviewed Administrator compile-only restore/build/publis
 ## D-213 | Narrow source archive correction (APPROVED)
 
 5 December 2026. D-213: Owner explicitly replied 'i approve' to the exact bounded D213 proposal. One unique Administrator compile-only successor retaining D212 scoped LFS isolation and all prior gates; command-scoped core.autocrlf=false and core.eol=lf for source archive; exact raw Git blob checks retained; sanitized relative mismatch name; unique staging/write-ahead. Existing SDK and 13 archives, fresh audit, locked restore/publish, output verification, original caps. D211/D212 consumed, no replay. No new dependency acquisition, installation, trust/ACL/UAC change, elevated app/browser runtime, CI, distribution, deployment, physical activation or phase advancement. R0.
+
+
+## D-214 | Updated launcher compile-only successor (APPROVED)
+
+5 December 2026. D-214: Owner explicitly replied 'i approve next' directly to the bounded D214 compile-only proposal. One unique Administrator compile-only restore/publish of updated launcher source, exact two fixed local-proof routes, SourceOnly guard retained for all other normal entries, hosted paths unchanged; new exact source pins, D213 LFS/EOL controls, existing SDK and 13 archives/9 documents, fresh official full NuGet audit, locked restore, native/output hashes, same caps, completed_utc in receipt. D211/D212/D213 consumed; no replay. No runtime or browser launch, installations, acquisition, ACL/UAC/trust change, distribution, CI, deployment or phase advancement. Separate physical approval mandatory. R0.

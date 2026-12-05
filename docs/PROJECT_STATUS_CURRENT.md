@@ -197,3 +197,5 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 [D211 runtime admission preparation](engineering/D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md): dormant admission/receipt primitives, D202 process snapshot candidate and shared cancellation; no Windows compilation, runtime, physical evidence or acceptance. Exact binding/route/time review remains; P0 90/100, R0.
 
 [D214 compile and physical plan](engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md): D211 dormant fixed-route integration and receipt binding prepared; D214 compile-only approval pending, separate physical activation required. No compilation, physical evidence or acceptance; P0 90/100, R0.
+
+[D214 compile preparation](engineering/D214_LOCAL_COMPILE_PREPARATION.md): approved updated launcher compile-only successor, fixed route wiring and fresh receipt timestamp prepared. No compile or activation evidence; P0 90/100, R0.
