@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D200-WORKSPACE-BUILD-READY",
-    "parent_sha": "c968c0c77a0494928a01adb524fae719424bff97",
+    "id": "LAP-P019-D200-WORKSPACE-BUILD-HELD",
+    "parent_sha": "000d3d639ab74efb502f12c0b61008f6ce4a9123",
     "date": "2026-12-05",
-    "scope": "One new explicitly authorised signer-corrected compile-only operation issued after independent source review; prior consumed attempt retained",
-    "state": "ISSUED"
+    "scope": "Reconcile actual D-200 receipt; corrected platform and archive gates passed; TLS chain held, new operation consumed",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "One new conditional native PowerShell preflight, locked restore and compile only under D-200; exact signer alternative, D-195 fresh vulnerability audit, all D-194/D-198 controls retained, D-199 automated transport. No new acquisition, installation, Python, CI, host, trust change or phase advancement.",
-    "next_action": "Owner one-time automatic clean fast-forward sync to issued checkpoint (runner identity changed); run .\\scripts\\workspace.ps1 run once in Administrator Windows PowerShell 5.1 RemoteSigned. Existing receipt first, no manual pulling or downloads. Return WORKSPACE_STOP code or say next on WORKSPACE_RECEIPT_PUBLISHED/WORKSPACE_ALREADY_PUBLISHED; unknown outcome held, no replay. New compile-only BUILD-02.",
+    "scope": "BUILD-02 consumed HELD TLS_CHAIN after successful platform and archive admission. Read-only retained terminal reconciliation, D-195 mandatory audit unchanged, D-196 paused. No new build authority.",
+    "next_action": "Owner read only retained LocalApplicationData/LaPioche_P019_Build_D200_02/build-parent-terminal.json; verify exact SHA256 6159e61356a7ffc5fad007f40b9fb946be4dc012ae7dbe4fdde28a305c83b702, extract only operation ID, reason and tls.chain_status flags to clipboard; no chain rebuild, no certificate changes. Root-cause and simpler-alternative review before any new build decision.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D200_WORKSPACE_WRITE_AHEAD.json",
@@ -176,7 +176,8 @@
       "5 December: owner screenshot confirms one-time automated clean fast-forward sync and native Workspace receipt publication; exact remote receipt 6c3c6d5b4b4cfa338cca0b622508fcc54f470023 independently matched one-path source parent, pins and write-ahead. HELD PLATFORM_EXTRA_PUBLISHER, reservation created, preparation false, no restore/build or host; one-use operation consumed. Failing assembly/publisher not reported. R0, 18/20 unchanged. Owner reiterates automated pulling; routine manual sync not default.",
       "5 December: owner-reported six exact additional assemblies all Authenticode Valid, simple name .NET, organisation Microsoft Corporation, Microsoft Code Signing PCA 2024 issuer; two exact signer thumbprints and six SHA256 hashes captured in docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json. Initial diagnostic parser error corrected without build replay. Exact simple-name gate defect established, not independent trust verification. Fresh narrowly bound correction and new compile-only authority proposed; no activation, score unchanged.",
       "5 December: D-200 explicit approval recorded; narrow signer pin alternative and unique BUILD-02 source prepared; original literal body and child reconstructed against prior Git identities, new child only ID changed; no runtime/parser claim or active operation.",
-      "5 December: independently verified D-200 source checkpoint c968c0c77a0494928a01adb524fae719424bff97; 18 structural checks, 6 reference predicate positives and 42 negatives (JS model, not PowerShell execution), exact narrow platform diff, six unchanged components, prior receipt and unique scratch/journal/ref. Issued one new BUILD-02 with exact outer write-ahead; Windows parser/runtime pending. No acceptance or cost change."
+      "5 December: independently verified D-200 source checkpoint c968c0c77a0494928a01adb524fae719424bff97; 18 structural checks, 6 reference predicate positives and 42 negatives (JS model, not PowerShell execution), exact narrow platform diff, six unchanged components, prior receipt and unique scratch/journal/ref. Issued one new BUILD-02 with exact outer write-ahead; Windows parser/runtime pending. No acceptance or cost change.",
+      "5 December: exact remote BUILD-02 receipt 1e65ad50c7a586cb9420c0f64a8d187934b75af4 reconciled; platform 14 tools/6 additional, 13 archive/9 XML and native identity gates passed; TLS_CHAIN held, reservation consumed, no audit or compile/host. Remote projection omitted chain_status; private terminal hash retained. No replay or credit; P0 18/20, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -845,7 +846,7 @@
   },
   "operation": {
     "id": "LAP-P019-BUILD-02",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "transport": "NATIVE_WORKSPACE",
     "workspace_task": "LAP-P019-BUILD-02-WORKSPACE",
     "authority": "D-200: I approve the proposed narrow .NET signer validation correction and one new uniquely identified conditional build. Preserve all existing security, audit, privilege, dependency and R0 controls. Automate synchronisation and receipt publication. No installation, CI, host activation or phase advancement. Proceed autonomously within this scope.",
@@ -862,9 +863,9 @@
     "inputs_blob": "a65259d48dc93194e19760721307fa575cfa77a5",
     "child_blob": "8d214ad0ad4daf6726f63ffc46fa1450eeb27b3f",
     "expected_evidence": "Automatically published sanitised receipt on refs/heads/receipts/workspace/lap-p019-build-02-workspace; exact source/manifest/activation identity, HELD reason with failing assembly label or REVIEW_REQUIRED with full native/audit/restore/build evidence. No host.",
-    "recovery": "One new BUILD-02 only; check receipt and local journal before any repeat; preserve all prior receipts and scratch. No repeat after unknown or consumed execution.",
+    "recovery": "Consumed, no replay. Read only exact retained private parent terminal matching receipt SHA256; extract allowlisted chain status flags, no chain rebuild or trust changes. Review cause and authority before any new operation.",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "previous_operation": {
       "id": "LAP-P019-BUILD-01",
       "state": "RECONCILED",
@@ -2898,6 +2899,46 @@
         "review": "HELD_CONSUMED_NO_REPLAY",
         "limitations": "No failing assembly label or publisher in sanitised receipt; no restore/build, no host and no P0.19 credit."
       }
+    },
+    "receipt": {
+      "commit": "1e65ad50c7a586cb9420c0f64a8d187934b75af4",
+      "blob": "db5a920f34eb9a0e0744d322a858f90400c40198",
+      "ref": "refs/heads/receipts/workspace/lap-p019-build-02-workspace",
+      "path": "workspace/receipts/LAP-P019-BUILD-02-WORKSPACE.json",
+      "manifest_head": "000d3d639ab74efb502f12c0b61008f6ce4a9123",
+      "source_sha": "c968c0c77a0494928a01adb524fae719424bff97",
+      "source_tree": "950d1a51234e036264dc55074cd783bc8b450f98",
+      "runner_blob": "ae27517e5b9245ba31c2c26827359ca0ff382a6f",
+      "activation_blob": "7e3adb32211f30e653bf50bdea74c0f88f1a4970",
+      "adapter_blob": "d627557d49887e6a316764bff46a58b1d583dd7e",
+      "result": "HELD",
+      "reason": "TLS_CHAIN",
+      "phase": "TLS_METADATA",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "host_started": false,
+      "receipt_sha256": "6159e61356a7ffc5fad007f40b9fb946be4dc012ae7dbe4fdde28a305c83b702",
+      "elapsed_seconds": 1.848,
+      "peak_observed_scratch_bytes": 7716,
+      "review": "HELD_CONSUMED_NO_REPLAY",
+      "platform_admitted": true,
+      "tool_count": 14,
+      "additional_count": 6,
+      "archive_count": 13,
+      "build_document_count": 9,
+      "native_hash_match": true,
+      "tls": {
+        "metadata_gate": false,
+        "medium_key_access": false,
+        "browser_trust_verified": false,
+        "candidate_count": 1,
+        "san_localhost": true,
+        "server_auth_eku": true,
+        "validity": true,
+        "has_private_key_metadata": true,
+        "chain_valid": false
+      },
+      "limitations": "TLS chain status omitted from remote projection, available in exact retained private parent terminal; no audit, restore, compile, medium child or host."
     }
   },
   "authority": {
@@ -2907,7 +2948,7 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "LAP-P019-BUILD-02-WORKSPACE",
     "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
@@ -4064,6 +4105,46 @@
       "peak_observed_scratch_bytes": 567,
       "review": "HELD_CONSUMED_NO_REPLAY",
       "limitations": "No failing assembly label or publisher in sanitised receipt; no restore/build, no host and no P0.19 credit."
+    },
+    "d200_receipt": {
+      "commit": "1e65ad50c7a586cb9420c0f64a8d187934b75af4",
+      "blob": "db5a920f34eb9a0e0744d322a858f90400c40198",
+      "ref": "refs/heads/receipts/workspace/lap-p019-build-02-workspace",
+      "path": "workspace/receipts/LAP-P019-BUILD-02-WORKSPACE.json",
+      "manifest_head": "000d3d639ab74efb502f12c0b61008f6ce4a9123",
+      "source_sha": "c968c0c77a0494928a01adb524fae719424bff97",
+      "source_tree": "950d1a51234e036264dc55074cd783bc8b450f98",
+      "runner_blob": "ae27517e5b9245ba31c2c26827359ca0ff382a6f",
+      "activation_blob": "7e3adb32211f30e653bf50bdea74c0f88f1a4970",
+      "adapter_blob": "d627557d49887e6a316764bff46a58b1d583dd7e",
+      "result": "HELD",
+      "reason": "TLS_CHAIN",
+      "phase": "TLS_METADATA",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "host_started": false,
+      "receipt_sha256": "6159e61356a7ffc5fad007f40b9fb946be4dc012ae7dbe4fdde28a305c83b702",
+      "elapsed_seconds": 1.848,
+      "peak_observed_scratch_bytes": 7716,
+      "review": "HELD_CONSUMED_NO_REPLAY",
+      "platform_admitted": true,
+      "tool_count": 14,
+      "additional_count": 6,
+      "archive_count": 13,
+      "build_document_count": 9,
+      "native_hash_match": true,
+      "tls": {
+        "metadata_gate": false,
+        "medium_key_access": false,
+        "browser_trust_verified": false,
+        "candidate_count": 1,
+        "san_localhost": true,
+        "server_auth_eku": true,
+        "validity": true,
+        "has_private_key_metadata": true,
+        "chain_valid": false
+      },
+      "limitations": "TLS chain status omitted from remote projection, available in exact retained private parent terminal; no audit, restore, compile, medium child or host."
     }
   }
 }
