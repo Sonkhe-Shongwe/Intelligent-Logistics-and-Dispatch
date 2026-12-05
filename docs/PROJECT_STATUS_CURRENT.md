@@ -7,7 +7,7 @@
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
 | P0 | M0 feasibility/design | 18/20 (90%) | ACTIVE, M0 authorised |
-| P1 | M1 application foundation | Not assessed (formal checklist not yet baselined) | D205 bounded engineering overlap only; 8/10 delivery checks |
+| P1 | M1 application foundation | Not assessed (formal checklist not yet baselined) | D205 bounded engineering overlap only; 10/10 delivery checks; bounded overlap complete |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P4 | M4 simulation and recovery | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
@@ -18,7 +18,7 @@ Research 19/19 accepted (100%), separate from engineering; documentation remedia
 
 ## D-205 | Bounded P1 engineering delivery tracker
 
-5 December 2026. Owner requested macro delivery and visible percentage movement. Reporting baseline only, not formal P1 acceptance, authority expansion, a change to the P0 denominator or a measure of total labour/remaining effort. Ten equal-count engineering deliverables derived from the existing authorised D205 overlap and P1-A–D foundation scope; 8/10 verified at their stated historical synthetic scope (80%). The integrated final check requires evidence on the consolidated source, so historical component receipts do not imply latest integrated regression. No P2, local execution, deployment, distribution, new dependencies or physical acceptance inferred.
+5 December 2026. Owner requested macro delivery and visible percentage movement. Reporting baseline only, not formal P1 acceptance, authority expansion, a change to the P0 denominator or a measure of total labour/remaining effort. Ten equal-count engineering deliverables derived from the existing authorised D205 overlap and P1-A–D foundation scope; 10/10 verified at their stated synthetic scope (100%). The integrated final check requires evidence on the consolidated source, so historical component receipts do not imply latest integrated regression. No P2, local execution, deployment, distribution, new dependencies or physical acceptance inferred.
 
 | ID | Engineering deliverable | Status | Evidence or exit |
 | --- | --- | --- | --- |
@@ -30,8 +30,8 @@ Research 19/19 accepted (100%), separate from engineering; documentation remedia
 | E06 | Initial integrated shell and recovery states in browser | VERIFIED | [Shell-03](engineering/D203_SHELL_03_RESULT.json), B01–08; historical source, headless only |
 | E07 | Explicit Identity schema lifecycle with version checks and migration/admission negatives | VERIFIED | [Lifecycle-01](engineering/D205_LIFECYCLE_01_RESULT.json), L01–04 |
 | E08 | Secure restore-time session invalidation and elapsed expiry evidence | VERIFIED | [Lifecycle-01](engineering/D205_LIFECYCLE_01_RESULT.json), L05–06; controlled clock, not wall-clock observation |
-| E09 | Coherent operations shell with authentication/permission/error/recovery UX | OPEN | Actual browser tests for updated shell and truthful states, no P2 workflows |
-| E10 | Consolidated current-source integrated regression and D205 overlap exit review | OPEN | One reviewed integrated build, relevant database/auth/browser evidence, explicit residual physical and other release holds, traceability to retained scope |
+| E09 | Coherent operations shell with authentication/permission/error/recovery UX | VERIFIED | [Integration-01](engineering/D205_INTEGRATION_01_RESULT.json), B01–11 and A02/S03; W1 forbidden presentation not directly exercised |
+| E10 | Consolidated current-source integrated regression and D205 overlap exit review | VERIFIED | [Integration-01](engineering/D205_INTEGRATION_01_RESULT.json), 36/36, 106 IDs retained, residual holds below |
 
 Engineering deliverable formula: verified count / fixed 10 × 100; all other dispositions zero. Equal counts are transparent checkpoints, not estimated effort weights. No duplicate credit for regression, no new point for source preparation; reopen if evidence invalidated. Formal P1 checklist and acceptance remain unbaselined; P0 remains 18/20 (90%). P1-E launcher/physical evidence is outside D205 and still required at applicable gates.
 
@@ -41,7 +41,7 @@ Engineering deliverable formula: verified count / fixed 10 × 100; all other dis
 - Batch II: E09 + E10, coherent operations shell and consolidated regression. Reuse reviewed existing browser/functional methods, fresh audit/locked restore and one-use activation. Target 10/10 only after verified exits. No unrelated reruns; combine compatible checks, separate only when required by actual authority or method limits.
 - Batch III: P0.19 physical delivery path and P0.20 decision packet. Separate owner authority for any local execution, actual physical R01–09 and owner decision retained. P0.20 cannot be awarded from cloud tests. Formal P1 acceptance and P2 implementation require applicable separate authority.
 
-Batch I verified; next delivery batch is II. Report once per meaningful batch where practical rather than presenting each source edit as a milestone; mandatory write-ahead, actual terminal receipt and disarm still apply. If run is nonterminal, checkpoint and reconcile rather than issue another operation. No artificial percentage movement, arbitrary overall completion average or new approval.
+Batches I and II verified; next delivery batch is III. Report once per meaningful batch where practical rather than presenting each source edit as a milestone; mandatory write-ahead, actual terminal receipt and disarm still apply. If run is nonterminal, checkpoint and reconcile rather than issue another operation. No artificial percentage movement, arbitrary overall completion average or new approval.
 
 ## P0 engineering scorecard
 
@@ -148,3 +148,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D205 | Macro Batch I verified
 
 [Lifecycle-01 actual result](engineering/D205_LIFECYCLE_01_RESULT.json): 6/6 new lifecycle, 19/19 regression; E07/E08 verified, bounded engineering 8/10 (80%). P0 18/20 unchanged. No formal P1, physical or browser acceptance added. Workflow disarmed, R0. Batch II next.
+
+## D205 | Macro Batch II exit review
+
+[Integration-01 actual result](engineering/D205_INTEGRATION_01_RESULT.json), run 47517801530: one current-source build, exact 13 identities, full fresh audit, 25/25 functional/schema/auth/lifecycle and 11/11 actual headless-browser cases on isolated fixtures. E09/E10 verified; bounded overlap 10/10 (100%), not formal P1 or project-wide completion. Scope reconciled against D205: P1-A build, P1-B known-fixture versioning/seed/backup/restore, P1-C scoped Identity/API, P1-D operational shell and error states evidenced at synthetic scope; P1-E local launcher and physical proof outstanding. All 106 unique original FR/NFR IDs match current 106 unique trace IDs with no missing or extra; no individual AT acceptance credited. No P2 functionality, production release, local activation or distribution. W1 permission denial tested at API, distinct browser presentation not independently exercised; controlled-clock expiry, host reopen and blocked browser URL are not wall-clock expiry, process restart or physical outage. P0.19 R01–09, P0.20 decision/signoff, ordinary HTTPS trust, physical visual/keyboard and P0.17 release SBOM/notice/rights holds unchanged. Workflow disarmed, R0. Macro Batch III read-only delivery-path review next; no renewed local execution authority.

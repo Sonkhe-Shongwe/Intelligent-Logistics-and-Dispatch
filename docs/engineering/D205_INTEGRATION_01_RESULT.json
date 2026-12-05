@@ -1,0 +1,119 @@
+{
+  "operation_id": "LAP-D205-P1-INTEGRATION-01",
+  "run_id": 47517801530,
+  "job_id": 145667133328,
+  "run_attempt": 1,
+  "result": "SUCCESS",
+  "source_sha": "5a4450b623186d10468f8e0c2cef9c406e0c1282",
+  "source_tree": "5a61c658f6f0f3f1d299c89922afaab3620286bf",
+  "activation_sha": "4b4a433be1f99554f680eab47be17ba7ba29ab91",
+  "workflow_blob": "3667d578f7f3dcb93a2426de1db133385e3baea7",
+  "runner": "windows-2025",
+  "runner_image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "package_hashes_verified": 13,
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "reviewed_build_documents": 9,
+  "expected_imports": 2,
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "eb21d90712ca0547ca3ad1a9c38019dfef77479a27c37f1259e8ba22efd9143c",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "lifecycle": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      "L01_IDENTITY_VERSION_ADMITTED",
+      "L02_UNVERSIONED_DENIED",
+      "L03_LEGACY_BACKUP_AND_ADOPTION",
+      "L04_UNKNOWN_VERSION_AND_DRIFT_DENIED",
+      "L05_RESTORED_OLD_TICKET_DENIED_NEW_LOGIN",
+      "L06_CONTROLLED_CLOCK_EXPIRY"
+    ]
+  },
+  "auth": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      "A01_BOUNDED_CREDENTIALS",
+      "A02_CURRENT_ROLE_DENIAL",
+      "A03_COPIED_TICKET_REVOKED",
+      "A04_REAL_LOCKOUT"
+    ]
+  },
+  "migration": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      "M01_FRESH_VERSION_AND_BACKUP",
+      "M02_LEGACY_STARTUP_DENIED",
+      "M03_MIGRATION_BACKUP_REOPEN",
+      "M04_UNKNOWN_VERSION_DENIED",
+      "M05_TRANSACTION_ROLLBACK",
+      "M06_ORIGINAL_BACKUP_PRESERVED"
+    ]
+  },
+  "functional": {
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      "S01_HEALTH_SHELL_ANONYMOUS_DENIAL",
+      "S02_REAL_IDENTITY_LOGIN_COOKIE",
+      "S03_SCOPE_CSRF_NO_MUTATION",
+      "S04_COMMIT_DUPLICATE_CONFLICT_ORDER",
+      "S05_BACKUP_INTEGRITY_DIGEST",
+      "S06_LOGOUT",
+      "S07_HOST_REOPEN_RESUME",
+      "S08_RESTORED_BACKUP_RESUME",
+      "S09_CLEANUP"
+    ]
+  },
+  "browser": {
+    "passed": 11,
+    "total": 11,
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5",
+    "cases": [
+      "B01_ANONYMOUS_SHELL",
+      "B02_REAL_LOGIN",
+      "B03_TRANSACTION_RENDER",
+      "B04_SESSION_RELOAD",
+      "B05_VIEWPORT_REFLOW",
+      "B06_UNAVAILABLE_RECOVERY",
+      "B07_LOGOUT_DENIAL",
+      "B08_PERSISTED_SERVER_ORACLE",
+      "B09_SCOPE_CSRF_CONFLICT_FEEDBACK",
+      "B10_UNCERTAIN_WRITE_NO_REPLAY",
+      "B11_SESSION_ENDED_REAUTH"
+    ],
+    "cleanup": "PASS",
+    "mode": "Actual headless Chromium native CDP, exact ephemeral SPKI exception, separate fresh fixture"
+  },
+  "artifact_count": 0,
+  "workflow_disarm_commit": "3dfb329dd485a908ffdc2a21714dcc0096a99407",
+  "physical_acceptance": "NOT_RUN",
+  "process_restart": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "requirements_reconciliation": {
+    "original_count": 106,
+    "trace_count": 106,
+    "unique_original": 106,
+    "unique_trace": 106,
+    "missing": [],
+    "extra": [],
+    "catalogue_blob": "dd1f1f6cd5c1b1320a87186331b3bf70b82af74e",
+    "trace_blob": "42c835ffb4b92894d0cfe9a53b5b17d946366989",
+    "scope": "ID preservation only, not full individual AT acceptance"
+  },
+  "limitations": "Actual job logs and metadata, one job attempt 1, 36 distinct case markers, both cleanup markers. No whole-runner filesystem inspection. Existing checkout Node20 deprecation/forced Node24 warning separate from zero compiler warnings. Browser full W1 role-denied presentation not directly exercised (A02 actual API role denial; B09 actual cross-workspace/CSRF denial). CDP blocking not physical internet outage. Host reopen not actual process restart; expiry controlled clock not 30-minute wall-clock. No ordinary browser trust, physical keyboard/visual review, release artifact, P2 implementation or formal acceptance. Preserve P0.17 release notice/SBOM and other rights/security holds. Single fictional fixture; no full AT or G17/G18 claim."
+}
