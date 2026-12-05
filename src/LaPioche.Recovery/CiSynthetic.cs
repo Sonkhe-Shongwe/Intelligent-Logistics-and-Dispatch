@@ -19,8 +19,8 @@ internal static partial class CiSynthetic
     {
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
-             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")==Branch&&
-             Env("LAP_D203_SYNTHETIC")=="LAP-D205-P1-INTEGRATION-01"&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&((Env("GITHUB_REF")==Branch&&Env("LAP_D203_SYNTHETIC")=="LAP-D205-P1-INTEGRATION-01")||
+             (!shell&&Env("GITHUB_REF")=="refs/heads/main"&&Env("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main"&&Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"))&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert,CookieContainer? cookies=null)
