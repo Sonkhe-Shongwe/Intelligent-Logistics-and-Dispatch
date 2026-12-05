@@ -87,6 +87,8 @@ Historical M0 work-package inventory: 4/9 historically completed at bounded engi
 
 ## Current work and dependency order
 
+[Cloud Engineering V3](continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md): five standing CI lanes verified, [Milestone CI01 receipt](continuation/MILESTONE_CI_01_RESULT.json) records 42/42 hosted synthetic cases with one build. This is engineering evidence, not new acceptance; no score or phase movement.
+
 [Delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) governs. P0.19 physical proof NOT_RUN and P0.20 OPEN; owner deferred D214 before execution under D-215. D213 earlier-source compilation passed at owner-reported evidence scope; D202 historical unknown child exit preserved. Bounded D205 P1 engineering 10/10, not formal P1 acceptance. P0 remains 18/20 (90%); P0.16 binary publication and P0.17 release holds retained, P0.18 approved local-only deferral. [Live state](../CONTINUATION_STATE.json) owns next action. [Prior full status and historical evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/f6cbcfa13763275eea45f49fe96732bcd85e6759/docs/PROJECT_STATUS_CURRENT.md) remain available. No formal phase advancement.
 
 ## Required reporting at every substantive checkpoint
@@ -98,6 +100,8 @@ Historical M0 work-package inventory: 4/9 historically completed at bounded engi
 5. Next single actionable dependency; owner signoff/phase advancement and restricted operations remain separate. Recompute projection from scorecard after meaningful changes; do not award points for documentation or planning alone unless exact check explicitly requires it.
 
 ## Historical evidence and audit
+
+The following dated records describe their own historical scope and dependencies; they are not current next actions. Resolve live state and the current-work section above. D214 was retired unexecuted under D215.
 
 [Archived checkpoint log](PROJECT_STATUS_HISTORY_2026-12-01.md) preserves earlier log entries. [Immutable pre-audit scorecard](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/54684f5d43af32839cf54ff36b1412c6ef4701fa/docs/PROJECT_STATUS_CURRENT.md) preserves its complete original text including the previous current-work narrative. [Latest repository documentation audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md) records preservation and checks; [earlier focused audit](engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_ROUTING.md) retained. The current scorecard alone governs earned acceptance; historical percentages are not current.
 

@@ -40,16 +40,6 @@ Owner-local [inventory](../engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) now es
 
 Follow [delivery policy](DELIVERY_EXECUTION_POLICY.md): use established toolchain and prior accepted proof components first; prefer cloud for platform-neutral engineering within verified-free, exact bounded authority. Bundle necessary device-specific checks into a single reviewed owner handoff where practical. Retain actual physical/outage evidence and all security, cost, activation, write-ahead, reconciliation and disarm requirements. No new CI activation or runner entitlement is implied. Report actual feature/exit evidence rather than preparatory activity.
 
-## D-216 | Documentation-only standing CI
+## Standing CI D216–D220
 
-Owner approved the first narrow [Cloud Engineering V3 lane](CLOUD_ENGINEERING_V3_PROPOSAL.md). [Documentation workflow](../../.github/workflows/document-health.yml), exact request marker or manual dispatch, public standard ubuntu-24.04, read-only, one job/10 minutes, logs-only and no automatic retry. This supersedes individual one-use activation/disarm only for reviewed documentation validation. All other workflows retain existing authority, physical proof and R0 controls. Actual first run pending verification.
-
-D216 first lane verified by [CI02 successful result](DOCUMENT_HEALTH_CI_02_RESULT.json), run 47555547773, exact source fa2483f03446b15408704514d3fd84f89eede2f4; CI01 failure and correction retained. No extra run from evidence-only checkpoint. Future product CI lanes remain separately gated.
-
-D217 narrow Fast CI compile-only lane: [workflow](../../.github/workflows/fast-ci.yml), [request](FAST_CI_REQUEST.json). Existing D208 build section without process invocation. Standard public windows-2025, no runtime/browser or local activity; other lanes separately gated. No acceptance movement.
-
-D217 [compile success](FAST_CI_01_RESULT.json) verified. D218 [Integration CI](../../.github/workflows/integration-ci.yml) adds existing 25 non-browser synthetic cases only, reuses shared compile-only script, exact new workflow guard. No browser, independent process, physical or phase advance.
-
-D218 [Integration CI success](INTEGRATION_CI_01_RESULT.json) verified. D219 [Browser CI](../../.github/workflows/browser-ci.yml) adds existing 11 browser-only checks, reuses shared compile script and exact shell guard. No independent process, local proof or phase advance.
-
-D219 [Browser CI success](BROWSER_CI_01_RESULT.json) verified. D220 [Milestone CI](../../.github/workflows/milestone-ci.yml) consolidates existing documentation, one audited build and 42 hosted cases, including six independent process cases. No local physical or phase credit.
+Five approved, individually verified reusable workflows are now operational. Use the [current operating guide](CLOUD_ENGINEERING_V3_PROPOSAL.md) for lane selection and exact approval/evidence links. Earlier one-use controls remain binding for other operations. Strict R0 and physical boundaries unchanged. [Prior complete cloud workflow](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md).

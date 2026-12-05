@@ -90,22 +90,6 @@ After terminal reconciliation, keep the active or latest terminal operation iden
 
 The full authority and Workspace records at [first remediation revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/03c6496666b084dd077d345cf0ce882611aeb8e3/CONTINUATION_STATE.json) remain immutable. Live authority.approved is a routing summary, not approval; resolve authority.history and the decision register before consequential execution. A terminal Workspace may retain only current binding, direct reader dependencies and unresolved safety evidence; resolve workspace.history for all other fields. Do not compact READY/ISSUED/UNKNOWN data. Any successor needing archived fields must explicitly rehydrate exact values at the pinned commit and validate applicable authority; archived commands are not executable. Existing schema 1 and operation status semantics unchanged. No CI, runtime or phase authority granted.
 
-## D-216 | Standing documentation CI exception
+## Standing CI D216–D220
 
-Routine deliberate documentation validation under the exact approved D216 mandate uses a permanent workflow and request marker, not a separate one-use activation/disarm. Verify live visibility/R0, exact source and workflow, one active job, first attempt, terminal outcome and no artifacts before another request. No general source-test or phase authority. Existing operation and archive controls remain; pending operation is a validation hold.
-
-## D217 | Standing Fast CI
-
-Apply exact [D217 mandate](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved): deliberate main marker, exact reviewed source subtree/event HEAD, fixed build inputs, public standard Windows, read-only logs-only, one job/15 minutes/first attempt, fresh audit and locked graph. No per-run disarm for this lane. No runtime or phase authority. Reconcile before another request.
-
-## D218 | Standing Integration CI
-
-Follow exact [D218 mandate](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved). Existing non-browser suite only; deliberate reviewed marker, exact source/attempt, locked graph/full fresh audit, bounded synthetic localhost, no artifacts or per-run disarm. Reconcile before next request. No phase or physical credit.
-
-## D219 | Standing Browser CI
-
-Follow exact [D219 mandate](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved). Existing browser suite only, deliberate reviewed marker, exact source/attempt, audited graph, existing runner browser and Node, scoped synthetic localhost trust and owned cleanup. No artifacts or per-run disarm. Reconcile before next request; no phase or physical credit.
-
-## D220 | Standing Milestone CI
-
-Follow exact [D220 mandate](../DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved). One deliberate reviewed main marker and one standard public Windows job, existing documentation validator and one build followed by 25+11+6 synthetic cases. Exact workflow guards, no artifacts, first attempt, no replay. Reconcile before next request; physical and formal acceptance unchanged.
+Follow the [operating guide](CLOUD_ENGINEERING_V3_PROPOSAL.md) and exact D216–D220 decisions. Reconcile terminal run receipts across all lanes before a fresh deliberate request, verify public R0, exact source/workflow/attempt, no artifacts, and retain failures. Only these scoped standing lanes omit individual write-ahead/disarm. No physical substitution or automatic acceptance. Terminal CI summaries may retain receipt and run identities instead of repeating scope/trigger text; full prior state at [verified milestone snapshot](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/CONTINUATION_STATE.json). Do not compact pending requests or unresolved evidence. [Prior complete protocol](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/PROTOCOL.md).

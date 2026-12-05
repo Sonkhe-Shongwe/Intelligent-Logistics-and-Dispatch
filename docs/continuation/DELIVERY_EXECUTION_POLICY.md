@@ -74,18 +74,6 @@ Owner: "yes and dont worry to much about security ill make the reposityy prive a
 
 D-211: one narrow exact reviewed Administrator compile-only restore/build/publish exception using existing SDK and 13 retained archives, isolated staging, fresh official full NuGet audit, exact source/imports/native/output verification and bounded execution. No elevated runtime/browser. D207 terminals unchanged; D204/D206 retired. Direct apphost preparation only; separate physical activation and any trust decision. No acquisition, installation, distribution, visibility change, deployment or phase advancement. [Handoff](../engineering/D211_LOCAL_COMPILE_HANDOFF.md).
 
-## D-215 | Document health remediation and deferred local operation
+## D215–D220 | Document health and standing CI
 
-Follow [document health V3](DOCUMENT_HEALTH_V3.md). Retire the explicitly unexecuted D214 handoff, not the P0.19 requirement. Use exact archived references instead of recursive operation history; do not copy historical commands into live routing. Preserve existing authority and Workspace compatibility, reduce repeated status narratives, validate requirements and score arithmetic on documentation checkpoints. Permanent CI remains a proposal until separately authorised. No new technical execution or phase authority.
-
-For D-215 documentation remediation, [document health V3](DOCUMENT_HEALTH_V3.md) describes the compact terminal authority/Workspace layout and immutable recovery. [Cloud Engineering V3 proposal](CLOUD_ENGINEERING_V3_PROPOSAL.md) is PROPOSED only; existing one-use activation controls remain binding until an explicit bounded amendment. Reuse repo_flow.py for structural validation; no competing framework or automatic phase progress.
-
-D-216 approved narrow standing documentation CI exception: [Cloud Engineering V3](CLOUD_ENGINEERING_V3_PROPOSAL.md). All other CI and technical gates unchanged. No unreviewed automatic execution, duplicate validation requests or product acceptance claims.
-
-D217 bounded [Fast CI compile-only lane](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved for reviewed source requests, exact dependencies and full fresh audit. No broader runtime or CI permission; physical deferral unchanged.
-
-D218 bounded [Integration CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 25 non-browser synthetic checks; exact source, locked audit, fictional disposable fixture, no browser/independent process/local/deployment or phase authority.
-
-D219 bounded [Browser CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 11 synthetic Chromium checks with runner-provided tools, exact reviewed source and full audit. No independent process, owner-local, external provider or phase authority.
-
-D220 bounded [Milestone CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for consolidated existing documentation and 42 synthetic cases with one audited compile. No broader runtime, local, external provider, deployment or phase authority.
+Follow [document health V3](DOCUMENT_HEALTH_V3.md) and the [current CI operating guide](CLOUD_ENGINEERING_V3_PROPOSAL.md). Retire D214, not P0.19. Archive terminal histories by immutable reference, preserve reader dependencies and outstanding evidence; one authoritative document per concern. Five narrowly approved lanes are verified; select the smallest adequate lane rather than repeatedly running full regression. No other execution, local proof, expenditure, deployment or phase authority. [Prior full delivery policy](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/DELIVERY_EXECUTION_POLICY.md).

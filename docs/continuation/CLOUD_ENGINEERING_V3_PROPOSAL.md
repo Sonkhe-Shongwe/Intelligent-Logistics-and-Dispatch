@@ -1,63 +1,30 @@
-# Cloud Engineering V3 | Documentation CI approved; later lanes proposed
+# Cloud Engineering V3 | Current operating guide
 
-5 December 2026. D-215 documentation preparation only. Existing [cloud workflow](CLOUD_ENGINEERING_WORKFLOW.md), D-203/D-205/D-208 exact approvals, R0 and one-use operation rules remain normative until a specific owner amendment. No .github/workflows file or CI activation is introduced here. P0.19 deferred, P0.20 open, P1 bounded engineering overlap complete, no formal phase advancement.
+5 December 2026. All five permanent lanes approved and actually verified under D216–D220. This guide is a routing summary, not new authority. Exact [decisions](../DECISIONS.md) and [cloud R0 policy](CLOUD_ENGINEERING_WORKFLOW.md) govern; [live state](../../CONTINUATION_STATE.json) owns pending work. [Original proposal and incremental implementation history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md) preserved at the exact revision.
 
-## Recommended first implementation
+## Lane selection
 
-One reusable documentation validation lane before broader build/test automation. Reuse existing [repo_flow.py](../../scripts/repo_flow.py) rather than duplicate its structural checks. Invoke its read-only validate(index=False) function on an exact detached Git checkout using existing Python standard library and Git, not sync/push actions. Verify pinned checkout action full SHA and standard Ubuntu image entitlement before approval; no extra packages, credentials, persistent caches or artifacts. The existing validator expects terminal operation state; report a pending operation as a hold, not a reason to change state. Add only missing semantic checks: P0 row arithmetic, unique task references, immutable archive pointer resolution and non-replay disposition. Treat semantic correctness, security and external link verification as separate reviews. Keep run logs bounded and sanitised.
+| Lane and exact decision | Scope | Workflow | Last first-lane evidence |
+| --- | --- | --- | --- |
+| [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI02 PASS](DOCUMENT_HEALTH_CI_02_RESULT.json), 8s |
+| [D217](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved) Fast | Locked audited compile; unit tests NOT_RUN | [Workflow](../../.github/workflows/fast-ci.yml) | [CI01 PASS](FAST_CI_01_RESULT.json), 40s |
+| [D218](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved) Integration | 25 existing non-browser synthetic cases | [Workflow](../../.github/workflows/integration-ci.yml) | [CI01 PASS](INTEGRATION_CI_01_RESULT.json), 53s |
+| [D219](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved) Browser | 11 existing Chromium shell cases | [Workflow](../../.github/workflows/browser-ci.yml) | [CI01 PASS](BROWSER_CI_01_RESULT.json), 51s |
+| [D220](../DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved) Milestone | Documentation, one audited compile, 25+11+6 existing synthetic cases | [Workflow](../../.github/workflows/milestone-ci.yml) | [CI01 PASS](MILESTONE_CI_01_RESULT.json), 84s |
 
-## Staged operating model
+Select Documentation for document-only changes, Fast for compilation-only changes, Integration for backend regression, Browser for frontend regression, Milestone for coherent full regression or relevant shared changes. Do not run every lane on each change; Milestone covers their present verification scope once. It is not release or formal phase acceptance. No dedicated unit-test project exists. Scope expansion requires applicable approval, not merely changing a marker.
 
-| Lane | Trigger after approval | Scope |
-| --- | --- | --- |
-| Documentation | Meaningful authorised documentation-only change or deliberate dispatch | Existing structural validation plus narrow state/score checks |
-| Fast build | Authorised source change | Locked compile and focused unit checks |
-| Integration | Authorised affected component change | Relevant auth/database/API and recovery regression |
-| Browser | Authorised coherent vertical slice | Existing reviewed synthetic end-to-end checks |
-| Milestone | Explicit acceptance boundary | Applicable consolidated regression, not physical proof |
+## Request and reconcile
 
-Start with the documentation lane only. Later lanes require their own exact scope and acceptance review; no new P2 development. Use reviewed existing toolchain and packages, no routine upgrades. Separate documentation triggers from code triggers; avoid redundant runs, use one active job, 10-minute documentation timeout and no automatic retry. Read-only contents permission, checkout credentials not persisted, no external services, no untrusted fork/PR code, no artifact/cache storage, no paid runner, no deploy. No automatic merge or automatic phase acceptance. Record exact source revision, workflow revision, run/attempt and exit, with review of failures before corrective work. No blind replay.
+1. Resolve live main, read state, exact decision and affected files. Confirm public repository and current free standard hosted entitlement. [Official billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Stop if private/uncertain. No paid runner, package identity changes, deployment, distribution or real data.
+2. Inspect queued/in-progress runs across all workflows, pending operation and Workspace state. Select one lane. Separate concurrency groups are per-lane; cross-lane single-request discipline is procedural, not globally enforced. Do not dispatch multiple lanes or combine marker changes. Documentation also supports explicit main manual dispatch under D216; prefer reviewed request marker for reconstructable evidence.
+3. Use a fresh distinct request ID and exact reviewed source basis/tree (product lanes), update only the selected marker and live request routing, publish non-force with expected HEAD. [Documentation marker](DOCUMENT_HEALTH_CI_REQUEST.json), [Fast](FAST_CI_REQUEST.json), [Integration](INTEGRATION_CI_REQUEST.json), [Browser](BROWSER_CI_REQUEST.json), [Milestone](MILESTONE_CI_REQUEST.json). Never rerun consumed/unknown attempts. Evidence-only commits do not change markers.
+4. Verify exact run/head/attempt/job, logs and expected individual case identities, cleanup and zero artifacts; preserve failure evidence, correct only within scope, then use a fresh reviewed request if necessary. Two consecutive failures on same objective require root-cause review before further execution. Terminal receipt contains source/tool identities and limitations. No automatic credit or merge. No background promises.
 
-## Authority decision requested
+## Fixed implementation
 
-Proposed narrowly scoped amendment: permit preparing and publishing one permanent reusable documentation workflow using standard free public GitHub-hosted runner, exact reviewed pinned action/tool inputs, read-only token, logs-only evidence, one active run at a time, no automatic retry and bounded timeout; permit routine documentation validation within that mandate without individual one-use write-ahead/disarm, provided actual public visibility and strict R0 eligibility are verified before activation and no private data or source deployment is involved. Select exact initial trigger and pin in the implementation review; until approved, no activation. If repository becomes private or free eligibility cannot be verified, stop affected hosted execution. Existing restricted operations and physical acceptance retain their separate gates. No blanket build/test authority inferred from documentation approval.
+D216 standard ubuntu-24.04, 10 minutes; product lanes standard windows-2025 x64, 15 minutes; one job, first attempt only, main/public guards, contents:read, pinned checkout fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09, exact HEAD, no persisted credentials, cache, uploaded artifacts or secrets. Existing [documentation validator](../../scripts/document_health_ci.py) wraps [repo_flow.py](../../scripts/repo_flow.py); [shared compile](../../scripts/fast-ci.ps1), [integration](../../scripts/integration-ci.ps1), [browser/milestone controller](../../scripts/browser-ci.ps1). Existing SDK 10.0.404, runtime 10.0.15, 13 pinned NuGet archives, full fresh audit and locked restoration, reviewed build inputs; runner-provided Python/Chrome/Node only. Synthetic localhost identity/fixtures and owned cleanup remain bounded by exact approvals. Runner image or tool drift fails closed where pinned; no automatic upgrades. No physical proof, owner-local runtime or new production provider scope inferred.
 
-Success criteria: actual successful bounded run on verified revision, a known-negative fixture rejected without modifying canonical state, no unexpected triggers or stored artifacts, evidence review and no acceptance-score movement. Runtime lanes remain future decisions. No timing or speedup claim until measured.
+## Observed evidence and residual risks
 
-## D-216 approval and implementation
-
-Owner approved the first documentation-only mandate on 5 December 2026. [Documentation workflow](../../.github/workflows/document-health.yml); [validator](../../scripts/document_health_ci.py); [first request](DOCUMENT_HEALTH_CI_REQUEST.json). Exact deliberate main marker path selected instead of broad docs globs, avoiding redundant receipt commits; manual dispatch available on main. Pinned official Checkout v5 commit fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09; standard ubuntu-24.04; full history for archive resolution; no persisted credentials. No application build lane. Official [billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [standard runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) rechecked; live public metadata confirmed. First run subsequently reconciled below. No acceptance movement.
-
-[CI01 terminal failure](DOCUMENT_HEALTH_CI_01_RESULT.json) proved workflow execution and negative checks, exposing three pre-existing broken links. Three exact corrections and fresh request CI02; no scope expansion or automatic retry.
-
-## Verified first lane
-
-[CI02 successful receipt](DOCUMENT_HEALTH_CI_02_RESULT.json), exact tested HEAD fa2483f03446b15408704514d3fd84f89eede2f4, run 47555547773, job 145784837719, attempt 1: both negative fixtures and structural/semantic checks PASS; 655 tracked files, 2433 internal links, 106 requirements; no artifacts. [CI01 failure](DOCUMENT_HEALTH_CI_01_RESULT.json) retained; all three link defects corrected. Documentation-only D216 mandate remains active. Further application build/integration/browser/milestone lanes remain PROPOSED, not authorised. Evidence-only checkpoint does not trigger validation.
-
-## D217 | Fast CI implementation
-
-[Workflow](../../.github/workflows/fast-ci.yml), [compile-only script](../../scripts/fast-ci.ps1), [first request](FAST_CI_REQUEST.json). Deliberate reviewed source requests only, same pinned dependency graph and existing D208 restore/compile method; no new dependencies or application launch. No standalone unit-test project, so tests NOT_RUN. Other lanes proposed; first actual outcome pending.
-
-## D217 verified Fast CI
-
-[Fast CI01 receipt](FAST_CI_01_RESULT.json): exact updated source compiled on Windows in 40 seconds, 13 packages, full audit, zero warnings/errors, cleanup, zero artifacts; no unit tests/runtime.
-
-## D218 | Integration CI
-
-[Workflow](../../.github/workflows/integration-ci.yml), [script](../../scripts/integration-ci.ps1), [request](INTEGRATION_CI_REQUEST.json). Reuse compile-only script with parameter limited to two known workflows/markers; existing synthetic suite gains narrowly scoped main entry for non-browser only. 25 expected distinct case markers, cleanup and zero artifacts; actual result pending. Historical guarded routes unchanged. Browser and milestone remain proposed.
-
-## D218 verified Integration CI
-
-[Integration CI01 receipt](INTEGRATION_CI_01_RESULT.json): all 25 distinct cases passed, 53 seconds, clean build/full audit/zero artifacts; no browser or independent process.
-
-## D219 | Browser CI
-
-[Workflow](../../.github/workflows/browser-ci.yml), [script](../../scripts/browser-ci.ps1), [request](BROWSER_CI_REQUEST.json). Shared compile script limited to known workflow/marker pairs, existing synthetic browser path authorised only in exact main workflow; 11 distinct case markers, browser cleanup and zero artifacts expected. Actual result pending. Milestone lane remains proposed.
-
-## D219 verified Browser CI
-
-[Browser CI01 receipt](BROWSER_CI_01_RESULT.json): 11/11 actual cases, 51 seconds, clean build/audit, zero artifacts and cleanup. No independent process or physical proof.
-
-## D220 | Milestone CI
-
-[Workflow](../../.github/workflows/milestone-ci.yml), [shared controller](../../scripts/browser-ci.ps1), [request](MILESTONE_CI_REQUEST.json). One Windows job runs the existing documentation validator before one audited compile, then 25 integration, 11 browser and six independent process checks sequentially. Existing guards retained, exact milestone-specific guards added; no runtime in compile helper. No new packages or production activation. Actual outcome pending. No formal acceptance movement.
+[Milestone CI01](MILESTONE_CI_01_RESULT.json) verified 42 unique case markers, 670 files, 2490 links, 106 requirements, two negative fixtures, 13 packages, zero compiler warnings/errors, 1291ms independent hosted process restart and zero artifacts at the exact tested revision. 84s elapsed, not an estimate of future runs. One build replaces repeated builds by construction; not a controlled speed benchmark. [CI01 documentation failure](DOCUMENT_HEALTH_CI_01_RESULT.json) retained (three corrected relative links). Structural checks exclude external URLs, anchors, exhaustive security/privacy and semantic correctness. Historical approvals/receipts and state retained; no new acceptance points. P0.19 deferred, P0.20 open; formal P1 not baselined. Further CI infrastructure work only for material defects or new authorised delivery needs.

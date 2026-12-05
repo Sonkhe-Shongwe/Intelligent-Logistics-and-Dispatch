@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MILESTONE-CI-01-REQUESTED",
-    "parent_sha": "2e3612fed34af37be3188aa99895db60ace7a475",
+    "id": "CLOUD-V3-CONSOLIDATION-DOC-CI03",
+    "parent_sha": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
     "date": "2026-12-05",
-    "scope": "Reconcile Browser CI and establish one-build consolidated regression",
+    "scope": "Reconcile 42-case milestone; consolidate CI governance and validate documentation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,20 +150,18 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Reconcile actual MILESTONE-CI-01 run: documentation and negative fixtures, exact source, audit, one clean build, all 42 distinct cases and owned cleanup, no artifacts. No replay or phase advancement.",
+    "next_action": "Reconcile fresh documentation CI03 for the consolidated guidance, then review delivery sequencing with owner. No P0.19 replay or formal phase advancement.",
     "read": [
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      ".github/workflows/milestone-ci.yml",
-      "scripts/browser-ci.ps1",
-      "docs/continuation/MILESTONE_CI_REQUEST.json",
-      "docs/continuation/BROWSER_CI_01_RESULT.json",
-      "docs/DECISIONS.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/continuation/DOCUMENT_HEALTH_V3.md",
+      "docs/continuation/MILESTONE_CI_01_RESULT.json",
+      "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/DECISIONS.md"
     ],
     "after": [
-      "D219 existing 11-case browser-only synthetic lane requested; independent process and physical acceptance excluded.",
-      "Browser CI01 actual PASS: 11/11 cases, 51s, clean build/audit/cleanup, zero artifacts.",
-      "D220 one-job consolidated milestone requested: documentation, one compile, 42 existing synthetic cases. No physical or formal acceptance."
+      "Milestone CI01 verified: 42/42, 84s, one audited build, 1291ms hosted restart, no artifacts.",
+      "Five lanes consolidated; exact prior CI state preserved at 8a0824b0576a5a45bcb976ba261c7a29ad89b5c3. Fresh documentation-only validation requested."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -248,7 +246,7 @@
     }
   },
   "authority": {
-    "approved": "Routing summary only; not execution authority. DECISIONS.md owns explicit approvals, precedence and exact scope; retrieve applicable decisions and archived full approval text before acting. D-155 strict R0/no billing and D-156 proportionate assurance; D-193/D-197 delivery and stable toolchain; D-207 all owner terminals Administrator, separate medium-integrity runtime; D-209/D-210 existing development repo, owner-controlled future visibility/portfolio, no separate private delivery repo; D-203/D-205/D-208 limited synthetic engineering only, completed bounded scope not formal P1 approval; D-215 D214 retired unexecuted, P0.19 deferred not waived, documentation remediation authorised only. D216 standing documentation-only CI mandate approved; no other CI activation, runtime, deployment, acquisition, expenditure or phase advancement. Earlier approvals are not blanket authority; resolve exact applicable scope and disposition. D217 standing reviewed Fast CI compile only, exact locked graph/fresh audit, no runtime, new dependency or phase authority. D218 standing existing non-browser synthetic integration checks only, disposable Windows runner, no physical or phase authority. D219 standing existing synthetic browser shell checks only, disposable Windows runner; no physical or phase authority. D220 standing existing consolidated hosted synthetic milestone only, one build, 42 cases and documentation; no physical or phase authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
@@ -514,28 +512,14 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-02",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-03",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
-    "source_basis": "2f5bbf25078d4a127774e93baf41f7a509b79398",
-    "runner": "ubuntu-24.04",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-    "trigger": "main push exact request path; manual dispatch main; public only; attempt 1",
-    "expected": "actual run receipt; no automatic retry",
     "additional_expenditure_zar": 0,
-    "previous": {
-      "request_id": "DOCUMENT-HEALTH-CI-01",
-      "result": "FAIL",
-      "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json"
-    },
-    "result": "PASS",
-    "tested_head": "fa2483f03446b15408704514d3fd84f89eede2f4",
-    "run_id": 47555547773,
-    "job_id": 145784837719,
-    "attempt": 1,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json",
-    "artifacts": 0
+    "source_basis": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
+    "previous_verified_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json"
   },
   "fast_ci": {
     "authority": "D-217",
@@ -543,10 +527,7 @@
     "request_id": "FAST-CI-01",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "77b9d6421356a9400eac0b90f79988008e28effa",
     "source_tree": "b7051f555a98c7fb6bc153e77bca9365874861e0",
-    "runner": "windows-2025",
-    "scope": "Locked compile only; no runtime or unit tests",
     "additional_expenditure_zar": 0,
     "result": "PASS",
     "tested_head": "6d56c9f7934ee6840002a15b0d23aa0a88e66505",
@@ -561,9 +542,7 @@
     "request_id": "INTEGRATION-CI-01",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "f97fd662d691a8dd00fe519ec962174be2fa35a0",
     "source_tree": "b08742d05b0a53f7346f1eebb1547fdfa160d3ff",
-    "scope": "Existing 25 non-browser synthetic integration checks only; no independent process, local proof or deployment",
     "additional_expenditure_zar": 0,
     "result": "PASS",
     "tested_head": "ee6bfc248b401be3a6253d8256c2c08b53fd05f2",
@@ -578,9 +557,7 @@
     "request_id": "BROWSER-CI-01",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "d5d52f4d792ad3e051ea7906fc1626fc1d8d48de",
     "source_tree": "98ae458e855b54715e83a133aa55601884e259ff",
-    "scope": "Existing 11 Chromium synthetic shell checks only; no independent process, local proof or deployment",
     "additional_expenditure_zar": 0,
     "result": "PASS",
     "tested_head": "32c2551b562cc21bf785ca42cc1124b598611e4f",
@@ -591,13 +568,17 @@
   },
   "milestone_ci": {
     "authority": "D-220",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "MILESTONE-CI-01",
     "workflow": ".github/workflows/milestone-ci.yml",
     "marker": "docs/continuation/MILESTONE_CI_REQUEST.json",
-    "source_basis": "2e3612fed34af37be3188aa99895db60ace7a475",
     "source_tree": "00535389125afc4432774a2f382ea4444d973b6c",
-    "scope": "Existing documentation validator, one audited compile, 25 integration, 11 browser, 6 independent hosted process cases; no local physical or formal acceptance",
-    "additional_expenditure_zar": 0
+    "additional_expenditure_zar": 0,
+    "result": "PASS",
+    "tested_head": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
+    "run_id": 47558018695,
+    "job_id": 145792618910,
+    "receipt": "docs/continuation/MILESTONE_CI_01_RESULT.json",
+    "artifacts": 0
   }
 }
