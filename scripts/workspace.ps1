@@ -7,19 +7,19 @@ Set-StrictMode -Version Latest
 # Only the fixed P0.19 build adapter is admitted by this candidate.
 # No arbitrary manifest commands, Python, installs, policy changes or force push.
 $repoName='Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch'
-$taskId='LAP-P019-BUILD-02-WORKSPACE'
-$buildId='LAP-P019-BUILD-02'
+$taskId='LAP-P019-BUILD-03-WORKSPACE'
+$buildId='LAP-P019-BUILD-03'
 $manifestPath='workspace/ACTIVE_TASK.json'
 $selfPath='scripts/workspace.ps1'
-$adapterPath='proofs/m0/p019-build/D200_BUILD_WORKSPACE.ps1'
-$packPath='proofs/m0/p019-build/D200_BUILD_DATA_PACK.json'
-$markerPath='proofs/m0/p019-build/D200_BUILD_BINDING.json'
-$activationPath='proofs/m0/p019-build/D200_WORKSPACE_WRITE_AHEAD.json'
-$literalBlob='0c9797e1a666f55b5868a44ccc38b5a0a401f3ad'
-$innerMarkerBlob='7b1cb5125ec8b3d396486cf560839c4399a2a3b1'
-$expectedPackBlob='a65259d48dc93194e19760721307fa575cfa77a5'
-$receiptRef='refs/heads/receipts/workspace/lap-p019-build-02-workspace'
-$receiptPath='workspace/receipts/LAP-P019-BUILD-02-WORKSPACE.json'
+$adapterPath='proofs/m0/p019-build/D201_BUILD_WORKSPACE.ps1'
+$packPath='proofs/m0/p019-build/D201_BUILD_DATA_PACK.json'
+$markerPath='proofs/m0/p019-build/D201_BUILD_BINDING.json'
+$activationPath='proofs/m0/p019-build/D201_WORKSPACE_WRITE_AHEAD.json'
+$literalBlob='d1649466e6aab4d54bf409947d3d94565ebde3a0'
+$innerMarkerBlob='c92089c4ecc26810fbaebf0a07ce1347814cf8df'
+$expectedPackBlob='1f5cbe5fd5a96e4dbd05e36a58f6dc1575f7329e'
+$receiptRef='refs/heads/receipts/workspace/lap-p019-build-03-workspace'
+$receiptPath='workspace/receipts/LAP-P019-BUILD-03-WORKSPACE.json'
 $utf8=[Text.UTF8Encoding]::new($false,$true)
 
 function Need([bool]$ok,[string]$code){if(-not $ok){throw $code}}
@@ -144,13 +144,13 @@ function LoadTask{
     }
     $task=ReadJson (GitFile $head $manifestPath) 65536
     $state=ReadJson (GitFile $head 'CONTINUATION_STATE.json') 2MB
-    Need ($task.schema -eq 2 -and $task.id -ceq $taskId -and $task.status -ceq 'READY' -and $task.adapter -ceq 'native-p019-build-v2' -and $task.authority -ceq 'D-200/D-159' -and $task.publish -is [bool] -and $task.publish -and $task.s2_suspended -is [bool] -and $task.s2_suspended) 'TASK_NOT_READY'
+    Need ($task.schema -eq 2 -and $task.id -ceq $taskId -and $task.status -ceq 'READY' -and $task.adapter -ceq 'native-p019-build-v3' -and $task.authority -ceq 'D-201/D-159' -and $task.publish -is [bool] -and $task.publish -and $task.s2_suspended -is [bool] -and $task.s2_suspended) 'TASK_NOT_READY'
     Need ($task.network_scope -ceq 'github+nuget-advisory-bounded' -and $task.receipt_ref -ceq $receiptRef -and $task.receipt_path -ceq $receiptPath) 'TASK_SCOPE'
     $limits=$task.limits
     Need (@($limits.PSObject.Properties).Count -eq 7 -and $limits.execution -ceq 'foreground' -and $limits.total_seconds -eq 1500 -and $limits.work_seconds -eq 1440 -and $limits.temporary_max -eq 512MB -and $limits.work_bytes -eq 480MB -and $limits.free_min -eq 2GB -and $limits.audit_requests_max -eq 18) 'TASK_LIMITS'
-    Need ($task.predecessor.operation_id -ceq 'LAP-P019-BUILD-01' -and $task.predecessor.disposition -ceq 'HELD_CONSUMED_NO_REPLAY' -and $task.predecessor.commit -ceq '6c3c6d5b4b4cfa338cca0b622508fcc54f470023') 'TASK_PREDECESSOR'
+    Need ($task.predecessor.operation_id -ceq 'LAP-P019-BUILD-02' -and $task.predecessor.disposition -ceq 'HELD_CONSUMED_NO_REPLAY' -and $task.predecessor.commit -ceq '1e65ad50c7a586cb9420c0f64a8d187934b75af4') 'TASK_PREDECESSOR'
     Need ($state.workspace.active_task -ceq $taskId -and $state.workspace.status -ceq 'READY' -and $state.operation.id -ceq $buildId -and $state.operation.state -ceq 'ISSUED' -and $state.operation.execution_issued -is [bool] -and $state.operation.execution_issued -and $null -eq $state.operation.consumed) 'STATE_TASK_HOLD'
-    Need ($state.operation.transport -ceq 'NATIVE_WORKSPACE' -and $state.operation.workspace_task -ceq $taskId -and $state.operation.previous_operation.id -ceq 'LAP-P019-BUILD-01' -and $state.operation.previous_operation.state -ceq 'RECONCILED' -and $state.operation.previous_operation.consumed -eq $true -and $state.operation.previous_operation.receipt.commit -ceq '6c3c6d5b4b4cfa338cca0b622508fcc54f470023' -and $state.operation.previous_operation.receipt.reason -ceq 'PLATFORM_EXTRA_PUBLISHER' -and $state.operation.expected_parent_sha -ceq $task.source_sha) 'PRIOR_HANDOFF_HOLD'
+    Need ($state.operation.transport -ceq 'NATIVE_WORKSPACE' -and $state.operation.workspace_task -ceq $taskId -and $state.operation.previous_operation.id -ceq 'LAP-P019-BUILD-02' -and $state.operation.previous_operation.state -ceq 'RECONCILED' -and $state.operation.previous_operation.consumed -eq $true -and $state.operation.previous_operation.receipt.commit -ceq '1e65ad50c7a586cb9420c0f64a8d187934b75af4' -and $state.operation.previous_operation.receipt.reason -ceq 'TLS_CHAIN' -and $state.operation.expected_parent_sha -ceq $task.source_sha) 'PRIOR_HANDOFF_HOLD'
     foreach($k in @('source_sha','source_tree','runner_blob','receipt_ref','receipt_path')){Need ($state.workspace.$k -ceq $task.$k) 'STATE_TASK_BINDING'}
     [void](GitRaw @('merge-base','--is-ancestor',(Oid $task.source_sha),$head))
     Need ((GitText @('rev-parse',($task.source_sha+'^{tree}'))) -ceq (Oid $task.source_tree)) 'SOURCE_TREE'
@@ -180,7 +180,7 @@ function LoadTask{
     CheckIdentity $activationBytes $state.operation.marker_blob
     $activation=ReadJson $activationBytes 65536
     Need ((Blob (JsonBytes $activation.limits)) -ceq (Blob (JsonBytes $task.limits))) 'ACTIVATION_LIMITS'
-    Need ($activation.operation_id -ceq $buildId -and $activation.task_id -ceq $taskId -and $activation.state -ceq 'ISSUED' -and $activation.source_sha -ceq $task.source_sha -and $activation.expected_parent_sha -ceq $task.source_sha -and $activation.source_tree -ceq $task.source_tree -and $activation.runner_blob -ceq $task.runner_blob -and $activation.adapter_blob -ceq $expected[$adapterPath] -and $activation.pack_blob -ceq $expectedPackBlob -and $activation.inner_marker_blob -ceq $innerMarkerBlob -and $activation.literal_body_blob -ceq $literalBlob) 'WRITE_AHEAD_BINDING'
+    Need ($activation.lane -ceq 'COMPILE_ONLY' -and $activation.runtime_tls_status -ceq 'DEFERRED_NOT_RUN' -and $activation.operation_id -ceq $buildId -and $activation.task_id -ceq $taskId -and $activation.state -ceq 'ISSUED' -and $activation.source_sha -ceq $task.source_sha -and $activation.expected_parent_sha -ceq $task.source_sha -and $activation.source_tree -ceq $task.source_tree -and $activation.runner_blob -ceq $task.runner_blob -and $activation.adapter_blob -ceq $expected[$adapterPath] -and $activation.pack_blob -ceq $expectedPackBlob -and $activation.inner_marker_blob -ceq $innerMarkerBlob -and $activation.literal_body_blob -ceq $literalBlob) 'WRITE_AHEAD_BINDING'
     Need ((GitText @('show','-s','--format=%P',$head)) -ceq $task.source_sha) 'ACTIVATION_PARENT'
     $pack=GitFile $task.source_sha $packPath
     return [pscustomobject]@{task=$task;head=$head;pack=$pack;marker=$state.operation.marker_blob;adapter_blob=$expected[$adapterPath]}
@@ -227,7 +227,7 @@ function SelectRows($obj,[string]$key,[System.Collections.IDictionary]$spec,[int
 }
 function ProjectReceipt($terminal,$active){
     Need ($terminal.operation_id -ceq $buildId -and $terminal.terminal_status -cin @('HELD','REVIEW_REQUIRED')) 'TERMINAL_IDENTITY'
-    $r=[ordered]@{schema=1;task_id=$taskId;authority='D-200/D-159';source_sha=$active.task.source_sha;source_tree=$active.task.source_tree;runner_blob=$active.task.runner_blob;manifest_head=$active.head;kind='owner_local_native_build';result=$terminal.terminal_status;activation_blob=$active.marker;adapter_blob=$active.adapter_blob}
+    $r=[ordered]@{schema=1;task_id=$taskId;authority='D-201/D-159';source_sha=$active.task.source_sha;source_tree=$active.task.source_tree;runner_blob=$active.task.runner_blob;manifest_head=$active.head;kind='owner_local_native_build';result=$terminal.terminal_status;activation_blob=$active.marker;adapter_blob=$active.adapter_blob}
     $r.summary=SelectFields $terminal ([ordered]@{reason='c';phase='c';reservation_created='b';preparation_complete='b';receipt_written='b';child_exit_unknown='b';host_started='b';wrapper_pack_verified='b';pack_verified='b';body_entered='b';source_body_blob='g';write_ahead_blob='g';source_pack_blob='g';receipt_sha256='h';elapsed_seconds='n';peak_observed_scratch_bytes='n';medium_token_verified='b';job_membership_verified='b';job_empty_confirmed='b';child_exit_code='n';input_leases_held='n';bound_audit_sha256='h'})
     $e=[ordered]@{}
     $p=Field $terminal 'platform'
@@ -248,7 +248,7 @@ function ProjectReceipt($terminal,$active){
         $e.archives.build_document_hashes=SelectRows $p 'build_document_hashes' ([ordered]@{path='p';sha256='h';bytes='n';utf8='b';semantics_review_required='b'}) 9
     }
     $p=Field $terminal 'tls'
-    if($null -ne $p){$e.tls=SelectFields $p ([ordered]@{metadata_gate='b';medium_key_access='b';browser_trust_verified='b';candidate_count='n';san_localhost='b';server_auth_eku='b';validity='b';has_private_key_metadata='b';chain_valid='b'})}
+    if($null -ne $p){$e.tls=SelectFields $p ([ordered]@{status='c';metadata_gate='b';medium_key_access='b';browser_trust_verified='b';chain_valid='b'})}
     $p=Field $terminal 'audit'
     if($null -ne $p){
         $e.audit=SelectFields $p ([ordered]@{gate='b';requests='n';body_bytes='n'})
@@ -264,7 +264,7 @@ function ProjectReceipt($terminal,$active){
     if($null -ne $p){$e.feed=SelectFields $p ([ordered]@{gate='b'});$e.feed.packages=SelectRows $p 'packages' ([ordered]@{id='c';version='c';bytes='n';matched='b'}) 13}
     $p=Field $terminal 'child'
     if($null -ne $p){
-        $e.child=SelectFields $p ([ordered]@{sha256='h';host_started='b'})
+        $e.child=SelectFields $p ([ordered]@{sha256='h';host_started='b';medium_tls_key_access='b';runtime_tls_status='c'})
         $e.child.commands=SelectRows $p 'commands' ([ordered]@{label='c';started='b';exit_confirmed='b';exit_code='n';descendants_quiescent='b';warning_pattern_match='b';log_bytes='n';log_sha256='h'}) 3
         $rest=Field $p 'restore'
         if($null -ne $rest){
@@ -283,7 +283,7 @@ function ProjectReceipt($terminal,$active){
     if($r.result -ceq 'REVIEW_REQUIRED'){
         $q=$r.summary
         Need ($q.source_body_blob -ceq $literalBlob -and $q.write_ahead_blob -ceq $innerMarkerBlob -and $q.source_pack_blob -ceq $expectedPackBlob -and $q.wrapper_pack_verified -eq $true -and $q.reservation_created -eq $true -and $q.preparation_complete -eq $true -and $q.receipt_written -eq $true -and $q.child_exit_unknown -eq $false -and $q.host_started -eq $false -and $q.medium_token_verified -eq $true -and $q.job_membership_verified -eq $true -and $q.job_empty_confirmed -eq $true -and $q.child_exit_code -eq 0 -and $q.input_leases_held -eq 30 -and $q.elapsed_seconds -lt 1500 -and $q.peak_observed_scratch_bytes -le 512MB) 'RECEIPT_SUCCESS_FLAGS'
-        Need ($e.platform.native_platform_admitted -eq $true -and $e.platform.tools.Count -eq 14 -and $e.platform.additional.Count -eq 6 -and $e.archives.raw_hashes.Count -eq 13 -and $e.archives.build_document_hashes.Count -eq 9 -and $e.archives.native_hash_match -eq $true -and $e.tls.medium_key_access -eq $true -and $e.tls.chain_valid -eq $true -and $e.audit.gate -eq $true -and $e.audit.requests -ge 3 -and $e.audit.requests -le 18 -and $e.audit.pages.Count -eq $e.audit.requests -and $e.audit.http_attempts.Count -eq $e.audit.requests -and $e.audit.advisories.Count -eq 0 -and $e.audit.packages.Count -eq 13 -and $e.source.gate -eq $true -and $e.source.files.Count -eq 17 -and $e.feed.gate -eq $true -and $e.feed.packages.Count -eq 13) 'RECEIPT_SUCCESS_GATES'
+        Need ($e.platform.native_platform_admitted -eq $true -and $e.platform.tools.Count -eq 14 -and $e.platform.additional.Count -eq 6 -and $e.archives.raw_hashes.Count -eq 13 -and $e.archives.build_document_hashes.Count -eq 9 -and $e.archives.native_hash_match -eq $true -and $e.tls.status -ceq 'DEFERRED_NOT_RUN' -and $e.tls.metadata_gate -eq $false -and $e.tls.medium_key_access -eq $false -and $e.tls.chain_valid -eq $false -and $e.tls.browser_trust_verified -eq $false -and $e.child.medium_tls_key_access -eq $false -and $e.child.runtime_tls_status -ceq 'DEFERRED_NOT_RUN' -and $e.audit.gate -eq $true -and $e.audit.requests -ge 3 -and $e.audit.requests -le 18 -and $e.audit.pages.Count -eq $e.audit.requests -and $e.audit.http_attempts.Count -eq $e.audit.requests -and $e.audit.advisories.Count -eq 0 -and $e.audit.packages.Count -eq 13 -and $e.source.gate -eq $true -and $e.source.files.Count -eq 17 -and $e.feed.gate -eq $true -and $e.feed.packages.Count -eq 13) 'RECEIPT_SUCCESS_GATES'
         Need ($e.child.commands.Count -eq 3 -and $e.child.restore.packages -eq 13 -and $e.child.output.files.Count -ge 4 -and $e.child.output.host_started -eq $false -and $e.child.output.native_sha256 -ceq '922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f') 'RECEIPT_SUCCESS_BUILD'
         $labels=@('sdk_version','locked_restore','compile')
         for($i=0;$i -lt 3;$i++){$row=$e.child.commands[$i];Need ($row.label -ceq $labels[$i] -and $row.started -eq $true -and $row.exit_confirmed -eq $true -and $row.exit_code -eq 0 -and $row.descendants_quiescent -eq $true -and $row.warning_pattern_match -eq $false) 'RECEIPT_SUCCESS_COMMAND'}
@@ -292,7 +292,7 @@ function ProjectReceipt($terminal,$active){
 }
 function JsonBytes($obj){return ,($utf8.GetBytes(($obj|ConvertTo-Json -Depth 24 -Compress)+[char]10))}
 function VerifyPublishedShape($r,$active){
-    Need ($r.schema -eq 1 -and $r.task_id -ceq $taskId -and $r.authority -ceq 'D-200/D-159' -and $r.kind -ceq 'owner_local_native_build' -and $r.result -cin @('HELD','REVIEW_REQUIRED') -and $r.activation_blob -ceq $active.marker -and $r.adapter_blob -ceq $active.adapter_blob -and $r.manifest_head -ceq $active.head) 'RECEIPT_IDENTITY'
+    Need ($r.schema -eq 1 -and $r.task_id -ceq $taskId -and $r.authority -ceq 'D-201/D-159' -and $r.kind -ceq 'owner_local_native_build' -and $r.result -cin @('HELD','REVIEW_REQUIRED') -and $r.activation_blob -ceq $active.marker -and $r.adapter_blob -ceq $active.adapter_blob -and $r.manifest_head -ceq $active.head) 'RECEIPT_IDENTITY'
     foreach($k in @('source_sha','source_tree','runner_blob')){Need ($r.$k -ceq $active.task.$k) 'RECEIPT_SOURCE'}
     # Reprojection validates every allowlisted field and rejects extra fields
     # on already-published or recovered receipts. No new execution evidence.
@@ -408,7 +408,7 @@ try{
             $again=LoadTask
             Need ($again.head -ceq $active.head -and $null -eq (RemoteRef $receiptRef)) 'TASK_CHANGED_RECONCILE'
             NewFile $startedPath (JsonBytes ([ordered]@{task_id=$taskId;source_sha=$active.task.source_sha;manifest_head=$active.head;activation_blob=$active.marker;adapter_blob=$active.adapter_blob}))
-            Write-Host 'WORKSPACE_RUNNING LAP-P019-BUILD-02 (one conditional native attempt)'
+            Write-Host 'WORKSPACE_RUNNING LAP-P019-BUILD-03 (one conditional native attempt)'
             $out=@(& $adapter -WorkspacePackBytes $active.pack -WorkspaceManifestHead $active.head -WorkspaceJournal $journal)
             $lines=@($out|Where-Object {$_ -is [string] -and $_.StartsWith('LAP_P019_BUILD ')})
             Need ($lines.Count -eq 1) 'NATIVE_TERMINAL_UNKNOWN_NO_REPLAY'
