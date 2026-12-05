@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D197-STABILITY-DOC-AUDIT",
-    "parent_sha": "aa80639d744e3ea44442eab6f68c824c18598aa2",
+    "id": "LAP-P019-D197-EXECUTION-ROUTE-REVIEW",
+    "parent_sha": "248ef3c5eb5d1d1073f2ad49b8ddf3f5ca8edc87",
     "date": "2026-12-05",
-    "scope": "D-197 documentation audit, stable toolchain and P0.19 delivery reset; no execution",
+    "scope": "D-197 source/design review; propose one native build orchestration amendment; no execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,9 +148,9 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "IN_PROGRESS",
-    "scope": "D-197 read-only simplification review for P0.19; D-194/D-195 one conditional preflight/restore/compile approved and unissued, D-196 acquisition approved/unissued paused. Original physical R01–09 and P0.20 retained.",
-    "next_action": "Assess one smallest conventional existing .NET/PowerShell route without Python, using existing fixed source, private archives, required audit and medium-integrity/TLS/output gates. If infeasible, assess existing protected Python applicability; D-196 isolated acquisition fallback only if demonstrably necessary. Present one exact minimal authority amendment if required. No owner URL request, new verifier framework, download, build, host, CI or phase advancement; no replay.",
+    "status": "BLOCKED",
+    "scope": "D-197 execution-method review complete; specific native Windows PowerShell bootstrap sequencing amendment proposed, not approved. D-194/D-195 approved/unissued, D-196 approved/unissued paused. No physical R01–09 execution.",
+    "next_action": "Await explicit owner approval of the one proposed native Windows PowerShell/Explorer trusted-bootstrap replacement for the unused D-194 operation, preserving actual medium-token/job checks before any restore/build and all D-194/D-195 gates. If approved, prepare and review the smallest exact replacement and write-ahead; no new Python, acquisition, CI, host or phase advancement. If declined, retain current holds and assess existing protected Python only where material. No replay.",
     "read": [
       "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
@@ -161,7 +161,8 @@
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
-      "D-197 owner approved stability/documentation remediation; D-196 acquisition paused, no owner URL request. Existing guarded code unchanged. P0 18/20; P0.19 NOT_RUN; P0.20 OPEN; no execution."
+      "D-197 owner approved stability/documentation remediation; D-196 acquisition paused, no owner URL request. Existing guarded code unchanged. P0 18/20; P0.19 NOT_RUN; P0.20 OPEN; no execution.",
+      "5 December: read-only execution-method review complete. Native dotnet commands already fixed; three Python orchestration sources 1,210 lines, historical token failures retained. Proposed narrow trusted OS bootstrap sequencing change requires explicit approval; no execution, no acquisition, no credit."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
