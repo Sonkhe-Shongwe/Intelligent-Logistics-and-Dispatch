@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-SHELL-01-RECONCILED",
-    "parent_sha": "a2a5086fee80987431c34d716877b4fcd787747b",
+    "id": "LAP-D203-SHELL-02-SOURCE-PREPARED",
+    "parent_sha": "0faccad554ae5a6fbf3c991c61933b1d65898bdf",
     "date": "2026-12-05",
-    "scope": "Shell browser test compiled; tooling admission held before host launch; disarmed",
+    "scope": "Targeted existing Node LTS capability admission and early syntax check",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "Shell-01 clean build, browser NOT_RUN due to restrictive Node admission gate.",
-    "next_action": "Correct Node admission for existing supported LTS 22.15+ or 24.x, log actual version and test built-in WebSocket/fetch; issue new unique shell-02 after source review, not a rerun. No new tools or dependencies.",
+    "scope": "Shell-02 corrected existing-tool admission source; browser evidence not yet run.",
+    "next_action": "Review exact narrow diff and previous disarm; issue unique shell-02 with fresh write-ahead, then reconcile terminal job and disarm. Stop for method review if second shell failure.",
     "read": [
+      "docs/engineering/D203_SHELL_02_SOURCE.md",
       "docs/engineering/D203_SHELL_01_RESULT.json",
       "docs/engineering/D203_SHELL_01_WRITE_AHEAD.json",
       "docs/engineering/D203_SHELL_01_TEST_SOURCE.md",
@@ -201,7 +202,8 @@
       "D203 functional-02 run 47506658711/job 145632367162 SUCCESS: 13/13 packages, fresh audit 1/1, locked restore, clean build, actual HTTPS and S01–09 9/9, backup/host reopen/restore and cleanup. Disarmed 67663d04c84725d6569d3c1d43194fb740103189. No physical or process restart acceptance; P0 90 unchanged. Limited foundation overlap next.",
       "D203 first reusable operations shell source: Precision candidate, session-gated views, existing persistent stock/event API, unavailable geography, no dependency or server security changes. Browser/runtime not run. Prior operation preserved.",
       "Shell-01 browser integration source prepared, existing Chrome/Node, eight assertions and cleanup. No new packages or physical credit.",
-      "Shell-01 47507619656 compiled cleanly, Node version admission held before browser; 0/8 not run; disarmed be2a224fa41e1640d5890367819d1d9bab90b4cc. P0 remains 90."
+      "Shell-01 47507619656 compiled cleanly, Node version admission held before browser; 0/8 not run; disarmed be2a224fa41e1640d5890367819d1d9bab90b4cc. P0 remains 90.",
+      "Shell-02 corrects unnecessarily restrictive Node LTS admission, logs version and tests capabilities/controller syntax before package acquisition."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
