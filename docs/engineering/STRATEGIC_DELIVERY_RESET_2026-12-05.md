@@ -39,3 +39,7 @@ Propose one bounded reset approval, not repeated micro-approvals: retire D198–
 Retain START_HERE, AGENTS, decision register, live state, traceability and scorecard; one concise checkpoint per meaningful deliverable, no separate documentation for every routine action, preserve historical evidence in Git. Live routing points to this report; no destructive history cleanup or schema migration. Measure actual compilation/tests, functional slices, open blockers and owner interactions separately from P acceptance; no points for structural checks. Owner no longer a manual build runner by default. No new framework unless demonstrated necessary. Report limits and actual costs, not financial-account certification.
 
 Recommendation: approve the conventional CI reset and limited reusable foundation overlap as one coherent package, then immediately prepare the smallest reviewed build. Until approval, no CI, build, local diagnostic, trust changes or implementation. Existing manifest RECONCILED and all prior operations untouched; unknown child exit preserved. P0 90/100; R0 additional expenditure in this audit.
+
+## Approval
+
+D-203 approved as proposed, including limited reusable foundation overlap. See decision register. No full M1 progression or local physical acceptance.

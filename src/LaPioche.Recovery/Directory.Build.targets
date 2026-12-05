@@ -1,0 +1,6 @@
+<Project>
+  <Target Name="RequireCompleteNuGetAudit" AfterTargets="Restore">
+    <Error Condition="'$(RestoreProjectCount)' != '1' Or '$(RestoreSkippedCount)' != '0' Or '$(RestoreProjectsAuditedCount)' != '1'" Text="D203: expected one freshly audited project and no skipped projects." />
+    <Message Importance="high" Text="D203_AUDIT projects=$(RestoreProjectCount) audited=$(RestoreProjectsAuditedCount) skipped=$(RestoreSkippedCount)" />
+  </Target>
+</Project>

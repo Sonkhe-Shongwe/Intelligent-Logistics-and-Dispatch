@@ -1,0 +1,58 @@
+{
+  "fixture_id": "LAP-P019-RECOVERY-1",
+  "fictional": true,
+  "workspace": "W1",
+  "denied_workspace": "W2",
+  "initial_stock": 10,
+  "initial_cursor": 0,
+  "events": [
+    {
+      "id": "E01",
+      "tick": 10,
+      "quantity": 3,
+      "stock_after": 7
+    },
+    {
+      "id": "E02",
+      "tick": 20,
+      "quantity": 2,
+      "stock_after": 5
+    },
+    {
+      "id": "E03",
+      "tick": 30,
+      "quantity": 1,
+      "stock_after": 4
+    }
+  ],
+  "checkpoint_after": "E02",
+  "expected": {
+    "before_disconnect": {
+      "cursor": 1,
+      "stock": 7,
+      "receipts": 1,
+      "ledger": 1
+    },
+    "before_restart": {
+      "cursor": 2,
+      "stock": 5,
+      "receipts": 2,
+      "ledger": 2
+    },
+    "after_restart": {
+      "cursor": 2,
+      "stock": 5,
+      "receipts": 2,
+      "ledger": 2
+    },
+    "after_resume": {
+      "cursor": 3,
+      "stock": 4,
+      "receipts": 3,
+      "ledger": 3
+    }
+  },
+  "warm_target_ms": 30000,
+  "max_session_seconds": 900,
+  "provider_requests": 0
+}

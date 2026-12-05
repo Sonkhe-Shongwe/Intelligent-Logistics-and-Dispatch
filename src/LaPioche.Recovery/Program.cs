@@ -1,0 +1,213 @@
+// D-187 candidate; deliberately cannot run in this revision.
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Data.Sqlite;
+using System.Diagnostics;
+using System.Net;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
+using System.Xml.Linq;
+
+sealed class ProofDb(DbContextOptions<ProofDb> options):IdentityDbContext<IdentityUser>(options) { }
+sealed record LoginBody(string user,string password);
+sealed record StepBody(string eventId,int quantity);
+sealed record Observation(bool online);
+static class Program
+{
+    static bool SourceOnly()=>true; // A separately authorised activation must replace the guard.
+    static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
+    static string HashFile(string p){using var f=File.OpenRead(p);return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant();}
+    static async Task<int> Main(string[] args)
+    {
+        if(SourceOnly()){Console.WriteLine("SOURCE_ONLY");return 2;}
+        // Controller must independently verify same-user/session medium token before resume.
+        using var identity=WindowsIdentity.GetCurrent();
+        Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"PRIVILEGE");
+        Need(args.Length==5,"ARGUMENTS");
+        Need(System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","RUNTIME_IDENTITY");
+        var root=Path.GetFullPath(args[0]);var fixturePath=Path.GetFullPath(args[1]);var webRoot=Path.GetFullPath(args[2]);
+        int port=int.Parse(args[3],System.Globalization.CultureInfo.InvariantCulture);
+        Need(port>=49152&&port<=65535,"PORT");
+        // This selected certificate must be separately admitted for localhost,
+        // normal browser trust, validity, EKU, and key access. No certificate import.
+        string certHash=args[4].ToLowerInvariant();
+        Need(certHash.Length==64&&certHash.All(Uri.IsHexDigit),"CERT_HASH");
+        using var certs=new X509Store(StoreName.My,StoreLocation.CurrentUser);
+        certs.Open(OpenFlags.ReadOnly|OpenFlags.OpenExistingOnly);
+        var now=DateTime.Now;
+        var found=certs.Certificates.Cast<X509Certificate2>().Where(c=>c.GetCertHashString(HashAlgorithmName.SHA256).Equals(certHash,StringComparison.OrdinalIgnoreCase)&&c.HasPrivateKey&&c.NotBefore<=now&&c.NotAfter>now).ToArray();
+        Need(found.Length==1,"CERT_NOT_ADMITTED");
+        using var cert=found[0];
+        var fbytes=File.ReadAllBytes(fixturePath);
+        var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");
+        Need(fixture.fixture_id=="LAP-P019-RECOVERY-1"&&fixture.fictional&&fixture.workspace=="W1"&&fixture.denied_workspace=="W2"&&fixture.initial_stock==10&&fixture.initial_cursor==0&&fixture.events.SequenceEqual(new[]{new EventSpec("E01",10,3,7),new EventSpec("E02",20,2,5),new EventSpec("E03",30,1,4)}),"FIXTURE_IDENTITY");
+        var hash=Convert.ToHexString(SHA256.HashData(fbytes)).ToLowerInvariant();
+        // Root, web and key paths must have been validated private, non-reparse,
+        // separate from source/static roots by reviewed controller.
+        Need(Directory.Exists(root)&&Directory.Exists(webRoot),"ROOT");
+        Need(!Path.GetFullPath(root).StartsWith(Path.GetFullPath(webRoot)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"PRIVATE_ROOT");
+        foreach(var p in new[]{root,webRoot,fixturePath})Need((File.GetAttributes(p)&FileAttributes.ReparsePoint)==0,"REPARSE");
+        var dbPath=Path.Combine(root,"proof.db");var keys=Path.Combine(root,"keys");
+        var marker=Path.Combine(root,"initialised");
+        var fresh=!File.Exists(dbPath);
+        Need(fresh?!File.Exists(marker):File.Exists(marker)&&File.ReadAllText(marker)==hash,"INITIALISATION_HELD");
+        if(!fresh)Need(Directory.Exists(keys)&&Directory.EnumerateFiles(keys,"*.xml").Any(),"KEYS_MISSING");
+        SQLitePCL.Batteries_V2.Init();
+        var connection=new SqliteConnectionStringBuilder{DataSource=dbPath,Mode=fresh?SqliteOpenMode.ReadWriteCreate:SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
+        // Verify loaded native image before enabling WAL or seeding.
+        using(var native=new SqliteConnection(connection)){
+            native.Open();
+            using var proc=Process.GetCurrentProcess();
+            var modules=proc.Modules.Cast<ProcessModule>().Where(m=>string.Equals(m.ModuleName,"e_sqlite3.dll",StringComparison.OrdinalIgnoreCase)).ToArray();
+            Need(modules.Length==1&&string.Equals(Path.GetFullPath(modules[0].FileName),Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"e_sqlite3.dll")),StringComparison.OrdinalIgnoreCase)&&HashFile(modules[0].FileName)=="922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f","NATIVE_HASH");
+        }
+        Directory.CreateDirectory(keys);
+        var b=WebApplication.CreateBuilder(new WebApplicationOptions{Args=Array.Empty<string>(),ContentRootPath=webRoot,EnvironmentName="Production"});
+        b.Logging.ClearProviders();
+        b.WebHost.UseKestrel(k=>k.Listen(IPAddress.Loopback,port,l=>l.UseHttps(cert)));
+        b.Services.AddDbContext<ProofDb>(o=>o.UseSqlite(connection));
+        b.Services.AddIdentity<IdentityUser,IdentityRole>(o=>{
+            o.Lockout.MaxFailedAccessAttempts=3;o.Lockout.DefaultLockoutTimeSpan=TimeSpan.FromMinutes(5);
+            o.Password.RequiredLength=16;
+        }).AddEntityFrameworkStores<ProofDb>();
+        b.Services.AddDataProtection().SetApplicationName("LAP-P019-RECOVERY-1").PersistKeysToFileSystem(new DirectoryInfo(keys)).ProtectKeysWithDpapi();
+        b.Services.ConfigureApplicationCookie(o=>{
+            o.Cookie.Name="__Host-LapP019";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;
+            o.Events.OnRedirectToLogin=c=>{c.Response.StatusCode=401;return Task.CompletedTask;};
+            o.Events.OnRedirectToAccessDenied=c=>{c.Response.StatusCode=403;return Task.CompletedTask;};
+        });
+        b.Services.AddAntiforgery(o=>{o.HeaderName="X-Lap-CSRF";o.Cookie.Name="__Host-LapP019Csrf";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;});
+        b.Services.AddAuthorization();
+        var app=b.Build();
+        var store=new RecoveryStore(connection,fixture,hash);
+        var gate=new SemaphoreSlim(1,1);
+        var counts=new ConcurrentDictionary<string,int>();
+        void Count(string name)=>counts.AddOrUpdate(name,1,(_,n)=>checked(n+1));
+        bool stopping=false;
+        using(var scope=app.Services.CreateScope()){
+            var db=scope.ServiceProvider.GetRequiredService<ProofDb>();
+            var users=scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            var roles=scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            if(fresh){
+                Need(await db.Database.EnsureCreatedAsync(),"SEED_SCHEMA");
+                var pw=Environment.GetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD");
+                Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
+                Need(pw is not null&&pw.Length>=24,"EPHEMERAL_SEED");
+                Need((await roles.CreateAsync(new IdentityRole("writer"))).Succeeded,"ROLE_SEED");
+                var u=new IdentityUser{UserName="fictional-writer"};
+                Need((await users.CreateAsync(u,pw!)).Succeeded&& (await users.AddToRoleAsync(u,"writer")).Succeeded,"USER_SEED");
+                store.Initialise(true);
+                using(var m=new FileStream(marker,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                    var bytes=System.Text.Encoding.UTF8.GetBytes(hash);m.Write(bytes);m.Flush(true);
+                }
+            } else {
+                var existing=await users.FindByNameAsync("fictional-writer");
+                Need(existing is not null&&await users.IsInRoleAsync(existing,"writer"),"USER_MISSING");
+                Need(Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret")),"KEYS_NOT_PROTECTED");
+                store.Initialise(false);
+            }
+        }
+        app.Use(async (ctx,next)=>{
+            if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
+            ctx.Response.Headers["Cache-Control"]="no-store";
+            ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+            ctx.Response.Headers["Referrer-Policy"]="no-referrer";ctx.Response.Headers["X-Content-Type-Options"]="nosniff";
+            await next();
+        });
+        app.UseAuthentication();app.UseAuthorization();
+        async Task<bool> Csrf(HttpContext ctx,IAntiforgery anti){
+            if(ctx.Request.Headers.Origin.ToString()!="https://localhost:"+port)return false;
+            try{await anti.ValidateRequestAsync(ctx);return true;}catch(AntiforgeryValidationException){return false;}
+        }
+        app.MapGet("/health",()=>Results.Json(new{ready=true,pid=Environment.ProcessId,fictional=true}));
+        app.MapGet("/",()=>Results.File(Path.Combine(webRoot,"index.html"),"text/html"));
+        app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
+        app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
+        app.MapGet("/csrf",(HttpContext ctx,IAntiforgery anti)=>Results.Json(new{token=anti.GetAndStoreTokens(ctx).RequestToken}));
+        app.MapPost("/login",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign,LoginBody body)=>{
+            if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var result=await sign.PasswordSignInAsync(body.user,body.password,false,true);
+                Count(result.Succeeded?"login_ok":"login_denied");
+                return result.Succeeded?Results.NoContent():Results.StatusCode(401);
+            }finally{gate.Release();}
+        });
+        app.MapPost("/logout",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign)=>{
+            if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+            await sign.SignOutAsync();Count("logout");return Results.NoContent();
+        }).RequireAuthorization();
+        app.MapGet("/api/state/{workspace}",async (string workspace,HttpContext ctx)=>{
+            if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                Count("read_ok");return Results.Json(store.Snapshot());
+            }finally{gate.Release();}
+        }).RequireAuthorization();
+        app.MapPost("/api/step/{workspace}",async (string workspace,HttpContext ctx,IAntiforgery anti,StepBody body)=>{
+            if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
+            if(!await Csrf(ctx,anti)){Count("csrf_denied");return Results.StatusCode(403);}
+            var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var result=store.Step(body.eventId,body.quantity,actor);
+                Count(result.outcome);return Results.Json(new{result.outcome,result.state},statusCode:result.outcome=="conflict"?409:200);
+            }finally{gate.Release();}
+        }).RequireAuthorization();
+        // Control plane is the owned child's redirected stdin/stdout only.
+        // It has no HTTP route, arbitrary filename or arbitrary command.
+        app.MapPost("/api/observe",async (HttpContext ctx,IAntiforgery anti,Observation body)=>{
+            if(!ctx.User.IsInRole("writer")||!await Csrf(ctx,anti))return Results.StatusCode(403);
+            Count(body.online?"browser_online":"browser_offline");return Results.NoContent();
+        }).RequireAuthorization();
+        void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
+        bool KeysProtected()=>Directory.EnumerateFiles(keys,"*.xml").Any()&&Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret"));
+        await app.StartAsync();
+        Emit(new{stage="READY",pid=Environment.ProcessId,fixture_hash=hash,state=store.Snapshot(),keys_protected=KeysProtected(),fresh});
+        using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(900));
+        try {
+            while(!deadline.IsCancellationRequested){
+                var command=await Console.In.ReadLineAsync(deadline.Token);
+                if(command is null)throw new InvalidOperationException("CONTROLLER_PIPE_CLOSED");
+                await gate.WaitAsync(deadline.Token);
+                try {
+                    switch(command){
+                        case "SNAPSHOT":
+                            Emit(new{stage="SNAPSHOT",state=store.Snapshot(),counts=counts.ToDictionary(x=>x.Key,x=>x.Value),keys_protected=KeysProtected()});break;
+                        case "BACKUP":
+                            Need(!stopping,"STOPPING");
+                            var dest=Path.Combine(root,"isolated-backup.db");
+                            var sw=Stopwatch.StartNew();var restored=store.BackupTo(dest);
+                            Emit(new{stage="BACKUP",state=restored,bytes=new FileInfo(dest).Length,elapsed_ms=sw.ElapsedMilliseconds,integrity=true,foreign_keys=true});break;
+                        case "STOP":
+                            stopping=true;
+                            Emit(new{stage="STOPPING",state=store.Snapshot()});break;
+                        default:throw new InvalidOperationException("UNKNOWN_CONTROL");
+                    }
+                }finally{gate.Release();}
+                if(stopping)break;
+            }
+            Need(stopping,"SESSION_TIMEOUT");
+            using var shutdown=new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            await app.StopAsync(shutdown.Token);
+            Emit(new{stage="STOPPED",pid=Environment.ProcessId});
+            return 0;
+        }catch{Emit(new{stage="HELD",code="CONTROLLER_OR_RUNTIME_FAILURE"});return 2;}
+        finally{await app.DisposeAsync();gate.Dispose();}
+
+    }
+}

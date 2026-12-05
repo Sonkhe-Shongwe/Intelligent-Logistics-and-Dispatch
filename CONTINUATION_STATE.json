@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-STRATEGIC-DELIVERY-RESET-AUDIT",
-    "parent_sha": "b033d394293a76c017dc41a2ed5d35b53849bc3c",
+    "id": "LAP-D203-FOUNDATION-SOURCE",
+    "parent_sha": "33e2bc7ad54c72f050403669edbc468a647b0724",
     "date": "2026-12-05",
-    "scope": "Owner-requested strategic architecture and delivery audit completed; suspend further local diagnostic/build cycle; proposed conventional CI and bounded foundation overlap await explicit approval",
+    "scope": "D203 approved; reusable recovery source promoted unchanged, CI preparation only; physical P0 remains open",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,15 +148,14 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "BLOCKED",
-    "scope": "Strategic reset audit complete. Prior VALIDATE-01 consumed with unknown child exit; BUILD-04 not issued. Suspend local diagnostics and corrective execution. Product, security, R0 and acceptance unchanged; proposed conventional CI/audit and limited foundation overlap await approval.",
-    "next_action": "Owner decision on docs/engineering/STRATEGIC_DELIVERY_RESET_2026-12-05.md: retire bespoke local lane for future work, approve bounded conventional disposable public Windows CI, exact reviewed source/dependencies and fresh standard audit replacing bespoke CI request caps only, one 15-minute job at a time, logs-only, no secrets/paid services, controlled acquisition of exact reviewed 13 packages in runner only, bounded synthetic loopback correctness tests and ordinary source corrections, optionally explicitly allow reusable shell/login/persistence foundation overlap while P0.19 remains open. No local diagnostic or new build/validation until authority and unknown child reconciliation applicable. No local installation, trust/UAC change, external hosting, full M1 or phase acceptance.",
+    "status": "READY",
+    "scope": "D203 limited foundation overlap and conventional disposable CI approved; first compile exact recovery source; prior local route retired, unknown child preserved.",
+    "next_action": "Prepare and activate one bounded Windows standard CI compile run on isolated QA branch; actual fresh audit, locked restore and compilation evidence. No local execution or host. Reconcile actual run before functional tests.",
     "read": [
       "docs/engineering/STRATEGIC_DELIVERY_RESET_2026-12-05.md",
-      "docs/specification/README.md",
-      "docs/specification/PHASE_WORKFLOW.md",
       "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "src/LaPioche.Recovery/RecoveryProof.csproj",
+      "src/LaPioche.Recovery/ci-pins.json"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -185,7 +184,8 @@
       "5 December: fixed synthetic parent and child prepared using exact D202 private create/assert helper and D198 native supervisor, tighter 150s/180s work/final, 24/32 MiB scratch, zero audit requests. Harmless fixture only; no project package evaluation, network audit, restore/build or host. Receipt requires all 10 positive and five prohibited-action false flags, seven held read leases, child exit zero and exact hashes. No runtime claim or activation.",
       "5 December: D-202 synthetic source e91e8fe6f797cac97a0ee378f02f64f4848b157e independently checked: 28 structural/source checks all satisfied after correcting verification extraction boundary (initial false negatives due to inner utf8 declaration; exact body verified). Existing native supervisor/helper literal sections match, no project commands, tighter scope and unique receipt/journal/scratch. Issue one VALIDATE-01; actual Windows parser/runtime pending; BUILD-04 not issued, no acceptance/cost change.",
       "5 December: actual isolated VALIDATE-01 receipt 0d62bc9469d77188991dcca5375a3c7b694eea55 independently matched one-path parent and all source bindings. Five parent gates true; D198_MEDIUM_TOKEN at MEDIUM_BOOTSTRAP, 0.719s, 26062 scratch bytes, child_exit_unknown true. launch_requested set before Explorer assertion, identical predicate used later for child; no inference that process launched. No project packages/audit/restore/build/host; validation consumed, BUILD-04 disarmed. P0 18/20, R0.",
-      "5 December: owner requested strategic audit and suspension of repeated corrective cycle. Live tree 545 blobs, 111 P0.19 path matches, 25 commits since D197 basis, no new P0 credit; 106 trace rows, 19/19 research; product candidate architecture retained. Audit proposes conventional disposable CI and standard fresh audit with explicit scope/cap amendment, reusable foundation overlap subject to approval, local physical gates preserved. All operations and manifest unchanged/disarmed; unknown child exit preserved. No execution/acquisition/install/trust/CI/phase changes; R0. Prior live task references and full history at b033d394293a76c017dc41a2ed5d35b53849bc3c."
+      "5 December: owner requested strategic audit and suspension of repeated corrective cycle. Live tree 545 blobs, 111 P0.19 path matches, 25 commits since D197 basis, no new P0 credit; 106 trace rows, 19/19 research; product candidate architecture retained. Audit proposes conventional disposable CI and standard fresh audit with explicit scope/cap amendment, reusable foundation overlap subject to approval, local physical gates preserved. All operations and manifest unchanged/disarmed; unknown child exit preserved. No execution/acquisition/install/trust/CI/phase changes; R0. Prior live task references and full history at b033d394293a76c017dc41a2ed5d35b53849bc3c.",
+      "5 December: D203 owner approval recorded; eight exact reusable recovery source blobs promoted under src/LaPioche.Recovery, no changes to code or lock, conventional CI configuration and standard audit gate prepared. No runtime or acceptance claim."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -888,6 +888,14 @@
       "basis": "db1470f49b9209cacb56a0099fcfc2b6a5d42c54",
       "scope": "SYNTHETIC_ONLY",
       "runtime_tls_status": "DEFERRED_NOT_RUN"
+    },
+    "d203": {
+      "approval": "I approve the D-203 Strategic Delivery Reset as proposed in the verified audit. Retire the bespoke local build route for future work, adopt bounded standard verified-free public Windows CI with exact reviewed source and dependencies, conventional fresh fail-closed vulnerability auditing and explicitly revised CI implementation caps, scoped dependency acquisition inside the disposable runner only, logs-only evidence and bounded synthetic loopback tests. Approve limited reusable P1 foundation overlap covering application shell, authentication, persistence and associated tests while P0.19 remains open. Authorise routine implementation and material corrective work within this package without repeated micro-approvals. Preserve all 106 requirements, genuine security and local physical acceptance, historical evidence and strict R0. No owner-machine installation, UAC or trust changes, external hosting, deployment, full phase advancement or acceptance without evidence. Proceed autonomously.",
+      "source_basis": "767789e2f2e93aafe70e9b6a5289d499d8c0e0f3",
+      "scope": "LIMITED_FOUNDATION_OVERLAP",
+      "ci": "APPROVED_BOUNDED",
+      "local_route": "RETIRED_UNKNOWN_CHILD_PRESERVED",
+      "physical_acceptance": "OPEN"
     }
   },
   "operation": {
