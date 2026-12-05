@@ -6,7 +6,7 @@ const [chrome,profile]=process.argv.slice(2);
 const origin="https://localhost:55019";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const need=(v,code)=>{if(!v)throw Error(code)};
-let stage="INPUT",child,ws,seq=0,closed=false,external=0,exceptions=0;
+let stage="INPUT",child,ws,seq=0,closed=false,external=0,exceptions=0,loads=0;
 const pending=new Map();
 function pass(code){console.log("D203_SHELL_PASS "+code)}
 async function until(fn,code,ms=12000){const stop=Date.now()+ms;while(Date.now()<stop){if(await fn())return;await sleep(100)}throw Error(code)}
@@ -26,7 +26,7 @@ const visible=id=>'!document.getElementById('+JSON.stringify(id)+').hidden';
 const text=(id,value)=>'document.getElementById('+JSON.stringify(id)+').textContent==='+JSON.stringify(value);
 const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
 async function waitExpr(expr,code){await until(async()=>Boolean(await evaluate(expr)),code)}
-async function navigate(){const r=await command("Page.navigate",{url:origin+"/"});need(!r.errorText,"NAVIGATE");await waitExpr('location.origin==='+JSON.stringify(origin)+' && !!document.getElementById("signin")',"PAGE_READY")}
+async function navigate(){const before=loads;const r=await command("Page.navigate",{url:origin+"/"});need(!r.errorText,"NAVIGATE");await until(()=>loads>before,"PAGE_LOAD");await waitExpr('location.origin==='+JSON.stringify(origin)+' && !!document.getElementById("signin")',"PAGE_READY")}
 try {
     let input="";for await(const chunk of process.stdin)input+=chunk;
     const {password,spki}=JSON.parse(input);need(typeof password==="string"&&password.length>=24&&/^[A-Za-z0-9+/]{43}=$/.test(spki),"INPUT");
@@ -41,7 +41,7 @@ try {
     const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
     ws=new WebSocket(endpoint);
     await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
-    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank")external++}else if(m.method==="Runtime.exceptionThrown")exceptions++};
+    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank")external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
     await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
     stage="B01_ANONYMOUS";
@@ -58,7 +58,7 @@ try {
     await waitExpr(text("stock","7")+' && '+text("cursor","1")+' && '+text("event-E01","Committed")+' && '+text("event-E02","Next"),"COMMIT");
     pass("B03_TRANSACTION_RENDER");
     stage="B04_RELOAD";
-    await command("Page.reload",{ignoreCache:true});
+    const beforeReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>beforeReload,"RELOAD_EVENT");
     await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("cursor","1"),"SESSION_RELOAD");pass("B04_SESSION_RELOAD");
     stage="B05_REFLOW";
     for(const width of [1366,514]){
@@ -80,7 +80,7 @@ try {
     // Browser.close may disconnect before its response; actual owned process exit is required.
     ws.send(JSON.stringify({id:++seq,method:"Browser.close"}));
     await until(()=>closed,"CHROME_CLOSE",10000);
-} catch(e){console.log("D203_SHELL_HELD "+stage);process.exitCode=1}
+} catch(e){const code=/^[A-Z][A-Z0-9_]{1,63}$/.test(e?.message??"")?e.message:"UNCLASSIFIED";console.log("D203_SHELL_HELD "+stage+" "+code);process.exitCode=1}
 finally {
     if(ws)ws.close();
     for(const p of pending.values())p.reject();pending.clear();

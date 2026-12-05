@@ -18,8 +18,8 @@ internal static class CiSynthetic
     {
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
-             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-02":Branch)&&
-             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-02":"LAP-D203-CI-FUNCTIONAL-02")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-03":Branch)&&
+             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D203-CI-FUNCTIONAL-02")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert)
@@ -94,7 +94,7 @@ internal static class CiSynthetic
     {
         Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,shell?"lap-d203-shell-02":"lap-d203-functional-02");
+        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d203-functional-02");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);

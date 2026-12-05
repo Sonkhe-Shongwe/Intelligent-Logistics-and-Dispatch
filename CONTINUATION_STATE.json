@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-SHELL-02-RECONCILED-METHOD-REVIEW",
-    "parent_sha": "31199a018f6465efe6a6c53c5d0f7c362c1c0a3e",
+    "id": "LAP-D203-SHELL-03-SOURCE-PREPARED",
+    "parent_sha": "2b1846a6d97a5b3141156a901960f48bba76b461",
     "date": "2026-12-05",
-    "scope": "Second shell attempt reconciled; exact variable collision diagnosed; method review and source-only correction; no activation",
+    "scope": "Reviewed executable handoff and discriminating process preflight; unique shell-03 source",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "Shell-02 tooling and clean build passed; host callback reached, browser controller not started due to executable path collision. Two-failure method review performed, source-only correction prepared.",
-    "next_action": "Review method-review disposition and exact corrected source. Before any new browser activation, independently verify executable-path boundary, test controller launch preflight, unique write-ahead and no active jobs. No replay of consumed shell-01/02. Physical P0.19 remains separate; no new dependencies.",
+    "scope": "Post-method-review shell-03 source prepared; actual browser verification pending.",
+    "next_action": "Verify exact source diff and prior disarms; prepare unique write-ahead and activate one shell-03 job. Reconcile terminal evidence and disarm; if material harness failure, stop for simpler driver-method reassessment.",
     "read": [
+      "docs/engineering/D203_SHELL_03_SOURCE.md",
       "docs/engineering/D203_SHELL_02_RESULT.json",
       "docs/engineering/D203_SHELL_METHOD_REVIEW.md",
       "docs/engineering/D203_SHELL_02_WRITE_AHEAD.json",
@@ -207,7 +208,8 @@
       "Shell-01 browser integration source prepared, existing Chrome/Node, eight assertions and cleanup. No new packages or physical credit.",
       "Shell-01 47507619656 compiled cleanly, Node version admission held before browser; 0/8 not run; disarmed be2a224fa41e1640d5890367819d1d9bab90b4cc. P0 remains 90.",
       "Shell-02 corrects unnecessarily restrictive Node LTS admission, logs version and tests capabilities/controller syntax before package acquisition.",
-      "Shell-02 47507932130 actual Node 22.23.5/Chrome 158.0.8127.89 admitted, clean build, TLS/host callback reached, executable overwritten by XML Import loop variable, 0/8 browser tests not run, scratch cleanup verified, disarmed 8bf68a27ca1a8c37d5d258915ee3b61139459345. Two-failure method review recorded; no third activation."
+      "Shell-02 47507932130 actual Node 22.23.5/Chrome 158.0.8127.89 admitted, clean build, TLS/host callback reached, executable overwritten by XML Import loop variable, 0/8 browser tests not run, scratch cleanup verified, disarmed 8bf68a27ca1a8c37d5d258915ee3b61139459345. Two-failure method review recorded; no third activation.",
+      "Shell-03 source: distinct executable handoff, actual .NET child version preflight before controller, page-load/reload gates, bounded diagnostic code. No new packages or phase credit."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

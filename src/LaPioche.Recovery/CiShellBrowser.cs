@@ -7,6 +7,23 @@ internal static class CiShellBrowser
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
         var chrome=Environment.GetEnvironmentVariable("LAP_D203_CHROME")??throw new InvalidOperationException("CHROME_MISSING");
+        if(!Path.IsPathFullyQualified(node)||!File.Exists(node)||!Path.GetFileName(node).Equals("node.exe",StringComparison.OrdinalIgnoreCase)||
+           !Path.IsPathFullyQualified(chrome)||!File.Exists(chrome)||!Path.GetFileName(chrome).Equals("chrome.exe",StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("BROWSER_EXECUTABLE_PATH");
+        var expected=Environment.GetEnvironmentVariable("LAP_D203_NODE_VERSION")??throw new InvalidOperationException("NODE_VERSION_MISSING");
+        var probeStart=new ProcessStartInfo(node){UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
+        probeStart.ArgumentList.Add("--version");
+        using(var probe=Process.Start(probeStart)??throw new InvalidOperationException("NODE_PREFLIGHT_START")){
+            var output=probe.StandardOutput.ReadToEndAsync();
+            var errors=probe.StandardError.ReadToEndAsync();
+            try{
+                using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(10));
+                await probe.WaitForExitAsync(deadline.Token);
+                if(probe.ExitCode!=0||(await output).Trim()!=expected||!string.IsNullOrWhiteSpace(await errors))
+                    throw new InvalidOperationException("NODE_PREFLIGHT_VERSION");
+            }finally{if(!probe.HasExited){probe.Kill(entireProcessTree:true);await probe.WaitForExitAsync();}}
+        }
+        Console.WriteLine("D203_BROWSER_PROCESS_PREFLIGHT verified");
         var start=new ProcessStartInfo(node){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
         start.ArgumentList.Add(Path.Combine(source,"ci-shell-browser.mjs"));
         start.ArgumentList.Add(chrome);
