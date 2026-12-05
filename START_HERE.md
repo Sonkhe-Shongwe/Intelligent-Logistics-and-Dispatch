@@ -16,6 +16,7 @@ Reconcile pending operations and actual receipts; verify authority, scope, ances
 Follow D-193/D-197 delivery and stable-toolchain policy. Use existing pinned tools, standard tooling, reviewed reuse, material risk assessment and R0. No routine upgrades, overengineering, duplicate work, blind retries or unnecessary owner handoffs. Preserve all specific gates, security, rights, historical evidence, unpublished work and approval boundaries.
 Publish coherent non-force checkpoints; independently verify ref, contents and evidence. Report P-series earned acceptance separately from source progress, limitations, blockers, R0 and next action.
 If owner execution/approval is necessary, give the precise next action and stop. Disclose access failures. No invented evidence or authority.
+Respect D-207: every owner-operated local terminal is Administrator. Do not request ordinary PowerShell/CMD or retry retired entry paths. Preserve separate required medium-integrity build/runtime gates; hold if no authorised compatible route exists.
 Proceed immediately.
 ```
 
