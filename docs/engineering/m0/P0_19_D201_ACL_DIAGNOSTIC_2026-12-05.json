@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "basis": "4d37fb207d8299779841056561bfa69478ba3f92",
+  "operation_id": "LAP-P019-BUILD-03",
+  "receipt_commit": "dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3",
+  "retained_terminal_sha256": "a6bc6e431696f913dda4d84a0fc74862b91fdc8e710b8748a8fd1f064bb93514",
+  "evidence_class": "OWNER_REPORTED_HASH_GUARDED_READ_ONLY_ACL_CLASSIFICATION",
+  "records": [
+    {
+      "File": ".",
+      "Exists": true,
+      "Owner": "CURRENT_USER",
+      "Protected": true,
+      "Allowed": [
+        "CURRENT_USER",
+        "SYSTEM"
+      ]
+    },
+    {
+      "File": "native-child.ps1",
+      "Exists": true,
+      "Owner": "ADMINISTRATORS",
+      "Protected": false,
+      "Allowed": [
+        "CURRENT_USER",
+        "SYSTEM"
+      ]
+    },
+    {
+      "File": "D194_BUILD_INPUTS.json",
+      "Exists": false
+    },
+    {
+      "File": "operation.json",
+      "Exists": true,
+      "Owner": "ADMINISTRATORS",
+      "Protected": false,
+      "Allowed": [
+        "CURRENT_USER",
+        "SYSTEM"
+      ]
+    },
+    {
+      "File": "build-launch.json",
+      "Exists": false
+    },
+    {
+      "File": "build-parent-terminal.json",
+      "Exists": true,
+      "Owner": "ADMINISTRATORS",
+      "Protected": false,
+      "Allowed": [
+        "CURRENT_USER",
+        "SYSTEM"
+      ]
+    }
+  ],
+  "limitations": "No direct device access. Command selected owner, DACL protection and allow principal classes only, not effective rights, ACE masks or file lengths; do not infer complete ACL verification or trust of admin-owned inputs.",
+  "finding": "Archive evidence complete. native-child.ps1 exists ADMINISTRATORS-owned; next manifest not created. Exact source calls SaveNew followed by Hold-D194PrivateInput requiring current-user ownership. Root explicitly user-owned; operation and terminal files share administrator default ownership. Confirmed mismatch at child entry; no change to existing files.",
+  "review": {
+    "pack": "proofs/m0/p019-build/D201_BUILD_DATA_PACK.json",
+    "pack_blob": "1f5cbe5fd5a96e4dbd05e36a58f6dc1575f7329e",
+    "reachable_creation_sites": [
+      {
+        "component": "parent",
+        "site": "SaveNew",
+        "impact": "operation marker, child entry, input manifest, audit pages, bound audit, pending launch/admission control files; all later user-owner leases"
+      },
+      {
+        "component": "archive",
+        "site": "Copy-D194ArchiveFeed",
+        "impact": "13 feed archives, immediate strict owner check and later held input lease"
+      },
+      {
+        "component": "platform",
+        "site": "Copy-D194FrozenSource",
+        "impact": "17 staged source files, immediate strict owner check and later held lease"
+      },
+      {
+        "component": "coordinator",
+        "site": "parent terminal CreateNew",
+        "impact": "private evidence owner consistency; special final 512 MiB and deadline reserve must remain"
+      },
+      {
+        "component": "coordinator",
+        "site": "Invoke-D198FixedCommand log and child terminal",
+        "impact": "medium child creation; explicit private owner consistency and child receipt lease"
+      },
+      {
+        "component": "worker",
+        "site": "Write-D198New",
+        "impact": "medium child NuGet.Config and global.json; exact hash verification"
+      }
+    ],
+    "remaining_gate_review": [
+      "Existing native parent/child uses Add-Type, Explorer medium token, pipe client/server PID, owned job with kill-on-close, actual readiness, quiescence and deadlines; none has executed in BUILD-01/02/03. Must validate actual Windows behaviour, not merely inspect code.",
+      "Fresh D195 official feed audit has TLS revocation, no proxy/redirect, fixed bounds; audit page and bound record creation share ownership defect. Mandatory audit remains required for real build.",
+      "Fixed version, locked restore and compile commands; local-only package source, trusted repository signer pins, online revocation, exact dependency and output evidence. Not yet run.",
+      "Receipt phase attribution stale during child file staging; use bounded stage and label diagnostics, preserve original exact failure evidence. Consider precise child hold reason propagation without exposing paths.",
+      "No production or runtime authorisation; D201 application TLS deferral retained, not passed."
+    ]
+  },
+  "proposal": {
+    "implementation": "Shared create-new FileStream using explicit current-user owner and exact user/SYSTEM FileSecurity at creation (supported overload pattern already present in inert D196 helper); preserve private directory ownership, path/ACL/hash/read leases, no overwrite, no broadening owner allowlist. Handle medium-child logs/config/terminal and parent final reserve appropriately; preserve no-replay and prior files. Use exact source review and narrowly scoped synthetic validation of ownership, ACLs, file-sharing/rename and native medium job/pipe with non-project fixture, no packages, audit network, restore or compile. Verify synthetic evidence before issuing any new real build.",
+    "boundary": "Explicit owner approval for bounded synthetic Windows validation and one new conditional compile-only build after verified validation; no blind retries, no installs, acquisition, ACL changes to existing files, trust mutation, CI, host or phase advancement. R0."
+  },
+  "acceptance_delta": 0,
+  "additional_expenditure_zar": 0
+}

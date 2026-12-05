@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D201-WORKSPACE-BUILD-HELD",
-    "parent_sha": "a939cc0c1e99f87cc772390efad37c93a8c786ba",
+    "id": "LAP-P019-D201-ACL-DIAGNOSIS",
+    "parent_sha": "4d37fb207d8299779841056561bfa69478ba3f92",
     "date": "2026-12-05",
-    "scope": "Reconcile actual BUILD-03 receipt; platform and archives passed, runtime TLS correctly deferred, ACL_OWNER held after archive gate; operation consumed",
+    "scope": "Confirmed retained ownership mismatch; reviewed all reachable file creation sites and remaining gate dependencies; propose shared correction and bounded Windows validation before new build",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "BUILD-03 consumed HELD ACL_OWNER after native platform and archive gates and explicit runtime TLS deferral; no audit/restore/compile. Read-only root-cause and broader delivery review; no further build authority.",
-    "next_action": "Read-only diagnostic of exact retained LocalApplicationData/LaPioche_P019_Build_D201_03 root, native-child.ps1, D194_BUILD_INPUTS.json, operation.json, build-launch.json, build-parent-terminal.json. Verify terminal SHA256 a6bc6e431696f913dda4d84a0fc74862b91fdc8e710b8748a8fd1f064bb93514; classify owner as current user/Administrators/SYSTEM/other, classify ACL allow identities and unexpected writable/allow flags, lengths and existence, no raw SID/path disclosure, no changes. Review all subsequent private create/lease sites and medium bootstrap/audit boundary before new decision; never replay prior operations.",
+    "scope": "Three builds consumed. Confirmed default-owner defect in new private file creation; reviewed six reachable creation categories and remaining unexecuted gates. Proposed shared correction and bounded synthetic validation; no new execution authority.",
+    "next_action": "Owner decision: approve shared explicit current-user private file creation correction for newly owned scratch only; one bounded synthetic Windows validation of exact file creation/rename/leases and actual medium token/job/pipe (no package evaluation, network audit, restore or compile), automatic receipt. Only after independently reviewed successful synthetic evidence, issue one new unique compile-only operation retaining all D-194/D-195/D-198/D-200/D-201 controls, R0, no existing ACL/trust changes, installation, acquisition, CI, host or phase advancement. No replay of prior builds.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D201_WORKSPACE_WRITE_AHEAD.json",
@@ -158,7 +158,8 @@
       "scripts/workspace.ps1",
       "proofs/m0/p019-build/D201_BUILD_WORKSPACE.ps1",
       "proofs/m0/p019-build/D201_BUILD_BINDING.json",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/engineering/m0/P0_19_D201_ACL_DIAGNOSTIC_2026-12-05.json"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -181,7 +182,8 @@
       "5 December: owner returned exact hash-guarded retained BUILD-02 chain_status UntrustedRoot; source review confirmed localhost TLS/key gate blocks fixed compile-only lane before separate audit, which independently requires revocation checks. Compared trust remediation, sequencing separation and rejected bypass. Propose separate compile/runtime gates; no implementation or activation without explicit decision, no acceptance change.",
       "5 December: D-201 approved explicit compile/runtime separation, exact worker/coordinator/adapter/runner source prepared, prior two builds preserved, no new issue or acceptance.",
       "5 December: independently verified D-201 source checkpoint a6c3a826617377d2ec3c82ce4e926f2fad47fb5b; 26 structural/source-binding checks, six unchanged components, no reachable localhost TLS/key invocation in compile lane, explicit deferred status, medium/job and outbound audit controls retained, unique scratch/journal/ref. Issued one BUILD-03 exact write-ahead; Windows parser/runtime pending. No acceptance/cost change.",
-      "5 December: exact BUILD-03 isolated receipt dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3 reconciled. Platform 14+6, 13 archive/9 XML/native gates passed, TLS DEFERRED_NOT_RUN. ACL_OWNER after archive gate, 65460 observed scratch bytes; likely first new child file owner mismatch (default FileStream owner versus explicit private directory owner), unconfirmed. No child/audit/compile/host. Three consumed operations preserved; no new authority, score unchanged."
+      "5 December: exact BUILD-03 isolated receipt dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3 reconciled. Platform 14+6, 13 archive/9 XML/native gates passed, TLS DEFERRED_NOT_RUN. ACL_OWNER after archive gate, 65460 observed scratch bytes; likely first new child file owner mismatch (default FileStream owner versus explicit private directory owner), unconfirmed. No child/audit/compile/host. Three consumed operations preserved; no new authority, score unchanged.",
+      "5 December: owner hash-guarded retained ACL diagnostic confirms root CURRENT_USER, native-child.ps1/operation.json/parent terminal ADMINISTRATORS, manifest and launch config absent. Source inventory confirms shared default-owner defect across control/audit, staged feed/source, parent terminal and medium child config/log/terminal. Review remaining unexecuted bootstrap, audit, restore and compile controls; propose shared create-new explicit private owner and bounded synthetic actual Windows preflight prior to further build. No source change or execution; score unchanged."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -3024,7 +3026,14 @@
         "browser_trust_verified": false,
         "chain_valid": false
       },
-      "limitations": "Archive phase label not advanced before creation/lease of private child, manifest and reservation control files. Exact rejected path and actual owner not in receipt. No medium bootstrap, audit, restore, compile or host."
+      "limitations": "Archive phase label not advanced before creation/lease of private child, manifest and reservation control files. Exact rejected path and actual owner not in receipt. No medium bootstrap, audit, restore, compile or host.",
+      "retained_acl_diagnostic": {
+        "path": "docs/engineering/m0/P0_19_D201_ACL_DIAGNOSTIC_2026-12-05.json",
+        "evidence_class": "OWNER_REPORTED_HASH_GUARDED_READ_ONLY_ACL_CLASSIFICATION",
+        "failed_file": "native-child.ps1",
+        "actual_owner": "ADMINISTRATORS",
+        "expected_owner": "CURRENT_USER"
+      }
     }
   },
   "authority": {
