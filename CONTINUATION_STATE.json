@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D205-P1-INTEGRATION-01-RECONCILED",
-    "parent_sha": "e11aa7e594ada72de50e5fc4010bbdab864de2ac",
+    "id": "LAP-P0-MACRO-III-DELIVERY-REVIEW",
+    "parent_sha": "ce177ea9d67d2c3d50e9354328a484ce0b5f876b",
     "date": "2026-12-05",
-    "scope": "Macro Batch II E09/E10 verified; D205 bounded engineering complete, return to physical P0 delivery feasibility",
+    "scope": "Macro Batch III read-only physical delivery review and P0.20 draft; explicit transport decision required",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "READY",
-    "scope": "D205 bounded P1 engineering complete 10/10; P0 90/100 active, physical delivery route held pending decision-ready review.",
-    "next_action": "Macro Batch III: conduct bounded read-only P0.19 delivery-path review using consolidated current foundation; compare standard private local build/start alternatives against D160, D195, D204, P0.17 and R01–09. Identify exact supported R0 route or explicit authority dependency, prepare decision-ready P0.20 draft with evidence and holds; no local execution, trust/privilege changes, distribution, deployment, P2 or formal advancement. Do not replay retired routes.",
+    "status": "BLOCKED",
+    "scope": "D205 10/10 bounded engineering complete; P0 18/20 active; Macro Batch III documentary review complete, no supported verified local transport yet.",
+    "next_action": "Owner decision on narrow D160/D204 ordinary desktop Command Prompt transport and one new read-only readiness package (not ordinary PowerShell handoff); see decision draft. If approved, prepare and independently review exact fixed medium-session entry/readiness successor before unique written-ahead activation. No local execution until authorised and issued; no trust/UAC changes, acquisition, distribution, deployment, P2 or formal advancement. If declined/infeasible, hold; preserve D202 unknown and all consumed operations.",
     "read": [
+      "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
       "docs/engineering/D205_INTEGRATION_01_RESULT.json",
       "docs/engineering/D205_INTEGRATION_01_WRITE_AHEAD.json",
       "docs/engineering/D205_P1_INTEGRATION_PACKAGE.md",
@@ -238,7 +239,8 @@
       "Macro Batch I E07/E08 source: explicit Identity admission and legacy backup adoption, startup stamp rotation, fixed cookie expiry, six lifecycle cases and 19 regression cases prepared; NOT_RUN.",
       "Macro Batch I lifecycle-01 run 47516920279/job 145664414432 attempt 1 SUCCESS, L01–06 6/6 plus A01–04 M01–06 S01–09 19/19, audit 1/1, clean compile, no artifacts. Disarmed cfe2b0fda6471a01007da180004fbb482088e21f. E07/E08 verified, bounded engineering 8/10 (80%), P0 90 unchanged.",
       "Macro Batch II source prepared: explicit session/permission/service modes, protected-state clearing, fixture progress, denial/uncertain-write/session-end browser tests plus 25 existing regression cases. NOT_RUN.",
-      "Macro Batch II integration-01 run 47517801530/job 145667133328 attempt 1 SUCCESS: 25/25 API/schema/auth/lifecycle + 11/11 browser, clean build/audit, both cleanups, no artifacts, disarmed 3dfb329dd485a908ffdc2a21714dcc0096a99407. E09/E10 verified, 10/10 bounded engineering, P0 remains 90. 106 original/trace IDs match. Return to P0 physical delivery review; no execution or phase approval."
+      "Macro Batch II integration-01 run 47517801530/job 145667133328 attempt 1 SUCCESS: 25/25 API/schema/auth/lifecycle + 11/11 browser, clean build/audit, both cleanups, no artifacts, disarmed 3dfb329dd485a908ffdc2a21714dcc0096a99407. E09/E10 verified, 10/10 bounded engineering, P0 remains 90. 106 original/trace IDs match. Return to P0 physical delivery review; no execution or phase approval.",
+      "5 December: Macro Batch III review, current 18 non-README foundation blobs match successful D205 source; actual job logs independently re-read, 36 PASS markers, disarm verified; all 64 relative scorecard evidence links and 27 prior task refs resolve. D204 nonstart and D202 unknown preserved. Proposed narrow ordinary-desktop Command Prompt transport amendment and one read-only readiness package; no verified device route, no execution/approval, P0.20 draft OPEN, P0 90 unchanged, D205 10/10, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
