@@ -36,3 +36,5 @@ D221 narrowly extends the Integration, Browser and Milestone lanes for the autho
 D222 narrowly extends Integration, Browser and Milestone for the approved read-only fleet reference slice; 50 retained cases plus eight fleet cases, 58 expected in the complete regression. [Exact decision](../DECISIONS.md#d-222--bounded-p1-fleet-reference-data-overlap-approved) and [Milestone CI03 request](MILESTONE_CI_REQUEST.json) govern. No new dependency, production or formal acceptance authority; outcome pending.
 
 [Milestone CI03 verified](MILESTONE_CI_03_RESULT.json) all 58 distinct synthetic cases at exact D222 revision, 119s, one audited build and zero artifacts. D222 consumed; no further request or expanded authority inferred.
+
+D223 extends Browser (and applicable future Milestone browser cases) only for the approved frontend overview: 17 retained browser checks + O01–04 = 21. Browser CI02 is the smallest adequate lane; backend/process evidence remains historical at D222. [D223](../DECISIONS.md#d-223--bounded-p1-workspace-operations-overview-approved). No new dependency or formal acceptance authority.

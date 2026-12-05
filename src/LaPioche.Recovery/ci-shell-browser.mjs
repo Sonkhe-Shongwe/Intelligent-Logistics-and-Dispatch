@@ -24,6 +24,8 @@ async function evaluate(expression){
 }
 const visible=id=>'!document.getElementById('+JSON.stringify(id)+').hidden';
 const text=(id,value)=>'document.getElementById('+JSON.stringify(id)+').textContent==='+JSON.stringify(value);
+const overviewReady=text("overview-facilities","2")+" && "+text("overview-facility-detail","1 active · 1 inactive")+" && "+text("overview-employees","3")+" && "+text("overview-employee-detail","2 active · 1 inactive")+" && "+text("overview-vehicles","4")+" && "+text("overview-category-detail","Truck: 2 · Trailer: 1 · Commercial van: 1")+" && "+text("overview-availability-detail","Available: 1 · Unavailable: 1 · Maintenance: 1 · Inactive: 1");
+const overviewCleared=text("overview-facilities","—")+" && "+text("overview-employees","—")+" && "+text("overview-vehicles","—")+" && "+text("overview-availability-detail","");
 const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
 async function waitExpr(expr,code){await until(async()=>Boolean(await evaluate(expr)),code)}
 async function navigate(){const before=loads;const r=await command("Page.navigate",{url:origin+"/"});need(!r.errorText,"NAVIGATE");await until(()=>loads>before,"PAGE_LOAD");await waitExpr('location.origin==='+JSON.stringify(origin)+' && !!document.getElementById("signin")',"PAGE_READY")}
@@ -52,6 +54,12 @@ try {
     await waitExpr('document.getElementById("status").textContent.includes("Sign-in unsuccessful") && !document.getElementById("signin").hidden',"WRONG_PASSWORD");
     await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
     await waitExpr(visible("protected")+' && '+text("stock","10")+' && '+text("cursor","0"),"LOGIN_STATE");pass("B02_REAL_LOGIN");
+    stage="O01_OVERVIEW";
+    await waitExpr(overviewReady,"OVERVIEW_SEED_PARITY");
+    await evaluate('for(const id of ["directory-filter","fleet-filter"]){const e=document.getElementById(id);e.value="no-match-223";e.dispatchEvent(new Event("input"));}');
+    await waitExpr(overviewReady+' && '+text("facilities","No matching records")+' && '+text("vehicles","No matching records"),"OVERVIEW_FILTER_INDEPENDENCE");
+    await evaluate('for(const id of ["directory-filter","fleet-filter"]){const e=document.getElementById(id);e.value="";e.dispatchEvent(new Event("input"));}');
+    console.log("D223_OVERVIEW_PASS O01_COUNT_PARITY_FILTER_INDEPENDENCE");
     stage="D06_DIRECTORY_RENDER_FILTER";
     await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)"),"DIRECTORY_RENDER");
     need(await evaluate('document.querySelectorAll("#facilities tr").length===2 && document.querySelectorAll("#employees tr").length===3 && document.getElementById("facilities").textContent.includes("Factory / Distribution centre") && document.getElementById("employees").textContent.includes("Inactive") && !document.getElementById("directory").textContent.includes("Fictional Restricted")'),"DIRECTORY_ROWS");
@@ -82,6 +90,26 @@ try {
     await command("Network.setBlockedURLs",{urls:[]});
     await click("fleet-refresh");await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RECOVERY");
     console.log("D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY");
+    stage="O02_OVERVIEW_LOADING_ERROR";
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/directory/W1"]});
+    need(await evaluate('document.getElementById("read").click();document.getElementById("overview-facilities").textContent==="—" && document.getElementById("overview-vehicles").textContent==="—" && document.getElementById("overview-facility-detail").textContent==="Loading"'),"OVERVIEW_LOADING");
+    await waitExpr(text("overview-facilities","—")+' && '+text("overview-employees","—")+' && '+text("overview-facility-detail","Unavailable")+' && '+text("overview-vehicles","4")+' && !document.getElementById("read").disabled',"OVERVIEW_DIRECTORY_ERROR");
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/fleet/W1"]});
+    await click("read");
+    await waitExpr(text("overview-facilities","2")+' && '+text("overview-vehicles","—")+' && '+text("overview-category-detail","Unavailable")+' && '+text("overview-availability-detail","")+' && !document.getElementById("read").disabled',"OVERVIEW_FLEET_ERROR");
+    await command("Network.setBlockedURLs",{urls:[]});await click("read");
+    await waitExpr(overviewReady+' && !document.getElementById("read").disabled',"OVERVIEW_RECOVERY");
+    console.log("D223_OVERVIEW_PASS O02_LOADING_ERROR_RECOVERY");
+    stage="O03_OVERVIEW_EMPTY_DENIED";
+    // Browser-only response substitution for otherwise unreachable valid empty and W1 403 states; backend unchanged.
+    await evaluate('window.__overviewFetch=window.fetch;window.fetch=(path,options)=>path==="/api/directory/W1"?Promise.resolve(new Response(JSON.stringify({workspace:"W1",facilities:[],employees:[]}),{headers:{"content-type":"application/json"}})):path==="/api/fleet/W1"?Promise.resolve(new Response(JSON.stringify({workspace:"W1",vehicles:[]}),{headers:{"content-type":"application/json"}})):window.__overviewFetch(path,options);');
+    try{
+        await click("read");await waitExpr(text("overview-facilities","0")+' && '+text("overview-employees","0")+' && '+text("overview-vehicles","0")+' && '+text("overview-facility-detail","No records")+' && '+text("overview-category-detail","No records")+' && !document.getElementById("read").disabled',"OVERVIEW_EMPTY");
+        await evaluate('window.fetch=(path,options)=>path==="/api/fleet/W1"?Promise.resolve(new Response(null,{status:403})):window.__overviewFetch(path,options);');
+        await click("read");await waitExpr(visible("forbidden")+' && document.getElementById("protected").hidden && '+overviewCleared+' && !document.getElementById("check-access").disabled',"OVERVIEW_DENIED_CLEAR");
+    }finally{await evaluate('window.fetch=window.__overviewFetch;delete window.__overviewFetch;')}
+    await click("check-access");await waitExpr(visible("protected")+' && '+overviewReady+' && !document.getElementById("read").disabled',"OVERVIEW_DENIED_RECOVERY");
+    console.log("D223_OVERVIEW_PASS O03_EMPTY_AND_DENIED_RESPONSE");
     stage="B03_TRANSACTION";
     need(await evaluate('!document.querySelector("#dispatch [data-id=E01]").disabled && document.querySelector("#dispatch [data-id=E02]").disabled'),"ORDER_CONTROLS");
     await evaluate('document.querySelector("#dispatch [data-id=E01]").click()');
@@ -119,8 +147,10 @@ try {
     stage="B11_SESSION_LOST";
     need(await evaluate('(async()=>{const t=await fetch("/csrf",{cache:"no-store"}).then(r=>r.json());return (await fetch("/logout",{method:"POST",headers:{"Content-Type":"application/json","X-Lap-CSRF":t.token},body:"{}"})).status})()')===204,"EXTERNAL_SESSION_LOGOUT");
     await click("read");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("workspace-nav").hidden && '+text("stock","—")+' && document.getElementById("status").textContent.includes("Session ended")',"SESSION_CLEAR");
+    need(await evaluate(overviewCleared),"OVERVIEW_SESSION_CLEAR");
     await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
     await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("fixture-progress-label","1 of 3"),"SESSION_REAUTH");
+    need(await evaluate(overviewReady),"OVERVIEW_REAUTH");
     pass("B11_SESSION_ENDED_REAUTH");
     stage="B07_LOGOUT";
     await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && '+text("stock","—"),"LOGOUT");
@@ -131,6 +161,8 @@ try {
     need(await evaluate('!document.getElementById("vehicles").textContent && document.getElementById("fleet-filter").disabled && document.getElementById("protected").hidden'),"FLEET_LOGOUT_CLEAR");
     need(await evaluate('fetch("/api/fleet/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"FLEET_LOGOUT_DENIED");
     console.log("D222_FLEET_PASS V08_BROWSER_LOGOUT_CLEAR");
+    need(await evaluate(overviewCleared),"OVERVIEW_LOGOUT_CLEAR");
+    console.log("D223_OVERVIEW_PASS O04_SESSION_LOGOUT_CLEAR");
     need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
     stage="CLOSE";
     // Browser.close may disconnect before its response; actual owned process exit is required.

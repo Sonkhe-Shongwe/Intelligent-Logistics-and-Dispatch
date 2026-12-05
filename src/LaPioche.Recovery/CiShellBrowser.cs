@@ -37,11 +37,12 @@ internal static class CiShellBrowser
             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(120));
             await child.WaitForExitAsync(deadline.Token);
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
-            foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)||x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)||x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)))Console.WriteLine(line);
+            foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)||x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)||x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)||x.StartsWith("D223_OVERVIEW_PASS ",StringComparison.Ordinal)))Console.WriteLine(line);
             _=await stderr; // never publish browser command lines, passwords, tokens or arbitrary console text.
             if(child.ExitCode!=0||lines.Count(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal))!=10||
                !lines.Where(x=>x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(new[]{"D221_DIRECTORY_PASS D06_BROWSER_RENDER_FILTER","D221_DIRECTORY_PASS D07_BROWSER_LOADING_ERROR_RECOVERY","D221_DIRECTORY_PASS D08_BROWSER_LOGOUT_CLEAR"})||
-               !lines.Where(x=>x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(new[]{"D222_FLEET_PASS V06_BROWSER_RENDER_FILTER","D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY","D222_FLEET_PASS V08_BROWSER_LOGOUT_CLEAR"}))throw new InvalidOperationException("BROWSER_ASSERTIONS");
+               !lines.Where(x=>x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(new[]{"D222_FLEET_PASS V06_BROWSER_RENDER_FILTER","D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY","D222_FLEET_PASS V08_BROWSER_LOGOUT_CLEAR"})||
+               !lines.Where(x=>x.StartsWith("D223_OVERVIEW_PASS ",StringComparison.Ordinal)).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(new[]{"D223_OVERVIEW_PASS O01_COUNT_PARITY_FILTER_INDEPENDENCE","D223_OVERVIEW_PASS O02_LOADING_ERROR_RECOVERY","D223_OVERVIEW_PASS O03_EMPTY_AND_DENIED_RESPONSE","D223_OVERVIEW_PASS O04_SESSION_LOGOUT_CLEAR"}))throw new InvalidOperationException("BROWSER_ASSERTIONS");
         } finally {
             if(!child.HasExited){child.Kill(entireProcessTree:true);await child.WaitForExitAsync();}
         }

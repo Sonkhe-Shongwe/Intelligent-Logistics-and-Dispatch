@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D222-FLEET-VERIFIED",
-    "parent_sha": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
+    "id": "D223-OVERVIEW-SOURCE-READY",
+    "parent_sha": "6e96daf406aee7ccdf6d79ed8bd5cdb4a7a618d0",
     "date": "2026-12-05",
-    "scope": "Reconcile exact Milestone CI03 58-case regression and six bounded fleet exits; no new trigger",
+    "scope": "Approved bounded workspace reference overview and focused browser cases; no CI triggered",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "P1-OVERLAP-D222-FLEET",
-    "status": "COMPLETE",
-    "scope": "D222 read-only fictional fleet; P0.19 deferred, P0.20 open; no formal phase or P2.",
-    "next_action": "D222 complete. Owner approval required for a bounded read-only workspace operations overview or separately authorised physical P0.19 resumption. No new source/test scope inferred.",
+    "id": "P1-OVERLAP-D223-OVERVIEW",
+    "status": "IN_PROGRESS",
+    "scope": "D223 frontend-only fictional W1 reference overview; no formal phase or P2.",
+    "next_action": "Review source tree and request one Browser CI02 with 17 retained browser cases plus O01–04; reconcile exact result.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/MILESTONE_CI_03_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Milestone CI03 58/58 distinct cases (50 retained + 8 fleet); V-F01–06 verified; one audited clean build, 119s, 1802ms hosted restart, zero artifacts. No P-series movement."
+      "Owner explicitly approved D223; source prepared; browser runtime not run."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
+      "commit": "6e96daf406aee7ccdf6d79ed8bd5cdb4a7a618d0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -244,7 +244,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {

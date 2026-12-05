@@ -2,3 +2,6 @@
 
 /* D205 bounded Precision-inspired operational shell; no external assets. */
 .workspace-state{border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem;display:grid;gap:.25rem}.workspace-state small{font-size:.75rem;color:var(--muted)}.workspace-state strong{font-size:.95rem}.state-panel{max-width:720px;border-left:4px solid #b47824}.ledger-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0;font-size:.85rem;color:var(--muted)}.ledger-progress progress{accent-color:var(--accent);width:min(180px,100%);height:12px}.metric{border-top:3px solid #92a9c1}#status[data-tone=warning]{background:#fff4df;border-color:#a86b13;color:#56390e}#status[data-tone=success]{background:#e5f2e9;border-color:#267343;color:#214f32}#status[data-tone=error]{background:#fce9e7;border-color:#9c382d;color:#702a20}#verified-at{margin-left:auto}nav a{border-left:2px solid transparent}nav a:hover{border-left-color:var(--accent)}@media(max-width:850px){.workspace-state{margin-top:.6rem;padding-top:.6rem}#verified-at{margin-left:0}}
+
+/* D223: reference overview wraps long category and seeded-state labels. */
+.reference-metrics .metric{align-content:start;overflow-wrap:anywhere}.reference-metrics .metric small{line-height:1.5}.reference-metrics .metric strong{font-size:1.8rem}

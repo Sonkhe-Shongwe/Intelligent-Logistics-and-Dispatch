@@ -3,9 +3,23 @@ const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
 let directoryData=null,fleetData=null;
+let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
+function renderOverview(){
+    const count=(rows,predicate)=>rows.filter(predicate).length;
+    const activeSummary=rows=>rows.length?count(rows,x=>x.active)+" active · "+count(rows,x=>!x.active)+" inactive":"No records";
+    $("overview-facilities").textContent=directoryData?directoryData.facilities.length:"—";
+    $("overview-employees").textContent=directoryData?directoryData.employees.length:"—";
+    $("overview-facility-detail").textContent=directoryData?activeSummary(directoryData.facilities):directoryOverviewState;
+    $("overview-employee-detail").textContent=directoryData?activeSummary(directoryData.employees):directoryOverviewState;
+    $("overview-vehicles").textContent=fleetData?fleetData.vehicles.length:"—";
+    $("overview-category-detail").textContent=fleetData?(fleetData.vehicles.length?["Truck","Trailer","Commercial van"].map(k=>k+": "+count(fleetData.vehicles,v=>v.category===k)).join(" · "):"No records"):fleetOverviewState;
+    $("overview-availability-detail").textContent=fleetData&&fleetData.vehicles.length?["Available","Unavailable","Maintenance","Inactive"].map(k=>k+": "+count(fleetData.vehicles,v=>v.availability===k)).join(" · "):"";
+    $("overview-reference-status").textContent="Directory: "+(directoryData?"Authorised records":directoryOverviewState)+" · Fleet: "+(fleetData?"Authorised records":fleetOverviewState);
+}
 function clearFleet(message="Awaiting authorised fleet"){
     fleetData=null;$("vehicles").replaceChildren();$("fleet-filter").value="";
     $("fleet-filter").disabled=true;$("fleet-status").textContent=message;
+    fleetOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Fleet unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function filterFleet(){
     if(!fleetData)return;
@@ -20,12 +34,13 @@ function renderFleet(data){
         Number.isInteger(v.payloadKg)&&v.payloadKg>0&&typeof v.active==="boolean"&&
         ["Truck","Trailer","Commercial van"].includes(v.category)&&["Available","Unavailable","Maintenance","Inactive"].includes(v.availability)&&
         (v.active===(v.availability!=="Inactive"))))throw Error("Invalid fleet");
-    fleetData=data;$("fleet-filter").disabled=false;filterFleet();
+    fleetData=data;$("fleet-filter").disabled=false;filterFleet();renderOverview();
 }
 $("fleet-filter").addEventListener("input",filterFleet);
 function clearDirectory(message="Awaiting authorised directory"){
     directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
+    directoryOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Directory unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function directoryRows(id,rows,columns){
     const target=$(id);target.replaceChildren();
@@ -46,7 +61,7 @@ function renderDirectory(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.facilities)||!Array.isArray(data.employees)||
         !data.facilities.every(f=>stringFields(f,["id","name","province","region"])&&typeof f.factory==="boolean"&&typeof f.distributionCentre==="boolean"&&typeof f.active==="boolean")||
         !data.employees.every(e=>stringFields(e,["id","name","role"])&&typeof e.active==="boolean"))throw Error("Invalid directory");
-    directoryData=data;$("directory-filter").disabled=false;filterDirectory();
+    directoryData=data;$("directory-filter").disabled=false;filterDirectory();renderOverview();
 }
 $("directory-filter").addEventListener("input",filterDirectory);
 function connection(){$("connection").textContent=navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only";}
@@ -89,9 +104,9 @@ function denied(r){
     return false;
 }
 async function show(message="Workspace state refreshed.",tone="success"){
+    clearDirectory("Loading directory…");clearFleet("Loading fleet…");
     const r=await request("/api/state/W1");if(denied(r))return;
     if(r.status!==200){mode("unavailable");status("Workspace access unavailable: HTTP "+r.status,"error");return;}
-    clearDirectory("Loading directory…");clearFleet("Loading fleet…");
     // The lists are independent reads; never retain stale data on either error.
     const [directoryResult,fleetResult]=await Promise.allSettled([request("/api/directory/W1"),request("/api/fleet/W1")]);
     for(const result of [directoryResult,fleetResult])if(result.status==="fulfilled"&&denied(result.value))return;
