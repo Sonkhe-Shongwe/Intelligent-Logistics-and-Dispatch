@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "CONTINUATION-V4-DELIVERY-REVIEW",
-    "parent_sha": "3d1830f3ce2e5320bccd88ae3e55b79dfb6b0558",
+    "id": "D221-DIRECTORY-MILESTONE-02-REQUESTED",
+    "parent_sha": "7945877e55c4eb0f3dba78c68f40d06cabe51e89",
     "date": "2026-12-05",
-    "scope": "Adopt concise prompt and record proposed bounded P1 directory overlap; no new authority",
+    "scope": "Approved bounded P1 directory overlap; one consolidated CI request",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,20 +147,20 @@
     ]
   },
   "task": {
-    "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "BLOCKED",
-    "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Await explicit approval for bounded P1 read-only operations-directory overlap and focused synthetic CI scope extension in current delivery draft. P0.19 deferred, P0.20 open; no D214 replay or phase advance.",
+    "id": "P1-OVERLAP-D221-DIRECTORY",
+    "status": "IN_PROGRESS",
+    "scope": "D221 read-only fictional facilities/employees; P0.19 deferred, P0.20 open; no formal phase or P2.",
+    "next_action": "Reconcile Milestone CI02: documentation, locked clean build, original 42 and eight D221 cases, cleanup/zero artifacts. Verify F01–06 from actual evidence; no blind replay or phase advancement.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/specification/SYSTEM_DESIGN.md",
-      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
+      "docs/continuation/MILESTONE_CI_REQUEST.json",
+      "src/LaPioche.Recovery/OperationsDirectory.cs",
+      "docs/DECISIONS.md",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      "docs/DECISIONS.md"
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "Cloud V3 verified: five lanes, 42/42 consolidated synthetic cases, documentation CI03 PASS.",
-      "Concise Master Continuation V4 adopted; proposed bounded read-only operations directory, approval required. No source change or new execution."
+      "D221 owner approved bounded directory overlap and synthetic extension; source prepared and reviewed, runtime unverified. Milestone CI02 requested."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,7 +182,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "f6cbcfa13763275eea45f49fe96732bcd85e6759",
+      "commit": "ab06b21d03b59657f9d653740a8b229135c621ec",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -245,7 +245,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221 approved single read-only fictional P1 directory slice and eight focused synthetic cases under D218–D220; no broader implementation.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
@@ -571,17 +571,14 @@
   },
   "milestone_ci": {
     "authority": "D-220",
-    "status": "VERIFIED",
-    "request_id": "MILESTONE-CI-01",
+    "extension_authority": "D-221",
+    "status": "REQUESTED",
+    "request_id": "MILESTONE-CI-02",
     "workflow": ".github/workflows/milestone-ci.yml",
     "marker": "docs/continuation/MILESTONE_CI_REQUEST.json",
-    "source_tree": "00535389125afc4432774a2f382ea4444d973b6c",
-    "additional_expenditure_zar": 0,
-    "result": "PASS",
-    "tested_head": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
-    "run_id": 47558018695,
-    "job_id": 145792618910,
-    "receipt": "docs/continuation/MILESTONE_CI_01_RESULT.json",
-    "artifacts": 0
+    "source_basis": "7945877e55c4eb0f3dba78c68f40d06cabe51e89",
+    "source_tree": "25f639ad5fe75c8b1c4be0767270ee65a0e35650",
+    "previous_verified_receipt": "docs/continuation/MILESTONE_CI_01_RESULT.json",
+    "additional_expenditure_zar": 0
   }
 }

@@ -1,10 +1,21 @@
 {
   "schema": 1,
   "authority": "D-220",
-  "request_id": "MILESTONE-CI-01",
-  "source_basis": "2e3612fed34af37be3188aa99895db60ace7a475",
-  "source_tree": "00535389125afc4432774a2f382ea4444d973b6c",
-  "scope": "Existing documentation validator, one audited compile, 25 integration, 11 browser, 6 independent hosted process cases; no local physical or formal acceptance",
+  "extension_authority": "D-221",
+  "request_id": "MILESTONE-CI-02",
+  "source_basis": "7945877e55c4eb0f3dba78c68f40d06cabe51e89",
+  "source_tree": "25f639ad5fe75c8b1c4be0767270ee65a0e35650",
+  "scope": "42 existing synthetic cases plus eight D221 directory cases; one locked audited compile and documentation; no physical or formal phase acceptance",
   "runner": "windows-2025",
-  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+  "expected_directory_cases": [
+    "D01_SEED_SCOPE_REOPEN",
+    "D02_CONSTRAINTS_VERSION_DENIAL",
+    "D03_AUTHORISED_API_ISOLATION",
+    "D04_ROLE_AND_SESSION_REVOCATION",
+    "D05_RESTORE_PARITY",
+    "D06_BROWSER_RENDER_FILTER",
+    "D07_BROWSER_LOADING_ERROR_RECOVERY",
+    "D08_BROWSER_LOGOUT_CLEAR"
+  ]
 }
