@@ -7,14 +7,41 @@
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
 | P0 | M0 feasibility/design | 18/20 (90%) | ACTIVE, M0 authorised |
-| P1 | M1 application foundation | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
+| P1 | M1 application foundation | Not assessed (formal checklist not yet baselined) | D205 bounded engineering overlap only; 6/10 delivery checks |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P4 | M4 simulation and recovery | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P5 | M5 analytics and quality | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P6 | M6 demo and packaging | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 
-Research 19/19 accepted (100%), separate from engineering; documentation remediation published with residual dependencies. Production application implementation not started, release not certified. Do not average phase percentages or research counts into an invented overall project completion percentage. Future phases require explicit per-check baseline before any earned scoring; 0% is a not-started indicator, not measured acceptance fraction.
+Research 19/19 accepted (100%), separate from engineering; documentation remediation published with residual dependencies. Bounded P1 foundation engineering under D205 is in progress; full production phase implementation is not authorised, release not certified. Do not average phase percentages or research counts into an invented overall project completion percentage. Future phases require explicit per-check baseline before any earned scoring; 0% is a not-started indicator, not measured acceptance fraction.
+
+## D-205 | Bounded P1 engineering delivery tracker
+
+5 December 2026. Owner requested macro delivery and visible percentage movement. Reporting baseline only, not formal P1 acceptance, authority expansion, a change to the P0 denominator or a measure of total labour/remaining effort. Ten equal-count engineering deliverables derived from the existing authorised D205 overlap and P1-A–D foundation scope; 6/10 verified at their stated historical synthetic scope (60%). The integrated final check requires evidence on the consolidated source, so historical component receipts do not imply latest integrated regression. No P2, local execution, deployment, distribution, new dependencies or physical acceptance inferred.
+
+| ID | Engineering deliverable | Status | Evidence or exit |
+| --- | --- | --- | --- |
+| E01 | Exact reviewed solution builds, locked dependency graph and fresh audit | VERIFIED | [Auth-01](engineering/D205_AUTH_01_RESULT.json), clean build, audit 1/1, 13 identities |
+| E02 | Versioned recovery schema and fictional seed | VERIFIED | [Persistence-01](engineering/D205_PERSISTENCE_01_RESULT.json), M01, S01–04 |
+| E03 | Known-fixture migration, rollback, isolated backup and restore | VERIFIED | [Persistence-01](engineering/D205_PERSISTENCE_01_RESULT.json), M02–06, S05, S07–08 |
+| E04 | Genuine scoped authentication and API denial | VERIFIED | [Auth-01](engineering/D205_AUTH_01_RESULT.json), S01–03, A02 |
+| E05 | Bounded credentials, copied-ticket revocation and lockout | VERIFIED | [Auth-01](engineering/D205_AUTH_01_RESULT.json), A01, A03–04 |
+| E06 | Initial integrated shell and recovery states in browser | VERIFIED | [Shell-03](engineering/D203_SHELL_03_RESULT.json), B01–08; historical source, headless only |
+| E07 | Explicit Identity schema lifecycle with version checks and migration/admission negatives | OPEN | New exact source and actual synthetic schema checks required |
+| E08 | Secure restore-time session invalidation and elapsed expiry evidence | OPEN | Actual denial of old ticket on restored copy, new login and controlled-clock expiry evidence (not 30-minute wall-clock observation); preserve recovery parity |
+| E09 | Coherent operations shell with authentication/permission/error/recovery UX | OPEN | Actual browser tests for updated shell and truthful states, no P2 workflows |
+| E10 | Consolidated current-source integrated regression and D205 overlap exit review | OPEN | One reviewed integrated build, relevant database/auth/browser evidence, explicit residual physical and other release holds, traceability to retained scope |
+
+Engineering deliverable formula: verified count / fixed 10 × 100; all other dispositions zero. Equal counts are transparent checkpoints, not estimated effort weights. No duplicate credit for regression, no new point for source preparation; reopen if evidence invalidated. Formal P1 checklist and acceptance remain unbaselined; P0 remains 18/20 (90%). P1-E launcher/physical evidence is outside D205 and still required at applicable gates.
+
+### Macro execution batches
+
+- Batch I: E07 + E08, Identity lifecycle and secure restoration/session lifetime. Prepare compatible source and focused negative/positive regression together; publish exact write-ahead, run one authorised disposable Windows job if feasible, reconcile/disarm. Target 8/10 only if both exits actually pass.
+- Batch II: E09 + E10, coherent operations shell and consolidated regression. Reuse reviewed existing browser/functional methods, fresh audit/locked restore and one-use activation. Target 10/10 only after verified exits. No unrelated reruns; combine compatible checks, separate only when required by actual authority or method limits.
+- Batch III: P0.19 physical delivery path and P0.20 decision packet. Separate owner authority for any local execution, actual physical R01–09 and owner decision retained. P0.20 cannot be awarded from cloud tests. Formal P1 acceptance and P2 implementation require applicable separate authority.
+
+Next delivery batch is I. Report once per meaningful batch where practical rather than presenting each source edit as a milestone; mandatory write-ahead, actual terminal receipt and disarm still apply. If run is nonterminal, checkpoint and reconcile rather than issue another operation. No artificial percentage movement, arbitrary overall completion average or new approval.
 
 ## P0 engineering scorecard
 
