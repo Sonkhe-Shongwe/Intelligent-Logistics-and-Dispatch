@@ -83,3 +83,5 @@ For D-215 documentation remediation, [document health V3](DOCUMENT_HEALTH_V3.md)
 D-216 approved narrow standing documentation CI exception: [Cloud Engineering V3](CLOUD_ENGINEERING_V3_PROPOSAL.md). All other CI and technical gates unchanged. No unreviewed automatic execution, duplicate validation requests or product acceptance claims.
 
 D217 bounded [Fast CI compile-only lane](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved for reviewed source requests, exact dependencies and full fresh audit. No broader runtime or CI permission; physical deferral unchanged.
+
+D218 bounded [Integration CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 25 non-browser synthetic checks; exact source, locked audit, fictional disposable fixture, no browser/independent process/local/deployment or phase authority.

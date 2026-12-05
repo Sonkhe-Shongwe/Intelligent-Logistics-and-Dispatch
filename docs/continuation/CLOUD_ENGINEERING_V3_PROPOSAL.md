@@ -37,3 +37,11 @@ Owner approved the first documentation-only mandate on 5 December 2026. [Documen
 ## D217 | Fast CI implementation
 
 [Workflow](../../.github/workflows/fast-ci.yml), [compile-only script](../../scripts/fast-ci.ps1), [first request](FAST_CI_REQUEST.json). Deliberate reviewed source requests only, same pinned dependency graph and existing D208 restore/compile method; no new dependencies or application launch. No standalone unit-test project, so tests NOT_RUN. Other lanes proposed; first actual outcome pending.
+
+## D217 verified Fast CI
+
+[Fast CI01 receipt](FAST_CI_01_RESULT.json): exact updated source compiled on Windows in 40 seconds, 13 packages, full audit, zero warnings/errors, cleanup, zero artifacts; no unit tests/runtime.
+
+## D218 | Integration CI
+
+[Workflow](../../.github/workflows/integration-ci.yml), [script](../../scripts/integration-ci.ps1), [request](INTEGRATION_CI_REQUEST.json). Reuse compile-only script with parameter limited to two known workflows/markers; existing synthetic suite gains narrowly scoped main entry for non-browser only. 25 expected distinct case markers, cleanup and zero artifacts; actual result pending. Historical guarded routes unchanged. Browser and milestone remain proposed.

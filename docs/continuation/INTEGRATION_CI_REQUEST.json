@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "authority": "D-218",
+  "request_id": "INTEGRATION-CI-01",
+  "source_basis": "f97fd662d691a8dd00fe519ec962174be2fa35a0",
+  "source_tree": "b08742d05b0a53f7346f1eebb1547fdfa160d3ff",
+  "scope": "Existing 25 non-browser synthetic integration checks only; no independent process, local proof or deployment",
+  "runner": "windows-2025",
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+}

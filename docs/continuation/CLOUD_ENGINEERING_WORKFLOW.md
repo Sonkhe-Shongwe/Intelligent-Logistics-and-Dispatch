@@ -47,3 +47,5 @@ Owner approved the first narrow [Cloud Engineering V3 lane](CLOUD_ENGINEERING_V3
 D216 first lane verified by [CI02 successful result](DOCUMENT_HEALTH_CI_02_RESULT.json), run 47555547773, exact source fa2483f03446b15408704514d3fd84f89eede2f4; CI01 failure and correction retained. No extra run from evidence-only checkpoint. Future product CI lanes remain separately gated.
 
 D217 narrow Fast CI compile-only lane: [workflow](../../.github/workflows/fast-ci.yml), [request](FAST_CI_REQUEST.json). Existing D208 build section without process invocation. Standard public windows-2025, no runtime/browser or local activity; other lanes separately gated. No acceptance movement.
+
+D217 [compile success](FAST_CI_01_RESULT.json) verified. D218 [Integration CI](../../.github/workflows/integration-ci.yml) adds existing 25 non-browser synthetic cases only, reuses shared compile-only script, exact new workflow guard. No browser, independent process, physical or phase advance.

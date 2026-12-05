@@ -97,3 +97,7 @@ Routine deliberate documentation validation under the exact approved D216 mandat
 ## D217 | Standing Fast CI
 
 Apply exact [D217 mandate](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved): deliberate main marker, exact reviewed source subtree/event HEAD, fixed build inputs, public standard Windows, read-only logs-only, one job/15 minutes/first attempt, fresh audit and locked graph. No per-run disarm for this lane. No runtime or phase authority. Reconcile before another request.
+
+## D218 | Standing Integration CI
+
+Follow exact [D218 mandate](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved). Existing non-browser suite only; deliberate reviewed marker, exact source/attempt, locked graph/full fresh audit, bounded synthetic localhost, no artifacts or per-run disarm. Reconcile before next request. No phase or physical credit.
