@@ -1,0 +1,103 @@
+& {
+    # D198 exact-source read-only parser receipt. Paste once from the local Git clone.
+    # No source invocation, compilation, acquisition, audit, staging or build.
+    $ErrorActionPreference='Stop'
+    $r=[ordered]@{operation_id='LAP-P019-D198-PARSE-01';basis='d452b1860523c0d85873a589e37489c6f5ccf0cd';status='HELD';reason='NOT_COMPLETED';shell=$PSVersionTable.PSVersion.ToString();x64=[Environment]::Is64BitProcess;admin=$false;policy=$null;rows=@();child_sha256=$null;child_chars=$null;source_invoked=$false;build_issued=$false;host_started=$false}
+    $pins=[ordered]@{
+        archive='c10140b3a35420dffabce2d52c1d1e35deb3d2d7'
+        audit='986f8eb2e15208baa82576d5c402c8311b40e693'
+        platform='603ba3f514144f61a857c2bc72192f673702b77c'
+        parent='e8e5413b81300ea30117d47517eb266ae52c1e83'
+        worker='10e525dd65cdf21f7c3db9710ddbe685bcbaa07b'
+        coordinator='8f73a268277c64f5e9a2c230530af403579af504'
+    }
+    $utf8=[Text.UTF8Encoding]::new($false,$true)
+    function Get-PinnedText([string]$id) {
+        if($id -cnotmatch '^[a-f0-9]{40}$'){throw 'PARSE_PIN'}
+        $info=[Diagnostics.ProcessStartInfo]::new()
+        $info.FileName=$git
+        $info.Arguments='-c protocol.allow=never cat-file blob '+$id
+        $info.WorkingDirectory=(Get-Location).ProviderPath
+        $info.UseShellExecute=$false;$info.CreateNoWindow=$true
+        $info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+        $info.EnvironmentVariables['GIT_NO_LAZY_FETCH']='1'
+        $info.EnvironmentVariables['GIT_NO_REPLACE_OBJECTS']='1'
+        $info.EnvironmentVariables['GIT_OPTIONAL_LOCKS']='0'
+        $info.EnvironmentVariables['GIT_TERMINAL_PROMPT']='0'
+        $p=$null;$mem=[IO.MemoryStream]::new()
+        try {
+            $p=[Diagnostics.Process]::Start($info)
+            if($null -eq $p){throw 'PARSE_GIT_START'}
+            $copy=$p.StandardOutput.BaseStream.CopyToAsync($mem)
+            $err=$p.StandardError.ReadToEndAsync()
+            if(-not $p.WaitForExit(15000)){throw 'PARSE_GIT_TIMEOUT'}
+            if(-not $copy.Wait(5000) -or -not $err.Wait(5000)){throw 'PARSE_GIT_STREAM'}
+            if($p.ExitCode -ne 0){throw 'PARSE_PINNED_GIT_OBJECT_UNAVAILABLE'}
+            $bytes=$mem.ToArray()
+            if($bytes.Length -le 0 -or $bytes.Length -gt 131072){throw 'PARSE_SOURCE_SIZE'}
+            $sha=[Security.Cryptography.SHA1]::Create()
+            try {
+                $header=[Text.Encoding]::ASCII.GetBytes('blob '+$bytes.Length+[char]0)
+                [void]$sha.TransformBlock($header,0,$header.Length,$header,0)
+                [void]$sha.TransformFinalBlock($bytes,0,$bytes.Length)
+                $actual=[BitConverter]::ToString($sha.Hash).Replace('-','').ToLowerInvariant()
+            }finally{$sha.Dispose()}
+            if($actual -cne $id){throw 'PARSE_BLOB_MISMATCH'}
+            return $utf8.GetString($bytes)
+        }finally{
+            if($null -ne $p){if(-not $p.HasExited){try{$p.Kill();[void]$p.WaitForExit(2000)}catch{}};$p.Dispose()}
+            $mem.Dispose()
+        }
+    }
+    function Get-Section([string]$text,[string]$start,[string]$end) {
+        $starts=[regex]::Matches($text,'(?m)^'+[regex]::Escape($start))
+        $ends=[regex]::Matches($text,'(?m)^'+[regex]::Escape($end))
+        if($starts.Count -ne 1 -or $ends.Count -ne 1 -or $ends[0].Index -le $starts[0].Index){throw 'PARSE_SECTION_IDENTITY'}
+        return $text.Substring($starts[0].Index,$ends[0].Index-$starts[0].Index)
+    }
+    function Measure-Parse([string]$label,[string]$text,[string]$identity) {
+        $tokens=$null;$errors=$null
+        [void][System.Management.Automation.Language.Parser]::ParseInput($text,[ref]$tokens,[ref]$errors)
+        return [ordered]@{label=$label;identity=$identity;error_count=@($errors).Count;errors=@($errors|Select-Object -First 12|ForEach-Object{[ordered]@{id=$_.ErrorId;line=$_.Extent.StartLineNumber;column=$_.Extent.StartColumnNumber}})}
+    }
+    try {
+        $id=[Security.Principal.WindowsIdentity]::GetCurrent()
+        try{$r.admin=([Security.Principal.WindowsPrincipal]::new($id)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)}finally{$id.Dispose()}
+        $r.policy=(Get-ExecutionPolicy).ToString()
+        if(-not $r.admin -or -not $r.x64 -or $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or $r.policy -cne 'RemoteSigned'){throw 'PARSE_EXPECTED_SHELL'}
+        $git=(Get-Command git.exe -CommandType Application -ErrorAction Stop|Select-Object -First 1).Source
+        $texts=[ordered]@{}
+        foreach($key in $pins.Keys){
+            $texts[$key]=Get-PinnedText $pins[$key]
+            $r.rows+=Measure-Parse $key $texts[$key] $pins[$key]
+        }
+        # Reconstruct the exact current intended child text in memory for
+        # syntax analysis only. Do not evaluate any resulting text or AST.
+        $parts=@(
+            'param([string]$PipeName,[string]$ConfigSha,[string]$EntrySha,[int]$ParentPid)'
+            '$ErrorActionPreference="Stop"'
+            '$D198CoordinatorSourceOnly=$false'
+            (Get-Section $texts.archive '    function FixedLocal(' 'function Test-D194ArchiveInputs(')
+            (Get-Section $texts.platform 'function Get-D194GitBlob(' 'function Copy-D194FrozenSource(')
+            (Get-Section $texts.parent '    function Scratch-Check(' 'function New-D194PrivateDirectory(')
+            ($texts.worker.Replace("throw 'SOURCE_ONLY: D198 native build worker not activated'","# exact child activation after parent verification").Replace('$D198WorkerSourceOnly=$true','$D198WorkerSourceOnly=$false'))
+            (Get-Section $texts.coordinator 'function Initialize-D198Native {' 'function Start-D198ExplorerBootstrap(')
+            (Get-Section $texts.coordinator 'function Invoke-D198FixedCommand(' 'function Start-D198SupervisedBootstrap(')
+            (Get-Section $texts.coordinator 'function Invoke-D198NativeChild(' 'function Get-D198Section(')
+            'exit (Invoke-D198NativeChild $PipeName $ConfigSha $EntrySha $ParentPid)'
+        )
+        $child=$parts -join [Environment]::NewLine
+        if($child.Length -ne 53667 -or $child.Contains('Receive-D196EmbeddedPython') -or $child.Contains('Start-D194FixedLauncher') -or $child.Contains("throw 'SOURCE_ONLY:")){throw 'PARSE_CHILD_SCOPE'}
+        $r.child_chars=$child.Length
+        $sha=[Security.Cryptography.SHA256]::Create()
+        try{$r.child_sha256=[BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($child))).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
+        $r.rows+=Measure-Parse 'assembled_child' $child $r.child_sha256
+        if($r.rows.Count -ne 7){throw 'PARSE_COVERAGE'}
+        if(@($r.rows|Where-Object {$_.error_count -ne 0}).Count){throw 'PARSE_ERRORS'}
+        $r.status='REVIEW_REQUIRED';$r.reason='SEVEN_PARSE_CHECKS_ZERO_ERRORS'
+    }catch{
+        $msg=$_.Exception.Message
+        $r.reason=if($msg -cmatch '^PARSE_[A-Z_0-9]{1,100}$'){$msg}else{'PARSE_LOCAL_EXCEPTION'}
+    }
+    Write-Output ('LAP_P019_D198_PARSE '+($r|ConvertTo-Json -Depth 10 -Compress))
+}
