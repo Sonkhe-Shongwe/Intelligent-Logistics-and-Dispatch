@@ -9,9 +9,9 @@ $D194PayloadBlob='9d8a8080e11069b33307b5d24b137ce0e08ea4c3'
 $D194GuardBlob='c10140b3a35420dffabce2d52c1d1e35deb3d2d7'
 $D194AuditBlob='986f8eb2e15208baa82576d5c402c8311b40e693'
 $D194PlatformBlob='ef5517d8fad865855d07e895fdbf9c0732e71d78'
-$D194WorkerBlob='f83846392873effc893604ac2e3e1982fb729f75'
-$D194LauncherBlob='a3ca83bdb4ac572e48c68a832573ea779d751830'
-$D194ChildBlob='f763827c542866c3ed5b9663852116d6453aa0ff'
+$D194WorkerBlob='ccc369976c46b6238783ed4281a9228cfca9bf53'
+$D194LauncherBlob='93800354ecdfd1586e65bcc0dc506acbd22568c5'
+$D194ChildBlob='a52b5cf05164805d124fd6b475dfa00ab12dccd6'
 
     function Scratch-Check([switch]$Final) {
         if ($Final) { if ($sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_DEADLINE' } } else { Need-Time }

@@ -120,6 +120,19 @@ def validate_source(source, pins, check):
     need(len(expected) == 17, "SOURCE_COUNT")
     return expected
 
+def checked_zip_inventory(archive, check, cap):
+    inventory = archive.infolist()
+    need(len(inventory) <= cap, "ZIP_COUNT")
+    # Python 3.12.3 has an unbounded BZIP2/LZMA decompression issue.
+    # Reject every unsupported method before opening any member.
+    for info in inventory:
+        check()
+        need(info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED),
+             "ZIP_COMPRESSION_METHOD")
+        need(not (info.flag_bits & 0x1), "ZIP_ENCRYPTED")
+    return inventory
+
+
 def verify_feed(feed, pins, check):
     rows = package_rows(pins)
     need({p.name for p in no_link(feed).iterdir()} ==
@@ -132,8 +145,7 @@ def verify_feed(feed, pins, check):
              digest(archive, "sha512", check) == pin["raw_sha512"], "FEED_RAW_HASH")
         with zipfile.ZipFile(archive) as z:
             seen = set()
-            inventory = z.infolist()
-            need(len(inventory) <= pins["limits"]["entry_max_per_archive"], "ZIP_COUNT")
+            inventory = checked_zip_inventory(z, check, pins["limits"]["entry_max_per_archive"])
             for info in inventory:
                 check()
                 name = info.filename
@@ -335,7 +347,7 @@ def validate_extracted_assets(cache, feed, assets, pins, check):
         package_files = package_bytes = 0
         with zipfile.ZipFile(archive) as z:
             inventory = {}
-            for info in z.infolist():
+            for info in checked_zip_inventory(z, check, pins["limits"]["entry_max_per_archive"]):
                 check()
                 if info.is_dir():
                     continue
