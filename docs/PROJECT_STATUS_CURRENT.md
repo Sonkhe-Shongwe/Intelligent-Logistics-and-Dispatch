@@ -89,3 +89,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | First shell integration attempt
 
 [Run 47507619656](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47507619656): clean compilation and complete fresh audit; browser not started because restrictive Node version admission failed. [Receipt](engineering/D203_SHELL_01_RESULT.json). B01–08 NOT_RUN, no new acceptance; unique workflow disarmed. Correct existing-tool admission only.
+
+## D-203 | Second shell integration attempt and method review
+
+[Run 47507932130](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47507932130): actual Node 22.23.5 and Chrome 158.0.8127.89 admitted; syntax check, audit and clean compilation passed. Browser controller executable path overwritten by XML loop variable; browser not started, B01–08 NOT_RUN. [Receipt](engineering/D203_SHELL_02_RESULT.json), [method review](engineering/D203_SHELL_METHOD_REVIEW.md). Disarmed; source-only correction; no third activation. P0 90/100 unchanged.

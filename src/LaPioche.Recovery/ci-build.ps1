@@ -15,17 +15,17 @@ function Raw-Sha512([string]$path) {
     return [Convert]::ToBase64String([Convert]::FromHexString($hex))
 }
 $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
-$node=(Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
+$nodeExe=(Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
 if(-not (Test-Path -LiteralPath $chrome -PathType Leaf)){throw 'CHROME_MISSING'}
 if((Get-AuthenticodeSignature -LiteralPath $chrome).Status -ne 'Valid'){throw 'CHROME_SIGNATURE'}
-$nodeVersion=& $node --version
+$nodeVersion=& $nodeExe --version
 if($LASTEXITCODE -ne 0){throw 'NODE_VERSION_COMMAND'}
 Write-Output "D203_NODE_VERSION $nodeVersion"
 if($nodeVersion -notmatch '^v(22|24)\.(\d+)\.\d+$'){throw 'NODE_LTS_UNAVAILABLE'}
 if($Matches[1] -eq '22' -and [int]$Matches[2] -lt 15){throw 'NODE_WEBSOCKET_VERSION'}
-& $node -e "if(typeof WebSocket!=='function'||typeof fetch!=='function'||typeof AbortSignal.timeout!=='function')process.exit(1)"
+& $nodeExe -e "if(typeof WebSocket!=='function'||typeof fetch!=='function'||typeof AbortSignal.timeout!=='function')process.exit(1)"
 if($LASTEXITCODE -ne 0){throw 'NODE_WEBSOCKET_CAPABILITY'}
-& $node --check (Join-Path $PSScriptRoot 'ci-shell-browser.mjs')
+& $nodeExe --check (Join-Path $PSScriptRoot 'ci-shell-browser.mjs')
 if($LASTEXITCODE -ne 0){throw 'BROWSER_CONTROLLER_SYNTAX'}
 Write-Output "D203_BROWSER_TOOLS chrome=$((Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion) node=$nodeVersion"
 $pins=Get-Content -LiteralPath ci-pins.json -Raw | ConvertFrom-Json
@@ -82,8 +82,8 @@ foreach($d in $pins.reviewed_build_documents.PSObject.Properties){
 $imports=@()
 foreach($suffix in @('props','targets')){
     [xml]$doc=Get-Content -LiteralPath "obj/RecoveryProof.csproj.nuget.g.$suffix" -Raw
-    foreach($node in $doc.SelectNodes("//*[local-name()='Import']")){
-        $value=$node.GetAttribute('Project').Replace('\','/')
+    foreach($importNode in $doc.SelectNodes("//*[local-name()='Import']")){
+        $value=$importNode.GetAttribute('Project').Replace('\','/')
         $prefix='$(NuGetPackageRoot)'
         if(-not $value.StartsWith($prefix,[StringComparison]::Ordinal)){throw 'IMPORT_ROOT'}
         $imports+=$value.Substring($prefix.Length).TrimStart('/')
@@ -106,7 +106,10 @@ if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $l
 Write-Output 'D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN'
 $env:LAP_D203_SYNTHETIC='LAP-D203-CI-SHELL-02'
 $env:LAP_D203_CHROME=$chrome
-$env:LAP_D203_NODE=$node
+if(-not (Test-Path -LiteralPath $nodeExe -PathType Leaf) -or [IO.Path]::GetFileName($nodeExe) -ine 'node.exe'){throw 'NODE_EXECUTABLE_BOUNDARY'}
+$confirmedNodeVersion=& $nodeExe --version
+if($LASTEXITCODE -ne 0 -or $confirmedNodeVersion -cne $nodeVersion){throw 'NODE_EXECUTABLE_CHANGED'}
+$env:LAP_D203_NODE=$nodeExe
 try { Invoke-Checked $dotnet @((Join-Path $out 'RecoveryProof.dll'),'--ci-shell') } finally {
     Remove-Item Env:LAP_D203_SYNTHETIC,Env:LAP_D203_CHROME,Env:LAP_D203_NODE -ErrorAction SilentlyContinue
 }
