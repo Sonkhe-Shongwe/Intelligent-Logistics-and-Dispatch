@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D225-CUSTOMER-SOURCE-READY",
-    "parent_sha": "8218a7432516221b7f54bbf3a4c7572a21be9b04",
+    "id": "D225-MILESTONE-CI-04-REQUESTED",
+    "parent_sha": "52ded141d777412c77fb09d1d66de5f24bdabe14",
     "date": "2026-12-05",
-    "scope": "Approved bounded customer reference source and eight focused synthetic tests; no trigger",
+    "scope": "Single approved Milestone CI04 against reviewed customer source; no other trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "P1-OVERLAP-D225-CUSTOMERS",
     "status": "IN_PROGRESS",
     "scope": "D225 fictional read-only customers, fresh customer-v1 only; no P2 or formal phase.",
-    "next_action": "Review exact source; request single Milestone CI04, 66 retained cases plus C01–08; reconcile exact result.",
+    "next_action": "Reconcile exact Milestone CI04 first attempt: 66 retained plus C01–08, documentation, audit/build, integration, browser, independent process and owned cleanup; no blind replay.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
       "docs/DECISIONS.md",
@@ -159,7 +159,7 @@
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Owner next approved D225; source prepared; runtime NOT_RUN."
+      "Recovered and independently verified D225 source checkpoint; single scoped Milestone CI04 requested; runtime pending."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -571,18 +571,14 @@
   },
   "milestone_ci": {
     "authority": "D-220",
-    "extension_authority": "D-222",
-    "status": "VERIFIED",
-    "result": "PASS",
-    "request_id": "MILESTONE-CI-03",
+    "extension_authority": "D-225",
+    "status": "REQUESTED",
+    "request_id": "MILESTONE-CI-04",
     "workflow": ".github/workflows/milestone-ci.yml",
     "marker": "docs/continuation/MILESTONE_CI_REQUEST.json",
-    "tested_head": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
-    "source_tree": "f958bba8a902fef4e51abebb296588f23ec62ad7",
-    "run_id": 47563511537,
-    "job_id": 145809957300,
-    "receipt": "docs/continuation/MILESTONE_CI_03_RESULT.json",
-    "artifacts": 0,
-    "additional_expenditure_zar": 0
+    "source_basis": "52ded141d777412c77fb09d1d66de5f24bdabe14",
+    "source_tree": "15c0b9bb0baf6fa46d06c0d7386d572888278e18",
+    "additional_expenditure_zar": 0,
+    "previous_receipt": "docs/continuation/MILESTONE_CI_03_RESULT.json"
   }
 }

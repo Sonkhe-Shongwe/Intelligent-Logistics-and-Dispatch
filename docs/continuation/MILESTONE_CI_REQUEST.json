@@ -1,23 +1,30 @@
 {
   "schema": 1,
   "authority": "D-220",
-  "extension_authority": "D-222",
-  "retained_extension": "D-221",
-  "request_id": "MILESTONE-CI-03",
-  "source_basis": "00642102632cf94982151595eb2ec0a7e7a6786b",
-  "source_tree": "f958bba8a902fef4e51abebb296588f23ec62ad7",
-  "scope": "50 existing synthetic cases plus eight D222 fleet cases; one locked audited compile and documentation; no physical or formal phase acceptance",
+  "extension_authority": "D-225",
+  "retained_extensions": [
+    "D-221",
+    "D-222",
+    "D-223",
+    "D-224"
+  ],
+  "request_id": "MILESTONE-CI-04",
+  "source_basis": "52ded141d777412c77fb09d1d66de5f24bdabe14",
+  "source_tree": "15c0b9bb0baf6fa46d06c0d7386d572888278e18",
+  "scope": "66 retained synthetic cases plus eight D225 customer cases, one locked audited compile and documentation, no physical or formal phase acceptance",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-  "expected_fleet_cases": [
-    "V01_SEED_SCOPE_REOPEN",
-    "V02_CONSTRAINTS_VERSION_DENIAL",
-    "V03_AUTHORISED_READ_ONLY_API",
-    "V04_ROLE_SESSION_REVOCATION",
-    "V05_RESTORE_PARITY",
-    "V06_BROWSER_RENDER_FILTER",
-    "V07_BROWSER_LOADING_ERROR_RECOVERY",
-    "V08_BROWSER_LOGOUT_CLEAR"
+  "expected_customer_cases": [
+    "C01_SEED_SCOPE_REOPEN",
+    "C02_CONSTRAINTS_VERSION_DENIAL",
+    "C03_AUTHORISED_READ_ONLY_API",
+    "C04_ROLE_SESSION_REVOCATION",
+    "C05_RESTORE_PARITY",
+    "C06_BROWSER_RENDER_FILTER",
+    "C07_BROWSER_LOADING_ERROR_RECOVERY",
+    "C08_BROWSER_LOGOUT_CLEAR"
   ],
-  "previous_verified_receipt": "docs/continuation/MILESTONE_CI_02_RESULT.json"
+  "expected_total_cases": 74,
+  "previous_verified_receipt": "docs/continuation/MILESTONE_CI_03_RESULT.json",
+  "retained_browser_receipt": "docs/continuation/BROWSER_CI_03_RESULT.json"
 }
