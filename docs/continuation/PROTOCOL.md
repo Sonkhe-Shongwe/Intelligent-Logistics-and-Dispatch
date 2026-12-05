@@ -105,3 +105,7 @@ Follow exact [D218 mandate](../DECISIONS.md#d-218--standing-non-browser-syntheti
 ## D219 | Standing Browser CI
 
 Follow exact [D219 mandate](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved). Existing browser suite only, deliberate reviewed marker, exact source/attempt, audited graph, existing runner browser and Node, scoped synthetic localhost trust and owned cleanup. No artifacts or per-run disarm. Reconcile before next request; no phase or physical credit.
+
+## D220 | Standing Milestone CI
+
+Follow exact [D220 mandate](../DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved). One deliberate reviewed main marker and one standard public Windows job, existing documentation validator and one build followed by 25+11+6 synthetic cases. Exact workflow guards, no artifacts, first attempt, no replay. Reconcile before next request; physical and formal acceptance unchanged.

@@ -53,3 +53,11 @@ Owner approved the first documentation-only mandate on 5 December 2026. [Documen
 ## D219 | Browser CI
 
 [Workflow](../../.github/workflows/browser-ci.yml), [script](../../scripts/browser-ci.ps1), [request](BROWSER_CI_REQUEST.json). Shared compile script limited to known workflow/marker pairs, existing synthetic browser path authorised only in exact main workflow; 11 distinct case markers, browser cleanup and zero artifacts expected. Actual result pending. Milestone lane remains proposed.
+
+## D219 verified Browser CI
+
+[Browser CI01 receipt](BROWSER_CI_01_RESULT.json): 11/11 actual cases, 51 seconds, clean build/audit, zero artifacts and cleanup. No independent process or physical proof.
+
+## D220 | Milestone CI
+
+[Workflow](../../.github/workflows/milestone-ci.yml), [shared controller](../../scripts/browser-ci.ps1), [request](MILESTONE_CI_REQUEST.json). One Windows job runs the existing documentation validator before one audited compile, then 25 integration, 11 browser and six independent process checks sequentially. Existing guards retained, exact milestone-specific guards added; no runtime in compile helper. No new packages or production activation. Actual outcome pending. No formal acceptance movement.

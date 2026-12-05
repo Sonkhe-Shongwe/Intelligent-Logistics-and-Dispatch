@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "authority": "D-220",
+  "request_id": "MILESTONE-CI-01",
+  "source_basis": "2e3612fed34af37be3188aa99895db60ace7a475",
+  "source_tree": "00535389125afc4432774a2f382ea4444d973b6c",
+  "scope": "Existing documentation validator, one audited compile, 25 integration, 11 browser, 6 independent hosted process cases; no local physical or formal acceptance",
+  "runner": "windows-2025",
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+}

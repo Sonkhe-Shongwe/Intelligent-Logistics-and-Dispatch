@@ -87,3 +87,5 @@ D217 bounded [Fast CI compile-only lane](CLOUD_ENGINEERING_V3_PROPOSAL.md) appro
 D218 bounded [Integration CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 25 non-browser synthetic checks; exact source, locked audit, fictional disposable fixture, no browser/independent process/local/deployment or phase authority.
 
 D219 bounded [Browser CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 11 synthetic Chromium checks with runner-provided tools, exact reviewed source and full audit. No independent process, owner-local, external provider or phase authority.
+
+D220 bounded [Milestone CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for consolidated existing documentation and 42 synthetic cases with one audited compile. No broader runtime, local, external provider, deployment or phase authority.

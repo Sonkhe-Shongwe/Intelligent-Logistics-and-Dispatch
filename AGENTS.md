@@ -44,3 +44,5 @@ D217 standing [Fast CI compile-only mandate](docs/DECISIONS.md#d-217--standing-f
 D218 standing [Integration CI mandate](docs/DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved): existing 25 non-browser synthetic checks only; exact reviewed source, standard public Windows, locked graph/fresh audit, disposable fictional fixture. No physical, browser, independent process or phase authority.
 
 D219 standing [Browser CI mandate](docs/DECISIONS.md#d-219--standing-synthetic-browser-ci-approved): existing 11 synthetic Chromium checks only, shared audited build, disposable fixture and runner Chrome/Node. No independent process, physical, deployment or phase authority.
+
+D220 standing [Milestone CI mandate](docs/DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved): deliberate consolidated validation, one audited build and existing 42 hosted synthetic checks plus documentation, exact reviewed source. No physical, deployment or phase authority.
