@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-FIRST-RECOVERY-COMPILE-PASS",
-    "parent_sha": "d15514723dde22c9d1c0f0203c465a2e74a4cdd2",
+    "id": "LAP-D203-FUNCTIONAL-SOURCE-PREPARED",
+    "parent_sha": "1dcaae1b637e6b27a543aa0e978c3bb2651643d9",
     "date": "2026-12-05",
-    "scope": "First actual compiled recovery foundation under standard Windows CI; receipt verified and activation disarmed",
+    "scope": "Guarded synthetic loopback test source, no workflow or execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,13 +149,14 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "D203 limited foundation overlap: actual compile verified; next functional synthetic loopback authentication, scoped denial, committed state and backup/restart tests. P0.19 physical remains open; no local action.",
-    "next_action": "Prepare smallest standard synthetic loopback test of compiled recovery core under D203, exact source and same fresh audit/locked restore; test genuine login, CSRF and scope denial, durable state, backup/restart and labelled shell. No trust-store changes, no external hosting, no owner-local execution. Assess source prerequisites before activating next CI; report actual assertions. Prior local unknown preserved.",
+    "scope": "D203 synthetic loopback test source prepared; unchanged physical guard, nine bounded assertions; no compile or runtime evidence yet.",
+    "next_action": "Review exact functional source and previous disarm, verify R0 eligibility and current CI controls; publish unique write-ahead and activate one bounded standard Windows CI functional-01 job; reconcile actual logs and disarm. No local execution or physical points.",
     "read": [
-      "docs/engineering/D203_CI_COMPILE_02_RESULT.json",
+      "docs/engineering/D203_CI_FUNCTIONAL_01_SOURCE.md",
+      "src/LaPioche.Recovery/CiSynthetic.cs",
       "src/LaPioche.Recovery/Program.cs",
-      "src/LaPioche.Recovery/RecoveryStore.cs",
-      "src/LaPioche.Recovery/fixture.json",
+      "src/LaPioche.Recovery/ci-build.ps1",
+      "docs/engineering/D203_CI_COMPILE_02_RESULT.json",
       "docs/engineering/STRATEGIC_DELIVERY_RESET_2026-12-05.md"
     ],
     "after": [
@@ -191,7 +192,8 @@
       "D203 CI compile-01 write-ahead: exact source 240fc4f7a87ab5d1f72ee537355551d53d8f8ab5, activation 9397b6f2dfe021313c7dd9f4659bda9edd18413b, workflow blob 03f196a37cabb7157c7c8b8819eafa6ef4df6122; standard public Windows x64, one 15-minute job, no artifacts/cache/host, fresh audit and 13 exact package identities. No local action. Prior validation unknown preserved.",
       "D203 CI 47504686612/145626189905 actual source, SDK/runtime and 9/13 raw pins passed; PACKAGE_ID failure at first underscore-containing name. Compile not reached. All 13 IDs matched corrected regex; no security/source pins changed. Old workflow removed and ref verified e458b68f5c63fc1ec931fdedf59a186cc4c27c6a. New attempt within approved batch; no local action. Intermediate source-edit replacement failed its own check before publication; corrected literal replacement and verified reverse diff.",
       "Compile-02 issued under D203, after validating all 13 exact identifiers and narrow reverse diff. New unique activation and unchanged pins. No owner action or host.",
-      "D203 run 47504962522 actual SUCCESS: exact source, Windows x64 SDK/runtime, all 13 raw/content pins, 1/1 fresh audited (0 skipped), locked restore, 9 build documents/2 imports/native, compiled output four hashes, zero compiler warnings/errors. No host, artifact/cache or physical evidence. Disarmed 2d68a861c80b85c3223b71cbb1e69199f72747b9; first actual compilation milestone, P0 90 unchanged. No owner intervention."
+      "D203 run 47504962522 actual SUCCESS: exact source, Windows x64 SDK/runtime, all 13 raw/content pins, 1/1 fresh audited (0 skipped), locked restore, 9 build documents/2 imports/native, compiled output four hashes, zero compiler warnings/errors. No host, artifact/cache or physical evidence. Disarmed 2d68a861c80b85c3223b71cbb1e69199f72747b9; first actual compilation milestone, P0 90 unchanged. No owner intervention.",
+      "D203 functional-01 source prepared: guarded disposable synthetic localhost HTTPS, real Identity, denials, transaction/idempotency, backup/reopen and restored digest tests. Not activated or executed. Previous compile receipt and unknown local child preserved."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

@@ -32,6 +32,7 @@ static class Program
     static string HashFile(string p){using var f=File.OpenRead(p);return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant();}
     static async Task<int> Main(string[] args)
     {
+        if(args.Length==1&&args[0]=="--ci-synthetic")return await CiSynthetic.Run();
         if(SourceOnly()){Console.WriteLine("SOURCE_ONLY");return 2;}
         // Controller must independently verify same-user/session medium token before resume.
         using var identity=WindowsIdentity.GetCurrent();
@@ -51,6 +52,10 @@ static class Program
         var found=certs.Certificates.Cast<X509Certificate2>().Where(c=>c.GetCertHashString(HashAlgorithmName.SHA256).Equals(certHash,StringComparison.OrdinalIgnoreCase)&&c.HasPrivateKey&&c.NotBefore<=now&&c.NotAfter>now).ToArray();
         Need(found.Length==1,"CERT_NOT_ADMITTED");
         using var cert=found[0];
+        return await RunHost(root,fixturePath,webRoot,port,cert,null);
+    }
+    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic)
+    {
         var fbytes=File.ReadAllBytes(fixturePath);
         var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");
         Need(fixture.fixture_id=="LAP-P019-RECOVERY-1"&&fixture.fictional&&fixture.workspace=="W1"&&fixture.denied_workspace=="W2"&&fixture.initial_stock==10&&fixture.initial_cursor==0&&fixture.events.SequenceEqual(new[]{new EventSpec("E01",10,3,7),new EventSpec("E02",20,2,5),new EventSpec("E03",30,1,4)}),"FIXTURE_IDENTITY");
@@ -176,6 +181,15 @@ static class Program
         }).RequireAuthorization();
         void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
         bool KeysProtected()=>Directory.EnumerateFiles(keys,"*.xml").Any()&&Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret"));
+        if(synthetic is not null){
+            try {
+                await app.StartAsync();
+                await synthetic(store,KeysProtected);
+                using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(10));
+                await app.StopAsync(timeout.Token);
+                return 0;
+            } finally {await app.DisposeAsync();gate.Dispose();}
+        }
         await app.StartAsync();
         Emit(new{stage="READY",pid=Environment.ProcessId,fixture_hash=hash,state=store.Snapshot(),keys_protected=KeysProtected(),fresh});
         using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(900));
