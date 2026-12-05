@@ -81,3 +81,5 @@ Follow [document health V3](DOCUMENT_HEALTH_V3.md). Retire the explicitly unexec
 For D-215 documentation remediation, [document health V3](DOCUMENT_HEALTH_V3.md) describes the compact terminal authority/Workspace layout and immutable recovery. [Cloud Engineering V3 proposal](CLOUD_ENGINEERING_V3_PROPOSAL.md) is PROPOSED only; existing one-use activation controls remain binding until an explicit bounded amendment. Reuse repo_flow.py for structural validation; no competing framework or automatic phase progress.
 
 D-216 approved narrow standing documentation CI exception: [Cloud Engineering V3](CLOUD_ENGINEERING_V3_PROPOSAL.md). All other CI and technical gates unchanged. No unreviewed automatic execution, duplicate validation requests or product acceptance claims.
+
+D217 bounded [Fast CI compile-only lane](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved for reviewed source requests, exact dependencies and full fresh audit. No broader runtime or CI permission; physical deferral unchanged.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOCUMENT-HEALTH-CI-02-VERIFIED",
-    "parent_sha": "fa2483f03446b15408704514d3fd84f89eede2f4",
+    "id": "FAST-CI-01-REQUESTED",
+    "parent_sha": "77b9d6421356a9400eac0b90f79988008e28effa",
     "date": "2026-12-05",
-    "scope": "Reconcile actual successful corrected documentation CI, preserve failed-run evidence and permanent narrow mandate; no new trigger",
+    "scope": "D217 permanent compile-only Fast CI and first reviewed request",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,19 +150,18 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Review remaining document-health semantic limitations and propose the next bounded Fast CI build/test mandate for owner approval. Standing D216 documentation CI verified; no application CI activation without separate authority. P0.19 remains deferred, P0.20 open.",
+    "next_action": "Reconcile FAST-CI-01 exact run, dependency audit, compilation and cleanup. No replay or new phase authority.",
     "read": [
-      "docs/continuation/DOCUMENT_HEALTH_V3.md",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json",
-      "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json",
+      ".github/workflows/fast-ci.yml",
+      "scripts/fast-ci.ps1",
+      "docs/continuation/FAST_CI_REQUEST.json",
       "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "D216 owner approved next documentation CI step; standing bounded lane only, first request prepared. Actual hosted result pending.",
-      "CI01 actual terminal failure: semantic and two negative fixtures PASS; full structural check found three relative paths escaping repository root. Correct exact targets, fresh CI02 requested; no rerun.",
-      "CI02 actual success: 655 tracked files, 2433 internal links, 106 requirements, both negative fixtures, 18/20 P0=90, zero artifacts. Exact tested HEAD recorded; evidence-only checkpoint no trigger."
+      "CI02 actual success: 655 tracked files, 2433 internal links, 106 requirements, both negative fixtures, 18/20 P0=90, zero artifacts. Exact tested HEAD recorded; evidence-only checkpoint no trigger.",
+      "D217 permanent Fast CI compile-only first request; existing D208 build method reused, no unit-test project."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -247,7 +246,7 @@
     }
   },
   "authority": {
-    "approved": "Routing summary only; not execution authority. DECISIONS.md owns explicit approvals, precedence and exact scope; retrieve applicable decisions and archived full approval text before acting. D-155 strict R0/no billing and D-156 proportionate assurance; D-193/D-197 delivery and stable toolchain; D-207 all owner terminals Administrator, separate medium-integrity runtime; D-209/D-210 existing development repo, owner-controlled future visibility/portfolio, no separate private delivery repo; D-203/D-205/D-208 limited synthetic engineering only, completed bounded scope not formal P1 approval; D-215 D214 retired unexecuted, P0.19 deferred not waived, documentation remediation authorised only. D216 standing documentation-only CI mandate approved; no other CI activation, runtime, deployment, acquisition, expenditure or phase advancement. Earlier approvals are not blanket authority; resolve exact applicable scope and disposition.",
+    "approved": "Routing summary only; not execution authority. DECISIONS.md owns explicit approvals, precedence and exact scope; retrieve applicable decisions and archived full approval text before acting. D-155 strict R0/no billing and D-156 proportionate assurance; D-193/D-197 delivery and stable toolchain; D-207 all owner terminals Administrator, separate medium-integrity runtime; D-209/D-210 existing development repo, owner-controlled future visibility/portfolio, no separate private delivery repo; D-203/D-205/D-208 limited synthetic engineering only, completed bounded scope not formal P1 approval; D-215 D214 retired unexecuted, P0.19 deferred not waived, documentation remediation authorised only. D216 standing documentation-only CI mandate approved; no other CI activation, runtime, deployment, acquisition, expenditure or phase advancement. Earlier approvals are not blanket authority; resolve exact applicable scope and disposition. D217 standing reviewed Fast CI compile only, exact locked graph/fresh audit, no runtime, new dependency or phase authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
@@ -535,5 +534,17 @@
     "attempt": 1,
     "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json",
     "artifacts": 0
+  },
+  "fast_ci": {
+    "authority": "D-217",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-01",
+    "workflow": ".github/workflows/fast-ci.yml",
+    "marker": "docs/continuation/FAST_CI_REQUEST.json",
+    "source_basis": "77b9d6421356a9400eac0b90f79988008e28effa",
+    "source_tree": "b7051f555a98c7fb6bc153e77bca9365874861e0",
+    "runner": "windows-2025",
+    "scope": "Locked compile only; no runtime or unit tests",
+    "additional_expenditure_zar": 0
   }
 }

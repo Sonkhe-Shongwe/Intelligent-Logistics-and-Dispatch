@@ -1,0 +1,28 @@
+name: Fast CI
+on:
+  push:
+    branches: [main]
+    paths: ['docs/continuation/FAST_CI_REQUEST.json']
+permissions:
+  contents: read
+concurrency:
+  group: fast-ci-main
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: ${{ github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' && github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.run_attempt == 1 }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Verify source, restore and compile
+        shell: pwsh
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: ./scripts/fast-ci.ps1

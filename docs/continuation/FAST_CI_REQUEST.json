@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "authority": "D-217",
+  "request_id": "FAST-CI-01",
+  "source_basis": "77b9d6421356a9400eac0b90f79988008e28effa",
+  "source_tree": "b7051f555a98c7fb6bc153e77bca9365874861e0",
+  "scope": "Existing RecoveryProof compile only; no runtime or tests",
+  "runner": "windows-2025",
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+}

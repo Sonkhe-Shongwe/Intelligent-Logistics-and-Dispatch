@@ -33,3 +33,7 @@ Owner approved the first documentation-only mandate on 5 December 2026. [Documen
 ## Verified first lane
 
 [CI02 successful receipt](DOCUMENT_HEALTH_CI_02_RESULT.json), exact tested HEAD fa2483f03446b15408704514d3fd84f89eede2f4, run 47555547773, job 145784837719, attempt 1: both negative fixtures and structural/semantic checks PASS; 655 tracked files, 2433 internal links, 106 requirements; no artifacts. [CI01 failure](DOCUMENT_HEALTH_CI_01_RESULT.json) retained; all three link defects corrected. Documentation-only D216 mandate remains active. Further application build/integration/browser/milestone lanes remain PROPOSED, not authorised. Evidence-only checkpoint does not trigger validation.
+
+## D217 | Fast CI implementation
+
+[Workflow](../../.github/workflows/fast-ci.yml), [compile-only script](../../scripts/fast-ci.ps1), [first request](FAST_CI_REQUEST.json). Deliberate reviewed source requests only, same pinned dependency graph and existing D208 restore/compile method; no new dependencies or application launch. No standalone unit-test project, so tests NOT_RUN. Other lanes proposed; first actual outcome pending.

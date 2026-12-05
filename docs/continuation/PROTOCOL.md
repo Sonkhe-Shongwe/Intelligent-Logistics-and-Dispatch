@@ -93,3 +93,7 @@ The full authority and Workspace records at [first remediation revision](https:/
 ## D-216 | Standing documentation CI exception
 
 Routine deliberate documentation validation under the exact approved D216 mandate uses a permanent workflow and request marker, not a separate one-use activation/disarm. Verify live visibility/R0, exact source and workflow, one active job, first attempt, terminal outcome and no artifacts before another request. No general source-test or phase authority. Existing operation and archive controls remain; pending operation is a validation hold.
+
+## D217 | Standing Fast CI
+
+Apply exact [D217 mandate](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved): deliberate main marker, exact reviewed source subtree/event HEAD, fixed build inputs, public standard Windows, read-only logs-only, one job/15 minutes/first attempt, fresh audit and locked graph. No per-run disarm for this lane. No runtime or phase authority. Reconcile before another request.
