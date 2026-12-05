@@ -7,3 +7,5 @@ Actual disposable Windows CI evidence: [functional-02](../../docs/engineering/D2
 Current routing and authority: [live state](../../CONTINUATION_STATE.json), [scorecard](../../docs/PROJECT_STATUS_CURRENT.md), [elevated-only review](../../docs/engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md). P0.19 physical acceptance remains NOT_RUN; no formal P1 acceptance.
 
 D205: [versioned persistence receipt](../../docs/engineering/D205_PERSISTENCE_01_RESULT.json), M01–06 and S01–09 passed. Known fixture migration only; Identity schema versioning and physical acceptance remain outstanding.
+
+D205: [authentication receipt](../../docs/engineering/D205_AUTH_01_RESULT.json), A01–04 and 15 regression cases passed. Single fictional writer, account-wide logout. Restore-time session invalidation and explicit Identity schema lifecycle outstanding; local guard unchanged.

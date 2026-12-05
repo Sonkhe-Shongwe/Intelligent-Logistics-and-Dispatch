@@ -1,0 +1,76 @@
+{
+  "operation_id": "LAP-D205-P1-AUTH-01",
+  "run_id": 47515816157,
+  "job_id": 145660996289,
+  "run_attempt": 1,
+  "result": "SUCCESS",
+  "source_sha": "2c2852d31f96284ce9d6afdbca8091f99db950b7",
+  "source_tree": "b7a8825a6d71d3641727837ed05162abb264e1be",
+  "activation_sha": "d33395a242192f1ef0028d9a4f07aa9cdb367eb6",
+  "workflow_blob": "f9e30395e657d4ffc80f0b8bb9d413e55c2e6439",
+  "runner": "windows-2025",
+  "runner_image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "package_hashes_verified": 13,
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "reviewed_build_documents": 9,
+  "expected_imports": 2,
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "3a9697b2c46bff752f307f3669ac65f4590e4ce01c0aef8efb4d823c565212cc",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "auth": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      "A01_BOUNDED_CREDENTIALS",
+      "A02_CURRENT_ROLE_DENIAL",
+      "A03_COPIED_TICKET_REVOKED",
+      "A04_REAL_LOCKOUT"
+    ]
+  },
+  "migration": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      "M01_FRESH_VERSION_AND_BACKUP",
+      "M02_LEGACY_STARTUP_DENIED",
+      "M03_MIGRATION_BACKUP_REOPEN",
+      "M04_UNKNOWN_VERSION_DENIED",
+      "M05_TRANSACTION_ROLLBACK",
+      "M06_ORIGINAL_BACKUP_PRESERVED"
+    ]
+  },
+  "functional": {
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      "S01_HEALTH_SHELL_ANONYMOUS_DENIAL",
+      "S02_REAL_IDENTITY_LOGIN_COOKIE",
+      "S03_SCOPE_CSRF_NO_MUTATION",
+      "S04_COMMIT_DUPLICATE_CONFLICT_ORDER",
+      "S05_BACKUP_INTEGRITY_DIGEST",
+      "S06_LOGOUT",
+      "S07_HOST_REOPEN_RESUME",
+      "S08_RESTORED_BACKUP_RESUME",
+      "S09_CLEANUP"
+    ]
+  },
+  "artifact_count": 0,
+  "workflow_disarm_commit": "ed0350f0c28b3f6678097fe5dd83663a5b05ae10",
+  "physical_acceptance": "NOT_RUN",
+  "process_restart": "NOT_RUN",
+  "browser_regression": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "limitations": "Actual first-attempt job logs and metadata reviewed; all 19 distinct markers observed. S09 cleanup passed; no whole-runner filesystem inspection. Checkout action Node 20 deprecation/forced Node 24 warning separate from compiler warnings. Single fictional writer, account-wide logout, no elapsed expiry or concurrency stress, hub, restore-time old-ticket invalidation or Identity schema versioning. No formal P1 or physical acceptance."
+}

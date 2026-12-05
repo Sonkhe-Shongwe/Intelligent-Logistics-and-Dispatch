@@ -113,3 +113,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-205 | Versioned persistence overlap verified
 
 [Actual run 47511618505](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47511618505), [receipt](engineering/D205_PERSISTENCE_01_RESULT.json): six migration and nine functional cases passed on disposable Windows; 13 exact dependencies, fresh audit 1/1, locked restore, zero compiler warnings/errors. Known fixture recovery schema only, Identity schema versioning and physical/process restart held. Checkout action deprecation warning noted, no tool upgrade. Workflow disarmed; no artifacts, R0. D205 bounded P1 engineering overlap authorised, no formal P1 acceptance; P0 90/100 unchanged.
+
+## D-205 | Scoped authentication overlap verified
+
+[Actual run 47515816157](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47515816157), [receipt](engineering/D205_AUTH_01_RESULT.json): 4 auth cases and 15 regression cases passed; fresh full audit, exact 13 dependencies, clean compile. Current grant denial, account-wide copied-ticket revocation and real lockout verified. Expiry elapsed test, restore revocation, Identity schema versioning, browser regression and physical acceptance remain outstanding. Disarmed, R0, P0 90/100 unchanged; no formal P1 acceptance.
