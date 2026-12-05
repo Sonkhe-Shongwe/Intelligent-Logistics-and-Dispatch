@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-SHELL-01-SOURCE",
-    "parent_sha": "7aadd3467a18eba6018ed6cd01268019a844b9d6",
+    "id": "LAP-D203-SHELL-01-TEST-PREPARED",
+    "parent_sha": "99e0289a66175cc88f21a0064a4de0d029be864d",
     "date": "2026-12-05",
-    "scope": "First reusable session-gated operations shell source; no execution",
+    "scope": "Guarded integrated browser test source, existing Chrome/Node, no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,13 +149,14 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "Limited D203 shell overlap: professional candidate layout and existing scoped fixture workflow, source prepared; UI runtime not verified.",
-    "next_action": "Review shell source and existing approved browser/tool availability; prepare bounded same-origin shell integration and browser behaviour test using existing runner tools, no new dependency; verify real session, transaction, error and reflow behaviour. Keep P0.19 physical separate.",
+    "scope": "Shell-01 integration test prepared, eight bounded actual browser/server assertions; no runtime evidence yet.",
+    "next_action": "Verify shell-01 source, unchanged backend and dependency pins, previous disarm and free runner; publish unique write-ahead, activate one standard Windows job, reconcile terminal logs and disarm.",
     "read": [
-      "docs/engineering/D203_SHELL_01_SOURCE.md",
-      "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/web/ui.css",
+      "docs/engineering/D203_SHELL_01_TEST_SOURCE.md",
+      "src/LaPioche.Recovery/CiShellBrowser.cs",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/CiSynthetic.cs",
+      "src/LaPioche.Recovery/ci-build.ps1",
       "docs/engineering/D203_CI_FUNCTIONAL_02_RESULT.json"
     ],
     "after": [
@@ -196,7 +197,8 @@
       "D203 functional-01 run 47505770782/job 145629584772 failed after fresh audit, 13 packages and clean compilation. First GET /health SSL handshake EOF, callback reached; zero S01–09 PASS; cleanup not independently verified. Disarmed 5d1d16fa7b889a3285c7c9b452d347bd32b320d7. No physical acceptance or owner action.",
       "Functional-02 targeted source correction based on actual D118 native UserKeySet import and Microsoft Schannel guidance; scoped HTTPS diagnostics; no dependency, physical guard or acceptance changes.",
       "D203 functional-02 run 47506658711/job 145632367162 SUCCESS: 13/13 packages, fresh audit 1/1, locked restore, clean build, actual HTTPS and S01–09 9/9, backup/host reopen/restore and cleanup. Disarmed 67663d04c84725d6569d3c1d43194fb740103189. No physical or process restart acceptance; P0 90 unchanged. Limited foundation overlap next.",
-      "D203 first reusable operations shell source: Precision candidate, session-gated views, existing persistent stock/event API, unavailable geography, no dependency or server security changes. Browser/runtime not run. Prior operation preserved."
+      "D203 first reusable operations shell source: Precision candidate, session-gated views, existing persistent stock/event API, unavailable geography, no dependency or server security changes. Browser/runtime not run. Prior operation preserved.",
+      "Shell-01 browser integration source prepared, existing Chrome/Node, eight assertions and cleanup. No new packages or physical credit."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

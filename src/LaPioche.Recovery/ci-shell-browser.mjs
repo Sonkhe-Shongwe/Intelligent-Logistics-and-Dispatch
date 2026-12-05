@@ -1,0 +1,88 @@
+// Existing runner Chrome and Node only. No npm, driver acquisition or global trust changes.
+import {spawn,execFileSync} from "node:child_process";
+import {readFile,stat} from "node:fs/promises";
+import {join} from "node:path";
+const [chrome,profile]=process.argv.slice(2);
+const origin="https://localhost:55019";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const need=(v,code)=>{if(!v)throw Error(code)};
+let stage="INPUT",child,ws,seq=0,closed=false,external=0,exceptions=0;
+const pending=new Map();
+function pass(code){console.log("D203_SHELL_PASS "+code)}
+async function until(fn,code,ms=12000){const stop=Date.now()+ms;while(Date.now()<stop){if(await fn())return;await sleep(100)}throw Error(code)}
+function command(method,params={}){
+    return new Promise((resolve,reject)=>{
+        const id=++seq;
+        const timer=setTimeout(()=>{pending.delete(id);reject(Error("CDP_TIMEOUT"))},10000);
+        pending.set(id,{resolve:v=>{clearTimeout(timer);resolve(v)},reject:()=>{clearTimeout(timer);reject(Error("CDP_ERROR"))}});
+        ws.send(JSON.stringify({id,method,params}));
+    });
+}
+async function evaluate(expression){
+    const r=await command("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
+    need(!r.exceptionDetails,"PAGE_EVALUATION");return r.result.value;
+}
+const visible=id=>'!document.getElementById('+JSON.stringify(id)+').hidden';
+const text=(id,value)=>'document.getElementById('+JSON.stringify(id)+').textContent==='+JSON.stringify(value);
+const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
+async function waitExpr(expr,code){await until(async()=>Boolean(await evaluate(expr)),code)}
+async function navigate(){const r=await command("Page.navigate",{url:origin+"/"});need(!r.errorText,"NAVIGATE");await waitExpr('location.origin==='+JSON.stringify(origin)+' && !!document.getElementById("signin")',"PAGE_READY")}
+try {
+    let input="";for await(const chunk of process.stdin)input+=chunk;
+    const {password,spki}=JSON.parse(input);need(typeof password==="string"&&password.length>=24&&/^[A-Za-z0-9+/]{43}=$/.test(spki),"INPUT");
+    stage="CHROME_START";
+    try{await stat(profile);throw Error("PROFILE_EXISTS")}catch(e){if(e.code!=="ENOENT")throw e}
+    child=spawn(chrome,["--headless","--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--user-data-dir="+profile,"--ignore-certificate-errors-spki-list="+spki,"--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-sync","--disable-default-apps","--disable-extensions","--proxy-server=http://127.0.0.1:1","about:blank"],{stdio:"ignore",windowsHide:true});
+    child.on("error",()=>{});child.on("exit",()=>{closed=true});
+    let port;
+    await until(async()=>{if(closed)throw Error("CHROME_EXIT");try{port=Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split(/\r?\n/)[0]);return Number.isInteger(port)&&port>0&&port<65536}catch{return false}},"DEVTOOLS_READY");
+    const list=await (await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(5000)})).json();
+    const target=list.find(x=>x.type==="page");need(target,"PAGE_TARGET");
+    const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
+    ws=new WebSocket(endpoint);
+    await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
+    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank")external++}else if(m.method==="Runtime.exceptionThrown")exceptions++};
+    await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
+    await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
+    stage="B01_ANONYMOUS";
+    await navigate();await waitExpr(visible("signin")+' && document.getElementById("protected").hidden',"ANONYMOUS");
+    need(await evaluate('document.getElementById("state").textContent==="No local state read yet"'),"ANONYMOUS_DATA");pass("B01_ANONYMOUS_SHELL");
+    stage="B02_LOGIN";
+    await evaluate('document.getElementById("password").value="wrong-synthetic-password";document.getElementById("login").requestSubmit()');
+    await waitExpr('document.getElementById("status").textContent.includes("Sign-in unsuccessful") && !document.getElementById("signin").hidden',"WRONG_PASSWORD");
+    await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
+    await waitExpr(visible("protected")+' && '+text("stock","10")+' && '+text("cursor","0"),"LOGIN_STATE");pass("B02_REAL_LOGIN");
+    stage="B03_TRANSACTION";
+    need(await evaluate('!document.querySelector("#dispatch [data-id=E01]").disabled && document.querySelector("#dispatch [data-id=E02]").disabled'),"ORDER_CONTROLS");
+    await evaluate('document.querySelector("#dispatch [data-id=E01]").click()');
+    await waitExpr(text("stock","7")+' && '+text("cursor","1")+' && '+text("event-E01","Committed")+' && '+text("event-E02","Next"),"COMMIT");
+    pass("B03_TRANSACTION_RENDER");
+    stage="B04_RELOAD";
+    await command("Page.reload",{ignoreCache:true});
+    await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("cursor","1"),"SESSION_RELOAD");pass("B04_SESSION_RELOAD");
+    stage="B05_REFLOW";
+    for(const width of [1366,514]){
+        await command("Emulation.setDeviceMetricsOverride",{width,height:768,deviceScaleFactor:1,mobile:false});
+        await waitExpr('innerWidth==='+width+' && document.documentElement.scrollWidth<=innerWidth+2',"REFLOW");
+        need(await evaluate('!!document.querySelector("#dispatch table") && getComputedStyle(document.getElementById("protected")).display!=="none"'),"LAYOUT");
+    }
+    pass("B05_VIEWPORT_REFLOW");
+    stage="B06_UNAVAILABLE";
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/state/W1"]});
+    await click("read");await waitExpr(visible("unavailable")+' && document.getElementById("protected").hidden && '+text("stock","—"),"STALE_CLEAR");
+    await command("Network.setBlockedURLs",{urls:[]});
+    await click("retry");await waitExpr(visible("protected")+' && '+text("stock","7"),"RECOVERY");pass("B06_UNAVAILABLE_RECOVERY");
+    stage="B07_LOGOUT";
+    await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && '+text("stock","—"),"LOGOUT");
+    need(await evaluate('fetch("/api/state/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"LOGOUT_DENIAL");
+    need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
+    stage="CLOSE";
+    // Browser.close may disconnect before its response; actual owned process exit is required.
+    ws.send(JSON.stringify({id:++seq,method:"Browser.close"}));
+    await until(()=>closed,"CHROME_CLOSE",10000);
+} catch(e){console.log("D203_SHELL_HELD "+stage);process.exitCode=1}
+finally {
+    if(ws)ws.close();
+    for(const p of pending.values())p.reject();pending.clear();
+    if(child&&!closed&&child.pid){try{execFileSync("taskkill.exe",["/PID",String(child.pid),"/T","/F"],{stdio:"ignore",timeout:5000})}catch{}}
+}

@@ -14,12 +14,12 @@ internal static class CiSynthetic
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
-    static void Scope()
+    static void Scope(bool shell)
     {
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
-             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")==Branch&&
-             Env("LAP_D203_SYNTHETIC")=="LAP-D203-CI-FUNCTIONAL-02"&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-01":Branch)&&
+             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-01":"LAP-D203-CI-FUNCTIONAL-02")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert)
@@ -90,11 +90,11 @@ internal static class CiSynthetic
         Need(json.RootElement.GetProperty("outcome").GetString()==outcome,"STEP_OUTCOME");
         return json.RootElement.GetProperty("state").Deserialize<State>()??throw new InvalidOperationException("STEP_STATE");
     }
-    internal static async Task<int> Run()
+    internal static async Task<int> Run(bool shell=false)
     {
-        Scope();
+        Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,"lap-d203-functional-02");
+        var scratch=Path.Combine(temp,shell?"lap-d203-shell-01":"lap-d203-functional-02");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
@@ -123,6 +123,16 @@ internal static class CiSynthetic
             Console.WriteLine("D203_TLS_TEMP_USER_KEY_IMPORT verified");
             var password="Aa1!"+Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
+            if(shell){
+                Need(await Program.RunHost(root,fixture,web,Port,cert,async(store,keys)=>{
+                    var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
+                    await CiShellBrowser.Run(source,scratch,password,spki);
+                    Check(store.Snapshot(),1,7,10);
+                    Need(keys(),"DPAPI_KEYS");
+                    Console.WriteLine("D203_SHELL_PASS B08_PERSISTED_SERVER_ORACLE");
+                })==0,"SHELL_HOST_EXIT");
+                return 0;
+            }
             State? checkpoint=null,final=null;
             Need(await Program.RunHost(root,fixture,web,Port,cert,async(store,keys)=>{
                 using var client=Client(cert);
@@ -176,6 +186,7 @@ internal static class CiSynthetic
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
             Directory.Delete(scratch,true);
             Need(!Directory.Exists(scratch),"CLEANUP");
+            if(shell)Console.WriteLine("D203_SHELL_CLEANUP verified");
         }
         Pass("S09_CLEANUP");
         Console.WriteLine("D203_FUNCTIONAL_PASS checks=9 physical_acceptance=NOT_RUN process_restart=NOT_RUN");

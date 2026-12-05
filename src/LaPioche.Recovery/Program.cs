@@ -33,6 +33,7 @@ static class Program
     static async Task<int> Main(string[] args)
     {
         if(args.Length==1&&args[0]=="--ci-synthetic")return await CiSynthetic.Run();
+        if(args.Length==1&&args[0]=="--ci-shell")return await CiSynthetic.Run(true);
         if(SourceOnly()){Console.WriteLine("SOURCE_ONLY");return 2;}
         // Controller must independently verify same-user/session medium token before resume.
         using var identity=WindowsIdentity.GetCurrent();
