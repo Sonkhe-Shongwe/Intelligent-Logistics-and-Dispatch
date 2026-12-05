@@ -79,7 +79,7 @@ function Copy-D194FrozenSource($pins,$bundle,[System.Collections.IDictionary]$re
     if (-not $result.gate) { throw 'SOURCE_STAGE_COVERAGE' }
 }
 function Test-D194InstalledDotnet($pins,[System.Collections.IDictionary]$result) {
-    # Metadata only. This function cannot grant platform admission.
+    # Selected .NET provenance checks; full platform admission additionally needs an admitted Python interpreter.
     if ($pins.sdk -cne '10.0.404' -or $pins.runtime -cne '10.0.15' -or $pins.rid -cne 'win-x64') { throw 'PLATFORM_PIN' }
     if (-not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess -or
         $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'PLATFORM_SHELL' }
@@ -132,9 +132,33 @@ function Test-D194InstalledDotnet($pins,[System.Collections.IDictionary]$result)
         }
         if (-not $parent) { throw 'PLATFORM_EXTRA_ROOT' }
         Check-Acl $p $trusted $trusted $false
-        $result.additional+= [ordered]@{label=$label;sha256=(Hash-File $p 'SHA256');version=[Diagnostics.FileVersionInfo]::GetVersionInfo($p).FileVersion;admission='REVIEW_REQUIRED'}
+        # Compiler and runtime assemblies execute code; require credible Microsoft
+        # Authenticode provenance using existing Windows trust. Reference-only
+        # assemblies are not executed; retain protected SDK path and exact metadata.
+        $hash=Hash-File $p 'SHA256'
+        $signature=Get-AuthenticodeSignature -LiteralPath $p
+        Need-Time
+        $publisher=$null
+        if ($null -ne $signature.SignerCertificate) {
+            $publisher=$signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false)
+        }
+        $referenceOnly=$label -cin @('net_reference','asp_reference')
+        if ($signature.Status -eq [System.Management.Automation.SignatureStatus]::Valid) {
+            if ($publisher -cne 'Microsoft Corporation') { throw 'PLATFORM_EXTRA_PUBLISHER' }
+            $disposition='MICROSOFT_AUTHENTICODE_VALID'
+        } elseif ($referenceOnly -and $signature.Status -eq [System.Management.Automation.SignatureStatus]::NotSigned) {
+            $disposition='REFERENCE_ONLY_PROTECTED_SDK_ORIGIN'
+        } else { throw 'PLATFORM_EXTRA_SIGNATURE' }
+        if ((Hash-File $p 'SHA256') -cne $hash) { throw 'PLATFORM_EXTRA_CHANGED' }
+        $result.additional+= [ordered]@{label=$label;sha256=$hash;version=[Diagnostics.FileVersionInfo]::GetVersionInfo($p).FileVersion;signature_status=$signature.Status.ToString();admission=$disposition}
     }
+    if ($result.additional.Count -ne 6) { throw 'PLATFORM_EXTRA_COVERAGE' }
+    $result.dotnet_path=$paths.dotnet_host
+    $result.dotnet_sha256=($result.tools | Where-Object { $_.label -ceq 'dotnet_host' }).sha256
     $result.metadata_gate=$true
+    $result.dotnet_identity_gate=$true
+    # Not an automatic full-platform pass: Python startup provenance and
+    # executable/stdlib identity are still unresolved. No launch on this revision.
     $result.platform_admitted=$false
 }
 function Read-D194DerLength([byte[]]$data,[ref]$offset) {

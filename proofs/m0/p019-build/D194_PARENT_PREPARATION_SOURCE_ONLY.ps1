@@ -8,7 +8,7 @@ $D194ManifestBlob='a9668e1cdcd8e4b765cce6da930641b867853e9a'
 $D194PayloadBlob='9d8a8080e11069b33307b5d24b137ce0e08ea4c3'
 $D194GuardBlob='c10140b3a35420dffabce2d52c1d1e35deb3d2d7'
 $D194AuditBlob='986f8eb2e15208baa82576d5c402c8311b40e693'
-$D194PlatformBlob='ef5517d8fad865855d07e895fdbf9c0732e71d78'
+$D194PlatformBlob='b5dfc5870305fc38343e8b1305c5829d7279d416'
 $D194WorkerBlob='41eeca2441c2af0e9229c3143e27e406f04fbe28'
 $D194LauncherBlob='223dbe5bd47e3ef5da350cb6ccc461002bfc1af6'
 $D194ChildBlob='2e021f3c772572ce449190b9172a6be256d984ae'
@@ -278,9 +278,9 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
         }
         [void](New-D194PrivateDirectory (Join-Path $scratch 'source\web') $sid)
         $supervision.phase='PLATFORM_METADATA'
-        $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;platform_admitted=$false;python_path=$null;python_sha256=$null;dotnet_path=$null;dotnet_sha256=$null}
+        $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;dotnet_identity_gate=$false;platform_admitted=$false;python_path=$null;python_sha256=$null;dotnet_path=$null;dotnet_sha256=$null}
         Test-D194InstalledDotnet $pins $platform
-        $supervision.platform=[ordered]@{tools=$platform.tools;additional=$platform.additional;metadata_gate=$platform.metadata_gate;platform_admitted=$platform.platform_admitted}
+        $supervision.platform=[ordered]@{tools=$platform.tools;additional=$platform.additional;metadata_gate=$platform.metadata_gate;dotnet_identity_gate=$platform.dotnet_identity_gate;platform_admitted=$platform.platform_admitted}
         # The current metadata-only component deliberately sets platform_admitted=false.
         # A reviewed actual .NET/Python security and provenance admission is required
         # before invoking even the fixed interpreter; never take a caller Boolean.

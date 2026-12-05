@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-CONSOLIDATED-WIRING",
-    "parent_sha": "6de1bb98bcdd30eade84d744e9ced48566e89665",
+    "id": "LAP-P019-D194-PLATFORM-IDENTITY",
+    "parent_sha": "d9fa00c84459bca81f46452a523dba0bd2e42e32",
     "date": "2026-12-05",
-    "scope": "Connect existing parent, medium launcher and build child through actual source-level readiness/audit/staging/command/receipt path; source-only",
+    "scope": "Selected .NET identity wiring and specific interpreter security decision; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-194/D-195 one conditional preflight/restore/compile operation. Existing parent-child path connected at source level; platform admission and exact composite review/write-ahead are remaining pre-issue dependencies.",
-    "next_action": "Complete actual proportionate .NET/compiler/framework and existing Python executable/stdlib provenance and scoped security admission; current platform function always holds. Assemble reviewed exact guarded composite and validate source/Windows compatibility; verify one-use write-ahead before issuing. If a mandatory security gate cannot be satisfied, report concrete hold and seek only necessary separate authority. No more standalone components, repeat owner XML/version export, install or host activation.",
+    "next_action": "Await explicit decision on bounded official isolated Python alternative (not yet approved); preserve existing Python or assess an already protected existing interpreter if owner declines. Complete exact composite and parser/source compatibility checks; no repeat XML/version evidence. No download, staging, install or build issue until relevant authority and verified write-ahead; preserve D-194/D-195 and host hold.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -201,7 +201,8 @@
       "4 December: owner supplied current Python 3.12.3 file/product version and PSF company metadata; not security admission. No operation consumed or acceptance gained.",
       "5 December: specific Python ZIP decompression exposure narrowed in existing worker; six actual portable helper checks, exact fragment identity matched; actual Windows and platform admission not run. Two exact retained XML texts needed. No acceptance.",
       "5 December: owner supplied two retained WASM XML Base64 texts. Independently decoded, SHA256 matched both original pins and parsed semantics; all nine retained documents reconciled. Actual staged bytes/restore/build NOT_RUN. No acceptance.",
-      "5 December: connected existing parent/launcher/child/worker readiness, audit, staging, held inputs, command and terminal path; exact connector source static checks only. Platform metadata-only function still deliberately holds; composite/parser/Windows not run. No acceptance."
+      "5 December: connected existing parent/launcher/child/worker readiness, audit, staging, held inputs, command and terminal path; exact connector source static checks only. Platform metadata-only function still deliberately holds; composite/parser/Windows not run. No acceptance.",
+      "5 December: current .NET patch research verified; selected extra Microsoft executable signature/protected reference-origin checks wired, host identity carried into parent. Specific CVE-2026-12003 Windows interpreter startup applicability unresolved for existing 3.12.3. Proposed bounded isolated official CPython ZIP alternative, not approved. Static checks only; no runtime/acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -552,8 +553,8 @@
       "source_payload_path": "proofs/m0/p019-build/D194_FROZEN_SOURCE_PAYLOAD.json",
       "source_payload_blob": "9d8a8080e11069b33307b5d24b137ce0e08ea4c3",
       "platform_path": "proofs/m0/p019-build/D194_PLATFORM_AND_SOURCE_SOURCE_ONLY.ps1",
-      "platform_blob": "ef5517d8fad865855d07e895fdbf9c0732e71d78",
-      "platform_state": "SOURCE_ONLY_TLS_METADATA_DER_BINDING_NOT_ADMITTED",
+      "platform_blob": "b5dfc5870305fc38343e8b1305c5829d7279d416",
+      "platform_state": "SOURCE_ONLY_DOTNET_IDENTITY_CONDITIONAL_PYTHON_HELD",
       "build_worker_path": "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
       "build_worker_blob": "41eeca2441c2af0e9229c3143e27e406f04fbe28",
       "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_EXTRACTED_ASSET_GUARD",
@@ -565,8 +566,8 @@
       "asset_comparison_fragment_blob": "efff9318db8e08b166bb2be434fb26fb2bd22755",
       "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS",
       "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
-      "parent_preparation_blob": "aee7a3535821541762b35e8a5fa3dc13cafa7886",
-      "parent_preparation_state": "SOURCE_ONLY_CONNECTED_PATH_PLATFORM_NOT_ADMITTED",
+      "parent_preparation_blob": "879d40c4b68768d961e92d519ceefe4731053d96",
+      "parent_preparation_state": "SOURCE_ONLY_CONNECTED_DOTNET_IDENTITY_PYTHON_NOT_ADMITTED",
       "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS",
       "python_metadata_observation": {
         "date": "2026-12-04",
@@ -602,7 +603,20 @@
         "actual_staged_bytes_verified": false,
         "msbuild_executed": false
       },
-      "integration_review": "STATIC_SOURCE_ORDER_AND_PIN_CHECKS_ONLY_PARSER_WINDOWS_NOT_RUN"
+      "integration_review": "STATIC_SOURCE_ORDER_AND_PIN_CHECKS_ONLY_PARSER_WINDOWS_NOT_RUN",
+      "python_alternative_proposal": {
+        "state": "PROPOSED_NOT_APPROVED",
+        "version": "3.14.10",
+        "distribution": "WINDOWS_X64_EMBEDDABLE_ZIP",
+        "official_release": "https://www.python.org/downloads/release/python-31410/",
+        "archive_sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159",
+        "archive_cap_bytes": 16777216,
+        "expanded_cap_bytes": 67108864,
+        "entry_cap": 256,
+        "request_cap": 1,
+        "request_seconds": 180,
+        "scope": "Protected side-by-side distribution; no change to existing Python, PATH, registry, pip or trust; separate explicit authority required"
+      }
     }
   },
   "operation": {
