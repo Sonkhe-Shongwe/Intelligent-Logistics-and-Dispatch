@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D222-FLEET-MILESTONE-03-REQUESTED",
-    "parent_sha": "00642102632cf94982151595eb2ec0a7e7a6786b",
+    "id": "D222-FLEET-VERIFIED",
+    "parent_sha": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
     "date": "2026-12-05",
-    "scope": "Bounded fleet reference-data overlap; one consolidated CI request",
+    "scope": "Reconcile exact Milestone CI03 58-case regression and six bounded fleet exits; no new trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,19 +148,18 @@
   },
   "task": {
     "id": "P1-OVERLAP-D222-FLEET",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETE",
     "scope": "D222 read-only fictional fleet; P0.19 deferred, P0.20 open; no formal phase or P2.",
-    "next_action": "Reconcile Milestone CI03: documentation, locked clean build, original 50 and eight D222 cases, cleanup/zero artifacts. Verify bounded fleet engineering exits only.",
+    "next_action": "D222 complete. Owner approval required for a bounded read-only workspace operations overview or separately authorised physical P0.19 resumption. No new source/test scope inferred.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/MILESTONE_CI_REQUEST.json",
-      "src/LaPioche.Recovery/FleetReference.cs",
+      "docs/continuation/MILESTONE_CI_03_RESULT.json",
+      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
-      "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Owner replied next directly to bounded fleet approval request. D222 source prepared; Milestone CI03 requested, no runtime result yet."
+      "Milestone CI03 58/58 distinct cases (50 retained + 8 fleet); V-F01–06 verified; one audited clean build, 119s, 1802ms hosted restart, zero artifacts. No P-series movement."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "52ae16673080fedd2d98e41edd7379b46223a7a3",
+      "commit": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -572,13 +571,17 @@
   "milestone_ci": {
     "authority": "D-220",
     "extension_authority": "D-222",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
+    "result": "PASS",
     "request_id": "MILESTONE-CI-03",
     "workflow": ".github/workflows/milestone-ci.yml",
     "marker": "docs/continuation/MILESTONE_CI_REQUEST.json",
-    "source_basis": "00642102632cf94982151595eb2ec0a7e7a6786b",
+    "tested_head": "58be4a0180fcbd8e8621caf64284331b2fca6a3c",
     "source_tree": "f958bba8a902fef4e51abebb296588f23ec62ad7",
-    "previous_verified_receipt": "docs/continuation/MILESTONE_CI_02_RESULT.json",
+    "run_id": 47563511537,
+    "job_id": 145809957300,
+    "receipt": "docs/continuation/MILESTONE_CI_03_RESULT.json",
+    "artifacts": 0,
     "additional_expenditure_zar": 0
   }
 }
