@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D196-APPROVAL-ACQUISITION-SOURCE",
-    "parent_sha": "d9e7e9cf010cc6c86467b95193f2e7a5cf53b02e",
+    "id": "LAP-P019-D196-RECEIPT-AND-LINK-HOLD",
+    "parent_sha": "d5b99f502e322d3693691e1418cdaccdfc6d52f4",
     "date": "2026-12-05",
-    "scope": "D-196 narrow approval and guarded acquisition source integrated into existing platform component; no issue",
+    "scope": "Exact protected file ownership and receipt source; official archive naming ambiguity held before acquisition",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-194/D-195 one conditional preflight/restore/compile operation. Existing parent-child path connected at source level; platform admission and exact composite review/write-ahead are remaining pre-issue dependencies.",
-    "next_action": "Complete exact D-196 acquisition/terminal receipt and D-194/D-195 composite binding; confirm literal official archive link and applicable provenance; verify parser/API/source compatibility and independent one-use write-ahead before a consolidated owner handoff. D-196 approved/unissued; no repeat XML/version evidence or consumed operations, no new acquisition outside exact Python scope, no host/CI/phase advancement.",
+    "next_action": "Resolve publisher checksum-to-URL binding: owner copy link address only from official CPython 3.14.10 release page Windows embeddable package (64-bit) row, no download. Exact two distinct filenames/lengths discovered; do not guess or retry. Finish fixed composite/receipt-to-platform binding and parser/API review, then independently verify one-use write-ahead before issue. Preserve D-194/D-195/D-196, no replay, no host/CI/phase advancement.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -203,7 +203,8 @@
       "5 December: owner supplied two retained WASM XML Base64 texts. Independently decoded, SHA256 matched both original pins and parsed semantics; all nine retained documents reconciled. Actual staged bytes/restore/build NOT_RUN. No acceptance.",
       "5 December: connected existing parent/launcher/child/worker readiness, audit, staging, held inputs, command and terminal path; exact connector source static checks only. Platform metadata-only function still deliberately holds; composite/parser/Windows not run. No acceptance.",
       "5 December: current .NET patch research verified; selected extra Microsoft executable signature/protected reference-origin checks wired, host identity carried into parent. Specific CVE-2026-12003 Windows interpreter startup applicability unresolved for existing 3.12.3. Proposed bounded isolated official CPython ZIP alternative, not approved. Static checks only; no runtime/acceptance.",
-      "5 December: D-196 owner approval recorded; exact release digest and startup CVE range rechecked. Added inert bounded extraction/identity/signature source to existing platform, parent pin updated. Composite, receipt, parser/API and actual Windows not run; no command or archive GET, zero acceptance."
+      "5 December: D-196 owner approval recorded; exact release digest and startup CVE range rechecked. Added inert bounded extraction/identity/signature source to existing platform, parent pin updated. Composite, receipt, parser/API and actual Windows not run; no command or archive GET, zero acceptance.",
+      "5 December: official FTP index reveals two distinct x64 embed/embeddable archive lengths; exact release anchor inaccessible, no GET. Added explicit protected file creation ACL and durable terminal receipt source to existing platform; exact parent pin updated. Source guard retained; Windows parser/API and receipt-to-platform integration not run. Owner link metadata only required; no issue/acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -554,8 +555,8 @@
       "source_payload_path": "proofs/m0/p019-build/D194_FROZEN_SOURCE_PAYLOAD.json",
       "source_payload_blob": "9d8a8080e11069b33307b5d24b137ce0e08ea4c3",
       "platform_path": "proofs/m0/p019-build/D194_PLATFORM_AND_SOURCE_SOURCE_ONLY.ps1",
-      "platform_blob": "55600ea2eb5ea49653db5e4792a9764d1f03b421",
-      "platform_state": "SOURCE_ONLY_DOTNET_IDENTITY_CONDITIONAL_D196_ACQUISITION_COMPONENT_NOT_ADMITTED",
+      "platform_blob": "603ba3f514144f61a857c2bc72192f673702b77c",
+      "platform_state": "SOURCE_ONLY_D196_PROTECTED_FILE_AND_RECEIPT_NOT_ADMITTED",
       "build_worker_path": "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
       "build_worker_blob": "41eeca2441c2af0e9229c3143e27e406f04fbe28",
       "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_EXTRACTED_ASSET_GUARD",
@@ -567,8 +568,8 @@
       "asset_comparison_fragment_blob": "efff9318db8e08b166bb2be434fb26fb2bd22755",
       "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS",
       "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
-      "parent_preparation_blob": "d4c3d3aeee4b6fc58bb84ba1977ce6154dcdfc1c",
-      "parent_preparation_state": "SOURCE_ONLY_CONNECTED_DOTNET_IDENTITY_D196_COMPONENT_PINNED_PYTHON_NOT_ADMITTED",
+      "parent_preparation_blob": "e8e5413b81300ea30117d47517eb266ae52c1e83",
+      "parent_preparation_state": "SOURCE_ONLY_D196_RECEIPT_COMPONENT_PINNED_PLATFORM_NOT_ADMITTED",
       "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS",
       "python_metadata_observation": {
         "date": "2026-12-04",
@@ -606,7 +607,7 @@
       },
       "integration_review": "STATIC_SOURCE_ORDER_AND_PIN_CHECKS_ONLY_PARSER_WINDOWS_NOT_RUN",
       "python_alternative_proposal": {
-        "state": "APPROVED_D196_SOURCE_ONLY_NOT_ISSUED",
+        "state": "APPROVED_D196_SOURCE_ONLY_LINK_IDENTITY_HELD_NOT_ISSUED",
         "version": "3.14.10",
         "distribution": "WINDOWS_X64_EMBEDDABLE_ZIP",
         "official_release": "https://www.python.org/downloads/release/python-31410/",
@@ -620,11 +621,23 @@
         "decision": "D-196",
         "operation_id": "LAP-P019-PYTHON-01",
         "candidate_url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embeddable-amd64.zip",
-        "source_blob": "55600ea2eb5ea49653db5e4792a9764d1f03b421",
+        "source_blob": "603ba3f514144f61a857c2bc72192f673702b77c",
         "execution_issued": false,
         "consumed": false,
         "release_digest_verified": true,
-        "literal_release_link_verified": false
+        "literal_release_link_verified": false,
+        "publisher_candidates": [
+          {
+            "name": "python-3.14.10-embed-amd64.zip",
+            "bytes": 12619664
+          },
+          {
+            "name": "python-3.14.10-embeddable-amd64.zip",
+            "bytes": 12620338
+          }
+        ],
+        "receipt_source_state": "SOURCE_ONLY_TERMINAL_ACL_HASH_BINDING_NOT_RUN",
+        "owner_metadata_needed": "Exact release page Windows embeddable package (64-bit) anchor URL only; no archive GET."
       }
     }
   },

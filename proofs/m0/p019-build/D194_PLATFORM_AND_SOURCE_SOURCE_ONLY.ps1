@@ -231,6 +231,44 @@ function Test-D194TlsMetadata([System.Collections.IDictionary]$result) {
 # D-196: approved isolated interpreter acquisition; inert until exact composite
 # and separate one-use acquisition write-ahead are reviewed and issued.
 # Caller owns sanitised terminal receipt and must never retry a reserved attempt.
+function New-D196ProtectedFile([string]$path) {
+    # Explicit Administrators owner at create time: do not rely on the
+    # elevated token's default owner (which may be the ordinary user SID).
+    $admin=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+    $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+    $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+    $security=[Security.AccessControl.FileSecurity]::new()
+    $security.SetOwner($admin)
+    $security.SetAccessRuleProtection($true,$false)
+    foreach($who in @($admin,$system,$users)) {
+        $rights=[Security.AccessControl.FileSystemRights]::FullControl
+        if ($who.Value -eq $users.Value) { $rights=[Security.AccessControl.FileSystemRights]::ReadAndExecute }
+        $security.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($who,$rights,[Security.AccessControl.AccessControlType]::Allow))
+    }
+    return [IO.FileStream]::new((FixedLocal $path),[IO.FileMode]::CreateNew,
+        [Security.AccessControl.FileSystemRights]::FullControl,[IO.FileShare]::None,65536,
+        [IO.FileOptions]::None,$security)
+}
+
+function Test-D196ExactAcl([string]$path,[bool]$directory) {
+    $path=FixedLocal $path
+    $acl=Get-Acl -LiteralPath $path
+    if ($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -cne 'S-1-5-32-544' -or -not $acl.AreAccessRulesProtected) { throw 'D196_EXACT_ACL_OWNER' }
+    $rules=@($acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
+    $expected=@{'S-1-5-32-544'=[Security.AccessControl.FileSystemRights]::FullControl;'S-1-5-18'=[Security.AccessControl.FileSystemRights]::FullControl;'S-1-5-32-545'=([Security.AccessControl.FileSystemRights]::ReadAndExecute -bor [Security.AccessControl.FileSystemRights]::Synchronize)}
+    if ($rules.Count -ne 3) { throw 'D196_EXACT_ACL_COUNT' }
+    $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach($rule in $rules) {
+        $id=$rule.IdentityReference.Value
+        if (-not $expected.ContainsKey($id) -or -not $seen.Add($id) -or
+            $rule.IsInherited -or $rule.AccessControlType -ne [Security.AccessControl.AccessControlType]::Allow -or
+            $rule.FileSystemRights -ne $expected[$id] -or $rule.PropagationFlags -ne [Security.AccessControl.PropagationFlags]::None) { throw 'D196_EXACT_ACL_RULE' }
+        $inherit=[Security.AccessControl.InheritanceFlags]::None
+        if ($directory) { $inherit=[Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit' }
+        if ($rule.InheritanceFlags -ne $inherit) { throw 'D196_EXACT_ACL_INHERIT' }
+    }
+}
+
 function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
     Need-Time
     if ($result.Count -ne 0) { throw 'D196_RESULT_NOT_EMPTY' }
@@ -240,6 +278,8 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
     $result.expanded_bytes=0L
     $result.entries=@()
     $result.reserved=$false
+    $result.root_acl_verified=$false
+    $result.extraction_verified=$false
     $result.archive_hash_matched=$false
     $result.isolated_pth_verified=$false
     $result.admitted=$false
@@ -276,11 +316,14 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
     if (-not $actualAcl.AreAccessRulesProtected -or @(Get-ChildItem -LiteralPath $root -Force).Count -ne 0) { throw 'D196_ROOT_ACL_OR_CONTENTS' }
     $rules=@($actualAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
     if ($rules.Count -ne 3 -or @($rules | Where-Object { $_.IsInherited -or $_.AccessControlType -ne 'Allow' -or $_.IdentityReference.Value -notin @($admin.Value,$system.Value,$users.Value) }).Count -ne 0) { throw 'D196_ROOT_RULES' }
+    Test-D196ExactAcl $root $true
+    $result.root_acl_verified=$true
     $archive=FixedLocal (Join-Path $root 'python-3.14.10-embeddable-amd64.zip')
     $marker=FixedLocal (Join-Path $root 'operation.json')
     $bytes=[Text.Encoding]::UTF8.GetBytes('{"operation_id":"LAP-P019-PYTHON-01","status":"RESERVED_NO_REPLAY"}')
-    $out=[IO.File]::Open($marker,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    $out=New-D196ProtectedFile $marker
     try { $out.Write($bytes,0,$bytes.Length);$out.Flush($true) } finally { $out.Dispose() }
+    Test-D196ExactAcl $marker $false
     # Adapt D-190 bounded streaming transport: exact HTTPS origin, no redirects,
     # cookies, proxy, credentials, content encoding, or retry; revocation on.
     Add-Type -AssemblyName System.Net.Http
@@ -300,7 +343,7 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
         if ([int]$response.StatusCode -ne 200 -or $response.Content.Headers.ContentEncoding.Count -ne 0 -or
             ($null -ne $response.Content.Headers.ContentLength -and ($response.Content.Headers.ContentLength -le 0 -or $response.Content.Headers.ContentLength -gt 16MB))) { throw 'D196_HTTP_HEADER' }
         $stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
-        $out=[IO.File]::Open($archive,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        $out=New-D196ProtectedFile $archive
         $buf=[byte[]]::new(65536)
         while ($true) {
             Need-Time
@@ -322,6 +365,7 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
         if ($null -ne $cts) {$cts.Dispose()}
         if ($null -ne $client) {$client.Dispose()} else {$handler.Dispose()}
     }
+    Test-D196ExactAcl $archive $false
     $expected='90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159'
     if ((Hash-File $archive 'SHA256') -cne $expected) { throw 'D196_ARCHIVE_SHA256' }
     $result.archive_hash_matched=$true
@@ -354,7 +398,7 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
             $target=FixedLocal (Join-Path $root $e.FullName)
             $entryStream=$e.Open();$out=$null;$written=0L
             try {
-                $out=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                $out=New-D196ProtectedFile $target
                 $buf=[byte[]]::new(65536)
                 while ($true) {
                     Need-Time
@@ -367,6 +411,7 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
                 if ($written -ne $e.Length) { throw 'D196_ENTRY_LENGTH' }
                 $out.Flush($true)
             } finally { if ($null -ne $out) {$out.Dispose()};$entryStream.Dispose() }
+            Test-D196ExactAcl $target $false
             $hash=Hash-File $target 'SHA256'
             $result.entries+= [ordered]@{name=$e.FullName;bytes=$written;sha256=$hash}
         }
@@ -417,6 +462,74 @@ function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
     Check-Acl $marker @($admin.Value,$system.Value) @($admin.Value,$system.Value) $false
     if ((Hash-File $archive 'SHA256') -cne $expected) { throw 'D196_ARCHIVE_CHANGED' }
     Check-Acl $root @($admin.Value) @($admin.Value,$system.Value) $false
+    Test-D196ExactAcl $root $true
+    Test-D196ExactAcl $archive $false
+    Test-D196ExactAcl $marker $false
     $result.extraction_verified=$true
     # Deliberately no platform-admitted flag and no invocation here.
+}
+
+
+# Inert terminal receipt binding for the future exact issued composite.
+# This does not make the standalone component executable. It assumes the
+# outer wrapper has already verified its exact reviewed body and write-ahead.
+function Invoke-D196AcquisitionReceipt([string]$sourceBodyBlob,[string]$writeAheadBlob) {
+    if ($sourceBodyBlob -notmatch '^[a-f0-9]{40}$' -or $writeAheadBlob -notmatch '^[a-f0-9]{40}$') { throw 'D196_WRAPPER_BINDING' }
+    $sw=[Diagnostics.Stopwatch]::StartNew()
+    $r=[ordered]@{}
+    $status='HELD';$reason='NOT_COMPLETED';$policyBefore=$null
+    $receiptHash=$null;$saved=$false;$finalisation='NOT_RUN'
+    try {
+        $policyBefore=@(Get-ExecutionPolicy -List | Select-Object Scope,ExecutionPolicy | ConvertTo-Json -Compress)
+        # Prove these APIs exist before reservation or network. The actual
+        # complete composite parser check remains a prerequisite at issue.
+        Add-Type -AssemblyName System.Net.Http
+        Add-Type -AssemblyName System.IO.Compression
+        if ($null -eq [IO.Compression.ZipArchiveEntry].GetProperty('ExternalAttributes') -or
+            $null -eq [Net.Http.HttpClientHandler].GetProperty('CheckCertificateRevocationList') -or
+            $null -eq [IO.FileStream].GetConstructor([type[]]@([string],[IO.FileMode],[Security.AccessControl.FileSystemRights],[IO.FileShare],[int],[IO.FileOptions],[Security.AccessControl.FileSecurity]))) { throw 'D196_REQUIRED_API' }
+        Receive-D196EmbeddedPython $r
+        if (-not $r.extraction_verified -or -not $r.archive_hash_matched -or -not $r.isolated_pth_verified -or
+            -not $r.root_acl_verified -or $r.requests -ne 1 -or $r.interpreter_invoked -or $r.admitted) { throw 'D196_RESULT_GATE' }
+        $status='REVIEW_REQUIRED';$reason='ACQUISITION_STATIC_VERIFICATION_COMPLETE'
+    } catch {
+        $message=$_.Exception.Message
+        if ($message -notmatch '^[A-Z][A-Z0-9_]{2,100}$') { $message='UNEXPECTED_'+$_.Exception.GetType().Name }
+        $reason=$message
+    } finally {
+        $r.schema_version=1;$r.operation_id='LAP-P019-PYTHON-01'
+        $r.source_body_blob=$sourceBodyBlob;$r.write_ahead_blob=$writeAheadBlob
+        $r.archive_sha256_expected='90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159'
+        $r.status=$status;$r.reason=$reason
+        $r.policy_unchanged=$false
+        try {
+            $policyAfter=@(Get-ExecutionPolicy -List | Select-Object Scope,ExecutionPolicy | ConvertTo-Json -Compress)
+            $r.policy_unchanged=($null -ne $policyBefore -and (($policyBefore -join '') -ceq ($policyAfter -join '')) -and (Get-ExecutionPolicy) -ceq 'RemoteSigned')
+        } catch {}
+        if (-not $r.policy_unchanged) { $r.status='HELD';$r.reason='D196_POLICY_FINAL' }
+        $r.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        $r.monitoring='OBSERVED_LIMITS_NOT_HARD_OS_ISOLATION'
+        $r.recovery='PRESERVE_ROOT_AND_RECEIPT_NO_REPLAY'
+        if ($r.Contains('root_acl_verified') -and $r.root_acl_verified -and $sw.Elapsed.TotalSeconds -lt 1440) {
+            try {
+                $root=FixedLocal (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)) 'LaPioche_P019_CPython31410_D196_01')
+                Test-D196ExactAcl $root $true
+                $receiptPath=FixedLocal (Join-Path $root 'receipt.json')
+                $text=$r | ConvertTo-Json -Depth 12 -Compress
+                $raw=[Text.UTF8Encoding]::new($false,$true).GetBytes($text)
+                if ($raw.Length -gt 262144) { throw 'D196_RECEIPT_CAP' }
+                $out=New-D196ProtectedFile $receiptPath
+                try { $out.Write($raw,0,$raw.Length);$out.Flush($true) } finally { $out.Dispose() }
+                Test-D196ExactAcl $receiptPath $false
+                $receiptHash=Hash-File $receiptPath 'SHA256'
+                if ($receiptHash -cne (Hash-Bytes $raw)) { throw 'D196_RECEIPT_HASH' }
+                $saved=$true;$finalisation='VERIFIED'
+            } catch { $finalisation='HELD' }
+        }
+        # Report the receipt as written only after actual hash/ACL verification.
+        $terminalStatus=$r.status
+        if (-not $saved -or $sw.Elapsed.TotalSeconds -ge 1500) { $terminalStatus='HELD' }
+        $terminal=[ordered]@{operation_id='LAP-P019-PYTHON-01';status=$terminalStatus;result=$r;receipt_written=$saved;receipt_sha256=$receiptHash;finalisation=$finalisation;elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3);interpreter_invoked=$false;build_issued=$false;host_started=$false}
+    }
+    return $terminal
 }
