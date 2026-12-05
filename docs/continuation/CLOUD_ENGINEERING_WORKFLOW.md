@@ -39,3 +39,7 @@ Owner-local [inventory](../engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md) now es
 ## D-193 delivery optimisation
 
 Follow [delivery policy](DELIVERY_EXECUTION_POLICY.md): use established toolchain and prior accepted proof components first; prefer cloud for platform-neutral engineering within verified-free, exact bounded authority. Bundle necessary device-specific checks into a single reviewed owner handoff where practical. Retain actual physical/outage evidence and all security, cost, activation, write-ahead, reconciliation and disarm requirements. No new CI activation or runner entitlement is implied. Report actual feature/exit evidence rather than preparatory activity.
+
+## D-216 | Documentation-only standing CI
+
+Owner approved the first narrow [Cloud Engineering V3 lane](CLOUD_ENGINEERING_V3_PROPOSAL.md). [Documentation workflow](../../.github/workflows/document-health.yml), exact request marker or manual dispatch, public standard ubuntu-24.04, read-only, one job/10 minutes, logs-only and no automatic retry. This supersedes individual one-use activation/disarm only for reviewed documentation validation. All other workflows retain existing authority, physical proof and R0 controls. Actual first run pending verification.

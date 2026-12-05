@@ -89,3 +89,7 @@ After terminal reconciliation, keep the active or latest terminal operation iden
 ## Document-health V3 | Terminal state archive references
 
 The full authority and Workspace records at [first remediation revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/03c6496666b084dd077d345cf0ce882611aeb8e3/CONTINUATION_STATE.json) remain immutable. Live authority.approved is a routing summary, not approval; resolve authority.history and the decision register before consequential execution. A terminal Workspace may retain only current binding, direct reader dependencies and unresolved safety evidence; resolve workspace.history for all other fields. Do not compact READY/ISSUED/UNKNOWN data. Any successor needing archived fields must explicitly rehydrate exact values at the pinned commit and validate applicable authority; archived commands are not executable. Existing schema 1 and operation status semantics unchanged. No CI, runtime or phase authority granted.
+
+## D-216 | Standing documentation CI exception
+
+Routine deliberate documentation validation under the exact approved D216 mandate uses a permanent workflow and request marker, not a separate one-use activation/disarm. Verify live visibility/R0, exact source and workflow, one active job, first attempt, terminal outcome and no artifacts before another request. No general source-test or phase authority. Existing operation and archive controls remain; pending operation is a validation hold.

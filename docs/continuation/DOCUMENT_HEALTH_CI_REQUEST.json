@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "request_id": "DOCUMENT-HEALTH-CI-01",
+  "authority": "D-216",
+  "basis": "69a97d1e7701fcb67c1b078af98d0b400a8a75b4",
+  "scope": "First standing documentation validation only; no product execution or acceptance",
+  "runner": "ubuntu-24.04",
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+  "expected": "Actual first-attempt run and negative fixture rejections, logs only"
+}

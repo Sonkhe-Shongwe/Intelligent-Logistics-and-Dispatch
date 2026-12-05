@@ -1,0 +1,28 @@
+name: Documentation health
+on:
+  push:
+    branches: [main]
+    paths: ['docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: document-health-main
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: ${{ github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' && github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Validate exact revision and documentation
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: python3 -B scripts/document_health_ci.py
