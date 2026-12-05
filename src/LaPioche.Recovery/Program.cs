@@ -203,6 +203,15 @@ static class Program
                 Count("read_ok");return Results.Json(store.Snapshot());
             }finally{gate.Release();}
         }).RequireAuthorization();
+        app.MapGet("/api/directory/{workspace}",async (string workspace,HttpContext ctx)=>{
+            if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var access=await CurrentWriter(ctx);
+                if(access!=200){Count("scope_denied");return Results.StatusCode(access);}
+                return Results.Json(store.ReadDirectory(workspace));
+            }finally{gate.Release();}
+        }).RequireAuthorization();
         app.MapPost("/api/step/{workspace}",async (string workspace,HttpContext ctx,IAntiforgery anti,StepBody body)=>{
             if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
             if(!await Csrf(ctx,anti)){Count("csrf_denied");return Results.StatusCode(403);}

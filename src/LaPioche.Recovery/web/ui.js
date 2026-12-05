@@ -2,10 +2,38 @@
 const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
+let directoryData=null;
+function clearDirectory(message="Awaiting authorised directory"){
+    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();
+    $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
+}
+function directoryRows(id,rows,columns){
+    const target=$(id);target.replaceChildren();
+    for(const cells of rows){const tr=document.createElement("tr");for(const value of cells){const td=document.createElement("td");td.textContent=value;tr.append(td);}target.append(tr);}
+    if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=columns;td.textContent="No matching records";tr.append(td);target.append(tr);}
+}
+function filterDirectory(){
+    if(!directoryData)return;
+    const query=$("directory-filter").value.trim().toLowerCase();
+    const matches=values=>values.some(v=>String(v).toLowerCase().includes(query));
+    const facilities=directoryData.facilities.map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
+    const employees=directoryData.employees.map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
+    directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);
+    $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees (fictional)";
+}
+function renderDirectory(data){
+    const stringFields=(obj,fields)=>fields.every(k=>typeof obj?.[k]==="string"&&obj[k].length>0);
+    if(data?.workspace!=="W1"||!Array.isArray(data.facilities)||!Array.isArray(data.employees)||
+        !data.facilities.every(f=>stringFields(f,["id","name","province","region"])&&typeof f.factory==="boolean"&&typeof f.distributionCentre==="boolean"&&typeof f.active==="boolean")||
+        !data.employees.every(e=>stringFields(e,["id","name","role"])&&typeof e.active==="boolean"))throw Error("Invalid directory");
+    directoryData=data;$("directory-filter").disabled=false;filterDirectory();
+}
+$("directory-filter").addEventListener("input",filterDirectory);
 function connection(){$("connection").textContent=navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only";}
 window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 function status(message,tone="info"){$("status").textContent=message;$("status").dataset.tone=tone;}
 function clear(){
+    clearDirectory();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
@@ -43,6 +71,13 @@ function denied(r){
 async function show(message="Workspace state refreshed.",tone="success"){
     const r=await request("/api/state/W1");if(denied(r))return;
     if(r.status!==200){mode("unavailable");status("Workspace access unavailable: HTTP "+r.status,"error");return;}
+    clearDirectory("Loading directory…");
+    let directoryResponse;
+    try{directoryResponse=await request("/api/directory/W1");}
+    catch{clearDirectory("Directory unavailable. Refresh to try again.");render(r.data);status(message,tone);return;}
+    if(denied(directoryResponse))return;
+    if(directoryResponse.status===200)renderDirectory(directoryResponse.data);
+    else clearDirectory("Directory unavailable. Refresh to try again.");
     render(r.data);status(message,tone);
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
@@ -52,6 +87,7 @@ $("logout").addEventListener("click",()=>action(async()=>{await refreshToken();c
 $("retry").addEventListener("click",()=>action(()=>show()));
 $("check-access").addEventListener("click",()=>action(()=>show()));
 $("read").addEventListener("click",()=>action(()=>show()));
+$("directory-refresh").addEventListener("click",()=>action(async()=>{clearDirectory("Loading directory…");await show();}));
 $("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
 $("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});if(denied(r))return;await show("Event response: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200?"success":r.status===409?"warning":"error");})));

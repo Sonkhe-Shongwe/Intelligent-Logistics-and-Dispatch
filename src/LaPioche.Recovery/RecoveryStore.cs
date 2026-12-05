@@ -7,7 +7,7 @@ using System.Text.Json;
 internal sealed record EventSpec(string id, int tick, int quantity, int stock_after);
 internal sealed record Scenario(string fixture_id, bool fictional, string workspace, string denied_workspace, int initial_stock, int initial_cursor, EventSpec[] events);
 internal sealed record State(int cursor,int stock,int receipts,int ledger,int outbox,int audit,int tick,string digest);
-internal sealed class RecoveryStore(string connection, Scenario fixture, string fixtureHash)
+internal sealed partial class RecoveryStore(string connection, Scenario fixture, string fixtureHash)
 {
     SqliteConnection Open()
     {
@@ -57,7 +57,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
                 Exec(c,t,"INSERT INTO p_pending VALUES($p0,$p1,$p2,$p3)",i+1,e.id,e.tick,e.quantity);
             }
             var st=Read(c,t);Exec(c,t,"INSERT INTO p_checkpoint VALUES(1,$p0,$p1)",st.cursor,st.digest);
-            ApplySchemaV1(c,t);t.Commit();
+            ApplySchemaV1(c,t);CreateDirectory(c,t);t.Commit();
         }
         Need(Scalar(c,null,"PRAGMA journal_mode").Equals("wal",StringComparison.OrdinalIgnoreCase),"WAL_RESUME");
         Verify(c);
@@ -119,6 +119,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
         using(var cmd=Command(c,null,"PRAGMA foreign_key_check"))
         using(var reader=cmd.ExecuteReader())Need(!reader.Read(),"FOREIGN_KEY");
         using var t=c.BeginTransaction(deferred:true);
+        VerifyDirectory(c,t);
         Need(Scalar(c,t,"SELECT fixture FROM p_meta WHERE id=1")==fixtureHash,"FIXTURE");
         Need(Scalar(c,t,"SELECT workspace FROM p_meta WHERE id=1")==fixture.workspace,"WORKSPACE");
         var st=Read(c,t);

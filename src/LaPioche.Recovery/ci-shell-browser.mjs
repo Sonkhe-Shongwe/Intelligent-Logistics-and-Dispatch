@@ -52,6 +52,20 @@ try {
     await waitExpr('document.getElementById("status").textContent.includes("Sign-in unsuccessful") && !document.getElementById("signin").hidden',"WRONG_PASSWORD");
     await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
     await waitExpr(visible("protected")+' && '+text("stock","10")+' && '+text("cursor","0"),"LOGIN_STATE");pass("B02_REAL_LOGIN");
+    stage="D06_DIRECTORY_RENDER_FILTER";
+    await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)"),"DIRECTORY_RENDER");
+    need(await evaluate('document.querySelectorAll("#facilities tr").length===2 && document.querySelectorAll("#employees tr").length===3 && document.getElementById("facilities").textContent.includes("Factory / Distribution centre") && document.getElementById("employees").textContent.includes("Inactive") && !document.getElementById("directory").textContent.includes("Fictional Restricted")'),"DIRECTORY_ROWS");
+    await evaluate('document.getElementById("directory-filter").value="no-match-221";document.getElementById("directory-filter").dispatchEvent(new Event("input"))');
+    await waitExpr(text("directory-status","0 facilities · 0 employees (fictional)")+' && '+text("facilities","No matching records")+' && '+text("employees","No matching records"),"DIRECTORY_EMPTY");
+    await evaluate('document.getElementById("directory-filter").value="";document.getElementById("directory-filter").dispatchEvent(new Event("input"))');
+    console.log("D221_DIRECTORY_PASS D06_BROWSER_RENDER_FILTER");
+    stage="D07_DIRECTORY_ERROR";
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/directory/W1"]});
+    need(await evaluate('document.getElementById("directory-refresh").click();document.getElementById("directory-status").textContent==="Loading directory…"' ),"DIRECTORY_LOADING");
+    await waitExpr(text("directory-status","Directory unavailable. Refresh to try again.")+' && !document.getElementById("facilities").textContent && !document.getElementById("employees").textContent',"DIRECTORY_ERROR_CLEAR");
+    await command("Network.setBlockedURLs",{urls:[]});
+    await click("directory-refresh");await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)")+' && !document.getElementById("directory-refresh").disabled',"DIRECTORY_RECOVERY");
+    console.log("D221_DIRECTORY_PASS D07_BROWSER_LOADING_ERROR_RECOVERY");
     stage="B03_TRANSACTION";
     need(await evaluate('!document.querySelector("#dispatch [data-id=E01]").disabled && document.querySelector("#dispatch [data-id=E02]").disabled'),"ORDER_CONTROLS");
     await evaluate('document.querySelector("#dispatch [data-id=E01]").click()');
@@ -95,6 +109,9 @@ try {
     stage="B07_LOGOUT";
     await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && '+text("stock","—"),"LOGOUT");
     need(await evaluate('fetch("/api/state/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"LOGOUT_DENIAL");
+    need(await evaluate('!document.getElementById("facilities").textContent && !document.getElementById("employees").textContent && document.getElementById("directory-filter").disabled && document.getElementById("protected").hidden'),"DIRECTORY_LOGOUT_CLEAR");
+    need(await evaluate('fetch("/api/directory/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"DIRECTORY_LOGOUT_DENIED");
+    console.log("D221_DIRECTORY_PASS D08_BROWSER_LOGOUT_CLEAR");
     need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
     stage="CLOSE";
     // Browser.close may disconnect before its response; actual owned process exit is required.

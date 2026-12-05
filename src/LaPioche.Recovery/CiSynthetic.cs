@@ -163,6 +163,31 @@ internal static partial class CiSynthetic
         Need(Store(source).Snapshot()==saved&&Scalar(source,"PRAGMA user_version")=="1","SOURCE_BACKUP_MUTATED");
         var finalHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source)));
         Need(sourceHash==finalHash,"SOURCE_BACKUP_BYTES");Mark("M06_ORIGINAL_BACKUP_PRESERVED");
+        // D221: verify separate directory version, immutable seed and relational guards on isolated clones.
+        var dir=Clone("directory-constraints");var ds=Store(dir);
+        ds.Initialise(false);ds.Initialise(false);
+        var w1=ds.ReadDirectory("W1");var w2=ds.ReadDirectory("W2");
+        Need(w1.facilities.Length==2&&w1.employees.Length==3&&w2.facilities.Length==1&&w2.employees.Length==1&&
+             w1.facilities[0].id==w2.facilities[0].id&&w1.facilities[0].name!=w2.facilities[0].name&&ds.Snapshot()==saved,"DIRECTORY_SEED");
+        Console.WriteLine("D221_DIRECTORY_PASS D01_SEED_SCOPE_REOPEN");
+        void RejectDirectorySql(string sql){
+            try{Sql(dir,sql);throw new InvalidOperationException("DIRECTORY_CONSTRAINT_ACCEPTED");}
+            catch(SqliteException ex) when(ex.SqliteErrorCode==19){}
+        }
+        RejectDirectorySql("UPDATE p_facility SET latitude=91,longitude=0 WHERE workspace='W1' AND id='FAC-01'");
+        RejectDirectorySql("UPDATE p_facility SET latitude=NULL,longitude=0 WHERE workspace='W1' AND id='FAC-01'");
+        RejectDirectorySql("UPDATE p_facility SET factory=0,distribution_centre=0 WHERE workspace='W1' AND id='FAC-01'");
+        RejectDirectorySql("INSERT INTO p_employee VALUES('W1','EMP-01','Duplicate','Operations',1)");
+        RejectDirectorySql("INSERT INTO p_employee VALUES('W3','EMP-01','Unknown','Operations',1)");
+        Need(ds.Snapshot()==saved,"DIRECTORY_CONSTRAINT_MUTATED");
+        Sql(dir,"UPDATE p_directory_schema_history SET version=99");
+        try{ds.Initialise(false);throw new InvalidOperationException("DIRECTORY_FUTURE_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="DIRECTORY_SCHEMA_VERSION"){}
+        Need(Scalar(dir,"SELECT version FROM p_directory_schema_history")=="99","DIRECTORY_VERSION_MUTATED");
+        var missingDir=Clone("directory-missing");Sql(missingDir,"DROP TABLE p_directory_schema_history");
+        try{Store(missingDir).Initialise(false);throw new InvalidOperationException("DIRECTORY_MISSING_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="DIRECTORY_SCHEMA_MISSING"){}
+        Console.WriteLine("D221_DIRECTORY_PASS D02_CONSTRAINTS_VERSION_DENIAL");
         Console.WriteLine("D205_SCHEMA_PASS_TOTAL checks=6");
         IdentitySchema.Admit(Connection(source),false);LifecyclePass("L01_IDENTITY_VERSION_ADMITTED");
         var oldIdentity=Clone("identity-legacy");Sql(oldIdentity,"DROP TABLE p_identity_schema_history");
@@ -245,6 +270,18 @@ internal static partial class CiSynthetic
                 await Status(client,HttpMethod.Get,"/api/state/W1",401);Pass("S01_HEALTH_SHELL_ANONYMOUS_DENIAL");
                 var token=await Login(client,password,true);Pass("S02_REAL_IDENTITY_LOGIN_COOKIE");
                 var initial=await Snapshot(client);Check(initial,0,10,0);
+                using(var anonymous=Client(cert))await Status(anonymous,HttpMethod.Get,"/api/directory/W1",401);
+                using(var response=await Send(client,HttpMethod.Get,"/api/directory/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<DirectoryData>()??throw new InvalidOperationException("DIRECTORY_JSON");
+                    Need(data.workspace=="W1"&&data.facilities.Length==2&&data.employees.Length==3&&
+                         data.facilities[0].factory&&data.facilities[0].distributionCentre&&data.facilities[0].province!=data.facilities[0].region&&
+                         !data.facilities[1].active&&!data.employees[2].active&&
+                         data.facilities.SequenceEqual(store.ReadDirectory("W1").facilities)&&data.employees.SequenceEqual(store.ReadDirectory("W1").employees),"DIRECTORY_API");
+                }
+                using(var denied=await Send(client,HttpMethod.Get,"/api/directory/W2",403))
+                    Need(!(await denied.Content.ReadAsStringAsync()).Contains("Fictional Restricted"),"DIRECTORY_LEAK");
+                Need(await Snapshot(client)==initial,"DIRECTORY_READ_MUTATED");
+                Console.WriteLine("D221_DIRECTORY_PASS D03_AUTHORISED_API_ISOLATION");
                 await Status(client,HttpMethod.Get,"/api/state/W2",403);
                 await Status(client,HttpMethod.Post,"/api/step/W2",403,new {eventId="E01",quantity=3},token);
                 await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3});
@@ -256,6 +293,7 @@ internal static partial class CiSynthetic
                 WriterGrant(root,false);
                 try{
                     await Status(client,HttpMethod.Get,"/api/state/W1",403);
+                    await Status(client,HttpMethod.Get,"/api/directory/W1",403);
                     await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3},token);
                     await Status(client,HttpMethod.Post,"/api/observe",403,new {online=true},token);
                 }finally{WriterGrant(root,true);}
@@ -279,7 +317,10 @@ internal static partial class CiSynthetic
                 await Status(client,HttpMethod.Get,"/api/state/W1",401);Pass("S06_LOGOUT");
                 await Status(copied,HttpMethod.Get,"/api/state/W1",401);
                 await Status(copied,HttpMethod.Post,"/api/step/W1",401,new {eventId="E03",quantity=1},token);
+                await Status(client,HttpMethod.Get,"/api/directory/W1",401);
+                await Status(copied,HttpMethod.Get,"/api/directory/W1",401);
                 Need(store.Snapshot()==checkpoint,"REVOKED_MUTATED");AuthPass("A03_COPIED_TICKET_REVOKED");
+                Console.WriteLine("D221_DIRECTORY_PASS D04_ROLE_AND_SESSION_REVOCATION");
             })==0,"FIRST_HOST_EXIT");
             var saved=checkpoint??throw new InvalidOperationException("CHECKPOINT_MISSING");
             SchemaChecks(scratch,root,fixture,saved);
@@ -305,6 +346,14 @@ internal static partial class CiSynthetic
                 using var client=Client(cert);
                 var token=await Login(client,password);
                 Need(keys()&&await Snapshot(client)==saved&&store.Snapshot()==saved,"RESTORED_PARITY");
+                using(var response=await Send(client,HttpMethod.Get,"/api/directory/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<DirectoryData>()??throw new InvalidOperationException("DIRECTORY_RESTORE_JSON");
+                    Need(data.facilities.SequenceEqual(store.ReadDirectory("W1").facilities)&&data.employees.SequenceEqual(store.ReadDirectory("W1").employees)&&
+                         data.facilities.Length==2&&data.employees.Length==3&&store.ReadDirectory("W2").employees.Length==1,"DIRECTORY_RESTORE_PARITY");
+                }
+                await Status(stale,HttpMethod.Get,"/api/directory/W1",401);
+                await Status(client,HttpMethod.Get,"/api/directory/W2",403);
+                Console.WriteLine("D221_DIRECTORY_PASS D05_RESTORE_PARITY");
                 LifecyclePass("L05_RESTORED_OLD_TICKET_DENIED_NEW_LOGIN");
                 var replay=await Step(client,token,"E03",1,200,"committed");
                 Check(replay,3,4,30);Need(replay==final,"RESTORED_FINAL_DIGEST");
