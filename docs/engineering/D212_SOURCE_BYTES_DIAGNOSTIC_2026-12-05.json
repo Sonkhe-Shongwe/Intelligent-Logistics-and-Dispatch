@@ -1,0 +1,160 @@
+{
+  "operation_id": "LAP-D212-LOCAL-COMPILE-01",
+  "related_result": "docs/engineering/D212_LOCAL_COMPILE_01_RESULT.json",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "bd93418028c0a91e897d7c4a9486604f7f5d7c7090ca7ab942902889794019ca",
+  "observed": {
+    "core_autocrlf": "true",
+    "core_eol": "NO_VALUE_PRINTED",
+    "diagnostic_complete": true,
+    "raw_mismatch_count": 22,
+    "lf_normalized_match_count": 22,
+    "unexplained_normalized_mismatch_count": 0,
+    "files": [
+      {
+        "name": "CiProcess.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "CiShellBrowser.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "CiSynthetic.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "Directory.Solution.targets",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "IdentitySchema.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "Program.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "README.md",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "RecoveryProof.csproj",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "RecoveryProof.sln",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "RecoveryStore.cs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "app.manifest",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "ci-build-d208.ps1",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "ci-build.ps1",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "ci-pins.json",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "ci-shell-browser.mjs",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "ci.NuGet.Config",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "fixture.json",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "global.json",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "packages.lock.json",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "web/index.html",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "web/ui.css",
+        "raw_mismatch": true,
+        "lf_match": true
+      },
+      {
+        "name": "web/ui.js",
+        "raw_mismatch": true,
+        "lf_match": true
+      }
+    ]
+  },
+  "diagnosis": "The read-only diagnostic prints only raw mismatches and reports all 22 as LF_MATCH=True. The observed effective core.autocrlf=true and complete file coverage establish line-ending conversion as the source-byte mismatch explanation at owner-reported scope. Raw mismatch hashes were not printed; normalized equality is diagnostic evidence only, not permission to compile converted bytes.",
+  "independent_test": {
+    "environment": "Local disposable Linux Git 2.47.3 repository, no network",
+    "fixture_types": [
+      "LF C#",
+      "LF JSON",
+      "LF PowerShell",
+      "LF HTML",
+      "UTF-8 non-ASCII LF",
+      "CRLF",
+      "mixed CRLF/LF",
+      "binary with CRLF",
+      "no newline"
+    ],
+    "baseline_core_autocrlf_true": {
+      "exact_matches": 4,
+      "total": 9
+    },
+    "corrected_archive_command_config": {
+      "core_autocrlf": "false",
+      "core_eol": "lf",
+      "exact_matches": 9,
+      "total": 9
+    },
+    "persistent_config_bytes_unchanged": true,
+    "limitations": "Synthetic fixture test, not actual owner Windows Git or exact application-source archive test; all original exact raw file-set and blob checks remain mandatory."
+  },
+  "proposal": {
+    "id": "PROPOSED_D213",
+    "status": "PENDING_EXPLICIT_APPROVAL",
+    "scope": "One unique new Administrator compile-only successor after exact source review and separate write-ahead. Retain D212 scoped LFS isolation and all other admission gates; change only source archive invocation to G @('-c','core.autocrlf=false','-c','core.eol=lf','archive','--format=zip',('--output='+$zip),$marker.source_sha,'src/LaPioche.Recovery') with literal PowerShell source reviewed, and include exact failing relative name in sanitized receipt if raw mismatch recurs. Keep exact file-set and original raw Git blob checks, signed SDK, 13 retained archives, fresh audit, locked restore/publish, output hashes, unique new stage and operation identity, original caps and no permanent Git settings change. Do not normalize staged bytes as an acceptance substitute. Preserve consumed D211/D212 and prior unknown exit. No blind retries. No new acquisition, installation, trust/ACL/UAC changes, elevated app/browser runtime, CI, distribution, deployment, physical activation or phase advancement.",
+    "next": "Explicit owner decision on exact bounded proposal. No new build issued."
+  },
+  "additional_expenditure_zar": 0
+}

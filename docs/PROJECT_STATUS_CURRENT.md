@@ -182,3 +182,5 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 
 
 [D212 actual owner-reported receipt and method review](engineering/D212_LOCAL_COMPILE_01_RESULT.json): LFS isolation/sync passed, SOURCE_BYTES HELD at SOURCE (525ms), no SDK/package audit/restore/compile or host. Consumed. Linux Git 2.47.3 disposable archive EOL reproduction supports a hypothesis only; exact owner file mismatch/config pending read-only diagnostic. No automatic third attempt. P0 18/20, D205 10/10, D208 6/6 unchanged; R0.
+
+[D212 line-ending diagnosis](engineering/D212_SOURCE_BYTES_DIAGNOSTIC_2026-12-05.json): owner diagnostic core.autocrlf=true and 22/22 raw mismatch files LF_MATCH=True. Actual disposable Linux Git 2.47.3 nine-fixture test: 4/9 baseline exact vs 9/9 corrected archive exact, permanent configuration unchanged. D213 narrow successor proposed, not approved or issued. Raw integrity gates retained; P0 18/20, R0.

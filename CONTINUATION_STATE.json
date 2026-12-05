@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D212-LOCAL-COMPILE-01-RECONCILED",
-    "parent_sha": "ba5f3c01b866dfe60d83d7fd91ec000fdcddc25b",
+    "id": "LAP-D212-SOURCE-BYTES-DIAGNOSTIC",
+    "parent_sha": "6eead54f26b332d9dc0824af0a4681ccfb469c9a",
     "date": "2026-12-05",
-    "scope": "D212 owner receipt HELD SOURCE_BYTES, consumed; read-only method review and synthetic Git archive EOL reproduction; retained-file diagnostic next",
+    "scope": "Reconcile owner line-ending diagnostic, 22/22 LF normalized matches; independent nine-fixture archive correction tested; D213 proposed, not issued",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D212 Git LFS isolation and sync passed owner-reported; SOURCE_BYTES held before SDK/archive/audit/compile. P0 90/100.",
-    "next_action": "One read-only comparison of the retained D212 staged files against exact marker raw Git blob pins; report raw mismatch names, raw hashes and CRLF-to-LF normalized hash matches; read core.autocrlf/eol only. No data/config writes, no sync, no build, no launch. Assess result before requesting any successor.",
+    "scope": "D212 consumed SOURCE_BYTES; owner diagnostic core.autocrlf=true, all 22 raw mismatches match after LF normalization. P0 90/100.",
+    "next_action": "Owner decision on proposed D213 in docs/engineering/D212_SOURCE_BYTES_DIAGNOSTIC_2026-12-05.json. One new unique corrected compile-only successor with command-scoped archive EOL correction; preserve exact raw verification and D212 isolation. If approved, review exact source then issue unique write-ahead. No replay or physical activation.",
     "read": [
+      "docs/engineering/D212_SOURCE_BYTES_DIAGNOSTIC_2026-12-05.json",
       "docs/engineering/D212_LOCAL_COMPILE_01_RESULT.json",
       "docs/engineering/D212_LOCAL_COMPILE_01_WRITE_AHEAD.json",
       "docs/engineering/D212_LOCAL_COMPILE_PREPARATION.md",
@@ -282,7 +283,8 @@
       "D212 owner approval recorded and unique script/template prepared. Linux Git 2.47.3 synthetic effective override/local attributes/sentinel isolation/permanent config checks passed, not Windows parser or runtime. No execution or acceptance. D211 consumed evidence preserved.",
       "D212 independent review detected duplicate template suffix due to JS replacement-string dollar-apostrophe expansion. Unissued template rebuilt with literal callback replacement and unique anchors; no owner execution, compile script unchanged. Source review still required.",
       "D212 corrected source independently verified, 22 unchanged recovery blobs and all live task references resolve; unique source/write-ahead, no main workflows. Issued one exact compile-only operation; Windows parser/runtime pending, R0 and P0 unchanged.",
-      "D212 owner screenshot exact issued source_head, HELD SOURCE_BYTES at SOURCE, 525ms, zero packages/audit/restore/compile/host. Operation consumed. D193 method review triggered by D211/D212 successive delivery nonstarts. Actual disposable Linux Git 2.47.3 reproduction: archive core.autocrlf=true transforms fixture LF to CRLF; false/input preserve exact original Git blob. Owner cause not confirmed; retained-file read-only diagnostic next, no replay or automatic third attempt. P0 90/100, R0."
+      "D212 owner screenshot exact issued source_head, HELD SOURCE_BYTES at SOURCE, 525ms, zero packages/audit/restore/compile/host. Operation consumed. D193 method review triggered by D211/D212 successive delivery nonstarts. Actual disposable Linux Git 2.47.3 reproduction: archive core.autocrlf=true transforms fixture LF to CRLF; false/input preserve exact original Git blob. Owner cause not confirmed; retained-file read-only diagnostic next, no replay or automatic third attempt. P0 90/100, R0.",
+      "D212 owner read-only diagnostic complete: core.autocrlf=true, 22/22 retained files raw mismatch and LF_MATCH=True, no unexplained normalized mismatches. Raw hashes not displayed; diagnostic only. Actual disposable Linux Git 2.47.3 test: baseline 4/9 exact, command-scoped core.autocrlf=false/core.eol=lf archive 9/9 exact, permanent config byte-identical. Narrow D213 proposed, explicit approval pending, no execution; P0 90/100, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
