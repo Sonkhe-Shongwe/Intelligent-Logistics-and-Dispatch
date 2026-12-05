@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "LAP-P019-VALIDATE-01-WORKSPACE",
-  "status": "READY",
+  "status": "RECONCILED",
   "authority": "D-202/D-159",
   "adapter": "native-p019-validate-v1",
   "source_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",

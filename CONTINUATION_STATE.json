@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D202-SYNTHETIC-VALIDATION-READY",
-    "parent_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",
+    "id": "LAP-P019-D202-SYNTHETIC-VALIDATION-HELD",
+    "parent_sha": "c4cad14e06033954ece8060e746a147cf23268de",
     "date": "2026-12-05",
-    "scope": "One exact bounded synthetic Windows validation issued; real build remains disarmed pending verified receipt",
-    "state": "ISSUED"
+    "scope": "Reconcile actual synthetic receipt: five parent private-file gates passed, medium token held with unknown child outcome; no BUILD-04",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "One bounded synthetic Windows validation only under D-202, exact shared private-file creation and native supervisor; harmless fixtures, actual medium token/job/pipe, seven held read leases, duplicate/rename/share checks. No package evaluation, audit network, restore, project build, host, installation, acquisition, trust or existing ACL changes. BUILD-04 not issued and conditional on independently verified validation success. R0.",
-    "next_action": "Owner automatic guarded clean fast-forward sync to exact issued checkpoint, run .\\scripts\\workspace.ps1 run once from Administrator Windows PowerShell 5.1 RemoteSigned. No manual pulls/downloads. On WORKSPACE_RECEIPT_PUBLISHED or WORKSPACE_ALREADY_PUBLISHED say next; stop/unknown report exact output, no replay. Verify actual synthetic receipt before issuing BUILD-04 under D-202.",
+    "scope": "D-202 synthetic validation consumed HELD D198_MEDIUM_TOKEN with unknown child outcome. Five parent ownership/rename/lease gates verified; no medium/job/pipe evidence. BUILD-04 not issued, conditional authority unsatisfied.",
+    "next_action": "Owner bounded read-only retained terminal hash and Win32_Process inspection; exact validation scratch native-child.ps1 commandline match count, current PowerShell admin/integrity class, Explorer same-session owner classes. No raw SID/path/command line disclosure; do not kill, rerun or launch child. Distinguish prelaunch Explorer assertion from connected child assertion; unknown historical outcome remains held unless evidence resolves it. Assess simpler supported medium process method under existing security; fresh validation authority needed before any new validation, BUILD-04 only on independently verified success.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D202_VALIDATE_WRITE_AHEAD.json",
@@ -185,7 +185,8 @@
       "5 December: owner hash-guarded retained ACL diagnostic confirms root CURRENT_USER, native-child.ps1/operation.json/parent terminal ADMINISTRATORS, manifest and launch config absent. Source inventory confirms shared default-owner defect across control/audit, staged feed/source, parent terminal and medium child config/log/terminal. Review remaining unexecuted bootstrap, audit, restore and compile controls; propose shared create-new explicit private owner and bounded synthetic actual Windows preflight prior to further build. No source change or execution; score unchanged.",
       "5 December: owner D-202 approval recorded; shared explicit current-user owner and protected two-principal FileSecurity CreateNew source prepared across reachable create/lease sites. No changes to existing files. Synthetic validation and actual build not issued.",
       "5 December: fixed synthetic parent and child prepared using exact D202 private create/assert helper and D198 native supervisor, tighter 150s/180s work/final, 24/32 MiB scratch, zero audit requests. Harmless fixture only; no project package evaluation, network audit, restore/build or host. Receipt requires all 10 positive and five prohibited-action false flags, seven held read leases, child exit zero and exact hashes. No runtime claim or activation.",
-      "5 December: D-202 synthetic source e91e8fe6f797cac97a0ee378f02f64f4848b157e independently checked: 28 structural/source checks all satisfied after correcting verification extraction boundary (initial false negatives due to inner utf8 declaration; exact body verified). Existing native supervisor/helper literal sections match, no project commands, tighter scope and unique receipt/journal/scratch. Issue one VALIDATE-01; actual Windows parser/runtime pending; BUILD-04 not issued, no acceptance/cost change."
+      "5 December: D-202 synthetic source e91e8fe6f797cac97a0ee378f02f64f4848b157e independently checked: 28 structural/source checks all satisfied after correcting verification extraction boundary (initial false negatives due to inner utf8 declaration; exact body verified). Existing native supervisor/helper literal sections match, no project commands, tighter scope and unique receipt/journal/scratch. Issue one VALIDATE-01; actual Windows parser/runtime pending; BUILD-04 not issued, no acceptance/cost change.",
+      "5 December: actual isolated VALIDATE-01 receipt 0d62bc9469d77188991dcca5375a3c7b694eea55 independently matched one-path parent and all source bindings. Five parent gates true; D198_MEDIUM_TOKEN at MEDIUM_BOOTSTRAP, 0.719s, 26062 scratch bytes, child_exit_unknown true. launch_requested set before Explorer assertion, identical predicate used later for child; no inference that process launched. No project packages/audit/restore/build/host; validation consumed, BUILD-04 disarmed. P0 18/20, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -892,7 +893,7 @@
   },
   "operation": {
     "id": "LAP-P019-VALIDATE-01",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "transport": "NATIVE_WORKSPACE",
     "workspace_task": "LAP-P019-VALIDATE-01-WORKSPACE",
     "authority": "D-202: I approve the shared private-file ownership correction, one bounded synthetic Windows validation of file creation, permissions, leases, medium-integrity execution, job containment and process communication, and one new uniquely identified conditional compile-only operation after successful independently verified validation. Preserve all existing security, audit, dependency, automation and R0 controls. No changes to existing file permissions, trust settings, installation, acquisition, CI, host activation or phase advancement. Proceed autonomously.",
@@ -911,9 +912,9 @@
     "inputs_blob": "cbea2aee9a2d26845680ed65431e57dcdb15c02a",
     "child_blob": "26957b775fc87b3b151524254b06a2796e816931",
     "expected_evidence": "Automatically published synthetic receipt on refs/heads/receipts/workspace/lap-p019-validate-01-workspace; exact source/manifest/activation identities; HELD reason or REVIEW_REQUIRED with all actual synthetic gates, seven leases, child exit zero, no project commands or host. BUILD-04 only after independent verification.",
-    "recovery": "One VALIDATE-01 only; check receipt and local journal before any repeat. Preserve prior three consumed operations; no replay or real build activation before verified success.",
+    "recovery": "Consumed; unknown child exit retained. Do not rerun validation or issue BUILD-04. Read-only bounded inspection of exact retained terminal identity, matching native-child commandline process count, current parent token class and same-session Explorer owner class; no process termination, new helper, trust/ACL mutation or launch. Review exact predicate ambiguity before further decision.",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "previous_operation": {
       "id": "LAP-P019-BUILD-03",
       "state": "RECONCILED",
@@ -3083,6 +3084,49 @@
           "expected_owner": "CURRENT_USER"
         }
       }
+    },
+    "receipt": {
+      "commit": "0d62bc9469d77188991dcca5375a3c7b694eea55",
+      "blob": "f7e070004d092fe060e1cce895baa3e9b59a2e4d",
+      "ref": "refs/heads/receipts/workspace/lap-p019-validate-01-workspace",
+      "path": "workspace/receipts/LAP-P019-VALIDATE-01-WORKSPACE.json",
+      "manifest_head": "c4cad14e06033954ece8060e746a147cf23268de",
+      "source_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",
+      "source_tree": "ca02b204a18b0ca80fa01cb4951e0de0fb47941c",
+      "runner_blob": "85215d83b2a58cce72fd9725b66eaef9e994abca",
+      "activation_blob": "7fbb3ee055f2d10c4deb108ad78715f26af49fd5",
+      "adapter_blob": "6aae4798a50ad06e171ee2386c6b3fc1e1fdcf7b",
+      "result": "HELD",
+      "reason": "D198_MEDIUM_TOKEN",
+      "phase": "MEDIUM_BOOTSTRAP",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "child_exit_unknown": true,
+      "host_started": false,
+      "receipt_sha256": "1cf0207add7aeff437de71ec7004694bc92dc251c2c11891e0a080248a8888d4",
+      "elapsed_seconds": 0.719,
+      "peak_observed_scratch_bytes": 26062,
+      "review": "HELD_CONSUMED_UNKNOWN_CHILD_NO_REPLAY",
+      "synthetic": {
+        "lane": "SYNTHETIC_ONLY",
+        "parent_private_files": true,
+        "duplicate_refused": true,
+        "rename_verified": true,
+        "read_lease_verified": true,
+        "write_lease_denied": true,
+        "medium_token_verified": false,
+        "job_membership_verified": false,
+        "pipe_verified": false,
+        "medium_private_files": false,
+        "job_empty_confirmed": false,
+        "project_build_started": false,
+        "package_evaluation_started": false,
+        "network_audit_started": false,
+        "restore_started": false,
+        "host_started": false,
+        "powershell_sha256": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d"
+      },
+      "limitations": "Five parent private-file gates passed. D198_MEDIUM_TOKEN used for both Explorer prelaunch and connected-child token checks; exact failed predicate absent. launch_requested set before Explorer check, so unknown child flag cannot prove process launch. No job/pipe/medium file success, no real build authority until independently verified validation success."
     }
   },
   "authority": {
@@ -3092,7 +3136,7 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "LAP-P019-VALIDATE-01-WORKSPACE",
     "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
@@ -4325,6 +4369,49 @@
         "chain_valid": false
       },
       "limitations": "Archive phase label not advanced before creation/lease of private child, manifest and reservation control files. Exact rejected path and actual owner not in receipt. No medium bootstrap, audit, restore, compile or host."
+    },
+    "d202_validation_receipt": {
+      "commit": "0d62bc9469d77188991dcca5375a3c7b694eea55",
+      "blob": "f7e070004d092fe060e1cce895baa3e9b59a2e4d",
+      "ref": "refs/heads/receipts/workspace/lap-p019-validate-01-workspace",
+      "path": "workspace/receipts/LAP-P019-VALIDATE-01-WORKSPACE.json",
+      "manifest_head": "c4cad14e06033954ece8060e746a147cf23268de",
+      "source_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",
+      "source_tree": "ca02b204a18b0ca80fa01cb4951e0de0fb47941c",
+      "runner_blob": "85215d83b2a58cce72fd9725b66eaef9e994abca",
+      "activation_blob": "7fbb3ee055f2d10c4deb108ad78715f26af49fd5",
+      "adapter_blob": "6aae4798a50ad06e171ee2386c6b3fc1e1fdcf7b",
+      "result": "HELD",
+      "reason": "D198_MEDIUM_TOKEN",
+      "phase": "MEDIUM_BOOTSTRAP",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "child_exit_unknown": true,
+      "host_started": false,
+      "receipt_sha256": "1cf0207add7aeff437de71ec7004694bc92dc251c2c11891e0a080248a8888d4",
+      "elapsed_seconds": 0.719,
+      "peak_observed_scratch_bytes": 26062,
+      "review": "HELD_CONSUMED_UNKNOWN_CHILD_NO_REPLAY",
+      "synthetic": {
+        "lane": "SYNTHETIC_ONLY",
+        "parent_private_files": true,
+        "duplicate_refused": true,
+        "rename_verified": true,
+        "read_lease_verified": true,
+        "write_lease_denied": true,
+        "medium_token_verified": false,
+        "job_membership_verified": false,
+        "pipe_verified": false,
+        "medium_private_files": false,
+        "job_empty_confirmed": false,
+        "project_build_started": false,
+        "package_evaluation_started": false,
+        "network_audit_started": false,
+        "restore_started": false,
+        "host_started": false,
+        "powershell_sha256": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d"
+      },
+      "limitations": "Five parent private-file gates passed. D198_MEDIUM_TOKEN used for both Explorer prelaunch and connected-child token checks; exact failed predicate absent. launch_requested set before Explorer check, so unknown child flag cannot prove process launch. No job/pipe/medium file success, no real build authority until independently verified validation success."
     }
   }
 }
