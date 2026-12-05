@@ -1,6 +1,6 @@
 # Documentation index
 
-**Current navigation:** [Geospatial/R0 directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json). Earlier reports, proposals, commands and migration handoffs are dated evidence, not live authority. P0.16 bounded sample accepted, binary publication pending; prior generation holds are historical. P0.19 simplification review is active; D-194/D-195/D-196 approved/unissued, D-196 paused. No replay.
+**Current navigation:** [Geospatial/R0 directive](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) | [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) | [Current scorecard](PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json). Earlier reports, proposals, commands and migration handoffs are dated evidence, not live authority. P0.16 bounded sample accepted, binary publication pending; prior generation holds are historical. P0.19 deferred at owner direction (D-215); [live state](../CONTINUATION_STATE.json) controls the next dependency. No historical command replay.
 
 | Document | Ownership |
 | --- | --- |
@@ -19,7 +19,7 @@
 ## Project progress
 
 - [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md): current process, technology stability, archive route and unchanged execution boundaries.
-- [P0.19 simplification review](engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md#5-december--d-197-delivery-reset-and-simplification-review): current next dependency; preceding handoffs and proposals historical.
+- [Document health V3](continuation/DOCUMENT_HEALTH_V3.md): current documentation governance and historical-state routing. [P0.19 simplification review](engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md#5-december--d-197-delivery-reset-and-simplification-review): historical method review.
 
 - [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
 - [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).

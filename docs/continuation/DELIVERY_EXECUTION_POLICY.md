@@ -73,3 +73,7 @@ Owner: "yes and dont worry to much about security ill make the reposityy prive a
 ## D-211 | Conventional Administrator compile-only exception (approved)
 
 D-211: one narrow exact reviewed Administrator compile-only restore/build/publish exception using existing SDK and 13 retained archives, isolated staging, fresh official full NuGet audit, exact source/imports/native/output verification and bounded execution. No elevated runtime/browser. D207 terminals unchanged; D204/D206 retired. Direct apphost preparation only; separate physical activation and any trust decision. No acquisition, installation, distribution, visibility change, deployment or phase advancement. [Handoff](../engineering/D211_LOCAL_COMPILE_HANDOFF.md).
+
+## D-215 | Document health remediation and deferred local operation
+
+Follow [document health V3](DOCUMENT_HEALTH_V3.md). Retire the explicitly unexecuted D214 handoff, not the P0.19 requirement. Use exact archived references instead of recursive operation history; do not copy historical commands into live routing. Preserve existing authority and Workspace compatibility, reduce repeated status narratives, validate requirements and score arithmetic on documentation checkpoints. Permanent CI remains a proposal until separately authorised. No new technical execution or phase authority.

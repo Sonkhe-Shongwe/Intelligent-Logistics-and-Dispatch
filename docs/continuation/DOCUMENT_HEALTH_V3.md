@@ -1,0 +1,19 @@
+# Document health V3 | First remediation checkpoint
+
+5 December 2026. Owner-directed documentation remediation and D215 deferral. Basis: [exact pre-remediation state](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/f6cbcfa13763275eea45f49fe96732bcd85e6759/CONTINUATION_STATE.json). No application source, historical receipt, original requirement or acceptance modification. No CI activation.
+
+## Active information ownership
+
+START_HERE and AGENTS orient; PROTOCOL defines recovery; CONTINUATION_STATE routes only the current task and operation; DECISIONS owns authority; PROJECT_STATUS_CURRENT owns earned acceptance; specification owns candidate requirements; INDEX locates evidence. Historical commands and status narratives must not override the live state. Prefer updating authoritative documents, not adding competing summaries. Retrieve only task-relevant documents. Preserve exact Git history and evidence identities.
+
+## Migration and checks
+
+- D214 owner explicitly confirmed NOT_RUN and deferred; [disposition](../engineering/D214_LOCAL_COMPILE_01_DISPOSITION.json). Historical write-ahead and command bytes unchanged. Do not replay. D202 unknown child exit remains preserved.
+- Remove 48 recursively embedded predecessor operations and historical task payload from live routing; exact complete old values recoverable at the immutable commit above via /operation and /task. State schema version 1, repository, research 19/19, phase and Workspace unchanged; complete previous authority text retained with D215 appended. Old owner_local REQUESTED field archived, not a live command.
+- Continuation state 744256 bytes before, approximately 145921 bytes after; immediate read list 72 to 7. Target 30 KB not claimed; authority and Workspace remain larger intentionally pending further compatibility review.
+- P0 score recomputed from 20 unchanged check dispositions, 18 PASS, 90/100; all 106 original requirements match 106 unique trace rows. D205 bounded 10/10 engineering evidence is not formal P1 acceptance. P0.19 NOT_RUN, P0.20 OPEN.
+- Inspected state access in repo_flow.py, workspace.py, workspace.ps1, workspace adapters/tests and D214 compile script. Existing field contracts preserved for current structural readers; D202 native guard applies only to its exact historical issued operation. No Windows or CI execution; no claim of runtime compatibility test. No active workflow files at basis.
+
+## Maintenance
+
+At each material checkpoint check exact HEAD, relative links and task references, JSON parsing, authority and operation disposition, requirement IDs, earned-score arithmetic and preserved archived evidence. Keep immediate task references near 5–10 when sufficient; review growth instead of enforcing a size cap that loses critical information. Use existing standard tooling; defer new permanent CI until specific governance approval. Separate current status from historic snapshots. No duplicate evidence or automatic acceptance. Further authority/Workspace compaction needs reviewed reader compatibility; full semantic and security audit remains separate.

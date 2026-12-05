@@ -1,0 +1,25 @@
+{
+  "operation_id": "LAP-D214-LOCAL-COMPILE-01",
+  "authority": "D-214",
+  "basis": "f6cbcfa13763275eea45f49fe96732bcd85e6759",
+  "disposition": "RETIRED_UNEXECUTED_OWNER_DEFERRED",
+  "owner_quote": "no ihavent executed it put it on the side we have bigger things to focus on now",
+  "evidence_class": "OWNER_EXPLICIT_NOT_RUN_CONFIRMATION",
+  "execution_issued": true,
+  "consumed": false,
+  "compile": "NOT_RUN",
+  "host_started": false,
+  "physical": "NOT_RUN",
+  "replay": "PROHIBITED",
+  "historical_issued_state": {
+    "commit": "f6cbcfa13763275eea45f49fe96732bcd85e6759",
+    "path": "CONTINUATION_STATE.json",
+    "marker_path": "docs/engineering/D214_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+    "script_blob": "cc7d7e7961470f3b2fdd6517de9636074d74ce00",
+    "command_template_blob": "19d14b50d9e1e273ed189792f47955f83db14e31",
+    "source_sha": "f2ad1527d4a6d2a8c4f6f8b668a27331711a8bb2",
+    "source_tree": "4562729f5ff610f73af2f5581a919d19f8aef324"
+  },
+  "limitations": "Owner-reported nonexecution, not independent device inspection. No result or local receipt claimed. Resumption requires fresh reviewed authority and handoff at the then-current revision.",
+  "additional_expenditure_zar": 0
+}

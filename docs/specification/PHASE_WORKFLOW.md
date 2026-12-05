@@ -18,7 +18,7 @@ For P0, package acceptance counts come directly from 20 checks in [scorecard](..
 
 ## Engineering execution direction
 
-D-193/D-197 [delivery and stable toolchain policy](../continuation/DELIVERY_EXECUTION_POLICY.md) prioritises completion of existing exit checks, standard tooling, coherent bounded packages, reviewed reuse and incremental integrated delivery. Freeze reviewed milestone versions; change only for demonstrated necessity. Prefer standard tools and verified vertical slices. P0.19 execution-method review precedes unissued build/acquisition; actual R01–09 and P0.20 remain mandatory. No new phase or CI authority. D-106/107/108 and D-161 remain binding.
+D-193/D-197 [delivery and stable toolchain policy](../continuation/DELIVERY_EXECUTION_POLICY.md) prioritises completion of existing exit checks, standard tooling, coherent bounded packages, reviewed reuse and incremental integrated delivery. Freeze reviewed milestone versions; change only for demonstrated necessity. Prefer standard tools and verified vertical slices. P0.19 is deferred under D-215; live state controls any later dependency. Actual R01–09 and P0.20 remain mandatory. No new phase or CI authority. D-106/107/108 and D-161 remain binding.
 
 ### 29 November 2026 baseline
 
