@@ -9,3 +9,5 @@ Current routing and authority: [live state](../../CONTINUATION_STATE.json), [sco
 D205: [versioned persistence receipt](../../docs/engineering/D205_PERSISTENCE_01_RESULT.json), M01–06 and S01–09 passed. Known fixture migration only; Identity schema versioning and physical acceptance remain outstanding.
 
 D205: [authentication receipt](../../docs/engineering/D205_AUTH_01_RESULT.json), A01–04 and 15 regression cases passed. Single fictional writer, account-wide logout. Restore-time session invalidation and explicit Identity schema lifecycle outstanding; local guard unchanged.
+
+D205: [macro Batch I lifecycle receipt](../../docs/engineering/D205_LIFECYCLE_01_RESULT.json), 25/25 tests passed. Versioned Identity admission and isolated legacy adoption; session stamp rotation on existing database startup, controlled-clock expiry. No browser rerun or physical acceptance. Bounded engineering 8/10.

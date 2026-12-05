@@ -7,7 +7,7 @@
 | Phase | Existing milestone | Acceptance | Disposition |
 | --- | --- | --- | --- |
 | P0 | M0 feasibility/design | 18/20 (90%) | ACTIVE, M0 authorised |
-| P1 | M1 application foundation | Not assessed (formal checklist not yet baselined) | D205 bounded engineering overlap only; 6/10 delivery checks |
+| P1 | M1 application foundation | Not assessed (formal checklist not yet baselined) | D205 bounded engineering overlap only; 8/10 delivery checks |
 | P2 | M2 core logistics | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P3 | M3 dispatch and geospatial | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
 | P4 | M4 simulation and recovery | 0% (not started; checklist not yet baselined) | UNAUTHORISED |
@@ -18,7 +18,7 @@ Research 19/19 accepted (100%), separate from engineering; documentation remedia
 
 ## D-205 | Bounded P1 engineering delivery tracker
 
-5 December 2026. Owner requested macro delivery and visible percentage movement. Reporting baseline only, not formal P1 acceptance, authority expansion, a change to the P0 denominator or a measure of total labour/remaining effort. Ten equal-count engineering deliverables derived from the existing authorised D205 overlap and P1-A–D foundation scope; 6/10 verified at their stated historical synthetic scope (60%). The integrated final check requires evidence on the consolidated source, so historical component receipts do not imply latest integrated regression. No P2, local execution, deployment, distribution, new dependencies or physical acceptance inferred.
+5 December 2026. Owner requested macro delivery and visible percentage movement. Reporting baseline only, not formal P1 acceptance, authority expansion, a change to the P0 denominator or a measure of total labour/remaining effort. Ten equal-count engineering deliverables derived from the existing authorised D205 overlap and P1-A–D foundation scope; 8/10 verified at their stated historical synthetic scope (80%). The integrated final check requires evidence on the consolidated source, so historical component receipts do not imply latest integrated regression. No P2, local execution, deployment, distribution, new dependencies or physical acceptance inferred.
 
 | ID | Engineering deliverable | Status | Evidence or exit |
 | --- | --- | --- | --- |
@@ -28,8 +28,8 @@ Research 19/19 accepted (100%), separate from engineering; documentation remedia
 | E04 | Genuine scoped authentication and API denial | VERIFIED | [Auth-01](engineering/D205_AUTH_01_RESULT.json), S01–03, A02 |
 | E05 | Bounded credentials, copied-ticket revocation and lockout | VERIFIED | [Auth-01](engineering/D205_AUTH_01_RESULT.json), A01, A03–04 |
 | E06 | Initial integrated shell and recovery states in browser | VERIFIED | [Shell-03](engineering/D203_SHELL_03_RESULT.json), B01–08; historical source, headless only |
-| E07 | Explicit Identity schema lifecycle with version checks and migration/admission negatives | OPEN | New exact source and actual synthetic schema checks required |
-| E08 | Secure restore-time session invalidation and elapsed expiry evidence | OPEN | Actual denial of old ticket on restored copy, new login and controlled-clock expiry evidence (not 30-minute wall-clock observation); preserve recovery parity |
+| E07 | Explicit Identity schema lifecycle with version checks and migration/admission negatives | VERIFIED | [Lifecycle-01](engineering/D205_LIFECYCLE_01_RESULT.json), L01–04 |
+| E08 | Secure restore-time session invalidation and elapsed expiry evidence | VERIFIED | [Lifecycle-01](engineering/D205_LIFECYCLE_01_RESULT.json), L05–06; controlled clock, not wall-clock observation |
 | E09 | Coherent operations shell with authentication/permission/error/recovery UX | OPEN | Actual browser tests for updated shell and truthful states, no P2 workflows |
 | E10 | Consolidated current-source integrated regression and D205 overlap exit review | OPEN | One reviewed integrated build, relevant database/auth/browser evidence, explicit residual physical and other release holds, traceability to retained scope |
 
@@ -41,7 +41,7 @@ Engineering deliverable formula: verified count / fixed 10 × 100; all other dis
 - Batch II: E09 + E10, coherent operations shell and consolidated regression. Reuse reviewed existing browser/functional methods, fresh audit/locked restore and one-use activation. Target 10/10 only after verified exits. No unrelated reruns; combine compatible checks, separate only when required by actual authority or method limits.
 - Batch III: P0.19 physical delivery path and P0.20 decision packet. Separate owner authority for any local execution, actual physical R01–09 and owner decision retained. P0.20 cannot be awarded from cloud tests. Formal P1 acceptance and P2 implementation require applicable separate authority.
 
-Next delivery batch is I. Report once per meaningful batch where practical rather than presenting each source edit as a milestone; mandatory write-ahead, actual terminal receipt and disarm still apply. If run is nonterminal, checkpoint and reconcile rather than issue another operation. No artificial percentage movement, arbitrary overall completion average or new approval.
+Batch I verified; next delivery batch is II. Report once per meaningful batch where practical rather than presenting each source edit as a milestone; mandatory write-ahead, actual terminal receipt and disarm still apply. If run is nonterminal, checkpoint and reconcile rather than issue another operation. No artificial percentage movement, arbitrary overall completion average or new approval.
 
 ## P0 engineering scorecard
 
@@ -144,3 +144,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-205 | Scoped authentication overlap verified
 
 [Actual run 47515816157](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47515816157), [receipt](engineering/D205_AUTH_01_RESULT.json): 4 auth cases and 15 regression cases passed; fresh full audit, exact 13 dependencies, clean compile. Current grant denial, account-wide copied-ticket revocation and real lockout verified. Expiry elapsed test, restore revocation, Identity schema versioning, browser regression and physical acceptance remain outstanding. Disarmed, R0, P0 90/100 unchanged; no formal P1 acceptance.
+
+## D205 | Macro Batch I verified
+
+[Lifecycle-01 actual result](engineering/D205_LIFECYCLE_01_RESULT.json): 6/6 new lifecycle, 19/19 regression; E07/E08 verified, bounded engineering 8/10 (80%). P0 18/20 unchanged. No formal P1, physical or browser acceptance added. Workflow disarmed, R0. Batch II next.
