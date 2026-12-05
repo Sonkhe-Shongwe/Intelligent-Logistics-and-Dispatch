@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D202-PRIVATE-SOURCE-PREPARED",
-    "parent_sha": "e9090044ecb6d2be785aad38d5a9538aa943645a",
+    "id": "LAP-P019-D202-SYNTHETIC-SOURCE-PREPARED",
+    "parent_sha": "db1470f49b9209cacb56a0099fcfc2b6a5d42c54",
     "date": "2026-12-05",
-    "scope": "D-202 approval and common private create-new helper source prepared, validation and real build disarmed",
+    "scope": "Exact D202 synthetic validation source and transport prepared; real build disarmed",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D-202 approved; shared file-creation source prepared, exact synthetic validation not yet issued; BUILD-04 conditional on verified synthetic success.",
-    "next_action": "Prepare and verify one bounded synthetic Windows validation using exact D202 helper and existing native supervisor, no packages/network audit/restore/compile. Preserve all earlier receipts; real build disarmed.",
+    "scope": "D-202 synthetic source prepared; independent exact review and activation required before one validation. BUILD-04 conditional on verified actual validation success.",
+    "next_action": "Independently verify exact D202 validation source and receipt binding, issue only VALIDATE-01 if checks pass. Do not issue BUILD-04.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D201_WORKSPACE_WRITE_AHEAD.json",
@@ -184,7 +184,8 @@
       "5 December: independently verified D-201 source checkpoint a6c3a826617377d2ec3c82ce4e926f2fad47fb5b; 26 structural/source-binding checks, six unchanged components, no reachable localhost TLS/key invocation in compile lane, explicit deferred status, medium/job and outbound audit controls retained, unique scratch/journal/ref. Issued one BUILD-03 exact write-ahead; Windows parser/runtime pending. No acceptance/cost change.",
       "5 December: exact BUILD-03 isolated receipt dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3 reconciled. Platform 14+6, 13 archive/9 XML/native gates passed, TLS DEFERRED_NOT_RUN. ACL_OWNER after archive gate, 65460 observed scratch bytes; likely first new child file owner mismatch (default FileStream owner versus explicit private directory owner), unconfirmed. No child/audit/compile/host. Three consumed operations preserved; no new authority, score unchanged.",
       "5 December: owner hash-guarded retained ACL diagnostic confirms root CURRENT_USER, native-child.ps1/operation.json/parent terminal ADMINISTRATORS, manifest and launch config absent. Source inventory confirms shared default-owner defect across control/audit, staged feed/source, parent terminal and medium child config/log/terminal. Review remaining unexecuted bootstrap, audit, restore and compile controls; propose shared create-new explicit private owner and bounded synthetic actual Windows preflight prior to further build. No source change or execution; score unchanged.",
-      "5 December: owner D-202 approval recorded; shared explicit current-user owner and protected two-principal FileSecurity CreateNew source prepared across reachable create/lease sites. No changes to existing files. Synthetic validation and actual build not issued."
+      "5 December: owner D-202 approval recorded; shared explicit current-user owner and protected two-principal FileSecurity CreateNew source prepared across reachable create/lease sites. No changes to existing files. Synthetic validation and actual build not issued.",
+      "5 December: fixed synthetic parent and child prepared using exact D202 private create/assert helper and D198 native supervisor, tighter 150s/180s work/final, 24/32 MiB scratch, zero audit requests. Harmless fixture only; no project package evaluation, network audit, restore/build or host. Receipt requires all 10 positive and five prohibited-action false flags, seven held read leases, child exit zero and exact hashes. No runtime claim or activation."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -876,6 +877,17 @@
       "basis": "e9090044ecb6d2be785aad38d5a9538aa943645a",
       "validation_id": "LAP-P019-VALIDATE-01",
       "future_build_id": "LAP-P019-BUILD-04"
+    },
+    "d202_validation": {
+      "bodyBlob": "66523596d728cd5d268a0aeec9291bfa19879648",
+      "childBlob": "26957b775fc87b3b151524254b06a2796e816931",
+      "markerBlob": "60161723b20668c1eeb01511bb4d881d13f14d62",
+      "packBlob": "cbea2aee9a2d26845680ed65431e57dcdb15c02a",
+      "adapterBlob": "6aae4798a50ad06e171ee2386c6b3fc1e1fdcf7b",
+      "runnerBlob": "85215d83b2a58cce72fd9725b66eaef9e994abca",
+      "basis": "db1470f49b9209cacb56a0099fcfc2b6a5d42c54",
+      "scope": "SYNTHETIC_ONLY",
+      "runtime_tls_status": "DEFERRED_NOT_RUN"
     }
   },
   "operation": {

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-VALIDATE-01",
+  "decision": "D-202",
+  "state": "ISSUED",
+  "basis_main": "db1470f49b9209cacb56a0099fcfc2b6a5d42c54",
+  "lane": "SYNTHETIC_ONLY",
+  "runtime_tls_status": "DEFERRED_NOT_RUN",
+  "predecessor": "LAP-P019-BUILD-03",
+  "literal_body_blob": "66523596d728cd5d268a0aeec9291bfa19879648",
+  "child_blob": "26957b775fc87b3b151524254b06a2796e816931",
+  "components": {
+    "archive": "5bd3c49b55910a9fcb13c0b7b2bcbd20eded1c70",
+    "platform": "74afed1bc1f6f22e6e11f67fff9c6e58e1813e99",
+    "parent": "869500569b084b0eadfaab4dbd4fe4738c0bb48d",
+    "worker": "7c971ef6aef7241ef94954ac14e777827da79a78",
+    "coordinator": "d2cd235a2edb8adb4809aa51efa735dd1061ec50"
+  },
+  "limits": {
+    "execution": "foreground",
+    "total_seconds": 180,
+    "work_seconds": 150,
+    "temporary_max": 33554432,
+    "work_bytes": 25165824,
+    "free_min": 2147483648,
+    "audit_requests_max": 0
+  },
+  "authority": "D-202 one bounded synthetic Windows validation only; actual build conditional on independently verified success.",
+  "scope": "Fixed harmless fixture data, exact private file creation/rename/read lease/write refusal, actual medium token and owned job/pipe, no project package evaluation, audit network, restore, project build, host, install or trust/ACL mutation of existing files."
+}
