@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D201-ACL-DIAGNOSIS",
-    "parent_sha": "4d37fb207d8299779841056561bfa69478ba3f92",
+    "id": "LAP-P019-D202-PRIVATE-SOURCE-PREPARED",
+    "parent_sha": "e9090044ecb6d2be785aad38d5a9538aa943645a",
     "date": "2026-12-05",
-    "scope": "Confirmed retained ownership mismatch; reviewed all reachable file creation sites and remaining gate dependencies; propose shared correction and bounded Windows validation before new build",
+    "scope": "D-202 approval and common private create-new helper source prepared, validation and real build disarmed",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "Three builds consumed. Confirmed default-owner defect in new private file creation; reviewed six reachable creation categories and remaining unexecuted gates. Proposed shared correction and bounded synthetic validation; no new execution authority.",
-    "next_action": "Owner decision: approve shared explicit current-user private file creation correction for newly owned scratch only; one bounded synthetic Windows validation of exact file creation/rename/leases and actual medium token/job/pipe (no package evaluation, network audit, restore or compile), automatic receipt. Only after independently reviewed successful synthetic evidence, issue one new unique compile-only operation retaining all D-194/D-195/D-198/D-200/D-201 controls, R0, no existing ACL/trust changes, installation, acquisition, CI, host or phase advancement. No replay of prior builds.",
+    "scope": "D-202 approved; shared file-creation source prepared, exact synthetic validation not yet issued; BUILD-04 conditional on verified synthetic success.",
+    "next_action": "Prepare and verify one bounded synthetic Windows validation using exact D202 helper and existing native supervisor, no packages/network audit/restore/compile. Preserve all earlier receipts; real build disarmed.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D201_WORKSPACE_WRITE_AHEAD.json",
@@ -183,7 +183,8 @@
       "5 December: D-201 approved explicit compile/runtime separation, exact worker/coordinator/adapter/runner source prepared, prior two builds preserved, no new issue or acceptance.",
       "5 December: independently verified D-201 source checkpoint a6c3a826617377d2ec3c82ce4e926f2fad47fb5b; 26 structural/source-binding checks, six unchanged components, no reachable localhost TLS/key invocation in compile lane, explicit deferred status, medium/job and outbound audit controls retained, unique scratch/journal/ref. Issued one BUILD-03 exact write-ahead; Windows parser/runtime pending. No acceptance/cost change.",
       "5 December: exact BUILD-03 isolated receipt dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3 reconciled. Platform 14+6, 13 archive/9 XML/native gates passed, TLS DEFERRED_NOT_RUN. ACL_OWNER after archive gate, 65460 observed scratch bytes; likely first new child file owner mismatch (default FileStream owner versus explicit private directory owner), unconfirmed. No child/audit/compile/host. Three consumed operations preserved; no new authority, score unchanged.",
-      "5 December: owner hash-guarded retained ACL diagnostic confirms root CURRENT_USER, native-child.ps1/operation.json/parent terminal ADMINISTRATORS, manifest and launch config absent. Source inventory confirms shared default-owner defect across control/audit, staged feed/source, parent terminal and medium child config/log/terminal. Review remaining unexecuted bootstrap, audit, restore and compile controls; propose shared create-new explicit private owner and bounded synthetic actual Windows preflight prior to further build. No source change or execution; score unchanged."
+      "5 December: owner hash-guarded retained ACL diagnostic confirms root CURRENT_USER, native-child.ps1/operation.json/parent terminal ADMINISTRATORS, manifest and launch config absent. Source inventory confirms shared default-owner defect across control/audit, staged feed/source, parent terminal and medium child config/log/terminal. Review remaining unexecuted bootstrap, audit, restore and compile controls; propose shared create-new explicit private owner and bounded synthetic actual Windows preflight prior to further build. No source change or execution; score unchanged.",
+      "5 December: owner D-202 approval recorded; shared explicit current-user owner and protected two-principal FileSecurity CreateNew source prepared across reachable create/lease sites. No changes to existing files. Synthetic validation and actual build not issued."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -864,6 +865,17 @@
       "basis": "5812ff6ff1d00892bb07960c4365115be18d7944",
       "lane": "COMPILE_ONLY",
       "runtime_tls_status": "DEFERRED_NOT_RUN"
+    },
+    "d202_prepared": {
+      "archive": "5bd3c49b55910a9fcb13c0b7b2bcbd20eded1c70",
+      "platform": "74afed1bc1f6f22e6e11f67fff9c6e58e1813e99",
+      "parent": "869500569b084b0eadfaab4dbd4fe4738c0bb48d",
+      "worker": "7c971ef6aef7241ef94954ac14e777827da79a78",
+      "coordinator": "d2cd235a2edb8adb4809aa51efa735dd1061ec50",
+      "approval": "I approve the shared private-file ownership correction, one bounded synthetic Windows validation of file creation, permissions, leases, medium-integrity execution, job containment and process communication, and one new uniquely identified conditional compile-only operation after successful independently verified validation. Preserve all existing security, audit, dependency, automation and R0 controls. No changes to existing file permissions, trust settings, installation, acquisition, CI, host activation or phase advancement. Proceed autonomously.",
+      "basis": "e9090044ecb6d2be785aad38d5a9538aa943645a",
+      "validation_id": "LAP-P019-VALIDATE-01",
+      "future_build_id": "LAP-P019-BUILD-04"
     }
   },
   "operation": {
