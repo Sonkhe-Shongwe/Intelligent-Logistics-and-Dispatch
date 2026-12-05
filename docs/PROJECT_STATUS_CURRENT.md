@@ -105,3 +105,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-204 | Local readiness nonstart
 
 [Receipt](engineering/D204_LOCAL_READY_01_RESULT.json): observed outer privilege guard NORMAL_POWERSHELL_REQUIRED; owner states PowerShell will always be Administrator. Readiness script, build and physical proof NOT_RUN. Ordinary-session handoff retired; no repeat or elevated fallback. P0 remains 90/100. Reassess delivery and sequencing rather than re-enter the privilege troubleshooting cycle.
+
+## D-204 | Elevated-only delivery and sequencing review
+
+[Decision-ready review](engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md): ordinary PowerShell route retired, no verified supported GUI route or authorised binary transport; D203 cloud foundation retained. Actual functional-02 and shell-03 run metadata independently matched receipts; no new runtime execution. Proposed bounded P1 engineering overlap extension only, pending explicit owner approval. P0.19 NOT_RUN, P0.20 OPEN, 90/100 unchanged. No local execution, new CI, distribution or phase advancement.

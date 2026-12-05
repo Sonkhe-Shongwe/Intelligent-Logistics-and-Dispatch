@@ -1,0 +1,28 @@
+# D-204 | Elevated-only delivery and sequencing review
+
+5 December 2026. Basis [main 83395b3](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/83395b34deb3cd89fa3677c3abb479fb6b30142f), tree 11d0d8f5059b89ae7cc8ae9fab1a140e52e015d1, direct parent e54e4aed11a6b0f65104a8ae65d353eee627d7e9. Read-only strategic review and documentary checkpoint under D-193/D-197 and the current task. No new execution, approval or acceptance.
+
+## Reconciliation
+
+All four governing files retrieved at the basis, state schema 1 and repository/branch identity matched, checkpoint parent matched actual direct parent, 19 unique closed research batches, all 12 live task references present, no workflow blobs on main. Scorecard recomputed from 20 rows: 18 PASS x 5 = 90/100; P0-E 2/4, P0.19 NOT_RUN and P0.20 OPEN. All 54 relative scorecard row links resolve in the pinned tree; historical PASS evidence retained at its recorded scope, not independently re-executed or re-audited.
+
+[D204 result](D204_LOCAL_READY_01_RESULT.json) matches live RECONCILED/consumed operation and [write-ahead](D204_LOCAL_READY_01_WRITE_AHEAD.json): outer guard NORMAL_POWERSHELL_REQUIRED before Git retrieval; script, build and physical test NOT_RUN. Owner states PowerShell always Administrator. No device inventory inferred; ordinary PowerShell unavailable for planning. D198–202 retired, historical unknown child exit unchanged, BUILD-04 unissued, D196 paused. Historical owner_local REQUESTED fields and Workspace active_task label preserved for provenance only; D204 task and reconciled operation supersede their execution routing.
+
+D203 [functional-02](D203_CI_FUNCTIONAL_02_RESULT.json) 9/9 and [shell-03](D203_SHELL_03_RESULT.json) 8/8 are recorded successful; independently fetched actual Actions run metadata for 47506658711 and 47508821930, both completed/success, attempt 1, exact activation SHAs match receipts. No new log execution or tests. Functional host reopen is not process restart; headless browser exact SPKI exception is not ordinary browser trust; no physical outage proof. The 18 tracked recovery foundation files include a guarded local entry point (Program.SourceOnly returns true), synthetic controllers, reviewed lock and static shell. No local release artifact exists in this evidence. D203 permits limited shell/auth/persistence/test overlap, not full M1 or M2.
+
+## Delivery alternatives
+
+| Route | Disposition |
+| --- | --- |
+| Direct non-elevated PowerShell under D204 | Retired after confirmed nonstart and owner constraint. No retry or request to alter UAC. |
+| Ordinary existing Windows GUI | A normal browser or Explorer does not itself establish medium build/runtime token, trusted certificate, admitted archives, protected staging or prior process safety. No independently observed, supported end-to-end GUI path or admitted local binary. Do not invent launcher, privilege workaround, elevated fallback or launch instruction. |
+| Hosted binary transfer | Existing D203 runs logs-only, no artifacts. [P0.17 residual rights](m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md) include exact native/transitive notices and release composition; D185 reserved rights. Public distribution expressly unapproved and no verified permitted private zero-cost transport. Hold; no artifact workflow, host or external upload. |
+| Continue cloud-first engineering | Successful reusable foundation evidence and existing standard CI methodology make this the preferred engineering path. No unchanged reruns, new tools or dependency upgrades. Existing D203 limited overlap remains lawful, but beyond it requires explicit sequencing authority. Physical R01–09 cannot be substituted by cloud tests. |
+
+## Recommended next decision (PROPOSED, not approved)
+
+Authorise a bounded P1 engineering overlap package while P0 stays active at 90/100: complete the remaining P1 source and synthetic test preparation for reproducible solution build, versioned SQLite schema/migrations and fictional seed, backup/restore integrity, genuine scoped authentication/API and coherent operations shell/error states. Reuse reviewed D203 sources and exact dependency graph. Use the existing D203 standard public Windows one-job CI method only after exact per-operation write-ahead, verified R0 eligibility, fresh audit/locked restore and reviewed source; no unchanged reruns, no persistent artifacts/cache, no secrets, no new dependencies or accounts. Record source/test evidence separately; no formal P1 acceptance, full phase advancement or release certification. No P2 or later scope. No local execution, installation, trust/UAC change, deployment or distribution. One coherent package, stop on material security/rights/cost or scope hold. Preserve 106 requirements and all historic operations. This is a proposal to alter sequencing only, not to lower acceptance or approve final stack.
+
+P0.19 remains mandatory [R01–09](m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md), including actual medium local launch, ordinary trusted HTTPS, physical disconnect/reconnect, process restart, durable recovery and cleanup. P0.20 remains dependent; separate owner signoff after required physical evidence, no automatic advancement. Revisit physical delivery when a genuinely supported, independently reviewed R0 route is available, with a separate explicit approval and preserved historical unknown outcome. No further privilege troubleshooting in this checkpoint.
+
+Next dependency: explicit owner approval of this bounded P1 overlap extension, or keep current scope held. No command to owner. R0 additional expenditure recorded; no independent billing account audit. No new acceptance.

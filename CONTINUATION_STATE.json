@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D204-LOCAL-READY-01-NONSTART",
-    "parent_sha": "e54e4aed11a6b0f65104a8ae65d353eee627d7e9",
+    "id": "LAP-D204-ELEVATED-ONLY-SEQUENCING-REVIEW",
+    "parent_sha": "83395b34deb3cd89fa3677c3abb479fb6b30142f",
     "date": "2026-12-05",
-    "scope": "Owner-confirmed elevated-only PowerShell constraint, readiness nonstart retired",
+    "scope": "Read-only elevated-only delivery review and proposed bounded P1 overlap sequencing; no execution or authority change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "P0.19 local execution route held: owner PowerShell must be treated as elevated-only, no ordinary PowerShell handoff or retired custom launcher replay. Cloud-verified foundation retained.",
-    "next_action": "Read-only strategic delivery review against elevated-only PowerShell constraint. Do not issue more local commands or privilege workarounds; assess supported ordinary GUI launch only if available, alternative verified R0 delivery subject to rights and explicit approval, or a bounded sequencing decision to continue product implementation while P0.19 remains outstanding. No elevated untrusted build/host or phase credit; no replay.",
+    "scope": "P0.19 physical delivery held under elevated-only PowerShell constraint; D203 limited cloud-verified foundation retained. Bounded P1 overlap extension proposed, not approved.",
+    "next_action": "Await explicit owner decision on bounded P1 overlap extension in docs/engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md. No local command, privilege workaround, CI activation or new source outside D203 scope; no replay or formal phase advancement. P0.19 R01–09 and P0.20 remain mandatory.",
     "read": [
+      "docs/engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md",
       "docs/engineering/D204_LOCAL_READY_01_RESULT.json",
       "docs/engineering/D204_LOCAL_READY_01_WRITE_AHEAD.json",
       "docs/engineering/D204_LOCAL_READINESS_HANDOFF.md",
@@ -213,7 +214,8 @@
       "Local route read-only decision review: preferred conditional standard direct medium-user build with retained 13 archives, exact fresh audit; narrow D160/D194/D195 approval required. Public binary transport held on rights/authority/storage; prior UntrustedRoot and unknown child preserved; no command or activation.",
       "D204 owner approval recorded; standard read-only readiness source prepared, previous operation and workspace preserved.",
       "D204 unique local readiness issued, exact script and package pins, seven gates; manual sanitized clipboard fallback because retired Workspace adapter is incompatible. Build not issued.",
-      "Owner screenshot NORMAL_POWERSHELL_REQUIRED before readiness script, then stated PowerShell always administrator. D204 readiness handoff retired without execution, ordinary PowerShell not an available dependency. Historical unknown preserved; no new local command, no policy changes or acceptance."
+      "Owner screenshot NORMAL_POWERSHELL_REQUIRED before readiness script, then stated PowerShell always administrator. D204 readiness handoff retired without execution, ordinary PowerShell not an available dependency. Historical unknown preserved; no new local command, no policy changes or acceptance.",
+      "5 December: elevated-only strategic delivery review completed. D204 nonstart retired; ordinary GUI path not established, hosted binary transfer held on rights/authority/R0, no replay or local command. D203 functional-02 and shell-03 actual run metadata independently matched receipts; no tests rerun. Proposed bounded P1 overlap extension requires explicit approval; P0 18/20 unchanged."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
