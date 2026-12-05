@@ -17,7 +17,7 @@ Follow D-193/D-197 delivery and stable-toolchain policy. Use existing pinned too
 Publish coherent non-force checkpoints; independently verify ref, contents and evidence. Report P-series earned acceptance separately from source progress, limitations, blockers, R0 and next action.
 If owner execution/approval is necessary, give the precise next action and stop. Disclose access failures. No invented evidence or authority.
 Respect D-207: every owner-operated local terminal is Administrator. Do not request ordinary PowerShell/CMD or retry retired entry paths. Preserve separate required medium-integrity build/runtime gates; hold if no authorised compatible route exists.
-Respect D-209: retain this existing public repository; do not propose or investigate a separate private repository or private CI. Public source workflow does not waive binary rights/security gates.
+Respect D-209/D-210: retain the existing development repository; owner controls future private visibility and separate public portfolio release. No separate private delivery repository. Proportionate portfolio security, strict R0 and essential gates; verify actual visibility/free entitlement before hosted operations.
 Proceed immediately.
 ```
 
