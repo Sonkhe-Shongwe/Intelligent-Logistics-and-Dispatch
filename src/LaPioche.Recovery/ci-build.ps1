@@ -1,7 +1,7 @@
 # D-203: conventional disposable CI build followed by guarded synthetic loopback tests.
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d203-shell-03'){throw 'CI_SCOPE'}
+if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d205-p1-persistence-01'){throw 'CI_SCOPE'}
 Set-Location -LiteralPath $PSScriptRoot
 function Invoke-Checked([string]$exe,[string[]]$argv) {
     & $exe @argv
@@ -14,20 +14,6 @@ function Raw-Sha512([string]$path) {
     $hex=(Get-FileHash -LiteralPath $path -Algorithm SHA512).Hash
     return [Convert]::ToBase64String([Convert]::FromHexString($hex))
 }
-$chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
-$nodeExe=(Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
-if(-not (Test-Path -LiteralPath $chrome -PathType Leaf)){throw 'CHROME_MISSING'}
-if((Get-AuthenticodeSignature -LiteralPath $chrome).Status -ne 'Valid'){throw 'CHROME_SIGNATURE'}
-$nodeVersion=& $nodeExe --version
-if($LASTEXITCODE -ne 0){throw 'NODE_VERSION_COMMAND'}
-Write-Output "D203_NODE_VERSION $nodeVersion"
-if($nodeVersion -notmatch '^v(22|24)\.(\d+)\.\d+$'){throw 'NODE_LTS_UNAVAILABLE'}
-if($Matches[1] -eq '22' -and [int]$Matches[2] -lt 15){throw 'NODE_WEBSOCKET_VERSION'}
-& $nodeExe -e "if(typeof WebSocket!=='function'||typeof fetch!=='function'||typeof AbortSignal.timeout!=='function')process.exit(1)"
-if($LASTEXITCODE -ne 0){throw 'NODE_WEBSOCKET_CAPABILITY'}
-& $nodeExe --check (Join-Path $PSScriptRoot 'ci-shell-browser.mjs')
-if($LASTEXITCODE -ne 0){throw 'BROWSER_CONTROLLER_SYNTAX'}
-Write-Output "D203_BROWSER_TOOLS chrome=$((Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion) node=$nodeVersion"
 $pins=Get-Content -LiteralPath ci-pins.json -Raw | ConvertFrom-Json
 $dotnet=Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
 if((Get-AuthenticodeSignature -LiteralPath $dotnet).Status -ne 'Valid'){throw 'DOTNET_SIGNATURE'}
@@ -40,7 +26,7 @@ $env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
 $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE='true'
 $env:NUGET_CERT_REVOCATION_MODE='online'
 $env:MSBUILDDISABLENODEREUSE='1'
-$scratch=Join-Path $env:RUNNER_TEMP 'd203-shell-03-build'
+$scratch=Join-Path $env:RUNNER_TEMP 'd205-p1-persistence-01-build'
 if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_EXISTS'}
 New-Item -ItemType Directory -Path $scratch | Out-Null
 $env:NUGET_PACKAGES=Join-Path $scratch 'packages'
@@ -82,8 +68,8 @@ foreach($d in $pins.reviewed_build_documents.PSObject.Properties){
 $imports=@()
 foreach($suffix in @('props','targets')){
     [xml]$doc=Get-Content -LiteralPath "obj/RecoveryProof.csproj.nuget.g.$suffix" -Raw
-    foreach($importNode in $doc.SelectNodes("//*[local-name()='Import']")){
-        $value=$importNode.GetAttribute('Project').Replace('\','/')
+    foreach($node in $doc.SelectNodes("//*[local-name()='Import']")){
+        $value=$node.GetAttribute('Project').Replace('\','/')
         $prefix='$(NuGetPackageRoot)'
         if(-not $value.StartsWith($prefix,[StringComparison]::Ordinal)){throw 'IMPORT_ROOT'}
         $imports+=$value.Substring($prefix.Length).TrimStart('/')
@@ -104,14 +90,5 @@ foreach($name in @('RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.
 if((Get-FileHash -LiteralPath (Join-Path $out 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'NATIVE_OUTPUT'}
 if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $lock){throw 'LOCK_CHANGED'}
 Write-Output 'D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN'
-$env:LAP_D203_SYNTHETIC='LAP-D203-CI-SHELL-03'
-$env:LAP_D203_CHROME=$chrome
-if(-not (Test-Path -LiteralPath $nodeExe -PathType Leaf) -or [IO.Path]::GetFileName($nodeExe) -ine 'node.exe'){throw 'NODE_EXECUTABLE_BOUNDARY'}
-$confirmedNodeVersion=& $nodeExe --version
-if($LASTEXITCODE -ne 0 -or $confirmedNodeVersion -cne $nodeVersion){throw 'NODE_EXECUTABLE_CHANGED'}
-$env:LAP_D203_NODE=$nodeExe
-$env:LAP_D203_NODE_VERSION=$nodeVersion
-Write-Output 'D203_NODE_HANDOFF verified'
-try { Invoke-Checked $dotnet @((Join-Path $out 'RecoveryProof.dll'),'--ci-shell') } finally {
-    Remove-Item Env:LAP_D203_SYNTHETIC,Env:LAP_D203_CHROME,Env:LAP_D203_NODE,Env:LAP_D203_NODE_VERSION -ErrorAction SilentlyContinue
-}
+$env:LAP_D203_SYNTHETIC='LAP-D205-P1-PERSISTENCE-01'
+try { Invoke-Checked $dotnet @((Join-Path $out 'RecoveryProof.dll'),'--ci-synthetic') } finally { Remove-Item Env:LAP_D203_SYNTHETIC -ErrorAction SilentlyContinue }

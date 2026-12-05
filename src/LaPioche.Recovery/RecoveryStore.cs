@@ -56,12 +56,65 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
                 var e=fixture.events[i];
                 Exec(c,t,"INSERT INTO p_pending VALUES($p0,$p1,$p2,$p3)",i+1,e.id,e.tick,e.quantity);
             }
-            var st=Read(c,t);Exec(c,t,"INSERT INTO p_checkpoint VALUES(1,$p0,$p1)",st.cursor,st.digest);t.Commit();
+            var st=Read(c,t);Exec(c,t,"INSERT INTO p_checkpoint VALUES(1,$p0,$p1)",st.cursor,st.digest);
+            ApplySchemaV1(c,t);t.Commit();
         }
         Need(Scalar(c,null,"PRAGMA journal_mode").Equals("wal",StringComparison.OrdinalIgnoreCase),"WAL_RESUME");
         Verify(c);
     }
-    void Verify(SqliteConnection c) {
+    // Application-owned schema version. Identity creation remains the reviewed EF baseline;
+    // an Identity schema migration is a separate future change, not implied by this version.
+    internal const int CurrentSchemaVersion=1;
+    static void ApplySchemaV1(SqliteConnection c,SqliteTransaction t)
+    {
+        Need(Num(c,t,"PRAGMA user_version")==0,"SCHEMA_VERSION");
+        Exec(c,t,"CREATE INDEX p_audit_actor_seq ON p_audit(actor,seq)");
+        Exec(c,t,"CREATE TABLE p_schema_history(version INTEGER PRIMARY KEY CHECK(version=1), migration TEXT NOT NULL CHECK(migration='recovery-v1'))");
+        Exec(c,t,"INSERT INTO p_schema_history VALUES(1,'recovery-v1')");
+        Exec(c,t,"PRAGMA user_version=1");
+        RequireSchemaV1(c,t);
+    }
+    static void RequireSchemaV1(SqliteConnection c,SqliteTransaction? t=null)
+    {
+        Need(Num(c,t,"PRAGMA user_version")==CurrentSchemaVersion,"SCHEMA_VERSION");
+        Need(Num(c,t,"SELECT count(*) FROM p_schema_history WHERE version=1 AND migration='recovery-v1'")==1&&
+             Num(c,t,"SELECT count(*) FROM p_schema_history")==1,"SCHEMA_HISTORY");
+        Need(Scalar(c,t,"SELECT group_concat(name,',') FROM (SELECT name FROM pragma_index_info('p_audit_actor_seq') ORDER BY seqno)")=="actor,seq","SCHEMA_INDEX");
+    }
+    // Explicit offline migration for a known legacy fixture, never automatic on host startup.
+    // Callers must own the stopped, isolated database and its fresh backup destination.
+    internal State LegacySnapshot()
+    {
+        using var c=Open();
+        Need(Num(c,null,"PRAGMA user_version")==0,"LEGACY_VERSION");
+        Verify(c,false);
+        using var t=c.BeginTransaction(deferred:true);
+        var state=Read(c,t);t.Commit();return state;
+    }
+    internal State MigrateLegacyToV1(string backupDestination)
+    {
+        var before=LegacySnapshot();
+        using var c=Open();
+        var sourcePath=Path.GetFullPath(new SqliteConnectionStringBuilder(connection).DataSource);
+        var backupPath=Path.GetFullPath(backupDestination);
+        Need(!string.Equals(sourcePath,backupPath,StringComparison.OrdinalIgnoreCase),"BACKUP_SOURCE");
+        using(var reservation=new FileStream(backupPath,FileMode.CreateNew,FileAccess.Write,FileShare.None)){}
+        var copy=new SqliteConnectionStringBuilder(connection){DataSource=backupPath,Mode=SqliteOpenMode.ReadWrite}.ToString();
+        using(var dst=new SqliteConnection(copy)){dst.Open();c.BackupDatabase(dst);}
+        var legacyBackup=new RecoveryStore(copy,fixture,fixtureHash);
+        Need(legacyBackup.LegacySnapshot()==before,"MIGRATION_BACKUP_PARITY");
+        using(var t=c.BeginTransaction(deferred:false)){
+            Need(Num(c,t,"PRAGMA user_version")==0&&Read(c,t)==before,"MIGRATION_SOURCE_CHANGED");
+            ApplySchemaV1(c,t);
+            Need(Read(c,t)==before,"MIGRATION_STATE_CHANGED");
+            t.Commit();
+        }
+        var after=Snapshot();
+        Need(after==before,"MIGRATION_PARITY");
+        return after;
+    }
+    void Verify(SqliteConnection c,bool requireSchema=true) {
+        if(requireSchema)RequireSchemaV1(c);
         Need(Scalar(c,null,"PRAGMA integrity_check")=="ok","INTEGRITY");
         using(var cmd=Command(c,null,"PRAGMA foreign_key_check"))
         using(var reader=cmd.ExecuteReader())Need(!reader.Read(),"FOREIGN_KEY");
@@ -119,6 +172,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
     public (string outcome,State state) Step(string eventId,int quantity,string actor)
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        RequireSchemaV1(c,t);
         var e=fixture.events.SingleOrDefault(x=>x.id==eventId);
         if(e is null||quantity!=e.quantity)return ("conflict",Read(c,t));
         var old=Scalar(c,t,"SELECT payload_hash FROM p_receipt WHERE event_id=$p0",eventId);

@@ -5,12 +5,13 @@ using System.Net.Security;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 
 internal static class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
-    const string Branch="refs/heads/qa/d203-recovery-functional-02";
+    const string Branch="refs/heads/qa/d205-p1-persistence-01";
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
@@ -19,7 +20,7 @@ internal static class CiSynthetic
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
              Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-03":Branch)&&
-             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D203-CI-FUNCTIONAL-02")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-PERSISTENCE-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert)
@@ -90,11 +91,66 @@ internal static class CiSynthetic
         Need(json.RootElement.GetProperty("outcome").GetString()==outcome,"STEP_OUTCOME");
         return json.RootElement.GetProperty("state").Deserialize<State>()??throw new InvalidOperationException("STEP_STATE");
     }
+    // The migration cases use only copies of the verified disposable backup.
+    static void SchemaChecks(string scratch,string root,string fixturePath,State saved)
+    {
+        var bytes=File.ReadAllBytes(fixturePath);
+        var fixture=JsonSerializer.Deserialize<Scenario>(bytes)??throw new InvalidOperationException("FIXTURE");
+        var hash=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        var source=Path.Combine(root,"isolated-backup.db");
+        var sourceHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source)));
+        string Connection(string p)=>new SqliteConnectionStringBuilder{DataSource=p,Mode=SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
+        RecoveryStore Store(string p)=>new(Connection(p),fixture,hash);
+        void Sql(string p,string sql){
+            using var c=new SqliteConnection(Connection(p));c.Open();
+            using var cmd=c.CreateCommand();cmd.CommandText=sql;cmd.ExecuteNonQuery();
+        }
+        string Scalar(string p,string sql){
+            using var c=new SqliteConnection(Connection(p));c.Open();
+            using var cmd=c.CreateCommand();cmd.CommandText=sql;
+            return Convert.ToString(cmd.ExecuteScalar(),System.Globalization.CultureInfo.InvariantCulture)??"";
+        }
+        string Clone(string name){
+            var p=Path.Combine(scratch,name+".db");File.Copy(source,p);return p;
+        }
+        void Legacy(string p)=>Sql(p,"DROP TABLE p_schema_history; DROP INDEX p_audit_actor_seq; PRAGMA user_version=0;");
+        void Mark(string id)=>Console.WriteLine("D205_SCHEMA_PASS "+id);
+        Need(Scalar(source,"PRAGMA user_version")=="1"&&Store(source).Snapshot()==saved,"FRESH_V1");Mark("M01_FRESH_VERSION_AND_BACKUP");
+        var legacy=Clone("legacy");Legacy(legacy);
+        var store=Store(legacy);
+        Need(store.LegacySnapshot()==saved,"LEGACY_BASELINE");
+        try{store.Initialise(false);throw new Exception("LEGACY_STARTED");}
+        catch(InvalidOperationException e) when(e.Message=="SCHEMA_VERSION"){}
+        Mark("M02_LEGACY_STARTUP_DENIED");
+        var backup=Path.Combine(scratch,"pre-migration.db");
+        Need(store.MigrateLegacyToV1(backup)==saved&&Store(backup).LegacySnapshot()==saved&&Scalar(legacy,"PRAGMA user_version")=="1","MIGRATION_PARITY");
+        store.Initialise(false);
+        Need(store.Snapshot()==saved,"MIGRATION_REOPEN");Mark("M03_MIGRATION_BACKUP_REOPEN");
+        var future=Clone("future");Sql(future,"PRAGMA user_version=99");
+        try{Store(future).Initialise(false);throw new Exception("FUTURE_STARTED");}
+        catch(InvalidOperationException e) when(e.Message=="SCHEMA_VERSION"){}
+        Need(Scalar(future,"PRAGMA user_version")=="99","FUTURE_MUTATED");Mark("M04_UNKNOWN_VERSION_DENIED");
+        var broken=Clone("broken");Legacy(broken);Sql(broken,"CREATE TABLE p_schema_history(unexpected INTEGER)");
+        var rollback=Path.Combine(scratch,"rollback-backup.db");
+        try{Store(broken).MigrateLegacyToV1(rollback);throw new Exception("CONFLICT_MIGRATED");}
+        catch(SqliteException e) when(e.SqliteErrorCode==1){}
+        Need(Scalar(broken,"PRAGMA user_version")=="0"&&
+             Scalar(broken,"SELECT count(*) FROM sqlite_master WHERE type='index' AND name='p_audit_actor_seq'")=="0"&&
+             Store(broken).LegacySnapshot()==saved&&Store(rollback).LegacySnapshot()==saved,"ROLLBACK_PARITY");
+        Mark("M05_TRANSACTION_ROLLBACK");
+        // Opened source copy may have SQLite header housekeeping; the original live DB is
+        // checked again by S07. Require the original backup's logical state and version.
+        Need(Store(source).Snapshot()==saved&&Scalar(source,"PRAGMA user_version")=="1","SOURCE_BACKUP_MUTATED");
+        var finalHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source)));
+        Need(sourceHash==finalHash,"SOURCE_BACKUP_BYTES");Mark("M06_ORIGINAL_BACKUP_PRESERVED");
+        Console.WriteLine("D205_SCHEMA_PASS_TOTAL checks=6");
+    }
     internal static async Task<int> Run(bool shell=false)
     {
+        Need(!shell,"RETIRED_SHELL_LANE");
         Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d203-functional-02");
+        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-persistence-01");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
@@ -162,6 +218,7 @@ internal static class CiSynthetic
                 await Status(client,HttpMethod.Get,"/api/state/W1",401);Pass("S06_LOGOUT");
             })==0,"FIRST_HOST_EXIT");
             var saved=checkpoint??throw new InvalidOperationException("CHECKPOINT_MISSING");
+            SchemaChecks(scratch,root,fixture,saved);
             File.Copy(Path.Combine(root,"isolated-backup.db"),Path.Combine(restored,"proof.db"));
             File.Copy(Path.Combine(root,"initialised"),Path.Combine(restored,"initialised"));
             Directory.CreateDirectory(Path.Combine(restored,"keys"));
