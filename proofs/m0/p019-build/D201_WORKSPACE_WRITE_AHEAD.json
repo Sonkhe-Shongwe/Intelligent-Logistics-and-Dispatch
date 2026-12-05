@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-BUILD-03",
+  "task_id": "LAP-P019-BUILD-03-WORKSPACE",
+  "decision": "D-201",
+  "state": "ISSUED",
+  "lane": "COMPILE_ONLY",
+  "runtime_tls_status": "DEFERRED_NOT_RUN",
+  "expected_parent_sha": "a6c3a826617377d2ec3c82ce4e926f2fad47fb5b",
+  "source_sha": "a6c3a826617377d2ec3c82ce4e926f2fad47fb5b",
+  "source_tree": "d5945119ce781a89895a9d762ad23a11264bbcb0",
+  "runner_blob": "a661442bafb45ce78e4fe5563ebbfc9ec2e123ec",
+  "adapter_blob": "255c003a48707c4169b44ea421375a2e9f3055af",
+  "pack_blob": "1f5cbe5fd5a96e4dbd05e36a58f6dc1575f7329e",
+  "inner_marker_blob": "c92089c4ecc26810fbaebf0a07ce1347814cf8df",
+  "literal_body_blob": "d1649466e6aab4d54bf409947d3d94565ebde3a0",
+  "child_blob": "852c311384d86b5e9e6feb83242ee3f15ab5320f",
+  "predecessor": {
+    "operation_id": "LAP-P019-BUILD-02",
+    "disposition": "HELD_CONSUMED_NO_REPLAY",
+    "commit": "1e65ad50c7a586cb9420c0f64a8d187934b75af4"
+  },
+  "receipt_ref": "refs/heads/receipts/workspace/lap-p019-build-03-workspace",
+  "receipt_path": "workspace/receipts/LAP-P019-BUILD-03-WORKSPACE.json",
+  "limits": {
+    "execution": "foreground",
+    "total_seconds": 1500,
+    "work_seconds": 1440,
+    "temporary_max": 536870912,
+    "work_bytes": 503316480,
+    "free_min": 2147483648,
+    "audit_requests_max": 18
+  },
+  "authority": "I approve separating compilation from application runtime TLS requirements and one new uniquely identified conditional compile-only operation. Defer localhost certificate-chain and private-key checks to the separately authorised runtime stage without weakening them. Preserve outbound TLS validation, revocation, mandatory vulnerability auditing, medium-integrity execution, dependency controls, automation and R0. No installation, trust changes, CI, host activation or phase advancement. Proceed autonomously.",
+  "scope": "One new conditional native PowerShell preflight, locked restore and compile only under D-201; localhost TLS chain/key/browser checks deferred not passed, required before separately authorised runtime; D-200 signer pins, D-195 fresh outbound audit TLS/revocation, D-194/D-198 token/job/input controls retained; D-199 automation. No new acquisition, installation, Python, CI, host, trust change or phase advancement.",
+  "recovery": "Check exact receipt ref first; unique BUILD-03 journal and scratch; never replay consumed or unknown operations. Preserve both earlier receipts, journals and quarantine. Publication-only recovery if appropriate.",
+  "additional_expenditure_zar": 0
+}

@@ -1,21 +1,21 @@
 {
   "schema": 2,
-  "id": "LAP-P019-BUILD-02-WORKSPACE",
-  "status": "RECONCILED",
-  "authority": "D-200/D-159",
-  "adapter": "native-p019-build-v2",
-  "source_sha": "c968c0c77a0494928a01adb524fae719424bff97",
-  "source_tree": "950d1a51234e036264dc55074cd783bc8b450f98",
-  "runner_blob": "ae27517e5b9245ba31c2c26827359ca0ff382a6f",
-  "receipt_ref": "refs/heads/receipts/workspace/lap-p019-build-02-workspace",
-  "receipt_path": "workspace/receipts/LAP-P019-BUILD-02-WORKSPACE.json",
+  "id": "LAP-P019-BUILD-03-WORKSPACE",
+  "status": "READY",
+  "authority": "D-201/D-159",
+  "adapter": "native-p019-build-v3",
+  "source_sha": "a6c3a826617377d2ec3c82ce4e926f2fad47fb5b",
+  "source_tree": "d5945119ce781a89895a9d762ad23a11264bbcb0",
+  "runner_blob": "a661442bafb45ce78e4fe5563ebbfc9ec2e123ec",
+  "receipt_ref": "refs/heads/receipts/workspace/lap-p019-build-03-workspace",
+  "receipt_path": "workspace/receipts/LAP-P019-BUILD-03-WORKSPACE.json",
   "publish": true,
   "network_scope": "github+nuget-advisory-bounded",
   "s2_suspended": true,
   "pins": {
-    "proofs/m0/p019-build/D200_BUILD_WORKSPACE.ps1": "d627557d49887e6a316764bff46a58b1d583dd7e",
-    "proofs/m0/p019-build/D200_BUILD_DATA_PACK.json": "a65259d48dc93194e19760721307fa575cfa77a5",
-    "proofs/m0/p019-build/D200_BUILD_BINDING.json": "7b1cb5125ec8b3d396486cf560839c4399a2a3b1"
+    "proofs/m0/p019-build/D201_BUILD_WORKSPACE.ps1": "255c003a48707c4169b44ea421375a2e9f3055af",
+    "proofs/m0/p019-build/D201_BUILD_DATA_PACK.json": "1f5cbe5fd5a96e4dbd05e36a58f6dc1575f7329e",
+    "proofs/m0/p019-build/D201_BUILD_BINDING.json": "c92089c4ecc26810fbaebf0a07ce1347814cf8df"
   },
   "issued_at": "2026-12-05T00:00:00Z",
   "expires_at": "2026-12-12T00:00:00Z",
@@ -29,8 +29,8 @@
     "audit_requests_max": 18
   },
   "predecessor": {
-    "operation_id": "LAP-P019-BUILD-01",
+    "operation_id": "LAP-P019-BUILD-02",
     "disposition": "HELD_CONSUMED_NO_REPLAY",
-    "commit": "6c3c6d5b4b4cfa338cca0b622508fcc54f470023"
+    "commit": "1e65ad50c7a586cb9420c0f64a8d187934b75af4"
   }
 }
