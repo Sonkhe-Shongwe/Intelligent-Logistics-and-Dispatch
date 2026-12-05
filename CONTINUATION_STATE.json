@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D200-WORKSPACE-BUILD-HELD",
-    "parent_sha": "000d3d639ab74efb502f12c0b61008f6ce4a9123",
+    "id": "LAP-P019-D200-TLS-DIAGNOSIS",
+    "parent_sha": "9515f0c83bec19bc30f623fede36871122d10757",
     "date": "2026-12-05",
-    "scope": "Reconcile actual D-200 receipt; corrected platform and archive gates passed; TLS chain held, new operation consumed",
+    "scope": "Reconcile exact retained UntrustedRoot flag; decision-ready simpler compile/runtime separation; no new execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "BUILD-02 consumed HELD TLS_CHAIN after successful platform and archive admission. Read-only retained terminal reconciliation, D-195 mandatory audit unchanged, D-196 paused. No new build authority.",
-    "next_action": "Owner read only retained LocalApplicationData/LaPioche_P019_Build_D200_02/build-parent-terminal.json; verify exact SHA256 6159e61356a7ffc5fad007f40b9fb946be4dc012ae7dbe4fdde28a305c83b702, extract only operation ID, reason and tls.chain_status flags to clipboard; no chain rebuild, no certificate changes. Root-cause and simpler-alternative review before any new build decision.",
+    "scope": "Both prior builds consumed; UntrustedRoot owner-reported from retained terminal; propose narrow compile-only sequencing amendment, runtime TLS gate retained.",
+    "next_action": "Owner decision: approve separation of application localhost TLS chain/private-key checks from compile-only lane, explicitly deferred not passed; retain mandatory trusted localhost HTTPS and actual medium key access before separately authorised host/runtime. Approve one new unique conditional compile-only operation with unchanged fresh audit TLS/revocation, protected inputs, medium token/job, locked restore, limits, R0. No trust changes, installation, acquisition, CI, host or phase advancement. After approval review all parent/child/worker/receipt bindings and automated sync before write-ahead; do not replay prior builds.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D200_WORKSPACE_WRITE_AHEAD.json",
@@ -158,7 +158,8 @@
       "scripts/workspace.ps1",
       "proofs/m0/p019-build/D200_BUILD_WORKSPACE.ps1",
       "proofs/m0/p019-build/D200_BUILD_BINDING.json",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/engineering/m0/P0_19_D200_TLS_DIAGNOSTIC_2026-12-05.json"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -177,7 +178,8 @@
       "5 December: owner-reported six exact additional assemblies all Authenticode Valid, simple name .NET, organisation Microsoft Corporation, Microsoft Code Signing PCA 2024 issuer; two exact signer thumbprints and six SHA256 hashes captured in docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json. Initial diagnostic parser error corrected without build replay. Exact simple-name gate defect established, not independent trust verification. Fresh narrowly bound correction and new compile-only authority proposed; no activation, score unchanged.",
       "5 December: D-200 explicit approval recorded; narrow signer pin alternative and unique BUILD-02 source prepared; original literal body and child reconstructed against prior Git identities, new child only ID changed; no runtime/parser claim or active operation.",
       "5 December: independently verified D-200 source checkpoint c968c0c77a0494928a01adb524fae719424bff97; 18 structural checks, 6 reference predicate positives and 42 negatives (JS model, not PowerShell execution), exact narrow platform diff, six unchanged components, prior receipt and unique scratch/journal/ref. Issued one new BUILD-02 with exact outer write-ahead; Windows parser/runtime pending. No acceptance or cost change.",
-      "5 December: exact remote BUILD-02 receipt 1e65ad50c7a586cb9420c0f64a8d187934b75af4 reconciled; platform 14 tools/6 additional, 13 archive/9 XML and native identity gates passed; TLS_CHAIN held, reservation consumed, no audit or compile/host. Remote projection omitted chain_status; private terminal hash retained. No replay or credit; P0 18/20, R0."
+      "5 December: exact remote BUILD-02 receipt 1e65ad50c7a586cb9420c0f64a8d187934b75af4 reconciled; platform 14 tools/6 additional, 13 archive/9 XML and native identity gates passed; TLS_CHAIN held, reservation consumed, no audit or compile/host. Remote projection omitted chain_status; private terminal hash retained. No replay or credit; P0 18/20, R0.",
+      "5 December: owner returned exact hash-guarded retained BUILD-02 chain_status UntrustedRoot; source review confirmed localhost TLS/key gate blocks fixed compile-only lane before separate audit, which independently requires revocation checks. Compared trust remediation, sequencing separation and rejected bypass. Propose separate compile/runtime gates; no implementation or activation without explicit decision, no acceptance change."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -2938,7 +2940,12 @@
         "has_private_key_metadata": true,
         "chain_valid": false
       },
-      "limitations": "TLS chain status omitted from remote projection, available in exact retained private parent terminal; no audit, restore, compile, medium child or host."
+      "limitations": "TLS chain status omitted from remote projection, available in exact retained private parent terminal; no audit, restore, compile, medium child or host.",
+      "retained_chain_diagnostic": {
+        "path": "docs/engineering/m0/P0_19_D200_TLS_DIAGNOSTIC_2026-12-05.json",
+        "chain_status": "UntrustedRoot",
+        "evidence_class": "OWNER_REPORTED_HASH_GUARDED_RETAINED_TERMINAL_EXTRACT"
+      }
     }
   },
   "authority": {

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "basis": "9515f0c83bec19bc30f623fede36871122d10757",
+  "operation_id": "LAP-P019-BUILD-02",
+  "receipt_commit": "1e65ad50c7a586cb9420c0f64a8d187934b75af4",
+  "retained_terminal_sha256": "6159e61356a7ffc5fad007f40b9fb946be4dc012ae7dbe4fdde28a305c83b702",
+  "evidence_class": "OWNER_REPORTED_HASH_GUARDED_RETAINED_TERMINAL_EXTRACT",
+  "result": {
+    "operation_id": "LAP-P019-BUILD-02",
+    "reason": "TLS_CHAIN",
+    "chain_status": "UntrustedRoot"
+  },
+  "limitations": "Owner supplied selected output of hash-guarded local read; no independent access to private terminal bytes or device trust store. No chain rebuild, root/certificate identity assertion, or trust changes. Does not establish whether self-signed or another untrusted issuer.",
+  "source_review": {
+    "pack": "proofs/m0/p019-build/D200_BUILD_DATA_PACK.json",
+    "pack_blob": "a65259d48dc93194e19760721307fa575cfa77a5",
+    "findings": [
+      "Native coordinator requires Test-D194TlsMetadata before medium child and mandatory audit.",
+      "Native child requires Test-D198MediumKey and worker admission requires medium_tls_key_access despite fixed version/locked_restore/compile commands and no host.",
+      "Mandatory audit separately sets CheckCertificateRevocationList=true. Localhost application certificate trust is distinct from outbound audit TLS.",
+      "R01 and subsequent local authenticated runtime still require trusted loopback HTTPS and actual medium key access; prior temporary pinned-client certificates do not establish ordinary-browser trust."
+    ]
+  },
+  "alternatives": [
+    {
+      "id": "A",
+      "action": "Separately authorise exact local certificate trust remediation before compile",
+      "assessment": "May resolve immediate error but changes trust and addresses a runtime prerequisite prematurely; actual issuer/root identity not yet established; not authorised."
+    },
+    {
+      "id": "B",
+      "action": "Separate compile-only security gates from local HTTPS runtime gates",
+      "assessment": "Recommended. Explicitly mark localhost TLS and private-key use deferred/not run in compile evidence, no fake pass; no host or trust changes. Preserve actual medium token/job, fresh official audit TLS/revocation, locked restore, source/archive/tool pins, warnings, limits, output proof, R0. Retain mandatory trusted localhost chain, medium key access and ordinary browser proof before separate runtime authorisation."
+    },
+    {
+      "id": "C",
+      "action": "Ignore root or bypass validation",
+      "assessment": "Rejected; violates existing trust and security controls."
+    }
+  ],
+  "proposed_authority": "One new unique compile-only operation following reviewed explicit sequencing amendment; prior BUILD-01 and BUILD-02 consumed. No new acquisition, installation, CI, host, trust mutation, revocation bypass or phase advancement. No runtime certificate gate relaxation; runtime remains blocked until separately approved remediation/proof.",
+  "acceptance_delta": 0,
+  "additional_expenditure_zar": 0
+}
