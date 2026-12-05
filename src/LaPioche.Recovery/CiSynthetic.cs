@@ -7,7 +7,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
-internal static class CiSynthetic
+internal static partial class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
