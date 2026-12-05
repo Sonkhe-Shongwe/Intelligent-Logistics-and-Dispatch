@@ -85,3 +85,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | First successful synthetic functional recovery foundation
 
 [Run 47506658711](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47506658711) passed all nine synthetic checks following targeted temporary Windows user-key import correction. [Exact receipt](engineering/D203_CI_FUNCTIONAL_02_RESULT.json). Actual HTTPS, Identity, scoped denial, SQLite transaction, backup, host reopen/restore and cleanup verified; no process restart, browser rendering or physical recovery evidence. P0 90/100 unchanged. Continue limited reusable P1 foundation scope only.
+
+## D-203 | First shell integration attempt
+
+[Run 47507619656](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47507619656): clean compilation and complete fresh audit; browser not started because restrictive Node version admission failed. [Receipt](engineering/D203_SHELL_01_RESULT.json). B01–08 NOT_RUN, no new acceptance; unique workflow disarmed. Correct existing-tool admission only.
