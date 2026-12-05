@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D198-NATIVE-WORKER-SOURCE",
-    "parent_sha": "8a695c044eb2ea4c9093496599346811304b716f",
+    "id": "LAP-P019-D198-NATIVE-COORDINATOR-SOURCE",
+    "parent_sha": "19a2356a36ee719bc55dbbcc7875cc69a4674afe",
     "date": "2026-12-05",
-    "scope": "D-198 approved native replacement; guarded fixed worker port and static parity checks; no issue",
+    "scope": "D-198 native coordinator and existing helper integration; static cross-component verification; no issue",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,9 +150,10 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-198 native PowerShell/Explorer replacement of unused D-194 conditional preflight/restore/compile; D-195 mandatory audit unchanged; D-196 paused/unissued. No host/physical R01–09 or phase advancement.",
-    "next_action": "Finish one fixed native Explorer bootstrap/coordinator reusing existing D194/D195 helpers: actual medium token/job membership, TLS and platform admission, fixed command runner, read leases, bounded monitoring, source-bound control/terminal receipt; review exact ZIP/JSON/asset parity and composite parser/API before independently verified write-ahead and owner handoff. D-198 approved, no further routine approval. No Python, new acquisition, install, CI, host or phase advancement; no replay.",
+    "next_action": "Review exact D198 native integrated source against remaining material gaps only: ZIP compression/encryption parity, actual .NET/PowerShell platform admission and runtime selection, parser/interop/API and terminal behavior. No executable handoff yet; source and native platform gates held. Consolidate exact composite and independently verified one-use write-ahead only when safe; if not viable stop at concrete blocker, not more generic preparation. No new acquisition, Python invocation, CI, host or phase advancement; no replay.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
+      "proofs/m0/p019-build/D198_NATIVE_COORDINATOR_SOURCE_ONLY.ps1",
       "proofs/m0/p019-build/D198_NATIVE_BUILD_WORKER_SOURCE_ONLY.ps1",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
       "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
@@ -165,7 +166,8 @@
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
       "D-197 owner approved stability/documentation remediation; D-196 acquisition paused, no owner URL request. Existing guarded code unchanged. P0 18/20; P0.19 NOT_RUN; P0.20 OPEN; no execution.",
       "5 December: read-only execution-method review complete. Native dotnet commands already fixed; three Python orchestration sources 1,210 lines, historical token failures retained. Proposed narrow trusted OS bootstrap sequencing change requires explicit approval; no execution, no acquisition, no credit.",
-      "5 December: D-198 exact owner amendment recorded. Native guarded worker source port, nine static literal/ordering assertions passed; no Windows parser/runtime or complete parity proof. Native bootstrap/job/TLS/runner/receipt integration remains; no issue or credit."
+      "5 December: D-198 exact owner amendment recorded. Native guarded worker source port, nine static literal/ordering assertions passed; no Windows parser/runtime or complete parity proof. Native bootstrap/job/TLS/runner/receipt integration remains; no issue or credit.",
+      "5 December: native coordinator source integrated with existing parent/audit/staging and native worker; 13 static cross-component checks passed (not Windows/parser/interop execution); platform admission held, exact handoff not issued. No acquisition or acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -501,7 +503,7 @@
     },
     "build_preparation": {
       "decision": "D-194",
-      "state": "D198_NATIVE_REPLACEMENT_SOURCE_ONLY_PLATFORM_AND_EXECUTION_GATE_CLOSED",
+      "state": "D198_NATIVE_INTEGRATED_SOURCE_ONLY_PLATFORM_ADMISSION_HELD",
       "manifest_path": "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
       "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
       "guard_path": "proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1",
@@ -602,7 +604,7 @@
       },
       "native_replacement": {
         "decision": "D-198",
-        "state": "APPROVED_NATIVE_WORKER_SOURCE_ONLY_COORDINATOR_NOT_COMPLETE",
+        "state": "APPROVED_NATIVE_COORDINATOR_INTEGRATED_SOURCE_ONLY_ADMISSION_HELD",
         "worker_path": "proofs/m0/p019-build/D198_NATIVE_BUILD_WORKER_SOURCE_ONLY.ps1",
         "worker_blob": "10e525dd65cdf21f7c3db9710ddbe685bcbaa07b",
         "operation_id": "LAP-P019-BUILD-01",
@@ -610,7 +612,10 @@
         "execution_issued": false,
         "consumed": false,
         "static_checks": "9 literal/ordering assertions passed; actual parser/runtime not run",
-        "remaining": "Native Explorer bootstrap, actual medium token/job, TLS/platform, fixed runner, control/terminal binding and exact ZIP/JSON/asset parity. No invocation."
+        "remaining": "Material ZIP parity, exact .NET/PowerShell admission/runtime selection, parser/interop and terminal review, executable composite and independent write-ahead. Native platform gate false.",
+        "coordinator_path": "proofs/m0/p019-build/D198_NATIVE_COORDINATOR_SOURCE_ONLY.ps1",
+        "coordinator_blob": "8f73a268277c64f5e9a2c230530af403579af504",
+        "static_integration_checks": "13 structural/literal assertions passed; assembled child 53667 characters; actual parser/interop/Windows NOT_RUN"
       }
     }
   },
