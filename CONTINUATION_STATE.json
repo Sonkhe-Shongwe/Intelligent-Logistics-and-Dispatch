@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "LAP-D212-LOCAL-COMPILE-PREPARED",
-    "parent_sha": "53c6e98abe15b2b2cb30bb0cff78ea52296d2fd1",
+    "parent_sha": "940a7aa9a0f94c298b61215209972c97716b6239",
     "date": "2026-12-05",
-    "scope": "D212 approval and narrow corrected compile source/template prepared; no execution or new issued operation",
+    "scope": "Correct unissued D212 command template literal substitution defect; source-only, no operation issued",
     "state": "PREPARED"
   },
   "phase": {
@@ -277,7 +277,8 @@
       "D211 source independent static review complete: 22 exact staged file blobs; only apphost manifest and fixture/web publish layout modified in build project, unchanged recovery logic/pins and guard. No Windows parser/runtime verification. Exact single compile-only command and write-ahead issued; no owner execution or credit.",
       "D211 owner screenshot LAP_D211_STOP CUSTOM_GIT_CONFIG; outer nonstart before sync or compile script, exact Git exit/matched keys absent. One-use handoff consumed, no replay. Read-only key/scope diagnostic next; no configuration changes or new build authority. P0 90/100, R0.",
       "D211 read-only owner diagnostic: GIT_CONFIG_EXIT=0, system/global each four filter.lfs keys, no other matches; repository tree no tracked .gitattributes, local attrs/values unobserved. Prior guard rejects ordinary inherited LFS entries. Propose one new bounded compile-only successor with process-scoped inert LFS overrides throughout Git calls and exact remaining safeguards; explicit approval required. Consumed operation unchanged, no new execution, P0 90/100, R0.",
-      "D212 owner approval recorded and unique script/template prepared. Linux Git 2.47.3 synthetic effective override/local attributes/sentinel isolation/permanent config checks passed, not Windows parser or runtime. No execution or acceptance. D211 consumed evidence preserved."
+      "D212 owner approval recorded and unique script/template prepared. Linux Git 2.47.3 synthetic effective override/local attributes/sentinel isolation/permanent config checks passed, not Windows parser or runtime. No execution or acceptance. D211 consumed evidence preserved.",
+      "D212 independent review detected duplicate template suffix due to JS replacement-string dollar-apostrophe expansion. Unissued template rebuilt with literal callback replacement and unique anchors; no owner execution, compile script unchanged. Source review still required."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

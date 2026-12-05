@@ -7,3 +7,6 @@ Outer bootstrap: exact allowlist for system/global LFS keys; all other previous 
 Synthetic Linux Git 2.47.3 test: four effective override values matched; local info/attributes filter detected; status/hash-object/checkout with hostile sentinel filter did not invoke external filter and restored original bytes; permanent config unchanged. Not a Windows PowerShell parser or target-machine runtime test. Source script reverse identity check matched D211 after removing the new isolation guard and reverting operation identifiers. No compilation, acquisition or acceptance credit. PowerShell 5.1 inherited environment and native argument behaviour still require actual local evidence. No new security infrastructure or dependencies.
 
 Before issue: independently verify exact new script/template blobs, ancestry, unchanged 22 source blobs, operation uniqueness, no workflows and preserved historical evidence. One exact activation with new marker. No elevated runtime or certificate trust changes.
+
+
+Unissued template correction: initial JS replacement-string expansion duplicated suffixes at regex end anchors. Rebuilt from D211 original using literal callbacks, unique anchors and structural assertions; no command issued or run. Script unchanged.
