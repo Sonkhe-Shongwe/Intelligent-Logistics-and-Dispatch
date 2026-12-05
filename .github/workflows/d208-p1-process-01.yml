@@ -1,0 +1,31 @@
+name: D208 process 01
+on:
+  push:
+    branches: [qa/d208-p1-process-01]
+    paths: [".github/workflows/d208-p1-process-01.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: d208-p1-process
+  cancel-in-progress: false
+jobs:
+  process:
+    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a5550765d40eb91a5619814d26b55b11e3f6af4f
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify checkout, compile and test process recovery
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne 'a5550765d40eb91a5619814d26b55b11e3f6af4f' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_SHA' }
+          if ((git rev-parse 'HEAD^{tree}') -ne '0b7d399656b4abaa269c1450fec5cc90e69cffe7' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_TREE' }
+          if ((git hash-object 'src/LaPioche.Recovery/ci-build-d208.ps1') -ne '247b4fe6aeb9da32317ed83b3505a08ca0a11895' -or $LASTEXITCODE -ne 0) { throw 'SCRIPT_IDENTITY' }
+          Write-Output 'D208_SOURCE a5550765d40eb91a5619814d26b55b11e3f6af4f'
+          & './src/LaPioche.Recovery/ci-build-d208.ps1'
