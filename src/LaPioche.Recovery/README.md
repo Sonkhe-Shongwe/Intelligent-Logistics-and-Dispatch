@@ -13,3 +13,5 @@ D205: [authentication receipt](../../docs/engineering/D205_AUTH_01_RESULT.json),
 D205: [macro Batch I lifecycle receipt](../../docs/engineering/D205_LIFECYCLE_01_RESULT.json), 25/25 tests passed. Versioned Identity admission and isolated legacy adoption; session stamp rotation on existing database startup, controlled-clock expiry. No browser rerun or physical acceptance. Bounded engineering 8/10.
 
 D205: [macro Batch II integrated receipt](../../docs/engineering/D205_INTEGRATION_01_RESULT.json), 36/36 cases on one exact build, bounded engineering 10/10. No formal P1 acceptance; source-only local guard, physical R01–09, P0.20 and release rights remain outstanding.
+
+D208: [hosted process proof](../../docs/engineering/D208_PROCESS_01_RESULT.json) 6/6, actual separate process exit/restart and isolated restore on disposable Windows; no owner binary or ordinary browser trust. [Private delivery review](../../docs/engineering/D208_PRIVATE_R0_DELIVERY_FEASIBILITY.md) remains held. Normal local SourceOnly guard unchanged.
