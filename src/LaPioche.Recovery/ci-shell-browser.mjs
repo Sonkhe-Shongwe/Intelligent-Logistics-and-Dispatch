@@ -66,6 +66,22 @@ try {
     await command("Network.setBlockedURLs",{urls:[]});
     await click("directory-refresh");await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)")+' && !document.getElementById("directory-refresh").disabled',"DIRECTORY_RECOVERY");
     console.log("D221_DIRECTORY_PASS D07_BROWSER_LOADING_ERROR_RECOVERY");
+    stage="V06_FLEET_RENDER_FILTER";
+    await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RENDER");
+    need(await evaluate('document.querySelectorAll("#vehicles tr").length===4 && document.getElementById("vehicles").textContent.includes("16000") && document.getElementById("vehicles").textContent.includes("Maintenance") && document.getElementById("vehicles").textContent.includes("Commercial van") && !document.getElementById("fleet").textContent.includes("Fictional Restricted")'),"FLEET_ROWS");
+    await evaluate('document.getElementById("fleet-filter").value="Trailer";document.getElementById("fleet-filter").dispatchEvent(new Event("input"))');
+    await waitExpr(text("fleet-status","1 vehicles (fictional)")+' && document.querySelectorAll("#vehicles tr").length===1',"FLEET_CATEGORY_FILTER");
+    await evaluate('document.getElementById("fleet-filter").value="no-match-222";document.getElementById("fleet-filter").dispatchEvent(new Event("input"))');
+    await waitExpr(text("fleet-status","0 vehicles (fictional)")+' && '+text("vehicles","No matching records"),"FLEET_EMPTY");
+    await evaluate('document.getElementById("fleet-filter").value="";document.getElementById("fleet-filter").dispatchEvent(new Event("input"))');
+    console.log("D222_FLEET_PASS V06_BROWSER_RENDER_FILTER");
+    stage="V07_FLEET_ERROR";
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/fleet/W1"]});
+    need(await evaluate('document.getElementById("fleet-refresh").click();document.getElementById("fleet-status").textContent==="Loading fleet…"'),"FLEET_LOADING");
+    await waitExpr(text("fleet-status","Fleet unavailable. Refresh to try again.")+' && !document.getElementById("vehicles").textContent && '+text("directory-status","2 facilities · 3 employees (fictional)"),"FLEET_ERROR_CLEAR");
+    await command("Network.setBlockedURLs",{urls:[]});
+    await click("fleet-refresh");await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RECOVERY");
+    console.log("D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY");
     stage="B03_TRANSACTION";
     need(await evaluate('!document.querySelector("#dispatch [data-id=E01]").disabled && document.querySelector("#dispatch [data-id=E02]").disabled'),"ORDER_CONTROLS");
     await evaluate('document.querySelector("#dispatch [data-id=E01]").click()');
@@ -112,6 +128,9 @@ try {
     need(await evaluate('!document.getElementById("facilities").textContent && !document.getElementById("employees").textContent && document.getElementById("directory-filter").disabled && document.getElementById("protected").hidden'),"DIRECTORY_LOGOUT_CLEAR");
     need(await evaluate('fetch("/api/directory/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"DIRECTORY_LOGOUT_DENIED");
     console.log("D221_DIRECTORY_PASS D08_BROWSER_LOGOUT_CLEAR");
+    need(await evaluate('!document.getElementById("vehicles").textContent && document.getElementById("fleet-filter").disabled && document.getElementById("protected").hidden'),"FLEET_LOGOUT_CLEAR");
+    need(await evaluate('fetch("/api/fleet/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"FLEET_LOGOUT_DENIED");
+    console.log("D222_FLEET_PASS V08_BROWSER_LOGOUT_CLEAR");
     need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
     stage="CLOSE";
     // Browser.close may disconnect before its response; actual owned process exit is required.

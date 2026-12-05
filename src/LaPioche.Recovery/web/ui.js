@@ -2,7 +2,27 @@
 const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
-let directoryData=null;
+let directoryData=null,fleetData=null;
+function clearFleet(message="Awaiting authorised fleet"){
+    fleetData=null;$("vehicles").replaceChildren();$("fleet-filter").value="";
+    $("fleet-filter").disabled=true;$("fleet-status").textContent=message;
+}
+function filterFleet(){
+    if(!fleetData)return;
+    const query=$("fleet-filter").value.trim().toLowerCase();
+    const rows=fleetData.vehicles.map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
+        .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
+    directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles (fictional)";
+}
+function renderFleet(data){
+    if(data?.workspace!=="W1"||!Array.isArray(data.vehicles)||!data.vehicles.every(v=>
+        ["id","name","category","capability","availability"].every(k=>typeof v?.[k]==="string"&&v[k].length>0)&&
+        Number.isInteger(v.payloadKg)&&v.payloadKg>0&&typeof v.active==="boolean"&&
+        ["Truck","Trailer","Commercial van"].includes(v.category)&&["Available","Unavailable","Maintenance","Inactive"].includes(v.availability)&&
+        (v.active===(v.availability!=="Inactive"))))throw Error("Invalid fleet");
+    fleetData=data;$("fleet-filter").disabled=false;filterFleet();
+}
+$("fleet-filter").addEventListener("input",filterFleet);
 function clearDirectory(message="Awaiting authorised directory"){
     directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
@@ -33,7 +53,7 @@ function connection(){$("connection").textContent=navigator.onLine?"Browser onli
 window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 function status(message,tone="info"){$("status").textContent=message;$("status").dataset.tone=tone;}
 function clear(){
-    clearDirectory();
+    clearDirectory();clearFleet();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
@@ -71,13 +91,14 @@ function denied(r){
 async function show(message="Workspace state refreshed.",tone="success"){
     const r=await request("/api/state/W1");if(denied(r))return;
     if(r.status!==200){mode("unavailable");status("Workspace access unavailable: HTTP "+r.status,"error");return;}
-    clearDirectory("Loading directory…");
-    let directoryResponse;
-    try{directoryResponse=await request("/api/directory/W1");}
-    catch{clearDirectory("Directory unavailable. Refresh to try again.");render(r.data);status(message,tone);return;}
-    if(denied(directoryResponse))return;
-    if(directoryResponse.status===200)renderDirectory(directoryResponse.data);
+    clearDirectory("Loading directory…");clearFleet("Loading fleet…");
+    // The lists are independent reads; never retain stale data on either error.
+    const [directoryResult,fleetResult]=await Promise.allSettled([request("/api/directory/W1"),request("/api/fleet/W1")]);
+    for(const result of [directoryResult,fleetResult])if(result.status==="fulfilled"&&denied(result.value))return;
+    if(directoryResult.status==="fulfilled"&&directoryResult.value.status===200)renderDirectory(directoryResult.value.data);
     else clearDirectory("Directory unavailable. Refresh to try again.");
+    if(fleetResult.status==="fulfilled"&&fleetResult.value.status===200)renderFleet(fleetResult.value.data);
+    else clearFleet("Fleet unavailable. Refresh to try again.");
     render(r.data);status(message,tone);
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
@@ -88,6 +109,7 @@ $("retry").addEventListener("click",()=>action(()=>show()));
 $("check-access").addEventListener("click",()=>action(()=>show()));
 $("read").addEventListener("click",()=>action(()=>show()));
 $("directory-refresh").addEventListener("click",()=>action(async()=>{clearDirectory("Loading directory…");await show();}));
+$("fleet-refresh").addEventListener("click",()=>action(async()=>{clearFleet("Loading fleet…");await show();}));
 $("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
 $("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});if(denied(r))return;await show("Event response: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200?"success":r.status===409?"warning":"error");})));

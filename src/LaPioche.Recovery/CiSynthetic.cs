@@ -188,6 +188,36 @@ internal static partial class CiSynthetic
         try{Store(missingDir).Initialise(false);throw new InvalidOperationException("DIRECTORY_MISSING_ADMITTED");}
         catch(InvalidOperationException ex) when(ex.Message=="DIRECTORY_SCHEMA_MISSING"){}
         Console.WriteLine("D221_DIRECTORY_PASS D02_CONSTRAINTS_VERSION_DENIAL");
+        // D222: isolated clone negatives, deterministic reopen and unchanged previous directory.
+        var fleetPath=Clone("fleet-constraints");var fs=Store(fleetPath);
+        fs.Initialise(false);fs.Initialise(false);
+        var fv1=fs.ReadFleet("W1");var fv2=fs.ReadFleet("W2");
+        Need(fv1.vehicles.Length==4&&fv2.vehicles.Length==1&&fv1.vehicles[0].id==fv2.vehicles[0].id&&
+             fv1.vehicles[0].name!=fv2.vehicles[0].name&&fs.Snapshot()==saved&&
+             fs.ReadDirectory("W1").facilities.SequenceEqual(Store(source).ReadDirectory("W1").facilities)&&
+             fs.ReadDirectory("W1").employees.SequenceEqual(Store(source).ReadDirectory("W1").employees),"FLEET_SEED");
+        Console.WriteLine("D222_FLEET_PASS V01_SEED_SCOPE_REOPEN");
+        void RejectFleetSql(string sql){
+            try{Sql(fleetPath,sql);throw new InvalidOperationException("FLEET_CONSTRAINT_ACCEPTED");}
+            catch(SqliteException ex) when(ex.SqliteErrorCode==19){}
+        }
+        RejectFleetSql("UPDATE p_vehicle SET payload_kg=-1 WHERE workspace='W1' AND id='VEH-01'");
+        RejectFleetSql("UPDATE p_vehicle SET payload_kg=1.5 WHERE workspace='W1' AND id='VEH-01'");
+        RejectFleetSql("UPDATE p_vehicle SET category='Unknown' WHERE workspace='W1' AND id='VEH-01'");
+        RejectFleetSql("UPDATE p_vehicle SET active=0 WHERE workspace='W1' AND id='VEH-01'");
+        RejectFleetSql("UPDATE p_vehicle SET availability='Inactive' WHERE workspace='W1' AND id='VEH-01'");
+        RejectFleetSql("INSERT INTO p_vehicle VALUES('W1','VEH-01','Duplicate','Truck','Freight',1000,1,'Available')");
+        RejectFleetSql("INSERT INTO p_vehicle VALUES('W3','VEH-01','Unknown','Truck','Freight',1000,1,'Available')");
+        Need(fs.Snapshot()==saved&&fs.ReadFleet("W1").vehicles.SequenceEqual(fv1.vehicles),"FLEET_CONSTRAINT_MUTATED");
+        Sql(fleetPath,"UPDATE p_fleet_schema_history SET version=99");
+        try{fs.Initialise(false);throw new InvalidOperationException("FLEET_FUTURE_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="FLEET_SCHEMA_VERSION"){}
+        Need(Scalar(fleetPath,"SELECT version FROM p_fleet_schema_history")=="99","FLEET_VERSION_MUTATED");
+        var missingFleet=Clone("fleet-missing");Sql(missingFleet,"DROP TABLE p_fleet_schema_history; DROP TABLE p_vehicle;");
+        try{Store(missingFleet).Initialise(false);throw new InvalidOperationException("FLEET_MISSING_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="FLEET_SCHEMA_MISSING"){}
+        Need(Scalar(missingFleet,"SELECT count(*) FROM sqlite_master WHERE name IN ('p_vehicle','p_fleet_schema_history')")=="0","FLEET_SILENT_MIGRATION");
+        Console.WriteLine("D222_FLEET_PASS V02_CONSTRAINTS_VERSION_DENIAL");
         Console.WriteLine("D205_SCHEMA_PASS_TOTAL checks=6");
         IdentitySchema.Admit(Connection(source),false);LifecyclePass("L01_IDENTITY_VERSION_ADMITTED");
         var oldIdentity=Clone("identity-legacy");Sql(oldIdentity,"DROP TABLE p_identity_schema_history");
@@ -282,6 +312,18 @@ internal static partial class CiSynthetic
                     Need(!(await denied.Content.ReadAsStringAsync()).Contains("Fictional Restricted"),"DIRECTORY_LEAK");
                 Need(await Snapshot(client)==initial,"DIRECTORY_READ_MUTATED");
                 Console.WriteLine("D221_DIRECTORY_PASS D03_AUTHORISED_API_ISOLATION");
+                using(var anonymousFleet=Client(cert))await Status(anonymousFleet,HttpMethod.Get,"/api/fleet/W1",401);
+                using(var response=await Send(client,HttpMethod.Get,"/api/fleet/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<FleetData>()??throw new InvalidOperationException("FLEET_JSON");
+                    Need(data.workspace=="W1"&&data.vehicles.Length==4&&data.vehicles[0].payloadKg==16000&&
+                         data.vehicles[1].category=="Trailer"&&!data.vehicles[2].active&&data.vehicles[3].availability=="Maintenance"&&
+                         data.vehicles.SequenceEqual(store.ReadFleet("W1").vehicles),"FLEET_API");
+                }
+                using(var deniedFleet=await Send(client,HttpMethod.Get,"/api/fleet/W2",403))
+                    Need(!(await deniedFleet.Content.ReadAsStringAsync()).Contains("Fictional Restricted"),"FLEET_LEAK");
+                await Status(client,HttpMethod.Post,"/api/fleet/W1",405,new {id="VEH-01"});
+                Need(await Snapshot(client)==initial,"FLEET_READ_MUTATED");
+                Console.WriteLine("D222_FLEET_PASS V03_AUTHORISED_READ_ONLY_API");
                 await Status(client,HttpMethod.Get,"/api/state/W2",403);
                 await Status(client,HttpMethod.Post,"/api/step/W2",403,new {eventId="E01",quantity=3},token);
                 await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3});
@@ -294,6 +336,7 @@ internal static partial class CiSynthetic
                 try{
                     await Status(client,HttpMethod.Get,"/api/state/W1",403);
                     await Status(client,HttpMethod.Get,"/api/directory/W1",403);
+                    await Status(client,HttpMethod.Get,"/api/fleet/W1",403);
                     await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3},token);
                     await Status(client,HttpMethod.Post,"/api/observe",403,new {online=true},token);
                 }finally{WriterGrant(root,true);}
@@ -321,6 +364,10 @@ internal static partial class CiSynthetic
                 await Status(copied,HttpMethod.Get,"/api/directory/W1",401);
                 Need(store.Snapshot()==checkpoint,"REVOKED_MUTATED");AuthPass("A03_COPIED_TICKET_REVOKED");
                 Console.WriteLine("D221_DIRECTORY_PASS D04_ROLE_AND_SESSION_REVOCATION");
+                await Status(client,HttpMethod.Get,"/api/fleet/W1",401);
+                await Status(copied,HttpMethod.Get,"/api/fleet/W1",401);
+                Need(store.Snapshot()==checkpoint,"FLEET_REVOKED_MUTATED");
+                Console.WriteLine("D222_FLEET_PASS V04_ROLE_SESSION_REVOCATION");
             })==0,"FIRST_HOST_EXIT");
             var saved=checkpoint??throw new InvalidOperationException("CHECKPOINT_MISSING");
             SchemaChecks(scratch,root,fixture,saved);
@@ -354,6 +401,13 @@ internal static partial class CiSynthetic
                 await Status(stale,HttpMethod.Get,"/api/directory/W1",401);
                 await Status(client,HttpMethod.Get,"/api/directory/W2",403);
                 Console.WriteLine("D221_DIRECTORY_PASS D05_RESTORE_PARITY");
+                using(var response=await Send(client,HttpMethod.Get,"/api/fleet/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<FleetData>()??throw new InvalidOperationException("FLEET_RESTORE_JSON");
+                    Need(data.vehicles.SequenceEqual(store.ReadFleet("W1").vehicles)&&data.vehicles.Length==4&&store.ReadFleet("W2").vehicles.Length==1,"FLEET_RESTORE_PARITY");
+                }
+                await Status(stale,HttpMethod.Get,"/api/fleet/W1",401);
+                await Status(client,HttpMethod.Get,"/api/fleet/W2",403);
+                Console.WriteLine("D222_FLEET_PASS V05_RESTORE_PARITY");
                 LifecyclePass("L05_RESTORED_OLD_TICKET_DENIED_NEW_LOGIN");
                 var replay=await Step(client,token,"E03",1,200,"committed");
                 Check(replay,3,4,30);Need(replay==final,"RESTORED_FINAL_DIGEST");
