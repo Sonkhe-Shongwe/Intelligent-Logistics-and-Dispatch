@@ -1,0 +1,31 @@
+name: D203 recovery functional 01
+on:
+  push:
+    branches: [qa/d203-recovery-functional-01]
+    paths: [".github/workflows/d203-recovery-functional-01.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: d203-recovery-functional
+  cancel-in-progress: false
+jobs:
+  functional:
+    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ca0e6505f08b33e8ecacbdd9b7dd69a397b0e2c2
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify checkout, compile and test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne 'ca0e6505f08b33e8ecacbdd9b7dd69a397b0e2c2' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_SHA' }
+          if ((git rev-parse 'HEAD^{tree}') -ne '7b86dced303a17c963dc4be313a31efe39b27f04' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_TREE' }
+          if ((git hash-object 'src/LaPioche.Recovery/ci-build.ps1') -ne '150ee028266f0285ec81405e44b4ce775d863c1e' -or $LASTEXITCODE -ne 0) { throw 'SCRIPT_IDENTITY' }
+          Write-Output 'D203_SOURCE ca0e6505f08b33e8ecacbdd9b7dd69a397b0e2c2'
+          & './src/LaPioche.Recovery/ci-build.ps1'
