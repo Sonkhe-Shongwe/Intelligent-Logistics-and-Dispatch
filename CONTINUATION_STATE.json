@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D210-PROPORTIONATE-PORTFOLIO-DELIVERY",
-    "parent_sha": "f8641c74132b18cc77d20d801a7dcb0ac4909cc4",
+    "id": "LAP-D210-CONVENTIONAL-LOCAL-DELIVERY-PLAN",
+    "parent_sha": "74b4c48f6ca39bad415e6ed17fb88b7be32a9c2a",
     "date": "2026-12-05",
-    "scope": "Owner visibility and proportionate portfolio assurance clarification; documentation only",
+    "scope": "Proportionate conventional local delivery proposal, no new technical authority",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D210 existing development repository; owner-controlled future private visibility and curated public portfolio. Proportionate assurance, D207 Administrator-only terminals, D208 6/6, D205 10/10, P0 90/100.",
-    "next_action": "Prioritise a simple materially useful compatible delivery path on the existing development repository. No separate private delivery repository, repeated shell experiment, unnecessary audit or unchanged CI. Review actual repo visibility and R0 before any hosted operation. Preserve essential material security/rights, exact dependencies, historical D202 unknown, existing medium-integrity and trusted HTTPS requirements, P0.19 R01–09/P0.20 and applicable explicit authority; do not infer gate waiver. Owner controls future visibility and final portfolio publication. No execution or distribution inferred.",
+    "scope": "D210 route review complete: proposed D211 narrow Administrator compile-only exception plus direct app launcher preparation; actual local acceptance still held.",
+    "next_action": "Await explicit D211 approval for conventional exact reviewed Administrator compile-only restore/build/publish using existing private archives and SDK, plus direct apphost/launcher source preparation, as specified in docs/engineering/D210_CONVENTIONAL_LOCAL_DELIVERY_PLAN.md. No elevated runtime, ordinary terminal, new CI, private delivery repo, artifact, trust/UAC change or physical activation under this preparation alone. After approval prepare exact reviewed source and write-ahead, then one bounded compile; separate physical activation after evidence. Preserve R0, D202 unknown, ordinary trusted HTTPS and R01–09.",
     "read": [
+      "docs/engineering/D210_CONVENTIONAL_LOCAL_DELIVERY_PLAN.md",
       "docs/DECISIONS.md",
       "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
       "docs/engineering/D208_PROCESS_01_RESULT.json",
@@ -261,7 +262,8 @@
       "D208 owner approval recorded; source prepared with guarded fixed hosted child/controller, independent oracle, actual restart, stale session/negative and isolated backup checks. No test run or acceptance.",
       "D208 actual run 47525607692/job 145691368322 attempt 1 SUCCESS, six exact PE markers, 13 pins, fresh audit 1/1, clean compile, first PID 4904 exit 0 -> 6600 in 1943ms exit 0, isolated restore 6860 exit 0, both cleanup, zero artifacts, disarm f85c7a9754636135efea33f40fab73e7344cc24a verified. Read-only GitHub private delivery feasibility: public repo, connector-visible inventory no matching private project repo, private quotas/hard stop unverified, no admitted local direct launch. R0 additional expenditure; no formal acceptance. D207 and historic D202 unknown retained.",
       "D209 owner correction: existing public repository only; private lane preparation superseded before activation. No private-repository prerequisite or repeated proposal. Historical D208 delivery review retained with supersession notice. No new technical authority, execution or acceptance; next dependency public-repository-compatible physical delivery review.",
-      "D210 owner clarification recorded: eventual owner-controlled private development visibility and separate public portfolio at appropriate stage; no separate private delivery repo. Proportionate assurance, no gratuitous production-grade security overhead, essential existing gates retained. Actual visibility observed public. No visibility change or execution."
+      "D210 owner clarification recorded: eventual owner-controlled private development visibility and separate public portfolio at appropriate stage; no separate private delivery repo. Proportionate assurance, no gratuitous production-grade security overhead, essential existing gates retained. Actual visibility observed public. No visibility change or execution.",
+      "D210 read-only review selected conventional local compile from Administrator PowerShell with explicit narrow compile privilege amendment, then actual medium direct GUI app launch preparation. Avoid artifact/visibility/private repo and repeated hosted or shell experiment. Existing pins/SDK and historical archive evidence reused, fresh actual local availability/inputs unverified; trust change and physical launch separate. Proposed D211 not approved; no execution/acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -1068,6 +1070,13 @@
       "separate_private_delivery_repository": false,
       "assurance": "D156_PROPORTIONATE_MATERIAL_RISK",
       "execution_authority": "NONE_NEW"
+    },
+    "d211_proposal": {
+      "status": "PROPOSED_NOT_APPROVED",
+      "scope": "ADMINISTRATOR_COMPILE_ONLY_AMENDMENT_AND_DIRECT_APP_LAUNCHER_SOURCE_PREPARATION",
+      "review": "docs/engineering/D210_CONVENTIONAL_LOCAL_DELIVERY_PLAN.md",
+      "local_runtime": "NOT_AUTHORISED",
+      "trust_change": "NOT_AUTHORISED"
     }
   },
   "operation": {
