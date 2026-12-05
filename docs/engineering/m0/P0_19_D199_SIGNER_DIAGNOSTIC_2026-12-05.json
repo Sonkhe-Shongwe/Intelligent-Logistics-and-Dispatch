@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "operation": "LAP-P019-BUILD-01",
+  "receipt_commit": "6c3c6d5b4b4cfa338cca0b622508fcc54f470023",
+  "basis": "0e7fa1d4e7c82312ad33704305e72ca504855ff1",
+  "evidence_class": "OWNER_REPORTED_READ_ONLY_WINDOWS_DIAGNOSTIC",
+  "prior_diagnostic": "Initial interactive command failed PowerShell parsing; corrected single-line read-only command copied output to clipboard; no build replay.",
+  "root": "ProgramFiles/dotnet",
+  "subject": "CN=.NET, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+  "issuer": "CN=Microsoft Code Signing PCA 2024, O=Microsoft Corporation, C=US",
+  "files": [
+    {
+      "label": "msbuild",
+      "relative_path": "sdk/10.0.404/MSBuild.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "BB793DB742624269BB5F4515BBE9A3DF418F588D",
+      "sha256": "3043CC9392F816045580BD0D80AB54576623E8316C7108510C10C6C9AAAC4A88"
+    },
+    {
+      "label": "csc",
+      "relative_path": "sdk/10.0.404/Roslyn/bincore/csc.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "BB793DB742624269BB5F4515BBE9A3DF418F588D",
+      "sha256": "BA32863CD72D260295D739ED26CD1019994FEF9D14E171DBFB9BFD298F7DB226"
+    },
+    {
+      "label": "aspnet",
+      "relative_path": "shared/Microsoft.AspNetCore.App/10.0.15/Microsoft.AspNetCore.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "BB793DB742624269BB5F4515BBE9A3DF418F588D",
+      "sha256": "D104033E8689CD9AA21757038F2E9C2DBAF4421FE87CD8D447CA9B92B7C8E0E9"
+    },
+    {
+      "label": "aspnet_hosting",
+      "relative_path": "shared/Microsoft.AspNetCore.App/10.0.15/Microsoft.AspNetCore.Hosting.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "BB793DB742624269BB5F4515BBE9A3DF418F588D",
+      "sha256": "E1646D9A8471D769BAA60412EFBEB5372C76C28B67ADD7D0E30E6905430C579E"
+    },
+    {
+      "label": "net_reference",
+      "relative_path": "packs/Microsoft.NETCore.App.Ref/10.0.15/ref/net10.0/System.Runtime.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "43A50DB15AC95D0C1D187616AE187467975846D0",
+      "sha256": "FC8507281669095A338EEB3CC2A4C0C752F330CE1BAFDD9A3CD89311D4EADFE9"
+    },
+    {
+      "label": "asp_reference",
+      "relative_path": "packs/Microsoft.AspNetCore.App.Ref/10.0.15/ref/net10.0/Microsoft.AspNetCore.dll",
+      "status": "Valid",
+      "publisher": ".NET",
+      "thumbprint": "43A50DB15AC95D0C1D187616AE187467975846D0",
+      "sha256": "450B799EFE1973DBE3F3E1C2226813BD26D1375784E8D2DABAF0259E4F267AC8"
+    }
+  ],
+  "finding": "Exact simple-name comparison rejects owner-reported valid .NET signer; first msbuild would fail in ordered loop. Six of six report same subject/issuer, two distinct thumbprints. Not independent cryptographic verification or fresh build admission.",
+  "proposal": "For only the six existing fixed additional assembly paths, use fresh Valid Authenticode plus exact reviewed subject, issuer, label-specific signer thumbprint and SHA256 pin for .NET signer alternative; retain protected path/ACL and hash recheck, previous Microsoft Corporation path and all D194/D195 controls. No generic .NET name acceptance, certificate import, policy or revocation bypass. Review actual changed source and receipt diagnostics before any activation. One new uniquely bound conditional build requires explicit owner approval; consumed operation never replayed.",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta": 0
+}

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D199-WORKSPACE-BUILD-HELD",
-    "parent_sha": "f2dbb930aee3f2caba7ac06edf23c391fb7d36c8",
+    "id": "LAP-P019-D199-SIGNER-DIAGNOSIS",
+    "parent_sha": "0e7fa1d4e7c82312ad33704305e72ca504855ff1",
     "date": "2026-12-05",
-    "scope": "Reconcile actual isolated native Workspace receipt; one conditional D-198 build consumed at platform admission; no compilation or host",
+    "scope": "Owner-reported six-file signer diagnosis recorded, exact comparison defect identified; proposed narrow correction and fresh build authority pending",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,15 +149,16 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D-198/D-199 native Workspace build consumed, HELD at PLATFORM_EXTRA_PUBLISHER; read-only root-cause diagnosis only. D-195 and D-196 holds unchanged; no further build, acquisition, install, CI, host or phase authority.",
-    "next_action": "Inspect six exact pinned additional .NET assemblies' Authenticode status, signer simple name, certificate subject/issuer/thumbprint and file hash read-only on owner Windows; no execution of assemblies, no trust changes. Review material cause and present decision for any new build authority. Do not rerun existing Workspace operation. Automate safe clean fast-forward synchronisation; no routine GitHub Desktop pulls.",
+    "scope": "Consumed D-198/D-199 operation remains disarmed; six-file read-only signer diagnosis completed; narrow signer admission correction and one new uniquely identified conditional build proposed, awaiting explicit owner approval.",
+    "next_action": "Owner decision: approve narrowly bound .NET signer alternative using six exact label-specific hashes and signer thumbprints, exact subject/issuer and fresh Valid Authenticode under existing Windows trust, with all D-194/D-195/D-198/D-199 controls unchanged; approve one new conditional compile-only operation with new ID and write-ahead. No replay, acquisition, installation, CI, host or phase advancement. If approved, prepare reviewed source and tests, preserve unchanged runner where possible and automate clean fast-forward and receipt publication.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D199_WORKSPACE_WRITE_AHEAD.json",
       "workspace/ACTIVE_TASK.json",
       "scripts/workspace.ps1",
       "proofs/m0/p019-build/D198_BUILD_WORKSPACE.ps1",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -172,7 +173,8 @@
       "5 December: owner explicitly confirmed manual BUILD-01 not executed and approved hybrid Workspace route. Manual handoff retired unconsumed, exact old authority/marker/body/pack retained. Native transport-only adapter and source-only Workspace entry point prepared; existing V2.1 live manifest unchanged. No execution or new acceptance.",
       "5 December: found and corrected actual duplicate parent section from unsafe JS replacement in prior unexecuted build; one reservation and exact child-binding check restored. Original child bytes unchanged. D199 native Workspace runner now has fixed invocation, journal, allowlisted receipt and non-force publication; source prepared only, no execution.",
       "5 December: corrected native source checkpoint independently verified, one D199 Workspace READY activation for same unused D198 build, exact source/write-ahead and isolated receipt ref. No owner execution observed.",
-      "5 December: owner screenshot confirms one-time automated clean fast-forward sync and native Workspace receipt publication; exact remote receipt 6c3c6d5b4b4cfa338cca0b622508fcc54f470023 independently matched one-path source parent, pins and write-ahead. HELD PLATFORM_EXTRA_PUBLISHER, reservation created, preparation false, no restore/build or host; one-use operation consumed. Failing assembly/publisher not reported. R0, 18/20 unchanged. Owner reiterates automated pulling; routine manual sync not default."
+      "5 December: owner screenshot confirms one-time automated clean fast-forward sync and native Workspace receipt publication; exact remote receipt 6c3c6d5b4b4cfa338cca0b622508fcc54f470023 independently matched one-path source parent, pins and write-ahead. HELD PLATFORM_EXTRA_PUBLISHER, reservation created, preparation false, no restore/build or host; one-use operation consumed. Failing assembly/publisher not reported. R0, 18/20 unchanged. Owner reiterates automated pulling; routine manual sync not default.",
+      "5 December: owner-reported six exact additional assemblies all Authenticode Valid, simple name .NET, organisation Microsoft Corporation, Microsoft Code Signing PCA 2024 issuer; two exact signer thumbprints and six SHA256 hashes captured in docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json. Initial diagnostic parser error corrected without build replay. Exact simple-name gate defect established, not independent trust verification. Fresh narrowly bound correction and new compile-only authority proposed; no activation, score unchanged."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
