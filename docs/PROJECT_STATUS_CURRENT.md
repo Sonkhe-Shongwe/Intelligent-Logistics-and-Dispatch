@@ -93,3 +93,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | Second shell integration attempt and method review
 
 [Run 47507932130](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47507932130): actual Node 22.23.5 and Chrome 158.0.8127.89 admitted; syntax check, audit and clean compilation passed. Browser controller executable path overwritten by XML loop variable; browser not started, B01–08 NOT_RUN. [Receipt](engineering/D203_SHELL_02_RESULT.json), [method review](engineering/D203_SHELL_METHOD_REVIEW.md). Disarmed; source-only correction; no third activation. P0 90/100 unchanged.
+
+## D-203 | First integrated application shell browser success
+
+[Run 47508821930](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47508821930) passed B01–08 after reviewed executable handoff correction: genuine login, persisted transaction render, actual page reload/session, 1366/514 CSS-pixel reflow, unavailable/recovery state, logout denial, server state oracle and protected key checks, scratch cleanup. [Exact receipt](engineering/D203_SHELL_03_RESULT.json). Headless emulation only; not ordinary owner browser trust, physical outage, visual/keyboard or process restart proof. Prior failed attempts retained, workflow disarmed. P0 90/100; P1 overlap source/functional progress only. Next prioritise safe local delivery-path review.
