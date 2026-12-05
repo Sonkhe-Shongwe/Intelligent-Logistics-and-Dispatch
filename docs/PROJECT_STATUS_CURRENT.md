@@ -186,3 +186,6 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 [D212 line-ending diagnosis](engineering/D212_SOURCE_BYTES_DIAGNOSTIC_2026-12-05.json): owner diagnostic core.autocrlf=true and 22/22 raw mismatch files LF_MATCH=True. Actual disposable Linux Git 2.47.3 nine-fixture test: 4/9 baseline exact vs 9/9 corrected archive exact, permanent configuration unchanged. D213 narrow successor proposed, not approved or issued. Raw integrity gates retained; P0 18/20, R0.
 
 [D213 preparation](engineering/D213_LOCAL_COMPILE_PREPARATION.md): exact bounded successor approved, scoped archive EOL correction tested on nine disposable Linux fixtures, 9/9 exact; no Windows compile or physical evidence. P0 90/100, R0.
+
+
+[D213 actual owner-reported compile pass](engineering/D213_LOCAL_COMPILE_01_RESULT.json): exact activation, COMPLETE, 13/13 retained packages, 9/9 build docs, native hash, full fresh audit, locked restore, publish and 20 output hashes, exit 0; 11.09s and 156901161 observed peak bytes. Independent native/static hash cross-check passed; local binary not independently measured. No host, physical R01–09 NOT_RUN. D213 consumed. [Post-compile readiness](engineering/D213_POST_COMPILE_RUNTIME_READINESS.md): guarded direct launcher source preparation next under D211, actual activation/trust separate. P0 18/20, D205 10/10, D208 6/6, R0.
