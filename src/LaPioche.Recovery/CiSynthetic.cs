@@ -11,7 +11,7 @@ internal static class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
-    const string Branch="refs/heads/qa/d205-p1-lifecycle-01";
+    const string Branch="refs/heads/qa/d205-p1-integration-01";
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
@@ -19,8 +19,8 @@ internal static class CiSynthetic
     {
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
-             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-03":Branch)&&
-             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-LIFECYCLE-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")==Branch&&
+             Env("LAP_D203_SYNTHETIC")=="LAP-D205-P1-INTEGRATION-01"&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert,CookieContainer? cookies=null)
@@ -187,10 +187,9 @@ internal static class CiSynthetic
     }
     internal static async Task<int> Run(bool shell=false)
     {
-        Need(!shell,"RETIRED_SHELL_LANE");
         Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-lifecycle-01");
+        var scratch=Path.Combine(temp,shell?"lap-d205-p1-integration-01-browser":"lap-d205-p1-integration-01");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);

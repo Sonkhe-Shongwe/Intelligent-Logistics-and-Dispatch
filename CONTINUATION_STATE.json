@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D205-P1-LIFECYCLE-01-RECONCILED",
-    "parent_sha": "5fad53952da5bd4a9128999720e410b0f5d78c0a",
+    "id": "LAP-D205-P1-INTEGRATION-01-SOURCE",
+    "parent_sha": "2fe63e04e5957b4292a820b4cb28706ff78c2674",
     "date": "2026-12-05",
-    "scope": "Macro Batch I actual lifecycle and regression tests verified; E07/E08 earned and workflow disarmed",
+    "scope": "Macro Batch II source and current-source regression prepared",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
     "scope": "D205 bounded P1 engineering 8/10 verified; P0 90/100 remains active.",
-    "next_action": "Execute macro Batch II E09/E10: review and refine operational shell and truthful session/permission/error/recovery states, reuse exact reviewed browser harness and consolidate current-source auth/schema/functional/browser evidence in one bounded CI job. Preserve 106 requirements, R0, no local execution/P2/formal advance. Credit only verified exits.",
+    "next_action": "Review exact Batch II source and pins, prepare one-use Windows integration CI write-ahead, issue, reconcile/disarm; credit E09/E10 only on qualifying evidence and exit review.",
     "read": [
+      "docs/engineering/D205_P1_INTEGRATION_PACKAGE.md",
       "docs/engineering/D205_LIFECYCLE_01_RESULT.json",
       "docs/engineering/D205_LIFECYCLE_01_WRITE_AHEAD.json",
       "docs/engineering/D205_P1_LIFECYCLE_PACKAGE.md",
@@ -233,7 +234,8 @@
       "D205 auth-01 run 47515816157/job 145660996289 attempt 1 SUCCESS: 13 pins, audit 1/1, clean compilation, A01–04 4/4, M01–06 6/6, S01–09 9/9. No artifacts; disarmed ed0350f0c28b3f6678097fe5dd83663a5b05ae10. No new acceptance, expiry/restore revocation/physical holds retained.",
       "Owner requested macro delivery and visible percentages. Fixed 10-check bounded D205 engineering tracker in scorecard, 6/10 verified at exact recorded scopes, not P1 formal acceptance. Next combine E07/E08 then E09/E10; P0 90/100 unchanged.",
       "Macro Batch I E07/E08 source: explicit Identity admission and legacy backup adoption, startup stamp rotation, fixed cookie expiry, six lifecycle cases and 19 regression cases prepared; NOT_RUN.",
-      "Macro Batch I lifecycle-01 run 47516920279/job 145664414432 attempt 1 SUCCESS, L01–06 6/6 plus A01–04 M01–06 S01–09 19/19, audit 1/1, clean compile, no artifacts. Disarmed cfe2b0fda6471a01007da180004fbb482088e21f. E07/E08 verified, bounded engineering 8/10 (80%), P0 90 unchanged."
+      "Macro Batch I lifecycle-01 run 47516920279/job 145664414432 attempt 1 SUCCESS, L01–06 6/6 plus A01–04 M01–06 S01–09 19/19, audit 1/1, clean compile, no artifacts. Disarmed cfe2b0fda6471a01007da180004fbb482088e21f. E07/E08 verified, bounded engineering 8/10 (80%), P0 90 unchanged.",
+      "Macro Batch II source prepared: explicit session/permission/service modes, protected-state clearing, fixture progress, denial/uncertain-write/session-end browser tests plus 25 existing regression cases. NOT_RUN."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -976,6 +978,10 @@
         "source_status": "CI_VERIFIED",
         "package": "docs/engineering/D205_P1_LIFECYCLE_PACKAGE.md",
         "receipt": "docs/engineering/D205_LIFECYCLE_01_RESULT.json"
+      },
+      "integration_01": {
+        "source_status": "PREPARED_NOT_RUN",
+        "package": "docs/engineering/D205_P1_INTEGRATION_PACKAGE.md"
       }
     }
   },

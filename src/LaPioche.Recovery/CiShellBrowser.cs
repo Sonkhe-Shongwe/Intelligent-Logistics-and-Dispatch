@@ -39,7 +39,7 @@ internal static class CiShellBrowser
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
             foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
             _=await stderr; // never publish browser command lines, passwords, tokens or arbitrary console text.
-            if(child.ExitCode!=0||lines.Count(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal))!=7)throw new InvalidOperationException("BROWSER_ASSERTIONS");
+            if(child.ExitCode!=0||lines.Count(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal))!=10)throw new InvalidOperationException("BROWSER_ASSERTIONS");
         } finally {
             if(!child.HasExited){child.Kill(entireProcessTree:true);await child.WaitForExitAsync();}
         }
