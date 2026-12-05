@@ -205,3 +205,7 @@ The following dated records describe their own historical scope and dependencies
 [D214 compile and physical plan](engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md): D211 dormant fixed-route integration and receipt binding prepared; D214 compile-only approval pending, separate physical activation required. No compilation, physical evidence or acceptance; P0 90/100, R0.
 
 [D214 compile preparation](engineering/D214_LOCAL_COMPILE_PREPARATION.md): approved updated launcher compile-only successor, fixed route wiring and fresh receipt timestamp prepared. No compile or activation evidence; P0 90/100, R0.
+
+## D226 | Current decision-gate review
+
+[Foundation completion review](engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md#d226-foundation-completion-and-decision-gate-review-complete) links latest [74-case integrated evidence](continuation/MILESTONE_CI_04_RESULT.json) to unchanged R01–09 and P1 package dependencies. Current admission binds retired D214; a fresh compile-only successor requires explicit authority. P0.19 NOT_RUN/deferred, P0.20 OPEN, formal P1 unbaselined; 18/20 (90%) unchanged. No new source or runtime verification.

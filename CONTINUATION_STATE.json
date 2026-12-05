@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D225-CUSTOMERS-VERIFIED",
-    "parent_sha": "35a13a419056d8995c1e649532bc1e295884ec2d",
+    "id": "D226-FOUNDATION-GATE-REVIEW-COMPLETE",
+    "parent_sha": "469454fb17e63d51b09468ada18e841f90b7843a",
     "date": "2026-12-05",
-    "scope": "Reconcile exact Milestone CI04; 74 distinct cases, six customer exits; no trigger",
+    "scope": "Read-only evidence bridge and exact retired compile binding review; documentation only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "P1-OVERLAP-D225-CUSTOMERS",
+    "id": "D226-FOUNDATION-GATE-REVIEW",
     "status": "COMPLETE",
-    "scope": "D225 fictional read-only customers, fresh customer-v1 only; no P2 or formal phase.",
-    "next_action": "D225 complete. Owner approval required for a bounded P1 decision-ready local recovery/phase-gate consolidation review (documentation only), or separately authorised P0.19 physical resumption. No further source, P2 or phase authority inferred.",
+    "scope": "Documentation-only phase-gate review; P0.19 deferred and P0.20 OPEN.",
+    "next_action": "Owner decision: approve proposed D227 fresh uniquely bound local compile-only preparation and exact owner handoff; no physical activation or CI authority inferred. If declined, preserve D215 deferral.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/MILESTONE_CI_04_RESULT.json",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
-      "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
+      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
+      "docs/continuation/MILESTONE_CI_04_RESULT.json"
     ],
     "after": [
-      "Milestone CI04 74/74 distinct markers (66 retained + 8 customers); six bounded exits, 679 files/2529 links/106 requirements/two negative fixtures, one audited clean build, 119s, 1392ms hosted restart, zero artifacts. No P-series movement."
+      "D226 review completed; current admission requires retired D214 compile identity; fresh reviewed successor needed. R01–09 NOT_RUN, P0.20 OPEN, formal P1 unbaselined; no new CI or source."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "35a13a419056d8995c1e649532bc1e295884ec2d",
+      "commit": "469454fb17e63d51b09468ada18e841f90b7843a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
