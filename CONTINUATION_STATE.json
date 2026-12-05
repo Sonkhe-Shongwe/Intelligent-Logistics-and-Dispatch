@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D199-WORKSPACE-BUILD-READY",
-    "parent_sha": "c6ffe0546b5a536ab7dbf5baca2d86d6c6efd483",
+    "id": "LAP-P019-D199-WORKSPACE-BUILD-HELD",
+    "parent_sha": "f2dbb930aee3f2caba7ac06edf23c391fb7d36c8",
     "date": "2026-12-05",
-    "scope": "One conditional native build issued through fixed Workspace; old manual transport retired unused; no execution observed",
-    "state": "ISSUED"
+    "scope": "Reconcile actual isolated native Workspace receipt; one conditional D-198 build consumed at platform admission; no compilation or host",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D-199 restore existing Workspace V2.1 foreground task/receipt transport with native PowerShell adapter for unused D-198 build. D-194/D-195 gates retained; D-196 paused. No new execution, Python, installation, CI, host or phase authority.",
-    "next_action": "Owner one-time clean fast-forward sync from existing main clone with fixed native runner, then .\\scripts\\workspace.ps1 run in Administrator Windows PowerShell 5.1 RemoteSigned. No manual file downloads or Python. Await WORKSPACE_RECEIPT_PUBLISHED / WORKSPACE_ALREADY_PUBLISHED then fetch exact receipt branch; if WORKSPACE_STOP or missing output reconcile, never replay. D198 compile-only, no host or phase advancement.",
+    "scope": "D-198/D-199 native Workspace build consumed, HELD at PLATFORM_EXTRA_PUBLISHER; read-only root-cause diagnosis only. D-195 and D-196 holds unchanged; no further build, acquisition, install, CI, host or phase authority.",
+    "next_action": "Inspect six exact pinned additional .NET assemblies' Authenticode status, signer simple name, certificate subject/issuer/thumbprint and file hash read-only on owner Windows; no execution of assemblies, no trust changes. Review material cause and present decision for any new build authority. Do not rerun existing Workspace operation. Automate safe clean fast-forward synchronisation; no routine GitHub Desktop pulls.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D199_WORKSPACE_WRITE_AHEAD.json",
@@ -171,7 +171,8 @@
       "5 December: material ZIP header/runtime selection, C# reference/search path, Explorer query and receipt fixes; exact parent/child source composed, identical shared helpers deduplicated, old route excluded. Single D198 conditional build issued after exact source/write-ahead review; no execution or credit. Final changed-source parsing and actual native gates inside operation.",
       "5 December: owner explicitly confirmed manual BUILD-01 not executed and approved hybrid Workspace route. Manual handoff retired unconsumed, exact old authority/marker/body/pack retained. Native transport-only adapter and source-only Workspace entry point prepared; existing V2.1 live manifest unchanged. No execution or new acceptance.",
       "5 December: found and corrected actual duplicate parent section from unsafe JS replacement in prior unexecuted build; one reservation and exact child-binding check restored. Original child bytes unchanged. D199 native Workspace runner now has fixed invocation, journal, allowlisted receipt and non-force publication; source prepared only, no execution.",
-      "5 December: corrected native source checkpoint independently verified, one D199 Workspace READY activation for same unused D198 build, exact source/write-ahead and isolated receipt ref. No owner execution observed."
+      "5 December: corrected native source checkpoint independently verified, one D199 Workspace READY activation for same unused D198 build, exact source/write-ahead and isolated receipt ref. No owner execution observed.",
+      "5 December: owner screenshot confirms one-time automated clean fast-forward sync and native Workspace receipt publication; exact remote receipt 6c3c6d5b4b4cfa338cca0b622508fcc54f470023 independently matched one-path source parent, pins and write-ahead. HELD PLATFORM_EXTRA_PUBLISHER, reservation created, preparation false, no restore/build or host; one-use operation consumed. Failing assembly/publisher not reported. R0, 18/20 unchanged. Owner reiterates automated pulling; routine manual sync not default."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -826,7 +827,7 @@
   },
   "operation": {
     "id": "LAP-P019-BUILD-01",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "transport": "NATIVE_WORKSPACE",
     "workspace_task": "LAP-P019-BUILD-01-WORKSPACE",
     "authority": "D-198: I approve the proposed native Windows PowerShell/Explorer build orchestration amendment as a replacement for the unused D-194 operation. Preserve all mandatory security, medium-integrity, job containment, D-195 audit, dependency, acceptance and R0 controls. No Python acquisition, installation, CI, host activation or phase advancement. Proceed autonomously within this scope. D-194/D-195 conditional scope unchanged except D-198 exact bootstrap amendment. D-199 owner approved hybrid native Workspace transport; old manual handoff retired owner-confirmed unexecuted, no additional attempt.",
@@ -843,9 +844,9 @@
     "inputs_blob": "367a321d1c6bef2383052c0412eb0fb4b7c3de87",
     "child_blob": "1a0dcf75001defb2f3c3cb3d139e6c5d5969f795",
     "expected_evidence": "Automatically published sanitised receipt at refs/heads/receipts/workspace/lap-p019-build-01-workspace; exact source/manifest/activation identity, native gate, audit, restore/build output, private terminal digest and HELD or REVIEW_REQUIRED. If WORKSPACE_STOP, send exact short code, no repeat. If WORKSPACE_RECEIPT_PUBLISHED or WORKSPACE_ALREADY_PUBLISHED, say next; assistant verifies exact branch/parent/path/content.",
-    "recovery": "Same unused one-use D198 operation. No direct historical manual command. Preserve local journal and original quarantine. If local or publication outcome unknown, reconcile before retry; never re-execute consumed/unknown build. No host or phase change.",
+    "recovery": "Consumed on platform reservation; do not replay. Preserve journal and receipt. Establish exact publisher evidence with read-only inspection; new build requires explicit authority, reviewed correction and fresh write-ahead.",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "previous_operation": {
       "id": "LAP-P019-BUILD-01",
       "state": "RECONCILED",
@@ -2833,6 +2834,29 @@
       "result": "RETIRED_OWNER_CONFIRMED_NOT_RUN",
       "transport": "MANUAL_RETIRED",
       "owner_confirmation": "i havent executed but i have to aks do you think your way was better im not complaianing just aksing whats didderent"
+    },
+    "receipt": {
+      "commit": "6c3c6d5b4b4cfa338cca0b622508fcc54f470023",
+      "blob": "f0e1bce53d2d6d091dfb73a50aa80b53fbe1e30d",
+      "ref": "refs/heads/receipts/workspace/lap-p019-build-01-workspace",
+      "path": "workspace/receipts/LAP-P019-BUILD-01-WORKSPACE.json",
+      "manifest_head": "f2dbb930aee3f2caba7ac06edf23c391fb7d36c8",
+      "source_sha": "c6ffe0546b5a536ab7dbf5baca2d86d6c6efd483",
+      "source_tree": "25b1458c0a296d905cecf07f5649cef759dd1936",
+      "runner_blob": "4aeaf484c4df375bafa65e8fccd550bf91966c23",
+      "activation_blob": "7b63a5d521f380176a4fed0f8fd2ac3eda298b6b",
+      "adapter_blob": "93ba0697042cb999bd9b9652432ec012de1cae02",
+      "result": "HELD",
+      "reason": "PLATFORM_EXTRA_PUBLISHER",
+      "phase": "PLATFORM",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "host_started": false,
+      "receipt_sha256": "28aa09e1617c4bba81bccdf176db81529ccd83ed598dc7d8ff9aaa4386a305bf",
+      "elapsed_seconds": 0.686,
+      "peak_observed_scratch_bytes": 567,
+      "review": "HELD_CONSUMED_NO_REPLAY",
+      "limitations": "No failing assembly label or publisher in sanitised receipt; no restore/build, no host and no P0.19 credit."
     }
   },
   "authority": {
@@ -2842,7 +2866,7 @@
   },
   "workspace": {
     "version": 2,
-    "status": "READY",
+    "status": "RECONCILED",
     "active_task": "LAP-P019-BUILD-01-WORKSPACE",
     "s2_suspended": true,
     "manifest": "workspace/ACTIVE_TASK.json",
@@ -3976,6 +4000,29 @@
       "retained_at": "c6ffe0546b5a536ab7dbf5baca2d86d6c6efd483"
     },
     "native_adapter": "native-p019-build-v1",
-    "native_activation_blob": "7b63a5d521f380176a4fed0f8fd2ac3eda298b6b"
+    "native_activation_blob": "7b63a5d521f380176a4fed0f8fd2ac3eda298b6b",
+    "native_receipt": {
+      "commit": "6c3c6d5b4b4cfa338cca0b622508fcc54f470023",
+      "blob": "f0e1bce53d2d6d091dfb73a50aa80b53fbe1e30d",
+      "ref": "refs/heads/receipts/workspace/lap-p019-build-01-workspace",
+      "path": "workspace/receipts/LAP-P019-BUILD-01-WORKSPACE.json",
+      "manifest_head": "f2dbb930aee3f2caba7ac06edf23c391fb7d36c8",
+      "source_sha": "c6ffe0546b5a536ab7dbf5baca2d86d6c6efd483",
+      "source_tree": "25b1458c0a296d905cecf07f5649cef759dd1936",
+      "runner_blob": "4aeaf484c4df375bafa65e8fccd550bf91966c23",
+      "activation_blob": "7b63a5d521f380176a4fed0f8fd2ac3eda298b6b",
+      "adapter_blob": "93ba0697042cb999bd9b9652432ec012de1cae02",
+      "result": "HELD",
+      "reason": "PLATFORM_EXTRA_PUBLISHER",
+      "phase": "PLATFORM",
+      "reservation_created": true,
+      "preparation_complete": false,
+      "host_started": false,
+      "receipt_sha256": "28aa09e1617c4bba81bccdf176db81529ccd83ed598dc7d8ff9aaa4386a305bf",
+      "elapsed_seconds": 0.686,
+      "peak_observed_scratch_bytes": 567,
+      "review": "HELD_CONSUMED_NO_REPLAY",
+      "limitations": "No failing assembly label or publisher in sanitised receipt; no restore/build, no host and no P0.19 credit."
+    }
   }
 }
