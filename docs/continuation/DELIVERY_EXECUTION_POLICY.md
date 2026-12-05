@@ -85,3 +85,5 @@ D-216 approved narrow standing documentation CI exception: [Cloud Engineering V3
 D217 bounded [Fast CI compile-only lane](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved for reviewed source requests, exact dependencies and full fresh audit. No broader runtime or CI permission; physical deferral unchanged.
 
 D218 bounded [Integration CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 25 non-browser synthetic checks; exact source, locked audit, fictional disposable fixture, no browser/independent process/local/deployment or phase authority.
+
+D219 bounded [Browser CI](CLOUD_ENGINEERING_V3_PROPOSAL.md) approved only for existing 11 synthetic Chromium checks with runner-provided tools, exact reviewed source and full audit. No independent process, owner-local, external provider or phase authority.

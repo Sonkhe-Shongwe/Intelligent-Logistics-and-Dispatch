@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "INTEGRATION-CI-01-REQUESTED",
-    "parent_sha": "f97fd662d691a8dd00fe519ec962174be2fa35a0",
+    "id": "BROWSER-CI-01-REQUESTED",
+    "parent_sha": "d5d52f4d792ad3e051ea7906fc1626fc1d8d48de",
     "date": "2026-12-05",
-    "scope": "Reconcile Fast CI and install bounded existing synthetic integration lane",
+    "scope": "Reconcile Integration CI and establish bounded synthetic Browser CI",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,20 +150,20 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Reconcile actual INTEGRATION-CI-01 run: exact source, audit, compilation, 25 distinct non-browser cases, cleanup and no artifacts. No replay, browser or phase advancement.",
+    "next_action": "Reconcile actual BROWSER-CI-01 run: exact source, audit, compilation, 11 distinct browser cases, cleanup and zero artifacts. No replay, independent process or phase advancement.",
     "read": [
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      ".github/workflows/integration-ci.yml",
-      "scripts/integration-ci.ps1",
-      "docs/continuation/INTEGRATION_CI_REQUEST.json",
-      "docs/continuation/FAST_CI_01_RESULT.json",
+      ".github/workflows/browser-ci.yml",
+      "scripts/browser-ci.ps1",
+      "docs/continuation/BROWSER_CI_REQUEST.json",
+      "docs/continuation/INTEGRATION_CI_01_RESULT.json",
       "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "D217 permanent Fast CI compile-only first request; existing D208 build method reused, no unit-test project.",
-      "Fast CI01 actual PASS: 13 packages, full audit, zero compiler warnings/errors, cleanup, 40s; no runtime.",
-      "D218 existing 25-case non-browser synthetic integration lane requested; browser and independent process excluded."
+      "D218 existing 25-case non-browser synthetic integration lane requested; browser and independent process excluded.",
+      "Integration CI01 actual PASS: 25/25 cases, 53s, 13 packages/full audit/zero compiler warnings or errors/cleanup/zero artifacts.",
+      "D219 existing 11-case browser-only synthetic lane requested; independent process and physical acceptance excluded."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -248,7 +248,7 @@
     }
   },
   "authority": {
-    "approved": "Routing summary only; not execution authority. DECISIONS.md owns explicit approvals, precedence and exact scope; retrieve applicable decisions and archived full approval text before acting. D-155 strict R0/no billing and D-156 proportionate assurance; D-193/D-197 delivery and stable toolchain; D-207 all owner terminals Administrator, separate medium-integrity runtime; D-209/D-210 existing development repo, owner-controlled future visibility/portfolio, no separate private delivery repo; D-203/D-205/D-208 limited synthetic engineering only, completed bounded scope not formal P1 approval; D-215 D214 retired unexecuted, P0.19 deferred not waived, documentation remediation authorised only. D216 standing documentation-only CI mandate approved; no other CI activation, runtime, deployment, acquisition, expenditure or phase advancement. Earlier approvals are not blanket authority; resolve exact applicable scope and disposition. D217 standing reviewed Fast CI compile only, exact locked graph/fresh audit, no runtime, new dependency or phase authority. D218 standing existing non-browser synthetic integration checks only, disposable Windows runner, no physical or phase authority.",
+    "approved": "Routing summary only; not execution authority. DECISIONS.md owns explicit approvals, precedence and exact scope; retrieve applicable decisions and archived full approval text before acting. D-155 strict R0/no billing and D-156 proportionate assurance; D-193/D-197 delivery and stable toolchain; D-207 all owner terminals Administrator, separate medium-integrity runtime; D-209/D-210 existing development repo, owner-controlled future visibility/portfolio, no separate private delivery repo; D-203/D-205/D-208 limited synthetic engineering only, completed bounded scope not formal P1 approval; D-215 D214 retired unexecuted, P0.19 deferred not waived, documentation remediation authorised only. D216 standing documentation-only CI mandate approved; no other CI activation, runtime, deployment, acquisition, expenditure or phase advancement. Earlier approvals are not blanket authority; resolve exact applicable scope and disposition. D217 standing reviewed Fast CI compile only, exact locked graph/fresh audit, no runtime, new dependency or phase authority. D218 standing existing non-browser synthetic integration checks only, disposable Windows runner, no physical or phase authority. D219 standing existing synthetic browser shell checks only, disposable Windows runner; no physical or phase authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
@@ -557,13 +557,30 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-01",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
     "source_basis": "f97fd662d691a8dd00fe519ec962174be2fa35a0",
     "source_tree": "b08742d05b0a53f7346f1eebb1547fdfa160d3ff",
     "scope": "Existing 25 non-browser synthetic integration checks only; no independent process, local proof or deployment",
+    "additional_expenditure_zar": 0,
+    "result": "PASS",
+    "tested_head": "ee6bfc248b401be3a6253d8256c2c08b53fd05f2",
+    "run_id": 47556610085,
+    "job_id": 145788190575,
+    "receipt": "docs/continuation/INTEGRATION_CI_01_RESULT.json",
+    "artifacts": 0
+  },
+  "browser_ci": {
+    "authority": "D-219",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-01",
+    "workflow": ".github/workflows/browser-ci.yml",
+    "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
+    "source_basis": "d5d52f4d792ad3e051ea7906fc1626fc1d8d48de",
+    "source_tree": "98ae458e855b54715e83a133aa55601884e259ff",
+    "scope": "Existing 11 Chromium synthetic shell checks only; no independent process, local proof or deployment",
     "additional_expenditure_zar": 0
   }
 }

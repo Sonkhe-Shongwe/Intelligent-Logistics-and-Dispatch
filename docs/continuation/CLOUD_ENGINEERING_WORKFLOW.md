@@ -49,3 +49,5 @@ D216 first lane verified by [CI02 successful result](DOCUMENT_HEALTH_CI_02_RESUL
 D217 narrow Fast CI compile-only lane: [workflow](../../.github/workflows/fast-ci.yml), [request](FAST_CI_REQUEST.json). Existing D208 build section without process invocation. Standard public windows-2025, no runtime/browser or local activity; other lanes separately gated. No acceptance movement.
 
 D217 [compile success](FAST_CI_01_RESULT.json) verified. D218 [Integration CI](../../.github/workflows/integration-ci.yml) adds existing 25 non-browser synthetic cases only, reuses shared compile-only script, exact new workflow guard. No browser, independent process, physical or phase advance.
+
+D218 [Integration CI success](INTEGRATION_CI_01_RESULT.json) verified. D219 [Browser CI](../../.github/workflows/browser-ci.yml) adds existing 11 browser-only checks, reuses shared compile script and exact shell guard. No independent process, local proof or phase advance.

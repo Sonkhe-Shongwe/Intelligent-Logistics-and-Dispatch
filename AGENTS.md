@@ -42,3 +42,5 @@ For documentation only, follow [approved bounded standing mandate](docs/DECISION
 D217 standing [Fast CI compile-only mandate](docs/DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved) permits deliberate reviewed compile requests, existing exact dependencies and fresh audit. Reconcile each terminal result; no runtime, unit test, new phase or other lane authority.
 
 D218 standing [Integration CI mandate](docs/DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved): existing 25 non-browser synthetic checks only; exact reviewed source, standard public Windows, locked graph/fresh audit, disposable fictional fixture. No physical, browser, independent process or phase authority.
+
+D219 standing [Browser CI mandate](docs/DECISIONS.md#d-219--standing-synthetic-browser-ci-approved): existing 11 synthetic Chromium checks only, shared audited build, disposable fixture and runner Chrome/Node. No independent process, physical, deployment or phase authority.

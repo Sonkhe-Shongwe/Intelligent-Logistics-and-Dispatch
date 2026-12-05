@@ -45,3 +45,11 @@ Owner approved the first documentation-only mandate on 5 December 2026. [Documen
 ## D218 | Integration CI
 
 [Workflow](../../.github/workflows/integration-ci.yml), [script](../../scripts/integration-ci.ps1), [request](INTEGRATION_CI_REQUEST.json). Reuse compile-only script with parameter limited to two known workflows/markers; existing synthetic suite gains narrowly scoped main entry for non-browser only. 25 expected distinct case markers, cleanup and zero artifacts; actual result pending. Historical guarded routes unchanged. Browser and milestone remain proposed.
+
+## D218 verified Integration CI
+
+[Integration CI01 receipt](INTEGRATION_CI_01_RESULT.json): all 25 distinct cases passed, 53 seconds, clean build/full audit/zero artifacts; no browser or independent process.
+
+## D219 | Browser CI
+
+[Workflow](../../.github/workflows/browser-ci.yml), [script](../../scripts/browser-ci.ps1), [request](BROWSER_CI_REQUEST.json). Shared compile script limited to known workflow/marker pairs, existing synthetic browser path authorised only in exact main workflow; 11 distinct case markers, browser cleanup and zero artifacts expected. Actual result pending. Milestone lane remains proposed.

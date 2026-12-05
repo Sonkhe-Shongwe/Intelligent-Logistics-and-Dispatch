@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-01",
+  "source_basis": "d5d52f4d792ad3e051ea7906fc1626fc1d8d48de",
+  "source_tree": "98ae458e855b54715e83a133aa55601884e259ff",
+  "scope": "Existing 11 Chromium synthetic shell checks only; no independent process, local proof or deployment",
+  "runner": "windows-2025",
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+}

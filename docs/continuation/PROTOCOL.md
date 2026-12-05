@@ -101,3 +101,7 @@ Apply exact [D217 mandate](../DECISIONS.md#d-217--standing-fast-ci-compile-only-
 ## D218 | Standing Integration CI
 
 Follow exact [D218 mandate](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved). Existing non-browser suite only; deliberate reviewed marker, exact source/attempt, locked graph/full fresh audit, bounded synthetic localhost, no artifacts or per-run disarm. Reconcile before next request. No phase or physical credit.
+
+## D219 | Standing Browser CI
+
+Follow exact [D219 mandate](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved). Existing browser suite only, deliberate reviewed marker, exact source/attempt, audited graph, existing runner browser and Node, scoped synthetic localhost trust and owned cleanup. No artifacts or per-run disarm. Reconcile before next request; no phase or physical credit.
