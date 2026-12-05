@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-BUILD-02",
+  "decision": "D-200",
+  "state": "ISSUED",
+  "basis_main": "cb8129f0b9186b4bee28cf5dbcb0059afbe92007",
+  "expected_parent_sha": "cb8129f0b9186b4bee28cf5dbcb0059afbe92007",
+  "predecessor": "LAP-P019-BUILD-01",
+  "authority": "D-200 owner approved narrow .NET signer correction and one new conditional compile-only operation; D-194/D-195/D-198/D-199 controls retained, D-196 paused.",
+  "archive_blob": "c10140b3a35420dffabce2d52c1d1e35deb3d2d7",
+  "audit_blob": "986f8eb2e15208baa82576d5c402c8311b40e693",
+  "platform_blob": "b85a72eb964dcd3c6b02f22ca549f12c7536ed08",
+  "parent_blob": "e8e5413b81300ea30117d47517eb266ae52c1e83",
+  "worker_blob": "66d1f954fd3b6e4e363e39fced4d8c34143b567f",
+  "coordinator_blob": "0e08830dca689c7dfec12d33db369196dddc6b7e",
+  "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
+  "payload_blob": "9d8a8080e11069b33307b5d24b137ce0e08ea4c3",
+  "literal_body_blob": "0c9797e1a666f55b5868a44ccc38b5a0a401f3ad",
+  "child_blob": "8d214ad0ad4daf6726f63ffc46fa1450eeb27b3f",
+  "scope": "One new uniquely identified owner-local conditional preflight, locked restore and compile only; same medium-integrity child, owned job, no replay, host, install, Python, CI, policy/trust change or phase advancement.",
+  "limits": {
+    "total_seconds": 1500,
+    "work_seconds": 1440,
+    "temporary_max": 536870912,
+    "work_bytes": 503316480,
+    "free_min": 2147483648,
+    "audit_requests_max": 18
+  },
+  "recovery": "Only exact READY manifest and outer write-ahead; preserve consumed BUILD-01 and all local journals; no replay.",
+  "additional_expenditure_zar": 0,
+  "transport": "D-200_NATIVE_WORKSPACE",
+  "retired_manual_marker_blob": "738f2d14bbead7cc5d392c72bb78dfd573c3d62b"
+}

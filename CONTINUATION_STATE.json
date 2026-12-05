@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D199-SIGNER-DIAGNOSIS",
-    "parent_sha": "0e7fa1d4e7c82312ad33704305e72ca504855ff1",
+    "id": "LAP-P019-D200-SOURCE-PREPARED",
+    "parent_sha": "cb8129f0b9186b4bee28cf5dbcb0059afbe92007",
     "date": "2026-12-05",
-    "scope": "Owner-reported six-file signer diagnosis recorded, exact comparison defect identified; proposed narrow correction and fresh build authority pending",
+    "scope": "D-200 approval and fixed signer correction source prepared; no active build issued",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "Consumed D-198/D-199 operation remains disarmed; six-file read-only signer diagnosis completed; narrow signer admission correction and one new uniquely identified conditional build proposed, awaiting explicit owner approval.",
-    "next_action": "Owner decision: approve narrowly bound .NET signer alternative using six exact label-specific hashes and signer thumbprints, exact subject/issuer and fresh Valid Authenticode under existing Windows trust, with all D-194/D-195/D-198/D-199 controls unchanged; approve one new conditional compile-only operation with new ID and write-ahead. No replay, acquisition, installation, CI, host or phase advancement. If approved, prepare reviewed source and tests, preserve unchanged runner where possible and automate clean fast-forward and receipt publication.",
+    "scope": "D-200 approved source preparation; prior operation remains consumed/disarmed pending independent exact source review and outer write-ahead.",
+    "next_action": "Independently verify corrected D-200 source, exact pins, child/body, predecessor, unique scratch/journal/receipt and unchanged gates; if verified issue one new BUILD-02 via native Workspace.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D199_WORKSPACE_WRITE_AHEAD.json",
@@ -174,7 +174,8 @@
       "5 December: found and corrected actual duplicate parent section from unsafe JS replacement in prior unexecuted build; one reservation and exact child-binding check restored. Original child bytes unchanged. D199 native Workspace runner now has fixed invocation, journal, allowlisted receipt and non-force publication; source prepared only, no execution.",
       "5 December: corrected native source checkpoint independently verified, one D199 Workspace READY activation for same unused D198 build, exact source/write-ahead and isolated receipt ref. No owner execution observed.",
       "5 December: owner screenshot confirms one-time automated clean fast-forward sync and native Workspace receipt publication; exact remote receipt 6c3c6d5b4b4cfa338cca0b622508fcc54f470023 independently matched one-path source parent, pins and write-ahead. HELD PLATFORM_EXTRA_PUBLISHER, reservation created, preparation false, no restore/build or host; one-use operation consumed. Failing assembly/publisher not reported. R0, 18/20 unchanged. Owner reiterates automated pulling; routine manual sync not default.",
-      "5 December: owner-reported six exact additional assemblies all Authenticode Valid, simple name .NET, organisation Microsoft Corporation, Microsoft Code Signing PCA 2024 issuer; two exact signer thumbprints and six SHA256 hashes captured in docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json. Initial diagnostic parser error corrected without build replay. Exact simple-name gate defect established, not independent trust verification. Fresh narrowly bound correction and new compile-only authority proposed; no activation, score unchanged."
+      "5 December: owner-reported six exact additional assemblies all Authenticode Valid, simple name .NET, organisation Microsoft Corporation, Microsoft Code Signing PCA 2024 issuer; two exact signer thumbprints and six SHA256 hashes captured in docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json. Initial diagnostic parser error corrected without build replay. Exact simple-name gate defect established, not independent trust verification. Fresh narrowly bound correction and new compile-only authority proposed; no activation, score unchanged.",
+      "5 December: D-200 explicit approval recorded; narrow signer pin alternative and unique BUILD-02 source prepared; original literal body and child reconstructed against prior Git identities, new child only ID changed; no runtime/parser claim or active operation."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -825,6 +826,20 @@
           "activation_blob": "7b63a5d521f380176a4fed0f8fd2ac3eda298b6b"
         }
       }
+    },
+    "d200_prepared": {
+      "platformBlob": "b85a72eb964dcd3c6b02f22ca549f12c7536ed08",
+      "coordBlob": "0e08830dca689c7dfec12d33db369196dddc6b7e",
+      "childBlob": "8d214ad0ad4daf6726f63ffc46fa1450eeb27b3f",
+      "bodyBlob": "0c9797e1a666f55b5868a44ccc38b5a0a401f3ad",
+      "markerBlob": "7b1cb5125ec8b3d396486cf560839c4399a2a3b1",
+      "packBlob": "a65259d48dc93194e19760721307fa575cfa77a5",
+      "adapterBlob": "d627557d49887e6a316764bff46a58b1d583dd7e",
+      "runnerBlob": "ae27517e5b9245ba31c2c26827359ca0ff382a6f",
+      "prior": "LAP-P019-BUILD-01",
+      "id": "LAP-P019-BUILD-02",
+      "approval": "I approve the proposed narrow .NET signer validation correction and one new uniquely identified conditional build. Preserve all existing security, audit, privilege, dependency and R0 controls. Automate synchronisation and receipt publication. No installation, CI, host activation or phase advancement. Proceed autonomously within this scope.",
+      "basis": "cb8129f0b9186b4bee28cf5dbcb0059afbe92007"
     }
   },
   "operation": {
