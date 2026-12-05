@@ -622,3 +622,8 @@ D-211: one narrow exact reviewed Administrator compile-only restore/build/publis
 ## D-212 | Narrow Git LFS isolation and one compile-only successor (APPROVED)
 
 5 December 2026. Owner replied "okay next" directly to the D-212 correction/approval proposal. Interpreted as approval of exactly that bounded successor, not wider permission. [Diagnostic and scope](engineering/D211_GIT_CONFIG_DIAGNOSTIC_2026-12-05.json). Admit only the four observed system/global LFS keys; process-scoped inert overrides for clean/smudge/process and required=false, verify effective values, hold active filter attributes, preserve permanent configuration. Retain all D211 essential gates, one new unique compile-only operation with isolated stage and write-ahead, existing 13 archives/SDK, fresh audit and original caps. D211 consumed; no replay. No acquisition, installation, trust/ACL/UAC change, elevated app/browser, CI, distribution, deployment, physical activation or phase advancement. Strict R0. Actual Windows execution pending.
+
+
+## D-213 | Narrow source archive correction (APPROVED)
+
+5 December 2026. D-213: Owner explicitly replied 'i approve' to the exact bounded D213 proposal. One unique Administrator compile-only successor retaining D212 scoped LFS isolation and all prior gates; command-scoped core.autocrlf=false and core.eol=lf for source archive; exact raw Git blob checks retained; sanitized relative mismatch name; unique staging/write-ahead. Existing SDK and 13 archives, fresh audit, locked restore/publish, output verification, original caps. D211/D212 consumed, no replay. No new dependency acquisition, installation, trust/ACL/UAC change, elevated app/browser runtime, CI, distribution, deployment, physical activation or phase advancement. R0.
