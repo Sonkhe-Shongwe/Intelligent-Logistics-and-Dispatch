@@ -97,3 +97,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | First integrated application shell browser success
 
 [Run 47508821930](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47508821930) passed B01–08 after reviewed executable handoff correction: genuine login, persisted transaction render, actual page reload/session, 1366/514 CSS-pixel reflow, unavailable/recovery state, logout denial, server state oracle and protected key checks, scratch cleanup. [Exact receipt](engineering/D203_SHELL_03_RESULT.json). Headless emulation only; not ordinary owner browser trust, physical outage, visual/keyboard or process restart proof. Prior failed attempts retained, workflow disarmed. P0 90/100; P1 overlap source/functional progress only. Next prioritise safe local delivery-path review.
+
+## D-203 | Local delivery-path review
+
+[Route selection and bounded approval proposal](engineering/D203_LOCAL_DELIVERY_PATH_REVIEW.md): conventional existing-user non-elevated build from previously acquired private archives preferred; D160 and D194/195 local implementation amendments require explicit approval. No binary distribution, trust change, acquisition or execution. Current trusted cert, local archive/toolchain readiness and historical unknown child reconciliation held. P0.19 NOT_RUN, P0.20 OPEN, 90/100 unchanged.
