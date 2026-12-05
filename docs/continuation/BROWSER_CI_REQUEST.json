@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-01",
-  "source_basis": "d5d52f4d792ad3e051ea7906fc1626fc1d8d48de",
-  "source_tree": "98ae458e855b54715e83a133aa55601884e259ff",
-  "scope": "Existing 11 Chromium synthetic shell checks only; no independent process, local proof or deployment",
+  "request_id": "BROWSER-CI-02",
+  "source_basis": "55696920c2c9a22994d14a9eeaeac95ebb39c2b2",
+  "source_tree": "d720a99995da87082afb0b920629cd9778fda74c",
+  "scope": "D223 overview: 17 retained Chromium synthetic browser cases plus O01–04; no independent process, local proof or deployment",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
