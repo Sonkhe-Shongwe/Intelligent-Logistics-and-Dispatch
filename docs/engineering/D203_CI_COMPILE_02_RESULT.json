@@ -1,0 +1,41 @@
+{
+  "run_id": 47504962522,
+  "job_id": 145627054107,
+  "run_attempt": 1,
+  "result": "SUCCESS",
+  "activation_sha": "518c015a35913cac8521b7ce8c926687b368bb7c",
+  "source_sha": "9196927d6f442bac772c86c3b95c03442ea0e2e8",
+  "source_tree": "05f3d3719ec4410d6ba55f594d5638d3ab28b6a9",
+  "runner": "windows-2025",
+  "runner_image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "package_hashes_verified": 13,
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "reviewed_build_documents": 9,
+  "expected_imports": 2,
+  "compilation": "PASS",
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "0ea82488660a02513f9b56fde0c8dc520f4d95d8453c440bfa26c45f9fba250c",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "host_started": false,
+  "functional_tests": "NOT_RUN",
+  "physical_acceptance": "NOT_RUN",
+  "artifact_count": 0,
+  "persistent_cache": false,
+  "disarm_commit": "2d68a861c80b85c3223b71cbb1e69199f72747b9",
+  "run_started_at": "2026-12-05T09:34:42Z",
+  "run_completed_at": "2026-12-05T09:35:12Z",
+  "additional_expenditure_zar": 0,
+  "limitations": "Build evidence only; fresh audit found no admitted graph warnings, not full security certification. CI output discarded, no owner-local binary; no runtime tests, local browser trust or physical recovery. Checkout Node20 deprecation notice not compiler warning. Prior unknown local child remains preserved."
+}
