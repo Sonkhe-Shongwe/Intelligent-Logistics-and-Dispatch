@@ -1,4 +1,4 @@
-// D211 source-only preparation. No entry point or authorisation to run.
+// D227 compile-only successor binding. Physical activation still requires separate approval.
 using System.Diagnostics;
 using System.Security.AccessControl;
 using System.Security.Cryptography;
@@ -53,7 +53,7 @@ internal static class LocalRecoveryAdmission
         byte[] bytes=new byte[(int)stream.Length];stream.ReadExactly(bytes);
         Need(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()==expectedHash,"ACTIVATION_HASH");
         var d=JsonSerializer.Deserialize<Descriptor>(bytes)??throw new InvalidOperationException("ACTIVATION_JSON");
-        Need(d.Operation==expectedOperation&&Hex(d.SourceSha,40)&&Hex(d.ActivationSha,40)&&d.CompileOperation=="LAP-D214-LOCAL-COMPILE-01"&&Hex(d.CompileActivationSha,40)&&Hex(d.CompileReceiptHash,64)&&Hex(d.CurrentSafetyReceiptHash,64)&&Hex(d.CertificateHash,64)&&d.Port is >=49152 and <=65535,"ACTIVATION_BINDING");
+        Need(d.Operation==expectedOperation&&Hex(d.SourceSha,40)&&Hex(d.ActivationSha,40)&&d.CompileOperation=="LAP-D227-LOCAL-COMPILE-01"&&Hex(d.CompileActivationSha,40)&&Hex(d.CompileReceiptHash,64)&&Hex(d.CurrentSafetyReceiptHash,64)&&Hex(d.CertificateHash,64)&&d.Port is >=49152 and <=65535,"ACTIVATION_BINDING");
         LocalRecoveryProcess.Admit(token,d.Sid,d.Session);
         foreach(var (name,hash) in new[]{("compile-receipt.json",d.CompileReceiptHash),("current-safety.json",d.CurrentSafetyReceiptHash)}){
             var path=Path.Combine(root,name);Private(path,d.Sid);Need(Hash(path)==hash,"ACTIVATION_RECEIPT_HASH");
@@ -61,6 +61,7 @@ internal static class LocalRecoveryAdmission
         using var compile=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"compile-receipt.json")));
         var c=compile.RootElement;
         Need(c.GetProperty("id").GetString()==d.CompileOperation&&c.GetProperty("source_head").GetString()==d.CompileActivationSha&&
+            c.GetProperty("source_sha").GetString()==d.SourceSha&&Hex(c.GetProperty("source_tree").GetString(),40)&&
             c.GetProperty("result").GetString()=="REVIEW_REQUIRED"&&c.GetProperty("stage").GetString()=="COMPLETE"&&
             c.GetProperty("admin").GetBoolean()&&c.GetProperty("archive_count").GetInt32()==13&&
             c.GetProperty("archive_bytes").GetInt64()==31104361&&c.GetProperty("build_document_count").GetInt32()==9&&

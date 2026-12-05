@@ -1,5 +1,5 @@
-// D211 source-only preparation. Program.Main does not call this dispatcher.
-// Future D214 compile-only approval may connect ONLY these two fixed routes.
+// D214 connected only these two fixed routes; D227 updates the compile admission binding.
+// No ordinary runtime or physical activation is authorised by compilation.
 // Runtime requires separate approval and an independently pinned local descriptor.
 using System.Diagnostics;
 using System.Globalization;
