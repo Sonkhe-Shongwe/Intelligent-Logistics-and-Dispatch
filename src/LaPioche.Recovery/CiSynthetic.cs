@@ -11,7 +11,7 @@ internal static class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
-    const string Branch="refs/heads/qa/d205-p1-auth-01";
+    const string Branch="refs/heads/qa/d205-p1-lifecycle-01";
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
@@ -20,7 +20,7 @@ internal static class CiSynthetic
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
              Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-03":Branch)&&
-             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-AUTH-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-LIFECYCLE-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert,CookieContainer? cookies=null)
@@ -74,6 +74,13 @@ internal static class CiSynthetic
         Need(response.Headers.TryGetValues("Set-Cookie",out var values)&&values.Any(x=>x.StartsWith("__Host-LapP019=")&&x.Contains("; secure",StringComparison.OrdinalIgnoreCase)&&x.Contains("; httponly",StringComparison.OrdinalIgnoreCase)&&x.Contains("samesite=strict",StringComparison.OrdinalIgnoreCase)),"COOKIE_FLAGS");
         return await Token(client);
     }
+    sealed class CiClock:TimeProvider
+    {
+        long offset;
+        public override DateTimeOffset GetUtcNow()=>DateTimeOffset.UtcNow.AddTicks(Interlocked.Read(ref offset));
+        internal void Advance(TimeSpan delta)=>Interlocked.Add(ref offset,delta.Ticks);
+    }
+    static void LifecyclePass(string code)=>Console.WriteLine("D205_LIFECYCLE_PASS "+code);
     static void AuthPass(string code)=>Console.WriteLine("D205_AUTH_PASS "+code);
     static void WriterGrant(string root,bool grant)
     {
@@ -155,13 +162,35 @@ internal static class CiSynthetic
         var finalHash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source)));
         Need(sourceHash==finalHash,"SOURCE_BACKUP_BYTES");Mark("M06_ORIGINAL_BACKUP_PRESERVED");
         Console.WriteLine("D205_SCHEMA_PASS_TOTAL checks=6");
+        IdentitySchema.Admit(Connection(source),false);LifecyclePass("L01_IDENTITY_VERSION_ADMITTED");
+        var oldIdentity=Clone("identity-legacy");Sql(oldIdentity,"DROP TABLE p_identity_schema_history");
+        try{IdentitySchema.Admit(Connection(oldIdentity),false);throw new Exception("IDENTITY_LEGACY_ADMITTED");}
+        catch(InvalidOperationException e) when(e.Message=="IDENTITY_SCHEMA_MISSING"){}
+        LifecyclePass("L02_UNVERSIONED_DENIED");
+        var identityBackup=Path.Combine(scratch,"identity-pre-migration.db");
+        IdentitySchema.AdoptLegacy(Connection(oldIdentity),identityBackup);
+        IdentitySchema.Admit(Connection(oldIdentity),false);
+        Need(Store(oldIdentity).Snapshot()==saved&&Store(identityBackup).Snapshot()==saved&&
+            Scalar(identityBackup,"SELECT count(*) FROM sqlite_master WHERE name='p_identity_schema_history'")=="0"&&
+            Scalar(oldIdentity,"SELECT SecurityStamp FROM AspNetUsers")==Scalar(identityBackup,"SELECT SecurityStamp FROM AspNetUsers")&&
+            Scalar(oldIdentity,"SELECT PasswordHash FROM AspNetUsers")==Scalar(identityBackup,"SELECT PasswordHash FROM AspNetUsers"),"IDENTITY_MIGRATION_PARITY");
+        LifecyclePass("L03_LEGACY_BACKUP_AND_ADOPTION");
+        var unknownIdentity=Clone("identity-future");Sql(unknownIdentity,"UPDATE p_identity_schema_history SET version=99");
+        try{IdentitySchema.Admit(Connection(unknownIdentity),false);throw new Exception("IDENTITY_FUTURE_ADMITTED");}
+        catch(InvalidOperationException e) when(e.Message=="IDENTITY_SCHEMA_VERSION"){}
+        Need(Scalar(unknownIdentity,"SELECT version FROM p_identity_schema_history")=="99","IDENTITY_FUTURE_MUTATED");
+        var drift=Clone("identity-drift");Sql(drift,"DROP INDEX UserNameIndex");
+        try{IdentitySchema.Admit(Connection(drift),false);throw new Exception("IDENTITY_DRIFT_ADMITTED");}
+        catch(InvalidOperationException e) when(e.Message=="IDENTITY_CATALOGUE"){}
+        Need(Store(source).Snapshot()==saved&&sourceHash==Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(source))),"IDENTITY_SOURCE_BACKUP_MUTATED");
+        LifecyclePass("L04_UNKNOWN_VERSION_AND_DRIFT_DENIED");
     }
     internal static async Task<int> Run(bool shell=false)
     {
         Need(!shell,"RETIRED_SHELL_LANE");
         Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-auth-01");
+        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-lifecycle-01");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
@@ -201,6 +230,8 @@ internal static class CiSynthetic
                 return 0;
             }
             State? checkpoint=null,final=null;
+            string? oldTicket=null;
+            var clock=new CiClock();
             Need(await Program.RunHost(root,fixture,web,Port,cert,async(store,keys)=>{
                 var cookies=new CookieContainer();
                 using var client=Client(cert,cookies);
@@ -238,6 +269,7 @@ internal static class CiSynthetic
                 Need(keys(),"DPAPI_KEYS");
                 Need(store.BackupTo(Path.Combine(root,"isolated-backup.db"))==checkpoint,"BACKUP_PARITY");Pass("S05_BACKUP_INTEGRITY_DIGEST");
                 var cookie=cookies.GetCookies(new Uri(Origin))["__Host-LapP019"]??throw new InvalidOperationException("SESSION_COOKIE");
+                oldTicket=cookie.Value;
                 var replayCookies=new CookieContainer();
                 replayCookies.Add(new Uri(Origin),new Cookie(cookie.Name,cookie.Value,"/"){Secure=true,HttpOnly=true});
                 using var copied=Client(cert,replayCookies);
@@ -263,19 +295,34 @@ internal static class CiSynthetic
                 Pass("S07_HOST_REOPEN_RESUME");
             })==0,"SECOND_HOST_EXIT");
             Need(await Program.RunHost(restored,fixture,web,Port,cert,async(store,keys)=>{
+                var staleJar=new CookieContainer();
+                staleJar.Add(new Uri(Origin),new Cookie("__Host-LapP019",oldTicket??throw new InvalidOperationException("OLD_TICKET"),"/"){Secure=true,HttpOnly=true});
+                using var stale=Client(cert,staleJar);
+                await Status(stale,HttpMethod.Get,"/api/state/W1",401);
+                await Status(stale,HttpMethod.Post,"/api/step/W1",401,new {eventId="E03",quantity=1});
+                Need(store.Snapshot()==saved,"RESTORE_DENIAL_MUTATED");
                 using var client=Client(cert);
                 var token=await Login(client,password);
                 Need(keys()&&await Snapshot(client)==saved&&store.Snapshot()==saved,"RESTORED_PARITY");
+                LifecyclePass("L05_RESTORED_OLD_TICKET_DENIED_NEW_LOGIN");
                 var replay=await Step(client,token,"E03",1,200,"committed");
                 Check(replay,3,4,30);Need(replay==final,"RESTORED_FINAL_DIGEST");
                 Pass("S08_RESTORED_BACKUP_RESUME");
+                clock.Advance(TimeSpan.FromMinutes(29));
+                Need(await Snapshot(client)==replay,"PRE_EXPIRY");
+                clock.Advance(TimeSpan.FromMinutes(2));
+                await Status(client,HttpMethod.Get,"/api/state/W1",401);
+                await Status(client,HttpMethod.Post,"/api/step/W1",401,new {eventId="E03",quantity=1},token);
+                Need(store.Snapshot()==replay,"EXPIRY_MUTATED");
+                using(var freshClient=Client(cert)){await Login(freshClient,password);Need(await Snapshot(freshClient)==replay,"EXPIRY_RELOGIN");}
+                LifecyclePass("L06_CONTROLLED_CLOCK_EXPIRY");
                 using var locked=Client(cert);
                 var lockedToken=await Token(locked);
                 for(int i=0;i<3;i++)await Status(locked,HttpMethod.Post,"/login",401,new {user="fictional-writer",password="wrong-synthetic-password"},lockedToken);
                 await Status(locked,HttpMethod.Post,"/login",401,new {user="fictional-writer",password},lockedToken);
                 await Status(locked,HttpMethod.Get,"/api/state/W1",401);
                 Need(store.Snapshot()==replay,"LOCKOUT_MUTATED");AuthPass("A04_REAL_LOCKOUT");
-            })==0,"RESTORED_HOST_EXIT");
+            },clock)==0,"RESTORED_HOST_EXIT");
         }finally {
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
             Directory.Delete(scratch,true);
@@ -284,6 +331,7 @@ internal static class CiSynthetic
         }
         Pass("S09_CLEANUP");
         Console.WriteLine("D205_AUTH_PASS_TOTAL checks=4");
+        Console.WriteLine("D205_LIFECYCLE_PASS_TOTAL checks=6");
         Console.WriteLine("D203_FUNCTIONAL_PASS checks=9 physical_acceptance=NOT_RUN process_restart=NOT_RUN");
         return 0;
     }

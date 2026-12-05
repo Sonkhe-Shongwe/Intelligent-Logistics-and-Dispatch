@@ -55,8 +55,9 @@ static class Program
         using var cert=found[0];
         return await RunHost(root,fixturePath,webRoot,port,cert,null);
     }
-    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic)
+    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null)
     {
+        Need(syntheticClock is null||synthetic is not null,"CLOCK_SCOPE");
         var fbytes=File.ReadAllBytes(fixturePath);
         var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");
         Need(fixture.fixture_id=="LAP-P019-RECOVERY-1"&&fixture.fictional&&fixture.workspace=="W1"&&fixture.denied_workspace=="W2"&&fixture.initial_stock==10&&fixture.initial_cursor==0&&fixture.events.SequenceEqual(new[]{new EventSpec("E01",10,3,7),new EventSpec("E02",20,2,5),new EventSpec("E03",30,1,4)}),"FIXTURE_IDENTITY");
@@ -94,9 +95,12 @@ static class Program
             o.Password.RequiredLength=16;
         }).AddEntityFrameworkStores<ProofDb>();
         b.Services.AddDataProtection().SetApplicationName("LAP-P019-RECOVERY-1").PersistKeysToFileSystem(new DirectoryInfo(keys)).ProtectKeysWithDpapi();
-        b.Services.Configure<SecurityStampValidatorOptions>(o=>o.ValidationInterval=TimeSpan.Zero);
+        b.Services.Configure<SecurityStampValidatorOptions>(o=>{o.ValidationInterval=TimeSpan.Zero;if(syntheticClock is not null)o.TimeProvider=syntheticClock;});
         b.Services.ConfigureApplicationCookie(o=>{
             o.ExpireTimeSpan=TimeSpan.FromMinutes(30);o.SlidingExpiration=false;
+            if(syntheticClock is not null)o.TimeProvider=syntheticClock;
+            // Keep framework validation and refreshed claims, but never renew the ticket.
+            o.Events.OnValidatePrincipal=async ctx=>{await SecurityStampValidator.ValidatePrincipalAsync(ctx);ctx.ShouldRenew=false;};
             o.Cookie.Name="__Host-LapP019";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;
             o.Events.OnRedirectToLogin=c=>{c.Response.StatusCode=401;return Task.CompletedTask;};
             o.Events.OnRedirectToAccessDenied=c=>{c.Response.StatusCode=403;return Task.CompletedTask;};
@@ -121,15 +125,20 @@ static class Program
                 Need((await roles.CreateAsync(new IdentityRole("writer"))).Succeeded,"ROLE_SEED");
                 var u=new IdentityUser{UserName="fictional-writer"};
                 Need((await users.CreateAsync(u,pw!)).Succeeded&& (await users.AddToRoleAsync(u,"writer")).Succeeded,"USER_SEED");
+                IdentitySchema.Admit(connection,true);
                 store.Initialise(true);
                 using(var m=new FileStream(marker,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
                     var bytes=System.Text.Encoding.UTF8.GetBytes(hash);m.Write(bytes);m.Flush(true);
                 }
             } else {
+                IdentitySchema.Admit(connection,false);
                 var existing=await users.FindByNameAsync("fictional-writer");
                 Need(existing is not null&&await users.IsInRoleAsync(existing,"writer"),"USER_MISSING");
                 Need(Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret")),"KEYS_NOT_PROTECTED");
                 store.Initialise(false);
+                // A restored backup may contain old stamps and keys. Invalidate all
+                // account tickets on every existing-database startup before listening.
+                Need((await users.UpdateSecurityStampAsync(existing!)).Succeeded,"STARTUP_SESSION_REVOCATION");
             }
         }
         app.Use(async (ctx,next)=>{

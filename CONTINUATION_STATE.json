@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D205-MACRO-DELIVERY-TRACKING",
-    "parent_sha": "03f47e42e2c1faaa55e7ddd2bdf95844ae827cc4",
+    "id": "LAP-D205-P1-LIFECYCLE-01-SOURCE",
+    "parent_sha": "ab2b7e383375cc0b546d13fff069ec27711284cf",
     "date": "2026-12-05",
-    "scope": "Owner-requested macro delivery reporting baseline and grouped P1 next work, no acceptance or authority change",
+    "scope": "Macro Batch I E07/E08 source and targeted tests prepared",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,8 +150,9 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
     "scope": "D205 P1 overlap: recovery schema and scoped authentication verified in CI; physical P0.19 held.",
-    "next_action": "Execute D205 macro Batch I: E07 Identity schema lifecycle and E08 secure restore-time session invalidation/controlled-clock expiry as one coherent source/test package; review exact pins and publish one bounded CI write-ahead, reconcile and disarm. Then Batch II E09/E10 shell and consolidated regression. Track verified exits in scorecard; no local execution/P2/formal phase advance.",
+    "next_action": "Review exact lifecycle-01 source diff and pins, issue one source-bound standard Windows CI operation after write-ahead, reconcile/disarm, credit E07/E08 only on verified exits.",
     "read": [
+      "docs/engineering/D205_P1_LIFECYCLE_PACKAGE.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/engineering/D205_AUTH_01_RESULT.json",
@@ -228,7 +229,8 @@
       "D205 persistence-01 run 47511618505/job 145647958520 attempt 1 SUCCESS: exact source, 13 pins, audit 1/1, locked restore, 0 compiler warnings/errors, M01–06 6/6 and S01–09 9/9, no artifacts. Checkout deprecation warning separate. QA workflow disarmed 2848c109924b02a43a05178cf09b7f8e64e5507e; no new acceptance, physical/process restart NOT_RUN.",
       "D205 auth-01 source prepared: framework stamp validation, account-wide logout revocation, fresh role/stamp checks inside serial gate, bounded credentials and A01–04 tests; no runtime or new acceptance.",
       "D205 auth-01 run 47515816157/job 145660996289 attempt 1 SUCCESS: 13 pins, audit 1/1, clean compilation, A01–04 4/4, M01–06 6/6, S01–09 9/9. No artifacts; disarmed ed0350f0c28b3f6678097fe5dd83663a5b05ae10. No new acceptance, expiry/restore revocation/physical holds retained.",
-      "Owner requested macro delivery and visible percentages. Fixed 10-check bounded D205 engineering tracker in scorecard, 6/10 verified at exact recorded scopes, not P1 formal acceptance. Next combine E07/E08 then E09/E10; P0 90/100 unchanged."
+      "Owner requested macro delivery and visible percentages. Fixed 10-check bounded D205 engineering tracker in scorecard, 6/10 verified at exact recorded scopes, not P1 formal acceptance. Next combine E07/E08 then E09/E10; P0 90/100 unchanged.",
+      "Macro Batch I E07/E08 source: explicit Identity admission and legacy backup adoption, startup stamp rotation, fixed cookie expiry, six lifecycle cases and 19 regression cases prepared; NOT_RUN."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -966,6 +968,10 @@
         "source_status": "CI_VERIFIED",
         "package": "docs/engineering/D205_P1_AUTH_PACKAGE.md",
         "receipt": "docs/engineering/D205_AUTH_01_RESULT.json"
+      },
+      "lifecycle_01": {
+        "source_status": "PREPARED_NOT_RUN",
+        "package": "docs/engineering/D205_P1_LIFECYCLE_PACKAGE.md"
       }
     }
   },
