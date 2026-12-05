@@ -1,0 +1,57 @@
+{
+  "run_id": 47506658711,
+  "job_id": 145632367162,
+  "run_attempt": 1,
+  "result": "SUCCESS",
+  "activation_sha": "27808a82ef647ddbe0829d29a2f2574c6730e06d",
+  "source_sha": "50f46bd3ee98e836510879a23eb6e0b4e58b911d",
+  "source_tree": "34dede7894ced2b4dc6c83019cc43cdda53ae3ef",
+  "runner": "windows-2025",
+  "runner_image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "package_hashes_verified": 13,
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "reviewed_build_documents": 9,
+  "expected_imports": 2,
+  "compilation": "PASS",
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "4034619f46a980a1da5ab8fde7e52aa871af57744f74f077196fe4dd7c6cbf80",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "tls_temporary_user_key_import": "PASS",
+  "host_started": true,
+  "functional_tests": {
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      "S01_HEALTH_SHELL_ANONYMOUS_DENIAL",
+      "S02_REAL_IDENTITY_LOGIN_COOKIE",
+      "S03_SCOPE_CSRF_NO_MUTATION",
+      "S04_COMMIT_DUPLICATE_CONFLICT_ORDER",
+      "S05_BACKUP_INTEGRITY_DIGEST",
+      "S06_LOGOUT",
+      "S07_HOST_REOPEN_RESUME",
+      "S08_RESTORED_BACKUP_RESUME",
+      "S09_CLEANUP"
+    ]
+  },
+  "physical_acceptance": "NOT_RUN",
+  "process_restart": "NOT_RUN",
+  "artifact_count": 0,
+  "persistent_cache": false,
+  "disarm_commit": "67663d04c84725d6569d3c1d43194fb740103189",
+  "run_started_at": "2026-12-05T09:54:48Z",
+  "run_completed_at": "2026-12-05T09:55:30Z",
+  "additional_expenditure_zar": 0,
+  "limitations": "Actual HTTPS, Identity, scoped denial, SQLite transaction, backup, host-instance reopen and restoration verified on disposable hosted Windows. Temporary native user key correction resolved observed handshake failure, specific prior root cause not proven by server logs. No browser rendering, process restart, owner machine trust, physical outage or complete P0.19 acceptance. No owner-local binary. Prior failed operation and unknown historical child retained."
+}

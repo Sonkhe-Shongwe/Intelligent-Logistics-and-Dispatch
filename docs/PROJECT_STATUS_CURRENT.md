@@ -81,3 +81,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | First synthetic functional attempt
 
 [Run 47505770782](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47505770782) failed at the first HTTPS handshake after successful fresh audit and compilation (0 warnings/errors). [Exact receipt](engineering/D203_CI_FUNCTIONAL_01_RESULT.json). S01–09: 0 PASS, physical NOT_RUN. Unique workflow disarmed; no replay. TLS root cause remains unconfirmed. P0 90/100 unchanged.
+
+## D-203 | First successful synthetic functional recovery foundation
+
+[Run 47506658711](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47506658711) passed all nine synthetic checks following targeted temporary Windows user-key import correction. [Exact receipt](engineering/D203_CI_FUNCTIONAL_02_RESULT.json). Actual HTTPS, Identity, scoped denial, SQLite transaction, backup, host reopen/restore and cleanup verified; no process restart, browser rendering or physical recovery evidence. P0 90/100 unchanged. Continue limited reusable P1 foundation scope only.
