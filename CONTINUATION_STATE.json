@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D207-ADMIN-ONLY-OWNER-TERMINALS",
-    "parent_sha": "634f52ceda0a48d22f7e9ec4d23f158029f141b1",
+    "id": "LAP-D207-COMPATIBLE-DELIVERY-REVIEW",
+    "parent_sha": "9cf3c5462e601f028932754899d9c4147e9f09a8",
     "date": "2026-12-05",
-    "scope": "Binding owner terminal constraint recorded, ordinary-shell route retired; security and evidence preserved",
+    "scope": "D207 alternative delivery review and proposed bounded P1-E synthetic process proof; no new authority",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D207 binding Administrator-only owner terminals; D204/D206 retired, P0 physical delivery blocked; P0 90/100, D205 10/10.",
-    "next_action": "Review a materially different compatible R0 delivery route under D207 Administrator-only owner terminal constraint. No clarification of CMD opening method, ordinary-shell handoff, repeat or local execution. Preserve independently verified medium-integrity build/runtime, historical D202 unknown, TLS, exact dependencies and rights gates. If no compatible authorised route, present precise dependency/decision and hold; no elevated fallback, trust/UAC changes, distribution, deployment, new CI, P2 or phase advancement.",
+    "scope": "D207 compatible delivery review complete; P0 physical route remains held; proposed P1-E hosted process proof and private R0 delivery feasibility review awaiting approval.",
+    "next_action": "Await explicit owner approval of bounded P1-E hosted actual process-restart/launcher negatives plus read-only compatible private delivery review, per docs/engineering/D207_COMPATIBLE_DELIVERY_AND_PROCESS_PROOF_REVIEW.md. No local command, repeat, build or CI activation until exact approved source/write-ahead. Preserve D207, medium integrity, rights/TLS/D202 unknown, R0 and mandatory physical R01–09. No artifact, distribution, deployment, P2 or phase advancement.",
     "read": [
+      "docs/engineering/D207_COMPATIBLE_DELIVERY_AND_PROCESS_PROOF_REVIEW.md",
       "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
       "docs/DECISIONS.md",
       "docs/engineering/D206_LOCAL_READY_01_RESULT.json",
@@ -249,7 +250,8 @@
       "D206 exact owner approval recorded; new successor readiness helper preserves D204 gates and adds exact CMD parent/session/owner and activation bindings. Source and fixed command template only; no new operation issued, no Windows execution or acceptance.",
       "D206 source independently verified: 5 domain bodies and helper equality, exact pinned graph, CMD parent/session/owner and activation binding, no active workflow, preserved historical state. One read-only readiness issued; actual Windows parser/runtime and owner evidence pending. No build/host or acceptance.",
       "5 December: D206 owner screenshot shows Administrator CMD, exact issued command and silent prompt return; likely outer medium SID guard nonstart, actual token/exit/child creation unobserved. No readiness/sync evidence, no build or physical execution. Handoff consumed/retired, no repeat. Raw screenshot withheld for private path, hash recorded. D202 unknown preserved. P0 90/100, D205 10/10, R0. Further local route blocked pending material review/authority; optional clarification of entry method only.",
-      "D207 owner explicitly confirms Administrator-only terminals and requests documentation. Ordinary CMD/PowerShell handoffs retired, no launch-method clarification or retry. Security and historical operation/workspace records unchanged; next dependency materially different compatible R0 route review. No new execution or acceptance."
+      "D207 owner explicitly confirms Administrator-only terminals and requests documentation. Ordinary CMD/PowerShell handoffs retired, no launch-method clarification or retry. Security and historical operation/workspace records unchanged; next dependency materially different compatible R0 route review. No new execution or acceptance.",
+      "D207 review: public repo metadata verified; D205 actual run success/activation match, no binary; Program.SourceOnly true; 18/20 and 10/10 unchanged. No verified GUI compiler/private binary route. Proposed bounded new P1-E hosted actual OS process restart and launcher negative evidence plus read-only private R0 delivery feasibility review; no approval or execution. No repeat shell experiments, P0 physical held."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
