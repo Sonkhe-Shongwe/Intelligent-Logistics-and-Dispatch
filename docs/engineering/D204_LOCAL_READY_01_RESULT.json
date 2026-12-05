@@ -1,0 +1,17 @@
+{
+  "operation_id": "LAP-D204-LOCAL-READY-01",
+  "source_sha": "b3f6b044e423175190c8e8ccf4dcebbb46fd4f2f",
+  "script_blob": "7f32267457a2e3c4c67c3ca20ae862db7a4f040d",
+  "result": "NONSTART_RETIRED",
+  "evidence_class": "OWNER_SCREENSHOT_AND_EXPLICIT_OWNER_CONSTRAINT",
+  "observed_error": "NORMAL_POWERSHELL_REQUIRED",
+  "observed_stage": "outer command privilege guard before Git retrieval",
+  "readiness_script": "NOT_RUN",
+  "sync": "NOT_RUN_IN_OBSERVED_ATTEMPT",
+  "build": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "owner_constraint": "my pwershel will always be administrator",
+  "historical_child_exit": "UNKNOWN_PRESERVED",
+  "limitations": "Screenshot establishes the observed attempt stopped before fetch or readiness script. No independent device inventory or proof that Windows cannot ever launch a medium process. Treat ordinary non-elevated PowerShell as unavailable for planning; do not ask owner to retry it or alter UAC. D204 approval retained, not expanded to elevated build or host.",
+  "additional_expenditure_zar": 0
+}

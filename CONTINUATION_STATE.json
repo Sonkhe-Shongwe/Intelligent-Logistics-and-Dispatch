@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D204-LOCAL-READY-01-ISSUED",
-    "parent_sha": "b3f6b044e423175190c8e8ccf4dcebbb46fd4f2f",
+    "id": "LAP-D204-LOCAL-READY-01-NONSTART",
+    "parent_sha": "e54e4aed11a6b0f65104a8ae65d353eee627d7e9",
     "date": "2026-12-05",
-    "scope": "One approved local read-only readiness handoff, build not issued",
-    "state": "ISSUED"
+    "scope": "Owner-confirmed elevated-only PowerShell constraint, readiness nonstart retired",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -148,10 +148,11 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "IN_PROGRESS",
-    "scope": "D204 read-only local readiness requested, actual owner result pending; no build or host issued.",
-    "next_action": "Reconcile exact LAP_D204_READINESS receipt or explicit nonstart from owner. Verify source and seven gates, preserve historical unknown exit; hold if any material prerequisite failed. No replay or build until independently reviewed readiness.",
+    "status": "BLOCKED",
+    "scope": "P0.19 local execution route held: owner PowerShell must be treated as elevated-only, no ordinary PowerShell handoff or retired custom launcher replay. Cloud-verified foundation retained.",
+    "next_action": "Read-only strategic delivery review against elevated-only PowerShell constraint. Do not issue more local commands or privilege workarounds; assess supported ordinary GUI launch only if available, alternative verified R0 delivery subject to rights and explicit approval, or a bounded sequencing decision to continue product implementation while P0.19 remains outstanding. No elevated untrusted build/host or phase credit; no replay.",
     "read": [
+      "docs/engineering/D204_LOCAL_READY_01_RESULT.json",
       "docs/engineering/D204_LOCAL_READY_01_WRITE_AHEAD.json",
       "docs/engineering/D204_LOCAL_READINESS_HANDOFF.md",
       "scripts/local-readiness.ps1",
@@ -211,7 +212,8 @@
       "Shell-03 run 47508821930/job 145639152919 SUCCESS: executable handoff, process preflight, fresh audit, clean compilation, B01–08 8/8 actual Chrome/server assertions, owned browser exit and scratch cleanup. Disarmed 68d6287ac104142da98097150d680bfbefe4aeff. No physical or P1 formal acceptance points. Next read-only local delivery-path review.",
       "Local route read-only decision review: preferred conditional standard direct medium-user build with retained 13 archives, exact fresh audit; narrow D160/D194/D195 approval required. Public binary transport held on rights/authority/storage; prior UntrustedRoot and unknown child preserved; no command or activation.",
       "D204 owner approval recorded; standard read-only readiness source prepared, previous operation and workspace preserved.",
-      "D204 unique local readiness issued, exact script and package pins, seven gates; manual sanitized clipboard fallback because retired Workspace adapter is incompatible. Build not issued."
+      "D204 unique local readiness issued, exact script and package pins, seven gates; manual sanitized clipboard fallback because retired Workspace adapter is incompatible. Build not issued.",
+      "Owner screenshot NORMAL_POWERSHELL_REQUIRED before readiness script, then stated PowerShell always administrator. D204 readiness handoff retired without execution, ordinary PowerShell not an available dependency. Historical unknown preserved; no new local command, no policy changes or acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -930,7 +932,7 @@
       "physical": "SEPARATE_NOT_AUTHORISED",
       "readiness": {
         "id": "LAP-D204-LOCAL-READY-01",
-        "status": "REQUESTED",
+        "status": "RECEIVED_NONSTART_RETIRED",
         "source_sha": "b3f6b044e423175190c8e8ccf4dcebbb46fd4f2f",
         "script_blob": "7f32267457a2e3c4c67c3ca20ae862db7a4f040d",
         "marker_path": "docs/engineering/D204_LOCAL_READY_01_WRITE_AHEAD.json"
@@ -939,7 +941,7 @@
   },
   "operation": {
     "id": "LAP-D204-LOCAL-READY-01",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "authority": "D-204",
     "transport": "OWNER_LOCAL_READ_ONLY_CLIPBOARD",
     "expected_parent_sha": "b3f6b044e423175190c8e8ccf4dcebbb46fd4f2f",
@@ -950,7 +952,7 @@
     "pins_blob": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
     "marker_path": "docs/engineering/D204_LOCAL_READY_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "scope": "One foreground read-only readiness check in ordinary Windows PowerShell 5.1 x64 RemoteSigned medium-integrity user session. Safe clean fast-forward source retrieval, historical exact terminal/journal and present process safety, private storage and existing 13 raw archives/9 documents/native, installed SDK/runtime, existing localhost chain/key access. No build or fresh dependency audit until receipt review. Normal certificate revocation only, no acquisition, trust change, host, or physical activation.",
     "expected_evidence": "LAP_D204_READINESS JSON, result HELD or REVIEW_REQUIRED; exact source HEAD and seven gates; no private paths, SIDs or key data; paste clipboard or displayed terminal line. Owner-reported result to be independently reconciled with exact Git source. No repeat on nonstart/unknown; report short stop code.",
     "recovery": "Never replay retired Workspace or this unknown/consumed check. If command not run explicitly confirm; if no receipt report actual status. Preserve historical unknown exit; present process safety separate. Build requires separate exact successor write-ahead after verified readiness. Physical activation separately controlled.",
@@ -3709,6 +3711,23 @@
         "additional_expenditure_zar": 0,
         "limitations": "Browser evidence based on actual DOM and same-origin HTTPS in disposable Windows CI; direct DOM actions, not physical keyboard/pointer or visual review; viewport emulation, not physical screen or zoom. Scoped temporary SPKI exception is not ordinary browser trust evidence. No OS-wide traffic audit, screenshots, owner binary, process restart, physical internet outage or P0.19 credit. Original source-only local startup guard and prior unknown owner-local child preserved. No formal M1 acceptance."
       }
+    },
+    "receipt": {
+      "operation_id": "LAP-D204-LOCAL-READY-01",
+      "source_sha": "b3f6b044e423175190c8e8ccf4dcebbb46fd4f2f",
+      "script_blob": "7f32267457a2e3c4c67c3ca20ae862db7a4f040d",
+      "result": "NONSTART_RETIRED",
+      "evidence_class": "OWNER_SCREENSHOT_AND_EXPLICIT_OWNER_CONSTRAINT",
+      "observed_error": "NORMAL_POWERSHELL_REQUIRED",
+      "observed_stage": "outer command privilege guard before Git retrieval",
+      "readiness_script": "NOT_RUN",
+      "sync": "NOT_RUN_IN_OBSERVED_ATTEMPT",
+      "build": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "owner_constraint": "my pwershel will always be administrator",
+      "historical_child_exit": "UNKNOWN_PRESERVED",
+      "limitations": "Screenshot establishes the observed attempt stopped before fetch or readiness script. No independent device inventory or proof that Windows cannot ever launch a medium process. Treat ordinary non-elevated PowerShell as unavailable for planning; do not ask owner to retry it or alter UAC. D204 approval retained, not expanded to elevated build or host.",
+      "additional_expenditure_zar": 0
     }
   },
   "authority": {

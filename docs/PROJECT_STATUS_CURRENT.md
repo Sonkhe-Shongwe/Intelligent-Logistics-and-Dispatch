@@ -101,3 +101,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | Local delivery-path review
 
 [Route selection and bounded approval proposal](engineering/D203_LOCAL_DELIVERY_PATH_REVIEW.md): conventional existing-user non-elevated build from previously acquired private archives preferred; D160 and D194/195 local implementation amendments require explicit approval. No binary distribution, trust change, acquisition or execution. Current trusted cert, local archive/toolchain readiness and historical unknown child reconciliation held. P0.19 NOT_RUN, P0.20 OPEN, 90/100 unchanged.
+
+## D-204 | Local readiness nonstart
+
+[Receipt](engineering/D204_LOCAL_READY_01_RESULT.json): observed outer privilege guard NORMAL_POWERSHELL_REQUIRED; owner states PowerShell will always be Administrator. Readiness script, build and physical proof NOT_RUN. Ordinary-session handoff retired; no repeat or elevated fallback. P0 remains 90/100. Reassess delivery and sequencing rather than re-enter the privilege troubleshooting cycle.
