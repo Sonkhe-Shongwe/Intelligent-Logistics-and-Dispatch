@@ -8,16 +8,26 @@ Graduate portfolio, connected local-first, genuine local login, fictional logist
 
 ```text
 # LAPIOCHÉ LOGISTIQUE | Master Continuation
+
 Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch
 Branch: main
 
-Resolve live HEAD; read START_HERE.md, AGENTS.md, CONTINUATION_STATE.json and docs/continuation/PROTOCOL.md at that revision.
-Reconcile pending operations and actual receipts; verify authority, scope, ancestry and earned acceptance. Follow the highest-priority authorised task using progressive disclosure.
-Follow D-193/D-197 delivery and stable-toolchain policy. For authorised cloud work use the current D216–D220 operating guide (docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md): select the smallest adequate lane, one deliberate request, reconcile actual terminal evidence before the next. Use existing pinned tools, standard tooling, reviewed reuse, material risk assessment and R0. No routine upgrades, overengineering, duplicate work, blind retries or unnecessary owner handoffs. Preserve all specific gates, security, rights, historical evidence, unpublished work and approval boundaries.
-Publish coherent non-force checkpoints; independently verify ref, contents and evidence. Report P-series earned acceptance separately from source progress, limitations, blockers, R0 and next action.
-If owner execution/approval is necessary, give the precise next action and stop. Disclose access failures. No invented evidence or authority.
-Respect D-207: every owner-operated local terminal is Administrator. Do not request ordinary PowerShell/CMD or retry retired entry paths. D211 narrow exact Administrator compile-only exception; preserve separate medium-integrity runtime gates, never elevated app/browser.
-Respect D-209/D-210: retain the existing development repository; owner controls future private visibility and separate public portfolio release. No separate private delivery repository. Proportionate portfolio security, strict R0 and essential gates; verify actual visibility/free entitlement before hosted operations.
+Resolve live HEAD and read START_HERE.md, AGENTS.md, CONTINUATION_STATE.json and docs/continuation/PROTOCOL.md at that revision.
+
+Reconcile current state, pending operations, CI runs, receipts, repository changes and applicable authority. Recover unfinished work and immediately execute the highest-priority authorised task using progressive disclosure.
+
+Follow the latest authoritative policies, specifications, decisions and workflows. Preserve approval boundaries, acceptance criteria, security, historical evidence and unpublished work.
+
+Maximise autonomous functional delivery through coherent work packages, cloud-first execution and automation. Maintain strict R0, verify entitlement, reuse established workflows and pinned tools, select the smallest adequate verification lane and reconcile results before further execution.
+
+Maintain document health through authoritative updates, compact continuation context and immutable historical references. Avoid duplication, overengineering, unnecessary infrastructure work, redundant verification and blind retries.
+
+Publish interruption-safe, non-force GitHub checkpoints against expected HEAD and independently verify publication, contents and evidence. Report earned P-series acceptance separately from source and engineering progress, including limitations, blockers, R0 and next action.
+
+Continue autonomously within established authority. Stop only at genuine approval, execution or unresolved verification boundaries and provide the precise next action.
+
+Never replay unresolved, consumed or retired operations, invent evidence, inflate progress or infer authority. Disclose access failures.
+
 Proceed immediately.
 ```
 

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "CLOUD-V3-VERIFIED",
-    "parent_sha": "9903e259a83e43c27cb466cb1fd63a3c66460d9f",
+    "id": "CONTINUATION-V4-DELIVERY-REVIEW",
+    "parent_sha": "3d1830f3ce2e5320bccd88ae3e55b79dfb6b0558",
     "date": "2026-12-05",
-    "scope": "Reconcile successful consolidated documentation validation; no new trigger",
+    "scope": "Adopt concise prompt and record proposed bounded P1 directory overlap; no new authority",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,17 +150,17 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Review delivery sequencing for owner decision: P0.19 deferred, P0.20 open, formal P1 not authorised. Propose smallest useful functional delivery package and applicable acceptance boundary; no phase advancement or D214 replay.",
+    "next_action": "Await explicit approval for bounded P1 read-only operations-directory overlap and focused synthetic CI scope extension in current delivery draft. P0.19 deferred, P0.20 open; no D214 replay or phase advance.",
     "read": [
+      "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
+      "docs/specification/SYSTEM_DESIGN.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      "docs/continuation/DOCUMENT_HEALTH_V3.md",
-      "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md"
     ],
     "after": [
-      "Five CI lanes verified; Milestone 42/42, one build, 84s, 1291ms hosted restart.",
-      "Documentation CI03 PASS: 671 files, 2480 links, 106 requirements; both negative fixtures, zero artifacts. Infrastructure remediation concluded at inspected scope."
+      "Cloud V3 verified: five lanes, 42/42 consolidated synthetic cases, documentation CI03 PASS.",
+      "Concise Master Continuation V4 adopted; proposed bounded read-only operations directory, approval required. No source change or new execution."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
