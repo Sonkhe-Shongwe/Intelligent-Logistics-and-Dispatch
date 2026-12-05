@@ -226,3 +226,197 @@ function Test-D194TlsMetadata([System.Collections.IDictionary]$result) {
     $result.medium_key_access=$false;$result.browser_trust_verified=$false
     return [pscustomobject]@{certificate=$cert;der_sha256=(Hash-Bytes $cert.RawData)} # internal only; never serialise
 }
+
+
+# D-196: approved isolated interpreter acquisition; inert until exact composite
+# and separate one-use acquisition write-ahead are reviewed and issued.
+# Caller owns sanitised terminal receipt and must never retry a reserved attempt.
+function Receive-D196EmbeddedPython([System.Collections.IDictionary]$result) {
+    Need-Time
+    if ($result.Count -ne 0) { throw 'D196_RESULT_NOT_EMPTY' }
+    $result.operation_id='LAP-P019-PYTHON-01'
+    $result.requests=0
+    $result.archive_bytes=0L
+    $result.expanded_bytes=0L
+    $result.entries=@()
+    $result.reserved=$false
+    $result.archive_hash_matched=$false
+    $result.isolated_pth_verified=$false
+    $result.admitted=$false
+    $result.interpreter_invoked=$false
+    $result.additional_expenditure_zar=0
+    $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
+    if (-not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess -or
+        $PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1 -or
+        -not ([Security.Principal.WindowsPrincipal]::new($identity)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or
+        (Get-ExecutionPolicy) -cne 'RemoteSigned') { throw 'D196_SHELL_OR_POLICY' }
+    $trusted=@('S-1-5-18','S-1-5-32-544','S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464')
+    $admin=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+    $system=[Security.Principal.SecurityIdentifier]::new('S-1-5-18')
+    $users=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-545')
+    $pf=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles))
+    Check-Acl $pf $trusted $trusted $false
+    $root=FixedLocal (Join-Path $pf 'LaPioche_P019_CPython31410_D196_01')
+    if (Test-Path -LiteralPath $root) { throw 'D196_RESERVED_NO_REPLAY' }
+    if ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($root)).AvailableFreeSpace -lt 2GB) { throw 'D196_FREE_SPACE' }
+    $acl=[Security.AccessControl.DirectorySecurity]::new()
+    $acl.SetOwner($admin)
+    $acl.SetAccessRuleProtection($true,$false)
+    foreach($who in @($admin,$system,$users)) {
+        $rights=[Security.AccessControl.FileSystemRights]::FullControl
+        if ($who.Value -eq $users.Value) { $rights=[Security.AccessControl.FileSystemRights]::ReadAndExecute }
+        $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($who,$rights,
+            [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit',
+            [Security.AccessControl.PropagationFlags]::None,[Security.AccessControl.AccessControlType]::Allow))
+    }
+    [void][IO.Directory]::CreateDirectory($root,$acl)
+    $result.reserved=$true
+    Check-Acl $root @($admin.Value) @($admin.Value,$system.Value) $false
+    $actualAcl=Get-Acl -LiteralPath $root
+    if (-not $actualAcl.AreAccessRulesProtected -or @(Get-ChildItem -LiteralPath $root -Force).Count -ne 0) { throw 'D196_ROOT_ACL_OR_CONTENTS' }
+    $rules=@($actualAcl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
+    if ($rules.Count -ne 3 -or @($rules | Where-Object { $_.IsInherited -or $_.AccessControlType -ne 'Allow' -or $_.IdentityReference.Value -notin @($admin.Value,$system.Value,$users.Value) }).Count -ne 0) { throw 'D196_ROOT_RULES' }
+    $archive=FixedLocal (Join-Path $root 'python-3.14.10-embeddable-amd64.zip')
+    $marker=FixedLocal (Join-Path $root 'operation.json')
+    $bytes=[Text.Encoding]::UTF8.GetBytes('{"operation_id":"LAP-P019-PYTHON-01","status":"RESERVED_NO_REPLAY"}')
+    $out=[IO.File]::Open($marker,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+    try { $out.Write($bytes,0,$bytes.Length);$out.Flush($true) } finally { $out.Dispose() }
+    # Adapt D-190 bounded streaming transport: exact HTTPS origin, no redirects,
+    # cookies, proxy, credentials, content encoding, or retry; revocation on.
+    Add-Type -AssemblyName System.Net.Http
+    Add-Type -AssemblyName System.IO.Compression
+    $handler=[Net.Http.HttpClientHandler]::new()
+    $client=$null;$response=$null;$stream=$null;$out=$null;$cts=$null
+    try {
+        $handler.AllowAutoRedirect=$false;$handler.UseProxy=$false
+        $handler.UseCookies=$false;$handler.UseDefaultCredentials=$false
+        $handler.CheckCertificateRevocationList=$true
+        $client=[Net.Http.HttpClient]::new($handler)
+        $client.Timeout=[TimeSpan]::FromSeconds(180)
+        $cts=[Threading.CancellationTokenSource]::new(180000)
+        $result.requests=1
+        $url='https://www.python.org/ftp/python/3.14.10/python-3.14.10-embeddable-amd64.zip'
+        $response=$client.GetAsync([Uri]$url,[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$cts.Token).GetAwaiter().GetResult()
+        if ([int]$response.StatusCode -ne 200 -or $response.Content.Headers.ContentEncoding.Count -ne 0 -or
+            ($null -ne $response.Content.Headers.ContentLength -and ($response.Content.Headers.ContentLength -le 0 -or $response.Content.Headers.ContentLength -gt 16MB))) { throw 'D196_HTTP_HEADER' }
+        $stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+        $out=[IO.File]::Open($archive,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        $buf=[byte[]]::new(65536)
+        while ($true) {
+            Need-Time
+            if ($cts.IsCancellationRequested) { throw 'D196_DOWNLOAD_DEADLINE' }
+            $wanted=[int][Math]::Min([long]$buf.Length,16MB-$result.archive_bytes+1)
+            $read=$stream.ReadAsync($buf,0,$wanted,$cts.Token)
+            if (-not $read.Wait(20000)) { $cts.Cancel();throw 'D196_READ_TIMEOUT' }
+            $n=$read.GetAwaiter().GetResult()
+            if ($n -eq 0) { break }
+            $result.archive_bytes+=$n
+            if ($result.archive_bytes -gt 16MB) { throw 'D196_ARCHIVE_CAP' }
+            $out.Write($buf,0,$n)
+        }
+        $out.Flush($true)
+    } finally {
+        if ($null -ne $out) {$out.Dispose()}
+        if ($null -ne $stream) {$stream.Dispose()}
+        if ($null -ne $response) {$response.Dispose()}
+        if ($null -ne $cts) {$cts.Dispose()}
+        if ($null -ne $client) {$client.Dispose()} else {$handler.Dispose()}
+    }
+    $expected='90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159'
+    if ((Hash-File $archive 'SHA256') -cne $expected) { throw 'D196_ARCHIVE_SHA256' }
+    $result.archive_hash_matched=$true
+    # Only the exact hash-pinned, flat official archive is permitted.
+    $fs=[IO.File]::Open($archive,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+    $zip=$null
+    try {
+        $zip=[IO.Compression.ZipArchive]::new($fs,[IO.Compression.ZipArchiveMode]::Read,$true)
+        if ($zip.Entries.Count -lt 1 -or $zip.Entries.Count -gt 256) { throw 'D196_ENTRY_CAP' }
+        $names=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        $declared=0L
+        foreach($e in $zip.Entries) {
+            Need-Time
+            $name=$e.FullName
+            if ($name -notmatch '^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$' -or $name.EndsWith('.') -or
+                $name -match '^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(\.|$)' -or
+                $name -ieq 'operation.json' -or $name -ieq 'receipt.json' -or $name -ieq [IO.Path]::GetFileName($archive) -or
+                -not $names.Add($name) -or $e.Length -lt 0) { throw 'D196_ENTRY_NAME' }
+            $attr=$e.ExternalAttributes
+            $mode=($attr -shr 16) -band 0xF000
+            if (($mode -ne 0 -and $mode -ne 0x8000) -or ($attr -band 0x410)) { throw 'D196_ENTRY_SPECIAL' }
+            $declared+=$e.Length
+            if ($declared -gt 64MB) { throw 'D196_EXPANDED_CAP' }
+        }
+        foreach($name in @('python.exe','pythonw.exe','python3.dll','python314.dll','python314.zip','python314._pth','LICENSE.txt')) {
+            if (-not $names.Contains($name)) { throw 'D196_REQUIRED_ENTRY' }
+        }
+        foreach($e in $zip.Entries) {
+            Need-Time
+            $target=FixedLocal (Join-Path $root $e.FullName)
+            $entryStream=$e.Open();$out=$null;$written=0L
+            try {
+                $out=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                $buf=[byte[]]::new(65536)
+                while ($true) {
+                    Need-Time
+                    $n=$entryStream.Read($buf,0,$buf.Length)
+                    if ($n -eq 0) { break }
+                    $written+=$n;$result.expanded_bytes+=$n
+                    if ($written -gt $e.Length -or $result.expanded_bytes -gt 64MB) { throw 'D196_EXPANSION_OVERFLOW' }
+                    $out.Write($buf,0,$n)
+                }
+                if ($written -ne $e.Length) { throw 'D196_ENTRY_LENGTH' }
+                $out.Flush($true)
+            } finally { if ($null -ne $out) {$out.Dispose()};$entryStream.Dispose() }
+            $hash=Hash-File $target 'SHA256'
+            $result.entries+= [ordered]@{name=$e.FullName;bytes=$written;sha256=$hash}
+        }
+        if ($result.expanded_bytes -ne $declared -or $result.entries.Count -ne $zip.Entries.Count) { throw 'D196_ENTRY_COVERAGE' }
+    } finally { if ($null -ne $zip) {$zip.Dispose()};$fs.Dispose() }
+    # Validate exact isolated search path without modifying the publisher file.
+    $pth=@([IO.File]::ReadAllLines((Join-Path $root 'python314._pth')) | ForEach-Object {$_.Trim()} | Where-Object {$_ -and -not $_.StartsWith('#')})
+    if ($pth.Count -ne 2 -or $pth[0] -cne 'python314.zip' -or $pth[1] -cne '.') { throw 'D196_PTH' }
+    $result.isolated_pth_verified=$true
+    # Static executable identity and Windows Authenticode checks only. This
+    # function never executes an extracted binary. Any signature uncertainty holds.
+    foreach($row in $result.entries) {
+        Need-Time
+        $target=FixedLocal (Join-Path $root $row.name)
+        Check-Acl $target @($admin.Value,$system.Value) @($admin.Value,$system.Value) $false
+        if ((Hash-File $target 'SHA256') -cne $row.sha256) { throw 'D196_EXTRACTED_CHANGED' }
+        if ($row.name -match '\.(exe|dll|pyd)$') {
+            [void](Read-PeX64 $target)
+            $signature=Get-AuthenticodeSignature -LiteralPath $target
+            Need-Time
+            $publisher=$null
+            if ($null -ne $signature.SignerCertificate) {
+                $publisher=$signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false)
+            }
+            $row.signature_status=$signature.Status.ToString()
+            $row.publisher=$publisher
+            # Core interpreter must be PSF signed. Other signed binaries may
+            # originate from PSF or Microsoft. Do not silently admit unknowns.
+            $core=$row.name -iin @('python.exe','pythonw.exe','python3.dll','python314.dll')
+            if ($signature.Status -ne [System.Management.Automation.SignatureStatus]::Valid -or
+                ($core -and $publisher -cne 'Python Software Foundation') -or
+                (-not $core -and $publisher -cnotin @('Python Software Foundation','Microsoft Corporation'))) { throw 'D196_NATIVE_SIGNATURE' }
+            $chain=[Security.Cryptography.X509Certificates.X509Chain]::new()
+            try {
+                $chain.ChainPolicy.RevocationMode=[Security.Cryptography.X509Certificates.X509RevocationMode]::Online
+                $chain.ChainPolicy.RevocationFlag=[Security.Cryptography.X509Certificates.X509RevocationFlag]::ExcludeRoot
+                $chain.ChainPolicy.VerificationFlags=[Security.Cryptography.X509Certificates.X509VerificationFlags]::NoFlag
+                $chain.ChainPolicy.UrlRetrievalTimeout=[TimeSpan]::FromSeconds(15)
+                [void]$chain.ChainPolicy.ApplicationPolicy.Add([Security.Cryptography.Oid]::new('1.3.6.1.5.5.7.3.3'))
+                $row.chain_valid=$chain.Build($signature.SignerCertificate)
+                Need-Time
+                if (-not $row.chain_valid -or @($chain.ChainStatus | Where-Object { $_.Status -ne [Security.Cryptography.X509Certificates.X509ChainStatusFlags]::NoError }).Count) { throw 'D196_NATIVE_CHAIN' }
+            } finally { $chain.Dispose() }
+            if ((Hash-File $target 'SHA256') -cne $row.sha256) { throw 'D196_NATIVE_CHANGED' }
+        }
+    }
+    Check-Acl $archive @($admin.Value,$system.Value) @($admin.Value,$system.Value) $false
+    Check-Acl $marker @($admin.Value,$system.Value) @($admin.Value,$system.Value) $false
+    if ((Hash-File $archive 'SHA256') -cne $expected) { throw 'D196_ARCHIVE_CHANGED' }
+    Check-Acl $root @($admin.Value) @($admin.Value,$system.Value) $false
+    $result.extraction_verified=$true
+    # Deliberately no platform-admitted flag and no invocation here.
+}
