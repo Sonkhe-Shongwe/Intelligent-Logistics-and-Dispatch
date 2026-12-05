@@ -1,0 +1,7 @@
+# D211 | Conventional local compile-only handoff
+
+One exact owner-approved operation LAP-D211-LOCAL-COMPILE-01. Existing Administrator PowerShell, Git and installed .NET SDK only. Fresh local %LOCALAPPDATA%/LaPioche_D211_LocalCompile_01/publish; private logs and receipt retained. SourceOnly=true remains. Apphost manifest asInvoker and fixture/static publish layout prepared; no activated launcher or GUI controller yet. No application start, certificate/trust/UAC changes, binary upload or distribution.
+
+Use existing Administrator PowerShell at clean repository root. Exact origin, no custom Git hooks/config, clean fast-forward only, verify exact script identity before invocation. One attempt. Paste LAP_D211_COMPILE receipt or stop/error. No replay. Exact Git archive and raw file blobs checked before MSBuild, existing 13 retained archives, nine raw build documents, fresh official audit, locked restore, generated import and native verification, full output hashes. 15-minute budget, 128 MiB compressed, monitored 512 MiB staging and initial 2 GiB free. No package acquisition. Subprocess environment isolated. Private logs retained; no deletion of prior evidence. Historical D202 current safety and TLS deferred before runtime, historical exit unknown preserved. Actual Windows parser/runtime and apphost behaviour not yet verified. No acceptance credit.
+
+The fixed owner command is issued only after independent source review and write-ahead. Do not launch the executable.
