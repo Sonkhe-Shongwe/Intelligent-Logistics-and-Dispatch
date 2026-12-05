@@ -1,8 +1,10 @@
-# D219: existing browser-only synthetic suite, no dependency acquisition beyond shared compile.
+# D219/D220: browser-only or consolidated milestone, one shared audited compile.
+param([ValidateSet('Browser','Milestone')][string]$Lane='Browser')
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-if($env:GITHUB_WORKFLOW_REF -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/browser-ci.yml@refs/heads/main'){throw 'WORKFLOW_SCOPE'}
-& (Join-Path $PSScriptRoot 'fast-ci.ps1') -Lane Browser
+$expectedWorkflow=if($Lane -ceq 'Milestone'){'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/milestone-ci.yml@refs/heads/main'}else{'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/browser-ci.yml@refs/heads/main'}
+if($env:GITHUB_WORKFLOW_REF -cne $expectedWorkflow){throw 'WORKFLOW_SCOPE'}
+& (Join-Path $PSScriptRoot 'fast-ci.ps1') -Lane $Lane
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../src/LaPioche.Recovery')).Path
 Set-Location -LiteralPath $root
 $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
@@ -20,14 +22,26 @@ if($LASTEXITCODE -ne 0){throw 'NODE_WEBSOCKET_CAPABILITY'}
 if($LASTEXITCODE -ne 0){throw 'BROWSER_CONTROLLER_SYNTAX'}
 Write-Output "D203_BROWSER_TOOLS chrome=$((Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion) node=$nodeVersion"
 $dotnet=Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
-$env:LAP_D203_SYNTHETIC='LAP-D219-BROWSER'
+$env:LAP_D203_SYNTHETIC=if($Lane -ceq 'Milestone'){'LAP-D220-MILESTONE'}else{'LAP-D219-BROWSER'}
 $env:LAP_D203_NODE=$nodeExe
 $env:LAP_D203_NODE_VERSION=$nodeVersion
 $env:LAP_D203_CHROME=$chrome
 try {
+    if($Lane -ceq 'Milestone'){
+        & $dotnet 'bin/Release/net10.0/win-x64/RecoveryProof.dll' '--ci-synthetic'
+        if($LASTEXITCODE -ne 0){throw "INTEGRATION_EXIT $LASTEXITCODE"}
+        Write-Output 'MILESTONE_INTEGRATION_PASS'
+    }
     & $dotnet 'bin/Release/net10.0/win-x64/RecoveryProof.dll' '--ci-shell'
     if($LASTEXITCODE -ne 0){throw "BROWSER_EXIT $LASTEXITCODE"}
     Write-Output 'BROWSER_CI_PASS physical=NOT_RUN independent_process=NOT_RUN'
+    if($Lane -ceq 'Milestone'){
+        Remove-Item Env:LAP_D203_SYNTHETIC -ErrorAction Stop
+        $env:LAP_D208_PROCESS='LAP-D220-MILESTONE-PROCESS'
+        & $dotnet 'bin/Release/net10.0/win-x64/RecoveryProof.dll' '--ci-process-parent'
+        if($LASTEXITCODE -ne 0){throw "PROCESS_EXIT $LASTEXITCODE"}
+        Write-Output 'MILESTONE_CI_PASS physical=NOT_RUN formal_acceptance=UNCHANGED'
+    }
 } finally {
-    Remove-Item Env:LAP_D203_SYNTHETIC,Env:LAP_D203_NODE,Env:LAP_D203_NODE_VERSION,Env:LAP_D203_CHROME -ErrorAction SilentlyContinue
+    Remove-Item Env:LAP_D203_SYNTHETIC,Env:LAP_D203_NODE,Env:LAP_D203_NODE_VERSION,Env:LAP_D203_CHROME,Env:LAP_D208_PROCESS -ErrorAction SilentlyContinue
 }

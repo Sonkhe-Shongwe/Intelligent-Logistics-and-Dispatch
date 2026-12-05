@@ -1,5 +1,5 @@
 # D217/D218: shared compile-only lane; never launches application.
-param([ValidateSet('Fast','Integration','Browser')][string]$Lane='Fast')
+param([ValidateSet('Fast','Integration','Browser','Milestone')][string]$Lane='Fast')
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/main'){throw 'CI_SCOPE'}
@@ -7,11 +7,11 @@ $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $root
 $head=(& git rev-parse HEAD)
 if($LASTEXITCODE -ne 0 -or $head -cne $env:EXPECTED_HEAD -or $head -cne $env:GITHUB_SHA){throw 'SOURCE_SHA'}
-$expectedWorkflow=if($Lane -ceq 'Browser'){'browser-ci.yml'}elseif($Lane -ceq 'Integration'){'integration-ci.yml'}else{'fast-ci.yml'}
+$expectedWorkflow=if($Lane -ceq 'Milestone'){'milestone-ci.yml'}elseif($Lane -ceq 'Browser'){'browser-ci.yml'}elseif($Lane -ceq 'Integration'){'integration-ci.yml'}else{'fast-ci.yml'}
 if($env:GITHUB_WORKFLOW_REF -cne "$($env:GITHUB_REPOSITORY)/.github/workflows/$expectedWorkflow@refs/heads/main"){throw 'WORKFLOW_SCOPE'}
-$requestPath=if($Lane -ceq 'Browser'){'docs/continuation/BROWSER_CI_REQUEST.json'}elseif($Lane -ceq 'Integration'){'docs/continuation/INTEGRATION_CI_REQUEST.json'}else{'docs/continuation/FAST_CI_REQUEST.json'}
-$authority=if($Lane -ceq 'Browser'){'D-219'}elseif($Lane -ceq 'Integration'){'D-218'}else{'D-217'}
-$pattern=if($Lane -ceq 'Browser'){'^BROWSER-CI-[0-9]{2,}$'}elseif($Lane -ceq 'Integration'){'^INTEGRATION-CI-[0-9]{2,}$'}else{'^FAST-CI-[0-9]{2,}$'}
+$requestPath=if($Lane -ceq 'Milestone'){'docs/continuation/MILESTONE_CI_REQUEST.json'}elseif($Lane -ceq 'Browser'){'docs/continuation/BROWSER_CI_REQUEST.json'}elseif($Lane -ceq 'Integration'){'docs/continuation/INTEGRATION_CI_REQUEST.json'}else{'docs/continuation/FAST_CI_REQUEST.json'}
+$authority=if($Lane -ceq 'Milestone'){'D-220'}elseif($Lane -ceq 'Browser'){'D-219'}elseif($Lane -ceq 'Integration'){'D-218'}else{'D-217'}
+$pattern=if($Lane -ceq 'Milestone'){'^MILESTONE-CI-[0-9]{2,}$'}elseif($Lane -ceq 'Browser'){'^BROWSER-CI-[0-9]{2,}$'}elseif($Lane -ceq 'Integration'){'^INTEGRATION-CI-[0-9]{2,}$'}else{'^FAST-CI-[0-9]{2,}$'}
 $request=Get-Content -LiteralPath $requestPath -Raw | ConvertFrom-Json
 if($request.authority -cne $authority -or $request.request_id -cnotmatch $pattern -or $request.source_basis -cnotmatch '^[0-9a-f]{40}$' -or $request.source_tree -cnotmatch '^[0-9a-f]{40}$'){throw 'REQUEST_IDENTITY'}
 & git merge-base --is-ancestor $request.source_basis HEAD
