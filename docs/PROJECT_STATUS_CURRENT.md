@@ -193,3 +193,5 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 [D211 direct apphost process preparation](engineering/D211_LOCAL_LAUNCHER_PROCESS_PREPARATION.md): dormant source-only token/owned child controller and D208 oracle adapter prepared; no entry activation, compilation, GUI or physical test. D213 remains consumed, P0 90/100, R0.
 
 [D211 foreground workflow preparation](engineering/D211_LOCAL_FOREGROUND_WORKFLOW_PREPARATION.md): dormant native prompts, fixed child dispatcher candidate and browser replay/conflict controls prepared. Exact activation/admission, time/receipt/cleanup and physical tests still outstanding. P0 90/100, no new execution, R0.
+
+[D211 runtime admission preparation](engineering/D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md): dormant admission/receipt primitives, D202 process snapshot candidate and shared cancellation; no Windows compilation, runtime, physical evidence or acceptance. Exact binding/route/time review remains; P0 90/100, R0.

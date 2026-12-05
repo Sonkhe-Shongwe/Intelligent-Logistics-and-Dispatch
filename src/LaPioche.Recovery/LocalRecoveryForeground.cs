@@ -77,9 +77,9 @@ internal static class LocalRecoveryForeground
     static void Offline(NetworkFacts n)=>Need(!n.OsNetworkAvailable&&!n.ActiveGateway&&!n.ActiveTunnel,"OFFLINE_AMBIGUOUS");
     static State Expected(Admission a,string actor,int cursor)=>CiSynthetic.LocalProofExpected(a.FixtureHash,actor,cursor);
     static int Count(JsonElement e,string name)=>e.GetProperty("counts").TryGetProperty(name,out var n)?n.GetInt32():0;
-    static async Task<JsonElement> Snapshot(LocalRecoveryProcess.OwnedChild child,State expected)
+    static async Task<JsonElement> Snapshot(LocalRecoveryProcess.OwnedChild child,State expected,CancellationToken budget)
     {
-        var e=await child.Command("SNAPSHOT");
+        var e=await child.Command("SNAPSHOT",budget);
         Need(CiSynthetic.LocalProofReadState(e)==expected&&e.GetProperty("keys_protected").GetBoolean(),"SNAPSHOT_ORACLE");
         return e;
     }
@@ -142,14 +142,14 @@ internal static class LocalRecoveryForeground
     internal static async Task<Result> Run(Admission a)
     {
         var evidence=new List<object>();
-        using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(900));
+        using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(870)); // reserve 30s for owned cleanup and final receipt
         var token=deadline.Token;
         void Budget()=>token.ThrowIfCancellationRequested();
         void Record(string stage,object observed)=>evidence.Add(new{stage,observed});
         async Task<LocalRecoveryProcess.OwnedChild> Start(string lane)
         {
             Budget();
-            return await LocalRecoveryProcess.OwnedChild.Start(lane,a.Sid,a.Session,a.AppHostHash);
+            return await LocalRecoveryProcess.OwnedChild.Start(lane,a.Sid,a.Session,a.AppHostHash,token);
         }
         async Task Close(LocalRecoveryProcess.OwnedChild child,int pid)
         {
@@ -168,25 +168,25 @@ internal static class LocalRecoveryForeground
             State saved;
             var first=await Start("original");firstPid=first.Child.Id;
             try{
-                var initial=await first.Ready(true,Expected(a,"",0),120);
+                var initial=await first.Ready(true,Expected(a,"",0),120,token);
                 Budget();Record("R01_COLD_READY",new{pid=firstPid,state=initial});
                 await Confirm("Open your existing ordinary browser manually at "+url+
                     ". Do not bypass a certificate warning. Sign in using the temporary fictional account. Check workspace W2 denial and missing CSRF rejection in Recovery diagnostics. Commit E01 only; verify cursor 1 and stock 7. Select OK only after all these observations.",token);
                 actor=ReadActor(a);
-                var before=await Snapshot(first,Expected(a,actor,1));
+                var before=await Snapshot(first,Expected(a,actor,1),token);
                 Need(Count(before,"login_ok")>=1&&Count(before,"read_ok")>=1&&Count(before,"scope_denied")>=1&&Count(before,"csrf_denied")>=1&&Count(before,"committed")==1,"CONNECTED_HTTP_EVIDENCE");
                 Record("R01_R02_BROWSER_ATTESTED",before);
 
                 await Confirm("Disconnect the internet manually; preserve loopback. If another internet route remains, cancel. Sign out and sign in again offline, commit E02 only, verify cursor 2 and stock 5, geography unavailable, then use Record browser connectivity indication. Select OK only if the browser indicates offline and all operations succeeded.",token);
                 var offline=Network();Offline(offline);Record("R03_OS_OFFLINE",offline);
                 saved=Expected(a,actor,2);
-                var after=await Snapshot(first,saved);
+                var after=await Snapshot(first,saved,token);
                 Need(Count(after,"login_ok")>Count(before,"login_ok")&&Count(after,"logout")>Count(before,"logout")&&Count(after,"committed")==2&&Count(after,"browser_offline")>Count(before,"browser_offline"),"OFFLINE_HTTP_EVIDENCE");
                 Record("R04_BROWSER_ATTESTED",after);
-                var backup=await first.Command("BACKUP");
+                var backup=await first.Command("BACKUP",token);
                 Need(CiSynthetic.LocalProofReadState(backup)==saved&&backup.GetProperty("integrity").GetBoolean()&&backup.GetProperty("foreign_keys").GetBoolean()&&backup.GetProperty("bytes").GetInt64()>0,"BACKUP_ORACLE");
                 Record("R07_BACKUP",backup);
-                Need(await first.Stop()==saved,"FIRST_STOP_STATE");
+                Need(await first.Stop(token)==saved,"FIRST_STOP_STATE");
                 Record("R05_FIRST_EXIT",new{pid=firstPid,exit=0});
             }finally{await Close(first,firstPid);}
             TreeCheck(original);TreeCheck(restored);
@@ -199,15 +199,15 @@ internal static class LocalRecoveryForeground
             var second=await Start("original");int secondPid=second.Child.Id;
             State final=Expected(a,actor,3);
             try{
-                var ready=await second.Ready(false,saved);clock.Stop();
+                var ready=await second.Ready(false,saved,30,token);clock.Stop();
                 Need(secondPid!=firstPid&&clock.ElapsedMilliseconds<=30000,"RESTART_PID_TIME");
                 Record("R05_RESTART",new{old_pid=firstPid,new_pid=secondPid,elapsed_ms=clock.ElapsedMilliseconds,state=ready});
                 await Confirm("Remain offline. Refresh the ordinary browser and sign in again. In Recovery diagnostics select Replay committed E02, then Reject conflicting E03. Verify cursor stays 2 and stock 5. Then commit E03 normally; verify cursor 3 and stock 4. Record the offline browser indication and select OK.",token);
                 Offline(Network());
-                var resumed=await Snapshot(second,final);
+                var resumed=await Snapshot(second,final,token);
                 Need(Count(resumed,"login_ok")>=1&&Count(resumed,"duplicate")>=1&&Count(resumed,"conflict")>=1&&Count(resumed,"committed")==1&&Count(resumed,"browser_offline")>=1,"REPLAY_RESUME_EVIDENCE");
                 Record("R06_BROWSER_ATTESTED",resumed);
-                Need(await second.Stop()==final,"SECOND_STOP_STATE");
+                Need(await second.Stop(token)==final,"SECOND_STOP_STATE");
                 Record("R05_SECOND_EXIT",new{pid=secondPid,exit=0});
             }finally{await Close(second,secondPid);}
             var originalPath=Path.Combine(original,"proof.db");
@@ -215,19 +215,19 @@ internal static class LocalRecoveryForeground
             var third=await Start("restored");int thirdPid=third.Child.Id;
             try{
                 Need(thirdPid!=secondPid,"RESTORE_PID");
-                var restoredReady=await third.Ready(false,saved);
+                var restoredReady=await third.Ready(false,saved,30,token);
                 Record("R07_RESTORED_READY",new{pid=thirdPid,state=restoredReady});
                 await Confirm("Still offline, refresh the browser, sign in to the isolated restored copy. Verify cursor 2 and stock 5, then commit E03. Verify cursor 3 and stock 4. Select OK.",token);
                 Offline(Network());
-                var restoredFinal=await Snapshot(third,final);
+                var restoredFinal=await Snapshot(third,final,token);
                 Need(Count(restoredFinal,"login_ok")>=1&&Count(restoredFinal,"committed")==1,"RESTORE_HTTP_EVIDENCE");
                 Record("R07_RESTORE_BROWSER_ATTESTED",restoredFinal);
                 await Confirm("Reconnect the internet manually. Refresh local state, confirm cursor 3 and stock 4, geography still unavailable, then record browser connectivity indication. Select OK after the transition.",token);
                 var reconnected=Network();Connected(reconnected);Record("R08_OS_CONNECTED",reconnected);
-                var rejoined=await Snapshot(third,final);
+                var rejoined=await Snapshot(third,final,token);
                 Need(Count(rejoined,"browser_online")>=1&&Count(rejoined,"committed")==1,"RECONNECT_EVIDENCE");
                 Record("R08_BROWSER_ATTESTED",rejoined);
-                Need(await third.Stop()==final,"RESTORE_STOP_STATE");
+                Need(await third.Stop(token)==final,"RESTORE_STOP_STATE");
                 Record("R07_RESTORE_EXIT",new{pid=thirdPid,exit=0});
             }finally{await Close(third,thirdPid);}
             Need(FileHash(originalPath)==originalHash&&FileHash(backupPath)==backupHash,"ORIGINAL_MUTATED");

@@ -98,9 +98,9 @@ internal static class LocalRecoveryProcess
         internal bool ForcedCleanup {get;private set;}
         internal bool ExitConfirmed {get;private set;}
         OwnedChild(Process child){Child=child;errors=child.StandardError.ReadToEndAsync();}
-        internal static async Task<OwnedChild> Start(string lane,string expectedSid,int expectedSession,string expectedAppHostHash)
+        internal static async Task<OwnedChild> Start(string lane,string expectedSid,int expectedSession,string expectedAppHostHash,CancellationToken budget=default)
         {
-            CheckLane(lane);CheckRuntime();
+            budget.ThrowIfCancellationRequested();CheckLane(lane);CheckRuntime();
             using var self=Process.GetCurrentProcess();
             Admit(Observe(self),expectedSid,expectedSession);
             var exe=FixedHost(expectedAppHostHash);
@@ -113,17 +113,18 @@ internal static class LocalRecoveryProcess
             var owned=new OwnedChild(child);
             try{
                 Admit(Observe(child),expectedSid,expectedSession);
-                var ready=await owned.Read("TOKEN_READY",10);
+                var ready=await owned.Read("TOKEN_READY",10,budget);
                 Need(ready.GetProperty("pid").GetInt32()==child.Id&&child.Id!=Environment.ProcessId,"LOCAL_CHILD_PID");
                 Admit(Observe(child),expectedSid,expectedSession);
-                await child.StandardInput.WriteLineAsync("START");
-                await child.StandardInput.FlushAsync();
+                await child.StandardInput.WriteLineAsync("START".AsMemory(),budget);
+                await child.StandardInput.FlushAsync(budget);
                 return owned;
             }catch{await owned.DisposeAsync();throw;}
         }
-        internal async Task<JsonElement> Read(string stage,int seconds=30)
+        internal async Task<JsonElement> Read(string stage,int seconds=30,CancellationToken budget=default)
         {
-            using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+            using var timeout=CancellationTokenSource.CreateLinkedTokenSource(budget);
+            timeout.CancelAfter(TimeSpan.FromSeconds(seconds));
             var line=await Child.StandardOutput.ReadLineAsync(timeout.Token);
             Need(line is not null&&line.Length<=65536,"LOCAL_CHILD_OUTPUT");
             using var json=JsonDocument.Parse(line!);
@@ -131,34 +132,35 @@ internal static class LocalRecoveryProcess
             Need(result.GetProperty("stage").GetString()==stage,"LOCAL_CHILD_STAGE");
             return result;
         }
-        internal async Task<JsonElement> Command(string command)
+        internal async Task<JsonElement> Command(string command,CancellationToken budget=default)
         {
             string stage=command switch{
                 "SNAPSHOT"=>"SNAPSHOT","BACKUP"=>"BACKUP","STOP"=>"STOPPING",
                 _=>throw new InvalidOperationException("LOCAL_CONTROL")
             };
-            await Child.StandardInput.WriteLineAsync(command);
-            await Child.StandardInput.FlushAsync();
-            return await Read(stage);
+            await Child.StandardInput.WriteLineAsync(command.AsMemory(),budget);
+            await Child.StandardInput.FlushAsync(budget);
+            return await Read(stage,30,budget);
         }
-        internal async Task<State> Ready(bool fresh,State expected,int seconds=30)
+        internal async Task<State> Ready(bool fresh,State expected,int seconds=30,CancellationToken budget=default)
         {
             Need(seconds>=1&&seconds<=(fresh?120:30),"LOCAL_READY_TIMEOUT");
-            var ready=await Read("READY",seconds);
+            var ready=await Read("READY",seconds,budget);
             var state=CiSynthetic.LocalProofReadState(ready);
             Need(ready.GetProperty("pid").GetInt32()==Child.Id&&Child.Id!=Environment.ProcessId
                 &&ready.GetProperty("fresh").GetBoolean()==fresh&&state==expected,"LOCAL_READY");
             return state;
         }
-        internal async Task<State> Stop()
+        internal async Task<State> Stop(CancellationToken budget=default)
         {
-            var state=CiSynthetic.LocalProofReadState(await Command("STOP"));
-            var stopped=await Read("STOPPED");
+            var state=CiSynthetic.LocalProofReadState(await Command("STOP",budget));
+            var stopped=await Read("STOPPED",15,budget);
             Need(stopped.GetProperty("pid").GetInt32()==Child.Id,"LOCAL_STOP_PID");
-            using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            using var timeout=CancellationTokenSource.CreateLinkedTokenSource(budget);
+            timeout.CancelAfter(TimeSpan.FromSeconds(15));
             await Child.WaitForExitAsync(timeout.Token);
             ExitConfirmed=Child.HasExited;
-            Need(ExitConfirmed&&Child.ExitCode==0&&string.IsNullOrWhiteSpace(await errors),"LOCAL_CHILD_EXIT");
+            Need(ExitConfirmed&&Child.ExitCode==0&&string.IsNullOrWhiteSpace(await errors.WaitAsync(timeout.Token)),"LOCAL_CHILD_EXIT");
             return state;
         }
         public async ValueTask DisposeAsync()
