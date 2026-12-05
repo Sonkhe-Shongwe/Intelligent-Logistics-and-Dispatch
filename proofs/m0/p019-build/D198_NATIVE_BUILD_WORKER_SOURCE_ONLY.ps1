@@ -91,10 +91,65 @@ function Get-D198StreamSha([IO.Stream]$stream,[long]$length) {
     } finally {$h.Dispose()}
 }
 
-# Open only exact locally admitted archive identities. ZipArchive supports
-# stored/deflate; unsupported/encrypted entries cannot produce valid reads.
-# Existing archive guard already holds raw archive read leases and reviewed
-# XML/native bytes; this enumerates full archive identities/asset paths.
+# Bounded standard ZIP central/local header inspection. No extraction or
+# custom decompressor. Pinned ordinary non-ZIP64 archives only.
+function Assert-D198ZipHeaders([IO.Stream]$stream,[int]$cap) {
+    Need-Time
+    if(-not $stream.CanSeek -or $stream.Length -lt 22 -or $stream.Length -gt 32MB){throw 'D198_ZIP_ENVELOPE'}
+    $reader=[IO.BinaryReader]::new($stream,[Text.Encoding]::UTF8,$true)
+    try{
+        $tailSize=[int][Math]::Min($stream.Length,65557L)
+        $stream.Position=$stream.Length-$tailSize
+        $tail=$reader.ReadBytes($tailSize)
+        if($tail.Length -ne $tailSize){throw 'D198_ZIP_TAIL'}
+        $eocd=-1
+        for($i=$tail.Length-22;$i -ge 0;$i--){
+            if([BitConverter]::ToUInt32($tail,$i) -eq 0x06054b50 -and $i+22+[BitConverter]::ToUInt16($tail,$i+20) -eq $tail.Length){$eocd=$i;break}
+        }
+        if($eocd -lt 0){throw 'D198_ZIP_END'}
+        $endPos=$stream.Length-$tailSize+$eocd
+        $count=[int][BitConverter]::ToUInt16($tail,$eocd+10)
+        $size=[long][BitConverter]::ToUInt32($tail,$eocd+12)
+        $start=[long][BitConverter]::ToUInt32($tail,$eocd+16)
+        if([BitConverter]::ToUInt16($tail,$eocd+4) -ne 0 -or [BitConverter]::ToUInt16($tail,$eocd+6) -ne 0 -or
+            [BitConverter]::ToUInt16($tail,$eocd+8) -ne $count -or $count -le 0 -or $count -gt $cap -or
+            $size -lt 46L*$count -or $start+$size -ne $endPos){throw 'D198_ZIP_DIRECTORY_SCOPE'}
+        $next=$start
+        $localOffsets=[Collections.Generic.HashSet[long]]::new()
+        for($i=0;$i -lt $count;$i++){
+            Need-Time
+            if($next+46 -gt $endPos){throw 'D198_ZIP_CENTRAL_BOUNDS'}
+            $stream.Position=$next
+            $h=$reader.ReadBytes(46)
+            if($h.Length -ne 46 -or [BitConverter]::ToUInt32($h,0) -ne 0x02014b50){throw 'D198_ZIP_CENTRAL'}
+            $flags=[BitConverter]::ToUInt16($h,8);$method=[BitConverter]::ToUInt16($h,10)
+            $compressed=[long][BitConverter]::ToUInt32($h,20);$expanded=[long][BitConverter]::ToUInt32($h,24)
+            $nameLen=[int][BitConverter]::ToUInt16($h,28);$extraLen=[int][BitConverter]::ToUInt16($h,30);$commentLen=[int][BitConverter]::ToUInt16($h,32)
+            $local=[long][BitConverter]::ToUInt32($h,42)
+            if($method -notin @(0,8) -or ($flags -band 0x2041) -or [BitConverter]::ToUInt16($h,34) -ne 0 -or
+                $nameLen -le 0 -or $nameLen -gt 4096 -or $expanded -gt 64MB -or $compressed -gt $stream.Length -or
+                $local+30 -gt $start -or -not $localOffsets.Add($local)){throw 'D198_ZIP_METHOD_OR_FLAGS'}
+            $next+=46+$nameLen+$extraLen+$commentLen
+            if($next -gt $endPos){throw 'D198_ZIP_CENTRAL_BOUNDS'}
+            $name=$reader.ReadBytes($nameLen)
+            if($name.Length -ne $nameLen){throw 'D198_ZIP_NAME'}
+            $stream.Position=$local
+            $lh=$reader.ReadBytes(30)
+            if($lh.Length -ne 30 -or [BitConverter]::ToUInt32($lh,0) -ne 0x04034b50 -or
+                [BitConverter]::ToUInt16($lh,6) -ne $flags -or [BitConverter]::ToUInt16($lh,8) -ne $method -or
+                [BitConverter]::ToUInt16($lh,26) -ne $nameLen){throw 'D198_ZIP_LOCAL_HEADER'}
+            $localExtra=[int][BitConverter]::ToUInt16($lh,28)
+            if($local+30+$nameLen+$localExtra+$compressed -gt $start){throw 'D198_ZIP_LOCAL_BOUNDS'}
+            $localName=$reader.ReadBytes($nameLen)
+            if($localName.Length -ne $nameLen -or [Convert]::ToBase64String($localName) -cne [Convert]::ToBase64String($name)){throw 'D198_ZIP_LOCAL_NAME'}
+            if(-not ($flags -band 8) -and ([BitConverter]::ToUInt32($lh,18) -ne $compressed -or [BitConverter]::ToUInt32($lh,22) -ne $expanded)){throw 'D198_ZIP_LOCAL_SIZE'}
+        }
+        if($next -ne $endPos){throw 'D198_ZIP_DIRECTORY_END'}
+        return $count
+    }finally{$reader.Dispose();$stream.Position=0}
+}
+
+# Exact local feed identity, headers and assets before locked restore.
 function Get-D198ArchiveIndex([string]$feed,$pins) {
     Add-Type -AssemblyName System.IO.Compression
     $index=@{};$documents=@{};$exec=@();$entries=0;$declared=0L
@@ -110,13 +165,15 @@ function Get-D198ArchiveIndex([string]$feed,$pins) {
         $f=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
         $zip=$null
         try {
+            $headerCount=Assert-D198ZipHeaders $f $pins.limits.entry_max_per_archive
             $zip=[IO.Compression.ZipArchive]::new($f,[IO.Compression.ZipArchiveMode]::Read,$true)
-            if ($zip.Entries.Count -gt $pins.limits.entry_max_per_archive) { throw 'D198_ZIP_COUNT' }
+            if ($zip.Entries.Count -ne $headerCount) { throw 'D198_ZIP_COUNT' }
             $seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
             $files=@{}
             foreach($e in $zip.Entries) {
                 Need-Time
                 $name=$e.FullName;$rel=Get-D198Relative ($name.TrimEnd([char]'/'))
+                if($name.EndsWith('//') -or $rel -in @($p.id+'.'+$p.version+'.nupkg',$p.id+'.'+$p.version+'.nupkg.sha512','.nupkg.metadata')){throw 'D198_ZIP_ALIAS'}
                 if (-not $seen.Add($rel)) { throw 'D198_ZIP_ALIAS' }
                 $entries++;$declared+=$e.Length
                 if ($e.Length -lt 0 -or $e.Length -gt $pins.limits.entry_bytes_max -or $entries -gt $pins.limits.entry_max_total -or $declared -gt $pins.limits.uncompressed_max) { throw 'D198_ZIP_CAP' }
@@ -345,7 +402,7 @@ function Get-D198CleanEnvironment([string]$root,[string]$dotnet) {
     $envs=[ordered]@{
         SystemRoot=$system;WINDIR=$system;PATH=($dotnetRoot+';'+$system32);SystemDrive=([IO.Path]::GetPathRoot($system).TrimEnd('\'))
         COMSPEC=(Join-Path $system32 'cmd.exe');PATHEXT='.COM;.EXE;.BAT;.CMD';DOTNET_ROOT=$dotnetRoot
-        DOTNET_MULTILEVEL_LOOKUP='0';DOTNET_CLI_TELEMETRY_OPTOUT='1';DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1'
+        DOTNET_MULTILEVEL_LOOKUP='0';DOTNET_ROLL_FORWARD='LatestPatch';DOTNET_CLI_TELEMETRY_OPTOUT='1';DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1'
         DOTNET_GENERATE_ASPNET_CERTIFICATE='false';DOTNET_CLI_UI_LANGUAGE='en-US';DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE='true'
         MSBUILDDISABLENODEREUSE='1';NUGET_CERT_REVOCATION_MODE='online'
     }
@@ -377,9 +434,8 @@ function Invoke-D198BuildWorker([string]$root,[string]$dotnet,[byte[]]$manifestB
     New-D198BuildConfiguration $root
     $commands=Get-D198BuildCommands $root
     $environment=Get-D198CleanEnvironment $root $dotnet
-    # The fixed supervisor must implement this named command boundary,
-    # bind admitted executable hash and environment and check owned job,
-    # time/storage/exit/logs. Not supplied in this source-only revision.
+    # The separately pinned fixed supervisor binds the actual executable,
+    # environment, job, time/storage/exit/logs. Source-only here.
     $version=Invoke-D198FixedCommand 'sdk_version' $commands.version $environment 30
     if($version.Trim() -cne '10.0.404'){throw 'D198_SDK_VERSION'}
     [void](Invoke-D198FixedCommand 'locked_restore' $commands.restore $environment 180)
