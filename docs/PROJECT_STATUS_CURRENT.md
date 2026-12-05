@@ -195,3 +195,5 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 [D211 foreground workflow preparation](engineering/D211_LOCAL_FOREGROUND_WORKFLOW_PREPARATION.md): dormant native prompts, fixed child dispatcher candidate and browser replay/conflict controls prepared. Exact activation/admission, time/receipt/cleanup and physical tests still outstanding. P0 90/100, no new execution, R0.
 
 [D211 runtime admission preparation](engineering/D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md): dormant admission/receipt primitives, D202 process snapshot candidate and shared cancellation; no Windows compilation, runtime, physical evidence or acceptance. Exact binding/route/time review remains; P0 90/100, R0.
+
+[D214 compile and physical plan](engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md): D211 dormant fixed-route integration and receipt binding prepared; D214 compile-only approval pending, separate physical activation required. No compilation, physical evidence or acceptance; P0 90/100, R0.

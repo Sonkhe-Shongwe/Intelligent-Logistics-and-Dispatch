@@ -15,8 +15,8 @@ internal static class LocalRecoveryForeground
     // activation loader must validate the entire publish inventory, owner SID,
     // session, private ACLs, current process safety and ordinary HTTPS trust.
     internal sealed record Admission(string Sid,int Session,string AppHostHash,
-        string Root,string FixtureHash,string CertificateHash,int Port);
-    internal sealed record NetworkFacts(bool OsNetworkAvailable,bool ActiveGateway,bool ActiveTunnel);
+        string Root,string FixtureHash,string CertificateHash,int Port,string Operation,string DescriptorHash);
+    internal sealed record NetworkFacts(bool OsNetworkAvailable,bool ActiveGateway,bool ActiveTunnel,bool ActiveNonLoopback);
     internal sealed record Result(string Status,string? Failure,IReadOnlyList<object> Evidence);
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static string FileHash(string path){using var f=File.OpenRead(path);return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant();}
@@ -71,10 +71,10 @@ internal static class LocalRecoveryForeground
         var active=NetworkInterface.GetAllNetworkInterfaces().Where(n=>n.OperationalStatus==OperationalStatus.Up&&n.NetworkInterfaceType!=NetworkInterfaceType.Loopback).ToArray();
         bool gateway=active.Any(n=>n.GetIPProperties().GatewayAddresses.Any(g=>
             !g.Address.Equals(IPAddress.Any)&&!g.Address.Equals(IPAddress.IPv6Any)&&!IPAddress.IsLoopback(g.Address)));
-        return new(NetworkInterface.GetIsNetworkAvailable(),gateway,active.Any(n=>n.NetworkInterfaceType==NetworkInterfaceType.Tunnel));
+        return new(NetworkInterface.GetIsNetworkAvailable(),gateway,active.Any(n=>n.NetworkInterfaceType==NetworkInterfaceType.Tunnel),active.Length!=0);
     }
     static void Connected(NetworkFacts n)=>Need(n.OsNetworkAvailable&&n.ActiveGateway,"CONNECTED_AMBIGUOUS");
-    static void Offline(NetworkFacts n)=>Need(!n.OsNetworkAvailable&&!n.ActiveGateway&&!n.ActiveTunnel,"OFFLINE_AMBIGUOUS");
+    static void Offline(NetworkFacts n)=>Need(!n.OsNetworkAvailable&&!n.ActiveGateway&&!n.ActiveTunnel&&!n.ActiveNonLoopback,"OFFLINE_AMBIGUOUS");
     static State Expected(Admission a,string actor,int cursor)=>CiSynthetic.LocalProofExpected(a.FixtureHash,actor,cursor);
     static int Count(JsonElement e,string name)=>e.GetProperty("counts").TryGetProperty(name,out var n)?n.GetInt32():0;
     static async Task<JsonElement> Snapshot(LocalRecoveryProcess.OwnedChild child,State expected,CancellationToken budget)
@@ -149,7 +149,7 @@ internal static class LocalRecoveryForeground
         async Task<LocalRecoveryProcess.OwnedChild> Start(string lane)
         {
             Budget();
-            return await LocalRecoveryProcess.OwnedChild.Start(lane,a.Sid,a.Session,a.AppHostHash,token);
+            return await LocalRecoveryProcess.OwnedChild.Start(lane,a.Sid,a.Session,a.AppHostHash,a.Operation,a.DescriptorHash,token);
         }
         async Task Close(LocalRecoveryProcess.OwnedChild child,int pid)
         {
@@ -177,8 +177,10 @@ internal static class LocalRecoveryForeground
                 Need(Count(before,"login_ok")>=1&&Count(before,"read_ok")>=1&&Count(before,"scope_denied")>=1&&Count(before,"csrf_denied")>=1&&Count(before,"committed")==1,"CONNECTED_HTTP_EVIDENCE");
                 Record("R01_R02_BROWSER_ATTESTED",before);
 
-                await Confirm("Disconnect the internet manually; preserve loopback. If another internet route remains, cancel. Sign out and sign in again offline, commit E02 only, verify cursor 2 and stock 5, geography unavailable, then use Record browser connectivity indication. Select OK only if the browser indicates offline and all operations succeeded.",token);
+                await Confirm("Disconnect the internet manually; preserve loopback. Do not submit another transaction yet. If any other active network connection remains, cancel. Select OK after disconnecting.",token);
                 var offline=Network();Offline(offline);Record("R03_OS_OFFLINE",offline);
+                await Confirm("Remain offline. Sign out and sign in again, commit E02 only, verify cursor 2 and stock 5, geography unavailable, then use Record browser connectivity indication. Select OK only if all observations succeeded.",token);
+                Offline(Network());
                 saved=Expected(a,actor,2);
                 var after=await Snapshot(first,saved,token);
                 Need(Count(after,"login_ok")>Count(before,"login_ok")&&Count(after,"logout")>Count(before,"logout")&&Count(after,"committed")==2&&Count(after,"browser_offline")>Count(before,"browser_offline"),"OFFLINE_HTTP_EVIDENCE");

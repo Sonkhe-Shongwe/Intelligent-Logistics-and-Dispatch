@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D211-LOCAL-RUNTIME-ADMISSION-PREPARED",
-    "parent_sha": "009efb82603a5d6a79c3e03ab96f674f7d0ac53d",
+    "id": "LAP-D211-LAUNCHER-INTEGRATION-PREPARED",
+    "parent_sha": "afa99a04b13e7d393e0bc6ea7bd9db2eb8ea75b8",
     "date": "2026-12-05",
-    "scope": "Dormant admission/receipt primitives, historical safety snapshot source and linked process cancellation prepared; no activation",
+    "scope": "Dormant fixed dispatcher, compile receipt binding, conservative offline evidence and D214 compile-only proposal; no operation issued",
     "state": "PREPARED"
   },
   "phase": {
@@ -148,10 +148,12 @@
   },
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
-    "status": "IN_PROGRESS",
-    "scope": "D211 dormant runtime admission, receipt and shared cancellation source prepared; D213 consumed; P0 90/100.",
-    "next_action": "Complete fixed trusted activation binding/dispatcher and review compile receipt semantics/freshness, physical route evidence and final deadline/cleanup; prepare decision-ready exact new compile-only and separate physical activation plan. Read D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md. No owner execution now.",
+    "status": "BLOCKED",
+    "scope": "D211 direct launcher source candidate and fixed dispatcher prepared, dormant; D214 new compile-only decision required; D213 consumed; P0 90/100.",
+    "next_action": "Owner approval of bounded D214 compile-only successor in docs/engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md. If approved, prepare exact fixed-route wiring (other normal SourceOnly guard retained), updated D214 compile receipt/unique source pins and write-ahead, then one owner-local Administrator compile-only command. Separate physical approval and trusted certificate/current safety evidence remain mandatory. No owner execution now.",
     "read": [
+      "docs/engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md",
+      "src/LaPioche.Recovery/LocalRecoveryEntry.cs",
       "docs/engineering/D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md",
       "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
       "scripts/local-recovery-safety-source-only.ps1",
@@ -303,7 +305,8 @@
       "D213 owner screenshot actual COMPLETE compile PASS, audit/locked restore PASS, 13 archives/9 build docs/native, 20 output hashes, 11090ms/156901161 peak bytes/exit 0. Independent exact source and marker review, native pin and four static hashes matched. Local binary bytes not independently measured. D213 consumed, no replay; SourceOnly guard retained and actual host/physical NOT_RUN. D211 authorised launcher source prep next. P0 90/100, R0.",
       "D211 source-only launcher preparation: added dormant LocalRecoveryProcess.cs for direct apphost fixed child, actual token/session/user check, independent handshake, exact apphost pin, bounded control and owned exit; D208 oracle/decoder reused via partial adapter. 9 static literal/scope checks, no C# compile/runtime; Program/CI/project/lock unchanged, SourceOnly true. GUI/activation/TLS/current safety/physical orchestration next. D213 consumed, R0, P0 90/100.",
       "D211 source-only foreground workflow prepared: native fixed prompts, dormant child dispatcher, connected/offline/restart/restore/reconnect candidate reusing D208 oracle/backup, dedicated post-restart replay/conflict controls preserving existing hosted selectors, fresh-only longer seed dialog timeout. 17 static source checks; no compilation, browser/interop/runtime tests. Exact admission loader, OS route/current safety/TLS and global deadline/receipt/cleanup integration pending. SourceOnly true, D213 consumed, P0 90/100, R0.",
-      "D211 dormant activation descriptor, publish inventory, private paths/token, connected TLS admission and create-new receipts source added; read-only D202 snapshot candidate; linked child I/O and exit cancellation, 870s work reserve. 13 static checks only, no compile/runtime. Trusted descriptor binding, receipt semantic/freshness review, route evidence and exact activation still pending. SourceOnly true; D213 consumed; P0 90/100 R0."
+      "D211 dormant activation descriptor, publish inventory, private paths/token, connected TLS admission and create-new receipts source added; read-only D202 snapshot candidate; linked child I/O and exit cancellation, 870s work reserve. 13 static checks only, no compile/runtime. Trusted descriptor binding, receipt semantic/freshness review, route evidence and exact activation still pending. SourceOnly true; D213 consumed; P0 90/100 R0.",
+      "D211 source-only fixed dispatcher prepared; compile receipt semantic/output/freshness and current safety checks, independently bound descriptor/parent reservation, stricter offline interface evidence and pre-transaction observation. 13 static assertions; Program.Main unchanged and SourceOnly true. D214 compile-only proposal pending explicit approval; physical activation separate. No build/run/acceptance; P0 90/100 R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

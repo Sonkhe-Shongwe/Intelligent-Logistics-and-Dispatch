@@ -98,7 +98,7 @@ internal static class LocalRecoveryProcess
         internal bool ForcedCleanup {get;private set;}
         internal bool ExitConfirmed {get;private set;}
         OwnedChild(Process child){Child=child;errors=child.StandardError.ReadToEndAsync();}
-        internal static async Task<OwnedChild> Start(string lane,string expectedSid,int expectedSession,string expectedAppHostHash,CancellationToken budget=default)
+        internal static async Task<OwnedChild> Start(string lane,string expectedSid,int expectedSession,string expectedAppHostHash,string operation,string descriptorHash,CancellationToken budget=default)
         {
             budget.ThrowIfCancellationRequested();CheckLane(lane);CheckRuntime();
             using var self=Process.GetCurrentProcess();
@@ -109,6 +109,8 @@ internal static class LocalRecoveryProcess
                 RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=AppContext.BaseDirectory
             };
             info.ArgumentList.Add(ChildSwitch);info.ArgumentList.Add(lane);
+            info.ArgumentList.Add(operation);info.ArgumentList.Add(descriptorHash);
+            info.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
             var child=Process.Start(info)??throw new InvalidOperationException("LOCAL_CHILD_START");
             var owned=new OwnedChild(child);
             try{

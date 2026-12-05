@@ -9,9 +9,9 @@ using System.Text.Json;
 internal static class LocalRecoveryAdmission
 {
     internal sealed record Descriptor(string Operation,string SourceSha,string ActivationSha,
-        string Sid,int Session,string CertificateHash,int Port,string CompileReceiptHash,
+        string Sid,int Session,string CertificateHash,int Port,string CompileOperation,string CompileActivationSha,string CompileReceiptHash,
         string CurrentSafetyReceiptHash,Dictionary<string,string> Outputs);
-    internal sealed record Prepared(Descriptor Binding,LocalRecoveryForeground.Admission Input);
+    internal sealed record Prepared(Descriptor Binding,LocalRecoveryForeground.Admission Input,string DescriptorHash);
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static bool Hex(string? s,int length)=>s is not null&&s.Length==length&&s.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
     static string Hash(string p){using var f=File.OpenRead(p);return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant();}
@@ -41,7 +41,7 @@ internal static class LocalRecoveryAdmission
     internal static Prepared Load(string expectedOperation,string expectedHash,bool parent)
     {
         Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess,"WINDOWS_X64");
-        Need(System.Text.RegularExpressions.Regex.IsMatch(expectedOperation,"^LAP-P019-LOCAL-[A-Z0-9-]{1,40}$")&&Hex(expectedHash,64),"ACTIVATION_EXPECTATION");
+        Need(expectedOperation=="LAP-P019-LOCAL-PHYSICAL-01"&&Hex(expectedHash,64),"ACTIVATION_EXPECTATION");
         using var self=Process.GetCurrentProcess();
         var token=LocalRecoveryProcess.Observe(self);
         LocalRecoveryProcess.Admit(token,token.Sid,token.Session);
@@ -53,14 +53,36 @@ internal static class LocalRecoveryAdmission
         byte[] bytes=new byte[(int)stream.Length];stream.ReadExactly(bytes);
         Need(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()==expectedHash,"ACTIVATION_HASH");
         var d=JsonSerializer.Deserialize<Descriptor>(bytes)??throw new InvalidOperationException("ACTIVATION_JSON");
-        Need(d.Operation==expectedOperation&&Hex(d.SourceSha,40)&&Hex(d.ActivationSha,40)&&Hex(d.CompileReceiptHash,64)&&Hex(d.CurrentSafetyReceiptHash,64)&&Hex(d.CertificateHash,64)&&d.Port is >=49152 and <=65535,"ACTIVATION_BINDING");
+        Need(d.Operation==expectedOperation&&Hex(d.SourceSha,40)&&Hex(d.ActivationSha,40)&&d.CompileOperation=="LAP-D214-LOCAL-COMPILE-01"&&Hex(d.CompileActivationSha,40)&&Hex(d.CompileReceiptHash,64)&&Hex(d.CurrentSafetyReceiptHash,64)&&Hex(d.CertificateHash,64)&&d.Port is >=49152 and <=65535,"ACTIVATION_BINDING");
         LocalRecoveryProcess.Admit(token,d.Sid,d.Session);
         foreach(var (name,hash) in new[]{("compile-receipt.json",d.CompileReceiptHash),("current-safety.json",d.CurrentSafetyReceiptHash)}){
             var path=Path.Combine(root,name);Private(path,d.Sid);Need(Hash(path)==hash,"ACTIVATION_RECEIPT_HASH");
         }
+        using var compile=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"compile-receipt.json")));
+        var c=compile.RootElement;
+        Need(c.GetProperty("id").GetString()==d.CompileOperation&&c.GetProperty("source_head").GetString()==d.CompileActivationSha&&
+            c.GetProperty("result").GetString()=="REVIEW_REQUIRED"&&c.GetProperty("stage").GetString()=="COMPLETE"&&
+            c.GetProperty("admin").GetBoolean()&&c.GetProperty("archive_count").GetInt32()==13&&
+            c.GetProperty("archive_bytes").GetInt64()==31104361&&c.GetProperty("build_document_count").GetInt32()==9&&
+            c.GetProperty("native_hash_match").GetBoolean()&&c.GetProperty("fresh_audit").GetString()=="PASS"&&
+            c.GetProperty("locked_restore").GetString()=="PASS"&&c.GetProperty("compile").GetString()=="PASS"&&
+            c.GetProperty("last_exit").GetInt32()==0&&!c.GetProperty("host_started").GetBoolean()&&
+            c.GetProperty("physical").GetString()=="NOT_RUN"&&c.GetProperty("historical_exit").GetString()=="UNKNOWN_PRESERVED"&&
+            c.GetProperty("additional_expenditure_zar").GetInt32()==0&&c.GetProperty("elapsed_ms").GetInt64()<=900000&&
+            c.GetProperty("staging_peak_bytes").GetInt64()<=536870912,"COMPILE_RECEIPT_SEMANTICS");
+        var compiledAt=c.GetProperty("completed_utc").GetDateTimeOffset();
+        var compileAge=DateTimeOffset.UtcNow-compiledAt;
+        Need(compileAge>=TimeSpan.Zero&&compileAge<=TimeSpan.FromHours(24),"COMPILE_RECEIPT_AGE");
+        var receiptOutputs=c.GetProperty("outputs").EnumerateObject().ToArray();
+        Need(d.Outputs is not null&&receiptOutputs.Length==d.Outputs.Count&&receiptOutputs.All(x=>d.Outputs.TryGetValue(x.Name,out var hash)&&x.Value.GetString()==hash),"COMPILE_OUTPUT_BINDING");
         using var safety=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root,"current-safety.json")));
         var e=safety.RootElement;
-        Need(e.GetProperty("historical_exit").GetString()=="UNKNOWN_PRESERVED"&&e.GetProperty("matching_processes").GetInt32()==0&&e.GetProperty("uninspectable_candidates").GetInt32()==0&&e.GetProperty("result").GetString()=="REVIEW_REQUIRED","CURRENT_SAFETY");
+        Need(e.GetProperty("historical_exit").GetString()=="UNKNOWN_PRESERVED"&&e.GetProperty("matching_processes").GetInt32()==0&&e.GetProperty("uninspectable_candidates").GetInt32()==0&&e.GetProperty("result").GetString()=="REVIEW_REQUIRED"&&e.GetProperty("scope").GetString()=="COMMAND_LINE_SNAPSHOT_ONLY","CURRENT_SAFETY");
+        if(parent){
+            var age=DateTimeOffset.UtcNow-e.GetProperty("observed_utc").GetDateTimeOffset();
+            Need(age>=TimeSpan.Zero&&age<=TimeSpan.FromMinutes(10),"CURRENT_SAFETY_AGE");
+            Need(!File.Exists(Path.Combine(root,"physical-started.json"))&&!File.Exists(Path.Combine(root,"physical-result.json")),"PHYSICAL_ALREADY_RESERVED");
+        }
         foreach(var lane in new[]{"original","restored"}){
             var path=Path.Combine(root,lane);Private(path,d.Sid,true);
             if(parent)Need(!Directory.EnumerateFileSystemEntries(path).Any(),"ACTIVATION_LANE_NOT_EMPTY");
@@ -78,7 +100,7 @@ internal static class LocalRecoveryAdmission
         }
         Need(actual.SetEquals(outputs.Keys),"OUTPUT_SET");
         if(parent)Need(!System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(p=>p.Port==d.Port),"PORT_IN_USE");
-        return new Prepared(d,new(d.Sid,d.Session,outputs["RecoveryProof.exe"],root,outputs["fixture.json"],d.CertificateHash,d.Port));
+        return new Prepared(d,new(d.Sid,d.Session,outputs["RecoveryProof.exe"],root,outputs["fixture.json"],d.CertificateHash,d.Port,d.Operation,expectedHash),expectedHash);
     }
 
     // Future connected parent only, after separate consent. No trust modification.
@@ -124,6 +146,7 @@ internal static class LocalRecoveryAdmission
     {
         SaveNew(Path.Combine(p.Input.Root,"physical-started.json"),new{
             operation=p.Binding.Operation,source=p.Binding.SourceSha,activation=p.Binding.ActivationSha,
+            descriptor_hash=p.DescriptorHash,parent_pid=Environment.ProcessId,
             started_utc=DateTimeOffset.UtcNow,historical_exit="UNKNOWN_PRESERVED",state="RESERVED_NO_REPLAY"});
     }
     internal static void Finish(Prepared p,LocalRecoveryForeground.Result result,long elapsedMs)
@@ -131,7 +154,7 @@ internal static class LocalRecoveryAdmission
         Need(File.Exists(Path.Combine(p.Input.Root,"physical-started.json")),"PHYSICAL_RESERVATION");
         SaveNew(Path.Combine(p.Input.Root,"physical-result.json"),new{
             operation=p.Binding.Operation,source=p.Binding.SourceSha,activation=p.Binding.ActivationSha,
-            compile_receipt_hash=p.Binding.CompileReceiptHash,fixture_hash=p.Input.FixtureHash,
+            descriptor_hash=p.DescriptorHash,compile_receipt_hash=p.Binding.CompileReceiptHash,fixture_hash=p.Input.FixtureHash,
             historical_exit="UNKNOWN_PRESERVED",status=result.Status,failure=result.Failure,elapsed_ms=elapsedMs,
             evidence=result.Evidence,cleanup="RETAINED_FOR_REVIEW",additional_expenditure_zar=0});
     }
