@@ -170,3 +170,8 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 [D210 clarification](DECISIONS.md): existing development repository; owner controls future private visibility and separate curated public portfolio. D156 proportionate assurance prioritises functional delivery and material risks, no unnecessary production-grade ceremony. Existing essential controls, D207 and physical gates retained; verify actual visibility/R0 before hosted operations. P0 90/100, D205 10/10, D208 6/6 unchanged.
 
 [D210 conventional local delivery plan](engineering/D210_CONVENTIONAL_LOCAL_DELIVERY_PLAN.md): proposed D211 narrow exact reviewed Administrator compile-only exception and direct apphost/launcher source preparation. Existing repository and SDK/archives, no private lane/artifact or repeated hosted tests. Actual medium-integrity runtime, trusted HTTPS and physical R01–09 remain separate. Explicit approval required; no execution or credit. P0 90/100, D205 10/10, D208 6/6, R0.
+
+
+## D211 | Local compile-only nonstart
+
+[Owner-reported result](engineering/D211_LOCAL_COMPILE_01_RESULT.json): `LAP_D211_STOP CUSTOM_GIT_CONFIG` at outer Git configuration admission, before sync or script invocation. Actual matching keys and Git exit unobserved. Handoff consumed, compilation and physical R01–09 NOT_RUN. Read-only key/scope diagnostic next; no replay, configuration changes or new build authority. P0 18/20 (90%), D205 10/10, D208 6/6 unchanged, R0.

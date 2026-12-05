@@ -1,0 +1,24 @@
+{
+  "operation_id": "LAP-D211-LOCAL-COMPILE-01",
+  "activation_sha": "bbb5bf00a3f6e93cbb031622c058f743a9992847",
+  "source_sha": "f08c95380c433857c3312ec318a8c51e32de3707",
+  "script_blob": "32be90d5d7f166005d17b45736962be773cf87df",
+  "write_ahead_blob": "0eac372693cf27db8a25532d7b448818fe13aa79",
+  "result": "NONSTART_HELD",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "edee0aec9c4e2fd42832f9577f5a69b7c942b894f8b485d210442a9adddb4492",
+  "observed": {
+    "administrator_powershell_title": true,
+    "stop_code": "LAP_D211_STOP CUSTOM_GIT_CONFIG",
+    "returned_to_prompt": true,
+    "compile_receipt_visible": false
+  },
+  "source_order_inference": "The exact issued outer command stops at the git config --get-regexp exit-code assertion, before hooks/origin/dirty checks, fetch/merge, script invocation, reservation, audit, restore or publish. Actual Git exit code and matched keys were not printed; a configuration match or other non-1 exit is possible.",
+  "compile": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "historical_child_exit": "UNKNOWN_PRESERVED",
+  "disposition": "HANDOFF_CONSUMED_NO_REPLAY",
+  "next": "Read-only diagnostic of matching Git config key names and scopes only, plus command exit code. No values, paths, config change, sync or script execution. Assess actual cause before any new operation/authority.",
+  "limitations": "Owner screenshot only; local Git configuration, exact exit code and machine state not independently observed. Raw screenshot withheld because private path visible. No new build authority inferred.",
+  "additional_expenditure_zar": 0
+}
