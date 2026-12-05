@@ -1,0 +1,31 @@
+name: D205 authentication 01
+on:
+  push:
+    branches: [qa/d205-p1-auth-01]
+    paths: [".github/workflows/d205-p1-auth-01.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: d205-p1-auth
+  cancel-in-progress: false
+jobs:
+  authentication:
+    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2c2852d31f96284ce9d6afdbca8091f99db950b7
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify checkout, compile and test authentication
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne '2c2852d31f96284ce9d6afdbca8091f99db950b7' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_SHA' }
+          if ((git rev-parse 'HEAD^{tree}') -ne 'b7a8825a6d71d3641727837ed05162abb264e1be' -or $LASTEXITCODE -ne 0) { throw 'SOURCE_TREE' }
+          if ((git hash-object 'src/LaPioche.Recovery/ci-build.ps1') -ne '297edf56273411e9b5db9420bf23a04cd465916a' -or $LASTEXITCODE -ne 0) { throw 'SCRIPT_IDENTITY' }
+          Write-Output 'D205_SOURCE 2c2852d31f96284ce9d6afdbca8091f99db950b7'
+          & './src/LaPioche.Recovery/ci-build.ps1'
