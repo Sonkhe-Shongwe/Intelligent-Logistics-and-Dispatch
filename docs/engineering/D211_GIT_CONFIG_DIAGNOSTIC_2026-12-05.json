@@ -1,0 +1,40 @@
+{
+  "operation_id": "LAP-D211-LOCAL-COMPILE-01",
+  "related_result": "docs/engineering/D211_LOCAL_COMPILE_01_RESULT.json",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "c03f4a7eab8f6dbcd4596fc581f3f7cde328be12c7a73d5f1daadc316b1f3879",
+  "observed": {
+    "git_config_exit": 0,
+    "system": [
+      "filter.lfs.clean",
+      "filter.lfs.smudge",
+      "filter.lfs.process",
+      "filter.lfs.required"
+    ],
+    "global": [
+      "filter.lfs.clean",
+      "filter.lfs.smudge",
+      "filter.lfs.process",
+      "filter.lfs.required"
+    ],
+    "other_matches": 0,
+    "values_observed": false
+  },
+  "independent_repository_review": {
+    "head": "c27af0b7f490d94a54b8f2452db9c263c2ec87fc",
+    "tree": "edcfd8f971c7d6c431cb23422bb0fc97b7e15dd5",
+    "tree_truncated": false,
+    "tracked_gitattributes": [],
+    "active_main_workflows": [],
+    "compile_script_blob": "32be90d5d7f166005d17b45736962be773cf87df"
+  },
+  "diagnosis": "The original bootstrap rejects every filter.* key. The diagnostic reproduces a match consisting solely of eight inherited Git LFS entries; this explains the observed guard stop under the current configuration. No evidence of malformed or malicious configuration. Local/global attributes and actual filter commands not observed.",
+  "proposal": {
+    "status": "PENDING_EXPLICIT_APPROVAL",
+    "id": "PROPOSED_D212",
+    "scope": "One new unique Administrator compile-only successor, not a replay, after exact source review and separate write-ahead. Admit only the four observed filter.lfs keys at system/global scopes; reject all other originally prohibited matches and unexpected scopes. Before worktree-reading or updating Git operations, apply command-environment overrides for exactly filter.lfs.clean='', filter.lfs.smudge='', filter.lfs.process='', filter.lfs.required=false across outer and inner Git calls, with fail-closed checks and restoration in finally. Verify effective overrides; preserve all other hooks/config, origin, clean fast-forward, reparse, exact source/archive/import, signed SDK, fresh audit, locked restore, output hashes, existing time/storage caps and local-only protections. Account for local attributes and hold incompatible worktree/source; do not run external LFS filter executables or modify permanent Git configuration. Unique operation ID, stage and write-ahead; old D211 marker/script/result preserved. Review actual Windows/parser limitations and source before issue.",
+    "excluded": "No new dependency acquisition, installation, trust/UAC/ACL changes, elevated app/browser runtime, distribution, CI, deployment, physical acceptance or phase advancement."
+  },
+  "limitations": "Only key names/scopes and query exit observed; cannot verify current local config values, local attributes, actual Git executable trust or later compile readiness. No compilation or new attempt performed. Raw screenshot withheld due to private local path.",
+  "additional_expenditure_zar": 0
+}

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D211-LOCAL-COMPILE-01-RECONCILED",
-    "parent_sha": "bbb5bf00a3f6e93cbb031622c058f743a9992847",
+    "id": "LAP-D211-GIT-CONFIG-DIAGNOSTIC",
+    "parent_sha": "c27af0b7f490d94a54b8f2452db9c263c2ec87fc",
     "date": "2026-12-05",
-    "scope": "Owner-reported outer Git configuration nonstart; one-use handoff consumed, compile NOT_RUN; read-only diagnostic next",
+    "scope": "Reconcile read-only diagnostic; sole matched Git LFS keys, narrow successor proposed, not approved or issued",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
-    "scope": "D211 conventional compile-only source prepared; issued handoff consumed at outer Git config guard, compile NOT_RUN. P0 90/100.",
-    "next_action": "Read-only diagnostic of matching Git config key names and scopes only, plus command exit code. No values, paths, config change, sync or script execution. Assess actual cause before any new operation/authority. Preserve D211 consumed handoff and D202 unknown child; no build replay or physical launch.",
+    "scope": "D211 handoff consumed at overbroad outer Git config guard; diagnostic returned eight system/global LFS keys only. Compile NOT_RUN, P0 90/100.",
+    "next_action": "Owner decision on one bounded new compile-only successor under proposed D212 in docs/engineering/D211_GIT_CONFIG_DIAGNOSTIC_2026-12-05.json. No permanent Git config changes, no replay, no new build issued. If approved, prepare and independently review unique corrected operation before one exact write-ahead and owner command.",
     "read": [
+      "docs/engineering/D211_GIT_CONFIG_DIAGNOSTIC_2026-12-05.json",
       "docs/engineering/D211_LOCAL_COMPILE_01_RESULT.json",
       "docs/engineering/D211_LOCAL_COMPILE_01_WRITE_AHEAD.json",
       "docs/engineering/D211_LOCAL_COMPILE_HANDOFF.md",
@@ -271,7 +272,8 @@
       "D210 read-only review selected conventional local compile from Administrator PowerShell with explicit narrow compile privilege amendment, then actual medium direct GUI app launch preparation. Avoid artifact/visibility/private repo and repeated hosted or shell experiment. Existing pins/SDK and historical archive evidence reused, fresh actual local availability/inputs unverified; trust change and physical launch separate. Proposed D211 not approved; no execution/acceptance.",
       "D211 approval and source preparation: exact admin compile-only path, standard locked restore/publish, no owner executable launch; asInvoker apphost and static publish layout, no package changes. Runtime controller and trusted local HTTPS remain separate. No runtime/parser verification.",
       "D211 source independent static review complete: 22 exact staged file blobs; only apphost manifest and fixture/web publish layout modified in build project, unchanged recovery logic/pins and guard. No Windows parser/runtime verification. Exact single compile-only command and write-ahead issued; no owner execution or credit.",
-      "D211 owner screenshot LAP_D211_STOP CUSTOM_GIT_CONFIG; outer nonstart before sync or compile script, exact Git exit/matched keys absent. One-use handoff consumed, no replay. Read-only key/scope diagnostic next; no configuration changes or new build authority. P0 90/100, R0."
+      "D211 owner screenshot LAP_D211_STOP CUSTOM_GIT_CONFIG; outer nonstart before sync or compile script, exact Git exit/matched keys absent. One-use handoff consumed, no replay. Read-only key/scope diagnostic next; no configuration changes or new build authority. P0 90/100, R0.",
+      "D211 read-only owner diagnostic: GIT_CONFIG_EXIT=0, system/global each four filter.lfs keys, no other matches; repository tree no tracked .gitattributes, local attrs/values unobserved. Prior guard rejects ordinary inherited LFS entries. Propose one new bounded compile-only successor with process-scoped inert LFS overrides throughout Git calls and exact remaining safeguards; explicit approval required. Consumed operation unchanged, no new execution, P0 90/100, R0."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",

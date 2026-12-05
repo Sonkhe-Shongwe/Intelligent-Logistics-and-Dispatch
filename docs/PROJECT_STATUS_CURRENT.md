@@ -175,3 +175,5 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D211 | Local compile-only nonstart
 
 [Owner-reported result](engineering/D211_LOCAL_COMPILE_01_RESULT.json): `LAP_D211_STOP CUSTOM_GIT_CONFIG` at outer Git configuration admission, before sync or script invocation. Actual matching keys and Git exit unobserved. Handoff consumed, compilation and physical R01–09 NOT_RUN. Read-only key/scope diagnostic next; no replay, configuration changes or new build authority. P0 18/20 (90%), D205 10/10, D208 6/6 unchanged, R0.
+
+[D211 Git configuration diagnostic](engineering/D211_GIT_CONFIG_DIAGNOSTIC_2026-12-05.json): owner reports only eight inherited LFS key entries (system/global), exit 0. No tracked `.gitattributes` at inspected HEAD; local attributes/values unobserved. Overbroad guard cause established for current configuration. Proposed unique compile-only successor with scoped LFS isolation, pending explicit approval; no replay or config change. P0 90/100 unchanged, R0.
