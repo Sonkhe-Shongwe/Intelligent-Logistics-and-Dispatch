@@ -1,0 +1,7 @@
+# D-203 | Reusable application shell, first source increment
+
+Basis 7aadd3467a18eba6018ed6cd01268019a844b9d6. D-203 permits limited shell/authentication/persistence overlap, not full M1. Reuse the verified HTTPS/Identity/SQLite host and existing API rather than a new application or dependencies. Candidate Precision colours from D-139, system fonts, semantic HTML/CSS and existing same-origin JS; no final brand or framework decision. The prior P0-A React/Vite feasibility remains valid; this narrow existing-shell increment avoids acquiring a separate frontend graph. No new stack lock.
+
+Delivered: branded responsive navigation, session-gated login and workspace, server-backed stock/cursor/tick and ordered event actions, explicit unavailable geography and connection status, retry without automatic writes, logout and stale-data clearing. Existing proof diagnostic controls retained in disclosure. Metrics reflect exact fictional fixture, not real fleet/order features. Server security and persisted state unchanged; client visibility is not an access-control boundary. Original shell strings required by functional S01 retained.
+
+Source only. Browser rendering, real keyboard/reflow, integration regression and physical recovery not run at this revision. Next bounded CI should verify served shell bytes, actual login/session transitions and UI behaviour using existing admitted tools if available; no new dependency or browser acquisition without applicable authority. P0 90/100, P1 formal acceptance unbaselined; no new points.

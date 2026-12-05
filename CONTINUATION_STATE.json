@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-FUNCTIONAL-02-PASS",
-    "parent_sha": "cb01b66614b42e601f19a2689ada02aec9d9083b",
+    "id": "LAP-D203-SHELL-01-SOURCE",
+    "parent_sha": "7aadd3467a18eba6018ed6cd01268019a844b9d6",
     "date": "2026-12-05",
-    "scope": "First successful actual synthetic recovery foundation HTTPS, authentication and persistence functional test; disarmed",
+    "scope": "First reusable session-gated operations shell source; no execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,16 +149,14 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "D203 limited reusable foundation overlap: actual synthetic functional S01–09 passed; P0.19 physical and process restart remain NOT_RUN.",
-    "next_action": "Continue limited D203 reusable P1 shell/authentication/persistence foundation: inspect current source and accepted P0-A shell/Identity evidence, plan smallest coherent runnable application shell and persistent scoped workflow without new dependencies; preserve physical P0.19 separate. Do not replay functional-02 or retired owner-local operations; separately review actual safe local delivery path before physical proof.",
+    "scope": "Limited D203 shell overlap: professional candidate layout and existing scoped fixture workflow, source prepared; UI runtime not verified.",
+    "next_action": "Review shell source and existing approved browser/tool availability; prepare bounded same-origin shell integration and browser behaviour test using existing runner tools, no new dependency; verify real session, transaction, error and reflow behaviour. Keep P0.19 physical separate.",
     "read": [
-      "docs/engineering/D203_CI_FUNCTIONAL_02_RESULT.json",
-      "docs/engineering/D203_CI_FUNCTIONAL_02_WRITE_AHEAD.json",
-      "docs/engineering/D203_CI_FUNCTIONAL_02_SOURCE.md",
-      "docs/engineering/D203_CI_FUNCTIONAL_01_RESULT.json",
-      "src/LaPioche.Recovery/CiSynthetic.cs",
-      "src/LaPioche.Recovery/Program.cs",
-      "src/LaPioche.Recovery/ci-build.ps1"
+      "docs/engineering/D203_SHELL_01_SOURCE.md",
+      "src/LaPioche.Recovery/web/index.html",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/web/ui.css",
+      "docs/engineering/D203_CI_FUNCTIONAL_02_RESULT.json"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -197,7 +195,8 @@
       "D203 functional-01 source prepared: guarded disposable synthetic localhost HTTPS, real Identity, denials, transaction/idempotency, backup/reopen and restored digest tests. Not activated or executed. Previous compile receipt and unknown local child preserved.",
       "D203 functional-01 run 47505770782/job 145629584772 failed after fresh audit, 13 packages and clean compilation. First GET /health SSL handshake EOF, callback reached; zero S01–09 PASS; cleanup not independently verified. Disarmed 5d1d16fa7b889a3285c7c9b452d347bd32b320d7. No physical acceptance or owner action.",
       "Functional-02 targeted source correction based on actual D118 native UserKeySet import and Microsoft Schannel guidance; scoped HTTPS diagnostics; no dependency, physical guard or acceptance changes.",
-      "D203 functional-02 run 47506658711/job 145632367162 SUCCESS: 13/13 packages, fresh audit 1/1, locked restore, clean build, actual HTTPS and S01–09 9/9, backup/host reopen/restore and cleanup. Disarmed 67663d04c84725d6569d3c1d43194fb740103189. No physical or process restart acceptance; P0 90 unchanged. Limited foundation overlap next."
+      "D203 functional-02 run 47506658711/job 145632367162 SUCCESS: 13/13 packages, fresh audit 1/1, locked restore, clean build, actual HTTPS and S01–09 9/9, backup/host reopen/restore and cleanup. Disarmed 67663d04c84725d6569d3c1d43194fb740103189. No physical or process restart acceptance; P0 90 unchanged. Limited foundation overlap next.",
+      "D203 first reusable operations shell source: Precision candidate, session-gated views, existing persistent stock/event API, unavailable geography, no dependency or server security changes. Browser/runtime not run. Prior operation preserved."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
