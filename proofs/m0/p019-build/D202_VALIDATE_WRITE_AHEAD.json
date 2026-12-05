@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-VALIDATE-01",
+  "task_id": "LAP-P019-VALIDATE-01-WORKSPACE",
+  "decision": "D-202",
+  "state": "ISSUED",
+  "lane": "SYNTHETIC_ONLY",
+  "runtime_tls_status": "DEFERRED_NOT_RUN",
+  "expected_parent_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",
+  "source_sha": "e91e8fe6f797cac97a0ee378f02f64f4848b157e",
+  "source_tree": "ca02b204a18b0ca80fa01cb4951e0de0fb47941c",
+  "runner_blob": "85215d83b2a58cce72fd9725b66eaef9e994abca",
+  "adapter_blob": "6aae4798a50ad06e171ee2386c6b3fc1e1fdcf7b",
+  "pack_blob": "cbea2aee9a2d26845680ed65431e57dcdb15c02a",
+  "inner_marker_blob": "60161723b20668c1eeb01511bb4d881d13f14d62",
+  "literal_body_blob": "66523596d728cd5d268a0aeec9291bfa19879648",
+  "child_blob": "26957b775fc87b3b151524254b06a2796e816931",
+  "components": {
+    "archive": "5bd3c49b55910a9fcb13c0b7b2bcbd20eded1c70",
+    "platform": "74afed1bc1f6f22e6e11f67fff9c6e58e1813e99",
+    "parent": "869500569b084b0eadfaab4dbd4fe4738c0bb48d",
+    "worker": "7c971ef6aef7241ef94954ac14e777827da79a78",
+    "coordinator": "d2cd235a2edb8adb4809aa51efa735dd1061ec50"
+  },
+  "predecessor": {
+    "operation_id": "LAP-P019-BUILD-03",
+    "disposition": "HELD_CONSUMED_NO_REPLAY",
+    "commit": "dbd90e3e85ed4d3a2fa7b15aff1fe49a1245f1a3"
+  },
+  "receipt_ref": "refs/heads/receipts/workspace/lap-p019-validate-01-workspace",
+  "receipt_path": "workspace/receipts/LAP-P019-VALIDATE-01-WORKSPACE.json",
+  "limits": {
+    "execution": "foreground",
+    "total_seconds": 180,
+    "work_seconds": 150,
+    "temporary_max": 33554432,
+    "work_bytes": 25165824,
+    "free_min": 2147483648,
+    "audit_requests_max": 0
+  },
+  "authority": "I approve the shared private-file ownership correction, one bounded synthetic Windows validation of file creation, permissions, leases, medium-integrity execution, job containment and process communication, and one new uniquely identified conditional compile-only operation after successful independently verified validation. Preserve all existing security, audit, dependency, automation and R0 controls. No changes to existing file permissions, trust settings, installation, acquisition, CI, host activation or phase advancement. Proceed autonomously.",
+  "scope": "One bounded synthetic Windows validation only under D-202, exact shared private-file creation and native supervisor; harmless fixtures, actual medium token/job/pipe, seven held read leases, duplicate/rename/share checks. No package evaluation, audit network, restore, project build, host, installation, acquisition, trust or existing ACL changes. BUILD-04 not issued and conditional on independently verified validation success. R0.",
+  "recovery": "One unique validation; check receipt/journal first. Preserve all three consumed builds and scratch; no replay of unknown/consumed execution. Real build not issued.",
+  "additional_expenditure_zar": 0
+}
