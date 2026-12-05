@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-SCOPED-ZIP-REVIEW",
-    "parent_sha": "116beed215edc82e54b492d1885e795fbaea4e05",
+    "id": "LAP-P019-D194-XML-EVIDENCE-RECONCILED",
+    "parent_sha": "b5a766dbdbd20cfb459bbb4e111de4efc94d37b7",
     "date": "2026-12-05",
-    "scope": "Narrow existing Python ZIP exposure and identify exact retained XML evidence dependency; no activation",
+    "scope": "Reconcile both retained SQLite XML byte identities and semantics; no activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-194/D-195 one conditional build operation; finish existing admission and end-to-end binding only, no separate new feasibility milestones or standalone harnesses.",
-    "next_action": "Reconcile two exact retained SQLite XML texts by narrow owner read-only evidence transfer (inventory hash pinned; no archive replay). Finish actual platform/Python admission and existing parent-child binding, including fixed medium key-access, audit/restore/compile supervision and receipt. No new acceptance milestone, no installation or host activation. Issue only after integrated source review and verified write-ahead.",
+    "next_action": "Consolidate existing parent-child handoff under D-194/D-195; retained nine XML text/semantic reviews reconciled, require only actual staged byte/hash/import checks. Complete actual .NET/Python admission, fixed medium TLS key access, audit/restore/compile binding and receipt. No repeat owner XML export, new standalone milestone, installation or host activation. Issue only after integrated source review and verified write-ahead.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -199,7 +199,8 @@
       "4 December: reconciled remaining two scorecard rows and D-193/194/195 scope; existing child implements silent non-exporting TLS key-access source, exact DER metadata binding prepared. Historical Python 3.12.3 not current admission; actual execution not run. No new acceptance or standalone milestone.",
       "4 December: reproduced and repaired assistant TLS replacement corruption plus nine manifest-key/advisory lexer incompatibility. Static assertions only; actual local execution not run, end-to-end source binding incomplete, no acceptance.",
       "4 December: owner supplied current Python 3.12.3 file/product version and PSF company metadata; not security admission. No operation consumed or acceptance gained.",
-      "5 December: specific Python ZIP decompression exposure narrowed in existing worker; six actual portable helper checks, exact fragment identity matched; actual Windows and platform admission not run. Two exact retained XML texts needed. No acceptance."
+      "5 December: specific Python ZIP decompression exposure narrowed in existing worker; six actual portable helper checks, exact fragment identity matched; actual Windows and platform admission not run. Two exact retained XML texts needed. No acceptance.",
+      "5 December: owner supplied two retained WASM XML Base64 texts. Independently decoded, SHA256 matched both original pins and parsed semantics; all nine retained documents reconciled. Actual staged bytes/restore/build NOT_RUN. No acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -578,7 +579,28 @@
       },
       "python_zip_scope": "SOURCE_ONLY_STORED_DEFLATE_UNENCRYPTED_6_PORTABLE_TESTS",
       "python_zip_test_fragment_blob": "a9d451bd6c234fecbe3daca18dcf3a76198f27c2",
-      "xml_retained_inventory_sha256": "ada1bca9fbf2ef1a760f9a78725a865f18d158cb485158a29bbbf728238d8c8b"
+      "xml_retained_inventory_sha256": "ada1bca9fbf2ef1a760f9a78725a865f18d158cb485158a29bbbf728238d8c8b",
+      "xml_retained_review": {
+        "date": "2026-12-05",
+        "state": "NINE_OF_NINE_RETAINED_TEXT_HASH_SEMANTICS_RECONCILED",
+        "prior_seven_review_blob": "9df614fe9c65a9a46579ba5aa32c0b272aedcb8e",
+        "documents": [
+          {
+            "path": "sqlite/3.54.1/buildTransitive/net8.0/SQLite.targets",
+            "bytes": 351,
+            "sha256": "6fd80ebbc21cecfea7ec5bd89efba03759718511460929dc2ce8df85db551695",
+            "utf8_bom": true
+          },
+          {
+            "path": "sqlite/3.54.1/buildTransitive/net9.0/SQLite.targets",
+            "bytes": 348,
+            "sha256": "9c4fd2ab19c6daa7767c5d2f58c0c6eeec33f883ed068c29c94bdc3a2969c226",
+            "utf8_bom": false
+          }
+        ],
+        "actual_staged_bytes_verified": false,
+        "msbuild_executed": false
+      }
     }
   },
   "operation": {
