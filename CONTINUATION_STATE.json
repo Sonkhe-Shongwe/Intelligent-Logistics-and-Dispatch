@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D224-NAVIGATION-SOURCE-READY",
-    "parent_sha": "03180f94da67370b63c55abda94fa8b8768eb678",
+    "id": "D224-BROWSER-CI-03-REQUESTED",
+    "parent_sha": "cd3db05664de0e42b299c5209d5e73178ee82b5b",
     "date": "2026-12-05",
-    "scope": "Bounded approved navigation and screen separation; no CI trigger",
+    "scope": "Single approved Browser CI03; no other lane or runtime scope",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "P1-OVERLAP-D224-NAVIGATION",
     "status": "IN_PROGRESS",
     "scope": "D224 frontend-only five native-fragment screens; no formal phase/P2.",
-    "next_action": "Review exact source and request single Browser CI03, 21 retained browser cases plus N01–04; reconcile result.",
+    "next_action": "Reconcile exact Browser CI03 first attempt, 21 retained browser markers plus N01–04, build/audit and cleanup; do not rerun blindly.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
       "docs/DECISIONS.md",
@@ -159,7 +159,7 @@
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Owner replied next directly to D224 approval recommendation; source prepared; runtime NOT_RUN."
+      "D224 source checkpoint verified on main; one Browser CI03 requested against reviewed source tree."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -555,19 +555,15 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "extension_authority": "D-223",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-02",
+    "extension_authority": "D-224",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-03",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_tree": "d720a99995da87082afb0b920629cd9778fda74c",
-    "result": "PASS",
-    "tested_head": "6823245514fcf4be8a436699120426ef41ab572a",
-    "run_id": 47564542305,
-    "job_id": 145813205766,
-    "receipt": "docs/continuation/BROWSER_CI_02_RESULT.json",
-    "artifacts": 0,
-    "additional_expenditure_zar": 0
+    "source_basis": "cd3db05664de0e42b299c5209d5e73178ee82b5b",
+    "source_tree": "75f9eeb4fb0530029ffe3818ea3892f28b9d9619",
+    "additional_expenditure_zar": 0,
+    "previous_receipt": "docs/continuation/BROWSER_CI_02_RESULT.json"
   },
   "milestone_ci": {
     "authority": "D-220",
