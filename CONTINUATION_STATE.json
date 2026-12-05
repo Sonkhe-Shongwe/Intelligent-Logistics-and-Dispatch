@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D205-P1-PERSISTENCE-01-RECONCILED",
-    "parent_sha": "2b7b97fb6a2a7d43e1b014a5caefc7af50a5f18b",
+    "id": "LAP-D205-P1-AUTH-01-SOURCE",
+    "parent_sha": "eb6f38aa7da77f443dca73fef668268ec9809880",
     "date": "2026-12-05",
-    "scope": "Actual persistence and functional tests verified, consumed workflow disarmed",
+    "scope": "Scoped auth/session revocation and targeted synthetic source prepared",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,9 +149,10 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "D205 bounded P1 engineering overlap; persistence schema v1 and known legacy migration verified in disposable CI, physical P0.19 held.",
-    "next_action": "Continue D205 bounded P1: review existing Identity schema lifecycle, scoped authentication/API and shell contracts; select coherent missing P1 capability, prepare exact source and targeted synthetic tests before any new one-use CI. No P2, local execution or formal phase advancement.",
+    "scope": "D205 P1 overlap: auth-01 source prepared; persistence verified; physical held.",
+    "next_action": "Review exact auth-01 source diff and existing pins, then prepare source-bound one-use standard public Windows CI write-ahead and activation under D205. Reconcile before further execution.",
     "read": [
+      "docs/engineering/D205_P1_AUTH_PACKAGE.md",
       "docs/engineering/D205_PERSISTENCE_01_RESULT.json",
       "docs/engineering/D205_PERSISTENCE_01_WRITE_AHEAD.json",
       "docs/engineering/D205_P1_PERSISTENCE_PACKAGE.md",
@@ -220,7 +221,8 @@
       "Owner screenshot NORMAL_POWERSHELL_REQUIRED before readiness script, then stated PowerShell always administrator. D204 readiness handoff retired without execution, ordinary PowerShell not an available dependency. Historical unknown preserved; no new local command, no policy changes or acceptance.",
       "5 December: elevated-only strategic delivery review completed. D204 nonstart retired; ordinary GUI path not established, hosted binary transfer held on rights/authority/R0, no replay or local command. D203 functional-02 and shell-03 actual run metadata independently matched receipts; no tests rerun. Proposed bounded P1 overlap extension requires explicit approval; P0 18/20 unchanged.",
       "5 December: explicit D205 owner approval; versioned recovery schema, isolated backup migration and M01–06 source plus S01–09 regression prepared. No runtime, physical acceptance or new dependencies.",
-      "D205 persistence-01 run 47511618505/job 145647958520 attempt 1 SUCCESS: exact source, 13 pins, audit 1/1, locked restore, 0 compiler warnings/errors, M01–06 6/6 and S01–09 9/9, no artifacts. Checkout deprecation warning separate. QA workflow disarmed 2848c109924b02a43a05178cf09b7f8e64e5507e; no new acceptance, physical/process restart NOT_RUN."
+      "D205 persistence-01 run 47511618505/job 145647958520 attempt 1 SUCCESS: exact source, 13 pins, audit 1/1, locked restore, 0 compiler warnings/errors, M01–06 6/6 and S01–09 9/9, no artifacts. Checkout deprecation warning separate. QA workflow disarmed 2848c109924b02a43a05178cf09b7f8e64e5507e; no new acceptance, physical/process restart NOT_RUN.",
+      "D205 auth-01 source prepared: framework stamp validation, account-wide logout revocation, fresh role/stamp checks inside serial gate, bounded credentials and A01–04 tests; no runtime or new acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -953,7 +955,11 @@
       "source_status": "PERSISTENCE_01_CI_VERIFIED",
       "physical": "NOT_RUN",
       "formal_phase_advance": false,
-      "persistence_receipt": "docs/engineering/D205_PERSISTENCE_01_RESULT.json"
+      "persistence_receipt": "docs/engineering/D205_PERSISTENCE_01_RESULT.json",
+      "auth_01": {
+        "source_status": "PREPARED_NOT_RUN",
+        "package": "docs/engineering/D205_P1_AUTH_PACKAGE.md"
+      }
     }
   },
   "operation": {

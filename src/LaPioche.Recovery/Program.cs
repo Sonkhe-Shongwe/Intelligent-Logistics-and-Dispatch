@@ -94,7 +94,9 @@ static class Program
             o.Password.RequiredLength=16;
         }).AddEntityFrameworkStores<ProofDb>();
         b.Services.AddDataProtection().SetApplicationName("LAP-P019-RECOVERY-1").PersistKeysToFileSystem(new DirectoryInfo(keys)).ProtectKeysWithDpapi();
+        b.Services.Configure<SecurityStampValidatorOptions>(o=>o.ValidationInterval=TimeSpan.Zero);
         b.Services.ConfigureApplicationCookie(o=>{
+            o.ExpireTimeSpan=TimeSpan.FromMinutes(30);o.SlidingExpiration=false;
             o.Cookie.Name="__Host-LapP019";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;
             o.Events.OnRedirectToLogin=c=>{c.Response.StatusCode=401;return Task.CompletedTask;};
             o.Events.OnRedirectToAccessDenied=c=>{c.Response.StatusCode=403;return Task.CompletedTask;};
@@ -142,6 +144,15 @@ static class Program
             if(ctx.Request.Headers.Origin.ToString()!="https://localhost:"+port)return false;
             try{await anti.ValidateRequestAsync(ctx);return true;}catch(AntiforgeryValidationException){return false;}
         }
+        // Independent scope inside the serial gate: do not rely on a principal or
+        // tracked EF entity loaded before a concurrent logout or grant change.
+        async Task<int> CurrentWriter(HttpContext ctx){
+            using var scope=app.Services.CreateScope();
+            var sign=scope.ServiceProvider.GetRequiredService<SignInManager<IdentityUser>>();
+            var user=await sign.ValidateSecurityStampAsync(ctx.User);
+            if(user is null)return 401;
+            return await sign.UserManager.IsInRoleAsync(user,"writer")?200:403;
+        }
         app.MapGet("/health",()=>Results.Json(new{ready=true,pid=Environment.ProcessId,fictional=true}));
         app.MapGet("/",()=>Results.File(Path.Combine(webRoot,"index.html"),"text/html"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
@@ -151,6 +162,8 @@ static class Program
             if(!await Csrf(ctx,anti))return Results.StatusCode(403);
             await gate.WaitAsync();try{
                 if(stopping)return Results.StatusCode(503);
+                if(string.IsNullOrWhiteSpace(body.user)||body.user.Length>128||
+                    string.IsNullOrEmpty(body.password)||body.password.Length>256){Count("login_denied");return Results.StatusCode(401);}
                 var result=await sign.PasswordSignInAsync(body.user,body.password,false,true);
                 Count(result.Succeeded?"login_ok":"login_denied");
                 return result.Succeeded?Results.NoContent():Results.StatusCode(401);
@@ -158,12 +171,23 @@ static class Program
         });
         app.MapPost("/logout",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign)=>{
             if(!await Csrf(ctx,anti))return Results.StatusCode(403);
-            await sign.SignOutAsync();Count("logout");return Results.NoContent();
+            await gate.WaitAsync();try{
+                using var scope=app.Services.CreateScope();
+                var current=scope.ServiceProvider.GetRequiredService<SignInManager<IdentityUser>>();
+                var user=await current.ValidateSecurityStampAsync(ctx.User);
+                if(user is null)return Results.StatusCode(401);
+                // This bounded fictional single-account proof signs out all sessions
+                // for this account, including copied tickets. No account admin route.
+                if(!(await current.UserManager.UpdateSecurityStampAsync(user)).Succeeded)return Results.StatusCode(503);
+                await sign.SignOutAsync();Count("logout");return Results.NoContent();
+            }finally{gate.Release();}
         }).RequireAuthorization();
         app.MapGet("/api/state/{workspace}",async (string workspace,HttpContext ctx)=>{
             if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
             await gate.WaitAsync();try{
                 if(stopping)return Results.StatusCode(503);
+                var access=await CurrentWriter(ctx);
+                if(access!=200){Count("scope_denied");return Results.StatusCode(access);}
                 Count("read_ok");return Results.Json(store.Snapshot());
             }finally{gate.Release();}
         }).RequireAuthorization();
@@ -174,6 +198,8 @@ static class Program
             if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
             await gate.WaitAsync();try{
                 if(stopping)return Results.StatusCode(503);
+                var access=await CurrentWriter(ctx);
+                if(access!=200){Count("scope_denied");return Results.StatusCode(access);}
                 var result=store.Step(body.eventId,body.quantity,actor);
                 Count(result.outcome);return Results.Json(new{result.outcome,result.state},statusCode:result.outcome=="conflict"?409:200);
             }finally{gate.Release();}
@@ -182,7 +208,12 @@ static class Program
         // It has no HTTP route, arbitrary filename or arbitrary command.
         app.MapPost("/api/observe",async (HttpContext ctx,IAntiforgery anti,Observation body)=>{
             if(!ctx.User.IsInRole("writer")||!await Csrf(ctx,anti))return Results.StatusCode(403);
-            Count(body.online?"browser_online":"browser_offline");return Results.NoContent();
+            await gate.WaitAsync();try{
+                if(stopping)return Results.StatusCode(503);
+                var access=await CurrentWriter(ctx);
+                if(access!=200){Count("scope_denied");return Results.StatusCode(access);}
+                Count(body.online?"browser_online":"browser_offline");return Results.NoContent();
+            }finally{gate.Release();}
         }).RequireAuthorization();
         void Emit(object value)=>Console.WriteLine(JsonSerializer.Serialize(value,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase}));
         bool KeysProtected()=>Directory.EnumerateFiles(keys,"*.xml").Any()&&Directory.EnumerateFiles(keys,"*.xml").All(p=>XDocument.Load(p).Descendants().Any(e=>e.Name.LocalName=="encryptedSecret"));

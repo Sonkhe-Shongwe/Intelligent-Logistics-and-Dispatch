@@ -11,7 +11,7 @@ internal static class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
-    const string Branch="refs/heads/qa/d205-p1-persistence-01";
+    const string Branch="refs/heads/qa/d205-p1-auth-01";
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
@@ -20,13 +20,13 @@ internal static class CiSynthetic
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
              Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")== (shell?"refs/heads/qa/d203-shell-03":Branch)&&
-             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-PERSISTENCE-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("LAP_D203_SYNTHETIC")== (shell?"LAP-D203-CI-SHELL-03":"LAP-D205-P1-AUTH-01")&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
-    static HttpClient Client(X509Certificate2 cert)
+    static HttpClient Client(X509Certificate2 cert,CookieContainer? cookies=null)
     {
         var fingerprint=cert.GetCertHash(HashAlgorithmName.SHA256);
-        var handler=new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false,CookieContainer=new CookieContainer()};
+        var handler=new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false,CookieContainer=cookies??new CookieContainer()};
         handler.ServerCertificateCustomValidationCallback=(req,remote,_,errors)=>{
             if(req.RequestUri?.Host!="localhost"||req.RequestUri.Port!=Port||remote is null||!CryptographicOperations.FixedTimeEquals(remote.GetCertHash(HashAlgorithmName.SHA256),fingerprint)||
                 (errors&~SslPolicyErrors.RemoteCertificateChainErrors)!=SslPolicyErrors.None){Console.WriteLine("D203_TLS_CLIENT_IDENTITY_REJECT "+errors);return false;}
@@ -73,6 +73,17 @@ internal static class CiSynthetic
         using var response=await Send(client,HttpMethod.Post,"/login",204,new {user="fictional-writer",password},token);
         Need(response.Headers.TryGetValues("Set-Cookie",out var values)&&values.Any(x=>x.StartsWith("__Host-LapP019=")&&x.Contains("; secure",StringComparison.OrdinalIgnoreCase)&&x.Contains("; httponly",StringComparison.OrdinalIgnoreCase)&&x.Contains("samesite=strict",StringComparison.OrdinalIgnoreCase)),"COOKIE_FLAGS");
         return await Token(client);
+    }
+    static void AuthPass(string code)=>Console.WriteLine("D205_AUTH_PASS "+code);
+    static void WriterGrant(string root,bool grant)
+    {
+        var connection=new SqliteConnectionStringBuilder{DataSource=Path.Combine(root,"proof.db"),Mode=SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
+        using var db=new SqliteConnection(connection);db.Open();
+        using var cmd=db.CreateCommand();
+        cmd.CommandText=grant?
+            "INSERT INTO AspNetUserRoles(UserId,RoleId) SELECT u.Id,r.Id FROM AspNetUsers u CROSS JOIN AspNetRoles r WHERE u.UserName='fictional-writer' AND r.Name='writer'":
+            "DELETE FROM AspNetUserRoles WHERE UserId=(SELECT Id FROM AspNetUsers WHERE UserName='fictional-writer') AND RoleId=(SELECT Id FROM AspNetRoles WHERE Name='writer')";
+        Need(cmd.ExecuteNonQuery()==1,"FIXTURE_GRANT");
     }
     static async Task<State> Snapshot(HttpClient client)
     {
@@ -150,7 +161,7 @@ internal static class CiSynthetic
         Need(!shell,"RETIRED_SHELL_LANE");
         Scope(shell);
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-persistence-01");
+        var scratch=Path.Combine(temp,shell?"lap-d203-shell-03":"lap-d205-p1-auth-01");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
@@ -191,7 +202,8 @@ internal static class CiSynthetic
             }
             State? checkpoint=null,final=null;
             Need(await Program.RunHost(root,fixture,web,Port,cert,async(store,keys)=>{
-                using var client=Client(cert);
+                var cookies=new CookieContainer();
+                using var client=Client(cert,cookies);
                 await Status(client,HttpMethod.Get,"/health",200);
                 using(var shell=await Send(client,HttpMethod.Get,"/",200)){
                     var html=await shell.Content.ReadAsStringAsync();
@@ -206,6 +218,17 @@ internal static class CiSynthetic
                 await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3});
                 await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3},token,false);
                 Need(await Snapshot(client)==initial,"DENIAL_MUTATED");Pass("S03_SCOPE_CSRF_NO_MUTATION");
+                await Status(client,HttpMethod.Post,"/login",401,new {user="",password},token);
+                await Status(client,HttpMethod.Post,"/login",401,new {user="fictional-writer",password=new string('x',257)},token);
+                Need(await Snapshot(client)==initial,"INVALID_LOGIN_MUTATED");AuthPass("A01_BOUNDED_CREDENTIALS");
+                WriterGrant(root,false);
+                try{
+                    await Status(client,HttpMethod.Get,"/api/state/W1",403);
+                    await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3},token);
+                    await Status(client,HttpMethod.Post,"/api/observe",403,new {online=true},token);
+                }finally{WriterGrant(root,true);}
+                token=await Login(client,password);
+                Need(await Snapshot(client)==initial,"ROLE_DENIAL_MUTATED");AuthPass("A02_CURRENT_ROLE_DENIAL");
                 var one=await Step(client,token,"E01",3,200,"committed");Check(one,1,7,10);
                 Need(await Step(client,token,"E01",3,200,"duplicate")==one,"DUPLICATE_MUTATED");
                 Need(await Step(client,token,"E02",9,409,"conflict")==one,"CONFLICT_MUTATED");
@@ -214,8 +237,16 @@ internal static class CiSynthetic
                 Need(await Snapshot(client)==checkpoint&&store.Snapshot()==checkpoint,"COMMIT_PARITY");Pass("S04_COMMIT_DUPLICATE_CONFLICT_ORDER");
                 Need(keys(),"DPAPI_KEYS");
                 Need(store.BackupTo(Path.Combine(root,"isolated-backup.db"))==checkpoint,"BACKUP_PARITY");Pass("S05_BACKUP_INTEGRITY_DIGEST");
+                var cookie=cookies.GetCookies(new Uri(Origin))["__Host-LapP019"]??throw new InvalidOperationException("SESSION_COOKIE");
+                var replayCookies=new CookieContainer();
+                replayCookies.Add(new Uri(Origin),new Cookie(cookie.Name,cookie.Value,"/"){Secure=true,HttpOnly=true});
+                using var copied=Client(cert,replayCookies);
+                Need(await Snapshot(copied)==checkpoint,"COPY_BEFORE_LOGOUT");
                 await Status(client,HttpMethod.Post,"/logout",204,null,token);
                 await Status(client,HttpMethod.Get,"/api/state/W1",401);Pass("S06_LOGOUT");
+                await Status(copied,HttpMethod.Get,"/api/state/W1",401);
+                await Status(copied,HttpMethod.Post,"/api/step/W1",401,new {eventId="E03",quantity=1},token);
+                Need(store.Snapshot()==checkpoint,"REVOKED_MUTATED");AuthPass("A03_COPIED_TICKET_REVOKED");
             })==0,"FIRST_HOST_EXIT");
             var saved=checkpoint??throw new InvalidOperationException("CHECKPOINT_MISSING");
             SchemaChecks(scratch,root,fixture,saved);
@@ -238,6 +269,12 @@ internal static class CiSynthetic
                 var replay=await Step(client,token,"E03",1,200,"committed");
                 Check(replay,3,4,30);Need(replay==final,"RESTORED_FINAL_DIGEST");
                 Pass("S08_RESTORED_BACKUP_RESUME");
+                using var locked=Client(cert);
+                var lockedToken=await Token(locked);
+                for(int i=0;i<3;i++)await Status(locked,HttpMethod.Post,"/login",401,new {user="fictional-writer",password="wrong-synthetic-password"},lockedToken);
+                await Status(locked,HttpMethod.Post,"/login",401,new {user="fictional-writer",password},lockedToken);
+                await Status(locked,HttpMethod.Get,"/api/state/W1",401);
+                Need(store.Snapshot()==replay,"LOCKOUT_MUTATED");AuthPass("A04_REAL_LOCKOUT");
             })==0,"RESTORED_HOST_EXIT");
         }finally {
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
@@ -246,6 +283,7 @@ internal static class CiSynthetic
             if(shell)Console.WriteLine("D203_SHELL_CLEANUP verified");
         }
         Pass("S09_CLEANUP");
+        Console.WriteLine("D205_AUTH_PASS_TOTAL checks=4");
         Console.WriteLine("D203_FUNCTIONAL_PASS checks=9 physical_acceptance=NOT_RUN process_restart=NOT_RUN");
         return 0;
     }
