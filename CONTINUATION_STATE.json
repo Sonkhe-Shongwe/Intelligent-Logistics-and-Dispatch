@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D194-XML-EVIDENCE-RECONCILED",
-    "parent_sha": "b5a766dbdbd20cfb459bbb4e111de4efc94d37b7",
+    "id": "LAP-P019-D194-CONSOLIDATED-WIRING",
+    "parent_sha": "6de1bb98bcdd30eade84d744e9ced48566e89665",
     "date": "2026-12-05",
-    "scope": "Reconcile both retained SQLite XML byte identities and semantics; no activation",
+    "scope": "Connect existing parent, medium launcher and build child through actual source-level readiness/audit/staging/command/receipt path; source-only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,8 +149,8 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
-    "scope": "D-194/D-195 one conditional build operation; finish existing admission and end-to-end binding only, no separate new feasibility milestones or standalone harnesses.",
-    "next_action": "Consolidate existing parent-child handoff under D-194/D-195; retained nine XML text/semantic reviews reconciled, require only actual staged byte/hash/import checks. Complete actual .NET/Python admission, fixed medium TLS key access, audit/restore/compile binding and receipt. No repeat owner XML export, new standalone milestone, installation or host activation. Issue only after integrated source review and verified write-ahead.",
+    "scope": "D-194/D-195 one conditional preflight/restore/compile operation. Existing parent-child path connected at source level; platform admission and exact composite review/write-ahead are remaining pre-issue dependencies.",
+    "next_action": "Complete actual proportionate .NET/compiler/framework and existing Python executable/stdlib provenance and scoped security admission; current platform function always holds. Assemble reviewed exact guarded composite and validate source/Windows compatibility; verify one-use write-ahead before issuing. If a mandatory security gate cannot be satisfied, report concrete hold and seek only necessary separate authority. No more standalone components, repeat owner XML/version export, install or host activation.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -200,7 +200,8 @@
       "4 December: reproduced and repaired assistant TLS replacement corruption plus nine manifest-key/advisory lexer incompatibility. Static assertions only; actual local execution not run, end-to-end source binding incomplete, no acceptance.",
       "4 December: owner supplied current Python 3.12.3 file/product version and PSF company metadata; not security admission. No operation consumed or acceptance gained.",
       "5 December: specific Python ZIP decompression exposure narrowed in existing worker; six actual portable helper checks, exact fragment identity matched; actual Windows and platform admission not run. Two exact retained XML texts needed. No acceptance.",
-      "5 December: owner supplied two retained WASM XML Base64 texts. Independently decoded, SHA256 matched both original pins and parsed semantics; all nine retained documents reconciled. Actual staged bytes/restore/build NOT_RUN. No acceptance."
+      "5 December: owner supplied two retained WASM XML Base64 texts. Independently decoded, SHA256 matched both original pins and parsed semantics; all nine retained documents reconciled. Actual staged bytes/restore/build NOT_RUN. No acceptance.",
+      "5 December: connected existing parent/launcher/child/worker readiness, audit, staging, held inputs, command and terminal path; exact connector source static checks only. Platform metadata-only function still deliberately holds; composite/parser/Windows not run. No acceptance."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -536,7 +537,7 @@
     },
     "build_preparation": {
       "decision": "D-194",
-      "state": "SOURCE_ONLY_INTEGRATION",
+      "state": "SOURCE_ONLY_CONSOLIDATED_PATH_PLATFORM_GATE_CLOSED",
       "manifest_path": "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
       "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
       "guard_path": "proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1",
@@ -554,18 +555,18 @@
       "platform_blob": "ef5517d8fad865855d07e895fdbf9c0732e71d78",
       "platform_state": "SOURCE_ONLY_TLS_METADATA_DER_BINDING_NOT_ADMITTED",
       "build_worker_path": "proofs/m0/p019-build/D194_BUILD_WORKER_SOURCE_ONLY.py",
-      "build_worker_blob": "ccc369976c46b6238783ed4281a9228cfca9bf53",
+      "build_worker_blob": "41eeca2441c2af0e9229c3143e27e406f04fbe28",
       "build_worker_state": "SOURCE_ONLY_FIXED_PLAN_AND_EXTRACTED_ASSET_GUARD",
       "medium_launcher_path": "proofs/m0/p019-build/D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py",
-      "medium_launcher_blob": "93800354ecdfd1586e65bcc0dc506acbd22568c5",
+      "medium_launcher_blob": "223dbe5bd47e3ef5da350cb6ccc461002bfc1af6",
       "build_child_path": "proofs/m0/p019-build/D194_BUILD_CHILD_SOURCE_ONLY.py",
-      "build_child_blob": "a52b5cf05164805d124fd6b475dfa00ab12dccd6",
-      "supervisor_state": "SOURCE_ONLY_TLS_KEY_ACCESS_IMPLEMENTED_NOT_WIRED_OR_RUN",
+      "build_child_blob": "2e021f3c772572ce449190b9172a6be256d984ae",
+      "supervisor_state": "SOURCE_ONLY_CONNECTED_MEDIUM_CHILD_AND_TERMINAL_PATH_NOT_RUN",
       "asset_comparison_fragment_blob": "efff9318db8e08b166bb2be434fb26fb2bd22755",
       "asset_comparison_state": "SOURCE_ONLY_21_OF_21_SYNTHETIC_FIXTURE_CHECKS",
       "parent_preparation_path": "proofs/m0/p019-build/D194_PARENT_PREPARATION_SOURCE_ONLY.ps1",
-      "parent_preparation_blob": "9837a2abcc00882dac48ffe74701c20a09167307",
-      "parent_preparation_state": "SOURCE_ONLY_TWO_REPRODUCED_STATIC_DEFECTS_REPAIRED_CHILD_BINDING_INCOMPLETE",
+      "parent_preparation_blob": "aee7a3535821541762b35e8a5fa3dc13cafa7886",
+      "parent_preparation_state": "SOURCE_ONLY_CONNECTED_PATH_PLATFORM_NOT_ADMITTED",
       "delivery_scope": "CONSOLIDATE_EXISTING_MANDATORY_GATES_NO_NEW_ACCEPTANCE_STEPS",
       "python_metadata_observation": {
         "date": "2026-12-04",
@@ -600,7 +601,8 @@
         ],
         "actual_staged_bytes_verified": false,
         "msbuild_executed": false
-      }
+      },
+      "integration_review": "STATIC_SOURCE_ORDER_AND_PIN_CHECKS_ONLY_PARSER_WINDOWS_NOT_RUN"
     }
   },
   "operation": {

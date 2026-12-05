@@ -6,6 +6,8 @@ from ctypes import wintypes as W
 import pathlib, subprocess, sys, time
 import hashlib
 import os
+import json
+import re
 
 class PrivilegeHold(RuntimeError):pass
 def need(ok,code):
@@ -123,7 +125,7 @@ def choose(A,parent_token,parent):
 SOURCE_ONLY = True
 FIXED_ENTRY = "D194_BUILD_CHILD_SOURCE_ONLY.py"
 FIXED_WORKER = "D194_BUILD_WORKER_SOURCE_ONLY.py"
-WORKER_BLOB = "ccc369976c46b6238783ed4281a9228cfca9bf53"
+WORKER_BLOB = "41eeca2441c2af0e9229c3143e27e406f04fbe28"
 
 def file_hash(path):
     h = hashlib.sha256()
@@ -155,7 +157,7 @@ def launch_fixed(root, python_exe, expected, check, result):
         check()
         need(file_hash(path) == expected[label + "_sha256"], "FIXED_INPUT_HASH")
     exe = str(python_exe)
-    argv = [exe, "-I", "-B", str(runner)]
+    argv = [exe, "-I", "-S", "-B", str(runner), expected["config_sha256"]]
     A = api()
     parent_token = token(A, A["current"](), 0x0008)
     primary = None
@@ -258,5 +260,110 @@ def launch_fixed(root, python_exe, expected, check, result):
             A["close"](primary)
         A["close"](parent_token)
 
+def read_control(root, name, expected_sha256=None):
+    path = fixed_path(root / name)
+    need(path.is_file() and 0 < path.stat().st_size <= 1048576, "CONTROL_SIZE")
+    raw = path.read_bytes()
+    need(0 < len(raw) <= 1048576, "CONTROL_SIZE")
+    if expected_sha256 is not None:
+        need(hashlib.sha256(raw).hexdigest() == expected_sha256, "CONTROL_DIGEST")
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            need(key not in result, "CONTROL_DUPLICATE_KEY")
+            result[key] = value
+        return result
+    def reject_constant(value):
+        raise PrivilegeHold("CONTROL_NONFINITE")
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_constant=reject_constant)
+
+def publish_control(root, name, value):
+    # A completed record becomes visible only after a create-new write and
+    # non-overwriting Windows rename. A failed partial record is preserved.
+    path = root / name
+    pending = root / (name + ".pending")
+    need(not path.exists() and not pending.exists(), "CONTROL_EXISTS")
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    need(0 < len(raw) <= 1048576, "CONTROL_SIZE")
+    with pending.open("xb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    need(os.name == "nt", "WINDOWS_CONTROL_REQUIRED")
+    pending.rename(path)
+    return hashlib.sha256(raw).hexdigest()
+
+def bound_config(root, config_sha):
+    need(re.fullmatch(r"[a-f0-9]{64}", config_sha) is not None, "CONFIG_DIGEST_FORMAT")
+    spec = read_control(root, "build-launch.json", config_sha)
+    need(set(spec) == {"schema_version", "operation_id", "issued_marker_blob",
+                       "manifest_blob", "operation_sha256", "python_sha256",
+                       "runner_sha256", "worker_sha256", "worker_blob",
+                       "launcher_sha256", "dotnet_sha256", "dotnet_path",
+                       "cert_der_sha256", "start_monotonic", "parent_pid"} and
+         spec["schema_version"] == 1 and spec["operation_id"] == "LAP-P019-BUILD-01" and
+         spec["worker_blob"] == WORKER_BLOB, "CONFIG_SCOPE")
+    for label in ("operation_sha256", "python_sha256", "runner_sha256", "worker_sha256",
+                  "launcher_sha256", "dotnet_sha256", "cert_der_sha256"):
+        need(re.fullmatch(r"[a-f0-9]{64}", spec[label]) is not None, "CONFIG_HASH_FORMAT")
+    for label in ("issued_marker_blob", "manifest_blob", "worker_blob"):
+        need(re.fullmatch(r"[a-f0-9]{40}", spec[label]) is not None, "CONFIG_BLOB_FORMAT")
+    operation = read_control(root, "operation.json", spec["operation_sha256"])
+    need(operation["operation_id"] == spec["operation_id"] and
+         operation["status"] == "RESERVED_NO_REPLAY" and
+         operation["issued_marker_blob"] == spec["issued_marker_blob"] and
+         operation["manifest_blob"] == spec["manifest_blob"], "CONFIG_RESERVATION")
+    need(type(spec["start_monotonic"]) in (float, int) and
+         0 <= time.monotonic() - spec["start_monotonic"] < 1440, "CONFIG_DEADLINE")
+    need(type(spec["parent_pid"]) is int and spec["parent_pid"] > 0, "CONFIG_PARENT_PID")
+    need(file_hash(fixed_path(root / "D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py")) ==
+         spec["launcher_sha256"], "CONFIG_LAUNCHER_HASH")
+    return spec
+
+def launcher_main():
+    need(not SOURCE_ONLY, "SOURCE_ONLY")
+    need(os.name == "nt" and len(sys.argv) == 2, "LAUNCHER_ARGV")
+    root = fixed_path(pathlib.Path(__file__).absolute().parent)
+    spec = bound_config(root, sys.argv[1])
+    spec["config_sha256"] = sys.argv[1]
+    need(os.getppid() == spec["parent_pid"], "LAUNCHER_PARENT")
+    result = {"operation_id": spec["operation_id"], "config_sha256": sys.argv[1],
+              "status": "HELD", "reason": "LAUNCHER_NOT_COMPLETED"}
+    def check():
+        need(time.monotonic() - spec["start_monotonic"] < 1440, "WORK_DEADLINE")
+        need(not (root / "abort.json").exists(), "PARENT_ABORT")
+        # The PowerShell parent and medium child independently monitor scratch.
+        need(os.getppid() == spec["parent_pid"] and A["wait"](parent_handle, 0) == 258,
+             "LAUNCHER_PARENT_CHANGED")
+    rc = 1
+    A = api()
+    parent_handle = A["open_process"](0x00100000, False, spec["parent_pid"])
+    need(bool(parent_handle), "LAUNCHER_PARENT_HANDLE")
+    try:
+        check()
+        code = launch_fixed(root, pathlib.Path(sys.executable), spec, check, result)
+        need(code == 0 and result["job_empty_confirmed"] and
+             result["child_exit_confirmed"] and result["token_verified"], "CHILD_HELD")
+        child = root / "build-child-terminal.json"
+        terminal = read_control(root, child.name)
+        need(terminal["operation_id"] == spec["operation_id"] and
+             terminal["config_sha256"] == sys.argv[1] and
+             terminal["status"] == "REVIEW_REQUIRED", "CHILD_RECEIPT")
+        result["child_receipt_sha256"] = file_hash(child)
+        result["status"] = "REVIEW_REQUIRED"
+        result["reason"] = "OWNED_JOB_EXIT_CONFIRMED"
+        rc = 0
+    except Exception as error:
+        code = str(error)
+        result["reason"] = code if isinstance(error, PrivilegeHold) and re.fullmatch(
+            r"[A-Z_0-9]{3,100}", code) else "LAUNCHER_EXCEPTION"
+    finally:
+        A["close"](parent_handle)
+        publish_control(root, "build-launcher-terminal.json", result)
+    return rc
+
 if __name__ == "__main__":
-    raise SystemExit("SOURCE_ONLY: no independent medium child launch")
+    if SOURCE_ONLY:
+        raise SystemExit("SOURCE_ONLY: no independent medium child launch")
+    raise SystemExit(launcher_main())

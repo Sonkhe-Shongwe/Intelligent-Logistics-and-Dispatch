@@ -451,7 +451,7 @@ def verify_output(source, check):
         need(no_link(out / required).is_file(), "BUILD_OUTPUT")
     need(digest(out / "e_sqlite3.dll", check=check) == PINNED_NATIVE, "OUTPUT_NATIVE")
     entries, total = [], 0
-    for folder, dirs, files in os.walk(out, followlinks=False):
+    for folder, dirs, files in os.walk(out, followlinks=False, onerror=asset_walk_error):
         for d in dirs:
             no_link(Path(folder) / d)
         for name in files:

@@ -9,9 +9,9 @@ $D194PayloadBlob='9d8a8080e11069b33307b5d24b137ce0e08ea4c3'
 $D194GuardBlob='c10140b3a35420dffabce2d52c1d1e35deb3d2d7'
 $D194AuditBlob='986f8eb2e15208baa82576d5c402c8311b40e693'
 $D194PlatformBlob='ef5517d8fad865855d07e895fdbf9c0732e71d78'
-$D194WorkerBlob='ccc369976c46b6238783ed4281a9228cfca9bf53'
-$D194LauncherBlob='93800354ecdfd1586e65bcc0dc506acbd22568c5'
-$D194ChildBlob='a52b5cf05164805d124fd6b475dfa00ab12dccd6'
+$D194WorkerBlob='41eeca2441c2af0e9229c3143e27e406f04fbe28'
+$D194LauncherBlob='223dbe5bd47e3ef5da350cb6ccc461002bfc1af6'
+$D194ChildBlob='2e021f3c772572ce449190b9172a6be256d984ae'
 
     function Scratch-Check([switch]$Final) {
         if ($Final) { if ($sw.Elapsed.TotalSeconds -ge 1500) { throw 'FINAL_DEADLINE' } } else { Need-Time }
@@ -159,9 +159,68 @@ function Get-D194BoundAudit($pins,[System.Collections.IDictionary]$audit,[System
     return [ordered]@{sha256=(Hash-File $path 'SHA256');record=$bound}
 }
 
-function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarkerBlob,$manifestBytes,$payloadBytes,[System.Collections.IDictionary]$supervision) {
+function Save-D194Control([string]$name,$record) {
+    # Publish a complete private JSON record by non-overwriting rename.
+    if ($name -notin @('build-launch.json','build-admission.json')) { throw 'CONTROL_NAME' }
+    $target=FixedLocal (Join-Path $scratch $name)
+    $pending=$target+'.pending'
+    SaveNew $pending ($record | ConvertTo-Json -Depth 16 -Compress)
+    [IO.File]::Move($pending,$target)
+    Hold-D194PrivateInput $target 1MB $controlHeld
+    return (Hash-File $target 'SHA256')
+}
+
+function Read-D194Control([string]$name) {
+    Need-Time
+    if ($name -notin @('build-ready.json','build-child-terminal.json','build-launcher-terminal.json')) { throw 'CONTROL_NAME' }
+    $target=FixedLocal (Join-Path $scratch $name)
+    Hold-D194PrivateInput $target 1MB $controlHeld
+    $raw=[IO.File]::ReadAllBytes($target)
+    if ($raw.Length -le 0 -or $raw.Length -gt 1MB) { throw 'CONTROL_SIZE' }
+    $text=[Text.UTF8Encoding]::new($false,$true).GetString($raw)
+    Assert-StrictJson $text $false
+    return [ordered]@{record=(ConvertFrom-Json -InputObject $text);sha256=(Hash-Bytes $raw)}
+}
+
+function Stage-D194ControlComponent([string]$name,[string]$blob,[byte[]]$raw) {
+    if ($name -notin @('D194_BUILD_INPUTS.json','D194_BUILD_WORKER_SOURCE_ONLY.py','D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py','D194_BUILD_CHILD_SOURCE_ONLY.py') -or
+        $raw.Length -le 0 -or $raw.Length -gt 65536 -or (Get-D194GitBlob $raw) -cne $blob) { throw 'CONTROL_COMPONENT' }
+    $target=FixedLocal (Join-Path $scratch $name)
+    SaveNew $target ([Text.UTF8Encoding]::new($false,$true).GetString($raw))
+    Hold-D194PrivateInput $target 65536 $controlHeld
+    if ((Get-D194GitBlob ([IO.File]::ReadAllBytes($target))) -cne $blob) { throw 'CONTROL_COMPONENT_STAGED' }
+    return (Hash-File $target 'SHA256')
+}
+
+function Start-D194FixedLauncher([string]$python,[string]$expectedHash,[string]$configHash) {
+    Need-Time
+    $python=FixedLocal $python
+    if ([IO.Path]::GetFileName($python) -ine 'python.exe' -or
+        (Hash-File $python 'SHA256') -cne $expectedHash -or $configHash -notmatch '^[a-f0-9]{64}$') { throw 'LAUNCHER_INTERPRETER' }
+    $script=FixedLocal (Join-Path $scratch 'D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py')
+    $info=[Diagnostics.ProcessStartInfo]::new()
+    $info.FileName=$python
+    $info.Arguments='-I -S -B "'+$script+'" '+$configHash
+    $info.WorkingDirectory=$scratch
+    $info.UseShellExecute=$false
+    $info.CreateNoWindow=$true
+    $info.EnvironmentVariables.Clear()
+    foreach($name in @('SystemRoot','WINDIR','SystemDrive','ComSpec','ProgramFiles','USERPROFILE','LOCALAPPDATA','APPDATA')) {
+        $value=[Environment]::GetEnvironmentVariable($name)
+        if ($value) { $info.EnvironmentVariables[$name]=$value }
+    }
+    $info.EnvironmentVariables['PATH']=(Join-Path $env:SystemRoot 'System32')
+    $info.EnvironmentVariables['TEMP']=(Join-Path $scratch 'temp')
+    $info.EnvironmentVariables['TMP']=(Join-Path $scratch 'temp')
+    $proc=[Diagnostics.Process]::Start($info)
+    if ($null -eq $proc) { throw 'LAUNCHER_START' }
+    return $proc
+}
+
+function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarkerBlob,$manifestBytes,$payloadBytes,[System.Collections.IDictionary]$components,[System.Collections.IDictionary]$supervision) {
     # No issued marker exists at this revision. This guard remains unconditional.
     if ($D194ParentSourceOnly) { throw 'SOURCE_ONLY' }
+    if ($supervision.Count -ne 0) { throw 'SUPERVISION_INITIAL_STATE' }
     Set-StrictMode -Version Latest
     $ErrorActionPreference='Stop'
     $sw=[Diagnostics.Stopwatch]::StartNew()
@@ -169,11 +228,18 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
     $scratch=$null;$owned=$false;$archiveLease=$null
     $held=[Collections.Generic.List[IO.FileStream]]::new()
     $auditHeld=[Collections.Generic.List[IO.FileStream]]::new()
+    $controlHeld=[Collections.Generic.List[IO.FileStream]]::new()
+    $launcherProc=$null;$launcherTerminalConfirmed=$false
     $supervision.peak_observed_scratch_bytes=0L
     $supervision.preparation_complete=$false
     $supervision.reservation_created=$false
     $supervision.terminal_status='HELD'
+    $supervision.reason='NOT_COMPLETED'
+    $supervision.child_exit_unknown=$false
     $supervision.phase='BIND_INPUTS'
+    $supervision.operation_id='LAP-P019-BUILD-01'
+    $supervision.receipt_written=$false
+    $supervision.host_started=$false
     try {
         if ($reviewedMarkerBlob -notmatch '^[a-f0-9]{40}$' -or
             (Get-D194GitBlob $issuedMarkerBytes) -cne $reviewedMarkerBlob -or
@@ -212,30 +278,150 @@ function Invoke-D194ParentPreparation($issuedMarkerBytes,[string]$reviewedMarker
         }
         [void](New-D194PrivateDirectory (Join-Path $scratch 'source\web') $sid)
         $supervision.phase='PLATFORM_METADATA'
-        $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;platform_admitted=$false}
-        $supervision.platform=$platform
+        $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;platform_admitted=$false;python_path=$null;python_sha256=$null;dotnet_path=$null;dotnet_sha256=$null}
         Test-D194InstalledDotnet $pins $platform
+        $supervision.platform=[ordered]@{tools=$platform.tools;additional=$platform.additional;metadata_gate=$platform.metadata_gate;platform_admitted=$platform.platform_admitted}
+        # The current metadata-only component deliberately sets platform_admitted=false.
+        # A reviewed actual .NET/Python security and provenance admission is required
+        # before invoking even the fixed interpreter; never take a caller Boolean.
+        if (-not $platform.platform_admitted) { throw 'PLATFORM_SECURITY_ADMISSION' }
+        if (-not [Diagnostics.Stopwatch]::IsHighResolution -or
+            $platform.python_sha256 -notmatch '^[a-f0-9]{64}$' -or
+            $platform.dotnet_sha256 -notmatch '^[a-f0-9]{64}$') { throw 'PLATFORM_BINDING' }
+        $supervision.phase='ARCHIVE_INPUTS'
+        $archiveLease=Test-D194ArchiveInputs $pins
+        $supervision.archives=$archiveLease.evidence
+        if ($archiveLease.evidence.build_document_hashes.Count -ne 9) { throw 'XML_BYTE_COVERAGE' }
+        # All nine retained text semantics were independently reconciled on 5 Dec.
+        # Test-D194ArchiveInputs rehashes exact actual bytes against those pins.
         $supervision.phase='TLS_METADATA'
         $tls=[ordered]@{metadata_gate=$false;medium_key_access=$false;browser_trust_verified=$false}
         $supervision.tls=$tls
         $tlsInternal=Test-D194TlsMetadata $tls
         if (-not $tls.metadata_gate -or $tlsInternal.der_sha256 -notmatch '^[a-f0-9]{64}$') { throw 'TLS_METADATA' }
-        # Keep the DER identity internal and bind it to the eventual medium child.
-        # Platform/Python admission, actual medium TLS and semantic XML are still unresolved.
-        # Do not consume the fresh advisory lane until these prerequisites are wired.
-        throw 'INTEGRATION_HOLD_PLATFORM_PYTHON_XML_TLS'
-        # Reviewed future continuation order, deliberately unreachable at this revision:
-        # 1. Acquire archive read lease and complete exact document semantic review.
-        # 2. Obtain source staging and current platform admission, then supervised D195 audit.
-        # 3. Bind the audit bodies with Get-D194BoundAudit; stage feed from held archive.
-        # 4. Hold-D194StagedInputs; verify child identities, actual token/TLS and fixed environment.
-        # 5. Launch one child within the shared QPC deadline; reconcile terminal/owned-job exit.
-        # 6. Close all read leases only after child exit or explicit unknown-outcome hold.
+        $supervision.phase='MEDIUM_CHILD'
+        if ($components.Count -ne 3) { throw 'COMPONENT_COUNT' }
+        $componentNames=@('D194_BUILD_WORKER_SOURCE_ONLY.py','D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py','D194_BUILD_CHILD_SOURCE_ONLY.py')
+        foreach($name in $componentNames) { if (-not $components.Contains($name)) { throw 'COMPONENT_SET' } }
+        [void](Stage-D194ControlComponent 'D194_BUILD_INPUTS.json' $D194ManifestBlob $manifestBytes)
+        $workerHash=Stage-D194ControlComponent $componentNames[0] $D194WorkerBlob $components[$componentNames[0]]
+        $launcherHash=Stage-D194ControlComponent $componentNames[1] $D194LauncherBlob $components[$componentNames[1]]
+        $runnerHash=Stage-D194ControlComponent $componentNames[2] $D194ChildBlob $components[$componentNames[2]]
+        Hold-D194PrivateInput (Join-Path $scratch 'operation.json') 65536 $controlHeld
+        $launchRecord=[ordered]@{schema_version=1;operation_id=$marker.operation_id;issued_marker_blob=$reviewedMarkerBlob;manifest_blob=$D194ManifestBlob;operation_sha256=(Hash-File (Join-Path $scratch 'operation.json') 'SHA256');python_sha256=$platform.python_sha256;runner_sha256=$runnerHash;worker_sha256=$workerHash;worker_blob=$D194WorkerBlob;launcher_sha256=$launcherHash;dotnet_sha256=$platform.dotnet_sha256;dotnet_path=$platform.dotnet_path;cert_der_sha256=$tlsInternal.der_sha256;start_monotonic=($qpcStart/[double][Diagnostics.Stopwatch]::Frequency);parent_pid=$PID}
+        $configHash=Save-D194Control 'build-launch.json' $launchRecord
+        $launcherProc=Start-D194FixedLauncher $platform.python_path $platform.python_sha256 $configHash
+        $supervision.child_exit_unknown=$true
+        while (-not (Test-Path -LiteralPath (Join-Path $scratch 'build-ready.json'))) {
+            Need-Time
+            [void](Scratch-Check)
+            if ($launcherProc.WaitForExit(250)) { throw 'LAUNCHER_EXIT_BEFORE_READY' }
+        }
+        $ready=Read-D194Control 'build-ready.json'
+        if ($ready.record.operation_id -cne $marker.operation_id -or
+            $ready.record.config_sha256 -cne $configHash -or
+            $ready.record.medium_tls_key_access -isnot [bool] -or -not $ready.record.medium_tls_key_access -or
+            $ready.record.medium_token_observed -isnot [bool] -or -not $ready.record.medium_token_observed -or
+            $launcherProc.HasExited) { throw 'MEDIUM_READY' }
+        $tls.medium_key_access=$true
+        $supervision.phase='MANDATORY_AUDIT'
+        $audit=[ordered]@{gate=$false;requests=0;pages=@();packages=@();advisories=@();http_attempts=@();body_bytes=0L}
+        $supervision.audit=$audit
+        $auditStarted=[DateTimeOffset]::UtcNow
+        Invoke-D195MandatoryAudit $audit
+        $auditFinished=[DateTimeOffset]::UtcNow
+        $bound=Get-D194BoundAudit $pins $audit $auditHeld $auditStarted $auditFinished
+        if ($launcherProc.HasExited) { throw 'LAUNCHER_EXIT_DURING_AUDIT' }
+        $supervision.phase='STAGE'
+        $sourceResult=[ordered]@{gate=$false;files=@()}
+        $feedResult=[ordered]@{gate=$false;packages=@()}
+        $supervision.source=$sourceResult;$supervision.feed=$feedResult
+        Copy-D194FrozenSource $pins $bundle $sourceResult
+        Copy-D194ArchiveFeed $pins $archiveLease $audit $feedResult
+        Hold-D194StagedInputs $pins $held
+        if (-not $sourceResult.gate -or -not $feedResult.gate -or $held.Count -ne 30 -or $launcherProc.HasExited) { throw 'BUILD_STAGE_GATE' }
+        $admission=[ordered]@{platform_admitted=$platform.platform_admitted;medium_token_verified=$ready.record.medium_token_observed;medium_tls_key_access=$tls.medium_key_access;source_staged=$sourceResult.gate;feed_staged=$feedResult.gate;build_xml_semantics_reviewed=($archiveLease.evidence.build_document_hashes.Count -eq 9);input_leases_held=($held.Count -eq 30);operation_reserved=$supervision.reservation_created}
+        $gate=[ordered]@{operation_id=$marker.operation_id;config_sha256=$configHash;ready_sha256=$ready.sha256;audit_sha256=$bound.sha256;admission=$admission}
+        $supervision.phase='BUILD'
+        [void](Save-D194Control 'build-admission.json' $gate)
+        while (-not $launcherProc.WaitForExit(250)) {
+            Need-Time
+            [void](Scratch-Check)
+        }
+        $supervision.phase='RECONCILE'
+        $launchReceipt=Read-D194Control 'build-launcher-terminal.json'
+        $lt=$launchReceipt.record
+        if ($lt.operation_id -cne $marker.operation_id -or $lt.config_sha256 -cne $configHash -or
+            -not $lt.child_exit_confirmed -or -not $lt.job_empty_confirmed -or -not $lt.token_verified -or $lt.child_exit_unknown) { throw 'JOB_EXIT_UNCONFIRMED' }
+        $launcherTerminalConfirmed=$true
+        $supervision.child_exit_unknown=$false
+        $supervision.launcher=[ordered]@{sha256=$launchReceipt.sha256;exit_code=$launcherProc.ExitCode;child_exit_code=$lt.child_exit_code;job_empty_confirmed=$true;token_verified=$true;status=$lt.status}
+        if ($launcherProc.ExitCode -ne 0 -or $lt.child_exit_code -ne 0 -or $lt.status -cne 'REVIEW_REQUIRED') { throw 'BUILD_HELD' }
+        $childReceipt=Read-D194Control 'build-child-terminal.json'
+        $ct=$childReceipt.record
+        if ($childReceipt.sha256 -cne $lt.child_receipt_sha256 -or $ct.operation_id -cne $marker.operation_id -or $ct.config_sha256 -cne $configHash -or
+            $ct.status -cne 'REVIEW_REQUIRED' -or $ct.host_started -or -not $ct.medium_tls_key_access -or $ct.commands.Count -ne 3 -or
+            @($ct.commands | Where-Object { $_.exit_code -ne 0 -or -not $_.exit_confirmed -or -not $_.descendants_quiescent -or $_.warning_pattern_match }).Count -ne 0 -or
+            $ct.output.native_sha256 -cne $pins.native.sha256 -or $ct.output.host_started) { throw 'CHILD_TERMINAL_GATE' }
+        # Only relative output identities, bounded counts and hashes may be shared.
+        $files=@($ct.output.files)
+        if ($files.Count -lt 4 -or $files.Count -gt 8192 -or @($files | Where-Object { $_.path -notmatch '^[A-Za-z0-9._/-]{1,1024}$' -or $_.path -match '(^|/)\.\.(/|$)' -or $_.sha256 -notmatch '^[a-f0-9]{64}$' -or $_.bytes -lt 0 }).Count) { throw 'OUTPUT_RECEIPT_SCOPE' }
+        $supervision.child=[ordered]@{sha256=$childReceipt.sha256;commands=$ct.commands;restore=$ct.restore;output=$ct.output;host_started=$false}
+        [void](Scratch-Check)
+        $supervision.preparation_complete=$true
+        $supervision.reason='BUILD_OUTPUT_REVIEW_REQUIRED'
+        $supervision.terminal_status='REVIEW_REQUIRED'
+    } catch {
+        $message=$_.Exception.Message
+        $supervision.reason=if($message -match '^[A-Z_0-9]{3,100}$'){$message}else{'PARENT_EXCEPTION'}
+        $supervision.terminal_status='HELD'
     } finally {
+        if ($null -ne $launcherProc) {
+            if (-not $launcherProc.HasExited) {
+                # Create-new abort marker within final reserve; never remove it.
+                try {
+                    [void](Scratch-Check -Final)
+                    $abort=FixedLocal (Join-Path $scratch 'abort.json')
+                    $signal=[IO.File]::Open($abort,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                    try { $signal.WriteByte(1);$signal.Flush($true) } finally { $signal.Dispose() }
+                } catch { }
+                if (-not $launcherProc.WaitForExit(5000)) {
+                    # Only the owned launcher; its kill-on-close job handles children.
+                    # Without its receipt, child exit remains UNKNOWN, not success.
+                    try { $launcherProc.Kill();[void]$launcherProc.WaitForExit(3000) } catch { }
+                }
+            }
+            if (-not $launcherTerminalConfirmed) { $supervision.child_exit_unknown=$true }
+            $launcherProc.Dispose()
+        }
         if ($null -ne $archiveLease) { Close-D194ArchiveLease $archiveLease }
         foreach($stream in $held) { $stream.Dispose() }
         foreach($stream in $auditHeld) { $stream.Dispose() }
+        foreach($stream in $controlHeld) { $stream.Dispose() }
         $supervision.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        # Finalisation uses the existing D-192 60-second/32-MiB reserve.
+        if ($owned) {
+            try {
+                $supervision.receipt_written=$true
+                $json=$supervision | ConvertTo-Json -Depth 16 -Compress
+                $raw=[Text.UTF8Encoding]::new($false,$true).GetBytes($json)
+                if ($raw.Length -gt 1MB -or ([long](Scratch-Check -Final)+$raw.Length) -gt 512MB) { throw 'FINAL_RECEIPT_CAP' }
+                $target=FixedLocal (Join-Path $scratch 'build-parent-terminal.json')
+                $stream=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+                try { $stream.Write($raw,0,$raw.Length);$stream.Flush($true) } finally { $stream.Dispose() }
+                $supervision.receipt_sha256=Hash-Bytes $raw
+                [void](Scratch-Check -Final)
+            } catch {
+                $supervision.receipt_written=$false
+                $supervision.terminal_status='HELD'
+                $supervision.reason='RECEIPT_FINALISATION_HOLD'
+            }
+        }
+        $supervision.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
+        if ($supervision.elapsed_seconds -gt 1500 -or $supervision.child_exit_unknown) {
+            $supervision.terminal_status='HELD'
+        }
         # No cleanup, overwrite, replay or assertion of terminal success.
+        Write-Output ('LAP_P019_BUILD '+($supervision | ConvertTo-Json -Depth 16 -Compress))
     }
 }

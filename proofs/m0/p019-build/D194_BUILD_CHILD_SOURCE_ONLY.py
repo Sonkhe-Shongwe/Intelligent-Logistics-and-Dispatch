@@ -12,9 +12,11 @@ import re
 import subprocess
 import time
 import shutil
+import sys
+import types
 
 SOURCE_ONLY = True
-WORKER_BLOB = "ccc369976c46b6238783ed4281a9228cfca9bf53"
+WORKER_BLOB = "41eeca2441c2af0e9229c3143e27e406f04fbe28"
 WORK_SECONDS = 1440
 WORK_BYTES = 480 * 1024 * 1024
 MIN_FREE = 2 * 1024 * 1024 * 1024
@@ -51,12 +53,13 @@ def observe(root):
 
 class CommandLane:
     """Single-use fixed command sequence. Parent must supervise the entire job."""
-    def __init__(self, root, dotnet, expected_restore, expected_build, start, result):
+    def __init__(self, root, dotnet, expected_restore, expected_build, start, result, quiescent):
         self.root = fixed(root)
         self.dotnet = fixed(dotnet)
         self.source = fixed(root / "source")
         self.deadline = start + WORK_SECONDS
         self.result = result
+        self.quiescent = quiescent
         self.expected = [
             ("sdk_version", ["--version"], 30),
             ("locked_restore", list(expected_restore), 180),
@@ -135,6 +138,8 @@ class CommandLane:
         warning = bool(re.search(r"(?im)(\bNU\d{4}\b|\b(?:warning|error)\s*(?:[A-Z]+\d+\s*)?:)", output))
         entry["warning_pattern_match"] = warning
         need(not warning, "COMMAND_WARNING")
+        self.quiescent()
+        entry["descendants_quiescent"] = True
         self.failed = False
         return output
 
@@ -236,10 +241,103 @@ def medium_tls_key_access(expected_cert_sha256, check):
         need(cleanup, "TLS_CONTEXT_RELEASE")
     return True
 
-# Deliberately no activation main, no automatic import of staged Python,
-# no caller-controlled admission JSON, and no execution outside final integration.
-# Final integration must establish real medium TLS key access and token, bound
-# parent-derived admission/freshness, ACL/leases, exact environment and absolute
-# shared monotonic start before it can supply CommandLane to execute_candidate.
+# Only the exact fixed launcher and worker are imported; isolated Python (-I -S)
+# does not add this private scratch directory to sys.path.
+LAUNCHER_BLOB = "223dbe5bd47e3ef5da350cb6ccc461002bfc1af6"
+
+def import_exact(root, name, blob, label):
+    path = fixed(root / name)
+    need(path.is_file() and 0 < path.stat().st_size <= 65536, "COMPONENT_SIZE")
+    raw = path.read_bytes()
+    need(0 < len(raw) <= 65536, "COMPONENT_SIZE")
+    actual = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    need(actual == blob, "COMPONENT_BLOB")
+    mod = types.ModuleType(label)
+    mod.__file__ = str(path)
+    exec(compile(raw, str(path), "exec"), mod.__dict__)
+    return mod
+
+def child_main():
+    need(not SOURCE_ONLY, "SOURCE_ONLY")
+    need(os.name == "nt" and len(sys.argv) == 2, "CHILD_ARGV")
+    root = fixed(Path(__file__).absolute().parent)
+    launch = import_exact(root, "D194_MEDIUM_LAUNCHER_SOURCE_ONLY.py", LAUNCHER_BLOB, "d194_launcher")
+    spec = launch.bound_config(root, sys.argv[1])
+    need(launch.file_hash(fixed(Path(__file__).absolute())) == spec["runner_sha256"] and
+         launch.file_hash(fixed(Path(sys.executable))) == spec["python_sha256"], "CHILD_IDENTITY")
+    worker = import_exact(root, "D194_BUILD_WORKER_SOURCE_ONLY.py", WORKER_BLOB, "d194_worker")
+    need(launch.file_hash(fixed(root / "D194_BUILD_WORKER_SOURCE_ONLY.py")) ==
+         spec["worker_sha256"], "WORKER_HASH")
+    result = {"operation_id": spec["operation_id"], "config_sha256": sys.argv[1],
+              "status": "HELD", "reason": "CHILD_NOT_COMPLETED", "host_started": False,
+              "medium_tls_key_access": False}
+    def check():
+        need(time.monotonic() - spec["start_monotonic"] < WORK_SECONDS, "WORK_DEADLINE")
+        need(not (root / "abort.json").exists(), "PARENT_ABORT")
+        observe(root)
+    def quiescent():
+        A = launch.api()
+        count = A["Accounting"]()
+        member = launch.W.BOOL()
+        need(A["job_member"](A["current"](), None, launch.C.byref(member)) and member.value,
+             "CHILD_NOT_IN_JOB")
+        need(A["job_query"](None, 1, launch.C.byref(count), launch.C.sizeof(count), None)
+             and count.active == 1, "COMMAND_DESCENDANTS_REMAIN")
+    rc = 1
+    try:
+        check()
+        facts = launch.current_facts()
+        need(facts["elevated"] == 0 and 0x2000 <= facts["integrity"] < 0x3000,
+             "CHILD_NOT_MEDIUM")
+        quiescent()
+        result["medium_tls_key_access"] = medium_tls_key_access(spec["cert_der_sha256"], check)
+        ready = {"operation_id": spec["operation_id"], "config_sha256": sys.argv[1],
+                 "medium_tls_key_access": True, "medium_token_observed": True}
+        ready_hash = launch.publish_control(root, "build-ready.json", ready)
+        # Parent observes readiness before its fresh audit and staging. No build
+        # is possible until the parent has verified all held input evidence.
+        while not (root / "build-admission.json").exists():
+            check()
+            time.sleep(0.25)
+        check()
+        gate = launch.read_control(root, "build-admission.json")
+        need(set(gate) == {"operation_id", "config_sha256", "ready_sha256",
+                           "audit_sha256", "admission"} and
+             gate["operation_id"] == spec["operation_id"] and
+             gate["config_sha256"] == sys.argv[1] and gate["ready_sha256"] == ready_hash and
+             re.fullmatch(r"[a-f0-9]{64}", gate["audit_sha256"]) is not None, "CHILD_ADMISSION_BINDING")
+        admission = gate["admission"]
+        need(admission["medium_tls_key_access"] is True and result["medium_tls_key_access"],
+             "CHILD_TLS_GATE")
+        audit = launch.read_control(root, "bound-audit.json", gate["audit_sha256"])
+        need(audit["manifest_blob"] == spec["manifest_blob"], "CHILD_AUDIT_MANIFEST")
+        from datetime import datetime, timezone
+        finished = datetime.fromisoformat(audit["finished_utc"])
+        need(finished.tzinfo is not None and 0 <=
+             (datetime.now(timezone.utc) - finished).total_seconds() <= WORK_SECONDS,
+             "CHILD_AUDIT_FRESHNESS")
+        pins = worker.load_pins(root / "D194_BUILD_INPUTS.json")
+        need(worker.MANIFEST_BLOB == spec["manifest_blob"], "CHILD_MANIFEST_PIN")
+        dotnet = fixed(Path(spec["dotnet_path"]))
+        need(dotnet.name.lower() == "dotnet.exe" and
+             launch.file_hash(dotnet) == spec["dotnet_sha256"], "CHILD_DOTNET")
+        restore, build = worker.command_plan(root / "source", root)
+        lane = CommandLane(root, dotnet, restore, build, spec["start_monotonic"], result, quiescent)
+        worker.execute_candidate(root, dotnet, pins, admission, audit, lane.check, lane.run, result)
+        need(lane.index == 3 and not lane.failed, "CHILD_COMMAND_COVERAGE")
+        quiescent()
+        result["reason"] = "BUILD_OUTPUT_REVIEW_REQUIRED"
+        rc = 0
+    except Exception as error:
+        result["status"] = "HELD"
+        code = str(error)
+        result["reason"] = code if isinstance(error, RuntimeError) and re.fullmatch(
+            r"[A-Z_0-9]{3,100}", code) else "CHILD_EXCEPTION"
+    finally:
+        save_terminal(root, result)
+    return rc
+
 if __name__ == "__main__":
-    raise SystemExit("SOURCE_ONLY: no independent build child")
+    if SOURCE_ONLY:
+        raise SystemExit("SOURCE_ONLY: no independent build child")
+    raise SystemExit(child_main())
