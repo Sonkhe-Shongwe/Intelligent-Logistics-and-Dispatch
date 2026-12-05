@@ -1,0 +1,53 @@
+{
+  "operation_id": "LAP-D212-LOCAL-COMPILE-01",
+  "activation_sha": "ba5f3c01b866dfe60d83d7fd91ec000fdcddc25b",
+  "source_sha": "b0de327bda6554dcf77b43e2b0ea9988ae7061e9",
+  "source_tree": "b98bbbc1b3adcfa46151f87967e4d8166cd947bb",
+  "script_blob": "b2141cdb09e70ce91274a22a5c744ebeb8ff145b",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "37b39b018c3fdef8cfddbfc5f178cb71e687898e5474393b6d56e913f7ed10f2",
+  "observed": {
+    "id": "LAP-D212-LOCAL-COMPILE-01",
+    "result": "HELD",
+    "source_head": "ba5f3c01b866dfe60d83d7fd91ec000fdcddc25b",
+    "stage": "SOURCE",
+    "admin": true,
+    "archive_count": 0,
+    "archive_bytes": 0,
+    "build_document_count": 0,
+    "native_hash_match": false,
+    "fresh_audit": "NOT_RUN",
+    "locked_restore": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "outputs": {},
+    "staging_peak_bytes": 0,
+    "elapsed_ms": 525,
+    "last_exit": null,
+    "historical_exit": "UNKNOWN_PRESERVED",
+    "historical_current_safety": "DEFERRED_BEFORE_RUNTIME",
+    "ordinary_browser_trust": "NOT_RUN",
+    "host_started": false,
+    "physical": "NOT_RUN",
+    "additional_expenditure_zar": 0,
+    "failure": "SOURCE_BYTES"
+  },
+  "source_order_inference": "Exact outer sync, script admission, private stage creation, source archive extraction and source file-set assertion reached before SOURCE_BYTES hash mismatch. No toolchain, NuGet archive, audit, restore, compile or host. Staging_peak_bytes=0 is unmeasured before CheckBudget, not empty scratch.",
+  "method_review": {
+    "trigger": "D211 and D212 successive local delivery nonstarts; no automatic third attempt",
+    "finding": "D211 broad LFS gate resolved; D212 archive raw byte mismatch, exact failing relative name not emitted. Git archive may apply checkout text conversion.",
+    "actual_reproduction": {
+      "environment": "Linux Git 2.47.3, disposable local repository, no network",
+      "fixture": "f.txt bytes alpha LF beta LF",
+      "git_blob": "fbbee861521bd5355538b096fa3998541cd33909",
+      "archive_core_autocrlf_false": "fbbee861521bd5355538b096fa3998541cd33909",
+      "archive_core_autocrlf_true": "17f2fc0a7500e6b218190262d5a329086ba965ff",
+      "archive_core_autocrlf_input": "fbbee861521bd5355538b096fa3998541cd33909",
+      "conclusion": "core.autocrlf=true converts archive fixture LF to CRLF and changes raw blob hash; false/input preserve bytes for this fixture. Not actual owner configuration or file diagnosis."
+    },
+    "alternatives": "If retained evidence confirms EOL conversion, prefer standard git archive explicit command-scoped EOL settings with exact existing raw blob checks, versus binary raw git cat-file extraction if archive transforms cannot be reliably excluded. Never accept merely normalized bytes for elevated build. No changes or new execution before actual diagnostic, material method review and exact authority."
+  },
+  "disposition": "CONSUMED_HELD_NO_REPLAY",
+  "next": "One read-only comparison of the retained D212 staged files against exact marker raw Git blob pins; report raw mismatch names, raw hashes and CRLF-to-LF normalized hash matches; read core.autocrlf/eol only. No data/config writes, no sync, no build, no launch. Assess result before requesting any successor.",
+  "limitations": "Screenshot only, exact mismatched file, actual Git configuration and retained filesystem not independently observed. Raw screenshot not published. No new execution authority. No claim all later gates pass.",
+  "additional_expenditure_zar": 0
+}
