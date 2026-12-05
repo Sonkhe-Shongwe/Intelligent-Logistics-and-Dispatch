@@ -28,7 +28,7 @@ const overviewReady=text("overview-facilities","2")+" && "+text("overview-facili
 const overviewCleared=text("overview-facilities","—")+" && "+text("overview-employees","—")+" && "+text("overview-vehicles","—")+" && "+text("overview-availability-detail","");
 const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
 async function waitExpr(expr,code){await until(async()=>Boolean(await evaluate(expr)),code)}
-const routeNames=["overview","directory","fleet","dispatch","recovery"];
+const routeNames=["overview","directory","fleet","customers","dispatch","recovery"];
 const screenIs=id=>'location.hash==='+JSON.stringify("#"+id)+' && !document.getElementById("protected").hidden && [...document.querySelectorAll("[data-workspace-screen]")].filter(x=>!x.hidden).map(x=>x.id).join(",")==='+JSON.stringify(id)+' && [...document.querySelectorAll("#workspace-nav a[aria-current=page]")].map(x=>x.getAttribute("href")).join(",")==='+JSON.stringify("#"+id);
 const screenReset='location.hash==="#overview" && document.getElementById("protected").hidden && document.getElementById("workspace-nav").hidden && [...document.querySelectorAll("[data-workspace-screen]")].every(x=>x.hidden) && !document.querySelector("#workspace-nav [aria-current]")';
 async function screen(id){await evaluate('document.querySelector('+JSON.stringify('#workspace-nav a[href="#'+id+'"]')+').click()');await waitExpr(screenIs(id),"SCREEN_"+id.toUpperCase());}
@@ -64,7 +64,7 @@ try {
     await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
     await command("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
     await waitExpr(screenIs("directory")+' && document.activeElement.id==="screen-title"',"KEYBOARD_ROUTE");
-    for(const id of ["fleet","dispatch","recovery","overview"])await screen(id);
+    for(const id of ["fleet","customers","dispatch","recovery","overview"])await screen(id);
     await evaluate('document.querySelector(".skip").click()');
     need(await evaluate(screenIs("overview")+' && document.activeElement.id==="main"'),"SKIP_ROUTE");
     console.log("D224_NAVIGATION_PASS N01_SCREEN_KEYBOARD_NAVIGATION");
@@ -115,6 +115,23 @@ try {
     await command("Network.setBlockedURLs",{urls:[]});
     await click("fleet-refresh");await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RECOVERY");
     console.log("D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY");
+    stage="C06_CUSTOMER_RENDER";
+    await screen("customers");
+    await waitExpr(text("customer-status","3 customers (fictional)")+' && !document.getElementById("customer-refresh").disabled',"CUSTOMER_RENDER");
+    need(await evaluate('document.querySelectorAll("#customer-rows tr").length===3 && document.getElementById("customer-rows").textContent.includes("Gauteng") && document.getElementById("customer-rows").textContent.includes("Inactive") && !document.getElementById("customer-rows").textContent.includes("Fictional Restricted")'),"CUSTOMER_ROWS");
+    await evaluate('document.getElementById("customer-filter").value="Mpumalanga";document.getElementById("customer-filter").dispatchEvent(new Event("input"))');
+    await waitExpr(text("customer-status","1 customers (fictional)")+' && document.getElementById("customer-rows").textContent.includes("Cedar")',"CUSTOMER_FILTER");
+    await evaluate('document.getElementById("customer-filter").value="no-match-225";document.getElementById("customer-filter").dispatchEvent(new Event("input"))');
+    await waitExpr(text("customer-status","0 customers (fictional)")+' && '+text("customer-rows","No matching records"),"CUSTOMER_EMPTY");
+    await evaluate('document.getElementById("customer-filter").value="";document.getElementById("customer-filter").dispatchEvent(new Event("input"))');
+    console.log("D225_CUSTOMER_PASS C06_BROWSER_RENDER_FILTER");
+    stage="C07_CUSTOMER_ERROR";
+    await command("Network.setBlockedURLs",{urls:[origin+"/api/customers/W1"]});
+    need(await evaluate('document.getElementById("customer-refresh").click();document.getElementById("customer-status").textContent==="Loading customers…" && !document.getElementById("customer-rows").textContent'),"CUSTOMER_LOADING");
+    await waitExpr(text("customer-status","Customers unavailable. Refresh to try again.")+' && !document.getElementById("customer-rows").textContent && document.getElementById("customer-filter").disabled && '+text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("customer-refresh").disabled',"CUSTOMER_ERROR_CLEAR");
+    await command("Network.setBlockedURLs",{urls:[]});await click("customer-refresh");
+    await waitExpr(text("customer-status","3 customers (fictional)")+' && !document.getElementById("customer-refresh").disabled',"CUSTOMER_RECOVERY");
+    console.log("D225_CUSTOMER_PASS C07_BROWSER_LOADING_ERROR_RECOVERY");
     stage="O02_OVERVIEW_LOADING_ERROR";
     await screen("overview");
     await command("Network.setBlockedURLs",{urls:[origin+"/api/directory/W1"]});
@@ -206,6 +223,10 @@ try {
     need(await evaluate(screenReset),"LOGOUT_ROUTE_RESET");
     await evaluate('location.hash="#fleet"');await waitExpr(screenReset+" && "+overviewCleared,"ANONYMOUS_DEEP_LINK");
     console.log("D224_NAVIGATION_PASS N04_ACCESS_RESET_CLEAR");
+    need(await evaluate('!document.getElementById("customer-rows").textContent && document.getElementById("customer-filter").disabled && document.getElementById("protected").hidden'),"CUSTOMER_LOGOUT_CLEAR");
+    need(await evaluate('fetch("/api/customers/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"CUSTOMER_LOGOUT_DENIED");
+    await evaluate('location.hash="#customers"');await waitExpr(screenReset,"CUSTOMER_ANONYMOUS_DEEP_LINK");
+    console.log("D225_CUSTOMER_PASS C08_BROWSER_LOGOUT_CLEAR");
     need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
     stage="CLOSE";
     // Browser.close may disconnect before its response; actual owned process exit is required.

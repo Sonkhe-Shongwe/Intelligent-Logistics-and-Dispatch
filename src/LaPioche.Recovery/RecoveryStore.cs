@@ -57,7 +57,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
                 Exec(c,t,"INSERT INTO p_pending VALUES($p0,$p1,$p2,$p3)",i+1,e.id,e.tick,e.quantity);
             }
             var st=Read(c,t);Exec(c,t,"INSERT INTO p_checkpoint VALUES(1,$p0,$p1)",st.cursor,st.digest);
-            ApplySchemaV1(c,t);CreateDirectory(c,t);CreateFleet(c,t);t.Commit();
+            ApplySchemaV1(c,t);CreateDirectory(c,t);CreateFleet(c,t);CreateCustomers(c,t);t.Commit();
         }
         Need(Scalar(c,null,"PRAGMA journal_mode").Equals("wal",StringComparison.OrdinalIgnoreCase),"WAL_RESUME");
         Verify(c);
@@ -121,6 +121,7 @@ CREATE TABLE p_audit(seq INTEGER PRIMARY KEY REFERENCES p_ledger(seq),event_id T
         using var t=c.BeginTransaction(deferred:true);
         VerifyDirectory(c,t);
         VerifyFleet(c,t);
+        VerifyCustomers(c,t);
         Need(Scalar(c,t,"SELECT fixture FROM p_meta WHERE id=1")==fixtureHash,"FIXTURE");
         Need(Scalar(c,t,"SELECT workspace FROM p_meta WHERE id=1")==fixture.workspace,"WORKSPACE");
         var st=Read(c,t);

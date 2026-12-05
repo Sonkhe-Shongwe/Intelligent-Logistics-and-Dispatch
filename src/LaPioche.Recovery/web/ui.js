@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
-const screenNames=new Map([["overview","Operations overview"],["directory","Operations directory"],["fleet","Fleet directory"],["dispatch","Event ledger"],["recovery","Recovery & connectivity"]]);
+const screenNames=new Map([["overview","Operations overview"],["directory","Operations directory"],["fleet","Fleet directory"],["customers","Customer directory"],["dispatch","Event ledger"],["recovery","Recovery & connectivity"]]);
 const screens=[...document.querySelectorAll("[data-workspace-screen]")];
 const navLinks=[...$("workspace-nav").querySelectorAll("a")];
 function renderScreen(focus=false){
@@ -21,7 +21,7 @@ function renderScreen(focus=false){
 }
 window.addEventListener("hashchange",()=>renderScreen(true));
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
-let directoryData=null,fleetData=null;
+let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
 function renderOverview(){
     const count=(rows,predicate)=>rows.filter(predicate).length;
@@ -56,6 +56,24 @@ function renderFleet(data){
     fleetData=data;$("fleet-filter").disabled=false;filterFleet();renderOverview();
 }
 $("fleet-filter").addEventListener("input",filterFleet);
+function clearCustomers(message="Awaiting authorised customers"){
+    customerData=null;$("customer-rows").replaceChildren();$("customer-filter").value="";
+    $("customer-filter").disabled=true;$("customer-status").textContent=message;
+}
+function filterCustomers(){
+    if(!customerData)return;
+    const query=$("customer-filter").value.trim().toLowerCase();
+    const rows=customerData.customers.map(v=>[v.id,v.name,v.province,v.region,v.active?"Active":"Inactive"])
+        .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
+    directoryRows("customer-rows",rows,5);$("customer-status").textContent=rows.length+" customers (fictional)";
+}
+function renderCustomers(data){
+    if(data?.workspace!=="W1"||!Array.isArray(data.customers)||!data.customers.every(v=>
+        ["id","name","province","region"].every(k=>typeof v?.[k]==="string"&&v[k].trim().length>0)&&typeof v.active==="boolean")||
+        new Set(data.customers.map(v=>v.id)).size!==data.customers.length)throw Error("Invalid customers");
+    customerData=data;$("customer-filter").disabled=false;filterCustomers();
+}
+$("customer-filter").addEventListener("input",filterCustomers);
 function clearDirectory(message="Awaiting authorised directory"){
     directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
@@ -87,7 +105,7 @@ function connection(){$("connection").textContent=navigator.onLine?"Browser onli
 window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 function status(message,tone="info"){$("status").textContent=message;$("status").dataset.tone=tone;}
 function clear(){
-    clearDirectory();clearFleet();
+    clearDirectory();clearFleet();clearCustomers();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
@@ -124,16 +142,19 @@ function denied(r){
     return false;
 }
 async function show(message="Workspace state refreshed.",tone="success"){
-    clearDirectory("Loading directory…");clearFleet("Loading fleet…");
+    clearDirectory("Loading directory…");clearFleet("Loading fleet…");clearCustomers("Loading customers…");
     const r=await request("/api/state/W1");if(denied(r))return;
     if(r.status!==200){mode("unavailable");status("Workspace access unavailable: HTTP "+r.status,"error");return;}
     // The lists are independent reads; never retain stale data on either error.
-    const [directoryResult,fleetResult]=await Promise.allSettled([request("/api/directory/W1"),request("/api/fleet/W1")]);
-    for(const result of [directoryResult,fleetResult])if(result.status==="fulfilled"&&denied(result.value))return;
+    const [directoryResult,fleetResult,customerResult]=await Promise.allSettled([request("/api/directory/W1"),request("/api/fleet/W1"),request("/api/customers/W1")]);
+    for(const result of [directoryResult,fleetResult,customerResult])if(result.status==="fulfilled"&&denied(result.value))return;
     if(directoryResult.status==="fulfilled"&&directoryResult.value.status===200)renderDirectory(directoryResult.value.data);
     else clearDirectory("Directory unavailable. Refresh to try again.");
     if(fleetResult.status==="fulfilled"&&fleetResult.value.status===200)renderFleet(fleetResult.value.data);
     else clearFleet("Fleet unavailable. Refresh to try again.");
+    if(customerResult.status==="fulfilled"&&customerResult.value.status===200){
+        try{renderCustomers(customerResult.value.data);}catch{clearCustomers("Customers unavailable. Refresh to try again.");}
+    }else clearCustomers("Customers unavailable. Refresh to try again.");
     render(r.data);status(message,tone);
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
@@ -145,6 +166,7 @@ $("check-access").addEventListener("click",()=>action(()=>show()));
 $("read").addEventListener("click",()=>action(()=>show()));
 $("directory-refresh").addEventListener("click",()=>action(async()=>{clearDirectory("Loading directory…");await show();}));
 $("fleet-refresh").addEventListener("click",()=>action(async()=>{clearFleet("Loading fleet…");await show();}));
+$("customer-refresh").addEventListener("click",()=>action(async()=>{clearCustomers("Loading customers…");await show();}));
 $("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
 $("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});if(denied(r))return;await show("Event response: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200?"success":r.status===409?"warning":"error");})));

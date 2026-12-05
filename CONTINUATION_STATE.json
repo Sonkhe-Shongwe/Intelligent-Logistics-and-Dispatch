@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D224-NAVIGATION-VERIFIED",
-    "parent_sha": "9a51573ba88768dcc556e734dbe84ae641206fe2",
+    "id": "D225-CUSTOMER-SOURCE-READY",
+    "parent_sha": "8218a7432516221b7f54bbf3a4c7572a21be9b04",
     "date": "2026-12-05",
-    "scope": "Reconcile exact Browser CI03, 25 distinct browser markers and four bounded navigation exits; no new trigger",
+    "scope": "Approved bounded customer reference source and eight focused synthetic tests; no trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "P1-OVERLAP-D224-NAVIGATION",
-    "status": "COMPLETE",
-    "scope": "D224 frontend-only five native-fragment screens; no formal phase/P2.",
-    "next_action": "D224 complete. Owner decision required for bounded fictional customer reference directory or separately authorised physical P0.19 resumption. No new schema/source/test authority inferred.",
+    "id": "P1-OVERLAP-D225-CUSTOMERS",
+    "status": "IN_PROGRESS",
+    "scope": "D225 fictional read-only customers, fresh customer-v1 only; no P2 or formal phase.",
+    "next_action": "Review exact source; request single Milestone CI04, 66 retained cases plus C01–08; reconcile exact result.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/BROWSER_CI_03_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
+      "src/LaPioche.Recovery/CustomerReference.cs",
+      "src/LaPioche.Recovery/CiSynthetic.cs",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Browser CI03 25/25 distinct markers (21 retained + 4 navigation), four bounded exits verified, one audited build, 62s, zero artifacts. No P-series movement."
+      "Owner next approved D225; source prepared; runtime NOT_RUN."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "9a51573ba88768dcc556e734dbe84ae641206fe2",
+      "commit": "8218a7432516221b7f54bbf3a4c7572a21be9b04",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -244,7 +244,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {

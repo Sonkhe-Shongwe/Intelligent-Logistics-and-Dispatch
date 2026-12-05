@@ -218,6 +218,35 @@ internal static partial class CiSynthetic
         catch(InvalidOperationException ex) when(ex.Message=="FLEET_SCHEMA_MISSING"){}
         Need(Scalar(missingFleet,"SELECT count(*) FROM sqlite_master WHERE name IN ('p_vehicle','p_fleet_schema_history')")=="0","FLEET_SILENT_MIGRATION");
         Console.WriteLine("D222_FLEET_PASS V02_CONSTRAINTS_VERSION_DENIAL");
+        // D225: separate customer seed, constraints and fail-closed version admission.
+        var customerPath=Clone("customer-constraints");var customerStore=Store(customerPath);
+        customerStore.Initialise(false);customerStore.Initialise(false);
+        var cw1=customerStore.ReadCustomers("W1");var cw2=customerStore.ReadCustomers("W2");
+        Need(cw1.customers.Length==3&&cw2.customers.Length==1&&cw1.customers[0].id==cw2.customers[0].id&&
+             cw1.customers[0].name!=cw2.customers[0].name&&cw1.customers.Count(x=>x.active)==2&&
+             customerStore.Snapshot()==saved&&customerStore.ReadFleet("W1").vehicles.SequenceEqual(Store(source).ReadFleet("W1").vehicles)&&
+             customerStore.ReadDirectory("W1").employees.SequenceEqual(Store(source).ReadDirectory("W1").employees),"CUSTOMER_SEED");
+        Console.WriteLine("D225_CUSTOMER_PASS C01_SEED_SCOPE_REOPEN");
+        void RejectCustomerSql(string sql){
+            try{Sql(customerPath,sql);throw new InvalidOperationException("CUSTOMER_CONSTRAINT_ACCEPTED");}
+            catch(SqliteException ex) when(ex.SqliteErrorCode==19){}
+        }
+        RejectCustomerSql("UPDATE p_customer SET name=' ' WHERE workspace='W1' AND id='CUS-01'");
+        RejectCustomerSql("UPDATE p_customer SET province='' WHERE workspace='W1' AND id='CUS-01'");
+        RejectCustomerSql("UPDATE p_customer SET region='' WHERE workspace='W1' AND id='CUS-01'");
+        RejectCustomerSql("UPDATE p_customer SET active=2 WHERE workspace='W1' AND id='CUS-01'");
+        RejectCustomerSql("INSERT INTO p_customer VALUES('W1','CUS-01','Duplicate','Gauteng','Central',1)");
+        RejectCustomerSql("INSERT INTO p_customer VALUES('W3','CUS-01','Unknown','Gauteng','Central',1)");
+        Need(customerStore.Snapshot()==saved&&customerStore.ReadCustomers("W1").customers.SequenceEqual(cw1.customers),"CUSTOMER_CONSTRAINT_MUTATED");
+        Sql(customerPath,"UPDATE p_customer_schema_history SET version=99");
+        try{customerStore.Initialise(false);throw new InvalidOperationException("CUSTOMER_FUTURE_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="CUSTOMER_SCHEMA_VERSION"){}
+        Need(Scalar(customerPath,"SELECT version FROM p_customer_schema_history")=="99","CUSTOMER_VERSION_MUTATED");
+        var missingCustomer=Clone("customer-missing");Sql(missingCustomer,"DROP TABLE p_customer_schema_history; DROP TABLE p_customer;");
+        try{Store(missingCustomer).Initialise(false);throw new InvalidOperationException("CUSTOMER_MISSING_ADMITTED");}
+        catch(InvalidOperationException ex) when(ex.Message=="CUSTOMER_SCHEMA_MISSING"){}
+        Need(Scalar(missingCustomer,"SELECT count(*) FROM sqlite_master WHERE name IN ('p_customer','p_customer_schema_history')")=="0","CUSTOMER_SILENT_MIGRATION");
+        Console.WriteLine("D225_CUSTOMER_PASS C02_CONSTRAINTS_VERSION_DENIAL");
         Console.WriteLine("D205_SCHEMA_PASS_TOTAL checks=6");
         IdentitySchema.Admit(Connection(source),false);LifecyclePass("L01_IDENTITY_VERSION_ADMITTED");
         var oldIdentity=Clone("identity-legacy");Sql(oldIdentity,"DROP TABLE p_identity_schema_history");
@@ -324,6 +353,18 @@ internal static partial class CiSynthetic
                 await Status(client,HttpMethod.Post,"/api/fleet/W1",405,new {id="VEH-01"});
                 Need(await Snapshot(client)==initial,"FLEET_READ_MUTATED");
                 Console.WriteLine("D222_FLEET_PASS V03_AUTHORISED_READ_ONLY_API");
+                using(var anonymousCustomer=Client(cert))await Status(anonymousCustomer,HttpMethod.Get,"/api/customers/W1",401);
+                using(var response=await Send(client,HttpMethod.Get,"/api/customers/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<CustomerData>()??throw new InvalidOperationException("CUSTOMER_JSON");
+                    Need(data.workspace=="W1"&&data.customers.Length==3&&data.customers[0].province=="Gauteng"&&
+                         data.customers[1].region=="East"&&!data.customers[2].active&&
+                         data.customers.SequenceEqual(store.ReadCustomers("W1").customers),"CUSTOMER_API");
+                }
+                using(var deniedCustomer=await Send(client,HttpMethod.Get,"/api/customers/W2",403))
+                    Need(!(await deniedCustomer.Content.ReadAsStringAsync()).Contains("Fictional Restricted"),"CUSTOMER_LEAK");
+                await Status(client,HttpMethod.Post,"/api/customers/W1",405,new {id="CUS-01"});
+                Need(await Snapshot(client)==initial,"CUSTOMER_READ_MUTATED");
+                Console.WriteLine("D225_CUSTOMER_PASS C03_AUTHORISED_READ_ONLY_API");
                 await Status(client,HttpMethod.Get,"/api/state/W2",403);
                 await Status(client,HttpMethod.Post,"/api/step/W2",403,new {eventId="E01",quantity=3},token);
                 await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3});
@@ -337,6 +378,7 @@ internal static partial class CiSynthetic
                     await Status(client,HttpMethod.Get,"/api/state/W1",403);
                     await Status(client,HttpMethod.Get,"/api/directory/W1",403);
                     await Status(client,HttpMethod.Get,"/api/fleet/W1",403);
+                    await Status(client,HttpMethod.Get,"/api/customers/W1",403);
                     await Status(client,HttpMethod.Post,"/api/step/W1",403,new {eventId="E01",quantity=3},token);
                     await Status(client,HttpMethod.Post,"/api/observe",403,new {online=true},token);
                 }finally{WriterGrant(root,true);}
@@ -368,6 +410,10 @@ internal static partial class CiSynthetic
                 await Status(copied,HttpMethod.Get,"/api/fleet/W1",401);
                 Need(store.Snapshot()==checkpoint,"FLEET_REVOKED_MUTATED");
                 Console.WriteLine("D222_FLEET_PASS V04_ROLE_SESSION_REVOCATION");
+                await Status(client,HttpMethod.Get,"/api/customers/W1",401);
+                await Status(copied,HttpMethod.Get,"/api/customers/W1",401);
+                Need(store.Snapshot()==checkpoint,"CUSTOMER_REVOKED_MUTATED");
+                Console.WriteLine("D225_CUSTOMER_PASS C04_ROLE_SESSION_REVOCATION");
             })==0,"FIRST_HOST_EXIT");
             var saved=checkpoint??throw new InvalidOperationException("CHECKPOINT_MISSING");
             SchemaChecks(scratch,root,fixture,saved);
@@ -408,6 +454,14 @@ internal static partial class CiSynthetic
                 await Status(stale,HttpMethod.Get,"/api/fleet/W1",401);
                 await Status(client,HttpMethod.Get,"/api/fleet/W2",403);
                 Console.WriteLine("D222_FLEET_PASS V05_RESTORE_PARITY");
+                using(var response=await Send(client,HttpMethod.Get,"/api/customers/W1",200)){
+                    var data=await response.Content.ReadFromJsonAsync<CustomerData>()??throw new InvalidOperationException("CUSTOMER_RESTORE_JSON");
+                    Need(data.workspace=="W1"&&data.customers.SequenceEqual(store.ReadCustomers("W1").customers)&&
+                         data.customers.Length==3&&store.ReadCustomers("W2").customers.Length==1,"CUSTOMER_RESTORE_PARITY");
+                }
+                await Status(stale,HttpMethod.Get,"/api/customers/W1",401);
+                await Status(client,HttpMethod.Get,"/api/customers/W2",403);
+                Console.WriteLine("D225_CUSTOMER_PASS C05_RESTORE_PARITY");
                 LifecyclePass("L05_RESTORED_OLD_TICKET_DENIED_NEW_LOGIN");
                 var replay=await Step(client,token,"E03",1,200,"committed");
                 Check(replay,3,4,30);Need(replay==final,"RESTORED_FINAL_DIGEST");
