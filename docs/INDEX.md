@@ -19,7 +19,7 @@
 ## Project progress
 
 - [D-193/D-197 delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md): current process, technology stability, archive route and unchanged execution boundaries.
-- [Document health V3](continuation/DOCUMENT_HEALTH_V3.md): current documentation governance and historical-state routing. [Cloud Engineering V3 proposal](continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md): proposed reusable CI mandate, not activation authority. [P0.19 simplification review](engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md#5-december--d-197-delivery-reset-and-simplification-review): historical method review.
+- [Document health V3](continuation/DOCUMENT_HEALTH_V3.md): current documentation governance and historical-state routing. [Cloud Engineering V3](continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md): approved and verified D216 documentation-only CI; other lanes remain proposed. [P0.19 simplification review](engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md#5-december--d-197-delivery-reset-and-simplification-review): historical method review.
 
 - [Current P-style acceptance scorecard](PROJECT_STATUS_CURRENT.md) (earned acceptance and package progress).
 - [P0–P6 phase workflow](specification/PHASE_WORKFLOW.md) (proposed sequencing; M0–M6 compatibility).

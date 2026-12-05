@@ -1,0 +1,42 @@
+{
+  "request_id": "DOCUMENT-HEALTH-CI-02",
+  "authority": "D-216",
+  "head": "fa2483f03446b15408704514d3fd84f89eede2f4",
+  "workflow": ".github/workflows/document-health.yml",
+  "workflow_blob": "1b62936719229567878656d5897745e401d49b35",
+  "validator_blob": "cc3bebf0862dc212310351aa696432111c99b48f",
+  "request_blob": "c763bf1b6508124eac10c46128af02320a93585b",
+  "run_id": 47555547773,
+  "job_id": 145784837719,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "success",
+  "runner": "ubuntu-24.04",
+  "runner_image": "20261129.29.1",
+  "run_started_at": "2026-12-05T18:45:06Z",
+  "run_updated_at": "2026-12-05T18:45:14Z",
+  "checkout": "PASS",
+  "negative_fixtures": {
+    "duplicate_reference": "PASS",
+    "invalid_p0_points": "PASS"
+  },
+  "semantic": {
+    "result": "PASS",
+    "p0_pass": 18,
+    "p0_points": 90,
+    "task_references": 8,
+    "state_bytes": 28460
+  },
+  "structural": {
+    "result": "PASS",
+    "tracked_files": 655,
+    "relative_links": 2433,
+    "requirements": 106,
+    "failures": 0
+  },
+  "log_marker": "DOCUMENT_HEALTH_PASS fa2483f03446b15408704514d3fd84f89eede2f4",
+  "artifacts": 0,
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json",
+  "limitations": "Exact tested revision only. Structural checks do not establish product behaviour, security/privacy certification, external URL or anchor validity or full semantic consistency. Evidence-only publication does not trigger CI; no run claimed for that later checkpoint. No paid runners, caches or artifacts used.",
+  "additional_expenditure_zar": 0
+}

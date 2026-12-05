@@ -1,4 +1,4 @@
-# Cloud Engineering V3 | Reusable CI mandate (PROPOSED)
+# Cloud Engineering V3 | Documentation CI approved; later lanes proposed
 
 5 December 2026. D-215 documentation preparation only. Existing [cloud workflow](CLOUD_ENGINEERING_WORKFLOW.md), D-203/D-205/D-208 exact approvals, R0 and one-use operation rules remain normative until a specific owner amendment. No .github/workflows file or CI activation is introduced here. P0.19 deferred, P0.20 open, P1 bounded engineering overlap complete, no formal phase advancement.
 
@@ -26,6 +26,10 @@ Success criteria: actual successful bounded run on verified revision, a known-ne
 
 ## D-216 approval and implementation
 
-Owner approved the first documentation-only mandate on 5 December 2026. [Documentation workflow](../../.github/workflows/document-health.yml); [validator](../../scripts/document_health_ci.py); [first request](DOCUMENT_HEALTH_CI_REQUEST.json). Exact deliberate main marker path selected instead of broad docs globs, avoiding redundant receipt commits; manual dispatch available on main. Pinned official Checkout v5 commit fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09; standard ubuntu-24.04; full history for archive resolution; no persisted credentials. No application build lane. Official [billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [standard runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) rechecked; live public metadata confirmed. First actual run/negative fixtures pending. No acceptance movement.
+Owner approved the first documentation-only mandate on 5 December 2026. [Documentation workflow](../../.github/workflows/document-health.yml); [validator](../../scripts/document_health_ci.py); [first request](DOCUMENT_HEALTH_CI_REQUEST.json). Exact deliberate main marker path selected instead of broad docs globs, avoiding redundant receipt commits; manual dispatch available on main. Pinned official Checkout v5 commit fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09; standard ubuntu-24.04; full history for archive resolution; no persisted credentials. No application build lane. Official [billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [standard runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) rechecked; live public metadata confirmed. First run subsequently reconciled below. No acceptance movement.
 
 [CI01 terminal failure](DOCUMENT_HEALTH_CI_01_RESULT.json) proved workflow execution and negative checks, exposing three pre-existing broken links. Three exact corrections and fresh request CI02; no scope expansion or automatic retry.
+
+## Verified first lane
+
+[CI02 successful receipt](DOCUMENT_HEALTH_CI_02_RESULT.json), exact tested HEAD fa2483f03446b15408704514d3fd84f89eede2f4, run 47555547773, job 145784837719, attempt 1: both negative fixtures and structural/semantic checks PASS; 655 tracked files, 2433 internal links, 106 requirements; no artifacts. [CI01 failure](DOCUMENT_HEALTH_CI_01_RESULT.json) retained; all three link defects corrected. Documentation-only D216 mandate remains active. Further application build/integration/browser/milestone lanes remain PROPOSED, not authorised. Evidence-only checkpoint does not trigger validation.
