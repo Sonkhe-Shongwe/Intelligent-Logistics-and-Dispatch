@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D224-BROWSER-CI-03-REQUESTED",
-    "parent_sha": "cd3db05664de0e42b299c5209d5e73178ee82b5b",
+    "id": "D224-NAVIGATION-VERIFIED",
+    "parent_sha": "9a51573ba88768dcc556e734dbe84ae641206fe2",
     "date": "2026-12-05",
-    "scope": "Single approved Browser CI03; no other lane or runtime scope",
+    "scope": "Reconcile exact Browser CI03, 25 distinct browser markers and four bounded navigation exits; no new trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,18 +148,18 @@
   },
   "task": {
     "id": "P1-OVERLAP-D224-NAVIGATION",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETE",
     "scope": "D224 frontend-only five native-fragment screens; no formal phase/P2.",
-    "next_action": "Reconcile exact Browser CI03 first attempt, 21 retained browser markers plus N01–04, build/audit and cleanup; do not rerun blindly.",
+    "next_action": "D224 complete. Owner decision required for bounded fictional customer reference directory or separately authorised physical P0.19 resumption. No new schema/source/test authority inferred.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
+      "docs/continuation/BROWSER_CI_03_RESULT.json",
+      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "D224 source checkpoint verified on main; one Browser CI03 requested against reviewed source tree."
+      "Browser CI03 25/25 distinct markers (21 retained + 4 navigation), four bounded exits verified, one audited build, 62s, zero artifacts. No P-series movement."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "03180f94da67370b63c55abda94fa8b8768eb678",
+      "commit": "9a51573ba88768dcc556e734dbe84ae641206fe2",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -556,14 +556,18 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-224",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-03",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "cd3db05664de0e42b299c5209d5e73178ee82b5b",
     "source_tree": "75f9eeb4fb0530029ffe3818ea3892f28b9d9619",
-    "additional_expenditure_zar": 0,
-    "previous_receipt": "docs/continuation/BROWSER_CI_02_RESULT.json"
+    "result": "PASS",
+    "tested_head": "9a51573ba88768dcc556e734dbe84ae641206fe2",
+    "run_id": 47565246772,
+    "job_id": 145815409384,
+    "receipt": "docs/continuation/BROWSER_CI_03_RESULT.json",
+    "artifacts": 0,
+    "additional_expenditure_zar": 0
   },
   "milestone_ci": {
     "authority": "D-220",

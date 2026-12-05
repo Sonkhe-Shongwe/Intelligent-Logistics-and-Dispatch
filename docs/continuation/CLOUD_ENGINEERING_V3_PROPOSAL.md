@@ -42,3 +42,5 @@ D223 extends Browser (and applicable future Milestone browser cases) only for th
 [Browser CI02 verified](BROWSER_CI_02_RESULT.json) 21/21 browser cases, 57s, one locked audited build, zero artifacts. D223 complete. Full applicable Milestone scope would now contain 62 cases; it has not been run at this revision. No redundant run or expanded authority inferred.
 
 D224 extends Browser and applicable future Milestone browser regression by N01–04 only (21 retained + 4 = 25 browser checks). Browser CI03 is smallest adequate lane for frontend-only screen separation. [D224 authority](../DECISIONS.md#d-224--bounded-p1-workspace-navigation-and-screen-separation-approved). No backend or formal acceptance authority.
+
+[Browser CI03 verified](BROWSER_CI_03_RESULT.json) 25/25 browser cases, 62s, one locked audited build, zero artifacts. D224 complete. Applicable full Milestone scope now comprises 66 cases, not run at this revision. No redundant run or further authority inferred.
