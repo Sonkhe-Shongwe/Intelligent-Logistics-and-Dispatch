@@ -87,6 +87,8 @@ Historical M0 work-package inventory: 4/9 historically completed at bounded engi
 
 ## Current work and dependency order
 
+[D221 Operations Directory](engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md) bounded engineering F01–06 verified; [Milestone CI02](continuation/MILESTONE_CI_02_RESULT.json) 50/50 cases, one clean audited build, zero artifacts. No formal acceptance or phase movement; next scope requires approval.
+
 [Cloud Engineering V3](continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md): five standing CI lanes verified, [Milestone CI01 receipt](continuation/MILESTONE_CI_01_RESULT.json) records 42/42 hosted synthetic cases with one build. This is engineering evidence, not new acceptance; no score or phase movement.
 
 [Delivery and stable toolchain policy](continuation/DELIVERY_EXECUTION_POLICY.md) governs. P0.19 physical proof NOT_RUN and P0.20 OPEN; owner deferred D214 before execution under D-215. D213 earlier-source compilation passed at owner-reported evidence scope; D202 historical unknown child exit preserved. Bounded D205 P1 engineering 10/10, not formal P1 acceptance. P0 remains 18/20 (90%); P0.16 binary publication and P0.17 release holds retained, P0.18 approved local-only deferral. [Live state](../CONTINUATION_STATE.json) owns next action. [Prior full status and historical evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/f6cbcfa13763275eea45f49fe96732bcd85e6759/docs/PROJECT_STATUS_CURRENT.md) remain available. No formal phase advancement.

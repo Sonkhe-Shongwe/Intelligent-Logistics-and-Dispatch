@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D221-DIRECTORY-MILESTONE-02-REQUESTED",
-    "parent_sha": "7945877e55c4eb0f3dba78c68f40d06cabe51e89",
+    "id": "D221-DIRECTORY-VERIFIED",
+    "parent_sha": "7008ffdd5dcf9bdfd958db88ec6c454f01327cb5",
     "date": "2026-12-05",
-    "scope": "Approved bounded P1 directory overlap; one consolidated CI request",
+    "scope": "Reconcile successful exact 50-case Milestone CI02 and six bounded D221 engineering exits; no new trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,19 +148,18 @@
   },
   "task": {
     "id": "P1-OVERLAP-D221-DIRECTORY",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETE",
     "scope": "D221 read-only fictional facilities/employees; P0.19 deferred, P0.20 open; no formal phase or P2.",
-    "next_action": "Reconcile Milestone CI02: documentation, locked clean build, original 42 and eight D221 cases, cleanup/zero artifacts. Verify F01–06 from actual evidence; no blind replay or phase advancement.",
+    "next_action": "D221 complete. Owner approval required for next bounded functional package or physical P0.19 resumption; propose smallest useful fleet reference-data extension. No new source or test scope inferred.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/MILESTONE_CI_REQUEST.json",
-      "src/LaPioche.Recovery/OperationsDirectory.cs",
+      "docs/continuation/MILESTONE_CI_02_RESULT.json",
+      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
-      "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "D221 owner approved bounded directory overlap and synthetic extension; source prepared and reviewed, runtime unverified. Milestone CI02 requested."
+      "D221 F01–06 verified; Milestone CI02 50/50 (42 retained + 8 new), one clean audited build, 118s, 1525ms hosted restart, zero artifacts. No P-series movement."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -572,13 +571,17 @@
   "milestone_ci": {
     "authority": "D-220",
     "extension_authority": "D-221",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
+    "result": "PASS",
     "request_id": "MILESTONE-CI-02",
     "workflow": ".github/workflows/milestone-ci.yml",
     "marker": "docs/continuation/MILESTONE_CI_REQUEST.json",
-    "source_basis": "7945877e55c4eb0f3dba78c68f40d06cabe51e89",
+    "tested_head": "7008ffdd5dcf9bdfd958db88ec6c454f01327cb5",
     "source_tree": "25f639ad5fe75c8b1c4be0767270ee65a0e35650",
-    "previous_verified_receipt": "docs/continuation/MILESTONE_CI_01_RESULT.json",
+    "run_id": 47560854366,
+    "job_id": 145801544368,
+    "receipt": "docs/continuation/MILESTONE_CI_02_RESULT.json",
+    "artifacts": 0,
     "additional_expenditure_zar": 0
   }
 }
