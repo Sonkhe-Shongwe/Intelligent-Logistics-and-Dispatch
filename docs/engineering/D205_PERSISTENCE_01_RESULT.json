@@ -1,0 +1,67 @@
+{
+  "operation_id": "LAP-D205-P1-PERSISTENCE-01",
+  "run_id": 47511618505,
+  "job_id": 145647958520,
+  "run_attempt": 1,
+  "result": "SUCCESS",
+  "source_sha": "ad155078d7ca04bf500fbbe68ced6ed52cb530fe",
+  "source_tree": "915379fa9d70f18795a9092eec87b86d5ae84279",
+  "activation_sha": "4ea4fca5dc14194a920ab991214b08cf2e4a9af1",
+  "workflow_blob": "0bf43e81e14815b212865062f4fa5f30b7f45d39",
+  "runner": "windows-2025",
+  "runner_image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "package_hashes_verified": 13,
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "reviewed_build_documents": 9,
+  "expected_imports": 2,
+  "compilation": "PASS",
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "7525f793ed50b0919f721ba9d38213434a66fc03511fc1cb56e37601a3a2c762",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "migration": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      "M01_FRESH_VERSION_AND_BACKUP",
+      "M02_LEGACY_STARTUP_DENIED",
+      "M03_MIGRATION_BACKUP_REOPEN",
+      "M04_UNKNOWN_VERSION_DENIED",
+      "M05_TRANSACTION_ROLLBACK",
+      "M06_ORIGINAL_BACKUP_PRESERVED"
+    ]
+  },
+  "functional": {
+    "passed": 9,
+    "total": 9,
+    "cases": [
+      "S01_HEALTH_SHELL_ANONYMOUS_DENIAL",
+      "S02_REAL_IDENTITY_LOGIN_COOKIE",
+      "S03_SCOPE_CSRF_NO_MUTATION",
+      "S04_COMMIT_DUPLICATE_CONFLICT_ORDER",
+      "S05_BACKUP_INTEGRITY_DIGEST",
+      "S06_LOGOUT",
+      "S07_HOST_REOPEN_RESUME",
+      "S08_RESTORED_BACKUP_RESUME",
+      "S09_CLEANUP"
+    ]
+  },
+  "artifact_count": 0,
+  "workflow_disarm_commit": "2848c109924b02a43a05178cf09b7f8e64e5507e",
+  "physical_acceptance": "NOT_RUN",
+  "process_restart": "NOT_RUN",
+  "browser_regression": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "limitations": "Actual job logs and metadata verified; one job first attempt; no uploaded artifacts or cache action. Runner checkout Node 20 deprecation/forced Node 24 warning, separate from zero compiler warnings; no routine upgrade. S09 cleanup marker passed; no independent whole-runner filesystem inspection. Exact known fixture migration only, Identity EnsureCreated unchanged, no production schema, process restart, ordinary browser trust, physical outage or formal P1 acceptance."
+}

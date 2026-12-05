@@ -5,3 +5,5 @@ Exact reusable P0.19 source originally promoted from 767789e2f2e93aafe70e9b6a528
 Actual disposable Windows CI evidence: [functional-02](../../docs/engineering/D203_CI_FUNCTIONAL_02_RESULT.json) 9/9 and [shell-03](../../docs/engineering/D203_SHELL_03_RESULT.json) 8/8, with locked restore, fresh audit and clean compilation. Host-instance reopen and headless Chromium are not physical process restart, ordinary browser trust or physical outage proof. No owner-local binary. Program.SourceOnly remains true for ordinary local launch. No real data or external provider traffic. Historical orchestration not reused.
 
 Current routing and authority: [live state](../../CONTINUATION_STATE.json), [scorecard](../../docs/PROJECT_STATUS_CURRENT.md), [elevated-only review](../../docs/engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md). P0.19 physical acceptance remains NOT_RUN; no formal P1 acceptance.
+
+D205: [versioned persistence receipt](../../docs/engineering/D205_PERSISTENCE_01_RESULT.json), M01–06 and S01–09 passed. Known fixture migration only; Identity schema versioning and physical acceptance remain outstanding.

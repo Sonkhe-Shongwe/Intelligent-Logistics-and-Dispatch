@@ -109,3 +109,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-204 | Elevated-only delivery and sequencing review
 
 [Decision-ready review](engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md): ordinary PowerShell route retired, no verified supported GUI route or authorised binary transport; D203 cloud foundation retained. Actual functional-02 and shell-03 run metadata independently matched receipts; no new runtime execution. Proposed bounded P1 engineering overlap extension only, pending explicit owner approval. P0.19 NOT_RUN, P0.20 OPEN, 90/100 unchanged. No local execution, new CI, distribution or phase advancement.
+
+## D-205 | Versioned persistence overlap verified
+
+[Actual run 47511618505](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47511618505), [receipt](engineering/D205_PERSISTENCE_01_RESULT.json): six migration and nine functional cases passed on disposable Windows; 13 exact dependencies, fresh audit 1/1, locked restore, zero compiler warnings/errors. Known fixture recovery schema only, Identity schema versioning and physical/process restart held. Checkout action deprecation warning noted, no tool upgrade. Workflow disarmed; no artifacts, R0. D205 bounded P1 engineering overlap authorised, no formal P1 acceptance; P0 90/100 unchanged.
