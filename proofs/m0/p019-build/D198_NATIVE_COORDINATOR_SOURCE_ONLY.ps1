@@ -543,7 +543,7 @@ function Invoke-D198NativePreparation([byte[]]$issuedMarkerBytes,[string]$review
         $bundle=ConvertFrom-Json -InputObject ($utf8.GetString($payloadBytes))
         if($pins.execution_enabled -or $pins.restore_enabled -or $pins.build_enabled -or $pins.host_enabled){throw 'D198_FROZEN_FLAGS'}
         $entryBody=New-D198ChildEntry $texts
-        if($marker.child_blob -cnotmatch '^[a-f0-9]{40}
+        if($marker.child_blob -cnotmatch '^[a-f0-9]{40}$' -or (Get-D194GitBlob ($utf8.GetBytes($entryBody))) -cne $marker.child_blob){throw 'D198_CHILD_BLOB_BINDING'}
         $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
         $local=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData))
         $root=FixedLocal (Join-Path $local 'LaPioche_P019_Build_D194_01')
@@ -577,6 +577,8 @@ function Invoke-D198NativePreparation([byte[]]$issuedMarkerBytes,[string]$review
         $configSha=Save-D194Control 'build-launch.json' $config
         $supervision.phase='MEDIUM_BOOTSTRAP'
         Start-D198SupervisedBootstrap $psExe $entry $entrySha $configSha $session
+        $supervision.medium_token_verified=$session.medium_ready
+        $supervision.job_membership_verified=$session.assigned
         $supervision.child_exit_unknown=$true;$tls.medium_key_access=$true
         $supervision.phase='MANDATORY_AUDIT'
         $audit=[ordered]@{gate=$false;requests=0;pages=@();packages=@();advisories=@();http_attempts=@();body_bytes=0L}
@@ -594,95 +596,12 @@ function Invoke-D198NativePreparation([byte[]]$issuedMarkerBytes,[string]$review
         $admission=[ordered]@{platform_admitted=$platform.native_platform_admitted;medium_token_verified=$session.medium_ready;medium_tls_key_access=$tls.medium_key_access;source_staged=$sourceResult.gate;feed_staged=$feedResult.gate;build_xml_semantics_reviewed=($archiveLease.evidence.build_document_hashes.Count -eq 9);input_leases_held=($held.Count -eq 30);operation_reserved=$supervision.reservation_created}
         $gate=[ordered]@{operation_id=$marker.operation_id;config_sha256=$configSha;entry_sha256=$entrySha;audit_sha256=$bound.sha256;admission=$admission}
         $supervision.phase='BUILD'
+        $supervision.input_leases_held=$held.Count
+        $supervision.bound_audit_sha256=$bound.sha256
         $gateSha=Save-D194Control 'build-admission.json' $gate
         Complete-D198SupervisedBootstrap $session $gateSha
-        $supervision.phase='RECONCILE'
-        $ctPath=FixedLocal (Join-Path $scratch 'build-child-terminal.json')
-        Hold-D194PrivateInput $ctPath 1MB $controlHeld
-        $ct=Read-D198Json $ctPath 1MB
-        if($ct.operation_id -cne $marker.operation_id -or $ct.config_sha256 -cne $configSha -or $ct.status -cne 'REVIEW_REQUIRED' -or $ct.host_started -or -not $ct.medium_tls_key_access -or $ct.commands.Count -ne 3 -or
-            @($ct.commands|Where-Object {$_.exit_code -ne 0 -or -not $_.exit_confirmed -or -not $_.descendants_quiescent -or $_.warning_pattern_match}).Count -ne 0 -or $ct.output.native_sha256 -cne $pins.native.sha256 -or $ct.output.host_started){throw 'D198_CHILD_TERMINAL'}
-        $files=@($ct.output.files)
-        if($files.Count -lt 4 -or $files.Count -gt 8192 -or @($files|Where-Object {$_.path -cnotmatch '^[A-Za-z0-9._/-]{1,1024}$' -or $_.path -match '(^|/)\.\.(/|$)' -or $_.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $_.bytes -lt 0}).Count){throw 'D198_OUTPUT_SCOPE'}
-        $supervision.child=[ordered]@{sha256=(Hash-File $ctPath 'SHA256');commands=$ct.commands;restore=$ct.restore;output=$ct.output;host_started=$false}
-        $supervision.preparation_complete=$true;$supervision.terminal_status='REVIEW_REQUIRED';$supervision.reason='BUILD_OUTPUT_REVIEW_REQUIRED'
-    } catch {
-        $reason=$_.Exception.Message
-        $supervision.reason=if($reason -cmatch '^[A-Z_0-9]{3,100}$'){$reason}else{'D198_PARENT_EXCEPTION'}
-        $supervision.terminal_status='HELD'
-    } finally {
-        try{Close-D198SupervisedBootstrap $session $supervision}catch{$supervision.child_exit_unknown=$session.launch_requested;$supervision.terminal_status='HELD'}
-        if($null -ne $archiveLease){Close-D194ArchiveLease $archiveLease}
-        foreach($list in @($held,$auditHeld,$controlHeld)){foreach($f in $list){$f.Dispose()}}
-        $supervision.elapsed_seconds=[Math]::Round($sw.Elapsed.TotalSeconds,3)
-        if($supervision.child_exit_unknown -or $supervision.elapsed_seconds -ge 1500){$supervision.terminal_status='HELD'}
-        if($owned){
-            try{
-                $supervision.receipt_written=$true
-                $raw=[Text.UTF8Encoding]::new($false,$true).GetBytes(($supervision|ConvertTo-Json -Depth 16 -Compress))
-                if($raw.Length -gt 1MB -or ([long](Scratch-Check -Final)+$raw.Length) -gt 512MB){throw 'D198_FINAL_CAP'}
-                $f=[IO.File]::Open((FixedLocal (Join-Path $scratch 'build-parent-terminal.json')),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
-                try{$f.Write($raw,0,$raw.Length);$f.Flush($true)}finally{$f.Dispose()}
-                $supervision.receipt_sha256=Hash-Bytes $raw
-                [void](Scratch-Check -Final)
-            }catch{$supervision.receipt_written=$false;$supervision.terminal_status='HELD';$supervision.reason='D198_RECEIPT_FINALISATION'}
-        }
-        Write-Output ('LAP_P019_BUILD '+($supervision|ConvertTo-Json -Depth 16 -Compress))
-    }
-}
- -or (Get-D194GitBlob ($utf8.GetBytes($entryBody))) -cne $marker.child_blob){throw 'D198_CHILD_BLOB_BINDING'}
-        $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
-        $local=FixedLocal ([Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData))
-        $root=FixedLocal (Join-Path $local 'LaPioche_P019_Build_D194_01')
-        $supervision.phase='RESERVE'
-        $scratch=New-D194PrivateDirectory $root $sid;$owned=$true
-        $supervision.reservation_created=$true
-        SaveNew (Join-Path $scratch 'operation.json') (([ordered]@{operation_id=$marker.operation_id;state='RESERVED_NO_REPLAY';issued_marker_blob=$reviewedMarkerBlob;manifest_blob=$D194ManifestBlob;qpc_start=[string]$qpcStart;started_utc=[DateTimeOffset]::UtcNow.ToString('o')})|ConvertTo-Json -Compress)
-        foreach($name in @('source','feed','cli','home','appdata','localappdata','temp','packages','http','plugins','scratch')){[void](New-D194PrivateDirectory (Join-Path $scratch $name) $sid)}
-        [void](New-D194PrivateDirectory (Join-Path $scratch 'source\web') $sid)
-        $supervision.phase='PLATFORM'
-        $platform=[ordered]@{tools=@();additional=@();metadata_gate=$false;dotnet_identity_gate=$false;platform_admitted=$false;native_platform_admitted=$false;dotnet_path=$null;dotnet_sha256=$null}
-        $psExe=Test-D198NativePlatform $pins $platform
-        $supervision.platform=[ordered]@{tools=$platform.tools;additional=$platform.additional;metadata_gate=$platform.metadata_gate;dotnet_identity_gate=$platform.dotnet_identity_gate;powershell_sha256=$platform.powershell_sha256;powershell_signature=$platform.powershell_signature;runtime_selection=$platform.runtime_selection;framework_compiler_sha256=$platform.framework_compiler_sha256;native_platform_admitted=$platform.native_platform_admitted}
-        if(-not $platform.native_platform_admitted){throw 'D198_NATIVE_PLATFORM_ADMISSION'}
-        if(-not [Diagnostics.Stopwatch]::IsHighResolution){throw 'D198_QPC'}
-        $supervision.phase='ARCHIVES'
-        $archiveLease=Test-D194ArchiveInputs $pins;$supervision.archives=$archiveLease.evidence
-        if($archiveLease.evidence.build_document_hashes.Count -ne 9){throw 'D198_ARCHIVE_XML'}
-        $supervision.phase='TLS_METADATA'
-        $tls=[ordered]@{metadata_gate=$false;medium_key_access=$false;browser_trust_verified=$false}
-        $supervision.tls=$tls;$tlsInternal=Test-D194TlsMetadata $tls
-        if(-not $tls.metadata_gate){throw 'D198_TLS_METADATA'}
-        $entry=Join-Path $scratch 'native-child.ps1'
-        SaveNew $entry $entryBody
-        Hold-D194PrivateInput $entry 131072 $controlHeld
-        $entrySha=Hash-File $entry 'SHA256'
-        SaveNew (Join-Path $scratch 'D194_BUILD_INPUTS.json') ($utf8.GetString($manifestBytes))
-        Hold-D194PrivateInput (Join-Path $scratch 'D194_BUILD_INPUTS.json') 65536 $controlHeld
-        Hold-D194PrivateInput (Join-Path $scratch 'operation.json') 65536 $controlHeld
-        $config=[ordered]@{operation_id=$marker.operation_id;manifest_blob=$D194ManifestBlob;parent_pid=$PID;owner_sid=$sid.Value;owner_session=[Diagnostics.Process]::GetCurrentProcess().SessionId;qpc_start=[string]$qpcStart;qpc_frequency=[string][Diagnostics.Stopwatch]::Frequency;cert_der_sha256=$tlsInternal.der_sha256;dotnet_path=$platform.dotnet_path;dotnet_sha256=$platform.dotnet_sha256}
-        $configSha=Save-D194Control 'build-launch.json' $config
-        $supervision.phase='MEDIUM_BOOTSTRAP'
-        Start-D198SupervisedBootstrap $psExe $entry $entrySha $configSha $session
-        $supervision.child_exit_unknown=$true;$tls.medium_key_access=$true
-        $supervision.phase='MANDATORY_AUDIT'
-        $audit=[ordered]@{gate=$false;requests=0;pages=@();packages=@();advisories=@();http_attempts=@();body_bytes=0L}
-        $supervision.audit=$audit;$auditStarted=[DateTimeOffset]::UtcNow
-        Invoke-D195MandatoryAudit $audit
-        $bound=Get-D194BoundAudit $pins $audit $auditHeld $auditStarted ([DateTimeOffset]::UtcNow)
-        if([Lapio164.Native198]::Exited($session.process)){throw 'D198_CHILD_EXIT_DURING_AUDIT'}
-        $supervision.phase='STAGE'
-        $sourceResult=[ordered]@{gate=$false;files=@()};$feedResult=[ordered]@{gate=$false;packages=@()}
-        $supervision.source=$sourceResult;$supervision.feed=$feedResult
-        Copy-D194FrozenSource $pins $bundle $sourceResult
-        Copy-D194ArchiveFeed $pins $archiveLease $audit $feedResult
-        Hold-D194StagedInputs $pins $held
-        if(-not $sourceResult.gate -or -not $feedResult.gate -or $held.Count -ne 30){throw 'D198_STAGE_GATE'}
-        $admission=[ordered]@{platform_admitted=$platform.native_platform_admitted;medium_token_verified=$session.medium_ready;medium_tls_key_access=$tls.medium_key_access;source_staged=$sourceResult.gate;feed_staged=$feedResult.gate;build_xml_semantics_reviewed=($archiveLease.evidence.build_document_hashes.Count -eq 9);input_leases_held=($held.Count -eq 30);operation_reserved=$supervision.reservation_created}
-        $gate=[ordered]@{operation_id=$marker.operation_id;config_sha256=$configSha;entry_sha256=$entrySha;audit_sha256=$bound.sha256;admission=$admission}
-        $supervision.phase='BUILD'
-        $gateSha=Save-D194Control 'build-admission.json' $gate
-        Complete-D198SupervisedBootstrap $session $gateSha
+        $supervision.job_empty_confirmed=$session.job_empty
+        $supervision.child_exit_code=$session.exit_code
         $supervision.phase='RECONCILE'
         $ctPath=FixedLocal (Join-Path $scratch 'build-child-terminal.json')
         Hold-D194PrivateInput $ctPath 1MB $controlHeld

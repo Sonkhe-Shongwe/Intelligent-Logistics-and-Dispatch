@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D199-WORKSPACE-TRANSPORT-PREPARED",
-    "parent_sha": "4edb043850635e79c5db35838080e3923ac04374",
+    "id": "LAP-P019-D199-NATIVE-SOURCE-PREPARED",
+    "parent_sha": "0d939a8cd97d66b16e973155e1cdb14e325cd144",
     "date": "2026-12-05",
-    "scope": "Reconcile unused manual build; source-only fixed native Workspace transport; no task READY or execution",
+    "scope": "Correct malformed native parent; complete fixed Workspace transport source; historical manual unused, no READY activation",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,14 +150,14 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "IN_PROGRESS",
     "scope": "D-199 restore existing Workspace V2.1 foreground task/receipt transport with native PowerShell adapter for unused D-198 build. D-194/D-195 gates retained; D-196 paused. No new execution, Python, installation, CI, host or phase authority.",
-    "next_action": "Complete only the fixed native Workspace adapter activation boundary: exclusive journal, exact reviewed tracked adapter invocation under unchanged RemoteSigned, complete sanitised receipt and publication recovery using existing V2.1 manifest/receipt design, native source/target parser review, exact READY manifest and one replacement write-ahead. Preserve unused D198 operation and original literal body/pack; do not run old manual command or issue standalone diagnostics unnecessarily. No owner action until verified handoff.",
+    "next_action": "Independently verify exact prepared D199 native source checkpoint, then publish one READY activation/write-ahead binding exact source and prior owner-confirmed unexecuted manual transport. No build executed yet; no further approval. Same D198 operation, D195 gates unchanged.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
-      "docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md",
-      "docs/continuation/WORKSPACE_V2.md",
       "scripts/workspace.ps1",
-      "proofs/m0/p019-build/D198_BUILD_WORKSPACE_SOURCE_ONLY.ps1",
-      "proofs/m0/p019-build/D198_BUILD_DATA_PACK.json",
+      "proofs/m0/p019-build/D198_BUILD_WORKSPACE.ps1",
+      "proofs/m0/p019-build/D199_BUILD_DATA_PACK.json",
+      "proofs/m0/p019-build/D199_BUILD_BINDING.json",
+      "proofs/m0/p019-build/D198_NATIVE_COORDINATOR_SOURCE_ONLY.ps1",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
@@ -170,7 +170,8 @@
       "5 December: owner screenshot PARSE-01 HELD, Git object unavailable before parser; 0 rows, shell prerequisites owner-reported satisfied, consumed diagnostic only. PARSE-02 exact source pack eliminates local Git dependency; no code or toolchain change.",
       "5 December: PARSE-02 owner screenshot reconciled, 7/7 zero syntax errors on PS5.1 x64 Admin RemoteSigned; exact reconstructed child SHA256 independently matched. No source evaluated, no build issued or acceptance credit.",
       "5 December: material ZIP header/runtime selection, C# reference/search path, Explorer query and receipt fixes; exact parent/child source composed, identical shared helpers deduplicated, old route excluded. Single D198 conditional build issued after exact source/write-ahead review; no execution or credit. Final changed-source parsing and actual native gates inside operation.",
-      "5 December: owner explicitly confirmed manual BUILD-01 not executed and approved hybrid Workspace route. Manual handoff retired unconsumed, exact old authority/marker/body/pack retained. Native transport-only adapter and source-only Workspace entry point prepared; existing V2.1 live manifest unchanged. No execution or new acceptance."
+      "5 December: owner explicitly confirmed manual BUILD-01 not executed and approved hybrid Workspace route. Manual handoff retired unconsumed, exact old authority/marker/body/pack retained. Native transport-only adapter and source-only Workspace entry point prepared; existing V2.1 live manifest unchanged. No execution or new acceptance.",
+      "5 December: found and corrected actual duplicate parent section from unsafe JS replacement in prior unexecuted build; one reservation and exact child-binding check restored. Original child bytes unchanged. D199 native Workspace runner now has fixed invocation, journal, allowlisted receipt and non-force publication; source prepared only, no execution."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
@@ -520,7 +521,7 @@
     },
     "build_preparation": {
       "decision": "D-194",
-      "state": "D199_NATIVE_WORKSPACE_TRANSPORT_SOURCE_ONLY",
+      "state": "D199_NATIVE_WORKSPACE_SOURCE_PREPARED",
       "manifest_path": "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
       "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
       "guard_path": "proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1",
@@ -621,7 +622,7 @@
       },
       "native_replacement": {
         "decision": "D-198",
-        "state": "APPROVED_NATIVE_BUILD_UNUSED_WORKSPACE_TRANSPORT_PREPARED",
+        "state": "APPROVED_NATIVE_WORKSPACE_SOURCE_PREPARED_UNUSED",
         "worker_path": "proofs/m0/p019-build/D198_NATIVE_BUILD_WORKER_SOURCE_ONLY.ps1",
         "worker_blob": "66d1f954fd3b6e4e363e39fced4d8c34143b567f",
         "operation_id": "LAP-P019-BUILD-01",
@@ -631,7 +632,7 @@
         "static_checks": "9 literal/ordering assertions passed; actual parser/runtime not run",
         "remaining": "Actual final parser, local platform/native interop and privilege/job/TLS, fresh audit and exact restore/build gates within single issued operation. No runtime result yet.",
         "coordinator_path": "proofs/m0/p019-build/D198_NATIVE_COORDINATOR_SOURCE_ONLY.ps1",
-        "coordinator_blob": "e431ab3e3c6369a17265cef757090cdf551a9d07",
+        "coordinator_blob": "f769a18faceb2bc6fd6a40399159002bbd1aaff1",
         "static_integration_checks": "13 structural/literal assertions passed; assembled child 53667 characters; actual parser/interop/Windows NOT_RUN",
         "parser_handoff": {
           "id": "LAP-P019-D198-PARSE-02",
@@ -785,18 +786,25 @@
         },
         "workspace_transport": {
           "decision": "D-199",
-          "state": "SOURCE_ONLY_NOT_READY",
+          "state": "SOURCE_PREPARED_MANIFEST_NOT_READY",
           "task_id": "LAP-P019-BUILD-01-WORKSPACE",
           "runner_path": "scripts/workspace.ps1",
-          "runner_blob": "ad0baa134f738ded5f2d8baa71ae21e9308aef7d",
-          "adapter_path": "proofs/m0/p019-build/D198_BUILD_WORKSPACE_SOURCE_ONLY.ps1",
-          "adapter_blob": "6cf3395b2fbd4b173c5184fd0d7be0d9f54d374a",
+          "runner_blob": "4aeaf484c4df375bafa65e8fccd550bf91966c23",
+          "adapter_path": "proofs/m0/p019-build/D198_BUILD_WORKSPACE.ps1",
+          "adapter_blob": "93ba0697042cb999bd9b9652432ec012de1cae02",
           "original_body_blob": "e02ec10c965c65ae675c842fae822649392279f1",
           "original_pack_blob": "614429f70cdb8b82b5619d4f0d17521620816af9",
           "original_marker_blob": "738f2d14bbead7cc5d392c72bb78dfd573c3d62b",
           "receipt_ref": "refs/heads/receipts/workspace/lap-p019-build-01-workspace",
           "receipt_path": "workspace/receipts/LAP-P019-BUILD-01-WORKSPACE.json",
-          "remaining": "Complete exclusive journal and native invocation wiring, validate complete sanitised receipt schema and publication-only recovery, exact source/manifest/operation review and target parser/API check within replacement operation. No live READY manifest, no new attempt."
+          "remaining": "Actual Windows parser/API and native build remain conditional in replacement operation; exact separate READY activation required.",
+          "corrected_body_blob": "f7363ec9914f01b1d7f2bd6686a48a2d13c005f9",
+          "child_blob": "1a0dcf75001defb2f3c3cb3d139e6c5d5969f795",
+          "pack_path": "proofs/m0/p019-build/D199_BUILD_DATA_PACK.json",
+          "pack_blob": "367a321d1c6bef2383052c0412eb0fb4b7c3de87",
+          "inner_marker_path": "proofs/m0/p019-build/D199_BUILD_BINDING.json",
+          "inner_marker_blob": "96c374d1c41cdf08169565b7b3ac186f1d452993",
+          "static_checks": 17
         }
       }
     }

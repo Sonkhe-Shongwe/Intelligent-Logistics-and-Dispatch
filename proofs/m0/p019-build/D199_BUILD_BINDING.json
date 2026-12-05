@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "operation_id": "LAP-P019-BUILD-01",
+  "decision": "D-198",
+  "state": "ISSUED",
+  "basis_main": "0d939a8cd97d66b16e973155e1cdb14e325cd144",
+  "expected_parent_sha": "0d939a8cd97d66b16e973155e1cdb14e325cd144",
+  "predecessor": "LAP-P019-VERIFY-04",
+  "authority": "One replacement of unused D-194 conditional build, D-195 mandatory audit unchanged; D-196 paused. D-198 exact owner approval in decisions.",
+  "archive_blob": "c10140b3a35420dffabce2d52c1d1e35deb3d2d7",
+  "audit_blob": "986f8eb2e15208baa82576d5c402c8311b40e693",
+  "platform_blob": "603ba3f514144f61a857c2bc72192f673702b77c",
+  "parent_blob": "e8e5413b81300ea30117d47517eb266ae52c1e83",
+  "worker_blob": "66d1f954fd3b6e4e363e39fced4d8c34143b567f",
+  "coordinator_blob": "f769a18faceb2bc6fd6a40399159002bbd1aaff1",
+  "manifest_blob": "a9668e1cdcd8e4b765cce6da930641b867853e9a",
+  "payload_blob": "9d8a8080e11069b33307b5d24b137ce0e08ea4c3",
+  "literal_body_blob": "f7363ec9914f01b1d7f2bd6686a48a2d13c005f9",
+  "child_blob": "1a0dcf75001defb2f3c3cb3d139e6c5d5969f795",
+  "scope": "One owner-local conditional preflight, locked restore and compile, actual medium-integrity child and owned job; no host, install, Python acquisition/invocation, CI, policy/trust change or phase advancement. Transport replacement, no new attempt.",
+  "limits": {
+    "total_seconds": 1500,
+    "work_seconds": 1440,
+    "temporary_max": 536870912,
+    "work_bytes": 503316480,
+    "free_min": 2147483648,
+    "audit_requests_max": 18
+  },
+  "recovery": "Workspace transport only after independent READY manifest/write-ahead; preserve private terminal and isolated receipt; no manual replay.",
+  "additional_expenditure_zar": 0,
+  "transport": "D-199_NATIVE_WORKSPACE",
+  "retired_manual_marker_blob": "738f2d14bbead7cc5d392c72bb78dfd573c3d62b"
+}
