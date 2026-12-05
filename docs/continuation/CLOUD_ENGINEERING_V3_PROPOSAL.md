@@ -46,3 +46,5 @@ D224 extends Browser and applicable future Milestone browser regression by N01â€
 [Browser CI03 verified](BROWSER_CI_03_RESULT.json) 25/25 browser cases, 62s, one locked audited build, zero artifacts. D224 complete. Applicable full Milestone scope now comprises 66 cases, not run at this revision. No redundant run or further authority inferred.
 
 D225 extends D218/D219/D220 solely for approved customer reference C01â€“08 (5 backend, 3 browser). Applicable 66 retained cases plus 8 = 74 in single Milestone CI04; one audited build and existing protected inputs. [D225](../DECISIONS.md#d-225--bounded-p1-customer-reference-directory-approved). No broader scope or formal acceptance authority. Result pending.
+
+[Milestone CI04 verified](MILESTONE_CI_04_RESULT.json) all 74 distinct synthetic cases, 119s, one audited clean build, 1392ms hosted independent restart, zero artifacts. D225 complete; no further execution or scope authority inferred. Previous receipts remain immutable.
