@@ -1,5 +1,7 @@
 # D208 | Private R0 delivery feasibility review and next dependency
 
+**Historical review: superseded by D-209.** The owner has explicitly rejected the need for a separate private repository. Retain this report as historical evidence only. Do not follow its private-lane recommendation, request approval for it, investigate private quotas or treat it as a delivery dependency. See [D-209](../DECISIONS.md). Existing public repository workflow retained; separate binary rights and security requirements remain.
+
 5 December 2026. Approved read-only D208 scope. No transfer, repository creation, upload, installation, local execution, deployment or new account. Actual [hosted process result](D208_PROCESS_01_RESULT.json) 6/6, actual OS PID restart in 1943ms, both cleanups and disarm verified, no artifact. P0.19 physical acceptance remains NOT_RUN, P0.20 OPEN. No formal P1 acceptance.
 
 ## Evidence and alternatives

@@ -22,6 +22,8 @@ Repository: Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Branch: main unle
 
 ## Product and historical boundaries
 
+- D-209 (latest owner correction): retain the existing public project repository as the sole GitHub development/delivery repository. No separate private repository requirement, proposal, creation, private CI, quota/billing investigation for that route, visibility change or repeated owner approval request for it. Continue with the established public-repository workflow, strict R0 and D-207 Administrator-only owner terminals. Public repository visibility is not permission to publish binary artifacts, third-party material, private data or secrets; preserve existing exact rights, security, operation and physical acceptance gates. Review only a materially useful public-repository-compatible route; do not invent approval for distribution, execution or phase advancement.
+
 - D-207 owner Administrator-only terminal constraint is binding for future handoffs. D204/D206 nonstarts are historical; P0.19 delivery requires a materially different authorised compatible route, not another shell-privilege experiment.
 
 - D-054 spelling; D-084–086 local genuine login/single deployable; D-085 supersedes mandatory external identity. D-069 no mandatory dark theme; D-096 distinctive workflow-specific UI, D-139 Precision preference. D-101–103 desktop-first, optional PWA and realistic fictional imagery. D-179/D-180 sample scope exactly 16 subjects; D-181 future target 143 assets, 450 employees/150 powered vehicles retained, no mass generation. P0.16 bounded sample accepted; binary publication pending, no release rights inferred.
