@@ -1,0 +1,27 @@
+{
+  "operation_id": "LAP-D206-LOCAL-READY-01",
+  "activation_sha": "aa86fee9dd89a2bc549a4077de8a4972914bbbc1",
+  "source_sha": "369f5f6d054339fa8df97f7f1b4b4367e47530e9",
+  "script_blob": "f25cbe553f59605e4e962a19c8b736103c7ddfbd",
+  "command_template_blob": "0d3002f55c5d9e4ac14b4388dedebfe50032de7d",
+  "result": "NONSTART_RETIRED",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "1eac03f39e571ef284595364f17fd335889199257f57949b8a3d300c86e4c505",
+  "observed": {
+    "administrator_cmd_title": true,
+    "issued_command_visible": true,
+    "returned_to_prompt": true,
+    "readiness_receipt_visible": false,
+    "stop_code_visible": false
+  },
+  "inferred_stage": "OUTER_MEDIUM_SID_FILTER_NONSTART",
+  "inference_basis": "The pinned command pipes whoami groups through findstr for medium SIDs, discards output, and invokes PowerShell only on success via &&. Administrator title and silent return are consistent with this gate stopping execution. Actual token, filter exit code and child creation were not independently observed.",
+  "readiness_script": "NOT_EVIDENCED",
+  "sync": "NOT_EVIDENCED",
+  "build": "NOT_ISSUED",
+  "physical": "NOT_RUN",
+  "historical_child_exit": "UNKNOWN_PRESERVED",
+  "disposition": "HANDOFF_CONSUMED_NO_REPLAY",
+  "limitations": "One screenshot of observed attempt only; no independent device inspection, actual SID output, exit code or local Git status. No claim that every ordinary desktop entry is elevated. No new attempt or privilege workaround authorised. Raw screenshot not published because it contains a private local path.",
+  "additional_expenditure_zar": 0
+}
