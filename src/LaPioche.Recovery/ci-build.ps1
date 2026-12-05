@@ -1,7 +1,7 @@
 # D-203: conventional disposable CI only. No application launch.
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d203-recovery-compile-01'){throw 'CI_SCOPE'}
+if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d203-recovery-compile-02'){throw 'CI_SCOPE'}
 Set-Location -LiteralPath $PSScriptRoot
 function Invoke-Checked([string]$exe,[string[]]$argv) {
     & $exe @argv
@@ -26,7 +26,7 @@ $env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
 $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE='true'
 $env:NUGET_CERT_REVOCATION_MODE='online'
 $env:MSBUILDDISABLENODEREUSE='1'
-$scratch=Join-Path $env:RUNNER_TEMP 'd203-recovery-compile-01'
+$scratch=Join-Path $env:RUNNER_TEMP 'd203-recovery-compile-02'
 if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_EXISTS'}
 New-Item -ItemType Directory -Path $scratch | Out-Null
 $env:NUGET_PACKAGES=Join-Path $scratch 'packages'
@@ -38,7 +38,7 @@ $feed=Join-Path $scratch 'feed'
 New-Item -ItemType Directory -Path $feed | Out-Null
 if($pins.packages.Count -ne 13){throw 'PACKAGE_COUNT'}
 foreach($p in $pins.packages){
-    if($p.id -cnotmatch '^[a-z0-9.]+$' -or $p.version -cnotmatch '^\d+\.\d+\.\d+$'){throw 'PACKAGE_ID'}
+    if($p.id -cnotmatch '^[a-z0-9._-]+$' -or $p.version -cnotmatch '^\d+\.\d+\.\d+$'){throw 'PACKAGE_ID'}
     $name="$($p.id).$($p.version).nupkg"
     $path=Join-Path $feed $name
     $url="https://api.nuget.org/v3-flatcontainer/$($p.id)/$($p.version)/$name"
