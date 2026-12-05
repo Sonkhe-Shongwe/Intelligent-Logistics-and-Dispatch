@@ -82,6 +82,10 @@ static class Program
         Directory.CreateDirectory(keys);
         var b=WebApplication.CreateBuilder(new WebApplicationOptions{Args=Array.Empty<string>(),ContentRootPath=webRoot,EnvironmentName="Production"});
         b.Logging.ClearProviders();
+        if(synthetic is not null){
+            b.Logging.AddSimpleConsole(o=>{o.SingleLine=true;});
+            b.Logging.AddFilter((category,level)=>category=="Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware"&&level>=LogLevel.Debug);
+        }
         b.WebHost.UseKestrel(k=>k.Listen(IPAddress.Loopback,port,l=>l.UseHttps(cert)));
         b.Services.AddDbContext<ProofDb>(o=>o.UseSqlite(connection));
         b.Services.AddIdentity<IdentityUser,IdentityRole>(o=>{

@@ -10,7 +10,7 @@ internal static class CiSynthetic
 {
     const int Port=55019;
     const string Origin="https://localhost:55019";
-    const string Branch="refs/heads/qa/d203-recovery-functional-01";
+    const string Branch="refs/heads/qa/d203-recovery-functional-02";
     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);}
     static void Pass(string code)=>Console.WriteLine("D203_SYNTHETIC_PASS "+code);
     static string? Env(string key)=>Environment.GetEnvironmentVariable(key);
@@ -19,16 +19,16 @@ internal static class CiSynthetic
         Need(Env("GITHUB_ACTIONS")=="true"&&Env("RUNNER_ENVIRONMENT")=="github-hosted"&&
              Env("RUNNER_OS")=="Windows"&&Env("RUNNER_ARCH")=="X64"&&Env("GITHUB_RUN_ATTEMPT")=="1"&&
              Env("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch"&&Env("GITHUB_REF")==Branch&&
-             Env("LAP_D203_SYNTHETIC")=="LAP-D203-CI-FUNCTIONAL-01"&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
+             Env("LAP_D203_SYNTHETIC")=="LAP-D203-CI-FUNCTIONAL-02"&&OperatingSystem.IsWindows()&&Environment.Is64BitProcess&&
              System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","CI_SCOPE");
     }
     static HttpClient Client(X509Certificate2 cert)
     {
         var fingerprint=cert.GetCertHash(HashAlgorithmName.SHA256);
         var handler=new HttpClientHandler{AllowAutoRedirect=false,UseProxy=false,CookieContainer=new CookieContainer()};
-        handler.ServerCertificateCustomValidationCallback=(_,remote,_,errors)=>{
-            if(remote is null||!CryptographicOperations.FixedTimeEquals(remote.GetCertHash(HashAlgorithmName.SHA256),fingerprint)||
-                (errors&~SslPolicyErrors.RemoteCertificateChainErrors)!=SslPolicyErrors.None)return false;
+        handler.ServerCertificateCustomValidationCallback=(req,remote,_,errors)=>{
+            if(req.RequestUri?.Host!="localhost"||req.RequestUri.Port!=Port||remote is null||!CryptographicOperations.FixedTimeEquals(remote.GetCertHash(HashAlgorithmName.SHA256),fingerprint)||
+                (errors&~SslPolicyErrors.RemoteCertificateChainErrors)!=SslPolicyErrors.None){Console.WriteLine("D203_TLS_CLIENT_IDENTITY_REJECT "+errors);return false;}
             using var chain=new X509Chain();
             chain.ChainPolicy.TrustMode=X509ChainTrustMode.CustomRootTrust;
             chain.ChainPolicy.CustomTrustStore.Add(cert);
@@ -37,7 +37,9 @@ internal static class CiSynthetic
             chain.ChainPolicy.RevocationMode=X509RevocationMode.NoCheck;
             chain.ChainPolicy.DisableCertificateDownloads=true;
             chain.ChainPolicy.ApplicationPolicy.Add(new Oid("1.3.6.1.5.5.7.3.1"));
-            return chain.Build(remote);
+            var valid=chain.Build(remote);
+            if(!valid)Console.WriteLine("D203_TLS_CLIENT_CHAIN_REJECT "+string.Join(",",chain.ChainStatus.Select(x=>x.Status)));
+            return valid;
         };
         return new HttpClient(handler){BaseAddress=new Uri(Origin),Timeout=TimeSpan.FromSeconds(15)};
     }
@@ -92,7 +94,7 @@ internal static class CiSynthetic
     {
         Scope();
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
-        var scratch=Path.Combine(temp,"lap-d203-functional-01");
+        var scratch=Path.Combine(temp,"lap-d203-functional-02");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");
         Directory.CreateDirectory(scratch);
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
@@ -107,7 +109,18 @@ internal static class CiSynthetic
             request.CertificateExtensions.Add(new X509BasicConstraintsExtension(false,false,0,true));
             request.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature|X509KeyUsageFlags.KeyEncipherment,true));
             request.CertificateExtensions.Add(new X509EnhancedKeyUsageExtension(new OidCollection{new Oid("1.3.6.1.5.5.7.3.1")},true));
-            using var cert=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5),DateTimeOffset.UtcNow.AddHours(1));
+            using var generated=request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-5),DateTimeOffset.UtcNow.AddHours(1));
+            // Reuse the proven D-118 temporary Windows native user-key import.
+            // No trust-store change, PersistKeySet, machine key or on-disk PFX.
+            var pfxPassword=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            var pfx=generated.Export(X509ContentType.Pkcs12,pfxPassword);
+            X509Certificate2 ImportTemporary(){
+                try{return X509CertificateLoader.LoadPkcs12(pfx,pfxPassword,X509KeyStorageFlags.UserKeySet);}
+                finally{CryptographicOperations.ZeroMemory(pfx);}
+            }
+            using var cert=ImportTemporary();
+            Need(cert.HasPrivateKey&&CryptographicOperations.FixedTimeEquals(cert.GetCertHash(HashAlgorithmName.SHA256),generated.GetCertHash(HashAlgorithmName.SHA256)),"TEMP_CERT_IMPORT");
+            Console.WriteLine("D203_TLS_TEMP_USER_KEY_IMPORT verified");
             var password="Aa1!"+Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
             State? checkpoint=null,final=null;

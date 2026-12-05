@@ -1,7 +1,7 @@
 # D-203: conventional disposable CI build followed by guarded synthetic loopback tests.
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d203-recovery-functional-01'){throw 'CI_SCOPE'}
+if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' -or $env:GITHUB_REF -cne 'refs/heads/qa/d203-recovery-functional-02'){throw 'CI_SCOPE'}
 Set-Location -LiteralPath $PSScriptRoot
 function Invoke-Checked([string]$exe,[string[]]$argv) {
     & $exe @argv
@@ -26,7 +26,7 @@ $env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
 $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE='true'
 $env:NUGET_CERT_REVOCATION_MODE='online'
 $env:MSBUILDDISABLENODEREUSE='1'
-$scratch=Join-Path $env:RUNNER_TEMP 'd203-recovery-functional-01-build'
+$scratch=Join-Path $env:RUNNER_TEMP 'd203-recovery-functional-02-build'
 if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_EXISTS'}
 New-Item -ItemType Directory -Path $scratch | Out-Null
 $env:NUGET_PACKAGES=Join-Path $scratch 'packages'
@@ -90,5 +90,5 @@ foreach($name in @('RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.
 if((Get-FileHash -LiteralPath (Join-Path $out 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'NATIVE_OUTPUT'}
 if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $lock){throw 'LOCK_CHANGED'}
 Write-Output 'D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN'
-$env:LAP_D203_SYNTHETIC='LAP-D203-CI-FUNCTIONAL-01'
+$env:LAP_D203_SYNTHETIC='LAP-D203-CI-FUNCTIONAL-02'
 try { Invoke-Checked $dotnet @((Join-Path $out 'RecoveryProof.dll'),'--ci-synthetic') } finally { Remove-Item Env:LAP_D203_SYNTHETIC -ErrorAction SilentlyContinue }

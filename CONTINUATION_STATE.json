@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-D203-FUNCTIONAL-01-RECONCILED",
-    "parent_sha": "ca54f349c9e8d90eb6067c1396064bdafa4872b7",
+    "id": "LAP-D203-FUNCTIONAL-02-SOURCE-PREPARED",
+    "parent_sha": "10e472ac842f39ea90d815051750f36c037a7191",
     "date": "2026-12-05",
-    "scope": "Fresh audit and compilation passed; first HTTPS handshake failed; consumed workflow disarmed",
+    "scope": "Targeted temporary Windows certificate import correction, synthetic HTTPS diagnostics",
     "state": "RECONCILED"
   },
   "phase": {
@@ -149,17 +149,14 @@
   "task": {
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "READY",
-    "scope": "D203 synthetic recovery source compiles; first actual loopback request held TLS_HANDSHAKE_EOF. No S01–09 acceptance, no physical credit.",
-    "next_action": "Diagnose synthetic Windows TLS handshake EOF using prior successful D118 HTTPS method and official platform guidance, add bounded server-side handshake diagnostics and review a minimal corrective source change; only issue a fresh uniquely identified run if evidence supports correction. After two unsuccessful functional runs stop for method review. Never replay functional-01 or owner-local operations.",
+    "scope": "Functional-02 targeted TLS correction source, no runtime result yet.",
+    "next_action": "Verify exact source and previous disarm, prepare unique functional-02 write-ahead and issue one bounded standard Windows CI job; reconcile terminal result and disarm. Stop for method review on second failure.",
     "read": [
+      "docs/engineering/D203_CI_FUNCTIONAL_02_SOURCE.md",
       "docs/engineering/D203_CI_FUNCTIONAL_01_RESULT.json",
-      "docs/engineering/D203_CI_FUNCTIONAL_01_WRITE_AHEAD.json",
-      "docs/engineering/D203_CI_FUNCTIONAL_01_SOURCE.md",
       "src/LaPioche.Recovery/CiSynthetic.cs",
       "src/LaPioche.Recovery/Program.cs",
-      "src/LaPioche.Recovery/ci-build.ps1",
-      "docs/engineering/D203_CI_COMPILE_02_RESULT.json",
-      "docs/engineering/STRATEGIC_DELIVERY_RESET_2026-12-05.md"
+      "src/LaPioche.Recovery/ci-build.ps1"
     ],
     "after": [
       "Prior 37 after entries and 14 task read references preserved at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/aa80639d744e3ea44442eab6f68c824c18598aa2/CONTINUATION_STATE.json. No change to historical operation or receipt identities.",
@@ -196,7 +193,8 @@
       "Compile-02 issued under D203, after validating all 13 exact identifiers and narrow reverse diff. New unique activation and unchanged pins. No owner action or host.",
       "D203 run 47504962522 actual SUCCESS: exact source, Windows x64 SDK/runtime, all 13 raw/content pins, 1/1 fresh audited (0 skipped), locked restore, 9 build documents/2 imports/native, compiled output four hashes, zero compiler warnings/errors. No host, artifact/cache or physical evidence. Disarmed 2d68a861c80b85c3223b71cbb1e69199f72747b9; first actual compilation milestone, P0 90 unchanged. No owner intervention.",
       "D203 functional-01 source prepared: guarded disposable synthetic localhost HTTPS, real Identity, denials, transaction/idempotency, backup/reopen and restored digest tests. Not activated or executed. Previous compile receipt and unknown local child preserved.",
-      "D203 functional-01 run 47505770782/job 145629584772 failed after fresh audit, 13 packages and clean compilation. First GET /health SSL handshake EOF, callback reached; zero S01–09 PASS; cleanup not independently verified. Disarmed 5d1d16fa7b889a3285c7c9b452d347bd32b320d7. No physical acceptance or owner action."
+      "D203 functional-01 run 47505770782/job 145629584772 failed after fresh audit, 13 packages and clean compilation. First GET /health SSL handshake EOF, callback reached; zero S01–09 PASS; cleanup not independently verified. Disarmed 5d1d16fa7b889a3285c7c9b452d347bd32b320d7. No physical acceptance or owner action.",
+      "Functional-02 targeted source correction based on actual D118 native UserKeySet import and Microsoft Schannel guidance; scoped HTTPS diagnostics; no dependency, physical guard or acceptance changes."
     ],
     "owner_local": {
       "id": "LAP-P019-BUILD-01",
