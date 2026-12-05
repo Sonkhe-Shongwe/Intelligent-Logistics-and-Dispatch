@@ -77,3 +77,7 @@ D-193/D-197 [delivery and stable toolchain policy](continuation/DELIVERY_EXECUTI
 ## D-203 | First verified conventional recovery foundation compilation
 
 [CI run 47504962522](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47504962522) succeeded: 13/13 packages, fresh audit 1/1, locked restore, 9 reviewed documents/2 imports/native, zero compiler warnings/errors. [Exact receipt](engineering/D203_CI_COMPILE_02_RESULT.json). Limited reusable foundation source under `src/LaPioche.Recovery`; no application launch or functional/physical acceptance. P0.19 NOT_RUN, P0.20 OPEN, score 90/100, no full M1 advancement. Next bounded synthetic functional tests; no owner action. Prior local unknown preserved.
+
+## D-203 | First synthetic functional attempt
+
+[Run 47505770782](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/actions/runs/47505770782) failed at the first HTTPS handshake after successful fresh audit and compilation (0 warnings/errors). [Exact receipt](engineering/D203_CI_FUNCTIONAL_01_RESULT.json). S01–09: 0 PASS, physical NOT_RUN. Unique workflow disarmed; no replay. TLS root cause remains unconfirmed. P0 90/100 unchanged.
