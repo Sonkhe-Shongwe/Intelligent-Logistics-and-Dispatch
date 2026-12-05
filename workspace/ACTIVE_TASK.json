@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "id": "LAP-P019-BUILD-03-WORKSPACE",
-  "status": "READY",
+  "status": "RECONCILED",
   "authority": "D-201/D-159",
   "adapter": "native-p019-build-v3",
   "source_sha": "a6c3a826617377d2ec3c82ce4e926f2fad47fb5b",
