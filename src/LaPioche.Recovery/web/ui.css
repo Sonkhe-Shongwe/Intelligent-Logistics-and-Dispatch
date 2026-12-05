@@ -5,3 +5,6 @@
 
 /* D223: reference overview wraps long category and seeded-state labels. */
 .reference-metrics .metric{align-content:start;overflow-wrap:anywhere}.reference-metrics .metric small{line-height:1.5}.reference-metrics .metric strong{font-size:1.8rem}
+
+/* D224: native fragment navigation, single visible workspace screen. */
+nav a[aria-current="page"]{background:#e5edf7;border-left-color:var(--accent);font-weight:700;color:#124781}.workspace-toolbar{padding:.65rem 0;border-bottom:1px solid var(--border)}#screen-title:focus-visible,#main:focus-visible{outline:3px solid var(--accent);outline-offset:4px}

@@ -28,6 +28,10 @@ const overviewReady=text("overview-facilities","2")+" && "+text("overview-facili
 const overviewCleared=text("overview-facilities","—")+" && "+text("overview-employees","—")+" && "+text("overview-vehicles","—")+" && "+text("overview-availability-detail","");
 const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
 async function waitExpr(expr,code){await until(async()=>Boolean(await evaluate(expr)),code)}
+const routeNames=["overview","directory","fleet","dispatch","recovery"];
+const screenIs=id=>'location.hash==='+JSON.stringify("#"+id)+' && !document.getElementById("protected").hidden && [...document.querySelectorAll("[data-workspace-screen]")].filter(x=>!x.hidden).map(x=>x.id).join(",")==='+JSON.stringify(id)+' && [...document.querySelectorAll("#workspace-nav a[aria-current=page]")].map(x=>x.getAttribute("href")).join(",")==='+JSON.stringify("#"+id);
+const screenReset='location.hash==="#overview" && document.getElementById("protected").hidden && document.getElementById("workspace-nav").hidden && [...document.querySelectorAll("[data-workspace-screen]")].every(x=>x.hidden) && !document.querySelector("#workspace-nav [aria-current]")';
+async function screen(id){await evaluate('document.querySelector('+JSON.stringify('#workspace-nav a[href="#'+id+'"]')+').click()');await waitExpr(screenIs(id),"SCREEN_"+id.toUpperCase());}
 async function navigate(){const before=loads;const r=await command("Page.navigate",{url:origin+"/"});need(!r.errorText,"NAVIGATE");await until(()=>loads>before,"PAGE_LOAD");await waitExpr('location.origin==='+JSON.stringify(origin)+' && !!document.getElementById("signin")',"PAGE_READY")}
 try {
     let input="";for await(const chunk of process.stdin)input+=chunk;
@@ -54,13 +58,33 @@ try {
     await waitExpr('document.getElementById("status").textContent.includes("Sign-in unsuccessful") && !document.getElementById("signin").hidden',"WRONG_PASSWORD");
     await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
     await waitExpr(visible("protected")+' && '+text("stock","10")+' && '+text("cursor","0"),"LOGIN_STATE");pass("B02_REAL_LOGIN");
+    stage="N01_NAVIGATION";
+    await waitExpr(screenIs("overview"),"DEFAULT_OVERVIEW");
+    await evaluate('document.querySelector(\'#workspace-nav a[href="#directory"]\').focus()');
+    await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+    await command("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+    await waitExpr(screenIs("directory")+' && document.activeElement.id==="screen-title"',"KEYBOARD_ROUTE");
+    for(const id of ["fleet","dispatch","recovery","overview"])await screen(id);
+    await evaluate('document.querySelector(".skip").click()');
+    need(await evaluate(screenIs("overview")+' && document.activeElement.id==="main"'),"SKIP_ROUTE");
+    console.log("D224_NAVIGATION_PASS N01_SCREEN_KEYBOARD_NAVIGATION");
+    stage="N02_HISTORY";
+    await screen("directory");await screen("fleet");
+    await evaluate('history.back()');await waitExpr(screenIs("directory"),"HISTORY_BACK");
+    await evaluate('history.forward()');await waitExpr(screenIs("fleet"),"HISTORY_FORWARD");
+    await evaluate('location.hash="#unknown-route"');await waitExpr(screenIs("overview"),"UNKNOWN_FALLBACK");
     stage="O01_OVERVIEW";
     await waitExpr(overviewReady,"OVERVIEW_SEED_PARITY");
-    await evaluate('for(const id of ["directory-filter","fleet-filter"]){const e=document.getElementById(id);e.value="no-match-223";e.dispatchEvent(new Event("input"));}');
+    await screen("directory");
+    await evaluate('document.getElementById("directory-filter").value="no-match-223";document.getElementById("directory-filter").dispatchEvent(new Event("input"))');
+    await screen("fleet");
+    await evaluate('document.getElementById("fleet-filter").value="no-match-223";document.getElementById("fleet-filter").dispatchEvent(new Event("input"))');
+    await screen("overview");
     await waitExpr(overviewReady+' && '+text("facilities","No matching records")+' && '+text("vehicles","No matching records"),"OVERVIEW_FILTER_INDEPENDENCE");
     await evaluate('for(const id of ["directory-filter","fleet-filter"]){const e=document.getElementById(id);e.value="";e.dispatchEvent(new Event("input"));}');
     console.log("D223_OVERVIEW_PASS O01_COUNT_PARITY_FILTER_INDEPENDENCE");
     stage="D06_DIRECTORY_RENDER_FILTER";
+    await screen("directory");
     await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)"),"DIRECTORY_RENDER");
     need(await evaluate('document.querySelectorAll("#facilities tr").length===2 && document.querySelectorAll("#employees tr").length===3 && document.getElementById("facilities").textContent.includes("Factory / Distribution centre") && document.getElementById("employees").textContent.includes("Inactive") && !document.getElementById("directory").textContent.includes("Fictional Restricted")'),"DIRECTORY_ROWS");
     await evaluate('document.getElementById("directory-filter").value="no-match-221";document.getElementById("directory-filter").dispatchEvent(new Event("input"))');
@@ -75,6 +99,7 @@ try {
     await click("directory-refresh");await waitExpr(text("directory-status","2 facilities · 3 employees (fictional)")+' && !document.getElementById("directory-refresh").disabled',"DIRECTORY_RECOVERY");
     console.log("D221_DIRECTORY_PASS D07_BROWSER_LOADING_ERROR_RECOVERY");
     stage="V06_FLEET_RENDER_FILTER";
+    await screen("fleet");
     await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RENDER");
     need(await evaluate('document.querySelectorAll("#vehicles tr").length===4 && document.getElementById("vehicles").textContent.includes("16000") && document.getElementById("vehicles").textContent.includes("Maintenance") && document.getElementById("vehicles").textContent.includes("Commercial van") && !document.getElementById("fleet").textContent.includes("Fictional Restricted")'),"FLEET_ROWS");
     await evaluate('document.getElementById("fleet-filter").value="Trailer";document.getElementById("fleet-filter").dispatchEvent(new Event("input"))');
@@ -91,6 +116,7 @@ try {
     await click("fleet-refresh");await waitExpr(text("fleet-status","4 vehicles (fictional)")+' && !document.getElementById("fleet-refresh").disabled',"FLEET_RECOVERY");
     console.log("D222_FLEET_PASS V07_BROWSER_LOADING_ERROR_RECOVERY");
     stage="O02_OVERVIEW_LOADING_ERROR";
+    await screen("overview");
     await command("Network.setBlockedURLs",{urls:[origin+"/api/directory/W1"]});
     need(await evaluate('document.getElementById("read").click();document.getElementById("overview-facilities").textContent==="—" && document.getElementById("overview-vehicles").textContent==="—" && document.getElementById("overview-facility-detail").textContent==="Loading"'),"OVERVIEW_LOADING");
     await waitExpr(text("overview-facilities","—")+' && '+text("overview-employees","—")+' && '+text("overview-facility-detail","Unavailable")+' && '+text("overview-vehicles","4")+' && !document.getElementById("read").disabled',"OVERVIEW_DIRECTORY_ERROR");
@@ -105,12 +131,15 @@ try {
     await evaluate('window.__overviewFetch=window.fetch;window.fetch=(path,options)=>path==="/api/directory/W1"?Promise.resolve(new Response(JSON.stringify({workspace:"W1",facilities:[],employees:[]}),{headers:{"content-type":"application/json"}})):path==="/api/fleet/W1"?Promise.resolve(new Response(JSON.stringify({workspace:"W1",vehicles:[]}),{headers:{"content-type":"application/json"}})):window.__overviewFetch(path,options);');
     try{
         await click("read");await waitExpr(text("overview-facilities","0")+' && '+text("overview-employees","0")+' && '+text("overview-vehicles","0")+' && '+text("overview-facility-detail","No records")+' && '+text("overview-category-detail","No records")+' && !document.getElementById("read").disabled',"OVERVIEW_EMPTY");
+        await screen("fleet");
         await evaluate('window.fetch=(path,options)=>path==="/api/fleet/W1"?Promise.resolve(new Response(null,{status:403})):window.__overviewFetch(path,options);');
         await click("read");await waitExpr(visible("forbidden")+' && document.getElementById("protected").hidden && '+overviewCleared+' && !document.getElementById("check-access").disabled',"OVERVIEW_DENIED_CLEAR");
+        need(await evaluate(screenReset),"DENIED_ROUTE_RESET");
     }finally{await evaluate('window.fetch=window.__overviewFetch;delete window.__overviewFetch;')}
     await click("check-access");await waitExpr(visible("protected")+' && '+overviewReady+' && !document.getElementById("read").disabled',"OVERVIEW_DENIED_RECOVERY");
     console.log("D223_OVERVIEW_PASS O03_EMPTY_AND_DENIED_RESPONSE");
     stage="B03_TRANSACTION";
+    await screen("dispatch");
     need(await evaluate('!document.querySelector("#dispatch [data-id=E01]").disabled && document.querySelector("#dispatch [data-id=E02]").disabled'),"ORDER_CONTROLS");
     await evaluate('document.querySelector("#dispatch [data-id=E01]").click()');
     await waitExpr(text("stock","7")+' && '+text("cursor","1")+' && '+text("event-E01","Committed")+' && '+text("event-E02","Next"),"COMMIT");
@@ -118,19 +147,27 @@ try {
     stage="B04_RELOAD";
     const beforeReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>beforeReload,"RELOAD_EVENT");
     await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("cursor","1"),"SESSION_RELOAD");pass("B04_SESSION_RELOAD");
+    await waitExpr(screenIs("dispatch"),"DEEP_LINK_RELOAD");console.log("D224_NAVIGATION_PASS N02_HISTORY_DEEP_LINK_FALLBACK");
     stage="B05_REFLOW";
     for(const width of [1366,514]){
         await command("Emulation.setDeviceMetricsOverride",{width,height:768,deviceScaleFactor:1,mobile:false});
-        await waitExpr('innerWidth==='+width+' && document.documentElement.scrollWidth<=innerWidth+2',"REFLOW");
+        for(const id of routeNames){
+            await screen(id);
+            await waitExpr('innerWidth==='+width+' && document.documentElement.scrollWidth<=innerWidth+2',"REFLOW");
+            need(await evaluate(screenIs(id)+' && getComputedStyle(document.getElementById('+JSON.stringify(id)+')).display!=="none"'),"LAYOUT");
+        }
+        await screen("dispatch");
         need(await evaluate('!!document.querySelector("#dispatch table") && getComputedStyle(document.getElementById("protected")).display!=="none"'),"LAYOUT");
     }
-    pass("B05_VIEWPORT_REFLOW");
+    pass("B05_VIEWPORT_REFLOW");console.log("D224_NAVIGATION_PASS N03_ALL_SCREEN_REFLOW");
+    await screen("overview");
     stage="B06_UNAVAILABLE";
     await command("Network.setBlockedURLs",{urls:[origin+"/api/state/W1"]});
     await click("read");await waitExpr(visible("unavailable")+' && document.getElementById("protected").hidden && '+text("stock","—"),"STALE_CLEAR");
     await command("Network.setBlockedURLs",{urls:[]});
     await click("retry");await waitExpr(visible("protected")+' && '+text("stock","7"),"RECOVERY");pass("B06_UNAVAILABLE_RECOVERY");
     stage="B09_DENIAL_DIAGNOSTICS";
+    await screen("recovery");
     await evaluate('document.querySelector("#recovery details").open=true');
     await click("denial");await waitExpr('document.getElementById("status").textContent.includes("Denied workspace response: HTTP 403") && '+text("stock","7"),"SCOPE_DENIAL");
     await click("no-csrf");await waitExpr('document.getElementById("status").textContent.includes("Missing CSRF response: HTTP 403") && '+text("stock","7"),"CSRF_DENIAL");
@@ -138,6 +175,7 @@ try {
     await waitExpr('document.getElementById("status").textContent.includes("409 conflict") && '+text("cursor","1")+' && '+text("stock","7"),"CONFLICT_DENIAL");
     pass("B09_SCOPE_CSRF_CONFLICT_FEEDBACK");
     stage="B10_UNCERTAIN_WRITE";
+    await screen("dispatch");
     await command("Network.setBlockedURLs",{urls:[origin+"/api/step/W1"]});
     await evaluate('document.querySelector("#dispatch [data-id=E02]").click()');
     await waitExpr(visible("unavailable")+' && document.getElementById("protected").hidden && document.getElementById("workspace-nav").hidden && '+text("stock","—"),"UNCERTAIN_WRITE_CLEAR");
@@ -145,14 +183,16 @@ try {
     await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("cursor","1"),"UNCERTAIN_WRITE_REFRESH");
     pass("B10_UNCERTAIN_WRITE_NO_REPLAY");
     stage="B11_SESSION_LOST";
+    await screen("fleet");
     need(await evaluate('(async()=>{const t=await fetch("/csrf",{cache:"no-store"}).then(r=>r.json());return (await fetch("/logout",{method:"POST",headers:{"Content-Type":"application/json","X-Lap-CSRF":t.token},body:"{}"})).status})()')===204,"EXTERNAL_SESSION_LOGOUT");
     await click("read");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("workspace-nav").hidden && '+text("stock","—")+' && document.getElementById("status").textContent.includes("Session ended")',"SESSION_CLEAR");
-    need(await evaluate(overviewCleared),"OVERVIEW_SESSION_CLEAR");
+    need(await evaluate(overviewCleared+" && "+screenReset),"OVERVIEW_SESSION_CLEAR");
     await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
     await waitExpr(visible("protected")+' && '+text("stock","7")+' && '+text("fixture-progress-label","1 of 3"),"SESSION_REAUTH");
-    need(await evaluate(overviewReady),"OVERVIEW_REAUTH");
+    await waitExpr(overviewReady+" && "+screenIs("overview"),"OVERVIEW_REAUTH");
     pass("B11_SESSION_ENDED_REAUTH");
     stage="B07_LOGOUT";
+    await screen("directory");
     await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && '+text("stock","—"),"LOGOUT");
     need(await evaluate('fetch("/api/state/W1",{credentials:"same-origin",cache:"no-store"}).then(r=>r.status)')===401,"LOGOUT_DENIAL");
     need(await evaluate('!document.getElementById("facilities").textContent && !document.getElementById("employees").textContent && document.getElementById("directory-filter").disabled && document.getElementById("protected").hidden'),"DIRECTORY_LOGOUT_CLEAR");
@@ -163,6 +203,9 @@ try {
     console.log("D222_FLEET_PASS V08_BROWSER_LOGOUT_CLEAR");
     need(await evaluate(overviewCleared),"OVERVIEW_LOGOUT_CLEAR");
     console.log("D223_OVERVIEW_PASS O04_SESSION_LOGOUT_CLEAR");
+    need(await evaluate(screenReset),"LOGOUT_ROUTE_RESET");
+    await evaluate('location.hash="#fleet"');await waitExpr(screenReset+" && "+overviewCleared,"ANONYMOUS_DEEP_LINK");
+    console.log("D224_NAVIGATION_PASS N04_ACCESS_RESET_CLEAR");
     need(external===0&&exceptions===0,"NETWORK_OR_JS_EXCEPTION");pass("B07_LOGOUT_DENIAL");
     stage="CLOSE";
     // Browser.close may disconnect before its response; actual owned process exit is required.

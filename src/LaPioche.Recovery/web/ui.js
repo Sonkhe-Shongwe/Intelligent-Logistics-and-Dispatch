@@ -2,6 +2,25 @@
 const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
+const screenNames=new Map([["overview","Operations overview"],["directory","Operations directory"],["fleet","Fleet directory"],["dispatch","Event ledger"],["recovery","Recovery & connectivity"]]);
+const screens=[...document.querySelectorAll("[data-workspace-screen]")];
+const navLinks=[...$("workspace-nav").querySelectorAll("a")];
+function renderScreen(focus=false){
+    const requested=location.hash.slice(1);
+    const authorised=current==="ready";
+    const route=screenNames.has(requested)?requested:"overview";
+    if((authorised&&requested!==route)||((current==="signin"||current==="forbidden")&&requested!=="overview"))
+        history.replaceState(null,"", "#overview");
+    screens.forEach(el=>{el.hidden=!authorised||el.id!==route;});
+    navLinks.forEach(link=>{
+        if(authorised&&link.getAttribute("href")==="#"+route)link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+    });
+    $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
+    if(focus&&authorised)$("screen-title").focus();
+}
+window.addEventListener("hashchange",()=>renderScreen(true));
+document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
 let directoryData=null,fleetData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
 function renderOverview(){
@@ -80,6 +99,7 @@ function mode(next){
     $("logout").hidden=next!=="ready"&&next!=="forbidden";$("unavailable").hidden=next!=="unavailable";$("forbidden").hidden=next!=="forbidden";
     $("access-state").textContent=({checking:"Checking session",signin:"Sign-in required",ready:"Authorised · W1",forbidden:"Permission denied",unavailable:"Service unavailable"})[next];
     if(next!=="ready"){token=null;clear();}
+    renderScreen();
 }
 async function request(path,method="GET",body,csrf=true){
     const headers={};if(method==="POST"){headers["Content-Type"]="application/json";if(csrf&&token)headers["X-Lap-CSRF"]=token;}

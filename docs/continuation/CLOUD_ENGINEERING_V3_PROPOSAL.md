@@ -40,3 +40,5 @@ D222 narrowly extends Integration, Browser and Milestone for the approved read-o
 D223 extends Browser (and applicable future Milestone browser cases) only for the approved frontend overview: 17 retained browser checks + O01–04 = 21. Browser CI02 is the smallest adequate lane; backend/process evidence remains historical at D222. [D223](../DECISIONS.md#d-223--bounded-p1-workspace-operations-overview-approved). No new dependency or formal acceptance authority.
 
 [Browser CI02 verified](BROWSER_CI_02_RESULT.json) 21/21 browser cases, 57s, one locked audited build, zero artifacts. D223 complete. Full applicable Milestone scope would now contain 62 cases; it has not been run at this revision. No redundant run or expanded authority inferred.
+
+D224 extends Browser and applicable future Milestone browser regression by N01–04 only (21 retained + 4 = 25 browser checks). Browser CI03 is smallest adequate lane for frontend-only screen separation. [D224 authority](../DECISIONS.md#d-224--bounded-p1-workspace-navigation-and-screen-separation-approved). No backend or formal acceptance authority.

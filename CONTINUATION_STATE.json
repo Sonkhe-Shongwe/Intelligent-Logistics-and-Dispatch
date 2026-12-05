@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D223-OVERVIEW-VERIFIED",
-    "parent_sha": "6823245514fcf4be8a436699120426ef41ab572a",
+    "id": "D224-NAVIGATION-SOURCE-READY",
+    "parent_sha": "03180f94da67370b63c55abda94fa8b8768eb678",
     "date": "2026-12-05",
-    "scope": "Reconcile exact Browser CI02, 21 distinct browser cases and four bounded overview exits; no new trigger",
+    "scope": "Bounded approved navigation and screen separation; no CI trigger",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "P1-OVERLAP-D223-OVERVIEW",
-    "status": "COMPLETE",
-    "scope": "D223 frontend-only fictional W1 reference overview; no formal phase or P2.",
-    "next_action": "D223 complete. Owner decision required for next bounded package: workspace navigation and accessible screen separation, or separate physical P0.19 resumption. No further source/test scope inferred.",
+    "id": "P1-OVERLAP-D224-NAVIGATION",
+    "status": "IN_PROGRESS",
+    "scope": "D224 frontend-only five native-fragment screens; no formal phase/P2.",
+    "next_action": "Review exact source and request single Browser CI03, 21 retained browser cases plus N01–04; reconcile result.",
     "read": [
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/continuation/BROWSER_CI_02_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
       "docs/DECISIONS.md",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md"
     ],
     "after": [
-      "Browser CI02 21/21 distinct markers (17 retained + 4 overview), four bounded exits verified, one audited build, 57s, zero artifacts. No P-series movement."
+      "Owner replied next directly to D224 approval recommendation; source prepared; runtime NOT_RUN."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "6823245514fcf4be8a436699120426ef41ab572a",
+      "commit": "03180f94da67370b63c55abda94fa8b8768eb678",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -244,7 +244,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
