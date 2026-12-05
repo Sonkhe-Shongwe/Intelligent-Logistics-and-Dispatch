@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "LAP-P019-D198-PARSER-HANDOFF",
-    "parent_sha": "d452b1860523c0d85873a589e37489c6f5ccf0cd",
+    "id": "LAP-P019-D198-PARSE-TRANSPORT-CORRECTION",
+    "parent_sha": "087fa626104815fc77aeb9401a735672f047dbbe",
     "date": "2026-12-05",
-    "scope": "Exact read-only Windows parser check requested; native build unissued; no source activation",
+    "scope": "Reconcile owner parser transport hold and issue distinct data-only syntax diagnostic; no build issue",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,10 +150,11 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "D-198 native PowerShell/Explorer replacement of unused D-194 conditional preflight/restore/compile; D-195 mandatory audit unchanged; D-196 paused/unissued. No host/physical R01–09 or phase advancement.",
-    "next_action": "Await exact owner-local LAP_P019_D198_PARSE receipt from D198_PARSE_ONLY_INTERACTIVE.txt once, from existing local Git clone in Administrator Windows PowerShell 5.1 x64 unchanged RemoteSigned. Read-only syntax checks of six pinned sources plus assembled child; no build operation issue. Reconcile returned receipt or unavailable objects before further work; no blind repeat. Then address only material parser/interop, ZIP parity and platform admission gaps. D198 approved/unissued; D196 paused; no Python/acquisition/CI/host/phase advancement.",
+    "next_action": "Await LAP_P019_D198_PARSE receipt for PARSE-02 once. Owner download exact raw project source data pack D198_PARSE_SOURCE_PACK.json via ordinary browser, paste D198_PARSE_02_INTERACTIVE.txt in existing Admin Windows PowerShell 5.1, provide data file path. No local Git sync, no source evaluation. Reconcile even HELD; no replay. Build operation unissued. Remaining platform, ZIP and interop gates retained.",
     "read": [
       "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
-      "proofs/m0/p019-build/D198_PARSE_ONLY_INTERACTIVE.txt",
+      "proofs/m0/p019-build/D198_PARSE_02_INTERACTIVE.txt",
+      "proofs/m0/p019-build/D198_PARSE_SOURCE_PACK.json",
       "proofs/m0/p019-build/D198_NATIVE_COORDINATOR_SOURCE_ONLY.ps1",
       "proofs/m0/p019-build/D198_NATIVE_BUILD_WORKER_SOURCE_ONLY.ps1",
       "proofs/m0/p019-build/D194_BUILD_INPUTS.json",
@@ -169,7 +170,8 @@
       "5 December: read-only execution-method review complete. Native dotnet commands already fixed; three Python orchestration sources 1,210 lines, historical token failures retained. Proposed narrow trusted OS bootstrap sequencing change requires explicit approval; no execution, no acquisition, no credit.",
       "5 December: D-198 exact owner amendment recorded. Native guarded worker source port, nine static literal/ordering assertions passed; no Windows parser/runtime or complete parity proof. Native bootstrap/job/TLS/runner/receipt integration remains; no issue or credit.",
       "5 December: native coordinator source integrated with existing parent/audit/staging and native worker; 13 static cross-component checks passed (not Windows/parser/interop execution); platform admission held, exact handoff not issued. No acquisition or acceptance.",
-      "5 December: requested exact read-only target parser evidence from six pinned native/retained source components plus intended child; no source execution or build issue. Target Windows evidence now needed before further source revisions."
+      "5 December: requested exact read-only target parser evidence from six pinned native/retained source components plus intended child; no source execution or build issue. Target Windows evidence now needed before further source revisions.",
+      "5 December: owner screenshot PARSE-01 HELD, Git object unavailable before parser; 0 rows, shell prerequisites owner-reported satisfied, consumed diagnostic only. PARSE-02 exact source pack eliminates local Git dependency; no code or toolchain change."
     ],
     "owner_local": {
       "id": "LAP-P019-VERIFY-04",
@@ -606,7 +608,7 @@
       },
       "native_replacement": {
         "decision": "D-198",
-        "state": "APPROVED_NATIVE_SOURCE_ONLY_AWAITING_TARGET_PARSER_RECEIPT",
+        "state": "APPROVED_NATIVE_SOURCE_ONLY_AWAITING_CORRECTED_TARGET_PARSER_RECEIPT",
         "worker_path": "proofs/m0/p019-build/D198_NATIVE_BUILD_WORKER_SOURCE_ONLY.ps1",
         "worker_blob": "10e525dd65cdf21f7c3db9710ddbe685bcbaa07b",
         "operation_id": "LAP-P019-BUILD-01",
@@ -619,11 +621,11 @@
         "coordinator_blob": "8f73a268277c64f5e9a2c230530af403579af504",
         "static_integration_checks": "13 structural/literal assertions passed; assembled child 53667 characters; actual parser/interop/Windows NOT_RUN",
         "parser_handoff": {
-          "id": "LAP-P019-D198-PARSE-01",
+          "id": "LAP-P019-D198-PARSE-02",
           "state": "REQUESTED",
           "basis": "d452b1860523c0d85873a589e37489c6f5ccf0cd",
-          "path": "proofs/m0/p019-build/D198_PARSE_ONLY_INTERACTIVE.txt",
-          "blob": "6e12fa780ab6890aced4bd226d1fd873b764c57e",
+          "path": "proofs/m0/p019-build/D198_PARSE_02_INTERACTIVE.txt",
+          "blob": "544c1dc645487674bee139a941a945951c30540e",
           "source_blobs": {
             "archive": "c10140b3a35420dffabce2d52c1d1e35deb3d2d7",
             "audit": "986f8eb2e15208baa82576d5c402c8311b40e693",
@@ -637,8 +639,54 @@
           "receipt_prefix": "LAP_P019_D198_PARSE",
           "execution": "OWNER_READ_ONLY_PARSER_NO_SOURCE_EVALUATION",
           "consumed": null,
-          "build_operation_consumed": false
-        }
+          "build_operation_consumed": false,
+          "transport": "PINNED_SOURCE_DATA_PACK",
+          "pack_path": "proofs/m0/p019-build/D198_PARSE_SOURCE_PACK.json",
+          "pack_blob": "736ab096d378693cb22128343cf1f4e611c4dcce",
+          "predecessor": "LAP-P019-D198-PARSE-01",
+          "correction": "Read downloaded exact project source data; remove local Git dependency. No source invocation or new technical acquisition."
+        },
+        "parser_history": [
+          {
+            "id": "LAP-P019-D198-PARSE-01",
+            "state": "RECEIVED",
+            "basis": "d452b1860523c0d85873a589e37489c6f5ccf0cd",
+            "path": "proofs/m0/p019-build/D198_PARSE_ONLY_INTERACTIVE.txt",
+            "blob": "6e12fa780ab6890aced4bd226d1fd873b764c57e",
+            "source_blobs": {
+              "archive": "c10140b3a35420dffabce2d52c1d1e35deb3d2d7",
+              "audit": "986f8eb2e15208baa82576d5c402c8311b40e693",
+              "platform": "603ba3f514144f61a857c2bc72192f673702b77c",
+              "parent": "e8e5413b81300ea30117d47517eb266ae52c1e83",
+              "worker": "10e525dd65cdf21f7c3db9710ddbe685bcbaa07b",
+              "coordinator": "8f73a268277c64f5e9a2c230530af403579af504"
+            },
+            "expected_rows": 7,
+            "expected_child_chars": 53667,
+            "receipt_prefix": "LAP_P019_D198_PARSE",
+            "execution": "OWNER_READ_ONLY_PARSER_NO_SOURCE_EVALUATION",
+            "consumed": true,
+            "build_operation_consumed": false,
+            "receipt": {
+              "operation_id": "LAP-P019-D198-PARSE-01",
+              "basis": "d452b1860523c0d85873a589e37489c6f5ccf0cd",
+              "status": "HELD",
+              "reason": "PARSE_PINNED_GIT_OBJECT_UNAVAILABLE",
+              "shell": "5.1.26100.9818",
+              "x64": true,
+              "admin": true,
+              "policy": "RemoteSigned",
+              "rows": [],
+              "child_sha256": null,
+              "child_chars": null,
+              "source_invoked": false,
+              "build_issued": false,
+              "host_started": false
+            },
+            "provenance": "OWNER_SCREENSHOT_TRANSCRIPTION_2026-12-05",
+            "review": "Git cat-file nonzero before first parser row; actual Git stderr not returned, exact cause unknown. Shell preconditions owner-reported satisfied; no parser or build invocation."
+          }
+        ]
       }
     }
   },
