@@ -77,3 +77,5 @@ D-211: one narrow exact reviewed Administrator compile-only restore/build/publis
 ## D-215 | Document health remediation and deferred local operation
 
 Follow [document health V3](DOCUMENT_HEALTH_V3.md). Retire the explicitly unexecuted D214 handoff, not the P0.19 requirement. Use exact archived references instead of recursive operation history; do not copy historical commands into live routing. Preserve existing authority and Workspace compatibility, reduce repeated status narratives, validate requirements and score arithmetic on documentation checkpoints. Permanent CI remains a proposal until separately authorised. No new technical execution or phase authority.
+
+For D-215 documentation remediation, [document health V3](DOCUMENT_HEALTH_V3.md) describes the compact terminal authority/Workspace layout and immutable recovery. [Cloud Engineering V3 proposal](CLOUD_ENGINEERING_V3_PROPOSAL.md) is PROPOSED only; existing one-use activation controls remain binding until an explicit bounded amendment. Reuse repo_flow.py for structural validation; no competing framework or automatic phase progress.

@@ -1,0 +1,25 @@
+# Cloud Engineering V3 | Reusable CI mandate (PROPOSED)
+
+5 December 2026. D-215 documentation preparation only. Existing [cloud workflow](CLOUD_ENGINEERING_WORKFLOW.md), D-203/D-205/D-208 exact approvals, R0 and one-use operation rules remain normative until a specific owner amendment. No .github/workflows file or CI activation is introduced here. P0.19 deferred, P0.20 open, P1 bounded engineering overlap complete, no formal phase advancement.
+
+## Recommended first implementation
+
+One reusable documentation validation lane before broader build/test automation. Reuse existing [repo_flow.py](../../scripts/repo_flow.py) rather than duplicate its structural checks. Invoke its read-only validate(index=False) function on an exact detached Git checkout using existing Python standard library and Git, not sync/push actions. Verify pinned checkout action full SHA and standard Ubuntu image entitlement before approval; no extra packages, credentials, persistent caches or artifacts. The existing validator expects terminal operation state; report a pending operation as a hold, not a reason to change state. Add only missing semantic checks: P0 row arithmetic, unique task references, immutable archive pointer resolution and non-replay disposition. Treat semantic correctness, security and external link verification as separate reviews. Keep run logs bounded and sanitised.
+
+## Staged operating model
+
+| Lane | Trigger after approval | Scope |
+| --- | --- | --- |
+| Documentation | Meaningful authorised documentation-only change or deliberate dispatch | Existing structural validation plus narrow state/score checks |
+| Fast build | Authorised source change | Locked compile and focused unit checks |
+| Integration | Authorised affected component change | Relevant auth/database/API and recovery regression |
+| Browser | Authorised coherent vertical slice | Existing reviewed synthetic end-to-end checks |
+| Milestone | Explicit acceptance boundary | Applicable consolidated regression, not physical proof |
+
+Start with the documentation lane only. Later lanes require their own exact scope and acceptance review; no new P2 development. Use reviewed existing toolchain and packages, no routine upgrades. Separate documentation triggers from code triggers; avoid redundant runs, use one active job, 10-minute documentation timeout and no automatic retry. Read-only contents permission, checkout credentials not persisted, no external services, no untrusted fork/PR code, no artifact/cache storage, no paid runner, no deploy. No automatic merge or automatic phase acceptance. Record exact source revision, workflow revision, run/attempt and exit, with review of failures before corrective work. No blind replay.
+
+## Authority decision requested
+
+Proposed narrowly scoped amendment: permit preparing and publishing one permanent reusable documentation workflow using standard free public GitHub-hosted runner, exact reviewed pinned action/tool inputs, read-only token, logs-only evidence, one active run at a time, no automatic retry and bounded timeout; permit routine documentation validation within that mandate without individual one-use write-ahead/disarm, provided actual public visibility and strict R0 eligibility are verified before activation and no private data or source deployment is involved. Select exact initial trigger and pin in the implementation review; until approved, no activation. If repository becomes private or free eligibility cannot be verified, stop affected hosted execution. Existing restricted operations and physical acceptance retain their separate gates. No blanket build/test authority inferred from documentation approval.
+
+Success criteria: actual successful bounded run on verified revision, a known-negative fixture rejected without modifying canonical state, no unexpected triggers or stored artifacts, evidence review and no acceptance-score movement. Runtime lanes remain future decisions. No timing or speedup claim until measured.
