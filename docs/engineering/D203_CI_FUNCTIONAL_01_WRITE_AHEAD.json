@@ -1,0 +1,33 @@
+{
+  "id": "LAP-D203-CI-FUNCTIONAL-01",
+  "state": "PREPARED",
+  "authority": "D-203",
+  "transport": "GITHUB_HOSTED_STANDARD_CI",
+  "branch": "qa/d203-recovery-functional-01",
+  "expected_parent_sha": "ca0e6505f08b33e8ecacbdd9b7dd69a397b0e2c2",
+  "source_sha": "ca0e6505f08b33e8ecacbdd9b7dd69a397b0e2c2",
+  "source_tree": "7b86dced303a17c963dc4be313a31efe39b27f04",
+  "activation_sha": "030c580dde4ba3ac31dd6fb9324b7c76672485f4",
+  "workflow_path": ".github/workflows/d203-recovery-functional-01.yml",
+  "workflow_blob": "2b2c2b06b82022a2fedbd4e5e3ac8a833d7c7c62",
+  "scope": "One synthetic loopback functional job S01–09, exact reviewed graph, fresh standard audit, locked restore, actual HTTPS and Identity, SQLite commit and backup/reopen; physical and process restart NOT_RUN.",
+  "runner": "windows-2025",
+  "timeout_minutes": 15,
+  "run_attempt": 1,
+  "artifact_upload": false,
+  "persistent_cache": false,
+  "additional_expenditure_zar": 0,
+  "execution_issued": false,
+  "consumed": false,
+  "marker_path": "docs/engineering/D203_CI_FUNCTIONAL_01_WRITE_AHEAD.json",
+  "recovery": "Resolve exact QA ref and activation SHA before issuing; if ref equals activation or descendant, reconcile actual terminal run/logs, do not replay. Disarm workflow after terminal outcome. If no confirmed activation, inspect ref and exact operation before proceeding. No owner-local work.",
+  "previous_operation_id": "LAP-D203-CI-COMPILE-02",
+  "previous_disarm": "2d68a861c80b85c3223b71cbb1e69199f72747b9",
+  "source_review": {
+    "normal_startup_reverse_diff": "EXACT",
+    "unchanged_dependency_and_store_pins": 8,
+    "prior_workflow_disarmed": true
+  },
+  "r0_basis": "Public repository verified, standard windows-2025 runner; https://docs.github.com/en/actions/concepts/billing-and-usage; no artifact/cache.",
+  "assertions": "S01–S09; source contract docs/engineering/D203_CI_FUNCTIONAL_01_SOURCE.md"
+}
