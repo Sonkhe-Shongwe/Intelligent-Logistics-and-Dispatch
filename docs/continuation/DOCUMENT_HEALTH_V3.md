@@ -27,3 +27,5 @@ Reuse [repo_flow.py](../../scripts/repo_flow.py) for structural checks (links, J
 ## D-216 | Continuous validation implementation
 
 Documentation-only standing CI approved. [Documentation workflow](../../.github/workflows/document-health.yml) invokes [semantic wrapper](../../scripts/document_health_ci.py) and existing repo_flow.validate(index=False) on exact revision, verifies archive references/score and rejects in-memory negative fixtures. Intentional request marker avoids receipt-triggered runs. Actual hosted result pending; no full health score or security certification.
+
+First actual [CI01 receipt](DOCUMENT_HEALTH_CI_01_RESULT.json): semantic checks and both negative fixtures passed; 3 broken historical links failed the full structural check (2431 link occurrences, 106 requirements). Corrected the exact three parent-depth errors; CI02 is a fresh request, not replay. Await actual result.

@@ -1,0 +1,50 @@
+{
+  "request_id": "DOCUMENT-HEALTH-CI-01",
+  "authority": "D-216",
+  "head": "2f5bbf25078d4a127774e93baf41f7a509b79398",
+  "run_id": 47555446248,
+  "job_id": 145784520484,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "failure",
+  "runner": "ubuntu-24.04",
+  "checkout": "PASS",
+  "negative_fixtures": {
+    "duplicate_reference": "PASS",
+    "invalid_p0_points": "PASS"
+  },
+  "semantic": {
+    "result": "PASS",
+    "p0_pass": 18,
+    "p0_points": 90,
+    "task_references": 7,
+    "state_bytes": 28204
+  },
+  "structural": {
+    "result": "FAIL",
+    "tracked_files": 654,
+    "relative_links": 2431,
+    "requirements": 106,
+    "failures": [
+      {
+        "document": "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
+        "broken": "../../../../proofs/m0/p019-build/D194_BUILD_INPUTS.json",
+        "correction": "../../../proofs/m0/p019-build/D194_BUILD_INPUTS.json"
+      },
+      {
+        "document": "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
+        "broken": "../../../../proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1",
+        "correction": "../../../proofs/m0/p019-build/D194_ARCHIVE_INPUT_GUARD_SOURCE_ONLY.ps1"
+      },
+      {
+        "document": "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
+        "broken": "../../../../proofs/m0/p019-build/D195_BOUNDED_AUDIT_SOURCE_ONLY.ps1",
+        "correction": "../../../proofs/m0/p019-build/D195_BOUNDED_AUDIT_SOURCE_ONLY.ps1"
+      }
+    ]
+  },
+  "exit": 1,
+  "artifacts": 0,
+  "replay": "PROHIBITED; new corrected request only",
+  "additional_expenditure_zar": 0
+}

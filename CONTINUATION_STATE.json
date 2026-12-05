@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOCUMENT-HEALTH-CI-01-REQUESTED",
-    "parent_sha": "69a97d1e7701fcb67c1b078af98d0b400a8a75b4",
+    "id": "DOCUMENT-HEALTH-CI-02-REQUESTED",
+    "parent_sha": "2f5bbf25078d4a127774e93baf41f7a509b79398",
     "date": "2026-12-05",
-    "scope": "D216 standing documentation CI mandate and first deliberate validation request; no product runtime",
+    "scope": "Record terminal CI01 failure and fix three verified relative links; issue fresh documentation-only request",
     "state": "RECONCILED"
   },
   "phase": {
@@ -150,7 +150,7 @@
     "id": "M0-09-P019-LOCAL-RECOVERY",
     "status": "BLOCKED",
     "scope": "P0.19 deferred by owner; document-health remediation prioritised. D214 retired unexecuted. P0 90/100; bounded P1 engineering 10/10 only.",
-    "next_action": "Inspect actual Documentation health CI run for the first D216 request; verify run/attempt/head, jobs, logs, negative fixtures and no artifacts. If absent inspect trigger history; no blind retry. P0.19 deferred; no P1/P2 advancement.",
+    "next_action": "Inspect fresh corrected Documentation health CI02 result, verify run/attempt/head, both negative fixtures, full structural checks and no artifacts. After terminal result assess document health; no blind retry. P0.19 deferred, no formal phase advancement.",
     "read": [
       "docs/continuation/DOCUMENT_HEALTH_V3.md",
       "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
@@ -158,12 +158,13 @@
       "scripts/document_health_ci.py",
       "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
       "docs/DECISIONS.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json"
     ],
     "after": [
-      "Document-health V3 first remediation: historical task and operation records preserved at exact prior commit; live routing and stale summaries corrected. Authority and Workspace compatibility retained.",
       "Second remediation: authority routing summary and Workspace reader-compatible live subset; archived exact full authority and Workspace records; existing validation tooling reuse proposal. No CI activation.",
-      "D216 owner approved next documentation CI step; standing bounded lane only, first request prepared. Actual hosted result pending."
+      "D216 owner approved next documentation CI step; standing bounded lane only, first request prepared. Actual hosted result pending.",
+      "CI01 actual terminal failure: semantic and two negative fixtures PASS; full structural check found three relative paths escaping repository root. Correct exact targets, fresh CI02 requested; no rerun."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -515,14 +516,19 @@
   "documentation_ci": {
     "authority": "D-216",
     "status": "REQUESTED",
-    "request_id": "DOCUMENT-HEALTH-CI-01",
+    "request_id": "DOCUMENT-HEALTH-CI-02",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
-    "source_basis": "69a97d1e7701fcb67c1b078af98d0b400a8a75b4",
+    "source_basis": "2f5bbf25078d4a127774e93baf41f7a509b79398",
     "runner": "ubuntu-24.04",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "trigger": "main push exact request path; manual dispatch main; public only; attempt 1",
     "expected": "actual run receipt; no automatic retry",
-    "additional_expenditure_zar": 0
+    "additional_expenditure_zar": 0,
+    "previous": {
+      "request_id": "DOCUMENT-HEALTH-CI-01",
+      "result": "FAIL",
+      "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json"
+    }
   }
 }
