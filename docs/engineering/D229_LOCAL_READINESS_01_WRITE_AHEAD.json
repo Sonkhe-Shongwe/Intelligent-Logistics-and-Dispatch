@@ -1,0 +1,21 @@
+{
+  "id": "LAP-D229-LOCAL-READINESS-01",
+  "authority": "D-229",
+  "state": "ISSUED",
+  "source_sha": "594de34d3356ae98c5ad7c47212f5239b714bebe",
+  "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+  "script_path": "scripts/local-recovery-readiness-d229.ps1",
+  "script_blob": "2622de0edcbc3f4a686601514ba482ad843c3646",
+  "marker_path": "docs/engineering/D229_LOCAL_READINESS_01_WRITE_AHEAD.json",
+  "execution_issued": true,
+  "consumed": null,
+  "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
+  "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+  "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+  "compile_receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
+  "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
+  "scope": "One consolidated Administrator PowerShell readiness and new private descriptor/shortcut preparation only. Existing D228 retained output hashes and local receipt, private path/ACL checks, desktop same-user session, connected network, existing trusted localhost certificate/key, current process safety, free port, create-new private root and descriptor, direct apphost shortcut without launch. No changes to existing ACL/trust/UAC/network/data/processes, no acquisition, CI, compile, physical launch, deployment or phase advancement.",
+  "expected_evidence": "LAP_D229_READINESS JSON or actual error/no output. Exact retained receipt hash and completion, 20 outputs, current safety receipt hash/time, certificate hash, port, descriptor and shortcut hashes, root existence even after partial hold. REVIEW_REQUIRED is not physical approval; preserve new root, no replay. No SID, private paths, credentials, command lines or key material in receipt.",
+  "recovery": "One use; reconcile actual result before launch or successor. If certificate/trust or safety fails, hold. Compile <=24h, safety <=10min; later separately authorised physical operation may need narrowly refreshed descriptor/safety, never silently replay. D228 binaries and receipt preserved.",
+  "additional_expenditure_zar": 0
+}
