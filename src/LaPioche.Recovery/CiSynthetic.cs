@@ -274,6 +274,10 @@ internal static partial class CiSynthetic
     internal static async Task<int> Run(bool shell=false)
     {
         Scope(shell);
+        if(Env("LAP_D236_TOKEN_QUERY")=="INTEGRATION-CI-03"){
+            Need(!shell&&Env("GITHUB_REF")=="refs/heads/main"&&Env("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main"&&Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION","D236_CI_SCOPE");
+            LocalRecoveryProcess.VerifyTokenQueries();
+        }
         var temp=Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP");
         var scratch=Path.Combine(temp,shell?"lap-d205-p1-integration-01-browser":"lap-d205-p1-integration-01");
         Need(!Directory.Exists(scratch)&&!File.Exists(scratch),"SCRATCH_EXISTS");

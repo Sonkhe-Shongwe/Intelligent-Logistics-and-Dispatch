@@ -24,33 +24,98 @@ internal static class LocalRecoveryProcess
     [return:MarshalAs(UnmanagedType.Bool)]
     static extern bool GetTokenInformation(SafeAccessTokenHandle token,int kind,IntPtr buffer,int length,out int returned);
 
-    static T TokenInfo<T>(SafeAccessTokenHandle token,int kind,Func<IntPtr,T> read)
+    // D236: fixed-size native queries; no null-buffer sizing probe.
+    // TokenInformationClass values are from the Windows SDK TOKEN_INFORMATION_CLASS.
+    const int TokenSessionId=12,TokenElevation=20,TokenIntegrityLevel=25;
+    static int Query(SafeAccessTokenHandle token,int kind,IntPtr buffer,int capacity)
     {
-        bool first=GetTokenInformation(token,kind,IntPtr.Zero,0,out int length);
-        Need(!first&&Marshal.GetLastWin32Error()==122&&length>0&&length<=4096,"TOKEN_INFO_LENGTH");
-        var p=Marshal.AllocHGlobal(length);
+        bool ok=GetTokenInformation(token,kind,buffer,capacity,out int actual);
+        int error=Marshal.GetLastPInvokeError();
+        if(!ok||actual<=0||actual>capacity)
+            throw new InvalidOperationException($"TOKEN_QUERY_{kind}_ERROR_{(ok?0:error)}_SIZE_{actual}_CAP_{capacity}");
+        return actual;
+    }
+    static int Dword(SafeAccessTokenHandle token,int kind)
+    {
+        var p=Marshal.AllocHGlobal(sizeof(int));
         try{
-            if(!GetTokenInformation(token,kind,p,length,out int actual))throw new Win32Exception(Marshal.GetLastWin32Error());
-            Need(actual>0&&actual<=length,"TOKEN_INFO_SIZE");
-            return read(p);
+            int actual=Query(token,kind,p,sizeof(int));
+            Need(actual==sizeof(int),$"TOKEN_QUERY_{kind}_SIZE_{actual}");
+            return Marshal.ReadInt32(p);
         }finally{Marshal.FreeHGlobal(p);}
+    }
+    static int Integrity(SafeAccessTokenHandle token)
+    {
+        // x64 SID_AND_ATTRIBUTES is 16 bytes; a SID is at most 68 bytes.
+        // Allocate a bounded aligned buffer and validate the embedded pointer before reading.
+        const int header=16,capacity=256;
+        var p=Marshal.AllocHGlobal(capacity);
+        try{
+            int actual=Query(token,TokenIntegrityLevel,p,capacity);
+            Need(actual>=header+8,$"TOKEN_QUERY_25_SIZE_{actual}");
+            var sid=Marshal.ReadIntPtr(p);
+            long address=sid.ToInt64(),baseAddress=p.ToInt64();
+            Need(address>=baseAddress+header&&address<=baseAddress+actual-8,"TOKEN_INTEGRITY_POINTER");
+            int count=Marshal.ReadByte(sid,1);
+            Need(Marshal.ReadByte(sid)==1&&count==1,"TOKEN_INTEGRITY_SID_SHAPE");
+            int bytes=8+4*count;
+            Need(address<=baseAddress+actual-bytes,"TOKEN_INTEGRITY_SID_BOUNDS");
+            var copy=new byte[bytes];Marshal.Copy(sid,copy,0,bytes);
+            var label=new SecurityIdentifier(copy,0).Value;
+            Need(label.StartsWith("S-1-16-",StringComparison.Ordinal),"TOKEN_INTEGRITY_LABEL");
+            return int.Parse(label.AsSpan(7),System.Globalization.CultureInfo.InvariantCulture);
+        }finally{Marshal.FreeHGlobal(p);}
+    }
+    // Native observation is independent of privilege admission so the hosted CI
+    // runner can test the real Windows queries even when its token is elevated.
+    static (Token Value,bool IsAdministrator) ReadToken(Process process)
+    {
+        Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess,"WINDOWS_X64");
+        bool opened=OpenProcessToken(process.Handle,0x0008,out var token);
+        int error=Marshal.GetLastPInvokeError();
+        using(token){
+            Need(opened&&!token.IsInvalid,$"TOKEN_OPEN_ERROR_{error}");
+            using var identity=new WindowsIdentity(token.DangerousGetHandle());
+            var sid=identity.User?.Value??throw new InvalidOperationException("TOKEN_USER");
+            int il=Integrity(token);
+            int session=Dword(token,TokenSessionId);
+            int elevated=Dword(token,TokenElevation);
+            Need(session==process.SessionId&&elevated is 0 or 1,"TOKEN_SESSION");
+            bool admin=new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+            return (new Token(sid,session,il,elevated!=0),admin);
+        }
     }
     internal static Token Observe(Process process)
     {
-        Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess,"WINDOWS_X64");
-        if(!OpenProcessToken(process.Handle,0x0008,out var token))throw new Win32Exception(Marshal.GetLastWin32Error());
-        using(token){
-            using var identity=new WindowsIdentity(token.DangerousGetHandle());
-            var sid=identity.User?.Value??throw new InvalidOperationException("TOKEN_USER");
-            var label=TokenInfo(token,25,p=>new SecurityIdentifier(Marshal.ReadIntPtr(p)).Value);
-            Need(label.StartsWith("S-1-16-",StringComparison.Ordinal),"TOKEN_INTEGRITY_LABEL");
-            int il=int.Parse(label.AsSpan(7),System.Globalization.CultureInfo.InvariantCulture);
-            int session=TokenInfo(token,12,p=>Marshal.ReadInt32(p));
-            int elevated=TokenInfo(token,20,p=>Marshal.ReadInt32(p));
-            Need(session==process.SessionId&&elevated is 0 or 1,"TOKEN_SESSION");
-            Need(!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"ADMIN_TOKEN");
-            return new Token(sid,session,il,elevated!=0);
+        var observed=ReadToken(process);
+        Need(!observed.IsAdministrator,"ADMIN_TOKEN");
+        return observed.Value;
+    }
+    // Called only from the existing guarded synthetic CI entry, never from the preview.
+    internal static void VerifyTokenQueries()
+    {
+        using var self=Process.GetCurrentProcess();
+        using var identity=WindowsIdentity.GetCurrent();
+        var observed=ReadToken(self);
+        var t=observed.Value;
+        Need(t.Sid==identity.User?.Value&&t.Session==self.SessionId&&t.Integrity>=0,"D236_NATIVE_IDENTITY");
+        Need(observed.IsAdministrator==new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"D236_NATIVE_ADMIN");
+        Console.WriteLine("D236_TOKEN_PASS T01_NATIVE_INTEGRITY_SESSION_ELEVATION");
+        if(observed.IsAdministrator){
+            bool denied=false;
+            try{_=Observe(self);}catch(InvalidOperationException e) when(e.Message=="ADMIN_TOKEN"){denied=true;}
+            Need(denied,"D236_ADMIN_NOT_DENIED");
+        }else Need(Observe(self)==t,"D236_NATIVE_OBSERVE");
+        Console.WriteLine("D236_TOKEN_PASS T02_NATIVE_ADMIN_POLICY");
+        const string sid="S-1-5-21-1-2-3-1001";
+        var medium=new Token(sid,1,0x2000,false);
+        Admit(medium,sid,1);
+        foreach(var denied in new[]{medium with{Integrity=0x1000},medium with{Integrity=0x3000},medium with{Elevated=true},medium with{Session=0},medium with{Session=2},medium with{Sid="S-1-5-21-1-2-3-1002"}}){
+            bool rejected=false;
+            try{Admit(denied,sid,1);}catch(InvalidOperationException e) when(e.Message=="MEDIUM_IDENTITY"){rejected=true;}
+            Need(rejected,"D236_POLICY_NEGATIVE");
         }
+        Console.WriteLine("D236_TOKEN_PASS T03_MEDIUM_POLICY_POSITIVE_NEGATIVES");
     }
     internal static void Admit(Token actual,string expectedSid,int expectedSession)
     {
