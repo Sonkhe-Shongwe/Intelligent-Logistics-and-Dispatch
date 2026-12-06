@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-JOURNEY-SIMULATION-SLICE-01",
-    "parent_sha": "f1c6f14c1dd30e38024d2978a8f7021389cbde26",
+    "id": "D240-DOCUMENT-HEALTH-2026-12-06",
+    "parent_sha": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
     "date": "2026-12-06",
-    "scope": "Persistent stepped virtual clock, scheduled journey milestones, explicit custody, delay and resume with event history",
-    "state": "SOURCE_READY_INTEGRATED_VERIFICATION_PENDING"
+    "scope": "Reconcile active documentation, archive cumulative task narrative, preserve source and historical acceptance",
+    "state": "DOCUMENT_AUDIT_SOURCE_READY"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -24,7 +24,7 @@
       "C": "PASS_LOCAL_DASHBOARD_PLUS_MILESTONE_CI04_NAV_LOADING_ERROR",
       "D": "PASS_LOCAL_DIRECTORY_PLUS_MILESTONE_CI04_REFERENCE_API_BROWSER"
     },
-    "p2_to_p5": "AUTHORISED_SEQUENTIAL_FUNCTIONAL_EXITS",
+    "p2_to_p5": "AUTHORISED_SEQUENTIAL_SOURCE_D240_FUNCTIONAL_ACCEPTANCE_EVIDENCE_GATED",
     "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
     "p2_macro": {
       "A": "PASS_OWNER_INVENTORY_NETWORK_CUSTODY_RECONCILIATION",
@@ -43,7 +43,8 @@
       "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_SOURCE_READY",
       "C": "PARTIAL_DELAY_RESUME_SOURCE_READY",
       "D": "PARTIAL_ATOMIC_EVENT_HISTORY_REPLAY_GUARD_SOURCE_READY"
-    }
+    },
+    "source_phase": "M4_SIMULATION_AND_RECOVERY"
   },
   "research": {
     "total": 19,
@@ -177,44 +178,26 @@
   "task": {
     "id": "P4-RECOVERY-AND-P5-ANALYTICS",
     "status": "READY",
-    "scope": "Extend P4 with operational incident exceptions, backup/isolated restore and replay view, then P5 analytics and integrated verification under D240.",
-    "next_action": "Implement bounded breakdown/maintenance and validated recovery, backup and isolated restore verification, and read-only replay; then operational analytics and final consolidated checks. Existing step clock and journey milestones source ready. No automatic wall-clock scheduler, real GPS, fault reallocation or restore proof yet. Preserve original acceptance and owner testing deferral.",
+    "scope": "Continue P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
+    "next_action": "Reconcile documentation CI04 result before next publication. Implement P4 breakdown/maintenance and validated recovery, safe backup/isolated restore and read-only replay; then P5 operational BI/cost analytics and integrated source verification. Keep owner testing consolidated. P2-B onward uncompiled/runtime unverified; expand national/map/optimisation and simulation gaps identified in scorecard. No owner action.",
     "read": [
-      "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
-      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "src/LaPioche.Recovery/OperationalResources.cs",
-      "docs/engineering/P2_B_RESOURCES_SLICE_01.md",
-      "src/LaPioche.Recovery/OperationalDispatch.cs",
-      "docs/engineering/P2_INTEGRATED_PLANNING.md",
-      "src/LaPioche.Recovery/ShipmentExecution.cs",
-      "docs/engineering/P2_SHIPMENT_EXECUTION.md",
-      "src/LaPioche.Recovery/IntelligentDispatch.cs",
-      "docs/engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
+      "docs/engineering/P4_JOURNEY_SIMULATION_SLICE_01.md",
       "src/LaPioche.Recovery/JourneySimulation.cs",
-      "docs/engineering/P4_JOURNEY_SIMULATION_SLICE_01.md"
+      "src/LaPioche.Recovery/ShipmentExecution.cs",
+      "src/LaPioche.Recovery/OperationalResources.cs",
+      "docs/continuation/DOCUMENT_AUDIT_2026-12-06.md"
     ],
     "after": [
-      "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
-      "D238 approved; P0 historical 90% closed for sequencing; P1 active 0/4. Old proof routes remain historical. Simplified startup source not compiled or run.",
-      "Owner screenshot shows D237 HELD stage=ADMISSION code=ADMIN_TOKEN; no server READY, login or physical acceptance. Owner identifies existing GitHub Desktop checkout as permanent workspace. D238 source not yet compiled or launched.",
-      "Canonical D238 publish output observed; startup ADMIN_TOKEN. Task Manager Elevated=Yes for application, Explorer and Windows Terminal; read-only registry EnableLUA=0, ConsentPromptBehaviorAdmin=0, PromptOnSecureDesktop=1, FilterAdministratorToken blank. Owner explicitly rejects unnecessary administrator gate. D239 correction not built or run.",
-      "Owner screenshots: Build.bat restore succeeded in 1.1s; win-x64 publish succeeded in 0.8s; first start passed local input/certificate checks; browser showed authenticated workspace W1 at localhost:53130, fresh authorised response, stock 10, committed events 0, virtual tick 0, six navigation entries. P1-A PASS, P1-B seed/login observed but persistence reopen untested; P1-C/D partial. No credentials retained in repository. Exact local HEAD and READY console line not independently observed; working authenticated localhost dashboard demonstrates service running.",
-      "Owner screenshots show REOPENING_EXISTING_DATA, OPENING_DATABASE, STARTING_HTTPS, READY; authenticated dashboard after restart, seeded stock 10, facilities 2, employees 3, vehicles 4; E01 committed HTTP 200, stock 7, events 1, tick 10; directory shows 2 facilities and 3 employees. P1-B PASS at seeded DB reopen/login scope. Post-E01 restart not yet observed. C/D partial: fleet and customer list interactions, filter and unavailable state not yet demonstrated.",
-      "P1-C/D combined evidence: owner physical dashboard/navigation/directory/transaction and applicable MILESTONE-CI-04 74/74 (navigation, fleet/customer render/filter/loading/error, API and database). Compared tested 35a13a419056d8995c1e649532bc1e295884ec2d to pre-P2 main; web UI and reference modules unchanged, same API route set; later startup changes verified locally. No claim that owner individually clicked every filter or observed outage. Post-E01 physical reopen remains pending until planned restart.",
-      "P2-A first operational inventory/custody source added; no Windows build, local runtime or full P2-A acceptance yet. Historical fixture state untouched by additive inventory schema.",
-      "Owner screenshots: Build.bat restore/build succeeded 3.1s, publish 2.7s, existing database reopened and READY; inventory opened with 260 cases, three lots, two active locations, three opening movements; Cedar inactive. LOT-001 10-case transfer recorded as movement 4, warehouse 110, loading bay 10, total 260. Attempt 111 rejected with 'Insufficient stock at the selected source' and movement count remained four. Slice 01 functional walkthrough PASS. Rejected balance totals not separately visible in final screenshot; no new movement observed. Post-transfer reopen and original E01 state not shown in this walkthrough. Full P2-A macro remains incomplete; no P2 credit.",
-      "Slice 02 source adds one active fictional distribution centre and a versioned additive network schema, external receipts and inter-facility dispatch/partial receipt/confirmed return with movement ledger and atomic quantities. Historical directory verification preserves exact original proof fixture when operational schema absent. No Windows compile or execution at publication.",
-      "P2-A slice 02 owner screenshots show existing 260 cases and original 110/10 transfer retained after normal rebuild/reopen, four original movements, three active custody locations. Actual external receipt was 20 LOT-001 (not planned LOT-002). Dispatch 10 into transit consignment bf5ef3fa, then receipt 6 at Harbour and return 4 at Atlas. Final total 280, transit 0, movement count 8; LOT-001 Atlas warehouse 124, loading bay 10, Harbour 6; prior 80 canned food/60 paper shown at intermediate stage. P2-A bounded macro PASS. Exact local HEAD, E01 reopen and post-consignment restart not independently observed; original acceptance clauses and national/address/window/reservation/trip/simulation work retained.",
-      "P2-B source slice adds operational resource overlay, three fictional drivers, maintenance start/complete and separate release, duty status, credential expiry screening, inactive facility/asset exclusion, unknown odometer display. Historical proof data retained; no compile or runtime test at publication. Full resource compatibility, credentials/shift intervals and assignment eligibility remain.",
-      "D240 owner requests continued building and end testing. P2-B/C/D source expanded: shifts, order reservation, split manual plans, cancellation, same-facility resource and credential checks, fictional compatible trailer pair, interval overlap and payload screening, persistent manual fuel assumptions. Existing stock movement respects reservations. Not compiled or run; no acceptance earned.",
-      "D240 source integrates shipment custody: planned quantity moves reserved stock to transit at confirmed departure; accepted delivery moves to separately labelled delivered custody, confirmed return restores stock and re-reserves outstanding demand; explicit closure after all cases accounted and depot return confirmation releases resource hold. Additive views, event ID checks, cargo grid screening and UI reservation visibility. Manual fictional event timing, no actual route/inspection evidence or legal claim. Not compiled or runtime tested.",
-      "D240 P3 source: nine-province schematic and filter-linked W1 locations, four explicitly fictional round-trip lane assumptions, deterministic reference-order vs earliest-deadline/largest-load greedy candidates, fixed horizon/fuel assumptions, explicit omitted demand, candidate fingerprint and atomic current-state publication through shared manual validator. One truck-only trip/order/run, max 40 orders/4000 slot checks. No external provider or road-route claim; actual basemap/national-scale and richer optimiser deferred for progressive implementation. Source not compiled/runtime tested; no acceptance awarded.",
-      "P4 source: persisted virtual minute clock, explicit advance, deterministic due milestone order, confirmed departure/delivery/return/closure via shared transactional shipment method, delay hold and same-resource re-screen on resume, persistent event log and request fingerprint, ordinary shipment endpoint blocks bypass for simulation-managed plans. JS parsed by Function constructor without execution. No C# compile or runtime acceptance. Step-based virtual time independent of planned dates; no live GPS, speed modes, breakdown reallocation, backup/restore or replay UI yet."
+      "P0 historical 18/20; P1 bounded 4/4 and P2-A bounded 1/4 demonstrated. Preserve owner 280-case/eight-movement inventory baseline, earlier E01 and prior receipts. See scorecard and exact archived task for observations.",
+      "D240: sequential source work, consolidated owner tests. P2-B/C/D, P3 and P4 initial source integrated but uncompiled/runtime unverified. No new acceptance.",
+      "P4 initial virtual clock, custody, delay and replay guard source ready. Next recovery/backup/replay and P5 BI. No owner build required now.",
+      "Document audit reconciles live instructions with D240, source/acceptance distinction and canonical workflow; retains original requirements and history. Existing documentation CI04 requested for full structural checks."
     ],
     "history": {
-      "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",
+      "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -502,18 +485,19 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-03",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-04",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-    "result": "PASS",
-    "tested_head": "9903e259a83e43c27cb466cb1fd63a3c66460d9f",
-    "run_id": 47559471319,
-    "job_id": 145797150127,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json",
-    "artifacts": 0,
-    "additional_expenditure_zar": 0
+    "additional_expenditure_zar": 0,
+    "basis": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+    "scope": "Repository-wide documentation structural and narrow semantic audit; no product runtime",
+    "previous": {
+      "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+      "path": "CONTINUATION_STATE.json",
+      "json_pointer": "/documentation_ci"
+    }
   },
   "fast_ci": {
     "authority": "D-217",

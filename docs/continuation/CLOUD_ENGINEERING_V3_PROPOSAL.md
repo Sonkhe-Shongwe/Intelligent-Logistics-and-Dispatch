@@ -1,18 +1,20 @@
 # Cloud Engineering V3 | Current operating guide
 
+**D240:** developer-side checks may continue during sequential source delivery; owner tests are consolidated. The lane table is evidence at earlier exact revisions, not coverage of the new operational modules. D221–D225 narrative below records dated scope extensions, not pending requests.
+
 **D238 current operating interpretation:** existing five lanes remain available as routine macro-package verification, no repeated owner approval for each compatible request or focused regression within the approved risk envelope. Keep marker transport/actual terminal reconciliation until a useful simplification is reviewed; verify public/free runner eligibility, one relevant run at a time, no new paid service or runner. Older scope/approval and P0 holds below superseded for D238 routine development; historical receipts retained. [Delivery policy](DELIVERY_EXECUTION_POLICY.md).
 
 5 December 2026. All five permanent lanes approved and actually verified under D216–D220. This guide is a routing summary, not new authority. Exact [decisions](../DECISIONS.md) and [cloud R0 policy](CLOUD_ENGINEERING_WORKFLOW.md) govern; [live state](../../CONTINUATION_STATE.json) owns pending work. [Original proposal and incremental implementation history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md) preserved at the exact revision.
 
 ## Lane selection
 
-| Lane and exact decision | Scope | Workflow | Last first-lane evidence |
+| Lane and exact decision | Scope | Workflow | Latest reconciled evidence at audit |
 | --- | --- | --- | --- |
-| [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI02 PASS](DOCUMENT_HEALTH_CI_02_RESULT.json), 8s |
+| [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI03 PASS](DOCUMENT_HEALTH_CI_03_RESULT.json); current audit run tracked in live state |
 | [D217](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved) Fast | Locked audited compile; unit tests NOT_RUN | [Workflow](../../.github/workflows/fast-ci.yml) | [CI01 PASS](FAST_CI_01_RESULT.json), 40s |
-| [D218](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved) Integration | 25 existing non-browser synthetic cases | [Workflow](../../.github/workflows/integration-ci.yml) | [CI01 PASS](INTEGRATION_CI_01_RESULT.json), 53s |
-| [D219](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved) Browser | 11 existing Chromium shell cases | [Workflow](../../.github/workflows/browser-ci.yml) | [CI01 PASS](BROWSER_CI_01_RESULT.json), 51s |
-| [D220](../DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved) Milestone | Documentation, one audited compile, 25+11+6 existing synthetic cases | [Workflow](../../.github/workflows/milestone-ci.yml) | [CI01 PASS](MILESTONE_CI_01_RESULT.json), 84s |
+| [D218](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved) Integration | 25 existing non-browser synthetic cases | [Workflow](../../.github/workflows/integration-ci.yml) | [CI04 PASS](INTEGRATION_CI_04_RESULT.json), 43 cases |
+| [D219](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved) Browser | 11 existing Chromium shell cases | [Workflow](../../.github/workflows/browser-ci.yml) | [CI03 PASS](BROWSER_CI_03_RESULT.json) |
+| [D220](../DECISIONS.md#d-220--standing-consolidated-synthetic-milestone-ci-approved) Milestone | Documentation, one audited compile, 25+11+6 existing synthetic cases | [Workflow](../../.github/workflows/milestone-ci.yml) | [CI04 PASS](MILESTONE_CI_04_RESULT.json), 74 cases |
 
 Select Documentation for document-only changes, Fast for compilation-only changes, Integration for backend regression, Browser for frontend regression, Milestone for coherent full regression or relevant shared changes. Do not run every lane on each change; Milestone covers their present verification scope once. It is not release or formal phase acceptance. No dedicated unit-test project exists. Scope expansion requires applicable approval, not merely changing a marker.
 

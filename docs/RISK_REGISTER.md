@@ -1,6 +1,6 @@
 # Preliminary risk register
 
-**D238 current sequencing:** P0 historical 18/20 closed for development, P1 active. Prior M0-only and launch-controller hold narratives below are historical. Address critical product/data/privacy/rights risks as features are introduced; defer noncritical hardening and broad performance/release assurance to P5/P6. D237 local build reported PASS; ordinary UI launch still unverified; D238 simpler startup source not yet compiled. Existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
+**Current sequencing (D238–D240):** P0 historical 18/20 closed for sequencing, P1 accepted at bounded scope, P2-A accepted, later P2–P4 source awaiting consolidated verification. Earlier startup restriction was resolved under D239 and owner demonstrated local launch/reopen. Address critical product/data/privacy/rights risks as introduced; defer noncritical hardening and broad release assurance to P5/P6. Prior M0-only and launch-controller holds below are historical. All existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
 
 These are prospective risks and dated observed feasibility indicators, not automatically observed product defects. Severity is provisional. Risk status remains OPEN until resolved with documented proof. The current disposition below supersedes stale historical readiness statements without erasing them.
 
@@ -247,3 +247,17 @@ R-10/R-12/R-25/R-63/R-66/R-132: repeated assurance work and version churn threat
 ## D-215 | Deferred physical recovery and document health (5 December 2026)
 
 D213 earlier-source compile passed at owner-reported evidence scope. D214 retired unexecuted at owner direction; P0.19 physical R01–09 remains NOT_RUN and P0.20 OPEN. No risk closure or new execution authority. [Live state](../CONTINUATION_STATE.json) controls current routing; [document health V3](continuation/DOCUMENT_HEALTH_V3.md) addresses recursive history and stale instructions. D202 unknown child exit remains historical and unresolved as to actual exit.
+
+## Current implementation risk overlay | 6 December 2026
+
+This overlay updates priorities for existing risks; it does not close risks or assert a comprehensive code/security audit.
+
+| Existing risk | Material current gap / action |
+| --- | --- |
+| R-02/R-03/R-09 | P2-B onward migrations, resource overlap, reservation and shipment/consignment custody have not been compiled or exercised together. Prior P2-A data must survive upgrade; verify failure rollback, replay, contention and restart. |
+| R-01/R-06/R-07/R-14 | P3 schematic and four invented round-trip lane assumptions are not actual routes, truck suitability or nationwide service. Retain explicit unknown/unserved; do not infer provider activation rights. Verify candidate staleness, hard-rule enforcement and comparable inputs. |
+| R-04/R-08/R-09 | P4 virtual time is explicit step mode, independent of calendar shifts; delay recovery only. No live GPS, measured fuel, continuous speeds or proof of actual restore. Keep estimated and observed values separate. |
+| R-10/R-11/R-13 | Small fictional fixture, not 450 staff/150 powered assets or national 100-route workload. Expand source progressively, then measure integrated target workload. |
+| R-05/R-12/R-16 | Preserve local authentication, private data and historical rights/security holds. No external provider, hosting, asset distribution or final security approval inferred. |
+
+See [current scorecard](PROJECT_STATUS_CURRENT.md) and [audit](continuation/DOCUMENT_AUDIT_2026-12-06.md). R0 additional recorded expenditure; no independent billing audit.

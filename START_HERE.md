@@ -1,11 +1,12 @@
-# LaPioché Logistique | Start or resume
+# LaPioché Logistique | Master continuation
 
-Macro-first graduate portfolio development, fictional data, strict R0. [Current pathway](docs/specification/PHASE_WORKFLOW.md) | [Current scorecard](docs/PROJECT_STATUS_CURRENT.md).
+Repository: `Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch`, branch `main`.
 
-## Master continuation
+1. Resolve live HEAD. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [protocol](docs/continuation/PROTOCOL.md) and task-relevant references.
+2. Follow D238 macro-first development, D239 ordinary Windows privilege compatibility and D240 consolidated owner testing in the [decision register](docs/DECISIONS.md). Continue the highest-priority authorised source package immediately; do not block source sequencing on intermediate owner walkthroughs.
+3. Use one canonical checkout and conventional tools; preserve original requirements, data, history, unpublished owner work, essential integrity/security and strict R0. Do not replay old proof commands. Test proportionately where available; distinguish source from demonstrated acceptance.
+4. Publish meaningful non-force checkpoints, verify remote HEAD, update the live task and actual acceptance, and report limitations and next action. Consolidate owner build/test at the integrated handoff.
 
-Resolve live main HEAD for Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [protocol](docs/continuation/PROTOCOL.md) and relevant task references at that revision. Follow D238 in [decisions](docs/DECISIONS.md), not superseded handoffs.
+[Pathway](docs/specification/PHASE_WORKFLOW.md) | [Scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Document index](docs/INDEX.md) | [Local workflow](docs/continuation/LOCAL_DEVELOPMENT.md).
 
-Reconcile actual material outstanding results, preserve owner work, and immediately deliver the next authorised functional macro package. Use standard tools, simple architecture, basic security and business integrity, coherent changes and the smallest meaningful verification. Early stages build broadly; later stages refine. Do not request repeated approval for routine development or invent evidence. No costs, destructive operations, unapproved external services or public release. Publish a verified non-force meaningful checkpoint, report actual product progress and next action.
-
-Historical instructions: [pre-D238](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/START_HERE.md). No live task duplication here.
+No independent live task is duplicated here. Historical instructions remain in Git.

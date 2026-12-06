@@ -1,6 +1,6 @@
 # Current engineering specification | D238 development baseline
 
-D238 supersedes conflicting pre-development phase holds and routine assurance rules. [Pathway](PHASE_WORKFLOW.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decision register](../DECISIONS.md) govern. P1–P5 sequential macro implementation and P6 local preparation authorised; original 106 requirements and acceptance strings retained, historical P0 score 90%, no release certification.
+D238 supersedes conflicting pre-development phase holds and routine assurance rules. [Pathway](PHASE_WORKFLOW.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decision register](../DECISIONS.md) govern. D238/D240 authorise P1–P5 sequential source development and P6 local preparation with consolidated owner testing; original 106 requirements and acceptance strings retained, historical P0 score 90%, no release certification.
 
 | Document | Responsibility |
 | --- | --- |

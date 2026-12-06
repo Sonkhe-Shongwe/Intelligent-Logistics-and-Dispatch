@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-03",
+  "request_id": "DOCUMENT-HEALTH-CI-04",
   "authority": "D-216",
-  "basis": "8a0824b0576a5a45bcb976ba261c7a29ad89b5c3",
-  "scope": "Validate consolidated five-lane operating guidance and compact terminal evidence routing; no product runtime",
+  "basis": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+  "scope": "Validate D238/D239/D240 documentation consolidation, original requirements and history references; no application runtime",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json"
 }

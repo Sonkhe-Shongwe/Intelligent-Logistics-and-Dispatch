@@ -1,5 +1,7 @@
 # Local-to-GitHub workflow | v1 (retained)
 
+**Historical guarded Git helper reference.** The owner already has one working checkout. For routine development follow [canonical local development](LOCAL_DEVELOPMENT.md) and D238/D239/D240; do not use clone/setup or obsolete CI/Workspace directions below as live instructions.
+
 D-159: [Workspace V2](WORKSPACE_V2.md) adds the bounded foreground task/receipt lane. V1 status/check/sync/push remains the normal guarded code workflow; no background push or automatic merge.
 
 D-155 [current delivery](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md): local core with internet-enabled geography, no new billing path, actual local recovery and physical performance remain required; complete offline geography deferred. Git/device workflow unchanged.

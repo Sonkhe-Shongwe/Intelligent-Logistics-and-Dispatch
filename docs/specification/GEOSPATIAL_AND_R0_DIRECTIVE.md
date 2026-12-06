@@ -1,6 +1,6 @@
 # D-155 | Internet-enabled local-first and strict no-billing directive
 
-**D238:** R0, provider rights/limits, honest degraded geography and nationwide objective unchanged. Development stack selected and sequential macro implementation now authorised within D238; earlier M0-only/phase-entry and one-use routine execution constraints superseded. No new external provider activation, billing, deployment or rights clearance implied. [Pathway](PHASE_WORKFLOW.md).
+**D238:** R0, provider rights/limits, honest degraded geography and nationwide objective unchanged. Development stack selected and sequential macro source implementation authorised under D238/D240; earlier M0-only/phase-entry and one-use routine execution constraints superseded. No new external provider activation, billing, deployment or rights clearance implied. [Pathway](PHASE_WORKFLOW.md).
 
 1 December 2026. Owner direction: “we need to priorities free no billing”, followed by “okay do a full document audit  (update, clean and optimize) avoid removing key information. add the new directive we are taking update percentages and P/phases of this new directive see what needs removing, changing or updating take your time”. Approves architectural direction and revised delivery interpretation, not exact provider adoption or new execution. [Decision register](../DECISIONS.md), [status](../PROJECT_STATUS_CURRENT.md), [audit](../engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md). Immutable pre-change baseline 27d8df1fced40d55df6c21f4bf709312ccaa2b90.
 

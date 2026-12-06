@@ -1,18 +1,35 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) governs progress. P0 historical 18/20 (90%) closed for sequencing, not full original acceptance. Research 19/19 accepted at bounded scope. Historical D205 foundation 10/10 and D208 hosted process 6/6 remain separate engineering evidence; not formal P1 acceptance. D237 CI04 43/43 and reported local compile PASS; D237 ordinary launch attempt returned ADMIN_TOKEN at ADMISSION (owner screenshot); canonical D238 publish output observed, launch also rejected ADMIN_TOKEN. Owner Task Manager confirms elevated app/Explorer/Terminal and registry confirms UAC disabled. D239 removes the ordinary launch restriction. Owner screenshots show successful canonical restore/publish, first start, and authenticated localhost dashboard with fresh authorised state (stock 10, events 0, tick 0). P1-A PASS by actual running service; exact local HEAD and console READY line not independently observed.
+D238/D239/D240, 6 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P4; earliest unaccepted phase is P2.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
 
-| Phase | Macro functional acceptance | Status |
+| Phase | Macro functional acceptance | Current source / evidence |
 | --- | --- | --- |
-| P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; remaining obligations transferred |
-| P1 / M1 | 4/4 (100%) | COMPLETE at bounded foundation scope; local and applicable hosted evidence |
-| P2 / M2 | 1/4 (25%) | ACTIVE; A bounded macro PASS; B/C/D shipment and planning source integrated, verification pending |
-| P3 / M3 | 0/4 | D240 local schematic, estimates, comparative optimiser and publication source ready; integrated verification pending |
-| P4 / M4 | 0/4 | D240 step clock, journey milestones, delay recovery and event history source ready; verification pending |
-| P5 / M5 | 0/4 | Planned, sequential D238 authority |
-| P6 / M6 | 0/3 | Planned local prep; release certification separate |
+| P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; original P0.19 NOT_RUN, P0.20 OPEN |
+| P1 / M1 | 4/4 (100%) | Bounded foundation accepted |
+| P2 / M2 | 1/4 (25%) | A accepted; B/C/D integrated source, verification pending |
+| P3 / M3 | 0/4 (0%) | Initial schematic, fictional estimates, comparative optimiser and publication source |
+| P4 / M4 | 0/4 (0%) | Initial step clock, journey milestones, delay and replay guard source; recovery expansion next |
+| P5 / M5 | 0/4 (0%) | Planned analytics/refinement/integrated verification |
+| P6 / M6 | 0/3 (0%) | Planned local packaging, demo, owner release decision |
 
-P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A PASS after D239 owner-observed successful launch; P1-B PASS: owner observed existing database reopen and READY, authenticated seeded workspace, then E01 HTTP 200 committed (stock 7, cursor 1, tick 10). Post-E01 restart remains additional evidence pending. P1-C/D PASS using combined local dashboard/navigation/directory evidence and [MILESTONE-CI-04](continuation/MILESTONE_CI_04_RESULT.json) 74/74 applicable hosted cases, including fleet/customer APIs, filtering, navigation and loading/error recovery. Compared pre-P2 main to tested revision: reference modules and web UI unchanged, API route set retained, later ordinary startup verified locally. Four bounded P1 exits earned; no claim of separate physical filter or outage test. P2-A [inventory/custody slice](engineering/P2_A_INVENTORY_SLICE_01.md) functional walkthrough PASS: owner observed successful build/reopen, opening 260 cases, transfer 10 from warehouse to loading bay (110/10, total 260), fourth movement and 111-case rejection with movement count unchanged. [Slice 02](engineering/P2_A_INVENTORY_SLICE_02.md) owner functional PASS: earlier 110/10 transfer persisted after normal reopen, third active custody location, external receipt 20 LOT-001, dispatch 10, receipt 6 and return 4 for bf5ef3fa, final total 280, transit 0, eight movements. P2-A bounded macro accepted; original requirements remain. E01 reopen and post-consignment restart not independently observed. [P2-B resource slice](engineering/P2_B_RESOURCES_SLICE_01.md) source ready, runtime pending. One P2 macro exit earned. No P0 historical rescore. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
+P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. No overall percentage. R0 additional recorded expenditure, not a billing audit.
+
+## Functional evidence and implementation gaps
+
+| Package | Demonstrated or implemented | Still required |
+| --- | --- | --- |
+| P1 A–D | D239 owner local launch, genuine login, existing DB reopen, E01 HTTP 200 stock 7/event 1/tick 10; combined with applicable earlier [Milestone CI04](continuation/MILESTONE_CI_04_RESULT.json) 74/74 reference/browser cases. | Latest-source regression; separate physical outage and E01 post-commit reopen not independently observed. |
+| P2-A | [Inventory slice 01](engineering/P2_A_INVENTORY_SLICE_01.md) and [slice 02](engineering/P2_A_INVENTORY_SLICE_02.md) owner PASS. 260 opening cases; transfer 10, rejection 111, reopen retains 110/10; receipt +20 LOT-001, dispatch 10, receive 6/return 4. Final 280 cases, 0 transit, 8 movements, water 124/10/6. | Post-consignment restart and full original network/site/national obligations; bounded macro accepted. |
+| P2-B | [Resources](engineering/P2_B_RESOURCES_SLICE_01.md): availability, maintenance, duty, shifts and fictional credential/cargo screening. | Compile and test; broader shift/credential/compatibility/incident integration. |
+| P2-C/D | [Planning](engineering/P2_INTEGRATED_PLANNING.md), [shipment execution](engineering/P2_SHIPMENT_EXECUTION.md): reservations, split plans, delivery/return, closure, fuel estimates. | Compile and exercise order-to-dispatch, reservation/booking and custody invariants, cancellation, stale/replay, richer site/cost data. |
+| P3 A–D | [Intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md): nine-province schematic (few actual fixture records), four fictional lanes, two bounded heuristics, atomic publication. | Real licensed basemap and reviewed route/provider suitability, larger network, richer optimisation and comparable manual/optimised evidence. |
+| P4 A–D | [Journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md): persistent explicit clock steps, arrivals, confirmed custody, delay/resume and request replay guard. JS syntax/reference check passed, not application execution. | Breakdown/maintenance/replacement recovery, backup and isolated restore, read-only replay, continuous speed and telemetry/fuel integration, restart/duplicate/conflict verification. |
+
+### Evidence boundary
+
+Latest owner-observed operational application was the P2-A slice 02 source. Exact local HEAD was not independently verified. Subsequent P2-B, P2-C/D, P3 and P4 commits are published source, not proven Windows builds. Earlier D205 10/10, D208 6/6, D237 Integration CI04 43/43 and Milestone CI04 74/74 are historical exact-source evidence. The prior D238 administrator startup problem was resolved by D239; no repeat privilege diagnosis needed. No independent receipt for the previously narrated isolated SQLite order-progress calculation was located in the reviewed source records; treat it as unverified, not an acceptance test. Full original 106 IDs and acceptance clauses remain in [traceability](specification/REQUIREMENTS_TRACEABILITY.md).
+
+Next work is routed exclusively by [live state](../CONTINUATION_STATE.json). [Audit](continuation/DOCUMENT_AUDIT_2026-12-06.md) documents the consolidation; [previous scorecard](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/docs/PROJECT_STATUS_CURRENT.md) preserves exact preceding narrative.
 
 ## P0 engineering scorecard (historical, frozen)
 

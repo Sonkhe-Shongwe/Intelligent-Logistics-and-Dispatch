@@ -1,6 +1,6 @@
 # Continuation | Macro-first recovery
 
-D-238 (6 December 2026) is the controlling macro-first development decision. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
+D238 governs macro-first development; D239 governs ordinary Windows privilege compatibility; D240 permits sequential source delivery with consolidated owner testing. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
 
 ## Ownership
 
@@ -10,10 +10,10 @@ Owner decisions are normative. AGENTS sets standing rules; START_HERE orients; C
 
 Resolve actual main HEAD, read task and relevant files. Verify references, outstanding material results and authority. Preserve local work; do not infer owner-machine state. Reconcile unknown publication outcomes before retrying. Retire consumed legacy one-use operations without replay. No separate write-ahead for ordinary authorised builds, tests or source work; keep it for material irreversible/external operations where actually necessary. Existing CI marker mechanics remain supported, one relevant run at a time, actual terminal reconciliation.
 
-Deliver the next functional macro exit, not a procedural milestone. Publish one coherent non-force commit against expected HEAD; independently inspect ref and affected files. Update live task and score only on real evidence; record unresolved defects, not guessed outcomes. If repository access fails or authority is genuinely missing, disclose and hold that action. Do not create commits merely to repeat status.
+Deliver the next useful functional source package, not a procedural milestone. Under D240 continue sequential implementation before consolidated owner testing; unresolved acceptance remains visible. Publish one coherent non-force commit against expected HEAD; independently inspect ref and affected files. Update live task and score only on real evidence; record unresolved defects, not guessed outcomes. If repository access fails or authority is genuinely missing, disclose and hold that action. Do not create commits merely to repeat status.
 
 ## Progress and recovery
 
-P0 historical score remains immutable, closure is a sequencing decision. P1–P6 macro exit evidence is earned only when demonstrated; phase transitions within D238 scope follow functional exits, final release remains owner-approved. Keep schema version 1 and existing CI/research/history fields compatible with readers; archive old task/operation/authority by immutable Git references. No fabricated results, no destructive cleanup, no force push. Distinguish source, build, hosted test, owner observation and release evidence.
+P0 historical score remains immutable, closure is a sequencing decision. P1–P6 macro exit evidence is earned only when demonstrated; source development may progress under D240 while earned functional acceptance stays at the earliest unverified exit; final release remains owner-approved. Keep schema version 1 and existing CI/research/history fields compatible with readers; archive old task/operation/authority by immutable Git references. No fabricated results, no destructive cleanup, no force push. Distinguish source, build, hosted test, owner observation and release evidence.
 
 [Pre-D238 full protocol](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/continuation/PROTOCOL.md) | [Current delivery policy](DELIVERY_EXECUTION_POLICY.md).

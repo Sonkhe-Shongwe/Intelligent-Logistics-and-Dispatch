@@ -1,11 +1,25 @@
-# LaPioché local application foundation
+# LaPioché local application | source guide
 
-D238 macro-first P1 development. Existing ASP.NET Core host, SQLite, framework Identity, six-screen preview and historical proof routes retained. Normal no-argument RecoveryProof.exe startup is distinct from special proof/CI routes. D239 ordinary startup uses current framework identity without rejecting administrator role; private local data, existing certificate checks and loopback HTTPS retained.
+One ASP.NET Core/.NET 10 host with SQLite and framework Identity. Ordinary no-argument RecoveryProof.exe startup enables operational modules; historic proof/CI mode remains distinct. Local HTTPS and CSRF retained, private database outside Git. D239 accepts inherited Windows privileges; D240 consolidates owner tests.
 
-## Routine development
+## Code map
 
-Use the existing working repository, safe fast-forward only after preserving local changes, and the installed SDK/locked package versions. Standard restore and publish with reviewed package sources and audit, then ordinary Windows Explorer launch of the published RecoveryProof.exe. Use the owner's existing Windows session; no forced elevation or refusal solely because Windows is already elevated. No descriptor, launch expiry or special approval for routine builds. Do not run old one-use D237 script again. No UAC or trust change.
+| Source | Responsibility |
+| --- | --- |
+| [Program.cs](Program.cs), [RecoveryStore.cs](RecoveryStore.cs) | Startup, authentication, API, SQLite helpers and legacy event fixture |
+| [OperationsDirectory.cs](OperationsDirectory.cs), [FleetReference.cs](FleetReference.cs), [CustomerReference.cs](CustomerReference.cs) | Scoped reference records |
+| [Inventory.cs](Inventory.cs), [InventoryNetwork.cs](InventoryNetwork.cs) | Stock ledger, lots, locations, receipts and consignments |
+| [OperationalResources.cs](OperationalResources.cs) | Driver/vehicle availability and maintenance |
+| [OperationalDispatch.cs](OperationalDispatch.cs) | Orders, shifts, reservations, manual plan validation and fuel estimates |
+| [ShipmentExecution.cs](ShipmentExecution.cs) | Shipment departure, accepted delivery, return and closure |
+| [IntelligentDispatch.cs](IntelligentDispatch.cs) | Fictional lane matrix, comparable bounded heuristics, validated publication |
+| [JourneySimulation.cs](JourneySimulation.cs) | Persisted explicit virtual clock, journey milestones, delay/resume, event replay guard |
+| [index.html](web/index.html), [ui.js](web/ui.js), [ui.css](web/ui.css) | Current local browser application, no React runtime claimed |
 
-Use the permanent root [Build.bat](../../Build.bat) and [local development workflow](../../docs/continuation/LOCAL_DEVELOPMENT.md). D237 and canonical D238 launch returned ADMIN_TOKEN at admission; owner evidence confirms elevated Explorer and disabled UAC. D239 removes this ordinary-runtime restriction. D239 corrected build and functional launch observed via owner screenshots of successful build and authenticated dashboard. Persistent reopen remains to be demonstrated. Keep the console open; save first-start fictional password privately, open https://localhost:53130/ after READY, username fictional-writer. Ctrl+C for graceful shutdown.
+Ordinary operational API groups use W1: /api/inventory, /api/resources, /api/planning, /api/shipments, /api/geography, /api/optimise and /api/simulation. Existing identity, directory/fleet/customer/state and historic event routes remain. See Program.cs for actual routes and DTOs. Operational schema initialisation order: inventory/network, resources, planning, shipments, simulation. Migrations preserve existing data by design; integrated upgrade/restart verification is outstanding.
 
-[Historical foundation evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/src/LaPioche.Recovery/README.md) | [D237 compile receipt](../../docs/engineering/D237_LOCAL_COMPILE_01_RESULT.json) | [Current phase workflow](../../docs/specification/PHASE_WORKFLOW.md).
+## Build and evidence
+
+Use the [canonical local workflow](../../docs/continuation/LOCAL_DEVELOPMENT.md) and root [Build.bat](../../Build.bat). Keep the same ignored publish path and private credentials. Local launch and P2-A inventory/custody were demonstrated. Later integrated source not yet compiled or runtime-tested; [scorecard](../../docs/PROJECT_STATUS_CURRENT.md) is authoritative. Map schematic and scenario distances are not verified roads. No real GPS, external provider activation, full-scale fixture, backup/restore or release claim.
+
+[Historical source guide](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/src/LaPioche.Recovery/README.md) | [Architecture](../../docs/specification/SYSTEM_DESIGN.md).
