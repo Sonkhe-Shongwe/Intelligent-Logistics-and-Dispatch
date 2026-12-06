@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-04",
-  "source_basis": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
-  "source_tree": "a479edbaac3b297651ecde671500250ff414528a",
-  "scope": "D237 approved read-only administrator membership correction: 3 native token/policy checks and retained 40 non-browser synthetic checks, locked compile. One first-attempt public Windows runner, logs only, no preview/physical execution.",
+  "request_id": "INTEGRATION-CI-05",
+  "source_basis": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
+  "source_tree": "4d1e8171bad015c457469d9a0a3faa94f23c3a47",
+  "scope": "D238/D240 accumulated P5 national ordinary operational regression on isolated synthetic backup copy, six new groups alongside historical integration suite; locked Windows build, logs only, no owner DB or physical/browser claims.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

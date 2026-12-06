@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-NATIONAL-FIXTURE-SLICE-04",
-    "parent_sha": "937089fb7f04659461b9597b9de7d8e9fb589be2",
+    "id": "D240-P5-INTEGRATION-CI-05-REQUEST",
+    "parent_sha": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
     "date": "2026-12-07",
-    "scope": "Additive national fictional fixture, scenario lanes and six focused synthetic regression groups; no acceptance credit",
-    "state": "RECONCILED"
+    "scope": "Existing integration lane with national operational regression groups N01–N06; no new acceptance until terminal evidence.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -185,7 +185,7 @@
     "id": "P5-INTEGRATED-REGRESSION-AND-P6-PREPARATION",
     "status": "READY",
     "scope": "Reconcile hosted national operational integration and fix defects before P6 local packaging.",
-    "next_action": "Request or reconcile one existing D218 integration lane for six new national groups; correct real failures, preserve prior historical tests. Then complete browser/HTTP and larger workload verification and P6 preparation under D240; no intermediate owner build.",
+    "next_action": "Reconcile actual INTEGRATION-CI-05 terminal compile and historical/new group logs; correct actual failures without replaying consumed operations. Then address operational HTTP/browser and larger workload gaps and P6 preparation. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -540,33 +540,25 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-04",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-05",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_tree": "a479edbaac3b297651ecde671500250ff414528a",
+    "source_basis": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
+    "source_tree": "4d1e8171bad015c457469d9a0a3faa94f23c3a47",
     "additional_expenditure_zar": 0,
-    "result": "PASS",
-    "tested_head": "878543110fac65cc0c8d093761ec1e39c05f9adc",
-    "run_id": 47653714889,
-    "job_id": 146095252805,
-    "receipt": "docs/continuation/INTEGRATION_CI_04_RESULT.json",
-    "artifacts": 0,
-    "source_basis": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
-    "prior": {
-      "commit": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
-      "path": "CONTINUATION_STATE.json",
-      "json_pointer": "/integration_ci"
-    },
     "eligibility": {
       "repository_visibility": "public",
       "standard_runner": "windows-2025",
       "active_runs_before_request": 0,
-      "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
       "logs_only": true
     },
-    "scope_extension": "D-237",
-    "disposition": "PASS_CONSUMED"
+    "prior": {
+      "commit": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
+      "path": "CONTINUATION_STATE.json",
+      "json_pointer": "/integration_ci"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
