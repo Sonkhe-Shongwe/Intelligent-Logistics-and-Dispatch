@@ -1,0 +1,16 @@
+{
+  "id": "LAP-D230-LOCAL-DIAGNOSTIC-01",
+  "authority": "D-230",
+  "state": "ISSUED",
+  "source_sha": "56520925fca30932f7428092bfb44fcbc983a899",
+  "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+  "script_path": "scripts/local-recovery-diagnostic-d230.ps1",
+  "script_blob": "64a6cf94b5b645a0994a90b5d8ad90c3fe742f0b",
+  "marker_path": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_WRITE_AHEAD.json",
+  "execution_issued": true,
+  "consumed": null,
+  "scope": "One consolidated read-only diagnostic, 12 independent sections, existing Windows and pinned .NET CLI inspection, D229 online certificate chain and diagnostic-only NoCheck comparison (not a bypass), key challenge no export, D228 receipt and 20 outputs, desktop/process/port/network/firewall/browser/storage/shortcut risk inspection. No launch, compile, root/shortcut creation, explicit configuration or trust modification, acquisition, CI, deployment, phase movement or paid action.",
+  "expected_evidence": "LAP_D230_DIAGNOSTIC JSON or actual error. Section-specific errors retained. No raw SID, path, IP, SSID, private keys, command lines or passwords. Diagnostic only; medium-token, actual port bind, ordinary browser TLS, physical offline/restore not proven.",
+  "recovery": "One use; review all findings before any successor or trust decision. D229 consumed, D228 preserved, no replay. Diagnostic NoCheck chain comparison is not admission or remediation.",
+  "additional_expenditure_zar": 0
+}

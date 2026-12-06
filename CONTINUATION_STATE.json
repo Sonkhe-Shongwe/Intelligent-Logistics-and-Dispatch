@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D229-LOCAL-READINESS-ISSUED",
-    "parent_sha": "594de34d3356ae98c5ad7c47212f5239b714bebe",
+    "id": "D230-CONSOLIDATED-DIAGNOSTIC-ISSUED",
+    "parent_sha": "56520925fca30932f7428092bfb44fcbc983a899",
     "date": "2026-12-06",
-    "scope": "One owner local readiness and private shortcut preparation; actual launch excluded",
+    "scope": "Reconcile D229 TLS hold and issue one approved read-only diagnostic",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "D229-PHYSICAL-READINESS",
+    "id": "D230-CONSOLIDATED-LOCAL-DIAGNOSTIC",
     "status": "IN_PROGRESS",
-    "scope": "Approved one consolidated readiness and GUI shortcut preparation; no physical activation.",
-    "next_action": "Execute one exact pinned D229 readiness workflow; return LAP_D229_READINESS receipt/error/no output. No shortcut launch until exact separate approval. Reconcile before any subsequent action.",
+    "scope": "One consolidated read-only diagnostic, 12 independent sections, existing Windows and pinned .NET CLI inspection, D229 online certificate chain and diagnostic-only NoCheck comparison (not a bypass), key challenge no export, D228 receipt and 20 outputs, desktop/process/port/network/firewall/browser/storage/shortcut risk inspection. No launch, compile, root/shortcut creation, explicit configuration or trust modification, acquisition, CI, deployment, phase movement or paid action.",
+    "next_action": "Execute one exact D230 diagnostic workflow; return complete LAP_D230_DIAGNOSTIC JSON or error. Reconcile all findings before correction or launch.",
     "read": [
-      "docs/engineering/D229_LOCAL_READINESS_01_WRITE_AHEAD.json",
-      "scripts/local-recovery-readiness-d229.ps1",
+      "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_WRITE_AHEAD.json",
+      "scripts/local-recovery-diagnostic-d230.ps1",
+      "docs/engineering/D229_LOCAL_READINESS_01_RESULT.json",
       "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
-      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md"
     ],
     "after": [
-      "Owner 'next' accepted D229. Readiness script prepared, no owner execution; D228 compile preserved."
+      "D229 consumed HELD TLS chain; 20 local output checks passed, no private root, no physical launch. Owner 'okay next' approved read-only D230 diagnostic. No runtime or trust change."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,39 +181,34 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "594de34d3356ae98c5ad7c47212f5239b714bebe",
+      "commit": "56520925fca30932f7428092bfb44fcbc983a899",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-D229-LOCAL-READINESS-01",
-    "authority": "D-229",
+    "id": "LAP-D230-LOCAL-DIAGNOSTIC-01",
+    "authority": "D-230",
     "state": "ISSUED",
-    "source_sha": "594de34d3356ae98c5ad7c47212f5239b714bebe",
+    "source_sha": "56520925fca30932f7428092bfb44fcbc983a899",
     "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
-    "script_path": "scripts/local-recovery-readiness-d229.ps1",
-    "script_blob": "2622de0edcbc3f4a686601514ba482ad843c3646",
-    "marker_path": "docs/engineering/D229_LOCAL_READINESS_01_WRITE_AHEAD.json",
+    "script_path": "scripts/local-recovery-diagnostic-d230.ps1",
+    "script_blob": "64a6cf94b5b645a0994a90b5d8ad90c3fe742f0b",
+    "marker_path": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_WRITE_AHEAD.json",
     "execution_issued": true,
     "consumed": null,
-    "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
-    "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
-    "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
-    "compile_receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
-    "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
-    "scope": "One consolidated Administrator PowerShell readiness and new private descriptor/shortcut preparation only. Existing D228 retained output hashes and local receipt, private path/ACL checks, desktop same-user session, connected network, existing trusted localhost certificate/key, current process safety, free port, create-new private root and descriptor, direct apphost shortcut without launch. No changes to existing ACL/trust/UAC/network/data/processes, no acquisition, CI, compile, physical launch, deployment or phase advancement.",
-    "expected_evidence": "LAP_D229_READINESS JSON or actual error/no output. Exact retained receipt hash and completion, 20 outputs, current safety receipt hash/time, certificate hash, port, descriptor and shortcut hashes, root existence even after partial hold. REVIEW_REQUIRED is not physical approval; preserve new root, no replay. No SID, private paths, credentials, command lines or key material in receipt.",
-    "recovery": "One use; reconcile actual result before launch or successor. If certificate/trust or safety fails, hold. Compile <=24h, safety <=10min; later separately authorised physical operation may need narrowly refreshed descriptor/safety, never silently replay. D228 binaries and receipt preserved.",
+    "scope": "One consolidated read-only diagnostic, 12 independent sections, existing Windows and pinned .NET CLI inspection, D229 online certificate chain and diagnostic-only NoCheck comparison (not a bypass), key challenge no export, D228 receipt and 20 outputs, desktop/process/port/network/firewall/browser/storage/shortcut risk inspection. No launch, compile, root/shortcut creation, explicit configuration or trust modification, acquisition, CI, deployment, phase movement or paid action.",
+    "expected_evidence": "LAP_D230_DIAGNOSTIC JSON or actual error. Section-specific errors retained. No raw SID, path, IP, SSID, private keys, command lines or passwords. Diagnostic only; medium-token, actual port bind, ordinary browser TLS, physical offline/restore not proven.",
+    "recovery": "One use; review all findings before any successor or trust decision. D229 consumed, D228 preserved, no replay. Diagnostic NoCheck chain comparison is not admission or remediation.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "594de34d3356ae98c5ad7c47212f5239b714bebe",
+      "commit": "56520925fca30932f7428092bfb44fcbc983a899",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
     }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
