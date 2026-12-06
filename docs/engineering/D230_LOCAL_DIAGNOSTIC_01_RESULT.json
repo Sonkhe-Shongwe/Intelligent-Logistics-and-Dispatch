@@ -1,0 +1,181 @@
+{
+  "operation_id": "LAP-D230-LOCAL-DIAGNOSTIC-01",
+  "head": "1ba87a0a5cee6400c63e3e4a1839a0cb587c2688",
+  "marker_blob": "a2fb878aabad499c5ad5e44d7423ca924a597733",
+  "script_blob": "64a6cf94b5b645a0994a90b5d8ad90c3fe742f0b",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "0630f523cd2e66f638699d105ff7390e71e654a15d01c28e0ef8e0fbf956bf43",
+  "observed": {
+    "id": "LAP-D230-LOCAL-DIAGNOSTIC-01",
+    "authority": "D-230",
+    "head": "1ba87a0a5cee6400c63e3e4a1839a0cb587c2688",
+    "result": "REVIEW_REQUIRED",
+    "sections": {
+      "environment": {
+        "admin": true,
+        "windows_x64": true,
+        "process_x64": true,
+        "powershell": "5.1.26100.9818",
+        "desktop_edition": true,
+        "interactive_session": true
+      },
+      "tls": {
+        "localhost_count": 1,
+        "san_parse_errors": 0,
+        "certificates": [
+          {
+            "sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
+            "valid": true,
+            "has_key": true,
+            "server_eku": true,
+            "dev_cert_marker": true,
+            "self_issued": true,
+            "user_root": false,
+            "machine_root": false,
+            "online": {
+              "pass": false,
+              "flags": [
+                "UntrustedRoot"
+              ],
+              "elements": [
+                "UntrustedRoot"
+              ],
+              "downloads_controlled": false
+            },
+            "no_revocation_comparison": {
+              "pass": false,
+              "flags": [
+                "UntrustedRoot"
+              ],
+              "elements": [
+                "UntrustedRoot"
+              ],
+              "downloads_controlled": false
+            },
+            "key_test": "PASS_RSA"
+          }
+        ],
+        "comparison_only_not_trust_override": true
+      },
+      "dotnet": {
+        "runtime_query_exit": 0,
+        "core10": [
+          "10.0.6",
+          "10.0.15"
+        ],
+        "aspnet10": [
+          "10.0.15"
+        ],
+        "exact_core": true,
+        "exact_aspnet": true,
+        "higher_core_patch": false,
+        "dev_cert_check_exit": 7
+      },
+      "compile_receipt": {
+        "hash_matches_previous": true,
+        "source_matches": true,
+        "compile_pass": true,
+        "fresh": true,
+        "expires_utc": "2026-12-07T09:15:43.9657782+00:00"
+      },
+      "publish_files": {
+        "verified": 20,
+        "expected": 20,
+        "count": 20,
+        "private_acl": true,
+        "mismatch": [],
+        "missing": []
+      },
+      "desktop": {
+        "same_user_explorer": 1,
+        "runasadmin_compatibility": false,
+        "compat_env_forces_admin": false,
+        "actual_medium_token": "NOT_RUN",
+        "ordinary_gui": "NOT_RUN"
+      },
+      "process_safety": {
+        "matching": 0,
+        "uninspectable": 0,
+        "historical_exit": "UNKNOWN_PRESERVED",
+        "scope": "SNAPSHOT_ONLY_NOT_ACTIVATION"
+      },
+      "ports": {
+        "free_candidates": 21,
+        "first_candidate": 53129,
+        "actual_bind": "NOT_RUN"
+      },
+      "network": {
+        "os_available": true,
+        "gateway_present": true,
+        "active_non_loopback": 3,
+        "types": [
+          {
+            "type": "Wireless80211",
+            "count": 1
+          },
+          {
+            "type": "Ethernet",
+            "count": 2
+          }
+        ],
+        "virtual_or_vpn_like": 2,
+        "tunnels": 0,
+        "offline": "NOT_RUN"
+      },
+      "firewall": {
+        "profiles": [
+          {
+            "profile": "Domain",
+            "enabled": "True",
+            "inbound": "NotConfigured"
+          },
+          {
+            "profile": "Private",
+            "enabled": "True",
+            "inbound": "NotConfigured"
+          },
+          {
+            "profile": "Public",
+            "enabled": "True",
+            "inbound": "NotConfigured"
+          }
+        ],
+        "inbound_blocks_total": 12,
+        "examined": 12,
+        "exact_app_blocks": 0,
+        "candidate_port_blocks": 0,
+        "not_exhaustive": true
+      },
+      "browser": {
+        "common_installations": [
+          "Edge",
+          "Chrome"
+        ],
+        "https_default_registered": true,
+        "actual_trust": "NOT_RUN",
+        "browser_started": false
+      },
+      "storage_and_shortcut": {
+        "free_mib": 178199,
+        "two_gib_available": true,
+        "local_appdata_user_fullcontrol_rule": true,
+        "physical_root_exists": false,
+        "shortcut_exists": false,
+        "write_test": "NOT_RUN"
+      }
+    },
+    "host_started": false,
+    "physical": "NOT_RUN",
+    "configuration_changed": false,
+    "additional_expenditure_zar": 0,
+    "completed_utc": "2026-12-06T10:16:52.2447787+00:00"
+  },
+  "review": {
+    "diagnostic": "All 12 independent sections returned observations, no section errors. Diagnostic is complete, launch readiness is not.",
+    "confirmed_blocker": "One valid self-issued ASP.NET development certificate with server EKU, RSA signing/verification PASS. Both chain variants report UntrustedRoot; absent from both user and machine Root lists; official dev-cert check exit 7. Revocation is not the observed cause.",
+    "potential_next_blocker": "Three active non-loopback interfaces, one Wi-Fi and two Ethernet; two virtual/VPN-like by heuristic, zero tunnels. Existing strict offline oracle requires zero active non-loopback interfaces as well as no gateway/tunnel/OS availability. Wi-Fi disconnect alone may not suffice; actual offline state untested. Adapter identity and persistent state unknown. Do not automatically disable adapters or weaken acceptance.",
+    "other_findings": "At observation 20/20 exact local hashes and private ACL, receipt fresh, required runtime versions, one same-user Explorer, no forced-admin flags, no matching/uninspectable process candidates, 21 free port candidates, no exact app/port blocks among 12 inspected inbound blocks, Edge/Chrome, adequate free storage, physical root/shortcut absent. These are snapshots and risk indicators, not launch/bind/medium-token/browser/offline proof."
+  },
+  "disposition": "DIAGNOSTIC_COMPLETE_CONSUMED_NO_REPLAY",
+  "additional_expenditure_zar": 0
+}
