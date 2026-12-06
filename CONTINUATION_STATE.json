@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D230-DIAGNOSTIC-RECONCILED",
-    "parent_sha": "1ba87a0a5cee6400c63e3e4a1839a0cb587c2688",
+    "id": "D231-READINESS-ISSUED",
+    "parent_sha": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
     "date": "2026-12-06",
-    "scope": "Reconcile all 12 local diagnostic sections, confirm UntrustedRoot and flag offline adapter risk; no device change",
-    "state": "RECONCILED"
+    "scope": "D231 owner approval, exact certificate trust correction and one-use readiness handoff, no physical activation",
+    "state": "ISSUED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,19 +147,20 @@
     ]
   },
   "task": {
-    "id": "D230-CONSOLIDATED-LOCAL-DIAGNOSTIC",
-    "status": "COMPLETE",
-    "scope": "One consolidated read-only diagnostic, 12 independent sections, existing Windows and pinned .NET CLI inspection, D229 online certificate chain and diagnostic-only NoCheck comparison (not a bypass), key challenge no export, D228 receipt and 20 outputs, desktop/process/port/network/firewall/browser/storage/shortcut risk inspection. No launch, compile, root/shortcut creation, explicit configuration or trust modification, acquisition, CI, deployment, phase movement or paid action.",
-    "next_action": "Owner decision: approve D231 exact existing development-certificate trust correction and consolidated successor readiness/shortcut preparation only; no launch, no automatic adapter changes, no broad trust changes. Compile freshness deadline 7 Dec 2026 09:15:43 UTC; if expired hold. Plan owner manual offline interface handling and actual separate R01–09 session.",
+    "id": "D231-EXACT-CERTIFICATE-TRUST-AND-READINESS",
+    "status": "IN_PROGRESS",
+    "scope": "One Administrator workflow: verify retained D228 compile receipt and 20 outputs, existing exact sole ASP.NET localhost development certificate, key and pinned signed SDK; only current-user trust of that certificate via standard dotnet dev-certs https --trust with normal owner consent; verify exact trust-store delta, unchanged personal/machine-root certificate identities, official trust check and online chain. Fresh private descriptor/shortcut preparation only, no host or browser launch, no new certificate, clean, export, machine trust, adapter/firewall/UAC changes, compilation, acquisition, CI, deployment, distribution or phase movement. One-use private attempt record; preserve partial result.",
+    "next_action": "Owner executes the single verified D231 Administrator PowerShell workflow once and returns LAP_D231_READINESS JSON or actual error; reconcile before any separate physical activation. Do not open shortcut; no replay if held or unknown.",
     "read": [
+      "docs/engineering/D231_LOCAL_READINESS_01_WRITE_AHEAD.json",
+      "scripts/local-recovery-readiness-d231.ps1",
+      "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
       "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_RESULT.json",
-      "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
       "docs/DECISIONS.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs"
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "D230 all 12 sections returned. Confirmed UntrustedRoot in both chain modes; RSA key PASS. 20 local output hashes, exact runtimes, process/port/desktop/storage snapshots favourable. Two virtual/VPN-like interfaces may block strict offline oracle. No configuration changes or physical run."
+      "D230 consumed; D231 explicitly approved. Source-only preparation based on D229 with exact certificate, pinned SDK, pre/post trust identity checks and local one-use attempt record. Windows execution NOT_RUN. Physical NOT_RUN."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,36 +182,43 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "1ba87a0a5cee6400c63e3e4a1839a0cb587c2688",
+      "commit": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-D230-LOCAL-DIAGNOSTIC-01",
-    "authority": "D-230",
-    "state": "RECONCILED",
-    "source_sha": "56520925fca30932f7428092bfb44fcbc983a899",
+    "id": "LAP-D231-LOCAL-READINESS-01",
+    "authority": "D-231",
+    "state": "ISSUED",
+    "source_sha": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
     "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
-    "script_path": "scripts/local-recovery-diagnostic-d230.ps1",
-    "script_blob": "64a6cf94b5b645a0994a90b5d8ad90c3fe742f0b",
-    "marker_path": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_WRITE_AHEAD.json",
+    "approval_basis_tree": "66ba13af1574fd64a47aae6408ecf2389111e7df",
+    "script_path": "scripts/local-recovery-readiness-d231.ps1",
+    "script_blob": "2d7b89873c53700e73b69da51ee5770e6684900c",
+    "script_sha256": "ed5f2146d3bb1498aea7174aed449da6de33da36ed35c1ee33af358856a51a91",
+    "marker_path": "docs/engineering/D231_LOCAL_READINESS_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": true,
-    "scope": "One consolidated read-only diagnostic, 12 independent sections, existing Windows and pinned .NET CLI inspection, D229 online certificate chain and diagnostic-only NoCheck comparison (not a bypass), key challenge no export, D228 receipt and 20 outputs, desktop/process/port/network/firewall/browser/storage/shortcut risk inspection. No launch, compile, root/shortcut creation, explicit configuration or trust modification, acquisition, CI, deployment, phase movement or paid action.",
-    "expected_evidence": "LAP_D230_DIAGNOSTIC JSON or actual error. Section-specific errors retained. No raw SID, path, IP, SSID, private keys, command lines or passwords. Diagnostic only; medium-token, actual port bind, ordinary browser TLS, physical offline/restore not proven.",
-    "recovery": "D230 consumed; D229 held, D228 retained. Owner approval of narrow certificate trust and readiness correction required; actual physical launch separate.",
+    "consumed": null,
+    "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
+    "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+    "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+    "compile_receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
+    "compile_expires_utc": "2026-12-07T09:15:43.9657782+00:00",
+    "certificate_sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
+    "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
+    "scope": "One Administrator workflow: verify retained D228 compile receipt and 20 outputs, existing exact sole ASP.NET localhost development certificate, key and pinned signed SDK; only current-user trust of that certificate via standard dotnet dev-certs https --trust with normal owner consent; verify exact trust-store delta, unchanged personal/machine-root certificate identities, official trust check and online chain. Fresh private descriptor/shortcut preparation only, no host or browser launch, no new certificate, clean, export, machine trust, adapter/firewall/UAC changes, compilation, acquisition, CI, deployment, distribution or phase movement. One-use private attempt record; preserve partial result.",
+    "expected_evidence": "LAP_D231_READINESS JSON or actual error. Exact output/receipt, trust attempt/exit/official check and root-delta status, key/chain, current safety time/hash, port, descriptor and shortcut hashes, partial root existence. Sanitised receipt only; never publish SID, private paths, credentials, command lines or key material. REVIEW_REQUIRED is not physical approval.",
+    "recovery": "One use. Preserve local d231-attempt.json and any partial trust/root effects; reconcile before successor, no replay or automatic rollback. If compile expires, hold. Safety <=10 minutes at later separately authorised physical activation; no automatic adapter changes.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "1ba87a0a5cee6400c63e3e4a1839a0cb587c2688",
+      "commit": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    },
-    "result": "DIAGNOSTIC_COMPLETE_CONSUMED_NO_REPLAY",
-    "receipt": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_RESULT.json"
+    }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {

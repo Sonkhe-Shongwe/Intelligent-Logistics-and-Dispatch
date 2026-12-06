@@ -1,0 +1,30 @@
+{
+  "id": "LAP-D231-LOCAL-READINESS-01",
+  "authority": "D-231",
+  "state": "ISSUED",
+  "source_sha": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
+  "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+  "approval_basis_tree": "66ba13af1574fd64a47aae6408ecf2389111e7df",
+  "script_path": "scripts/local-recovery-readiness-d231.ps1",
+  "script_blob": "2d7b89873c53700e73b69da51ee5770e6684900c",
+  "script_sha256": "ed5f2146d3bb1498aea7174aed449da6de33da36ed35c1ee33af358856a51a91",
+  "marker_path": "docs/engineering/D231_LOCAL_READINESS_01_WRITE_AHEAD.json",
+  "execution_issued": true,
+  "consumed": null,
+  "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
+  "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+  "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+  "compile_receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
+  "compile_expires_utc": "2026-12-07T09:15:43.9657782+00:00",
+  "certificate_sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
+  "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
+  "scope": "One Administrator workflow: verify retained D228 compile receipt and 20 outputs, existing exact sole ASP.NET localhost development certificate, key and pinned signed SDK; only current-user trust of that certificate via standard dotnet dev-certs https --trust with normal owner consent; verify exact trust-store delta, unchanged personal/machine-root certificate identities, official trust check and online chain. Fresh private descriptor/shortcut preparation only, no host or browser launch, no new certificate, clean, export, machine trust, adapter/firewall/UAC changes, compilation, acquisition, CI, deployment, distribution or phase movement. One-use private attempt record; preserve partial result.",
+  "expected_evidence": "LAP_D231_READINESS JSON or actual error. Exact output/receipt, trust attempt/exit/official check and root-delta status, key/chain, current safety time/hash, port, descriptor and shortcut hashes, partial root existence. Sanitised receipt only; never publish SID, private paths, credentials, command lines or key material. REVIEW_REQUIRED is not physical approval.",
+  "recovery": "One use. Preserve local d231-attempt.json and any partial trust/root effects; reconcile before successor, no replay or automatic rollback. If compile expires, hold. Safety <=10 minutes at later separately authorised physical activation; no automatic adapter changes.",
+  "additional_expenditure_zar": 0,
+  "archive": {
+    "commit": "b634683b9a2134b0ed8476e19e42fd398ae79a0e",
+    "path": "CONTINUATION_STATE.json",
+    "json_pointer": "/operation"
+  }
+}
