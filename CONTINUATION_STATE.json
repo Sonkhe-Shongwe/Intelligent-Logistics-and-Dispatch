@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D233-PHYSICAL-INTERIM-OBSERVATION",
-    "parent_sha": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
+    "id": "D234-CONVENTIONAL-RUNTIME-SOURCE",
+    "parent_sha": "76f660aaeb6825799f4d75e08a7310ad49599271",
     "date": "2026-12-06",
-    "scope": "Record browser connection refusal and independent exact shortcut identity; preserve pending physical operation, no replay",
-    "state": "ISSUED"
+    "scope": "D233 retirement with unknown historical outcome; D234 conventional local preview source implementation; no owner execution",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,19 +147,20 @@
     ]
   },
   "task": {
-    "id": "D233-PHYSICAL-RECOVERY-SESSION",
-    "status": "IN_PROGRESS",
-    "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
-    "next_action": "Hold any further launch. Read existing physical-started.json/physical-result.json if present, observe exact apphost process count, port 53129 listener and lane occupancy without mutation. Reconcile actual evidence and owner GUI observation before disposition or successor. No replay or trust/build changes.",
+    "id": "D234-CONVENTIONAL-RUNTIME",
+    "status": "REVIEW",
+    "scope": "Implement bounded fictional preview startup using existing RecoveryProof host, no-argument entry, standard lifecycle, protected separate data, existing trusted HTTPS, visible errors. Preserve historical proof/CI routes and requirements. No formal P1 or physical credit.",
+    "next_action": "Verify exact source with one standing reviewed CI lane if eligible; reconcile actual CI before separate local compile/publish and ordinary preview activation. No D233 replay or new trust. Reuse existing host/dependencies; P0.19 R01–09 unchanged.",
     "read": [
-      "docs/engineering/D233_PHYSICAL_01_INTERIM_OBSERVATION.json",
-      "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
-      "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
-      "src/LaPioche.Recovery/LocalRecoveryEntry.cs",
-      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs"
+      "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
+      "docs/engineering/D233_PHYSICAL_01_DISPOSITION.json",
+      "src/LaPioche.Recovery/ConventionalRuntime.cs",
+      "src/LaPioche.Recovery/Program.cs",
+      "docs/DECISIONS.md",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "Owner reports did not open; browser refused connection. Uploaded shortcut SHA-256 and exact fixed arguments independently match D233; actual launch/reservation/result unknown. No new acceptance."
+      "Owner approved implementation of D234 research. D233 retired with pre-reservation outcome unknown, no replay. Conventional runtime source prepared, no native compile/runtime evidence yet."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +182,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
+      "commit": "76f660aaeb6825799f4d75e08a7310ad49599271",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -189,7 +190,7 @@
   "operation": {
     "id": "LAP-P019-LOCAL-PHYSICAL-01",
     "authority": "D-233",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
     "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
     "approval_basis_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
@@ -210,20 +211,22 @@
     "port": 53129,
     "marker_path": "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
     "expected_evidence": "Actual physical-result.json or actual failure/no receipt and owner account of session. No credentials, private paths or raw SID. Review exact descriptor/source/activation, all case evidence, owned exits, timing, offline/reconnect and retained data. No acceptance from preparation.",
-    "recovery": "One launch only while both deadlines valid; if expired do not launch. If held or interrupted, preserve files and reservation, reconnect original connectivity manually, report actual result. No replay, automatic retry or cleanup. If no result reconcile reservation and owner report before any successor.",
+    "recovery": "Retired, no replay. Preserve historical unknown launch outcome; separate D234 conventional runtime, new local data only.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+      "commit": "76f660aaeb6825799f4d75e08a7310ad49599271",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
     },
-    "preparation_disposition": "PREPARATION_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY"
+    "preparation_disposition": "PREPARATION_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
+    "result": "RETIRED_NO_REPLAY_UNRESOLVED_PRE_RESERVATION_OUTCOME",
+    "receipt": "docs/engineering/D233_PHYSICAL_01_DISPOSITION.json"
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority. D234 bounded conventional preview source and smallest existing eligible CI; no broader local compile/runtime authority inferred, no formal phase or acceptance changes.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {

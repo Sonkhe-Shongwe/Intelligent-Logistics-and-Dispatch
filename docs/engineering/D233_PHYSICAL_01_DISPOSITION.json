@@ -1,0 +1,19 @@
+{
+  "operation_id": "LAP-P019-LOCAL-PHYSICAL-01",
+  "authority": "D-233",
+  "activation_sha": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "56d96398553a3fd98c96f2c0b4ac6444ed581e7d69eb3e790d903dfbfbb34c50",
+  "observed": {
+    "reservation": "NOT_FOUND",
+    "terminal_result": "NOT_FOUND",
+    "process_count": 0,
+    "listener_count": 0,
+    "original_item_count": 0,
+    "restored_item_count": 0
+  },
+  "prior_observation": "docs/engineering/D233_PHYSICAL_01_INTERIM_OBSERVATION.json",
+  "disposition": "RETIRED_NO_REPLAY_UNRESOLVED_PRE_RESERVATION_OUTCOME",
+  "limits": "Owner reports application did not open. Screenshot shows no current reservation/result/process/listener or lane content; cannot establish historical invocation or exit. Owner now directs materially different D234 implementation. No success, failure-code inference or acceptance; preserve old files, source and receipt.",
+  "additional_expenditure_zar": 0
+}

@@ -37,6 +37,7 @@ static class Program
         if(args.Length>0&&args[0]=="--ci-process-parent")return await CiSynthetic.RunProcess(args);
         if(args.Length>0&&args[0]=="--ci-process-child")return await CiSynthetic.ProcessChild(args);
         if(LocalRecoveryEntry.IsFixedRoute(args))return await LocalRecoveryEntry.Dispatch(args);
+        if(args.Length==0)return await ConventionalRuntime.Run();
         if(SourceOnly()){Console.WriteLine("SOURCE_ONLY");return 2;}
         // Controller must independently verify same-user/session medium token before resume.
         using var identity=WindowsIdentity.GetCurrent();
@@ -58,9 +59,11 @@ static class Program
         using var cert=found[0];
         return await RunHost(root,fixturePath,webRoot,port,cert,null);
     }
-    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null)
+    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null,Action<string>? conventionalStage=null,string? initialPassword=null)
     {
         Need(syntheticClock is null||synthetic is not null,"CLOCK_SCOPE");
+        Need(conventionalStage is null||synthetic is null,"RUNTIME_MODE");
+        conventionalStage?.Invoke("VALIDATING_FIXTURE");
         var fbytes=File.ReadAllBytes(fixturePath);
         var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");
         Need(fixture.fixture_id=="LAP-P019-RECOVERY-1"&&fixture.fictional&&fixture.workspace=="W1"&&fixture.denied_workspace=="W2"&&fixture.initial_stock==10&&fixture.initial_cursor==0&&fixture.events.SequenceEqual(new[]{new EventSpec("E01",10,3,7),new EventSpec("E02",20,2,5),new EventSpec("E03",30,1,4)}),"FIXTURE_IDENTITY");
@@ -75,6 +78,7 @@ static class Program
         var fresh=!File.Exists(dbPath);
         Need(fresh?!File.Exists(marker):File.Exists(marker)&&File.ReadAllText(marker)==hash,"INITIALISATION_HELD");
         if(!fresh)Need(Directory.Exists(keys)&&Directory.EnumerateFiles(keys,"*.xml").Any(),"KEYS_MISSING");
+        conventionalStage?.Invoke("OPENING_DATABASE");
         SQLitePCL.Batteries_V2.Init();
         var connection=new SqliteConnectionStringBuilder{DataSource=dbPath,Mode=fresh?SqliteOpenMode.ReadWriteCreate:SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
         // Verify loaded native image before enabling WAL or seeding.
@@ -91,24 +95,28 @@ static class Program
             b.Logging.AddSimpleConsole(o=>{o.SingleLine=true;});
             b.Logging.AddFilter((category,level)=>category=="Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware"&&level>=LogLevel.Debug);
         }
+        if(conventionalStage is not null){
+            b.Logging.AddSimpleConsole(o=>o.SingleLine=true);
+            b.Logging.SetMinimumLevel(LogLevel.Warning);
+        }
         b.WebHost.UseKestrel(k=>k.Listen(IPAddress.Loopback,port,l=>l.UseHttps(cert)));
         b.Services.AddDbContext<ProofDb>(o=>o.UseSqlite(connection));
         b.Services.AddIdentity<IdentityUser,IdentityRole>(o=>{
             o.Lockout.MaxFailedAccessAttempts=3;o.Lockout.DefaultLockoutTimeSpan=TimeSpan.FromMinutes(5);
             o.Password.RequiredLength=16;
         }).AddEntityFrameworkStores<ProofDb>();
-        b.Services.AddDataProtection().SetApplicationName("LAP-P019-RECOVERY-1").PersistKeysToFileSystem(new DirectoryInfo(keys)).ProtectKeysWithDpapi();
+        b.Services.AddDataProtection().SetApplicationName(conventionalStage is null?"LAP-P019-RECOVERY-1":"LAP-D234-LOCAL-PREVIEW").PersistKeysToFileSystem(new DirectoryInfo(keys)).ProtectKeysWithDpapi();
         b.Services.Configure<SecurityStampValidatorOptions>(o=>{o.ValidationInterval=TimeSpan.Zero;if(syntheticClock is not null)o.TimeProvider=syntheticClock;});
         b.Services.ConfigureApplicationCookie(o=>{
             o.ExpireTimeSpan=TimeSpan.FromMinutes(30);o.SlidingExpiration=false;
             if(syntheticClock is not null)o.TimeProvider=syntheticClock;
             // Keep framework validation and refreshed claims, but never renew the ticket.
             o.Events.OnValidatePrincipal=async ctx=>{await SecurityStampValidator.ValidatePrincipalAsync(ctx);ctx.ShouldRenew=false;};
-            o.Cookie.Name="__Host-LapP019";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;
+            o.Cookie.Name=conventionalStage is null?"__Host-LapP019":"__Host-LapPreview";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;
             o.Events.OnRedirectToLogin=c=>{c.Response.StatusCode=401;return Task.CompletedTask;};
             o.Events.OnRedirectToAccessDenied=c=>{c.Response.StatusCode=403;return Task.CompletedTask;};
         });
-        b.Services.AddAntiforgery(o=>{o.HeaderName="X-Lap-CSRF";o.Cookie.Name="__Host-LapP019Csrf";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;});
+        b.Services.AddAntiforgery(o=>{o.HeaderName="X-Lap-CSRF";o.Cookie.Name=conventionalStage is null?"__Host-LapP019Csrf":"__Host-LapPreviewCsrf";o.Cookie.Path="/";o.Cookie.HttpOnly=true;o.Cookie.SameSite=SameSiteMode.Strict;o.Cookie.SecurePolicy=CookieSecurePolicy.Always;});
         b.Services.AddAuthorization();
         var app=b.Build();
         var store=new RecoveryStore(connection,fixture,hash);
@@ -122,8 +130,8 @@ static class Program
             var roles=scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             if(fresh){
                 Need(await db.Database.EnsureCreatedAsync(),"SEED_SCHEMA");
-                var pw=Environment.GetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD");
-                Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
+                var pw=conventionalStage is null?Environment.GetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD"):initialPassword;
+                if(conventionalStage is null)Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
                 Need(pw is not null&&pw.Length>=24,"EPHEMERAL_SEED");
                 Need((await roles.CreateAsync(new IdentityRole("writer"))).Succeeded,"ROLE_SEED");
                 var u=new IdentityUser{UserName="fictional-writer"};
@@ -264,6 +272,19 @@ static class Program
                 await app.StopAsync(timeout.Token);
                 return 0;
             } finally {await app.DisposeAsync();gate.Dispose();}
+        }
+        if(conventionalStage is not null){
+            try{
+                // Create the protected key ring before advertising a usable first launch.
+                _=app.Services.GetRequiredService<IDataProtectionProvider>().CreateProtector("preview-startup").Protect("ready");
+                Need(KeysProtected(),"KEYS_NOT_PROTECTED");
+                conventionalStage("STARTING_HTTPS");
+                await app.StartAsync();
+                conventionalStage("READY");
+                await app.WaitForShutdownAsync();
+                conventionalStage("STOPPED");
+                return 0;
+            }finally{await app.DisposeAsync();gate.Dispose();}
         }
         await app.StartAsync();
         Emit(new{stage="READY",pid=Environment.ProcessId,fixture_hash=hash,state=store.Snapshot(),keys_protected=KeysProtected(),fresh});
