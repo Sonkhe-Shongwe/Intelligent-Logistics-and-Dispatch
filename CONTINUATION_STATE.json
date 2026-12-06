@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "P2-A-INVENTORY-SLICE-01-OBSERVED",
-    "parent_sha": "a5624e36015528074eeb6f98fc9c939c1cfcc61e",
+    "id": "P2-A-NETWORK-CUSTODY-SLICE-02",
+    "parent_sha": "223e933464cd648d401921186481e65a05360967",
     "date": "2026-12-06",
-    "scope": "Reconcile successful canonical build and owner-observed inventory opening, valid custody transfer and insufficient-stock rejection",
-    "state": "RECONCILED"
+    "scope": "Extend operational inventory with second active facility, external receipts, in-transit consignments, partial receipt and confirmed return",
+    "state": "SOURCE_READY_LOCAL_BUILD_REQUIRED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -27,7 +27,7 @@
     "p2_to_p5": "AUTHORISED_SEQUENTIAL_FUNCTIONAL_EXITS",
     "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
     "p2_macro": {
-      "A": "PARTIAL_SLICE_01_FUNCTIONAL_PASS_BROADER_NETWORK_CUSTODY_PENDING",
+      "A": "PARTIAL_SLICE_01_PASS_SLICE_02_SOURCE_READY",
       "B": "NOT_RUN",
       "C": "NOT_RUN",
       "D": "NOT_RUN"
@@ -165,15 +165,17 @@
   "task": {
     "id": "P2-A-NETWORK-INVENTORY-CUSTODY",
     "status": "READY",
-    "scope": "Complete P2-A operational network and custody with active inter-facility operations and receipt/return reconciliation, preserving existing local records and the historical fixture. Slice 01 functional walkthrough passed; reservations remain P2-C.",
-    "next_action": "Implement the next coherent P2-A functional expansion: progressively extend the operational facility/location model with at least one additional active fictional facility, stock receipts and explicit in-transit/receiving custody and return reconciliation. Preserve the existing inventory movement history and opening seed; use additive schema migration and existing local app/build workflow. Reconcile existing reference fixture constraints without silently changing historical proof semantics. Verify new functionality in one consolidated next build. Observe prior LOT-001 110/10 balances and E01 committed state on next normal reopen, not a separate restart gate. Do not repeat slice 01 transfer/rejection tests merely for another checkpoint. Advance P2-B on full demonstrated P2-A exit.",
+    "scope": "Demonstrate the expanded P2-A operational network and custody workflow; advance P2-B on bounded macro exit.",
+    "next_action": "Stop app normally; preserve local changes and pull main; Build.bat and reopen same executable. Inventory should retain 260 cases, LOT-001 warehouse 110/loading bay 10, four movements, with Harbour receiving warehouse now active. Record external receipt of 20 LOT-002 cases into Atlas warehouse (total 280). Dispatch 10 LOT-001 cases from Atlas warehouse to Harbour receiving warehouse (warehouse 100, transit 10, total 280); confirm receive 6 then return 4 using the same open consignment (Harbour 6, Atlas warehouse 104, loading bay 10, transit 0, reconciled 10=6+4, total 280). This is one walkthrough; no repeat of slice 01 rejection. Observe original E01 retained if convenient. Reconcile actual results before macro acceptance. No reset or separate workspace.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "src/LaPioche.Recovery/Inventory.cs",
-      "docs/engineering/P2_A_INVENTORY_SLICE_01.md"
+      "docs/engineering/P2_A_INVENTORY_SLICE_01.md",
+      "src/LaPioche.Recovery/InventoryNetwork.cs",
+      "docs/engineering/P2_A_INVENTORY_SLICE_02.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -184,7 +186,8 @@
       "Owner screenshots show REOPENING_EXISTING_DATA, OPENING_DATABASE, STARTING_HTTPS, READY; authenticated dashboard after restart, seeded stock 10, facilities 2, employees 3, vehicles 4; E01 committed HTTP 200, stock 7, events 1, tick 10; directory shows 2 facilities and 3 employees. P1-B PASS at seeded DB reopen/login scope. Post-E01 restart not yet observed. C/D partial: fleet and customer list interactions, filter and unavailable state not yet demonstrated.",
       "P1-C/D combined evidence: owner physical dashboard/navigation/directory/transaction and applicable MILESTONE-CI-04 74/74 (navigation, fleet/customer render/filter/loading/error, API and database). Compared tested 35a13a419056d8995c1e649532bc1e295884ec2d to pre-P2 main; web UI and reference modules unchanged, same API route set; later startup changes verified locally. No claim that owner individually clicked every filter or observed outage. Post-E01 physical reopen remains pending until planned restart.",
       "P2-A first operational inventory/custody source added; no Windows build, local runtime or full P2-A acceptance yet. Historical fixture state untouched by additive inventory schema.",
-      "Owner screenshots: Build.bat restore/build succeeded 3.1s, publish 2.7s, existing database reopened and READY; inventory opened with 260 cases, three lots, two active locations, three opening movements; Cedar inactive. LOT-001 10-case transfer recorded as movement 4, warehouse 110, loading bay 10, total 260. Attempt 111 rejected with 'Insufficient stock at the selected source' and movement count remained four. Slice 01 functional walkthrough PASS. Rejected balance totals not separately visible in final screenshot; no new movement observed. Post-transfer reopen and original E01 state not shown in this walkthrough. Full P2-A macro remains incomplete; no P2 credit."
+      "Owner screenshots: Build.bat restore/build succeeded 3.1s, publish 2.7s, existing database reopened and READY; inventory opened with 260 cases, three lots, two active locations, three opening movements; Cedar inactive. LOT-001 10-case transfer recorded as movement 4, warehouse 110, loading bay 10, total 260. Attempt 111 rejected with 'Insufficient stock at the selected source' and movement count remained four. Slice 01 functional walkthrough PASS. Rejected balance totals not separately visible in final screenshot; no new movement observed. Post-transfer reopen and original E01 state not shown in this walkthrough. Full P2-A macro remains incomplete; no P2 credit.",
+      "Slice 02 source adds one active fictional distribution centre and a versioned additive network schema, external receipts and inter-facility dispatch/partial receipt/confirmed return with movement ledger and atomic quantities. Historical directory verification preserves exact original proof fixture when operational schema absent. No Windows compile or execution at publication."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

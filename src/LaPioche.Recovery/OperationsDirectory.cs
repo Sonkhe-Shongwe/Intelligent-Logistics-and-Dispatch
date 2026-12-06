@@ -55,15 +55,19 @@ INSERT INTO p_directory_schema_history VALUES(1,'directory-v1');");
     }
     static void VerifyDirectory(SqliteConnection c,SqliteTransaction t)
     {
+        // The ordinary operational host adds a versioned facility; old proof fixtures stay exact.
+        var expanded=Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_inv_network_version'")==1;
+        if(expanded)Need(Num(c,t,"SELECT count(*) FROM p_inv_network_version WHERE version=1")==1,"NETWORK_VERSION");
         Need(Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_directory_schema_history'")==1,"DIRECTORY_SCHEMA_MISSING");
         Need(Num(c,t,"SELECT count(*) FROM p_directory_schema_history")==1&&
              Num(c,t,"SELECT count(*) FROM p_directory_schema_history WHERE version=1 AND migration='directory-v1'")==1,"DIRECTORY_SCHEMA_VERSION");
         Need(Num(c,t,"SELECT count(*) FROM p_directory_workspace")==2&&
-             Num(c,t,"SELECT count(*) FROM p_facility")==3&&Num(c,t,"SELECT count(*) FROM p_employee")==4,"DIRECTORY_COUNTS");
+             Num(c,t,"SELECT count(*) FROM p_facility")== (expanded?4:3)&&Num(c,t,"SELECT count(*) FROM p_employee")==4,"DIRECTORY_COUNTS");
         foreach(var expected in DirectorySeed){
             Need(Num(c,t,"SELECT count(*) FROM p_directory_workspace WHERE id=$p0",expected.workspace)==1,"DIRECTORY_SCOPE");
             var actual=ReadDirectoryRows(c,t,expected.workspace);
-            Need(actual.facilities.SequenceEqual(expected.facilities)&&actual.employees.SequenceEqual(expected.employees),"DIRECTORY_FIXTURE");
+            var expectedFacilities=expanded&&expected.workspace=="W1"?expected.facilities.Append(NetworkFacility):expected.facilities.AsEnumerable();
+            Need(actual.facilities.SequenceEqual(expectedFacilities)&&actual.employees.SequenceEqual(expected.employees),"DIRECTORY_FIXTURE");
         }
     }
     internal DirectoryData ReadDirectory(string workspace)

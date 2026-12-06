@@ -1,10 +1,10 @@
 using Microsoft.Data.Sqlite;
 
-internal sealed record InventoryLocation(string id,string name,string facility,bool active);
+internal sealed record InventoryLocation(string id,string name,string facility,bool active,string facilityId,bool transit);
 internal sealed record InventoryLot(string id,string sku,string product,int gramsPerCase,int lengthMm,int widthMm,int heightMm);
 internal sealed record InventoryBalance(string lot,string location,int cases);
-internal sealed record InventoryMovement(long sequence,string id,string lot,string? source,string destination,int cases,string recordedUtc);
-internal sealed record InventoryData(InventoryLocation[] locations,InventoryLot[] lots,InventoryBalance[] balances,InventoryMovement[] movements);
+internal sealed record InventoryMovement(long sequence,string id,string lot,string? source,string destination,int cases,string recordedUtc,string kind,string? consignment);
+internal sealed record InventoryData(InventoryLocation[] locations,InventoryLot[] lots,InventoryBalance[] balances,InventoryMovement[] movements,InventoryConsignment[] consignments);
 internal sealed record InventoryTransfer(string? id,string? lot,string? source,string? destination,int cases);
 
 internal sealed partial class RecoveryStore
@@ -51,6 +51,7 @@ INSERT INTO p_inv_version VALUES(1);");
                 Exec(c,t,"INSERT INTO p_inv_movement(id,lot,source,destination,cases,actor,recorded_utc) VALUES($p0,$p1,NULL,'LOC-01',$p2,'opening',$p3)",seed.id,seed.lot,seed.cases,utc);
         }
         Need(Num(c,t,"SELECT count(*) FROM p_inv_version WHERE version=1")==1,"INVENTORY_VERSION");
+        InitialiseNetwork(c,t);
         t.Commit();
     }
 
@@ -61,18 +62,24 @@ INSERT INTO p_inv_version VALUES(1);");
         var lots=new List<InventoryLot>();
         var balances=new List<InventoryBalance>();
         var movements=new List<InventoryMovement>();
-        using(var cmd=Command(c,t,@"SELECT l.id,l.name,f.name,f.active FROM p_inv_location l
+        using(var cmd=Command(c,t,@"SELECT l.id,l.name,f.name,f.active,l.facility FROM p_inv_location l
 JOIN p_facility f ON f.workspace=l.workspace AND f.id=l.facility ORDER BY l.id"))
-        using(var reader=cmd.ExecuteReader())while(reader.Read())locations.Add(new(reader.GetString(0),reader.GetString(1),reader.GetString(2),reader.GetInt64(3)==1));
+        using(var reader=cmd.ExecuteReader())while(reader.Read()){
+            var id=reader.GetString(0);var transit=id==TransitLocation;
+            locations.Add(new(id,reader.GetString(1),transit?"In-transit custody":reader.GetString(2),!transit&&reader.GetInt64(3)==1,reader.GetString(4),transit));
+        }
         using(var cmd=Command(c,t,@"SELECT l.id,p.sku,p.name,p.grams,p.length_mm,p.width_mm,p.height_mm FROM p_inv_lot l
 JOIN p_inv_product p ON p.sku=l.sku ORDER BY l.id"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())lots.Add(new(reader.GetString(0),reader.GetString(1),reader.GetString(2),reader.GetInt32(3),reader.GetInt32(4),reader.GetInt32(5),reader.GetInt32(6)));
         using(var cmd=Command(c,t,"SELECT lot,location,cases FROM p_inv_balance WHERE cases<>0 ORDER BY lot,location"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())balances.Add(new(reader.GetString(0),reader.GetString(1),reader.GetInt32(2)));
-        using(var cmd=Command(c,t,"SELECT seq,id,lot,source,destination,cases,recorded_utc FROM p_inv_movement ORDER BY seq DESC"))
-        using(var reader=cmd.ExecuteReader())while(reader.Read())movements.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetString(2),reader.IsDBNull(3)?null:reader.GetString(3),reader.GetString(4),reader.GetInt32(5),reader.GetString(6)));
+        using(var cmd=Command(c,t,@"SELECT m.seq,m.id,m.lot,m.source,m.destination,m.cases,m.recorded_utc,
+COALESCE(a.kind,CASE WHEN m.source IS NULL THEN 'opening' ELSE 'transfer' END),a.consignment
+FROM p_inv_movement m LEFT JOIN p_inv_action a ON a.id=m.id ORDER BY m.seq DESC"))
+        using(var reader=cmd.ExecuteReader())while(reader.Read())movements.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetString(2),reader.IsDBNull(3)?null:reader.GetString(3),reader.GetString(4),reader.GetInt32(5),reader.GetString(6),reader.GetString(7),reader.IsDBNull(8)?null:reader.GetString(8)));
+        var consignments=ReadConsignments(c,t);
         t.Commit();
-        return new(locations.ToArray(),lots.ToArray(),balances.ToArray(),movements.ToArray());
+        return new(locations.ToArray(),lots.ToArray(),balances.ToArray(),movements.ToArray(),consignments);
     }
 
     internal (string outcome,int status) TransferInventory(InventoryTransfer request,string actor)
@@ -90,8 +97,8 @@ AND destination=$p3 AND cases=$p4 AND actor=$p5",id,lot,source,destination,reque
             return same?("already_committed",200):("operation_conflict",409);
         }
         if(Num(c,t,"SELECT count(*) FROM p_inv_lot WHERE id=$p0",lot)!=1)return ("unknown_lot",400);
-        if(Num(c,t,@"SELECT count(*) FROM p_inv_location l JOIN p_facility f ON f.workspace=l.workspace AND f.id=l.facility
-WHERE l.id IN ($p0,$p1) AND f.active=1",source,destination)!=2)return ("inactive_or_unknown_location",409);
+        if(!ActiveCustody(c,t,source)||!ActiveCustody(c,t,destination))return ("inactive_or_unknown_location",409);
+        if(FacilityOf(c,t,source)!=FacilityOf(c,t,destination))return ("use_consignment",409);
         if(Num(c,t,"SELECT COALESCE(SUM(cases),0) FROM p_inv_balance WHERE lot=$p0 AND location=$p1",lot,source)<request.cases)
             return ("insufficient_stock",409);
         Exec(c,t,@"INSERT INTO p_inv_movement(id,lot,source,destination,cases,actor,recorded_utc)

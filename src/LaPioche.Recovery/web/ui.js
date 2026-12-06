@@ -111,29 +111,54 @@ $("directory-filter").addEventListener("input",filterDirectory);
 function connection(){$("connection").textContent=navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only";}
 window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 function status(message,tone="info"){$("status").textContent=message;$("status").dataset.tone=tone;}
+let inventoryLocations=[];
+const inventoryButtons=["transfer-submit","receipt-submit","dispatch-submit","settle-submit"];
+function inventoryOptions(id,rows,label){
+    const select=$(id),prior=select.value;select.replaceChildren();
+    for(const item of rows){const opt=document.createElement("option");opt.value=item.id;opt.textContent=label(item);select.append(opt);}
+    if(rows.some(item=>item.id===prior))select.value=prior;
+}
+function updateDestinations(){
+    for(const [prefix,cross] of [["transfer",false],["dispatch",true]]){
+        const source=inventoryLocations.find(l=>l.id===$(prefix+"-source").value);
+        const destinations=source?inventoryLocations.filter(l=>l.id!==source.id&&((l.facilityId!==source.facilityId)===cross)):[];
+        inventoryOptions(prefix+"-destination",destinations,l=>l.name);
+        $(prefix+"-submit").dataset.allowed=String(destinations.length>0&&$(prefix+"-lot").options.length>0);
+    }
+    controls();
+}
 function clearInventory(message="Awaiting authorised inventory"){
     if(!inventoryEnabled)return;
-    for(const id of ["inventory-balances","inventory-locations","inventory-movements","transfer-lot","transfer-source","transfer-destination"])$(id).replaceChildren();
-    for(const id of ["inventory-total","inventory-lots","inventory-active"])$(id).textContent="—";
-    $("transfer-submit").dataset.allowed="false";$("transfer-submit").disabled=true;
+    inventoryLocations=[];
+    for(const id of ["inventory-balances","inventory-locations","inventory-movements","inventory-consignments","transfer-lot","transfer-source","transfer-destination","receipt-lot","receipt-destination","dispatch-lot","dispatch-source","dispatch-destination","settle-consignment"])$(id).replaceChildren();
+    for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit"])$(id).textContent="—";
+    for(const id of inventoryButtons){$(id).dataset.allowed="false";$(id).disabled=true;}
+    $("inventory-feedback").textContent="";
     $("inventory-status").textContent=message;
 }
 function renderInventory(data){
-    if(!data||!["locations","lots","balances","movements"].every(k=>Array.isArray(data[k])))throw Error("Invalid inventory");
+    if(!data||!["locations","lots","balances","movements","consignments"].every(k=>Array.isArray(data[k])))throw Error("Invalid inventory");
     const lots=new Map(data.lots.map(l=>[l.id,l])),locations=new Map(data.locations.map(l=>[l.id,l]));
     const name=id=>locations.get(id)?.name??id;
+    const remaining=c=>c.dispatched-c.received-c.returned;
+    const short=id=>id?id.slice(0,8):"—";
     $("inventory-total").textContent=data.balances.reduce((sum,b)=>sum+b.cases,0);
+    $("inventory-transit").textContent=data.balances.filter(b=>locations.get(b.location)?.transit).reduce((sum,b)=>sum+b.cases,0);
     $("inventory-lots").textContent=data.lots.length;
-    const active=data.locations.filter(l=>l.active);
-    $("inventory-active").textContent=active.length;
+    inventoryLocations=data.locations.filter(l=>l.active&&!l.transit);
+    $("inventory-active").textContent=inventoryLocations.length;
     directoryRows("inventory-balances",data.balances.map(b=>{const l=lots.get(b.lot);return [b.lot,l.product,name(b.location),b.cases,l.gramsPerCase/1000,[l.lengthMm,l.widthMm,l.heightMm].join(" × ")];}),6);
-    directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.active?"Active":"Inactive"]),3);
-    directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,m.lot,m.source?name(m.source):"Opening balance",name(m.destination),m.cases,new Date(m.recordedUtc).toLocaleString()]),6);
-    function options(id,rows,label){const select=$(id);select.replaceChildren();for(const item of rows){const opt=document.createElement("option");opt.value=item.id;opt.textContent=label(item);select.append(opt);}}
-    options("transfer-lot",data.lots,l=>l.id+" · "+l.product);
-    options("transfer-source",active,l=>l.name);options("transfer-destination",active,l=>l.name);
-    if(active.length>1)$("transfer-destination").selectedIndex=1;
-    $("transfer-submit").dataset.allowed=String(active.length>1&&data.lots.length>0);
+    directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.active?"Active":"Inactive"]),3);
+    directoryRows("inventory-consignments",data.consignments.map(c=>[short(c.id),c.lot,name(c.source),name(c.destination),c.dispatched,c.received,c.returned,remaining(c),remaining(c)===0?"Reconciled":c.received||c.returned?"Partially reconciled":"In transit"]),9);
+    const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned"};
+    directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString()]),8);
+    for(const prefix of ["transfer","receipt","dispatch"])inventoryOptions(prefix+"-lot",data.lots,l=>l.id+" · "+l.product);
+    for(const id of ["transfer-source","receipt-destination","dispatch-source"])inventoryOptions(id,inventoryLocations,l=>l.name);
+    $("receipt-submit").dataset.allowed=String(inventoryLocations.length>0&&data.lots.length>0);
+    const open=data.consignments.filter(c=>remaining(c)>0);
+    inventoryOptions("settle-consignment",open,c=>short(c.id)+" · "+c.lot+" · "+remaining(c)+" cases remaining");
+    $("settle-submit").dataset.allowed=String(open.length>0);
+    updateDestinations();
     $("inventory-status").textContent="Current authorised inventory · "+data.movements.length+" recorded movements";
 }
 async function loadInventory(){
@@ -216,19 +241,35 @@ document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("cl
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
     $("inventory-refresh").addEventListener("click",()=>action(()=>loadInventory()));
-    $("inventory-transfer").addEventListener("submit",ev=>{
-        ev.preventDefault();
-        const body={id:crypto.randomUUID(),lot:$("transfer-lot").value,source:$("transfer-source").value,destination:$("transfer-destination").value,cases:Number($("transfer-cases").value)};
+    for(const id of ["transfer-source","dispatch-source"])$(id).addEventListener("change",updateDestinations);
+    const messages={committed:"Movement committed.",already_committed:"Movement already committed.",insufficient_stock:"Insufficient stock at the selected source.",inactive_or_unknown_location:"Select an active custody location.",invalid_transfer:"Enter a positive quantity and different source and destination.",invalid_operation:"Enter valid movement details.",unknown_lot:"Select a valid lot.",operation_conflict:"Movement reference conflicts with an existing movement.",unknown_consignment:"Consignment not found.",exceeds_transit:"Quantity exceeds the cases remaining in transit.",use_consignment:"Use inter-facility dispatch for different facilities.",use_local_transfer:"Use local transfer within the same facility.",stock_limit:"Stock quantity exceeds the supported limit."};
+    function submitMovement(path,body,input){
         action(async()=>{
             await refreshToken();
-            const response=await request("/api/inventory/W1/transfer","POST",body);
+            const response=await request(path,"POST",body);
             if(denied(response))return;
-            const messages={committed:"Transfer committed.",already_committed:"Transfer already committed.",insufficient_stock:"Insufficient stock at the selected source.",inactive_or_unknown_location:"Select two active custody locations.",invalid_transfer:"Enter a positive quantity and different source and destination.",unknown_lot:"Select a valid lot.",operation_conflict:"Transfer reference conflicts with an existing movement."};
-            const result=messages[response.data?.outcome]??"Transfer could not be confirmed. Check movement history before retrying.";
-            if(response.status===200)$("transfer-cases").value="";
+            const result=messages[response.data?.outcome]??"Movement could not be confirmed. Check movement history before retrying.";
+            if(response.status===200)$(input).value="";
             await loadInventory();
-            if(current==="ready")status(result,response.status===200?"success":"warning");
+            if(current==="ready"){
+                $("inventory-feedback").textContent=result;
+                status(result,response.status===200?"success":"warning");
+            }
         });
+    }
+    $("inventory-transfer").addEventListener("submit",ev=>{
+        ev.preventDefault();
+        submitMovement("/api/inventory/W1/transfer",{id:crypto.randomUUID(),lot:$("transfer-lot").value,source:$("transfer-source").value,destination:$("transfer-destination").value,cases:Number($("transfer-cases").value)},"transfer-cases");
+    });
+    for(const prefix of ["receipt","dispatch"]){
+        $("inventory-"+prefix).addEventListener("submit",ev=>{
+            ev.preventDefault();
+            submitMovement("/api/inventory/W1/operation",{id:crypto.randomUUID(),kind:prefix,lot:$(prefix+"-lot").value,source:prefix==="dispatch"?$("dispatch-source").value:null,destination:$(prefix+"-destination").value,cases:Number($(prefix+"-cases").value)},prefix+"-cases");
+        });
+    }
+    $("inventory-settle").addEventListener("submit",ev=>{
+        ev.preventDefault();
+        submitMovement("/api/inventory/W1/operation",{id:crypto.randomUUID(),kind:$("settle-kind").value,consignment:$("settle-consignment").value,cases:Number($("settle-cases").value)},"settle-cases");
     });
 }
 action(()=>show());

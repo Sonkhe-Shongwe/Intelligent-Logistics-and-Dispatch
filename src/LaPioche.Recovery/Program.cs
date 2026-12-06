@@ -264,6 +264,18 @@ static class Program
                     return Results.Json(new{result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapPost("/api/inventory/W1/operation",async (HttpContext ctx,IAntiforgery anti,InventoryOperation body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    var result=store.OperateInventory(body,actor);
+                    return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
         }
         app.MapPost("/api/step/{workspace}",async (string workspace,HttpContext ctx,IAntiforgery anti,StepBody body)=>{
             if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
