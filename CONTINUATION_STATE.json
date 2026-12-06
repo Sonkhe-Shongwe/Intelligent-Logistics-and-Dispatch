@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D227-ADMISSION-FAILURE-RECONCILED",
-    "parent_sha": "a0d65f587d00d7ec6fb74cdae965b7288d40d4a0",
+    "id": "D228-COMPILE-CORRECTION-PREPARED",
+    "parent_sha": "6d63c0b009cf380983a890c292d8a5fd02a8f081",
     "date": "2026-12-06",
-    "scope": "Reconcile owner-reported WRITE_AHEAD failure and record single-workflow standing directive; no new execution",
+    "scope": "Correct stale authority literal and split admission checks; fresh compile-only successor binding; no execution",
     "state": "RECONCILED"
   },
   "phase": {
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "D227-LOCAL-COMPILE-SUCCESSOR",
-    "status": "BLOCKED",
-    "scope": "One approved current-source Administrator compile-only successor; no physical execution or new CI.",
-    "next_action": "Approve D228 one corrected compile-only successor, with all identity literals independently checked against marker, state, source and launcher; one fully resolved copy-paste command. No D227 replay or physical activation.",
+    "id": "D228-CORRECTED-LOCAL-COMPILE",
+    "status": "IN_PROGRESS",
+    "scope": "One approved corrected Administrator compile-only successor; no physical activation or CI.",
+    "next_action": "Review actual source and marker identities and independently verify positive/negative admission predicates before issuing one fully resolved owner workflow.",
     "read": [
-      "docs/engineering/D227_LOCAL_COMPILE_01_RESULT.json",
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
       "docs/DECISIONS.md",
-      "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
-      "scripts/local-compile-d227.ps1"
+      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
+      "scripts/local-compile-d228.ps1",
+      "docs/engineering/D227_LOCAL_COMPILE_01_RESULT.json"
     ],
     "after": [
-      "D227 owner-reported ADMISSION HELD: stale D-214 authority literal versus D-227 marker; no compilation or runtime. D227 consumed. Single-workflow directive recorded."
+      "Owner 'okay lets do it' approved D228 corrected compile-only successor. D227 consumed; no new local execution."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "a0d65f587d00d7ec6fb74cdae965b7288d40d4a0",
+      "commit": "6d63c0b009cf380983a890c292d8a5fd02a8f081",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -247,7 +247,7 @@
     "receipt": "docs/engineering/D227_LOCAL_COMPILE_01_RESULT.json"
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
