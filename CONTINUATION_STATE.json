@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P2-SHIPMENT-CUSTODY-INTEGRATION",
-    "parent_sha": "ccc83301879b1261a5e86395de0d218a3dc94b00",
+    "id": "D240-P3-LOCAL-INTELLIGENT-DISPATCH-SLICE-01",
+    "parent_sha": "e71ac57e8f9b578dd31b8412f9a0c0dc1d114f8b",
     "date": "2026-12-06",
-    "scope": "Integrate published plans, shipment departure/partial delivery/return/closure, stock reservations and bounded cargo geometry",
+    "scope": "Local geography schematic, fictional lane estimates, deterministic comparative planning and transactionally validated candidate publication",
     "state": "SOURCE_READY_INTEGRATED_VERIFICATION_PENDING"
   },
   "phase": {
@@ -31,6 +31,12 @@
       "B": "PARTIAL_RESOURCE_SHIFT_CARGO_SCREENING_SOURCE_READY",
       "C": "PARTIAL_ORDER_SHIPMENT_CUSTODY_SOURCE_READY",
       "D": "PARTIAL_MANUAL_DISPATCH_SHIPMENT_FUEL_SOURCE_READY"
+    },
+    "p3_macro": {
+      "A": "PARTIAL_NINE_PROVINCE_SCHEMATIC_SOURCE_READY",
+      "B": "PARTIAL_LOCAL_FICTIONAL_LANE_ESTIMATE_SOURCE_READY",
+      "C": "PARTIAL_MANAGED_COMPARATIVE_HEURISTIC_SOURCE_READY",
+      "D": "PARTIAL_ATOMIC_CANDIDATE_PUBLICATION_SOURCE_READY"
     }
   },
   "research": {
@@ -163,10 +169,10 @@
     ]
   },
   "task": {
-    "id": "P3-INTELLIGENT-DISPATCH-SOURCE",
+    "id": "P3-P4-INTEGRATED-DEVELOPMENT",
     "status": "READY",
-    "scope": "Continue D240 source sequence with fictional geography, labelled estimates and managed C# optimisation; integrate candidate publication with existing planning validation.",
-    "next_action": "Continue P3 source without owner test. Build a bounded fictional network visualisation and explicit estimate provenance, then managed C# deterministic candidate generation and compare to manual plans; reuse independent publication checks. Preserve original geography/provider/road-suitability boundaries. Consolidate integrated P2/P3 developer checks and owner walkthrough later. P2 earned acceptance remains 1/4.",
+    "scope": "Continue local-first intelligent dispatch and simulation under D240; preserve pending integrated verification and original geography requirements.",
+    "next_action": "Continue with P4 simulation clock and scheduler, journey milestones and synthetic execution events tied to published plans, with persistent event history and recovery. P3 first bounded source slice implemented; actual basemap/provider rights, larger network fixture, multi-stop/split optimisation, full road suitability and integrated developer/runtime checks remain pending. No owner build requested until consolidated handoff.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
@@ -177,7 +183,9 @@
       "src/LaPioche.Recovery/OperationalDispatch.cs",
       "docs/engineering/P2_INTEGRATED_PLANNING.md",
       "src/LaPioche.Recovery/ShipmentExecution.cs",
-      "docs/engineering/P2_SHIPMENT_EXECUTION.md"
+      "docs/engineering/P2_SHIPMENT_EXECUTION.md",
+      "src/LaPioche.Recovery/IntelligentDispatch.cs",
+      "docs/engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -193,7 +201,8 @@
       "P2-A slice 02 owner screenshots show existing 260 cases and original 110/10 transfer retained after normal rebuild/reopen, four original movements, three active custody locations. Actual external receipt was 20 LOT-001 (not planned LOT-002). Dispatch 10 into transit consignment bf5ef3fa, then receipt 6 at Harbour and return 4 at Atlas. Final total 280, transit 0, movement count 8; LOT-001 Atlas warehouse 124, loading bay 10, Harbour 6; prior 80 canned food/60 paper shown at intermediate stage. P2-A bounded macro PASS. Exact local HEAD, E01 reopen and post-consignment restart not independently observed; original acceptance clauses and national/address/window/reservation/trip/simulation work retained.",
       "P2-B source slice adds operational resource overlay, three fictional drivers, maintenance start/complete and separate release, duty status, credential expiry screening, inactive facility/asset exclusion, unknown odometer display. Historical proof data retained; no compile or runtime test at publication. Full resource compatibility, credentials/shift intervals and assignment eligibility remain.",
       "D240 owner requests continued building and end testing. P2-B/C/D source expanded: shifts, order reservation, split manual plans, cancellation, same-facility resource and credential checks, fictional compatible trailer pair, interval overlap and payload screening, persistent manual fuel assumptions. Existing stock movement respects reservations. Not compiled or run; no acceptance earned.",
-      "D240 source integrates shipment custody: planned quantity moves reserved stock to transit at confirmed departure; accepted delivery moves to separately labelled delivered custody, confirmed return restores stock and re-reserves outstanding demand; explicit closure after all cases accounted and depot return confirmation releases resource hold. Additive views, event ID checks, cargo grid screening and UI reservation visibility. Manual fictional event timing, no actual route/inspection evidence or legal claim. Not compiled or runtime tested."
+      "D240 source integrates shipment custody: planned quantity moves reserved stock to transit at confirmed departure; accepted delivery moves to separately labelled delivered custody, confirmed return restores stock and re-reserves outstanding demand; explicit closure after all cases accounted and depot return confirmation releases resource hold. Additive views, event ID checks, cargo grid screening and UI reservation visibility. Manual fictional event timing, no actual route/inspection evidence or legal claim. Not compiled or runtime tested.",
+      "D240 P3 source: nine-province schematic and filter-linked W1 locations, four explicitly fictional round-trip lane assumptions, deterministic reference-order vs earliest-deadline/largest-load greedy candidates, fixed horizon/fuel assumptions, explicit omitted demand, candidate fingerprint and atomic current-state publication through shared manual validator. One truck-only trip/order/run, max 40 orders/4000 slot checks. No external provider or road-route claim; actual basemap/national-scale and richer optimiser deferred for progressive implementation. Source not compiled/runtime tested; no acceptance awarded."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

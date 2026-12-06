@@ -264,6 +264,25 @@ static class Program
                     return Results.Json(new{result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapGet("/api/geography/W1",async (HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    return Results.Json(store.ReadGeography());
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/optimise/W1/{operation}",async (HttpContext ctx,IAntiforgery anti,string operation,OptimiseRequest body)=>{
+                if(operation!="preview"&&operation!="publish")return Results.NotFound();
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    var result=store.Optimise(body,operation=="publish");
+                    return Results.Json(new{result.result,result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapPost("/api/shipments/W1",async (HttpContext ctx,IAntiforgery anti,ShipmentAction body)=>{
                 if(!await Csrf(ctx,anti))return Results.StatusCode(403);
                 var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);

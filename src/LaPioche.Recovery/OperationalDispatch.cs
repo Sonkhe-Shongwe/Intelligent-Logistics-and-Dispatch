@@ -103,6 +103,18 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE id=$p0 OR (driver=$p1 AND start_utc<$p3 AND end_utc>$p2)",id,driver,start,end)>0)return ("shift_overlap",409);
             Exec(c,t,"INSERT INTO p_ops_shift VALUES($p0,'W1',$p1,$p2,$p3)",id,driver,start,end);
         }else if(a.kind=="publish"){
+            var result=ValidateAndInsertPlan(c,t,a,id,start,end);
+            if(result.status!=200)return result;
+        }else if(a.kind=="cancel_plan"){
+            if(Num(c,t,"SELECT count(*) FROM p_ops_shipment WHERE plan=$p0",id)>0)return ("departure_history",409);
+            if(Exec(c,t,"UPDATE p_ops_plan SET status='Cancelled' WHERE id=$p0 AND status='Published'",id)!=1)return ("invalid_reference",409);
+        }else return ("invalid_input",400);
+        t.Commit();return ("committed",200);
+    }
+
+    // The ordinary manual publication and optimiser both use this transaction-scoped validator.
+    static (string outcome,int status) ValidateAndInsertPlan(SqliteConnection c,SqliteTransaction t,PlanningAction a,string id,string? start,string? end)
+    {
             if(a.cases<1||a.cases>1000000||start is null||end is null||string.CompareOrdinal(start,end)>=0||
                a.distanceKm<1||a.distanceKm>10000||a.litresPer100<1||a.litresPer100>200||a.priceCents<1||a.priceCents>100000)return ("invalid_input",400);
             if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE id=$p0",id)>0)return ("reference_exists",409);
@@ -110,7 +122,8 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(Num(c,t,"SELECT count(*) FROM p_ops_order WHERE id=$p0 AND status='Reserved' AND window_start<=$p1 AND window_end>=$p2",order,start,end)!=1)return ("order_window",409);
             var source=Scalar(c,t,"SELECT source FROM p_ops_order WHERE id=$p0",order);
             var lot=Scalar(c,t,"SELECT lot FROM p_ops_order WHERE id=$p0",order);
-            if(!ActiveCustody(c,t,source))return ("invalid_reference",409);
+            if(!ActiveCustody(c,t,source)||Num(c,t,@"SELECT count(*) FROM p_ops_order o JOIN p_customer c ON c.workspace=o.workspace AND c.id=o.customer WHERE o.id=$p0 AND c.active=1",order)!=1)return ("invalid_reference",409);
+            if(CasesAt(c,t,lot,source)<ReservedCases(c,t,lot,source))return ("insufficient_stock",409);
             var outstanding=Num(c,t,@"SELECT cases-allocated FROM p_ops_order_progress WHERE id=$p0",order);
             if(a.cases>outstanding)return ("exceeds_order",409);
             var facility=FacilityOf(c,t,source);
@@ -119,28 +132,27 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",driver,start,end)!=1)return ("outside_shift",409);
             // Only this explicitly modelled fictional combination is admitted. No real-road claim.
             if(trailer is not null&&(vehicle!="VEH-01"||trailer!="VEH-02"||!VehicleAvailable(c,t,trailer,facility,"Trailer")))return ("incompatible_trailer",409);
-            var payload=Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",vehicle);
-            if(trailer is not null)payload=Math.Min(payload,Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",trailer));
-            var grams=Num(c,t,"SELECT p.grams FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
-            if((long)grams*a.cases>(long)payload*1000)return ("payload_exceeded",409);
-            // Fictional conservative uniform-case grid, fixed upright orientation.
-            // Unknown cargo dimensions never imply capacity.
-            var box=vehicle=="VEH-01"?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
-            if(trailer is not null)box=(L:6000,W:2400,H:2400); // bounded model for the reviewed fictional pair
-            var l=Num(c,t,"SELECT p.length_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
-            var w=Num(c,t,"SELECT p.width_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
-            var h=Num(c,t,"SELECT p.height_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
-            if(a.cases>(long)Math.Max((box.L/l)*(box.W/w),(box.L/w)*(box.W/l))*(box.H/h))return ("cargo_space_exceeded",409);
+            var limit=CargoLimit(c,t,vehicle,trailer,lot);
+            if(a.cases>limit)return ("cargo_capacity_exceeded",409);
             if(Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE status='Published'
 AND ((start_utc<$p1 AND end_utc>$p0) OR (departed_utc IS NOT NULL AND closed_utc IS NULL))
 AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3 OR ($p4 IS NOT NULL AND (vehicle=$p4 OR trailer=$p4)))",
                 start,end,vehicle,driver,(object?)trailer??DBNull.Value)>0)return ("resource_overlap",409);
             Exec(c,t,@"INSERT INTO p_ops_plan VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published')",
                 id,order,a.cases,vehicle,driver,(object?)trailer??DBNull.Value,start,end,a.distanceKm,a.litresPer100,a.priceCents);
-        }else if(a.kind=="cancel_plan"){
-            if(Num(c,t,"SELECT count(*) FROM p_ops_shipment WHERE plan=$p0",id)>0)return ("departure_history",409);
-            if(Exec(c,t,"UPDATE p_ops_plan SET status='Cancelled' WHERE id=$p0 AND status='Published'",id)!=1)return ("invalid_reference",409);
-        }else return ("invalid_input",400);
-        t.Commit();return ("committed",200);
+        return ("committed",200);
+    }
+
+    static int CargoLimit(SqliteConnection c,SqliteTransaction t,string vehicle,string? trailer,string lot)
+    {
+        var payload=Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",vehicle);
+        if(trailer is not null)payload=Math.Min(payload,Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",trailer));
+        var box=vehicle=="VEH-01"?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
+        if(trailer is not null)box=(L:6000,W:2400,H:2400);
+        var grams=Num(c,t,"SELECT p.grams FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+        var l=Num(c,t,"SELECT p.length_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+        var w=Num(c,t,"SELECT p.width_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+        var h=Num(c,t,"SELECT p.height_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+        return (int)Math.Min((long)payload*1000/grams,(long)Math.Max((box.L/l)*(box.W/w),(box.L/w)*(box.W/l))*(box.H/h));
     }
 }

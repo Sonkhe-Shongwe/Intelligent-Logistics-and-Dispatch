@@ -11,6 +11,8 @@ if(inventoryEnabled){
     $("workspace-nav").insertBefore(link,$("workspace-nav").querySelector('a[href="#fleet"]'));
     screenNames.set("planning","Orders & manual dispatch");$("planning").setAttribute("data-workspace-screen","");
     const planningLink=document.createElement("a");planningLink.href="#planning";planningLink.textContent="Orders & manual dispatch";$("workspace-nav").insertBefore(planningLink,$("workspace-nav").querySelector('a[href="#dispatch"]'));
+    screenNames.set("intelligence","Operations map & optimisation");$("intelligence").setAttribute("data-workspace-screen","");
+    const geoLink=document.createElement("a");geoLink.href="#intelligence";geoLink.textContent="Operations map & optimisation";$("workspace-nav").insertBefore(geoLink,$("workspace-nav").querySelector('a[href="#dispatch"]'));
     screenNames.set("resources","Fleet & workforce");$("resources").setAttribute("data-workspace-screen","");
     const resourceLink=document.createElement("a");resourceLink.href="#resources";resourceLink.textContent="Fleet & workforce";
     $("workspace-nav").insertBefore(resourceLink,$("workspace-nav").querySelector('a[href="#customers"]'));
@@ -248,8 +250,81 @@ async function loadPlanning(){
         $("planning-status").textContent="Current authorised fictional planning records";
     }catch{clearPlanning("Planning unavailable. Refresh to try again.");}
 }
+const provinceAnchors={"Western Cape":[190,390],"Northern Cape":[215,235],"Eastern Cape":[380,365],"Free State":[425,230],"North West":[350,145],"Gauteng":[510,145],"Limpopo":[545,65],"Mpumalanga":[640,155],"KwaZulu-Natal":[630,300]};
+let geography=null,optimisePreview=null,optimiseInputs=null;
+function clearOptimiser(){
+    optimisePreview=null;optimiseInputs=null;
+    for(const id of ["opt-comparison","opt-trips","opt-unserved"])$(id).replaceChildren();
+    $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;
+    $("opt-feedback").textContent="";
+}
+function clearGeography(message="Awaiting authorised network"){
+    if(!inventoryEnabled)return;
+    geography=null;
+    for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node"])$(id).replaceChildren();
+    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";
+    $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
+}
+function renderGeography(){
+    if(!geography)return;
+    const nodes=geography.nodes.filter(n=>(!$("geo-province").value||n.province===$("geo-province").value)&&(!$("geo-type").value||n.kind===$("geo-type").value)&&(!$("geo-active").value||String(n.active)===$("geo-active").value));
+    const key=n=>n.kind+":"+n.id,svg=$("geo-map"),ns="http://www.w3.org/2000/svg";
+    const selected=$("geo-node").value;
+    inventoryOptions("geo-node",[{id:"",name:"Select a location"},...nodes.map(n=>({id:key(n),name:n.id+" · "+n.name}))],n=>n.name);
+    $("geo-node").value=nodes.some(n=>key(n)===selected)?selected:"";
+    const chosen=nodes.find(n=>key(n)===$("geo-node").value);
+    $("geo-selection").textContent=chosen?[chosen.id,chosen.name,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a location.";
+    svg.replaceChildren();
+    function add(tag,attrs,content){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;svg.append(e);return e;}
+    for(const [name,[x,y]] of Object.entries(provinceAnchors)){
+        add("rect",{x:x-67,y:y-32,width:134,height:64,rx:10,class:"geo-province"});
+        add("text",{x,y:y-12,"text-anchor":"middle",class:"geo-label"},name);
+    }
+    const points=new Map(),groups={};
+    for(const n of nodes){if(!provinceAnchors[n.province])continue;const group=groups[n.province]??(groups[n.province]=[]);group.push(n);}
+    for(const [province,group] of Object.entries(groups)){
+        const [x,y]=provinceAnchors[province];group.forEach((n,i)=>points.set(key(n),[x+(i-(group.length-1)/2)*25,y+12]));
+    }
+    if(chosen)for(const lane of geography.lanes){
+        const a="Facility:"+lane.facility,b="Customer:"+lane.customer;
+        if((key(chosen)===a||key(chosen)===b)&&points.has(a)&&points.has(b)){
+            const [x1,y1]=points.get(a),[x2,y2]=points.get(b);
+            add("line",{x1,y1,x2,y2,class:"geo-link"});
+        }
+    }
+    for(const n of nodes){
+        const pos=points.get(key(n));if(!pos)continue;
+        const [x,y]=pos,attrs={class:"geo-point "+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
+        const marker=n.kind==="Facility"?add("rect",{...attrs,x:x-9,y:y-9,width:18,height:18,rx:2}):add("circle",{...attrs,cx:x,cy:y,r:9});
+        const title=document.createElementNS(ns,"title");title.textContent=n.name+" · "+n.id;marker.append(title);
+        const select=()=>{$("geo-node").value=key(n);renderGeography();};
+        marker.addEventListener("click",select);marker.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
+    }
+    directoryRows("geo-nodes",nodes.map(n=>[n.id,n.name,n.kind,n.province,n.active?"Active":"Inactive"]),5);
+    const keys=new Set(nodes.map(key));
+    const lanes=geography.lanes.filter(l=>keys.has("Facility:"+l.facility)&&keys.has("Customer:"+l.customer)&&(!chosen||key(chosen)==="Facility:"+l.facility||key(chosen)==="Customer:"+l.customer));
+    directoryRows("geo-lanes",lanes.map(l=>[l.facility,l.customer,l.roundTripKm,l.minutes,l.provenance]),5);
+}
+async function loadGeography(){
+    if(!inventoryEnabled)return;
+    clearGeography("Loading local network…");
+    try{
+        const r=await request("/api/geography/W1");if(denied(r))return;
+        if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes))throw Error("Network unavailable");
+        geography=r.data;$("geo-status").textContent=geography.providerState;
+        $("opt-preview").dataset.allowed="true";renderGeography();
+    }catch{clearGeography("Network data unavailable. Core operations remain separate.");}
+}
+function renderOptimiser(){
+    if(!optimisePreview)return;
+    const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString();
+    directoryRows("opt-comparison",[d.baseline,d.optimised].map(a=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model"]),7);
+    directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);
+    directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
+    $("opt-publish").dataset.allowed=String(choice.trips.length>0);controls();
+}
 function clear(){
-    clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();clearPlanning();
+    clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();clearPlanning();clearGeography();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
@@ -303,6 +378,7 @@ async function show(message="Workspace state refreshed.",tone="success"){
     await loadInventory();
     if(current==="ready")await loadResources();
     if(current==="ready")await loadPlanning();
+    if(current==="ready")await loadGeography();
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
 async function action(fn){if(busy)return;busy=true;controls();try{await fn();}catch{mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}finally{busy=false;controls();}}
@@ -320,10 +396,22 @@ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",(
 document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
+    for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
+    for(const id of ["geo-province","geo-type","geo-active","geo-node"])$(id).addEventListener("change",renderGeography);
+    $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));
+    $("opt-strategy").addEventListener("change",renderOptimiser);
+    for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);
+    $("optimise-form").addEventListener("submit",ev=>{ev.preventDefault();clearOptimiser();
+        const body={start:new Date($("opt-start").value).toISOString(),end:new Date($("opt-end").value).toISOString(),litresPer100:Number($("opt-rate").value),priceCents:Math.round(Number($("opt-price").value)*100)};
+        action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/preview","POST",body);if(denied(r))return;
+            if(r.status!==200||!r.data?.result){$("opt-feedback").textContent="Cannot compare: "+(r.data?.outcome??"unavailable");return;}
+            optimiseInputs=body;optimisePreview=r.data.result;renderOptimiser();$("opt-feedback").textContent="Preview only. "+optimisePreview.provenance;});
+    });
+    $("opt-publish").addEventListener("click",()=>{if(!optimisePreview||!optimiseInputs)return;const body={...optimiseInputs,fingerprint:optimisePreview.fingerprint,strategy:$("opt-strategy").value};action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected fictional plans published.":"Nothing published: "+(r.data?.outcome??"unavailable")+". Compare again.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});});
     $("planning-refresh").addEventListener("click",()=>action(()=>show()));
     const time=id=>new Date($(id).value).toISOString();
     function submitPlanning(body){action(async()=>{await refreshToken();const r=await request("/api/planning/W1","POST",body);if(denied(r))return;
-        const messages={cargo_space_exceeded:"Cases exceed the fictional upright cargo grid.",departure_history:"A departed shipment requires exception or return handling; it cannot be cancelled.",committed:"Planning change committed.",insufficient_stock:"Insufficient unreserved stock.",order_window:"Order not reserved or plan is outside its delivery window.",exceeds_order:"Quantity exceeds unplanned order demand.",outside_shift:"Plan must fit one driver shift.",shift_overlap:"Shift overlaps an existing roster interval.",resource_overlap:"Vehicle, trailer or driver already booked for this interval.",vehicle_unavailable:"Truck unavailable or at a different facility.",driver_unavailable:"Driver off duty, credential invalid or different facility.",incompatible_trailer:"Trailer combination not supported or unavailable.",payload_exceeded:"Payload exceeds fictional rating.",cancel_plans_first:"Cancel published plans before cancelling the order.",invalid_input:"Enter valid quantities and times.",invalid_reference:"Record inactive or unknown.",reference_exists:"Reference already exists."};
+        const messages={cargo_capacity_exceeded:"Cases exceed the fictional payload or upright cargo capacity.",cargo_space_exceeded:"Cases exceed the fictional upright cargo grid.",departure_history:"A departed shipment requires exception or return handling; it cannot be cancelled.",committed:"Planning change committed.",insufficient_stock:"Insufficient unreserved stock.",order_window:"Order not reserved or plan is outside its delivery window.",exceeds_order:"Quantity exceeds unplanned order demand.",outside_shift:"Plan must fit one driver shift.",shift_overlap:"Shift overlaps an existing roster interval.",resource_overlap:"Vehicle, trailer or driver already booked for this interval.",vehicle_unavailable:"Truck unavailable or at a different facility.",driver_unavailable:"Driver off duty, credential invalid or different facility.",incompatible_trailer:"Trailer combination not supported or unavailable.",payload_exceeded:"Payload exceeds fictional rating.",cancel_plans_first:"Cancel published plans before cancelling the order.",invalid_input:"Enter valid quantities and times.",invalid_reference:"Record inactive or unknown.",reference_exists:"Reference already exists."};
         const message=messages[r.data?.outcome]??"Planning change not confirmed.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("planning-feedback").textContent=message;});}
     $("shipment-form").addEventListener("submit",ev=>{ev.preventDefault();const body={id:crypto.randomUUID(),plan:$("shipment-plan").value,kind:$("shipment-kind").value,cases:Number($("shipment-cases").value),confirmed:$("shipment-confirmed").checked};action(async()=>{await refreshToken();const r=await request("/api/shipments/W1","POST",body);if(denied(r))return;const messages={committed:"Shipment event recorded.",already_committed:"Event already recorded.",quantity_mismatch:"Departure quantity must match published plan.",unresolved_custody:"Account for every dispatched case before closing.",exceeds_transit:"Quantity exceeds outstanding custody.",resource_overlap:"An earlier shipment still holds these resources.",vehicle_unavailable:"Vehicle unavailable.",driver_unavailable:"Driver unavailable.",outside_shift:"Plan outside roster.",incompatible_trailer:"Trailer unavailable.",invalid_reference:"Invalid plan or custody location.",already_departed:"Shipment already departed.",shipment_not_open:"Shipment not open.",insufficient_stock:"Reserved stock unavailable.",invalid_input:"Confirm the event and enter a valid quantity."};const msg=messages[r.data?.outcome]??"Shipment change not confirmed.";await show(msg,r.status===200?"success":"warning");if(current==="ready")$("shipment-feedback").textContent=msg;});});
     $("order-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"create_order",id:crypto.randomUUID(),customer:$("order-customer").value,lot:$("order-lot").value,source:$("order-source").value,cases:Number($("order-cases").value),start:time("order-start"),end:time("order-end")});});

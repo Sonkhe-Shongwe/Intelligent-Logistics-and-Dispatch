@@ -41,6 +41,23 @@
 <p id="inventory-feedback" role="status" aria-live="polite"></p>
 <h3>Custody movement history</h3><div class="table-scroll"><table><thead><tr><th>Sequence</th><th>Type</th><th>Lot</th><th>From</th><th>To</th><th>Cases</th><th>Consignment</th><th>Recorded (local time)</th></tr></thead><tbody id="inventory-movements"></tbody></table></div>
 </section>
+<section id="intelligence" hidden class="panel" aria-labelledby="intelligence-title">
+<div class="section-head"><div><div class="eyebrow">INTELLIGENT DISPATCH</div><h2 id="intelligence-title">Operations map &amp; plan comparison</h2></div><button id="geo-refresh" type="button">Refresh network</button></div>
+<p id="geo-status" role="status">Awaiting authorised network</p>
+<p class="muted">Nine-province schematic, not a basemap. Nodes use province-level illustrative positions, not site coordinates. Dashed links represent fictional scenarios only, never navigable roads.</p>
+<div class="inventory-form"><label>Province<select id="geo-province"><option value="">All provinces</option></select></label><label>Type<select id="geo-type"><option value="">All types</option><option>Facility</option><option>Customer</option></select></label><label>Status<select id="geo-active"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select></label></div>
+<div class="geo-layout"><svg id="geo-map" viewBox="0 0 760 470" role="group" aria-label="Fictional South African province network schematic"></svg><div><h3>Selected location</h3><p id="geo-selection">Select a location on the schematic or in the list.</p><label for="geo-node">Location</label><select id="geo-node"></select></div></div>
+<div class="table-scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Province</th><th>Status</th></tr></thead><tbody id="geo-nodes"></tbody></table></div>
+<h3>Fictional round-trip estimate matrix</h3><div class="table-scroll"><table><thead><tr><th>Origin facility</th><th>Customer</th><th>Scenario km</th><th>Minutes</th><th>Provenance</th></tr></thead><tbody id="geo-lanes"></tbody></table></div>
+<h3>Compare dispatch strategies</h3><p class="muted">Same reserved demand, shifts, eligibility, lane assumptions and fuel prices for both strategies. One truck-only trip per order per run; no guarantee of optimality. All omitted cases are listed. Preview does not write plans.</p>
+<form id="optimise-form" class="inventory-form"><label>Horizon start<input id="opt-start" type="datetime-local" required></label><label>Horizon end<input id="opt-end" type="datetime-local" required></label><label>L / 100 km<input id="opt-rate" type="number" min="1" max="200" value="32" required></label><label>R / litre<input id="opt-price" type="number" min=".01" max="1000" step=".01" value="22" required></label><button id="opt-preview" type="submit" class="primary" data-allowed="false">Compare plans</button></form>
+<p id="opt-feedback" role="status" aria-live="polite"></p>
+<div class="table-scroll"><table><thead><tr><th>Strategy</th><th>Trips</th><th>Cases served</th><th>Unserved</th><th>Scenario km</th><th>Estimated fuel (R)</th><th>Search</th></tr></thead><tbody id="opt-comparison"></tbody></table></div>
+<label>Inspect or publish strategy<select id="opt-strategy"><option value="optimised">Earliest deadline / largest feasible load</option><option value="baseline">Reference-order first feasible</option></select></label>
+<div class="table-scroll"><table><thead><tr><th>Order</th><th>Truck</th><th>Driver</th><th>Cases</th><th>Start</th><th>End</th><th>km</th><th>Fuel (R)</th></tr></thead><tbody id="opt-trips"></tbody></table></div>
+<h3>Unserved demand</h3><div class="table-scroll"><table><thead><tr><th>Order</th><th>Cases</th><th>Reason</th></tr></thead><tbody id="opt-unserved"></tbody></table></div>
+<button id="opt-publish" type="button" class="primary" data-allowed="false">Publish selected fictional plans</button>
+</section>
 <section id="planning" hidden class="panel" aria-labelledby="planning-title">
 <div class="section-head"><div><div class="eyebrow">OPERATIONAL PLANNING</div><h2 id="planning-title">Orders &amp; manual dispatch</h2></div><button id="planning-refresh" type="button">Refresh planning</button></div>
 <p class="muted">Fictional planning only. Publication reserves resources and stock, not actual departure or approval for real roads. Times are local to the browser; fuel inputs are illustrative manual assumptions.</p>
