@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D237-INTEGRATION-CI-04-ISSUED",
-    "parent_sha": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
+    "id": "D237-CI04-RECONCILED-LOCAL-COMPILE-ISSUED",
+    "parent_sha": "878543110fac65cc0c8d093761ec1e39c05f9adc",
     "date": "2026-12-06",
-    "scope": "Approve D237 and issue one exact-source corrected native Windows regression",
+    "scope": "Reconcile native CI04 success and issue already approved exact-source local compile",
     "state": "ISSUED"
   },
   "phase": {
@@ -147,20 +147,19 @@
     ]
   },
   "task": {
-    "id": "D237-READ-ONLY-ADMIN-GROUP-VERIFICATION",
+    "id": "D237-LOCAL-COMPILE",
     "status": "IN_PROGRESS",
-    "scope": "One approved D237 CI04, then exact-source Administrator compile and ordinary preview launch on verified results.",
-    "next_action": "Reconcile first-attempt CI04 native T01–03 and 40 retained cases. On PASS issue exact-source local compile-only successor using D235 transport, then ordinary Explorer launch after receipt review. No additional approval within D237 scope. On failure preserve evidence and hold.",
+    "scope": "One D237 exact-source Administrator compile-only operation using successful D235 transport, 30 pinned source files/273643 bytes, distinct LocalAppData stage, existing signed SDK/runtime and 13 retained archives, fresh full NuGet audit, locked restore, 9 build documents, 2 imports, native/static/output hashes, 512 MiB staging and 15-minute budget. No working-copy modification, new acquisition, installation, trust/UAC changes, elevated runtime, extra CI, distribution, cleanup or acceptance changes. On reviewed compile receipt, one ordinary non-elevated Explorer launch of verified RecoveryProof.exe with existing trusted HTTPS, private fictional preview data/logs only. No repeat or descriptor.",
+    "next_action": "Owner executes one pinned Administrator PowerShell compile-only handoff, returns LAP_D237_COMPILE. Review actual outputs then issue one normal Explorer launch within D237 approval. No replay or elevated runtime.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_REQUEST.json",
+      "docs/continuation/INTEGRATION_CI_04_RESULT.json",
+      "docs/engineering/D237_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "scripts/local-compile-d237.ps1",
       "docs/engineering/D237_READ_ONLY_ADMIN_GROUP_CORRECTION.md",
-      "src/LaPioche.Recovery/LocalRecoveryProcess.cs",
-      "src/LaPioche.Recovery/CiSynthetic.cs",
-      "scripts/integration-ci.ps1",
       "docs/DECISIONS.md"
     ],
     "after": [
-      "D237 explicit approval; prior CI03 consumed. No new privileges or dependencies. CI04 issued; local compilation NOT_RUN."
+      "CI04 first attempt PASS, T01–03 and all 40 retained regressions, clean locked build/audit. D237 compile handoff issued, native parser/local build not yet observed. P0 unchanged."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,42 +181,70 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
+      "commit": "878543110fac65cc0c8d093761ec1e39c05f9adc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-D235-LOCAL-PREVIEW-01",
-    "authority": "D-235",
-    "state": "RECONCILED",
-    "source_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
-    "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
-    "compile_activation": "7d20c9395a24c0075f61f39180048dd391999f3e",
-    "compile_operation": "LAP-D235-LOCAL-COMPILE-01",
-    "compile_receipt": "docs/engineering/D235_LOCAL_COMPILE_01_RESULT.json",
-    "compile_completed_utc": "2026-12-06T11:35:13.5640953+00:00",
-    "stage_name": "LaPioche_D235_LocalCompile_01",
-    "apphost": "RecoveryProof.exe",
-    "apphost_sha256": "f1f865d1c7786bcd28221da0beb13bfa0c840aac7410b5c80e1f326d29880d8e",
-    "managed_dll_sha256": "79fe724e523e281e4a5ab1aff65a858710efdfaf6a77b45c9eb082f71929f5c4",
-    "output_count": 20,
-    "port": 53130,
-    "marker_path": "docs/engineering/D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json",
+    "id": "LAP-D237-LOCAL-COMPILE-01",
+    "authority": "D-237",
+    "state": "ISSUED",
+    "source_sha": "878543110fac65cc0c8d093761ec1e39c05f9adc",
+    "source_tree": "a479edbaac3b297651ecde671500250ff414528a",
+    "approval_basis_sha": "878543110fac65cc0c8d093761ec1e39c05f9adc",
+    "script_path": "scripts/local-compile-d237.ps1",
+    "script_blob": "275dc10ba87ac4b129cf606eafebc7ee58cafe30",
+    "script_sha256": "4521e28020d4d80da1c558fba284ac747e79137c49d0dc7d3f9224201b70d988",
+    "marker_path": "docs/engineering/D237_LOCAL_COMPILE_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": true,
-    "scope": "One normal non-elevated Explorer double-click of D235 publish/RecoveryProof.exe, no arguments. Existing trusted HTTPS only, new D234 private fictional preview data/logs only, first-launch password shown privately; owner confirms READY and normal browser login/six-screen shell, graceful Ctrl+C. No administrator runtime, trust changes, provider traffic, cleanup, repeat launch, new build, CI, distribution, phase or physical acceptance.",
-    "expected_evidence": "Actual READY or HELD stage/code (password excluded), ordinary browser screenshot after login with no secret, startup log if held; graceful shutdown evidence when owner stops. No private paths or credentials. No R01–09 credit.",
-    "recovery": "No replay. Retain D235 binaries and local state. Separate scoped corrective successor only after owner approval.",
+    "consumed": null,
+    "stage_name": "LaPioche_D237_LocalCompile_01",
+    "source_files": {
+      "CiProcess.cs": "f0097535a70120c8863e783d951dfb17fdfdac70",
+      "CiShellBrowser.cs": "8f14277f486b093678e2d478d13fb022744985a3",
+      "CiSynthetic.cs": "8a1f6d3a8bab4d03ea120793a9a45bb70994cc4b",
+      "ConventionalRuntime.cs": "a9e5596eeb5e2e90899943f9ee83477b3ef91f30",
+      "CustomerReference.cs": "03450e89dc7fa24f003da76229d93c9e908c5c6c",
+      "Directory.Solution.targets": "b7a656194d8bae15d353077355865b5bf7149ca6",
+      "FleetReference.cs": "f88abff5b6eb63b6c35e35aa78c53b0d6b317373",
+      "IdentitySchema.cs": "7d1c20edb925a19c81e77b963ea840e328ccb204",
+      "LocalRecoveryAdmission.cs": "14990fb0d33688b3bd7860d0d6cdeef944ce4a31",
+      "LocalRecoveryEntry.cs": "d808eb866eb200be7362de87b28d1de7bafc62ce",
+      "LocalRecoveryForeground.cs": "f683d9e25e9cc153d4bb3a3adc08e24dbc0ba04b",
+      "LocalRecoveryProcess.cs": "d1a70eaecf8862953a7a3e25862d596ee0ba8350",
+      "OperationsDirectory.cs": "ccb35f1d492572a45338221df35211edd8388d1d",
+      "Program.cs": "8a0e9daa4025c497056412092d35a0f3021e7948",
+      "README.md": "f8e5e0d4ba939c9647a833679da103ff6585f6b3",
+      "RecoveryProof.csproj": "c725a57c8afe6ebd8c47c31c98bf03115b893961",
+      "RecoveryProof.sln": "63a442acf3806cf64c9c4aeaf2fde60764caea7a",
+      "RecoveryStore.cs": "58269e8e65a319c997093f4d3f585533c7d32faf",
+      "app.manifest": "8929edce4261ae2f1bc8d627d46bb75d6b1da488",
+      "ci-build-d208.ps1": "247b4fe6aeb9da32317ed83b3505a08ca0a11895",
+      "ci-build.ps1": "4a5dfc7dc0d0b928cb442c64f8638f19aec4e118",
+      "ci-pins.json": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
+      "ci-shell-browser.mjs": "ff88e28c20d1f85bf09979ad091d1eb8867f5f0b",
+      "ci.NuGet.Config": "69b7905f120418f49aec8564e39ec572814d4a7b",
+      "fixture.json": "5f7acf97819ca53b9ad24a88f1ec05918c543ece",
+      "global.json": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "packages.lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369",
+      "web/index.html": "7bb95055b6c955133005756eaf0c50bc7a2337cf",
+      "web/ui.css": "cd78e611c192048e70d5ceb0782111d1709b0107",
+      "web/ui.js": "bd34a5665b54cdc46ab0bf81ac0e22155ab55588"
+    },
+    "source_file_count": 30,
+    "source_bytes": 273643,
+    "pins_blob": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
+    "ci_receipt": "docs/continuation/INTEGRATION_CI_04_RESULT.json",
+    "scope": "One D237 exact-source Administrator compile-only operation using successful D235 transport, 30 pinned source files/273643 bytes, distinct LocalAppData stage, existing signed SDK/runtime and 13 retained archives, fresh full NuGet audit, locked restore, 9 build documents, 2 imports, native/static/output hashes, 512 MiB staging and 15-minute budget. No working-copy modification, new acquisition, installation, trust/UAC changes, elevated runtime, extra CI, distribution, cleanup or acceptance changes. On reviewed compile receipt, one ordinary non-elevated Explorer launch of verified RecoveryProof.exe with existing trusted HTTPS, private fictional preview data/logs only. No repeat or descriptor.",
+    "expected_evidence": "LAP_D237_COMPILE sanitised JSON or LAP_D237_STOP/parser IDs. Exact source identity, source count/bytes, audit/restore/publish, output hashes, elapsed and exit. host_started=false, physical NOT_RUN. Review actual receipt before ordinary GUI launch, no new approval within D237.",
+    "recovery": "One use; no replay of prior or partial operations. Preserve logs/stage. Hold on error. No D236 local candidate execution; no new trust/build retry.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "753d669147eb525959c973177870ceb2d444ba87",
+      "commit": "878543110fac65cc0c8d093761ec1e39c05f9adc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    },
-    "compile_disposition": "LOCAL_COMPILE_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
-    "result": "HELD_PREVIEW_ADMISSION_CONSUMED_NO_REPLAY",
-    "receipt": "docs/engineering/D235_LOCAL_PREVIEW_01_RESULT.json"
+    }
   },
   "authority": {
     "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority. D234 bounded conventional preview source and smallest existing eligible CI; no broader local compile/runtime authority inferred, no formal phase or acceptance changes. D235 exact-source local compile-only and subsequent ordinary non-elevated preview launch after receipt review, no broader scope. D236 targeted token-query correction, one scoped Integration CI03 native token regression, one exact-source Administrator compile-only successor and ordinary preview launch after CI/receipt review; no broader authority. D237 one corrected Windows Integration CI04, exact local compile-only and ordinary preview launch after verification, no broader scope.",
@@ -516,17 +543,17 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-04",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
     "source_tree": "a479edbaac3b297651ecde671500250ff414528a",
     "additional_expenditure_zar": 0,
-    "result": "NOT_OBSERVED",
-    "tested_head": null,
-    "run_id": null,
-    "job_id": null,
-    "receipt": null,
+    "result": "PASS",
+    "tested_head": "878543110fac65cc0c8d093761ec1e39c05f9adc",
+    "run_id": 47653714889,
+    "job_id": 146095252805,
+    "receipt": "docs/continuation/INTEGRATION_CI_04_RESULT.json",
     "artifacts": 0,
     "source_basis": "c563a8dd50b082104e7c7f98c3d538e4e1dddee6",
     "prior": {
@@ -542,7 +569,7 @@
       "logs_only": true
     },
     "scope_extension": "D-237",
-    "disposition": "PENDING"
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

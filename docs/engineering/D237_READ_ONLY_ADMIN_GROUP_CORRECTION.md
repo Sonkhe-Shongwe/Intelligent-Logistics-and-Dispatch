@@ -11,3 +11,7 @@ The narrow correction is prepared in source within D236's corrective scope; no f
 ## Approved execution
 
 D237 explicitly approved in decision register; CI04 request issued for exact source tree a479edbaac3b297651ecde671500250ff414528a. Prior CI03 evidence retained. Local compile and launch conditional on verified result, no further consent required within exact scope.
+
+## CI04 reconciled and local delivery issued
+
+[CI04 actual receipt](../continuation/INTEGRATION_CI_04_RESULT.json): 43/43 case markers, clean build/audit, no artifacts. [Local compile write-ahead](D237_LOCAL_COMPILE_01_WRITE_AHEAD.json) and [script](../../scripts/local-compile-d237.ps1), blob 275dc10ba87ac4b129cf606eafebc7ee58cafe30, SHA-256 4521e28020d4d80da1c558fba284ac747e79137c49d0dc7d3f9224201b70d988. Exact successful D235 script transport reused with updated IDs/source pins only; independent full string comparison verified. Windows parser and local compile not yet observed. One ordinary launch after receipt review, no further consent within scope. P0.19 NOT_RUN, R0.
