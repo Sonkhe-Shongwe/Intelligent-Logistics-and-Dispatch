@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D232-READINESS-RECONCILED",
-    "parent_sha": "1bc550254f015e48f302d6c9072b593e7745ecfe",
+    "id": "D233-CONDITIONAL-PREPARATION-ISSUED",
+    "parent_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
     "date": "2026-12-06",
-    "scope": "Reconcile actual D232 trust and readiness success, bind exact descriptor/shortcut and freshness; physical not run",
-    "state": "RECONCILED"
+    "scope": "D233 physical and conditional safety refresh approval; exact local preparation handoff only",
+    "state": "ISSUED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,21 +147,20 @@
     ]
   },
   "task": {
-    "id": "D233-PHYSICAL-RECOVERY-DECISION",
-    "status": "BLOCKED",
-    "scope": "Separate physical R01–R09 activation decision; D232 trust and readiness complete, no launch yet.",
-    "next_action": "Owner explicit D233 approval: one ordinary Explorer direct-shortcut physical session on exact D232 descriptor while safety and compile fresh; no elevated app/browser, no automatic network changes, no data cleanup before receipt review. If safety expired hold and use only separately approved scoped refresh. R09 retained data cleanup separate after receipt review.",
+    "id": "D233-CONDITIONAL-SAFETY-REFRESH",
+    "status": "IN_PROGRESS",
+    "scope": "One D233 conditional preparation and one separately gated physical recovery session. Verify existing D232 descriptor, shortcut, safety and retained D228 compile/output hashes, private directories, empty lanes, same owner/session, connectivity and no existing reservation. Only when safety stale, capture fresh matching/uninspectable process snapshot, require fixed port 53129 free, replace safety/descriptor/shortcut with verified successor identities and preserve prior bytes privately. No trust change, build, acquisition, CI, elevated app/browser, automatic adapter changes, cleanup, deployment, distribution or phase movement. Physical session uses ordinary Explorer after exact receipt reconciliation, native medium-integrity admission, current safety <=10 minutes, compile <=24 hours and R01–R09 contract; data cleanup separate after review.",
+    "next_action": "Owner executes one pinned Administrator PowerShell conditional preparation, returns LAP_D233_PREP. Reconcile exact new descriptor/shortcut/safety hashes immediately; ordinary Explorer launch remains within approved D233 scope, but cannot start before exact receipt review. No elevated app/browser, no repeated trust/build. Do not double-click until instructed.",
     "read": [
+      "docs/engineering/D233_PHYSICAL_PREP_01_WRITE_AHEAD.json",
+      "scripts/local-recovery-physical-preparation-d233.ps1",
       "docs/engineering/D232_LOCAL_READINESS_01_RESULT.json",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
-      "src/LaPioche.Recovery/LocalRecoveryEntry.cs",
       "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
-      "src/LaPioche.Recovery/LocalRecoveryForeground.cs",
-      "docs/DECISIONS.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "src/LaPioche.Recovery/LocalRecoveryForeground.cs"
     ],
     "after": [
-      "D232 actual COMPLETE, native syntax and integrity PASS, exact certificate trusted and store delta verified, 20/20 output hashes, private root/descriptor/shortcut prepared. Physical NOT_RUN; safety expires 10:56:52 UTC 6 Dec; compile expires 09:15:43 UTC 7 Dec. No new acceptance."
+      "D233 explicitly approved including conditional refresh. Source-level static checks passed; native Windows parser and actual refresh pending. No physical execution or new acceptance."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -183,24 +182,24 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "1bc550254f015e48f302d6c9072b593e7745ecfe",
+      "commit": "6577a913748d34b992a828e82e6fbebb126e6855",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-D232-LOCAL-READINESS-01",
-    "authority": "D-232",
-    "state": "RECONCILED",
-    "source_sha": "d80487f7a9f7f1777714b199f4c0c8c1e4f2399a",
+    "id": "LAP-D233-PHYSICAL-PREP-01",
+    "authority": "D-233",
+    "state": "ISSUED",
+    "source_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
     "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
-    "approval_basis_tree": "02ee95b47fb218305db5732412349e625b6e6b4a",
-    "script_path": "scripts/local-recovery-readiness-d232.ps1",
-    "script_blob": "959a2212bb08a55ffd04f2266b0dfb925620fdae",
-    "script_sha256": "7bdedd3c0fbc479799fc58a7a1da0b1f010229a5fefd579da3df85e838ba327b",
-    "marker_path": "docs/engineering/D232_LOCAL_READINESS_01_WRITE_AHEAD.json",
+    "approval_basis_tree": "1b84b8c66a1aa53015b37356ec9fd3b947b7c69e",
+    "script_path": "scripts/local-recovery-physical-preparation-d233.ps1",
+    "script_blob": "00435afa4d5d2ee68e09814bdfe864a02da7b443",
+    "script_sha256": "35ade0f85a7aec8cd57e0f44150d3088dd27fb2e05c82d73f97115cbfc479445",
+    "marker_path": "docs/engineering/D233_PHYSICAL_PREP_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": true,
+    "consumed": null,
     "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
     "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
     "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
@@ -208,23 +207,22 @@
     "compile_expires_utc": "2026-12-07T09:15:43.9657782+00:00",
     "certificate_sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
     "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
-    "scope": "One Administrator workflow: verify retained D228 compile receipt and 20 outputs, existing exact sole ASP.NET localhost development certificate, key and pinned signed SDK; only current-user trust of that certificate via standard dotnet dev-certs https --trust with normal owner consent; verify exact trust-store delta, unchanged personal/machine-root certificate identities, official trust check and online chain. Fresh private descriptor/shortcut preparation only, no host or browser launch, no new certificate, clean, export, machine trust, adapter/firewall/UAC changes, compilation, acquisition, CI, deployment, distribution or phase movement. One-use private attempt record; preserve partial result.",
-    "expected_evidence": "LAP_D232_READINESS JSON or actual error. Exact output/receipt, trust attempt/exit/official check and root-delta status, key/chain, current safety time/hash, port, descriptor and shortcut hashes, partial root existence. Sanitised receipt only; never publish SID, private paths, credentials, command lines or key material. REVIEW_REQUIRED is not physical approval. If parse rejects, return error ID and line/column only, no invocation.",
-    "recovery": "D232 consumed; no replay. Actual physical launch separately approved only; use exact prepared shortcut and descriptor while both freshness gates hold. If safety expired, hold for separately approved narrowly scoped refresh of existing safety/descriptor/shortcut, no trust repeat or rebuild while compile fresh. Retain partial state.",
+    "prior_descriptor_sha256": "fe2dee0750a53718fd55d2c50bfd6bbe9aab4ac67d348d52e98fe3b394dfcded",
+    "prior_shortcut_sha256": "0f6605c1861512e23df5ecb05ef18b939f8d94fd217eaa9fe316c53f09435987",
+    "prior_safety_sha256": "0f3ebe409dee9785571873c917471de5425d09ff7b06b200880e2acec750bd0f",
+    "prior_safety_expires_utc": "2026-12-06T10:56:52.1280853+00:00",
+    "scope": "One D233 conditional preparation and one separately gated physical recovery session. Verify existing D232 descriptor, shortcut, safety and retained D228 compile/output hashes, private directories, empty lanes, same owner/session, connectivity and no existing reservation. Only when safety stale, capture fresh matching/uninspectable process snapshot, require fixed port 53129 free, replace safety/descriptor/shortcut with verified successor identities and preserve prior bytes privately. No trust change, build, acquisition, CI, elevated app/browser, automatic adapter changes, cleanup, deployment, distribution or phase movement. Physical session uses ordinary Explorer after exact receipt reconciliation, native medium-integrity admission, current safety <=10 minutes, compile <=24 hours and R01–R09 contract; data cleanup separate after review.",
+    "expected_evidence": "LAP_D233_PREP sanitised JSON or stop/parser IDs. Current safety time/hash, exact descriptor and shortcut hashes, refresh disposition, compile/output binding; no private paths/SID/passwords. Physical NOT_RUN. Review refreshed bindings before ordinary Explorer launch. No second approval needed within D233 scope.",
+    "recovery": "One preparation handoff, no replay of D232 or D233 partial refresh; preserve private prior/new files, inspect partial state if held. If compile expired hold. After exact preparation receipt reconciliation publish physical activation binding before one GUI session. If safety expires again hold; no automatic retry.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "1bc550254f015e48f302d6c9072b593e7745ecfe",
+      "commit": "6577a913748d34b992a828e82e6fbebb126e6855",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    },
-    "result": "READINESS_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
-    "receipt": "docs/engineering/D232_LOCAL_READINESS_01_RESULT.json",
-    "descriptor_sha256": "fe2dee0750a53718fd55d2c50bfd6bbe9aab4ac67d348d52e98fe3b394dfcded",
-    "shortcut_sha256": "0f6605c1861512e23df5ecb05ef18b939f8d94fd217eaa9fe316c53f09435987",
-    "safety_expires_utc": "2026-12-06T10:56:52.1280853+00:00"
+    }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {
