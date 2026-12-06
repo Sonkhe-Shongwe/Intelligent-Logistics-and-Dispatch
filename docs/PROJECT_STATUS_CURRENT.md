@@ -1,18 +1,18 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) governs progress. P0 historical 18/20 (90%) closed for sequencing, not full original acceptance. Research 19/19 accepted at bounded scope. Historical D205 foundation 10/10 and D208 hosted process 6/6 remain separate engineering evidence; not formal P1 acceptance. D237 CI04 43/43 and reported local compile PASS; D237 ordinary launch attempt returned ADMIN_TOKEN at ADMISSION (owner screenshot); canonical D238 publish output observed, launch also rejected ADMIN_TOKEN. Owner Task Manager confirms elevated app/Explorer/Terminal and registry confirms UAC disabled. D239 removes the ordinary launch restriction; corrected build and READY not run.
+D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) governs progress. P0 historical 18/20 (90%) closed for sequencing, not full original acceptance. Research 19/19 accepted at bounded scope. Historical D205 foundation 10/10 and D208 hosted process 6/6 remain separate engineering evidence; not formal P1 acceptance. D237 CI04 43/43 and reported local compile PASS; D237 ordinary launch attempt returned ADMIN_TOKEN at ADMISSION (owner screenshot); canonical D238 publish output observed, launch also rejected ADMIN_TOKEN. Owner Task Manager confirms elevated app/Explorer/Terminal and registry confirms UAC disabled. D239 removes the ordinary launch restriction. Owner screenshots show successful canonical restore/publish, first start, and authenticated localhost dashboard with fresh authorised state (stock 10, events 0, tick 0). P1-A PASS by actual running service; exact local HEAD and console READY line not independently observed.
 
 | Phase | Macro functional acceptance | Status |
 | --- | --- | --- |
 | P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; remaining obligations transferred |
-| P1 / M1 | 0/4 | ACTIVE; A canonical build and launch next |
+| P1 / M1 | 1/4 (25%) | ACTIVE; A PASS, B persistence reopen next; C/D partial |
 | P2 / M2 | 0/4 | Planned, sequential D238 authority |
 | P3 / M3 | 0/4 | Planned, sequential D238 authority |
 | P4 / M4 | 0/4 | Planned, sequential D238 authority |
 | P5 / M5 | 0/4 | Planned, sequential D238 authority |
 | P6 / M6 | 0/3 | Planned local prep; release certification separate |
 
-P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A held after D237 and D238 admission rejection; D239 corrective source ready; P1-B/C/D NOT_RUN. No new functional credit. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
+P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A PASS after D239 owner-observed successful launch; P1-B genuine login/seeded state observed, reopen pending; P1-C dashboard/navigation visible, interaction and state handling pending; P1-D authorised state read observed, reference views pending. One functional exit earned. No P0 historical rescore. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
 
 ## P0 engineering scorecard (historical, frozen)
 

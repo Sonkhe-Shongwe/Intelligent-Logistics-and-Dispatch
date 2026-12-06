@@ -35,7 +35,7 @@ if errorlevel 1 goto failed
 if not exist "%DEV%\publish\RecoveryProof.exe" goto failed
 popd
 echo BUILD SUCCEEDED
-echo Open from ordinary, non-elevated File Explorer:
+echo Open normally from File Explorer:
 echo "%DEV%\publish\RecoveryProof.exe"
 exit /b 0
 :failed
