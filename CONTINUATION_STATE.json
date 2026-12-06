@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D234-INTEGRATION-CI-02-REQUESTED",
-    "parent_sha": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+    "id": "D234-INTEGRATION-CI-02-RECONCILED",
+    "parent_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
     "date": "2026-12-06",
-    "scope": "One standing D218 locked build and retained 25-case regression, exact D234 source tree",
-    "state": "ISSUED"
+    "scope": "Reconcile terminal regression evidence; prepare D235 conventional local delivery candidate, no execution issued",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,20 +147,20 @@
     ]
   },
   "task": {
-    "id": "D234-CONVENTIONAL-RUNTIME",
-    "status": "IN_PROGRESS",
-    "scope": "Implement bounded fictional preview startup using existing RecoveryProof host, no-argument entry, standard lifecycle, protected separate data, existing trusted HTTPS, visible errors. Preserve historical proof/CI routes and requirements. No formal P1 or physical credit.",
-    "next_action": "Reconcile actual INTEGRATION-CI-02 run for exact requested source and first attempt. Do not claim ordinary preview startup or physical acceptance from CI. Once compile and regression PASS, prepare minimum exact local compile-only and normal preview activation scope; no further CI while pending.",
+    "id": "D235-LOCAL-PREVIEW-DELIVERY-PROPOSAL",
+    "status": "BLOCKED",
+    "scope": "One exact-source Administrator compile-only publish, followed by reviewed ordinary Explorer launch of fictional preview under explicit D235 authority. Preserve prior files, existing trust and P0.19 requirements.",
+    "next_action": "Obtain one bounded D235 approval of the prepared exact-source compile-only workflow and conventional preview launch. On approval publish unique write-ahead, provide one verified Administrator PowerShell block; reconcile compile output before ordinary non-elevated GUI launch without another approval. No replay of D228/D233, no trust change or new packages.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_REQUEST.json",
+      "docs/engineering/D235_CONVENTIONAL_PREVIEW_DELIVERY_PROPOSAL.md",
+      "scripts/local-compile-d235.ps1",
+      "docs/continuation/INTEGRATION_CI_02_RESULT.json",
       "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
-      "src/LaPioche.Recovery/ConventionalRuntime.cs",
-      "src/LaPioche.Recovery/Program.cs",
       "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "Owner approved implementation of D234 research. D233 retired with pre-reservation outcome unknown, no replay. Conventional runtime source prepared, no native compile/runtime evidence yet."
+      "INTEGRATION-CI-02 actual PASS, 25/25 core and 15/15 additional existing reference checks; new no-argument route compiled only. D235 exact-source compile candidate prepared, not approved or issued. P0 18/20; R0."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,7 +182,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "76f660aaeb6825799f4d75e08a7310ad49599271",
+      "commit": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -522,17 +522,17 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-02",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
     "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
     "additional_expenditure_zar": 0,
-    "result": "NOT_OBSERVED",
-    "tested_head": null,
-    "run_id": null,
-    "job_id": null,
-    "receipt": null,
+    "result": "PASS",
+    "tested_head": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+    "run_id": 47643681686,
+    "job_id": 146063587847,
+    "receipt": "docs/continuation/INTEGRATION_CI_02_RESULT.json",
     "artifacts": 0,
     "source_basis": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
     "prior": {
