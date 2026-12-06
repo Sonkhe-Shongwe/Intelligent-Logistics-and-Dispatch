@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D228-LOCAL-COMPILE-01-ISSUED",
-    "parent_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+    "id": "D228-LOCAL-COMPILE-VERIFIED-RECEIPT",
+    "parent_sha": "c734b33bb3964cbcb08de4bb823def3425ba458b",
     "date": "2026-12-06",
-    "scope": "One fresh corrected fully resolved local compile-only handoff; no CI or physical activation",
+    "scope": "Reconcile successful owner-reported local compile; no physical launch or new CI",
     "state": "RECONCILED"
   },
   "phase": {
@@ -148,18 +148,18 @@
   },
   "task": {
     "id": "D228-CORRECTED-LOCAL-COMPILE",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETE",
     "scope": "One approved corrected Administrator compile-only successor; no physical activation or CI.",
-    "next_action": "Owner executes the fully resolved D228 workflow once in Administrator PowerShell; return LAP_D228_COMPILE or LAP_D228_STOP / actual error or no output. Reconcile before any other action; no launch or replay.",
+    "next_action": "Approve D229 one consolidated physical readiness and GUI launch preparation package, with exact descriptor review and separate physical activation. Preserve D228 binaries/receipt, no repeat compilation unless freshness or actual evidence requires it.",
     "read": [
-      "docs/engineering/D228_LOCAL_COMPILE_01_WRITE_AHEAD.json",
-      "docs/engineering/D228_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
-      "scripts/local-compile-d228.ps1",
+      "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
       "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
-      "docs/DECISIONS.md"
+      "docs/DECISIONS.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs"
     ],
     "after": [
-      "D228 corrected source published; 29 source blobs pinned, exact successor authority, one owner compile-only handoff. Compile/runtime NOT_RUN."
+      "D228 owner screenshot COMPLETE, audit/restore/compile PASS, 13 archives, 9 build documents, 20 output hashes, 10758ms, exit 0. Four static output hashes independently verified, native pin matches. Physical NOT_RUN; D228 consumed."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,14 +181,14 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+      "commit": "c734b33bb3964cbcb08de4bb823def3425ba458b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
     "id": "LAP-D228-LOCAL-COMPILE-01",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "authority": "D-228",
     "transport": "ADMINISTRATOR_POWERSHELL_CONVENTIONAL_COMPILE_ONLY",
     "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
@@ -229,20 +229,22 @@
     },
     "marker_path": "docs/engineering/D228_LOCAL_COMPILE_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "stage_name": "LaPioche_D228_LocalCompile_01",
     "scope": "One corrected Administrator compile-only successor under D228. Eight individually named fail-closed write-ahead predicates, exact D228 authority, 29 source pins, current source/tree receipt, unchanged fixed routes/SourceOnly/hosted guards, scoped Git LFS/EOL, existing SDK/13 archives/9 build documents, fresh full audit, locked restore, native/output hashes, original caps. No app/browser runtime, physical activation, acquisition, install, ACL/UAC/trust change, CI, distribution, deployment or phase advancement.",
     "command_template_path": "docs/engineering/D228_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
     "command_template_blob": "47c27322c41225ad2a97db82596a05a53f96c84c",
     "expected_evidence": "LAP_D228_COMPILE JSON or LAP_D228_STOP / terminal error or no output. Exact source_head/source_sha/source_tree, completed_utc, full output hashes, host_started=false, physical NOT_RUN. REVIEW_REQUIRED needs independent review. Preserve private compile receipt, no launch or replay.",
-    "recovery": "One use only; reconcile actual receipt/error/unknown. D227 consumed, D214 retired, D202 historical unknown preserved. Separate physical authority/current safety/trust required.",
+    "recovery": "D228 consumed successful owner-reported compilation. No replay. Separate physical readiness and activation authority required.",
     "source_review": "28 of 29 source blobs unchanged since D227, only compile binding in admission changed. Script exact successor transformation plus eight named fail-closed predicates; no stale active D214/D227 literals. Template reverse-equivalent except successor identities and exact script SHA. Independent predicate model required on actual candidate marker/state before publication. Static/semantic review only, no Windows PowerShell parser or C# compilation.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+      "commit": "c734b33bb3964cbcb08de4bb823def3425ba458b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    }
+    },
+    "result": "COMPILE_PASS_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
+    "receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json"
   },
   "authority": {
     "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority.",

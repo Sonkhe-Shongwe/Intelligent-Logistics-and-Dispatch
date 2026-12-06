@@ -213,3 +213,7 @@ The following dated records describe their own historical scope and dependencies
 ## D227 | Local compile admission failure
 
 [Actual receipt](engineering/D227_LOCAL_COMPILE_01_RESULT.json) records owner-reported WRITE_AHEAD rejection caused by stale authority literal in D227 script. No compile, no physical R01–09, no formal points. D227 consumed, no replay; corrected successor proposed. P0 18/20 (90%) unchanged.
+
+## D228 | Local compilation success
+
+[Actual receipt](engineering/D228_LOCAL_COMPILE_01_RESULT.json) reconciles current-source owner-reported local compile/publish PASS, fresh audit and locked restore, 20 output hashes and independent static/native matches. No app launch or physical R01–09, no formal points. D228 consumed; P0 18/20 (90%), P0.20 OPEN. Next consolidated physical readiness and exact activation preparation, subject to separate authority.

@@ -1,0 +1,113 @@
+{
+  "operation_id": "LAP-D228-LOCAL-COMPILE-01",
+  "activation_sha": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+  "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+  "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+  "script_blob": "f4c9ab29015433197738acb4d98ec63779e57253",
+  "marker_blob": "56be26f57a8a1a54a601730ac1dcd0cf49563467",
+  "pins_blob": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "3a821bbaf503f9cc8a58d35e4dd009a2f3f2386bd41f0eac17e7d73f00818c51",
+  "observed": {
+    "id": "LAP-D228-LOCAL-COMPILE-01",
+    "result": "REVIEW_REQUIRED",
+    "source_head": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+    "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+    "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+    "stage": "COMPLETE",
+    "admin": true,
+    "archive_count": 13,
+    "archive_bytes": 31104361,
+    "build_document_count": 9,
+    "native_hash_match": true,
+    "fresh_audit": "PASS",
+    "locked_restore": "PASS",
+    "compile": "PASS",
+    "outputs": {
+      "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f",
+      "fixture.json": "805ab7ee1e924a60dd3398c6bb7132fe92ecee7fce1f9d66a3f122a5ed38ac19",
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": "72730830b673282e5aa4ef6270b13d7a46e73a752eac4aaaf4d0192acd12dda3",
+      "Microsoft.Data.Sqlite.dll": "6db4849bbdfd10a8f675cbd30f188903b9e1c193894c9d30f84bdbc41442e202",
+      "Microsoft.EntityFrameworkCore.Abstractions.dll": "f31bb4b2260ca542538c75c6998cf05445de0187f0df19a900c792ed7d7bfdff",
+      "Microsoft.EntityFrameworkCore.dll": "43d486891d48045957bcd538bc6ed9519510ba3ada75df8ad618c003ac2f15b3",
+      "Microsoft.EntityFrameworkCore.Relational.dll": "fcec4758f845b3cf38c5187694d8741d65417da0631a5aa0bc3888151694f869",
+      "Microsoft.EntityFrameworkCore.Sqlite.dll": "10c5de64ec8e52abc0e5cd0057e5aeccfdb2aa4d29cdb7a15ed52eb2e3d200c8",
+      "Microsoft.Extensions.DependencyModel.dll": "96253269a7f0114c62f5901f9a0909cb1978018ee387ec99370372c58b5cadc6",
+      "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+      "RecoveryProof.dll": "fc025187430c45f64b80b7969e58b9c4126ee6e6abe738e32323f7eac074c923",
+      "RecoveryProof.exe": "f1f865d1c7786bcd28221da0beb13bfa0c840aac7410b5c80e1f326d29880d8e",
+      "RecoveryProof.pdb": "2d41dfd7193d8d426adce5731c3c6d2ba617934da0d761730db09bf15d31c8e1",
+      "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+      "SQLitePCLRaw.batteries_v2.dll": "1ee3c6ff4d39171690d6ff6f84b4d876ed038ca28e39bb6e74995f52d2aacf8b",
+      "SQLitePCLRaw.core.dll": "b72c9dfe1479a568d6b84e249eaf949e76c757888f8056fb6ddb9c0480e0dd25",
+      "SQLitePCLRaw.provider.e_sqlite3.dll": "1d4cb69b3aaf6a9cf40dfe179cc16dd678f12bc024b212d4297654e0a29e220d",
+      "web/index.html": "5e6a904f2d4403c539edda4baaafd34cc22b5cb10b5d2a4e14ce85b796ba44a1",
+      "web/ui.css": "8cea8624a5d670d974c734471261d82c34b8ee90f2c8748d6169f45154cab823",
+      "web/ui.js": "35f341912c3f67324fa11e9e2f50fbcfea7f8242a0a84f8bd1da9e4ac8f44bf6"
+    },
+    "staging_peak_bytes": 157547897,
+    "elapsed_ms": 10758,
+    "last_exit": 0,
+    "historical_exit": "UNKNOWN_PRESERVED",
+    "historical_current_safety": "DEFERRED_BEFORE_RUNTIME",
+    "ordinary_browser_trust": "NOT_RUN",
+    "host_started": false,
+    "physical": "NOT_RUN",
+    "additional_expenditure_zar": 0,
+    "completed_utc": "2026-12-06T09:15:43.9657782+00:00"
+  },
+  "independent_review": {
+    "marker_and_script_identity": "MATCH",
+    "all_20_hashes_syntax_valid": true,
+    "native_output_matches_reviewed_pin": true,
+    "static_output_hashes": {
+      "fixture.json": {
+        "reported": "805ab7ee1e924a60dd3398c6bb7132fe92ecee7fce1f9d66a3f122a5ed38ac19",
+        "source_sha256": "805ab7ee1e924a60dd3398c6bb7132fe92ecee7fce1f9d66a3f122a5ed38ac19",
+        "source_blob": "5f7acf97819ca53b9ad24a88f1ec05918c543ece",
+        "match": true
+      },
+      "web/index.html": {
+        "reported": "5e6a904f2d4403c539edda4baaafd34cc22b5cb10b5d2a4e14ce85b796ba44a1",
+        "source_sha256": "5e6a904f2d4403c539edda4baaafd34cc22b5cb10b5d2a4e14ce85b796ba44a1",
+        "source_blob": "7bb95055b6c955133005756eaf0c50bc7a2337cf",
+        "match": true
+      },
+      "web/ui.css": {
+        "reported": "8cea8624a5d670d974c734471261d82c34b8ee90f2c8748d6169f45154cab823",
+        "source_sha256": "8cea8624a5d670d974c734471261d82c34b8ee90f2c8748d6169f45154cab823",
+        "source_blob": "cd78e611c192048e70d5ceb0782111d1709b0107",
+        "match": true
+      },
+      "web/ui.js": {
+        "reported": "35f341912c3f67324fa11e9e2f50fbcfea7f8242a0a84f8bd1da9e4ac8f44bf6",
+        "source_sha256": "35f341912c3f67324fa11e9e2f50fbcfea7f8242a0a84f8bd1da9e4ac8f44bf6",
+        "source_blob": "bd34a5665b54cdc46ab0bf81ac0e22155ab55588",
+        "match": true
+      }
+    },
+    "all_required_output_names_present": true,
+    "budget_within_limits": true,
+    "unchanged_output_hashes_match_prior_D213": [
+      "e_sqlite3.dll",
+      "fixture.json",
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll",
+      "Microsoft.Data.Sqlite.dll",
+      "Microsoft.EntityFrameworkCore.Abstractions.dll",
+      "Microsoft.EntityFrameworkCore.dll",
+      "Microsoft.EntityFrameworkCore.Relational.dll",
+      "Microsoft.EntityFrameworkCore.Sqlite.dll",
+      "Microsoft.Extensions.DependencyModel.dll",
+      "RecoveryProof.deps.json",
+      "RecoveryProof.exe",
+      "RecoveryProof.runtimeconfig.json",
+      "SQLitePCLRaw.batteries_v2.dll",
+      "SQLitePCLRaw.core.dll",
+      "SQLitePCLRaw.provider.e_sqlite3.dll"
+    ],
+    "source_gate_inference": "Owner screenshot reports COMPLETE and PASS after exact 29-file source, dependency and publish checks. Four static output hashes independently recomputed from pinned source content and match. Other output hashes transcribed; local binaries not independently read. Actual receipt file bytes and local ownership not yet measured."
+  },
+  "disposition": "COMPILE_PASS_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
+  "remaining": "Separate physical readiness/admission and launch approval. Existing source requires exact local compile receipt within 24h, current-safety snapshot within 10 minutes, current trusted localhost TLS and key, private lanes, verified medium-integrity direct apphost and exact descriptor; do not launch from Administrator PowerShell. R01–09 and P0.20 remain open. No new compilation or CI.",
+  "additional_expenditure_zar": 0
+}
