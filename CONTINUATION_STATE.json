@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-FAST-CI-04-REQUEST",
-    "parent_sha": "c0b10e7c11a0630de331d26dc605b4c38571e210",
-    "date": "2026-12-06",
-    "scope": "Compile P5 slices 01/02 through existing verified-R0 Windows lane; runtime and functional acceptance unchanged.",
-    "state": "PENDING"
+    "id": "D240-P5-VISUAL-REFINEMENT-SLICE-03",
+    "parent_sha": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
+    "date": "2026-12-07",
+    "scope": "Reconcile FAST-CI-04 PASS; conventional operational overview, grouped navigation, native charts and accessible responsive styling; source only",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -48,7 +48,7 @@
     "p5_macro": {
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
       "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
-      "C": "NOT_ACCEPTED",
+      "C": "PARTIAL_CONVENTIONAL_OPERATIONAL_VISUAL_REFINEMENT_SOURCE_READY",
       "D": "NOT_ACCEPTED"
     }
   },
@@ -182,27 +182,26 @@
     ]
   },
   "task": {
-    "id": "P5-VISUAL-REFINEMENT-AND-INTEGRATED-VERIFICATION",
+    "id": "P5-NATIONAL-FIXTURE-AND-INTEGRATED-REGRESSION",
     "status": "READY",
-    "scope": "Professional operational UI refinement and evidence-led integrated verification; retain broader original requirements.",
-    "next_action": "Reconcile FAST-CI-04 terminal result and correct any actual compiler errors. Continue professional shell/navigation and accessible analytics presentation, then national fixture expansion and integrated regression. Preserve original routing, cost and utilisation obligations. No intermediate owner build.",
+    "scope": "Expand fictional national operations and integrated functional verification under D240; earliest unaccepted phase M2.",
+    "next_action": "Implement additive national fictional facility/customer/fleet/driver/inventory/lane fixture expansion without modifying historical reference proof or owner data, then exercise integrated order-to-journey-to-BI regression using existing authorised test lane. Preserve actual routing/provider holds, security, timing/cost/utilisation gaps and owner final acceptance. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P5_COST_RECOVERY_SLICE_02.md",
-      "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/web/ui.css",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/OperationalCosts.cs"
+      "docs/engineering/P5_VISUAL_REFINEMENT_SLICE_03.md",
+      "src/LaPioche.Recovery/IntelligentDispatch.cs",
+      "src/LaPioche.Recovery/FleetReference.cs",
+      "src/LaPioche.Recovery/InventoryNetwork.cs"
     ],
     "after": [
       "P0 18/20; P1 4/4; P2 1/4; P3–P6 zero accepted.",
-      "FAST-CI-03 consumed PASS through P4 only.",
-      "P5 slices 01/02 source delivered; compile/runtime pending."
+      "FAST-CI-04 consumed PASS through P5 slices 01/02; no runtime.",
+      "Conventional visual refinement source delivered; national fixture and integrated regression next."
     ],
     "history": {
-      "commit": "f1e3d7d41484f2d23a4f4f1933412694476a6fae",
+      "commit": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -513,7 +512,7 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "FAST-CI-04",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
@@ -531,7 +530,14 @@
       "commit": "c0b10e7c11a0630de331d26dc605b4c38571e210",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
+    "run_id": 47688198516,
+    "job_id": 146204450956,
+    "receipt": "docs/continuation/FAST_CI_04_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "integration_ci": {
     "authority": "D-218",

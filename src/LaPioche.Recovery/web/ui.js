@@ -20,6 +20,27 @@ if(inventoryEnabled){
     screenNames.set("resources","Fleet & workforce");$("resources").setAttribute("data-workspace-screen","");
     const resourceLink=document.createElement("a");resourceLink.href="#resources";resourceLink.textContent="Fleet & workforce";
     $("workspace-nav").insertBefore(resourceLink,$("workspace-nav").querySelector('a[href="#customers"]'));
+    const groups=[["Control",["overview","simulation"]],["Distribution",["inventory","planning","intelligence"]],["Resources",["directory","fleet","resources","customers"]],["Intelligence",["analytics"]],["System",["dispatch","recovery"]]];
+    const nav=$("workspace-nav"),links=new Map([...nav.querySelectorAll("a")].map(a=>[a.hash.slice(1),a]));
+    const fragment=document.createDocumentFragment();
+    for(const [name,routes] of groups){
+        const group=document.createElement("div");group.className="nav-group";
+        const heading=document.createElement("span");heading.className="nav-group-title";heading.textContent=name;group.append(heading);
+        for(const route of routes)group.append(links.get(route));
+        fragment.append(group);
+    }
+    nav.replaceChildren(fragment);
+    $("workspace-name").textContent="W1 · National operations";
+    $("workspace-note").textContent="Local-first · fictional data";
+    $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";
+    $("workspace-description").textContent="Plan, simulate and analyse fictional logistics. No live GPS, road routing or actual costs.";
+    $("workspace-scope").textContent="Workspace W1 · Simulated operations";
+    $("ops-overview").hidden=false;$("ops-foundation").append($("foundation-overview"));
+    for(const table of document.querySelectorAll("table")){
+        table.querySelectorAll("thead th").forEach(th=>th.setAttribute("scope","col"));
+        const wrapper=table.closest(".table-scroll");
+        if(wrapper){wrapper.tabIndex=0;wrapper.setAttribute("role","region");const section=table.closest("section");const name=section?.querySelector("h2")?.textContent??"Operational";const head=table.querySelector("thead");wrapper.setAttribute("aria-label",name+" table: "+[...(head?.querySelectorAll("th")??[])].slice(0,3).map(th=>th.textContent).join(", "));}
+    }
 }
 const screens=[...document.querySelectorAll("[data-workspace-screen]")];
 const navLinks=[...$("workspace-nav").querySelectorAll("a")];
@@ -36,6 +57,7 @@ function renderScreen(focus=false){
     });
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
     if(focus&&authorised)$("screen-title").focus();
+    if(inventoryEnabled&&authorised)document.title=screenNames.get(route)+" | LaPioché Logistique";
 }
 window.addEventListener("hashchange",()=>renderScreen(true));
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
@@ -99,7 +121,7 @@ function clearDirectory(message="Awaiting authorised directory"){
 }
 function directoryRows(id,rows,columns){
     const target=$(id);target.replaceChildren();
-    for(const cells of rows){const tr=document.createElement("tr");for(const value of cells){const td=document.createElement("td");td.textContent=value;tr.append(td);}target.append(tr);}
+    for(const cells of rows){const tr=document.createElement("tr");for(const value of cells){const td=document.createElement("td");td.textContent=value;if(inventoryEnabled&&typeof value==="number")td.classList.add("numeric");tr.append(td);}target.append(tr);}
     if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=columns;td.textContent="No matching records";tr.append(td);target.append(tr);}
 }
 function filterDirectory(){
@@ -260,7 +282,7 @@ function clearOptimiser(){
     optimisePreview=null;optimiseInputs=null;
     for(const id of ["opt-comparison","opt-trips","opt-unserved"])$(id).replaceChildren();
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
-    $("opt-feedback").textContent="";$("opt-improvement").textContent="";
+    $("opt-feedback").textContent="";$("opt-improvement").textContent="";$("opt-bars").replaceChildren();$("opt-visual").hidden=true;
 }
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
@@ -328,6 +350,9 @@ function renderOptimiser(){
     $("opt-improvement").textContent=comparable?"Comparable estimated fuel improvement: "+(100*(d.baseline.fuelCostCents-d.optimised.fuelCostCents)/d.baseline.fuelCostCents).toFixed(2)+"% (same served orders and quantities; not actual savings).":"Cost improvement N/A: service differs, baseline zero or bounded search. Compare unserved cases and costs separately.";
     directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
+    const total=Math.max(d.baseline.servedCases+d.baseline.unservedCases,d.optimised.servedCases+d.optimised.unservedCases);
+    renderBars("opt-bars",[[d.baseline.strategy,d.baseline.servedCases,total],[d.optimised.strategy,d.optimised.servedCases,total]]);
+    $("opt-visual").hidden=false;
     $("opt-publish").dataset.allowed=String(choice.trips.length>0);$("opt-export").dataset.allowed="true";controls();
 }
 let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0;
@@ -434,9 +459,44 @@ function fillCostForm(){
 }
 const biNumber=n=>Number(n).toLocaleString("en-ZA");
 const biMoney=c=>"R "+(c/100).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
+function renderBars(id,rows){
+    const target=$(id);target.replaceChildren();
+    if(!rows.length){const p=document.createElement("p");p.className="muted";p.textContent="No matching demand";target.append(p);return;}
+    for(const [name,value,total] of rows){
+        const row=document.createElement("div");row.className="data-bar";
+        const text=document.createElement("div");text.className="data-bar-label";
+        const label=document.createElement("strong");label.textContent=name;
+        const count=document.createElement("span");count.textContent=biNumber(value)+" / "+biNumber(total);
+        text.append(label,count);const bar=document.createElement("progress");bar.max=Math.max(1,total);bar.value=value;bar.setAttribute("aria-label",name+": "+value+" of "+total+" cases");
+        row.append(text,bar);target.append(row);
+    }
+}
+function renderOpsOverview(){
+    const fields=["ops-orders","ops-cases","ops-overdue","ops-trucks","ops-trucks-detail","ops-paused","ops-breakdowns","ops-site","ops-transit","ops-customer","ops-fulfilment-text"];
+    if(!bi){
+        for(const id of fields)$(id).textContent="—";
+        $("ops-fulfilment").value=0;$("ops-asof").textContent="No authorised operational snapshot";
+        $("ops-alerts").replaceChildren();const p=document.createElement("p");p.className="muted";p.textContent="Operational snapshot unavailable. Refresh workspace.";$("ops-alerts").append(p);return;
+    }
+    const active=bi.orders.filter(x=>x.status!=="Cancelled"),open=active.filter(x=>x.delivered<x.requested),sum=(rows,key)=>rows.reduce((s,x)=>s+x[key],0);
+    const demand=sum(active,"requested"),delivered=sum(active,"delivered"),overdue=open.filter(x=>x.due),overdueCases=sum(overdue,"requested")-sum(overdue,"delivered");
+    const trucks=bi.fleet.filter(x=>x.active),available=trucks.filter(x=>x.status==="Available");
+    $("ops-orders").textContent=biNumber(open.length);$("ops-cases").textContent=biNumber(demand-delivered);$("ops-overdue").textContent=biNumber(overdueCases)+" overdue cases";
+    $("ops-trucks").textContent=available.length+" / "+trucks.length;$("ops-trucks-detail").textContent=available.filter(x=>!x.booked).length+" available and unbooked";
+    $("ops-paused").textContent=biNumber(bi.openIncidents);$("ops-breakdowns").textContent=biNumber(bi.openBreakdowns)+" open breakdowns";
+    $("ops-fulfilment").value=demand?delivered/demand:0;$("ops-fulfilment-text").textContent=demand?biNumber(delivered)+" of "+biNumber(demand)+" packages accepted":"No non-cancelled demand";
+    for(const [id,kind] of [["ops-site","Site"],["ops-transit","Transit"],["ops-customer","Customer"]])$(id).textContent=biNumber(sum(bi.stock.filter(x=>x.custody===kind),"cases"))+" cases";
+    $("ops-asof").textContent="Snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick;
+    const alerts=[["Overdue orders",overdue.length,"#planning"],["Paused journeys",bi.openIncidents,"#simulation"],["Open breakdowns",bi.openBreakdowns,"#simulation"],["Active trucks unavailable",trucks.length-available.length,"#resources"]];
+    const target=$("ops-alerts");target.replaceChildren();
+    for(const [name,n,href] of alerts){
+        const link=document.createElement("a");link.href=href;link.className="ops-alert";
+        const label=document.createElement("span");label.textContent=name;const value=document.createElement("strong");value.textContent=biNumber(n);if(n>0)link.classList.add("attention");link.append(label,value);target.append(link);
+    }
+}
 function clearAnalytics(message="Awaiting authorised snapshot"){
     if(!inventoryEnabled)return;
-    bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];
+    bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];renderOpsOverview();$("bi-facility-bars").replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
     for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
     $("bi-fulfilment").value=0;$("bi-status").textContent=message;$("bi-model-summary").textContent="";$("bi-recovery-summary").textContent="";$("bi-cost-status").textContent="";for(const [id] of biCostFields)$(id).value="";$("bi-cost-confirm").checked=false;
@@ -448,6 +508,8 @@ function renderAnalytics(){
     const match=x=>(!facility||x.facility===facility)&&(!lot||x.lot===lot);
     const orders=bi.orders.filter(match),trips=bi.trips.filter(match),active=orders.filter(x=>x.status!=="Cancelled"),plans=trips.filter(x=>x.status!=="Cancelled");
     const due=active.filter(x=>x.due),full=due.filter(x=>x.delivered===x.requested);
+    $("bi-scope-label").textContent=(facility||"All facilities")+" · "+(lot||"All lots");$("bi-scope-count").textContent=orders.length+" order records · "+trips.length+" trip records";
+    const groups=new Map();for(const x of active){const row=groups.get(x.facility)??[x.facility,0,0];row[1]+=x.delivered;row[2]+=x.requested;groups.set(x.facility,row);}renderBars("bi-facility-bars",[...groups.values()].sort((a,b)=>a[0].localeCompare(b[0])));
     const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
     const demand=sum(active,"requested"),accepted=sum(active,"delivered"),outstanding=demand-accepted;
     const tracked=plans.filter(x=>x.fuelCents!==null),departed=plans.filter(x=>x.departed),closed=plans.filter(x=>x.closed),complete=closed.filter(x=>x.distanceMetres!==null&&x.fuelMl!==null&&x.fuelCents!==null);
@@ -503,7 +565,7 @@ async function loadAnalytics(){
         const options=(id,values,label)=>inventoryOptions(id,[{id:"",name:label},...Array.from(new Set(values.filter(Boolean))).sort().map(v=>({id:v,name:v}))],x=>x.name);
         options("bi-facility",[...bi.orders,...bi.trips,...bi.stock,...bi.fleet].map(x=>x.facility),"All facilities");
         options("bi-lot",[...bi.orders,...bi.trips,...bi.stock].map(x=>x.lot),"All lots");
-        renderAnalytics();
+        renderOpsOverview();renderAnalytics();
     }catch{clearAnalytics("Analytics unavailable. Refresh to try again.");}
 }
 function exportAnalytics(headers,rows,name){
@@ -577,7 +639,7 @@ async function show(message="Workspace state refreshed.",tone="success"){
     if(current==="ready")await loadSimulation();
     if(current==="ready")await loadAnalytics();
 }
-function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
+function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;if(inventoryEnabled)$("protected").setAttribute("aria-busy",String(busy));}
 async function action(fn){if(busy)return;busy=true;controls();try{await fn();}catch{mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}finally{busy=false;controls();}}
 $("login").addEventListener("submit",ev=>{ev.preventDefault();action(async()=>{try{await refreshToken();const r=await request("/login","POST",{user:$("user").value,password:$("password").value});if(r.status===204){await refreshToken();await show("Signed in to workspace W1.");}else if(r.status===401||r.status===403){mode("signin");status("Sign-in unsuccessful. Check credentials or try again after lockout.","warning");}else{mode("unavailable");status("Sign-in service unavailable: HTTP "+r.status,"error");}}finally{$("password").value="";}});});
 $("logout").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/logout","POST",{});if(r.status===204||r.status===401){mode("signin");status("Signed out.");}else{mode("unavailable");status("Sign-out not confirmed. Check connection.","error");}}));
