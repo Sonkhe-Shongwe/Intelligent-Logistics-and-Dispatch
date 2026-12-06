@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-VISUAL-REFINEMENT-SLICE-03",
-    "parent_sha": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
+    "id": "D240-P5-NATIONAL-FIXTURE-SLICE-04",
+    "parent_sha": "937089fb7f04659461b9597b9de7d8e9fb589be2",
     "date": "2026-12-07",
-    "scope": "Reconcile FAST-CI-04 PASS; conventional operational overview, grouped navigation, native charts and accessible responsive styling; source only",
+    "scope": "Additive national fictional fixture, scenario lanes and six focused synthetic regression groups; no acceptance credit",
     "state": "RECONCILED"
   },
   "phase": {
@@ -49,7 +49,7 @@
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
       "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
       "C": "PARTIAL_CONVENTIONAL_OPERATIONAL_VISUAL_REFINEMENT_SOURCE_READY",
-      "D": "NOT_ACCEPTED"
+      "D": "PARTIAL_NATIONAL_FIXTURE_AND_INTEGRATED_REGRESSION_SOURCE_READY"
     }
   },
   "research": {
@@ -182,26 +182,25 @@
     ]
   },
   "task": {
-    "id": "P5-NATIONAL-FIXTURE-AND-INTEGRATED-REGRESSION",
+    "id": "P5-INTEGRATED-REGRESSION-AND-P6-PREPARATION",
     "status": "READY",
-    "scope": "Expand fictional national operations and integrated functional verification under D240; earliest unaccepted phase M2.",
-    "next_action": "Implement additive national fictional facility/customer/fleet/driver/inventory/lane fixture expansion without modifying historical reference proof or owner data, then exercise integrated order-to-journey-to-BI regression using existing authorised test lane. Preserve actual routing/provider holds, security, timing/cost/utilisation gaps and owner final acceptance. No intermediate owner build.",
+    "scope": "Reconcile hosted national operational integration and fix defects before P6 local packaging.",
+    "next_action": "Request or reconcile one existing D218 integration lane for six new national groups; correct real failures, preserve prior historical tests. Then complete browser/HTTP and larger workload verification and P6 preparation under D240; no intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P5_VISUAL_REFINEMENT_SLICE_03.md",
-      "src/LaPioche.Recovery/IntelligentDispatch.cs",
-      "src/LaPioche.Recovery/FleetReference.cs",
-      "src/LaPioche.Recovery/InventoryNetwork.cs"
+      "docs/engineering/P5_NATIONAL_FIXTURE_SLICE_04.md",
+      "src/LaPioche.Recovery/NationalFixture.cs",
+      "src/LaPioche.Recovery/CiNationalOperational.cs",
+      "scripts/integration-ci.ps1"
     ],
     "after": [
-      "P0 18/20; P1 4/4; P2 1/4; P3–P6 zero accepted.",
-      "FAST-CI-04 consumed PASS through P5 slices 01/02; no runtime.",
-      "Conventional visual refinement source delivered; national fixture and integrated regression next."
+      "P0 18/20, P1 4/4, P2 1/4; all other acceptance unchanged.",
+      "FAST-CI-04 consumed PASS through P5 slice 02.",
+      "National fixture and six synthetic integration groups source implemented, unexecuted."
     ],
     "history": {
-      "commit": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
+      "commit": "937089fb7f04659461b9597b9de7d8e9fb589be2",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

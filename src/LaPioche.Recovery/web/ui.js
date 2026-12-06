@@ -392,7 +392,7 @@ function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
     simulation=null;replayBefore=null;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
-    for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry"])$(id).replaceChildren();
+    for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
     for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause"]){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("sim-status").textContent=message;$("sim-feedback").textContent="";
@@ -410,6 +410,9 @@ function simActions(){
         else if(j.stage==="At depot")actions=[["return","Confirm stock returned"],["close","Close reconciled journey"]];
     }
     inventoryOptions("sim-kind",actions.map(([id,name])=>({id,name})),a=>a.name);
+    const currentTruck=operationalResources?.vehicles.find(v=>v.id===j?.vehicle);
+    const candidates=currentTruck?(operationalResources?.vehicles??[]).filter(v=>v.id!==currentTruck.id&&v.category==="Truck"&&v.facility===currentTruck.facility&&v.eligible):[];
+    inventoryOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
     $("sim-submit").dataset.allowed=String(actions.length>0);controls();
 }
 function renderReplay(page){

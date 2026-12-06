@@ -40,9 +40,12 @@ INSERT INTO p_customer_schema_history VALUES(1,'customer-v1');");
         Need(Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_customer_schema_history'")==1,"CUSTOMER_SCHEMA_MISSING");
         Need(Num(c,t,"SELECT count(*) FROM p_customer_schema_history")==1&&
              Num(c,t,"SELECT count(*) FROM p_customer_schema_history WHERE version=1 AND migration='customer-v1'")==1,"CUSTOMER_SCHEMA_VERSION");
-        Need(Num(c,t,"SELECT count(*) FROM p_customer")==4,"CUSTOMER_COUNTS");
-        foreach(var expected in CustomerSeed)
-            Need(ReadCustomerRows(c,t,expected.workspace).customers.SequenceEqual(expected.customers),"CUSTOMER_FIXTURE");
+        var national=NationalInstalled(c,t);
+        Need(Num(c,t,"SELECT count(*) FROM p_customer")==4+(national?NationalSites.Length:0),"CUSTOMER_COUNTS");
+        foreach(var expected in CustomerSeed){
+            var customers=national&&expected.workspace=="W1"?expected.customers.Concat(NationalCustomers()):expected.customers.AsEnumerable();
+            Need(ReadCustomerRows(c,t,expected.workspace).customers.SequenceEqual(customers.OrderBy(x=>x.id,StringComparer.Ordinal)),"CUSTOMER_FIXTURE");
+        }
     }
     internal CustomerData ReadCustomers(string workspace)
     {

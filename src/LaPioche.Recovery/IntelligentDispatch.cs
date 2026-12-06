@@ -33,8 +33,8 @@ internal sealed partial class RecoveryStore
             using var cmd=Command(c,t,sql);using var row=cmd.ExecuteReader();
             while(row.Read())nodes.Add(new(row.GetString(0),row.GetString(1),kind,row.GetString(2),row.GetInt64(3)==1));
         }
-        t.Commit();
-        return new(nodes.ToArray(),ScenarioLanes,"Local schematic only; external map and road routing not enabled");
+        var lanes=ActiveLanes(c,t);t.Commit();
+        return new(nodes.ToArray(),lanes,"Local schematic only; external map and road routing not enabled");
     }
 
     static string Later(string a,string b)=>string.CompareOrdinal(a,b)>=0?a:b;
@@ -53,7 +53,7 @@ FROM p_ops_order_progress WHERE status='Reserved' AND cases>allocated ORDER BY i
 
     static PlanAlternative BuildAlternative(SqliteConnection c,SqliteTransaction t,OptimiseRequest a,string horizonStart,string horizonEnd,bool greedy)
     {
-        var orders=OptimiseOrders(c,t);
+        var orders=OptimiseOrders(c,t);var lanes=ActiveLanes(c,t);
         var shifts=new List<OptimiseShift>();var busy=new List<BusyInterval>();var trucks=new List<string>();
         using(var cmd=Command(c,t,"SELECT driver,start_utc,end_utc FROM p_ops_shift WHERE start_utc<$p1 AND end_utc>$p0 ORDER BY driver,start_utc",horizonStart,horizonEnd))
         using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2)));
@@ -71,7 +71,7 @@ FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL ORD
             if(string.CompareOrdinal(earliest,latest)>=0){unserved.Add(new(o.id,o.cases,"Outside selected planning horizon"));continue;}
             if(!ActiveCustody(c,t,o.source)){unserved.Add(new(o.id,o.cases,"Inactive source"));continue;}
             var facility=FacilityOf(c,t,o.source);
-            var lane=ScenarioLanes.SingleOrDefault(l=>l.facility==facility&&l.customer==o.customer);
+            var lane=lanes.SingleOrDefault(l=>l.facility==facility&&l.customer==o.customer);
             if(lane is null){unserved.Add(new(o.id,o.cases,"No fictional lane estimate"));continue;}
             if(CasesAt(c,t,o.lot,o.source)<ReservedCases(c,t,o.lot,o.source)){unserved.Add(new(o.id,o.cases,"Reserved stock unavailable"));continue;}
             var candidates=new List<OptimisedTrip>();
@@ -124,8 +124,9 @@ FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL ORD
         var baselineMs=timer.Elapsed.TotalMilliseconds;timer.Restart();
         var optimised=BuildAlternative(c,t,a,start,end,true);
         var optimisedMs=timer.Elapsed.TotalMilliseconds;
-        var fingerprint=Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource}));
-        var result=new OptimiseResult(fingerprint,baseline,optimised,LaneSource,baselineMs,optimisedMs);
+        var provenance=NationalInstalled(c,t)?LaneSource+"; "+NationalLaneSource:LaneSource;
+        var fingerprint=Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource,provenance}));
+        var result=new OptimiseResult(fingerprint,baseline,optimised,provenance,baselineMs,optimisedMs);
         if(publish){
             if(a.fingerprint!=fingerprint)return (result,"candidate_changed",409);
             var chosen=a.strategy=="baseline"?baseline:a.strategy=="optimised"?optimised:null;

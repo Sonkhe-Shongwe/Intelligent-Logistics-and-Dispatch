@@ -49,10 +49,12 @@ INSERT INTO p_fleet_schema_history VALUES(1,'fleet-v1');");
              Num(c,t,"SELECT count(*) FROM p_fleet_schema_history WHERE version=1 AND migration='fleet-v1'")==1,"FLEET_SCHEMA_VERSION");
         var expanded=Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_ops_recovery_fleet_version'")==1;
         if(expanded)Need(Num(c,t,"SELECT count(*) FROM p_ops_recovery_fleet_version WHERE version=1")==1,"RECOVERY_FLEET_VERSION");
-        Need(Num(c,t,"SELECT count(*) FROM p_vehicle")== (expanded?6:5),"FLEET_COUNTS");
+        var national=NationalInstalled(c,t);
+        Need(Num(c,t,"SELECT count(*) FROM p_vehicle")== (expanded?6:5)+(national?NationalSites.Length*2:0),"FLEET_COUNTS");
         foreach(var expected in FleetSeed){
             var vehicles=expanded&&expected.workspace=="W1"?expected.vehicles.Append(RecoverySpare):expected.vehicles.AsEnumerable();
-            Need(ReadFleetRows(c,t,expected.workspace).vehicles.SequenceEqual(vehicles),"FLEET_FIXTURE");
+            if(national&&expected.workspace=="W1")vehicles=vehicles.Concat(NationalTrucks());
+            Need(ReadFleetRows(c,t,expected.workspace).vehicles.SequenceEqual(vehicles.OrderBy(x=>x.id,StringComparer.Ordinal)),"FLEET_FIXTURE");
         }
     }
     internal FleetData ReadFleet(string workspace)
