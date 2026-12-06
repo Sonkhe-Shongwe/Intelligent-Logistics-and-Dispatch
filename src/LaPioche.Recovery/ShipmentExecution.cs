@@ -56,11 +56,20 @@ FROM p_ops_shipment s JOIN p_ops_plan p ON p.id=s.plan JOIN p_ops_order o ON o.i
 
     internal (string outcome,int status) ChangeShipment(ShipmentAction a,string actor)
     {
+        using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        if(Guid.TryParse(a.plan,out var plan)&&Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE plan=$p0",plan.ToString("D"))>0)
+            return ("simulation_managed",409);
+        var result=ApplyShipment(c,t,a,actor);
+        if(result.status==200)t.Commit();
+        return result;
+    }
+
+    static (string outcome,int status) ApplyShipment(SqliteConnection c,SqliteTransaction t,ShipmentAction a,string actor)
+    {
         if(!Guid.TryParse(a.id,out var operation)||!Guid.TryParse(a.plan,out var planId)||!a.confirmed||
            a.kind is not ("depart" or "deliver" or "return" or "close"))return ("invalid_input",400);
         var id=operation.ToString("D");var plan=planId.ToString("D");var kind=a.kind!;
         if(kind=="close"?a.cases!=0:a.cases<1||a.cases>1000000)return ("invalid_input",400);
-        using var c=Open();using var t=c.BeginTransaction(deferred:false);
         if(Num(c,t,"SELECT count(*) FROM p_ops_shipment_event WHERE id=$p0",id)>0){
             var same=Num(c,t,@"SELECT count(*) FROM p_ops_shipment_event WHERE id=$p0 AND plan=$p1 AND kind=$p2 AND cases=$p3 AND actor=$p4",id,plan,kind,a.cases,actor)==1;
             return same?("already_committed",200):("operation_conflict",409);
@@ -111,6 +120,6 @@ AND (vehicle=$p0 OR driver=$p1 OR ($p2<>'' AND trailer=$p2))",vehicle,driver,tra
 VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6)",id,lot,from!,to,a.cases,actor,now);
         }
         Exec(c,t,"INSERT INTO p_ops_shipment_event VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6)",id,plan,kind,a.cases,actor,now,to is null?DBNull.Value:(object)id);
-        t.Commit();return ("committed",200);
+        return ("committed",200);
     }
 }

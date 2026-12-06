@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-LOCAL-INTELLIGENT-DISPATCH-SLICE-01",
-    "parent_sha": "e71ac57e8f9b578dd31b8412f9a0c0dc1d114f8b",
+    "id": "D240-P4-JOURNEY-SIMULATION-SLICE-01",
+    "parent_sha": "f1c6f14c1dd30e38024d2978a8f7021389cbde26",
     "date": "2026-12-06",
-    "scope": "Local geography schematic, fictional lane estimates, deterministic comparative planning and transactionally validated candidate publication",
+    "scope": "Persistent stepped virtual clock, scheduled journey milestones, explicit custody, delay and resume with event history",
     "state": "SOURCE_READY_INTEGRATED_VERIFICATION_PENDING"
   },
   "phase": {
@@ -37,6 +37,12 @@
       "B": "PARTIAL_LOCAL_FICTIONAL_LANE_ESTIMATE_SOURCE_READY",
       "C": "PARTIAL_MANAGED_COMPARATIVE_HEURISTIC_SOURCE_READY",
       "D": "PARTIAL_ATOMIC_CANDIDATE_PUBLICATION_SOURCE_READY"
+    },
+    "p4_macro": {
+      "A": "PARTIAL_PERSISTENT_STEP_CLOCK_SCHEDULER_SOURCE_READY",
+      "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_SOURCE_READY",
+      "C": "PARTIAL_DELAY_RESUME_SOURCE_READY",
+      "D": "PARTIAL_ATOMIC_EVENT_HISTORY_REPLAY_GUARD_SOURCE_READY"
     }
   },
   "research": {
@@ -169,10 +175,10 @@
     ]
   },
   "task": {
-    "id": "P3-P4-INTEGRATED-DEVELOPMENT",
+    "id": "P4-RECOVERY-AND-P5-ANALYTICS",
     "status": "READY",
-    "scope": "Continue local-first intelligent dispatch and simulation under D240; preserve pending integrated verification and original geography requirements.",
-    "next_action": "Continue with P4 simulation clock and scheduler, journey milestones and synthetic execution events tied to published plans, with persistent event history and recovery. P3 first bounded source slice implemented; actual basemap/provider rights, larger network fixture, multi-stop/split optimisation, full road suitability and integrated developer/runtime checks remain pending. No owner build requested until consolidated handoff.",
+    "scope": "Extend P4 with operational incident exceptions, backup/isolated restore and replay view, then P5 analytics and integrated verification under D240.",
+    "next_action": "Implement bounded breakdown/maintenance and validated recovery, backup and isolated restore verification, and read-only replay; then operational analytics and final consolidated checks. Existing step clock and journey milestones source ready. No automatic wall-clock scheduler, real GPS, fault reallocation or restore proof yet. Preserve original acceptance and owner testing deferral.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
@@ -185,7 +191,9 @@
       "src/LaPioche.Recovery/ShipmentExecution.cs",
       "docs/engineering/P2_SHIPMENT_EXECUTION.md",
       "src/LaPioche.Recovery/IntelligentDispatch.cs",
-      "docs/engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md"
+      "docs/engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md",
+      "src/LaPioche.Recovery/JourneySimulation.cs",
+      "docs/engineering/P4_JOURNEY_SIMULATION_SLICE_01.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -202,7 +210,8 @@
       "P2-B source slice adds operational resource overlay, three fictional drivers, maintenance start/complete and separate release, duty status, credential expiry screening, inactive facility/asset exclusion, unknown odometer display. Historical proof data retained; no compile or runtime test at publication. Full resource compatibility, credentials/shift intervals and assignment eligibility remain.",
       "D240 owner requests continued building and end testing. P2-B/C/D source expanded: shifts, order reservation, split manual plans, cancellation, same-facility resource and credential checks, fictional compatible trailer pair, interval overlap and payload screening, persistent manual fuel assumptions. Existing stock movement respects reservations. Not compiled or run; no acceptance earned.",
       "D240 source integrates shipment custody: planned quantity moves reserved stock to transit at confirmed departure; accepted delivery moves to separately labelled delivered custody, confirmed return restores stock and re-reserves outstanding demand; explicit closure after all cases accounted and depot return confirmation releases resource hold. Additive views, event ID checks, cargo grid screening and UI reservation visibility. Manual fictional event timing, no actual route/inspection evidence or legal claim. Not compiled or runtime tested.",
-      "D240 P3 source: nine-province schematic and filter-linked W1 locations, four explicitly fictional round-trip lane assumptions, deterministic reference-order vs earliest-deadline/largest-load greedy candidates, fixed horizon/fuel assumptions, explicit omitted demand, candidate fingerprint and atomic current-state publication through shared manual validator. One truck-only trip/order/run, max 40 orders/4000 slot checks. No external provider or road-route claim; actual basemap/national-scale and richer optimiser deferred for progressive implementation. Source not compiled/runtime tested; no acceptance awarded."
+      "D240 P3 source: nine-province schematic and filter-linked W1 locations, four explicitly fictional round-trip lane assumptions, deterministic reference-order vs earliest-deadline/largest-load greedy candidates, fixed horizon/fuel assumptions, explicit omitted demand, candidate fingerprint and atomic current-state publication through shared manual validator. One truck-only trip/order/run, max 40 orders/4000 slot checks. No external provider or road-route claim; actual basemap/national-scale and richer optimiser deferred for progressive implementation. Source not compiled/runtime tested; no acceptance awarded.",
+      "P4 source: persisted virtual minute clock, explicit advance, deterministic due milestone order, confirmed departure/delivery/return/closure via shared transactional shipment method, delay hold and same-resource re-screen on resume, persistent event log and request fingerprint, ordinary shipment endpoint blocks bypass for simulation-managed plans. JS parsed by Function constructor without execution. No C# compile or runtime acceptance. Step-based virtual time independent of planned dates; no live GPS, speed modes, breakdown reallocation, backup/restore or replay UI yet."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

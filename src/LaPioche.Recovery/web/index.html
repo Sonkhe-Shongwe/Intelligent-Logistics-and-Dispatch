@@ -41,6 +41,18 @@
 <p id="inventory-feedback" role="status" aria-live="polite"></p>
 <h3>Custody movement history</h3><div class="table-scroll"><table><thead><tr><th>Sequence</th><th>Type</th><th>Lot</th><th>From</th><th>To</th><th>Cases</th><th>Consignment</th><th>Recorded (local time)</th></tr></thead><tbody id="inventory-movements"></tbody></table></div>
 </section>
+<section id="simulation" hidden class="panel" aria-labelledby="simulation-title">
+<div class="section-head"><div><div class="eyebrow">SIMULATED OPERATIONS</div><h2 id="simulation-title">Journey control centre</h2></div><button id="sim-refresh" type="button">Refresh journeys</button></div>
+<p class="muted">Virtual minutes are independent of wall-clock and planned dates. Explicit clock steps progress all active journeys. Each leg uses half the published plan duration, rounded up and capped at seven days. No GPS, actual travel or measured fuel is implied. Arrival never confirms delivery.</p>
+<p id="sim-status" role="status">Awaiting authorised simulation</p>
+<div class="metrics"><article class="panel metric"><span>Virtual minutes</span><strong id="sim-tick">—</strong></article><article class="panel metric"><span>Open journeys</span><strong id="sim-open">—</strong></article><article class="panel metric"><span>Paused by delay</span><strong id="sim-paused">—</strong></article></div>
+<form id="sim-clock-form" class="inventory-form"><label>Advance minutes<select id="sim-minutes"><option>15</option><option>60</option><option>240</option><option>1440</option></select></label><button id="sim-advance" type="submit" class="primary" data-allowed="false">Advance clock</button></form>
+<h3>Start a published plan</h3><form id="sim-start-form" class="inventory-form"><label>Plan<select id="sim-ready" required></select></label><label><input id="sim-inspection" type="checkbox" required> Confirm fictional inspection and planned quantity loaded</label><button id="sim-start" type="submit" class="primary" data-allowed="false">Start journey</button></form>
+<h3>Vehicle journey board</h3><div class="table-scroll"><table><thead><tr><th>Plan</th><th>Vehicle</th><th>Driver</th><th>Customer</th><th>Milestone</th><th>Next due tick</th><th>Dispatched</th><th>Delivered</th><th>Returned</th><th>Remaining custody</th><th>Incident</th></tr></thead><tbody id="sim-journeys"></tbody></table></div>
+<h3>Confirm journey event</h3><form id="sim-event-form" class="inventory-form"><label>Journey<select id="sim-journey" required></select></label><label>Action<select id="sim-kind"></select></label><label>Cases (delivery or return)<input id="sim-cases" type="number" min="0" max="1000000" value="0" required></label><label>Delay reason<input id="sim-reason" maxlength="200"></label><label><input id="sim-confirm" type="checkbox" required> Confirm fictional event / delay clearance</label><button id="sim-submit" type="submit" class="primary" data-allowed="false">Record event</button></form>
+<p id="sim-feedback" role="status" aria-live="polite"></p>
+<h3>Persistent virtual event history</h3><p class="muted">Latest 200 events, newest first. Original committed events remain stored.</p><div class="table-scroll"><table><thead><tr><th>Sequence</th><th>Virtual minute</th><th>Plan</th><th>Event</th><th>Detail</th></tr></thead><tbody id="sim-events"></tbody></table></div>
+</section>
 <section id="intelligence" hidden class="panel" aria-labelledby="intelligence-title">
 <div class="section-head"><div><div class="eyebrow">INTELLIGENT DISPATCH</div><h2 id="intelligence-title">Operations map &amp; plan comparison</h2></div><button id="geo-refresh" type="button">Refresh network</button></div>
 <p id="geo-status" role="status">Awaiting authorised network</p>

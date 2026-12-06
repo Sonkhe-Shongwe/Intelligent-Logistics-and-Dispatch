@@ -1,0 +1,139 @@
+using Microsoft.Data.Sqlite;
+using System.Globalization;
+using System.Text.Json;
+
+internal sealed record SimAction(string? id,string? kind,string? plan,int minutes,int cases,int expectedTick,bool confirmed,string? reason);
+internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned);
+internal sealed record SimReady(string plan,string vehicle,string driver,string customer,int cases,int minutes);
+internal sealed record SimEvent(long sequence,int tick,string? plan,string kind,string detail);
+internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events);
+
+internal sealed partial class RecoveryStore
+{
+    internal void InitialiseSimulation()
+    {
+        using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        Exec(c,t,@"
+CREATE TABLE IF NOT EXISTS p_sim_clock(singleton INTEGER PRIMARY KEY CHECK(singleton=1),tick INTEGER NOT NULL CHECK(tick>=0));
+INSERT OR IGNORE INTO p_sim_clock VALUES(1,0);
+CREATE TABLE IF NOT EXISTS p_sim_journey(
+ plan TEXT PRIMARY KEY REFERENCES p_ops_shipment(plan),
+ stage TEXT NOT NULL CHECK(stage IN ('Outbound','At customer','Returning','At depot','Closed')),
+ leg_minutes INTEGER NOT NULL CHECK(leg_minutes>0),
+ due_tick INTEGER,paused_tick INTEGER,incident TEXT,
+ CHECK((stage IN ('Outbound','Returning') AND due_tick IS NOT NULL) OR (stage NOT IN ('Outbound','Returning') AND due_tick IS NULL)),
+ CHECK((paused_tick IS NULL AND incident IS NULL) OR (paused_tick IS NOT NULL AND incident IS NOT NULL AND due_tick IS NOT NULL)));
+CREATE TABLE IF NOT EXISTS p_sim_event(
+ seq INTEGER PRIMARY KEY AUTOINCREMENT,tick INTEGER NOT NULL,plan TEXT REFERENCES p_sim_journey(plan),
+ kind TEXT NOT NULL,detail TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS p_sim_request(id TEXT PRIMARY KEY,fingerprint TEXT NOT NULL);
+");
+        t.Commit();
+    }
+
+    static int SimTick(SqliteConnection c,SqliteTransaction t)=>Num(c,t,"SELECT tick FROM p_sim_clock WHERE singleton=1");
+    static void SimLog(SqliteConnection c,SqliteTransaction t,int tick,string? plan,string kind,string detail)
+        =>Exec(c,t,"INSERT INTO p_sim_event(tick,plan,kind,detail) VALUES($p0,$p1,$p2,$p3)",tick,(object?)plan??DBNull.Value,kind,detail);
+    static int LegMinutes(string start,string end)
+    {
+        var total=(DateTimeOffset.Parse(end,CultureInfo.InvariantCulture)-DateTimeOffset.Parse(start,CultureInfo.InvariantCulture)).TotalMinutes;
+        return Math.Max(1,(int)Math.Min(10080,Math.Ceiling(total/2)));
+    }
+    static SimJourney[] SimJourneys(SqliteConnection c,SqliteTransaction t)
+    {
+        var list=new List<SimJourney>();
+        using var cmd=Command(c,t,@"SELECT j.plan,p.vehicle,p.driver,o.customer,j.stage,j.leg_minutes,j.due_tick,j.paused_tick,j.incident,s.dispatched,s.delivered,s.returned
+FROM p_sim_journey j JOIN p_ops_plan p ON p.id=j.plan JOIN p_ops_order o ON o.id=p.order_id JOIN p_ops_shipment s ON s.plan=j.plan ORDER BY j.plan");
+        using var row=cmd.ExecuteReader();
+        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11)));
+        return list.ToArray();
+    }
+    internal SimulationData ReadSimulation()
+    {
+        using var c=Open();using var t=c.BeginTransaction(deferred:true);
+        var tick=SimTick(c,t);var journeys=SimJourneys(c,t);var ready=new List<SimReady>();var events=new List<SimEvent>();
+        using(var cmd=Command(c,t,@"SELECT p.id,p.vehicle,p.driver,o.customer,p.cases,p.start_utc,p.end_utc FROM p_ops_plan_progress p
+JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER BY p.start_utc,p.id"))
+        using(var row=cmd.ExecuteReader())while(row.Read())ready.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),LegMinutes(row.GetString(5),row.GetString(6))));
+        using(var cmd=Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event ORDER BY seq DESC LIMIT 200"))
+        using(var row=cmd.ExecuteReader())while(row.Read())events.Add(new(row.GetInt64(0),row.GetInt32(1),row.IsDBNull(2)?null:row.GetString(2),row.GetString(3),row.GetString(4)));
+        t.Commit();return new(tick,journeys,ready.ToArray(),events.ToArray());
+    }
+
+    internal (string outcome,int status) ChangeSimulation(SimAction a,string actor)
+    {
+        if(!Guid.TryParse(a.id,out var operation)||a.kind is not ("advance" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "resume"))
+            return ("invalid_input",400);
+        var id=operation.ToString("D");
+        var fingerprint=Hash(JsonSerializer.Serialize(new{action=a,actor}));
+        using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        if(Num(c,t,"SELECT count(*) FROM p_sim_request WHERE id=$p0",id)>0)
+            return Scalar(c,t,"SELECT fingerprint FROM p_sim_request WHERE id=$p0",id)==fingerprint?("already_committed",200):("operation_conflict",409);
+        var tick=SimTick(c,t);
+        if(a.expectedTick!=tick)return ("clock_changed",409);
+        if(a.kind=="advance"){
+            if(a.minutes<1||a.minutes>1440||tick>1000000000-a.minutes)return ("invalid_input",400);
+            var target=tick+a.minutes;
+            // Deterministic scheduler: emit due milestones in virtual-time order, then commit clock.
+            foreach(var j in SimJourneys(c,t).Where(j=>j.pausedTick is null&&j.dueTick.HasValue&&j.dueTick.Value<=target)
+                    .OrderBy(j=>j.dueTick).ThenBy(j=>j.plan,StringComparer.Ordinal)){
+                var next=j.stage=="Outbound"?"At customer":"At depot";
+                Exec(c,t,"UPDATE p_sim_journey SET stage=$p0,due_tick=NULL WHERE plan=$p1",next,j.plan);
+                SimLog(c,t,j.dueTick!.Value,j.plan,"arrival",next+"; custody unchanged");
+            }
+            Exec(c,t,"UPDATE p_sim_clock SET tick=$p0 WHERE singleton=1",target);
+            SimLog(c,t,target,null,"advance",$"Advanced {a.minutes} virtual minutes");
+        }else{
+            if(!Guid.TryParse(a.plan,out var planId))return ("invalid_input",400);
+            var plan=planId.ToString("D");
+            if(a.kind=="start"){
+                if(!a.confirmed||Num(c,t,"SELECT count(*) FROM p_ops_plan_progress WHERE id=$p0 AND execution_status='Published'",plan)!=1)
+                    return ("invalid_reference",409);
+                var quantity=Num(c,t,"SELECT cases FROM p_ops_plan WHERE id=$p0",plan);
+                if(a.cases!=quantity)return ("quantity_mismatch",409);
+                var leg=LegMinutes(Scalar(c,t,"SELECT start_utc FROM p_ops_plan WHERE id=$p0",plan),Scalar(c,t,"SELECT end_utc FROM p_ops_plan WHERE id=$p0",plan));
+                var result=ApplyShipment(c,t,new(id,plan,"depart",quantity,true),actor);
+                if(result.status!=200)return result;
+                if(result.outcome!="committed")return ("operation_conflict",409);
+                Exec(c,t,"INSERT INTO p_sim_journey(plan,stage,leg_minutes,due_tick) VALUES($p0,'Outbound',$p1,$p2)",plan,leg,tick+leg);
+                SimLog(c,t,tick,plan,"departure",$"{quantity} cases loaded; synthetic inspection confirmed");
+            }else{
+                var j=SimJourneys(c,t).SingleOrDefault(x=>x.plan==plan);
+                if(j is null||j.stage=="Closed")return ("invalid_reference",409);
+                if(a.kind=="delay"){
+                    var reason=a.reason?.Trim()??"";
+                    if(j.pausedTick is not null||j.dueTick is null||reason.Length<1||reason.Length>200)return ("invalid_incident",409);
+                    Exec(c,t,"UPDATE p_sim_journey SET paused_tick=$p0,incident=$p1 WHERE plan=$p2",tick,reason,plan);
+                    SimLog(c,t,tick,plan,"delay",reason);
+                }else if(a.kind=="resume"){
+                    if(j.pausedTick is null||!a.confirmed)return ("invalid_incident",409);
+                    var source=Scalar(c,t,"SELECT o.source FROM p_ops_plan p JOIN p_ops_order o ON o.id=p.order_id WHERE p.id=$p0",plan);
+                    var facility=FacilityOf(c,t,source);
+                    var end=Scalar(c,t,"SELECT end_utc FROM p_ops_plan WHERE id=$p0",plan);
+                    var trailer=Scalar(c,t,"SELECT COALESCE(trailer,'') FROM p_ops_plan WHERE id=$p0",plan);
+                    if(!ActiveCustody(c,t,source)||!VehicleAvailable(c,t,j.vehicle,facility,"Truck")||!DriverAvailable(c,t,j.driver,facility,end)
+                       ||(trailer.Length>0&&!VehicleAvailable(c,t,trailer,facility,"Trailer")))return ("resource_unavailable",409);
+                    Exec(c,t,"UPDATE p_sim_journey SET due_tick=due_tick+$p0,paused_tick=NULL,incident=NULL WHERE plan=$p1",tick-j.pausedTick.Value,plan);
+                    SimLog(c,t,tick,plan,"resume","Delay cleared; same resources re-screened; original plan retained");
+                }else{
+                    if(j.pausedTick is not null)return ("incident_open",409);
+                    if(!a.confirmed)return ("invalid_input",400);
+                    if(a.kind=="leave"){
+                        if(j.stage!="At customer")return ("wrong_stage",409);
+                        Exec(c,t,"UPDATE p_sim_journey SET stage='Returning',due_tick=$p0 WHERE plan=$p1",tick+j.legMinutes,plan);
+                        SimLog(c,t,tick,plan,"return_leg","Leaving customer; outstanding cases remain in transit");
+                    }else{
+                        if((a.kind=="deliver"&&j.stage!="At customer")||((a.kind=="return"||a.kind=="close")&&j.stage!="At depot"))return ("wrong_stage",409);
+                        var result=ApplyShipment(c,t,new(id,plan,a.kind,a.cases,true),actor);
+                        if(result.status!=200)return result;
+                        if(result.outcome!="committed")return ("operation_conflict",409);
+                        if(a.kind=="close")Exec(c,t,"UPDATE p_sim_journey SET stage='Closed' WHERE plan=$p0",plan);
+                        SimLog(c,t,tick,plan,a.kind,a.kind=="close"?"Custody reconciled; resources released":$"{a.cases} cases confirmed");
+                    }
+                }
+            }
+        }
+        Exec(c,t,"INSERT INTO p_sim_request VALUES($p0,$p1)",id,fingerprint);
+        t.Commit();return ("committed",200);
+    }
+}
