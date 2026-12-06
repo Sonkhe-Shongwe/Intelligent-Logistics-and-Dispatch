@@ -1,5 +1,7 @@
 # Cloud-first engineering and strict R0 execution | v2
 
+**D238 current operating interpretation:** cloud testing is supporting, not mandatory for every change. Standard local compile and existing verified-free public CI within macro scope authorised, no per-build approval or per-file attestation for routine local builds. Existing CI marker mechanics, R0/free eligibility, permissions and real terminal reconciliation retained. Prior one-use routine activation/phase holds below historical for D238. No hosting, new runner, billing or distribution authority. [Delivery policy](DELIVERY_EXECUTION_POLICY.md).
+
 D-159: [Workspace V2](WORKSPACE_V2.md) adds an explicitly approved foreground owner-local diagnostic and receipt-only branch publication; existing cloud CI authority and R0 controls remain. S2 is suspended until the V2 pilot is independently verified.
 
 D-155 [strict no-billing directive](../specification/GEOSPATIAL_AND_R0_DIRECTIVE.md) strengthens R0 for new services: no billing-enabled account, card, trial, upgrade or overage. Verify entitlement or defer. Public standard runner controls unchanged; product internet use separate from CI.

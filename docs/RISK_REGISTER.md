@@ -1,5 +1,7 @@
 # Preliminary risk register
 
+**D238 current sequencing:** P0 historical 18/20 closed for development, P1 active. Prior M0-only and launch-controller hold narratives below are historical. Address critical product/data/privacy/rights risks as features are introduced; defer noncritical hardening and broad performance/release assurance to P5/P6. D237 local build reported PASS; ordinary UI launch still unverified; D238 simpler startup source not yet compiled. Existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
+
 These are prospective risks and dated observed feasibility indicators, not automatically observed product defects. Severity is provisional. Risk status remains OPEN until resolved with documented proof. The current disposition below supersedes stale historical readiness statements without erasing them.
 
 | ID | Risk | Potential severity | Investigation |

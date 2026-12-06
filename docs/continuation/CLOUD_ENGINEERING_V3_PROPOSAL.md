@@ -1,5 +1,7 @@
 # Cloud Engineering V3 | Current operating guide
 
+**D238 current operating interpretation:** existing five lanes remain available as routine macro-package verification, no repeated owner approval for each compatible request or focused regression within the approved risk envelope. Keep marker transport/actual terminal reconciliation until a useful simplification is reviewed; verify public/free runner eligibility, one relevant run at a time, no new paid service or runner. Older scope/approval and P0 holds below superseded for D238 routine development; historical receipts retained. [Delivery policy](DELIVERY_EXECUTION_POLICY.md).
+
 5 December 2026. All five permanent lanes approved and actually verified under D216–D220. This guide is a routing summary, not new authority. Exact [decisions](../DECISIONS.md) and [cloud R0 policy](CLOUD_ENGINEERING_WORKFLOW.md) govern; [live state](../../CONTINUATION_STATE.json) owns pending work. [Original proposal and incremental implementation history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/8a0824b0576a5a45bcb976ba261c7a29ad89b5c3/docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md) preserved at the exact revision.
 
 ## Lane selection

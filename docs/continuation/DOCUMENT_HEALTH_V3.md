@@ -1,5 +1,7 @@
 # Document health V3 | First remediation checkpoint
 
+**D238 supersession:** [current protocol](PROTOCOL.md) and [delivery policy](DELIVERY_EXECUTION_POLICY.md) own compact live routing. Prior P0 active/90% and D215 sequence below historical; P0 closes for sequencing with original scores retained. D237 reconciled; P1 active. Schema version and history pointers retained; no new duplicate handoff or per-build receipt. Existing document-health checks remain useful but not a compulsory separate gate for every ordinary edit.
+
 5 December 2026. Owner-directed documentation remediation and D215 deferral. Basis: [exact pre-remediation state](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/f6cbcfa13763275eea45f49fe96732bcd85e6759/CONTINUATION_STATE.json). No application source, historical receipt, original requirement or acceptance modification. No CI activation.
 
 ## Active information ownership

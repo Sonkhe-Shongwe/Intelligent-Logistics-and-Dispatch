@@ -1,5 +1,7 @@
 # Visual design and synthetic assets | current v1.2 draft
 
+**D238:** preserve approved sample and existing 143 optional visual planning target, but use initials, icons and approved samples first. No mass generation or image work blocking P1–P4; review presentation needs and refine in P5, final rights/publication in P6. Operational scenario sizes and unique identities unchanged. Earlier feasibility-stage approvals and limits below are historical, not live generation instructions. [Pathway](PHASE_WORKFLOW.md).
+
 D-155 [delivery](GEOSPATIAL_AND_R0_DIRECTIVE.md): online basemap can serve licensed geographic fonts/sprites/styles, local fictional portraits/liveries/tokens and app assets remain. Precision, accessibility, attribution and explicit unavailable/stale states preserved. D-179 approves bounded included-allowance sample only; no paid credits.
 
 D-069 and D-096 approved: professional spacious non-clichéd workflow-specific UI, suitable mature libraries encouraged; theme unconstrained. D-103 realistic fictional employee and vehicle imagery, refined by D-181: optional unique employee portraits and reusable vehicle-model imagery. D-139 owner prefers Direction B: Precision for design refinement; exact brand/logo/fonts/palette/packages and operational seed not selected; D-181 approves revised visual planning quantities. [B14](../research/14_UI_UX_AND_DESIGN_SYSTEM.md), [screen catalogue](../research/14_SCREEN_AND_INTERACTION_CATALOGUE.md), [B18 asset addendum](../research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md).

@@ -1,5 +1,4 @@
 // D234 bounded fictional local preview. Existing CI and proof routes remain separate.
-using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Security.AccessControl;
 using System.Security.Cryptography;
@@ -71,27 +70,28 @@ internal static class ConventionalRuntime
         }
         try{
             Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess,"WINDOWS_X64");
-            using var self=Process.GetCurrentProcess();
-            var token=LocalRecoveryProcess.Observe(self);
-            LocalRecoveryProcess.Admit(token,token.Sid,token.Session);
-            Need(System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription==".NET 10.0.15","RUNTIME_IDENTITY");
+            // D238: ordinary development startup uses framework identity and
+            // standard asInvoker manifest, not the historical native proof oracle.
+            using var identity=WindowsIdentity.GetCurrent();
+            Need(!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"ADMIN_TOKEN");
+            var sid=identity.User?.Value??throw new InvalidOperationException("TOKEN_USER");
             var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             CheckPath(local);
             var root=Path.Combine(local,"LaPioche_LocalPreview_D234");
-            PrivateDirectory(root,token.Sid);
+            PrivateDirectory(root,sid);
             // File lock prevents simultaneous preview instances without a service or controller.
             var lockPath=Path.Combine(root,"preview.lock");
-            if(File.Exists(lockPath))Private(lockPath,token.Sid);
+            if(File.Exists(lockPath))Private(lockPath,sid);
             using var instance=new FileStream(lockPath,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
             var logs=Path.Combine(root,"logs");
-            PrivateDirectory(logs,token.Sid);
+            PrivateDirectory(logs,sid);
             var logPath=Path.Combine(logs,"startup-"+Guid.NewGuid().ToString("N")+".log");
             log=new StreamWriter(new FileStream(logPath,FileMode.CreateNew,FileAccess.Write,FileShare.Read)){AutoFlush=true};
-            Private(logPath,token.Sid);
+            Private(logPath,sid);
             Stage("VALIDATING_LOCAL_INPUTS");
             var data=Path.Combine(root,"data");
-            PrivateDirectory(data,token.Sid);
-            CheckTree(data,token.Sid);
+            PrivateDirectory(data,sid);
+            CheckTree(data,sid);
             var publish=Path.TrimEndingDirectorySeparator(Path.GetFullPath(AppContext.BaseDirectory));
             CheckPath(publish);
             Need(!root.StartsWith(publish+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&!publish.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&root!=publish,"PREVIEW_SEPARATION");
