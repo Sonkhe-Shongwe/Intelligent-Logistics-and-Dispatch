@@ -1,0 +1,29 @@
+{
+  "operation_id": "LAP-D231-LOCAL-READINESS-01",
+  "activation_sha": "957e229026372bb9e1023d7a51a2598817ce656d",
+  "script_blob": "2d7b89873c53700e73b69da51ee5770e6684900c",
+  "script_sha256": "ed5f2146d3bb1498aea7174aed449da6de33da36ed35c1ee33af358856a51a91",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "7fccc8f7aea2ff97064cce3a3ea564ed5b0edd848d55436bb671773fa6ff9e02",
+  "observed": {
+    "output": "LAP_D231_STOP SYNTAX_VERIFICATION SCRIPT_PARSE_FAILED",
+    "stage": "SYNTAX_VERIFICATION",
+    "result": "HELD",
+    "head_verification": "PASS_INFERRED_FROM_ORDERED_WRAPPER",
+    "script_retrieval": "PASS_INFERRED_FROM_ORDERED_WRAPPER",
+    "script_hash": "PASS_INFERRED_FROM_ORDERED_WRAPPER",
+    "parse": "FAIL",
+    "script_invocation": "NOT_RUN",
+    "certificate_trust": "NOT_RUN",
+    "shortcut_preparation": "NOT_RUN",
+    "host_started": false,
+    "physical": "NOT_RUN"
+  },
+  "source_review": {
+    "confirmed": "The published script lines 283–299 contain a truncated regular expression, duplicated closing receipt code and misplaced conditional suffix. Automated JavaScript string replacement interpreted the dollar-apostrophe sequence at the end of the PowerShell regex as replacement-tail expansion. The resulting malformed script cannot be parsed.",
+    "remedy": "Use literal callback replacement or explicit string slicing, restore the previously parsed D229 catch/receipt tail, retain exact certificate and output identities and all trust/privilege/no-launch gates. Give a successor unique operation/attempt identity and include parser error IDs and locations in its outer wrapper, without executing on parse failure. Independently inspect the complete generated tail and compare exact intended changes before issuance.",
+    "limits": "No actual parser error details or Windows execution available to assistant. Source inspection confirms malformed tail; actual Windows parser verification still required for successor. Screenshot does not prove unrelated current local state."
+  },
+  "disposition": "PARSE_FAILURE_CONSUMED_NO_REPLAY",
+  "additional_expenditure_zar": 0
+}
