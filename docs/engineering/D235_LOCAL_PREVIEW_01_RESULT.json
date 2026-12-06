@@ -1,0 +1,30 @@
+{
+  "operation_id": "LAP-D235-LOCAL-PREVIEW-01",
+  "authority": "D-235",
+  "activation_sha": "753d669147eb525959c973177870ceb2d444ba87",
+  "compile_receipt": "docs/engineering/D235_LOCAL_COMPILE_01_RESULT.json",
+  "source_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+  "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION_AND_OWNER_REPORT",
+  "attachment_sha256": "2c98597f9e2cc441c33124600eaa87942d81b1480c7992b10e99f62f477d0bbb",
+  "observed": {
+    "stage": "ADMISSION",
+    "code": "TOKEN_INFO_LENGTH",
+    "console": "Press Enter to close. Do not retry before reviewing the failure.",
+    "owner_report": "this is all it displays when i click enter it just closes"
+  },
+  "source_review": {
+    "process_blob": "d76f339e49bbe1a8a2832d3e2909c48fcad40a76",
+    "preview_blob": "a9e5596eeb5e2e90899943f9ee83477b3ef91f30",
+    "stage_explanation": "Observe queries token information before local directory/log/database creation or TLS/server startup. TokenInfo throws TOKEN_INFO_LENGTH if zero-buffer query unexpectedly succeeds, captured error differs from 122, or reported length is outside 1..4096. Three query classes share this code. Screenshot does not identify class, native error or returned length. Exact underlying cause remains unknown; privilege policy is not proven to have failed.",
+    "inferred_order_only": {
+      "preview_data_creation_reached": false,
+      "certificate_validation_reached": false,
+      "host_start_reached": false
+    },
+    "limits": "No independent local process, binary, data or exit code access; owner reports console closed. Do not infer an exact exit code, token elevation or filesystem inventory from this screenshot."
+  },
+  "disposition": "HELD_PREVIEW_ADMISSION_CONSUMED_NO_REPLAY",
+  "physical": "NOT_RUN",
+  "additional_expenditure_zar": 0
+}

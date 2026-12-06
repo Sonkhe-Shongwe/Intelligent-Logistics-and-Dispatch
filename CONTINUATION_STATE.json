@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D235-LOCAL-PREVIEW-ISSUED",
-    "parent_sha": "7d20c9395a24c0075f61f39180048dd391999f3e",
+    "id": "D235-PREVIEW-ADMISSION-RECONCILED",
+    "parent_sha": "753d669147eb525959c973177870ceb2d444ba87",
     "date": "2026-12-06",
-    "scope": "Reconcile D235 actual compile and issue approved conventional preview launch",
-    "state": "ISSUED"
+    "scope": "Record actual token-query admission hold, review common predecessor failure hypothesis, propose narrow correction",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,19 +147,19 @@
     ]
   },
   "task": {
-    "id": "D235-CONVENTIONAL-PREVIEW-FIRST-LAUNCH",
-    "status": "IN_PROGRESS",
-    "scope": "One normal non-elevated Explorer double-click of D235 publish/RecoveryProof.exe, no arguments. Existing trusted HTTPS only, new D234 private fictional preview data/logs only, first-launch password shown privately; owner confirms READY and normal browser login/six-screen shell, graceful Ctrl+C. No administrator runtime, trust changes, provider traffic, cleanup, repeat launch, new build, CI, distribution, phase or physical acceptance.",
-    "next_action": "Owner opens exact D235 publish folder in ordinary Explorer, double-click RecoveryProof.exe once (no arguments), retain first-run password privately, press Enter when saved, wait for READY, manually enter https://localhost:53130/ in ordinary browser and log in as fictional-writer. Return sanitised startup and signed-in UI evidence; stop on error, no retry. Graceful Ctrl+C after observations.",
+    "id": "D236-TOKEN-QUERY-CORRECTION-PROPOSAL",
+    "status": "BLOCKED",
+    "scope": "Propose bounded correction to Windows token query and evidence, without weakening medium integrity, administrator rejection, session/SID, TLS or original proof acceptance.",
+    "next_action": "Obtain single explicit D236 approval for focused token-query correction, one reviewed Windows CI compile plus token-query regression (scope extension if needed), and exact local successor compile/ordinary launch after CI and receipt review. No repeated trust, D235 replay, broad diagnostic or new dependency.",
     "read": [
-      "docs/engineering/D235_LOCAL_COMPILE_01_RESULT.json",
-      "docs/engineering/D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json",
-      "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
+      "docs/engineering/D235_LOCAL_PREVIEW_01_RESULT.json",
+      "docs/engineering/D236_TOKEN_QUERY_CORRECTION_PROPOSAL.md",
+      "src/LaPioche.Recovery/LocalRecoveryProcess.cs",
       "src/LaPioche.Recovery/ConventionalRuntime.cs",
       "docs/DECISIONS.md"
     ],
     "after": [
-      "D235 compile PASS, 30 source files, 13 archives, 9 documents, fresh audit/locked restore, 20 output hashes, 24.989s, exit 0; owner evidence reconciled, no replay. One ordinary preview launch issued under existing approval. P0 unchanged."
+      "D235 actual executable opens, reports HELD stage=ADMISSION code=TOKEN_INFO_LENGTH, closes on Enter per owner. No startup/login/physical acceptance. D235 consumed; no replay. D233 historical unknown remains unknown. D236 proposal only."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "7d20c9395a24c0075f61f39180048dd391999f3e",
+      "commit": "753d669147eb525959c973177870ceb2d444ba87",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -189,7 +189,7 @@
   "operation": {
     "id": "LAP-D235-LOCAL-PREVIEW-01",
     "authority": "D-235",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "source_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
     "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
     "compile_activation": "7d20c9395a24c0075f61f39180048dd391999f3e",
@@ -204,17 +204,19 @@
     "port": 53130,
     "marker_path": "docs/engineering/D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": null,
+    "consumed": true,
     "scope": "One normal non-elevated Explorer double-click of D235 publish/RecoveryProof.exe, no arguments. Existing trusted HTTPS only, new D234 private fictional preview data/logs only, first-launch password shown privately; owner confirms READY and normal browser login/six-screen shell, graceful Ctrl+C. No administrator runtime, trust changes, provider traffic, cleanup, repeat launch, new build, CI, distribution, phase or physical acceptance.",
     "expected_evidence": "Actual READY or HELD stage/code (password excluded), ordinary browser screenshot after login with no secret, startup log if held; graceful shutdown evidence when owner stops. No private paths or credentials. No R01–09 credit.",
-    "recovery": "Do not retry if held or window closes. Preserve startup log and preview data. Reconcile actual outcome before any successor or restart. No temporary activation descriptor or ten-minute launch receipt.",
+    "recovery": "No replay. Retain D235 binaries and local state. Separate scoped corrective successor only after owner approval.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "7d20c9395a24c0075f61f39180048dd391999f3e",
+      "commit": "753d669147eb525959c973177870ceb2d444ba87",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
     },
-    "compile_disposition": "LOCAL_COMPILE_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY"
+    "compile_disposition": "LOCAL_COMPILE_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
+    "result": "HELD_PREVIEW_ADMISSION_CONSUMED_NO_REPLAY",
+    "receipt": "docs/engineering/D235_LOCAL_PREVIEW_01_RESULT.json"
   },
   "authority": {
     "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority. D234 bounded conventional preview source and smallest existing eligible CI; no broader local compile/runtime authority inferred, no formal phase or acceptance changes. D235 exact-source local compile-only and subsequent ordinary non-elevated preview launch after receipt review, no broader scope.",
