@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "authority": "D-218",
+  "request_id": "INTEGRATION-CI-05",
+  "result": "PASS",
+  "tested_head": "e507781ac586f9c8c06d66b874c7e78d6dc6ff5a",
+  "source_tree": "4d1e8171bad015c457469d9a0a3faa94f23c3a47",
+  "run_id": 47715556851,
+  "job_id": 146290883401,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 5.81,
+  "retained_checks": {
+    "synthetic": 9,
+    "auth": 4,
+    "schema": 6,
+    "lifecycle": 6,
+    "directory": 5,
+    "fleet": 5,
+    "customer": 5,
+    "total": 40
+  },
+  "national_groups": [
+    "N01_ADDITIVE_MIGRATION",
+    "N02_NATIONAL_OPTIMISER_PREVIEW",
+    "N03_PUBLICATION_AND_STALE_REJECTION",
+    "N04_JOURNEY_RECOVERY_REPLAY",
+    "N05_ANALYTICS_REOPEN",
+    "N06_ISOLATED_BACKUP"
+  ],
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "operational_http": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

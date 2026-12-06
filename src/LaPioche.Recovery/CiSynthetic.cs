@@ -485,7 +485,10 @@ internal static partial class CiSynthetic
                 await Status(locked,HttpMethod.Get,"/api/state/W1",401);
                 Need(store.Snapshot()==replay,"LOCKOUT_MUTATED");AuthPass("A04_REAL_LOCKOUT");
             },clock)==0,"RESTORED_HOST_EXIT");
-            if(Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Env("LAP_D236_TOKEN_QUERY") is null)NationalOperationalChecks(scratch,root,fixture);
+            if(Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Env("LAP_D236_TOKEN_QUERY") is null){
+                NationalOperationalChecks(scratch,root,fixture);
+                await OperationalHttpChecks(scratch,fixture,web,cert,password);
+            }
         }finally {
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
             Directory.Delete(scratch,true);

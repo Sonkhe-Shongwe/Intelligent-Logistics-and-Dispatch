@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-INTEGRATION-CI-05-REQUEST",
-    "parent_sha": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
+    "id": "D240-P5-OPERATIONAL-HTTP-SLICE-05",
+    "parent_sha": "e507781ac586f9c8c06d66b874c7e78d6dc6ff5a",
     "date": "2026-12-07",
-    "scope": "Existing integration lane with national operational regression groups N01–N06; no new acceptance until terminal evidence.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI05 PASS (40 retained checks, 6 national groups); add seven operational HTTPS tests; source only for successor",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -49,7 +49,7 @@
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
       "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
       "C": "PARTIAL_CONVENTIONAL_OPERATIONAL_VISUAL_REFINEMENT_SOURCE_READY",
-      "D": "PARTIAL_NATIONAL_FIXTURE_AND_INTEGRATED_REGRESSION_SOURCE_READY"
+      "D": "PARTIAL_NATIONAL_STORE_REGRESSION_PASS_HTTP_SOURCE_READY"
     }
   },
   "research": {
@@ -182,25 +182,24 @@
     ]
   },
   "task": {
-    "id": "P5-INTEGRATED-REGRESSION-AND-P6-PREPARATION",
+    "id": "P5-HTTP-REGRESSION-BROWSER-AND-WORKLOAD",
     "status": "READY",
-    "scope": "Reconcile hosted national operational integration and fix defects before P6 local packaging.",
-    "next_action": "Reconcile actual INTEGRATION-CI-05 terminal compile and historical/new group logs; correct actual failures without replaying consumed operations. Then address operational HTTP/browser and larger workload gaps and P6 preparation. No intermediate owner build.",
+    "scope": "Operational HTTP regression, browser and larger workload verification before P6.",
+    "next_action": "Reconcile new integration lane after meaningful HTTP test addition; fix actual errors. Then operational browser and larger workload verification, packaging preparation. Preserve original unaccepted requirements and no intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_NATIONAL_FIXTURE_SLICE_04.md",
-      "src/LaPioche.Recovery/NationalFixture.cs",
-      "src/LaPioche.Recovery/CiNationalOperational.cs",
-      "scripts/integration-ci.ps1"
+      "docs/engineering/P5_OPERATIONAL_HTTP_REGRESSION_SLICE_05.md",
+      "src/LaPioche.Recovery/CiOperationalHttp.cs",
+      "src/LaPioche.Recovery/Program.cs"
     ],
     "after": [
-      "P0 18/20, P1 4/4, P2 1/4; all other acceptance unchanged.",
-      "FAST-CI-04 consumed PASS through P5 slice 02.",
-      "National fixture and six synthetic integration groups source implemented, unexecuted."
+      "Integration CI05 PASS_CONSUMED: 40 historical checks and six national groups.",
+      "Seven operational HTTPS groups source only; browser, physical, 150-asset workload outstanding.",
+      "No macro functional acceptance changes."
     ],
     "history": {
-      "commit": "937089fb7f04659461b9597b9de7d8e9fb589be2",
+      "commit": "e507781ac586f9c8c06d66b874c7e78d6dc6ff5a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -540,7 +539,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-05",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -558,7 +557,14 @@
       "commit": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "e507781ac586f9c8c06d66b874c7e78d6dc6ff5a",
+    "run_id": 47715556851,
+    "job_id": 146290883401,
+    "receipt": "docs/continuation/INTEGRATION_CI_05_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

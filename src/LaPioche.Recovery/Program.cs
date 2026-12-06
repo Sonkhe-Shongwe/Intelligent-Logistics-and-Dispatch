@@ -59,10 +59,12 @@ static class Program
         using var cert=found[0];
         return await RunHost(root,fixturePath,webRoot,port,cert,null);
     }
-    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null,Action<string>? conventionalStage=null,string? initialPassword=null)
+    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null,Action<string>? conventionalStage=null,string? initialPassword=null,bool operationalSynthetic=false)
     {
         Need(syntheticClock is null||synthetic is not null,"CLOCK_SCOPE");
         Need(conventionalStage is null||synthetic is null,"RUNTIME_MODE");
+        if(operationalSynthetic)Need(synthetic is not null&&conventionalStage is null&&Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main"&&Environment.GetEnvironmentVariable("GITHUB_RUN_ATTEMPT")=="1","OPERATIONAL_CI_SCOPE");
+        var operational=conventionalStage is not null||operationalSynthetic;
         conventionalStage?.Invoke("VALIDATING_FIXTURE");
         var fbytes=File.ReadAllBytes(fixturePath);
         var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");
@@ -152,7 +154,7 @@ static class Program
                 Need((await users.UpdateSecurityStampAsync(existing!)).Succeeded,"STARTUP_SESSION_REVOCATION");
             }
         }
-        if(conventionalStage is not null){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();store.InitialiseShipments();store.InitialiseSimulation();store.InitialiseCosts();store.InitialiseNational();}
+        if(operational){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();store.InitialiseShipments();store.InitialiseSimulation();store.InitialiseCosts();store.InitialiseNational();}
         app.Use(async (ctx,next)=>{
             if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
             ctx.Response.Headers["Cache-Control"]="no-store";
@@ -175,7 +177,7 @@ static class Program
             return await sign.UserManager.IsInRoleAsync(user,"writer")?200:403;
         }
         app.MapGet("/health",()=>Results.Json(new{ready=true,pid=Environment.ProcessId,fictional=true}));
-        app.MapGet("/",()=>conventionalStage is null
+        app.MapGet("/",()=>!operational
             ? Results.File(Path.Combine(webRoot,"index.html"),"text/html")
             : Results.Content(File.ReadAllText(Path.Combine(webRoot,"index.html")).Replace("<body>","<body data-inventory-enabled=\"true\">"),"text/html; charset=utf-8"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
@@ -243,7 +245,7 @@ static class Program
         }).RequireAuthorization();
         // Operational inventory is enabled in the ordinary portfolio application.
         // Historical synthetic proof lanes retain their previous feature scope.
-        if(conventionalStage is not null){
+        if(operational){
             app.MapGet("/api/inventory/W1",async (HttpContext ctx)=>{
                 await gate.WaitAsync();try{
                     if(stopping)return Results.StatusCode(503);
