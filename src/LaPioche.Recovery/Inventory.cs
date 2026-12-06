@@ -99,7 +99,7 @@ AND destination=$p3 AND cases=$p4 AND actor=$p5",id,lot,source,destination,reque
         if(Num(c,t,"SELECT count(*) FROM p_inv_lot WHERE id=$p0",lot)!=1)return ("unknown_lot",400);
         if(!ActiveCustody(c,t,source)||!ActiveCustody(c,t,destination))return ("inactive_or_unknown_location",409);
         if(FacilityOf(c,t,source)!=FacilityOf(c,t,destination))return ("use_consignment",409);
-        if(Num(c,t,"SELECT COALESCE(SUM(cases),0) FROM p_inv_balance WHERE lot=$p0 AND location=$p1",lot,source)<request.cases)
+        if(UnreservedCases(c,t,lot,source)<request.cases)
             return ("insufficient_stock",409);
         Exec(c,t,@"INSERT INTO p_inv_movement(id,lot,source,destination,cases,actor,recorded_utc)
 VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6)",id,lot,source,destination,request.cases,actor,DateTimeOffset.UtcNow.ToString("o"));

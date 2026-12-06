@@ -152,7 +152,7 @@ static class Program
                 Need((await users.UpdateSecurityStampAsync(existing!)).Succeeded,"STARTUP_SESSION_REVOCATION");
             }
         }
-        if(conventionalStage is not null){store.InitialiseInventory();store.InitialiseResources();}
+        if(conventionalStage is not null){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();}
         app.Use(async (ctx,next)=>{
             if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
             ctx.Response.Headers["Cache-Control"]="no-store";
@@ -261,6 +261,24 @@ static class Program
                     var access=await CurrentWriter(ctx);
                     if(access!=200)return Results.StatusCode(access);
                     var result=store.TransferInventory(body,actor);
+                    return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapGet("/api/planning/W1",async (HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    return Results.Json(store.ReadPlanning());
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/planning/W1",async (HttpContext ctx,IAntiforgery anti,PlanningAction body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    var result=store.ChangePlanning(body);
                     return Results.Json(new{result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();

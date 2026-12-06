@@ -96,7 +96,7 @@ AND ($p1<>'dispatch' OR EXISTS(SELECT 1 FROM p_inv_consignment s WHERE s.id=a.co
         }else if(kind=="dispatch"){
             if(!ActiveCustody(c,t,source))return ("inactive_or_unknown_location",409);
             if(FacilityOf(c,t,source)==FacilityOf(c,t,destination))return ("use_local_transfer",409);
-            if(CasesAt(c,t,lot,source)<request.cases)return ("insufficient_stock",409);
+            if(UnreservedCases(c,t,lot,source)<request.cases)return ("insufficient_stock",409);
             Exec(c,t,@"INSERT INTO p_inv_consignment(id,lot,source,destination,dispatched,created_utc)
 VALUES($p0,$p1,$p2,$p3,$p4,$p5)",id,lot,source,destination,request.cases,DateTimeOffset.UtcNow.ToString("o"));
         }else{
