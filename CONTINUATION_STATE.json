@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-DOCUMENT-HEALTH-2026-12-06",
-    "parent_sha": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+    "id": "D240-DOCUMENT-HEALTH-2026-12-06-VERIFIED",
+    "parent_sha": "dec7354f64a23cf0e76fd1061025ce57d5ec343c",
     "date": "2026-12-06",
-    "scope": "Reconcile active documentation, archive cumulative task narrative, preserve source and historical acceptance",
-    "state": "DOCUMENT_AUDIT_SOURCE_READY"
+    "scope": "Reconcile successful full repository documentation CI04; no product execution or acceptance change",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -179,7 +179,7 @@
     "id": "P4-RECOVERY-AND-P5-ANALYTICS",
     "status": "READY",
     "scope": "Continue P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
-    "next_action": "Reconcile documentation CI04 result before next publication. Implement P4 breakdown/maintenance and validated recovery, safe backup/isolated restore and read-only replay; then P5 operational BI/cost analytics and integrated source verification. Keep owner testing consolidated. P2-B onward uncompiled/runtime unverified; expand national/map/optimisation and simulation gaps identified in scorecard. No owner action.",
+    "next_action": "Implement P4 breakdown/maintenance and validated recovery, safe backup/isolated restore and read-only replay; then P5 operational BI/cost analytics and integrated source verification. Keep owner testing consolidated. P2-B onward uncompiled/runtime unverified; expand national/map/optimisation and simulation gaps identified in scorecard. No owner action.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -194,7 +194,7 @@
       "P0 historical 18/20; P1 bounded 4/4 and P2-A bounded 1/4 demonstrated. Preserve owner 280-case/eight-movement inventory baseline, earlier E01 and prior receipts. See scorecard and exact archived task for observations.",
       "D240: sequential source work, consolidated owner tests. P2-B/C/D, P3 and P4 initial source integrated but uncompiled/runtime unverified. No new acceptance.",
       "P4 initial virtual clock, custody, delay and replay guard source ready. Next recovery/backup/replay and P5 BI. No owner build required now.",
-      "Document audit reconciles live instructions with D240, source/acceptance distinction and canonical workflow; retains original requirements and history. Existing documentation CI04 requested for full structural checks."
+      "Document audit reconciled live instructions, source/acceptance distinction and canonical workflow. DOCUMENT-HEALTH-CI-04 PASS at dec7354f64a23cf0e76fd1061025ce57d5ec343c: 739 files, 2346 internal links, all 106 requirements, both negative fixtures, P0 18/20 unchanged. No product runtime or new acceptance."
     ],
     "history": {
       "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
@@ -485,7 +485,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "DOCUMENT-HEALTH-CI-04",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -497,7 +497,14 @@
       "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "dec7354f64a23cf0e76fd1061025ce57d5ec343c",
+    "run_id": 47684995181,
+    "job_id": 146194407509,
+    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_04_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "fast_ci": {
     "authority": "D-217",

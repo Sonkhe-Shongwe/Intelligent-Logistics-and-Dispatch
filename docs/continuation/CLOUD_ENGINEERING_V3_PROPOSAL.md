@@ -10,7 +10,7 @@
 
 | Lane and exact decision | Scope | Workflow | Latest reconciled evidence at audit |
 | --- | --- | --- | --- |
-| [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI03 PASS](DOCUMENT_HEALTH_CI_03_RESULT.json); current audit run tracked in live state |
+| [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI04 PASS](DOCUMENT_HEALTH_CI_04_RESULT.json), 739 files / 2346 links / 106 requirements |
 | [D217](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved) Fast | Locked audited compile; unit tests NOT_RUN | [Workflow](../../.github/workflows/fast-ci.yml) | [CI01 PASS](FAST_CI_01_RESULT.json), 40s |
 | [D218](../DECISIONS.md#d-218--standing-non-browser-synthetic-integration-ci-approved) Integration | 25 existing non-browser synthetic cases | [Workflow](../../.github/workflows/integration-ci.yml) | [CI04 PASS](INTEGRATION_CI_04_RESULT.json), 43 cases |
 | [D219](../DECISIONS.md#d-219--standing-synthetic-browser-ci-approved) Browser | 11 existing Chromium shell cases | [Workflow](../../.github/workflows/browser-ci.yml) | [CI03 PASS](BROWSER_CI_03_RESULT.json) |
