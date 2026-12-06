@@ -500,7 +500,7 @@ function renderOpsOverview(){
 function clearAnalytics(message="Awaiting authorised snapshot"){
     if(!inventoryEnabled)return;
     bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];renderOpsOverview();$("bi-facility-bars").replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
-    for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan"])$(id).replaceChildren();
+    for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan","bi-facility","bi-lot"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
     $("bi-fulfilment").value=0;$("bi-status").textContent=message;$("bi-model-summary").textContent="";$("bi-recovery-summary").textContent="";$("bi-cost-status").textContent="";for(const [id] of biCostFields)$(id).value="";$("bi-cost-confirm").checked=false;
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery","bi-cost-save"]){$(id).dataset.allowed="false";$(id).disabled=true;}
@@ -560,6 +560,7 @@ function renderAnalytics(){
 }
 async function loadAnalytics(){
     if(!inventoryEnabled)return;
+    const priorFacility=$("bi-facility").value,priorLot=$("bi-lot").value;
     clearAnalytics("Loading consistent snapshot…");
     try{
         const r=await request("/api/analytics/W1");if(denied(r))return;
@@ -568,6 +569,8 @@ async function loadAnalytics(){
         const options=(id,values,label)=>inventoryOptions(id,[{id:"",name:label},...Array.from(new Set(values.filter(Boolean))).sort().map(v=>({id:v,name:v}))],x=>x.name);
         options("bi-facility",[...bi.orders,...bi.trips,...bi.stock,...bi.fleet].map(x=>x.facility),"All facilities");
         options("bi-lot",[...bi.orders,...bi.trips,...bi.stock].map(x=>x.lot),"All lots");
+        if([...$("bi-facility").options].some(o=>o.value===priorFacility))$("bi-facility").value=priorFacility;
+        if([...$("bi-lot").options].some(o=>o.value===priorLot))$("bi-lot").value=priorLot;
         renderOpsOverview();renderAnalytics();
     }catch{clearAnalytics("Analytics unavailable. Refresh to try again.");}
 }

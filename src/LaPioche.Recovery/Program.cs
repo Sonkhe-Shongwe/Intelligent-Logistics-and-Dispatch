@@ -63,7 +63,7 @@ static class Program
     {
         Need(syntheticClock is null||synthetic is not null,"CLOCK_SCOPE");
         Need(conventionalStage is null||synthetic is null,"RUNTIME_MODE");
-        if(operationalSynthetic)Need(synthetic is not null&&conventionalStage is null&&Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main"&&Environment.GetEnvironmentVariable("GITHUB_RUN_ATTEMPT")=="1","OPERATIONAL_CI_SCOPE");
+        if(operationalSynthetic)Need(synthetic is not null&&conventionalStage is null&&Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&((Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main")||(Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D219-BROWSER"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/browser-ci.yml@refs/heads/main"))&&Environment.GetEnvironmentVariable("GITHUB_RUN_ATTEMPT")=="1","OPERATIONAL_CI_SCOPE");
         var operational=conventionalStage is not null||operationalSynthetic;
         conventionalStage?.Invoke("VALIDATING_FIXTURE");
         var fbytes=File.ReadAllBytes(fixturePath);

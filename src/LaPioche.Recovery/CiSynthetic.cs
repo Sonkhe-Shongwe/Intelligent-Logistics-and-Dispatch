@@ -316,6 +316,16 @@ internal static partial class CiSynthetic
                     Need(keys(),"DPAPI_KEYS");
                     Console.WriteLine("D203_SHELL_PASS B08_PERSISTED_SERVER_ORACLE");
                 })==0,"SHELL_HOST_EXIT");
+                if(Env("LAP_D203_SYNTHETIC")=="LAP-D219-BROWSER"){
+                    var operationalRoot=Path.Combine(scratch,"operational-browser");Directory.CreateDirectory(operationalRoot);
+                    Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
+                    Need(await Program.RunHost(operationalRoot,fixture,web,Port,cert,async(store,keys)=>{
+                        var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
+                        await CiShellBrowser.Run(source,scratch,password,spki,true);
+                        Need(keys()&&store.ReadSimulation().tick>=3&&store.ReadPlanning().plans.Length==16&&store.ReadAnalytics().costVersions.Length==1,"OPERATIONAL_BROWSER_SERVER_ORACLE");
+                        Console.WriteLine("P5_BROWSER_SERVER_ORACLE verified");
+                    },operationalSynthetic:true)==0,"OPERATIONAL_SHELL_HOST_EXIT");
+                }
                 return 0;
             }
             State? checkpoint=null,final=null;

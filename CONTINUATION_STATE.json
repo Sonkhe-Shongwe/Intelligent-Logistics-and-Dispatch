@@ -5,14 +5,14 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P2-P3-INTEGRATION-CI-07-REQUEST",
-    "parent_sha": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
+    "id": "D240-P2-P3-ACCEPTANCE-BROWSER-SLICE-06",
+    "parent_sha": "d67f3dc7678ca19fcf2c46ad1c4817d2b95da5a7",
     "date": "2026-12-07",
-    "scope": "Execute focused P2/P3 acceptance gate tests, preserve earned P4-B/C.",
-    "state": "PENDING"
+    "scope": "Consume CI07 PASS and credit five bounded macro exits; operational browser test source and filter clearance fix",
+    "state": "RECONCILED"
   },
   "phase": {
-    "active": "M2_OPERATIONAL_CORE",
+    "active": "M3_INTELLIGENT_DISPATCH",
     "implementation_authorised": true,
     "release_certified": false,
     "m0_authorised": true,
@@ -28,15 +28,15 @@
     "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
     "p2_macro": {
       "A": "PASS_OWNER_INVENTORY_NETWORK_CUSTODY_RECONCILIATION",
-      "B": "PARTIAL_RESOURCE_SHIFT_CARGO_SCREENING_SOURCE_READY",
-      "C": "PARTIAL_ORDER_SHIPMENT_CUSTODY_SOURCE_READY",
-      "D": "PARTIAL_MANUAL_DISPATCH_SHIPMENT_FUEL_SOURCE_READY"
+      "B": "PASS_BOUNDED_HOSTED_RESOURCE_SCREENING_CI07_B01",
+      "C": "PASS_BOUNDED_HOSTED_ATOMIC_RESERVATION_SPLIT_CI07_C01_C02",
+      "D": "PASS_BOUNDED_HOSTED_MANUAL_DISPATCH_FUEL_CI07_D01"
     },
     "p3_macro": {
       "A": "PARTIAL_NINE_PROVINCE_SCHEMATIC_SOURCE_READY",
       "B": "PARTIAL_LOCAL_FICTIONAL_LANE_ESTIMATE_SOURCE_READY",
-      "C": "PARTIAL_MANAGED_COMPARATIVE_HEURISTIC_SOURCE_READY",
-      "D": "PARTIAL_ATOMIC_CANDIDATE_PUBLICATION_SOURCE_READY"
+      "C": "PASS_BOUNDED_HOSTED_DETERMINISTIC_COMPARISON_CI07_C01",
+      "D": "PASS_BOUNDED_HOSTED_ATOMIC_PUBLICATION_CI07_D01"
     },
     "p4_macro": {
       "A": "PARTIAL_PERSISTENT_CLOCK_FOREGROUND_PACING_SOURCE_READY",
@@ -182,23 +182,23 @@
     ]
   },
   "task": {
-    "id": "P2-P3-FOCUSED-ACCEPTANCE-CLOSURE",
+    "id": "P4-P5-BROWSER-PACING-ACCEPTANCE",
     "status": "READY",
-    "scope": "Evidence-led macro closure, then browser/pacing/load and P6; earliest unaccepted M2.",
-    "next_action": "Reconcile actual INTEGRATION-CI-07 terminal logs, fix real failures and audit supported P2-B/C/D and P3-C/D bounded macro exits. Then browser/pacing/load and consolidated owner handoff. Preserve original clauses and R0.",
+    "scope": "Verify operational browser, filters/exports and foreground pacing, then workload and P6; earliest unaccepted M3.",
+    "next_action": "Reconcile operational browser CI terminal result; fix actual failures; audit P4-A/P5-A/B/C bounded gates without waiving original requirements. Then 150-asset/450-employee workload, independent-process/offline core and P6 owner handoff; preserve map/routing holds.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P2_P5_ACCEPTANCE_AUDIT_2026-12-07.md",
-      "src/LaPioche.Recovery/CiAcceptanceGates.cs"
+      "docs/engineering/P5_BROWSER_ACCEPTANCE_SLICE_06.md",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/web/ui.js"
     ],
     "after": [
-      "Integration CI06 40 retained + 6 national + 7 HTTPS groups PASS_CONSUMED.",
-      "P4 2/4 bounded B/C accepted; P2 1/4, P3/P5 zero; original AT clauses unchanged.",
-      "Six focused P2/P3 groups pending execution."
+      "CI07 PASS_CONSUMED; P2 4/4, P3 2/4, P4 2/4, P5 0/4; original AT unchanged.",
+      "Five operational browser groups source only; owner physical pending."
     ],
     "history": {
-      "commit": "700454f2197c88fd3009d9e5bb08aade9dd90789",
+      "commit": "d67f3dc7678ca19fcf2c46ad1c4817d2b95da5a7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -538,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-07",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -556,7 +556,14 @@
       "commit": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "d67f3dc7678ca19fcf2c46ad1c4817d2b95da5a7",
+    "run_id": 47718873306,
+    "job_id": 146301534906,
+    "receipt": "docs/continuation/INTEGRATION_CI_07_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",
