@@ -54,6 +54,9 @@ INSERT INTO p_fleet_schema_history VALUES(1,'fleet-v1');");
     {
         Need(workspace is "W1" or "W2","FLEET_SCOPE");
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
-        VerifyFleet(c,t);var data=ReadFleetRows(c,t,workspace);t.Commit();return data;
+        VerifyFleet(c,t);var data=ReadFleetRows(c,t,workspace);
+        if(workspace=="W1"&&Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_ops_resource_version'")==1)
+            data=new(workspace,data.vehicles.Select(v=>v with {availability=Scalar(c,t,"SELECT availability FROM p_ops_vehicle WHERE workspace='W1' AND id=$p0",v.id)}).ToArray());
+        t.Commit();return data;
     }
 }

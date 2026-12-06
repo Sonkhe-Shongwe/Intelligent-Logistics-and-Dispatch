@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "P2-A-NETWORK-CUSTODY-SLICE-02",
-    "parent_sha": "223e933464cd648d401921186481e65a05360967",
+    "id": "P2-A-ACCEPTED-P2-B-RESOURCES-SLICE-01",
+    "parent_sha": "1fd3e04dab0b67e57a62c992a4066c9509ae1159",
     "date": "2026-12-06",
-    "scope": "Extend operational inventory with second active facility, external receipts, in-transit consignments, partial receipt and confirmed return",
+    "scope": "Accept demonstrated network/inventory/custody macro; implement first fleet/workforce availability and maintenance slice",
     "state": "SOURCE_READY_LOCAL_BUILD_REQUIRED"
   },
   "phase": {
@@ -27,8 +27,8 @@
     "p2_to_p5": "AUTHORISED_SEQUENTIAL_FUNCTIONAL_EXITS",
     "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
     "p2_macro": {
-      "A": "PARTIAL_SLICE_01_PASS_SLICE_02_SOURCE_READY",
-      "B": "NOT_RUN",
+      "A": "PASS_OWNER_INVENTORY_NETWORK_CUSTODY_RECONCILIATION",
+      "B": "PARTIAL_RESOURCE_AVAILABILITY_MAINTENANCE_SOURCE_READY",
       "C": "NOT_RUN",
       "D": "NOT_RUN"
     }
@@ -163,19 +163,17 @@
     ]
   },
   "task": {
-    "id": "P2-A-NETWORK-INVENTORY-CUSTODY",
+    "id": "P2-B-FLEET-WORKFORCE-MAINTENANCE",
     "status": "READY",
-    "scope": "Demonstrate the expanded P2-A operational network and custody workflow; advance P2-B on bounded macro exit.",
-    "next_action": "Stop app normally; preserve local changes and pull main; Build.bat and reopen same executable. Inventory should retain 260 cases, LOT-001 warehouse 110/loading bay 10, four movements, with Harbour receiving warehouse now active. Record external receipt of 20 LOT-002 cases into Atlas warehouse (total 280). Dispatch 10 LOT-001 cases from Atlas warehouse to Harbour receiving warehouse (warehouse 100, transit 10, total 280); confirm receive 6 then return 4 using the same open consignment (Harbour 6, Atlas warehouse 104, loading bay 10, transit 0, reconciled 10=6+4, total 280). This is one walkthrough; no repeat of slice 01 rejection. Observe original E01 retained if convenient. Reconcile actual results before macro acceptance. No reset or separate workspace.",
+    "scope": "Demonstrate operational vehicle and driver availability and maintenance; next expand compatibility and assignment eligibility for dispatch.",
+    "next_action": "Stop app normally, preserve local changes, pull main, run Build.bat and launch same executable. Open Fleet & workforce. Expected one available powered vehicle (VEH-01), one eligible driver (EMP-04), one open maintenance (VEH-04), expired EMP-05 and off-duty EMP-06. Start maintenance on VEH-01 with description 'Fictional service'; verify vehicle unavailable for screening and open maintenance count 2. Complete VEH-01 maintenance then mark available; verify history preserved and one available powered vehicle. Set EMP-06 on duty; verify two eligible drivers and EMP-05 remains blocked. No separate restart test; observe prior inventory 280 and eight movements at ordinary reopen if convenient. Continue P2-B compatibility/assignment work on evidence. No P2-B full exit yet.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "src/LaPioche.Recovery/Inventory.cs",
-      "docs/engineering/P2_A_INVENTORY_SLICE_01.md",
-      "src/LaPioche.Recovery/InventoryNetwork.cs",
-      "docs/engineering/P2_A_INVENTORY_SLICE_02.md"
+      "src/LaPioche.Recovery/OperationalResources.cs",
+      "docs/engineering/P2_B_RESOURCES_SLICE_01.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -187,7 +185,9 @@
       "P1-C/D combined evidence: owner physical dashboard/navigation/directory/transaction and applicable MILESTONE-CI-04 74/74 (navigation, fleet/customer render/filter/loading/error, API and database). Compared tested 35a13a419056d8995c1e649532bc1e295884ec2d to pre-P2 main; web UI and reference modules unchanged, same API route set; later startup changes verified locally. No claim that owner individually clicked every filter or observed outage. Post-E01 physical reopen remains pending until planned restart.",
       "P2-A first operational inventory/custody source added; no Windows build, local runtime or full P2-A acceptance yet. Historical fixture state untouched by additive inventory schema.",
       "Owner screenshots: Build.bat restore/build succeeded 3.1s, publish 2.7s, existing database reopened and READY; inventory opened with 260 cases, three lots, two active locations, three opening movements; Cedar inactive. LOT-001 10-case transfer recorded as movement 4, warehouse 110, loading bay 10, total 260. Attempt 111 rejected with 'Insufficient stock at the selected source' and movement count remained four. Slice 01 functional walkthrough PASS. Rejected balance totals not separately visible in final screenshot; no new movement observed. Post-transfer reopen and original E01 state not shown in this walkthrough. Full P2-A macro remains incomplete; no P2 credit.",
-      "Slice 02 source adds one active fictional distribution centre and a versioned additive network schema, external receipts and inter-facility dispatch/partial receipt/confirmed return with movement ledger and atomic quantities. Historical directory verification preserves exact original proof fixture when operational schema absent. No Windows compile or execution at publication."
+      "Slice 02 source adds one active fictional distribution centre and a versioned additive network schema, external receipts and inter-facility dispatch/partial receipt/confirmed return with movement ledger and atomic quantities. Historical directory verification preserves exact original proof fixture when operational schema absent. No Windows compile or execution at publication.",
+      "P2-A slice 02 owner screenshots show existing 260 cases and original 110/10 transfer retained after normal rebuild/reopen, four original movements, three active custody locations. Actual external receipt was 20 LOT-001 (not planned LOT-002). Dispatch 10 into transit consignment bf5ef3fa, then receipt 6 at Harbour and return 4 at Atlas. Final total 280, transit 0, movement count 8; LOT-001 Atlas warehouse 124, loading bay 10, Harbour 6; prior 80 canned food/60 paper shown at intermediate stage. P2-A bounded macro PASS. Exact local HEAD, E01 reopen and post-consignment restart not independently observed; original acceptance clauses and national/address/window/reservation/trip/simulation work retained.",
+      "P2-B source slice adds operational resource overlay, three fictional drivers, maintenance start/complete and separate release, duty status, credential expiry screening, inactive facility/asset exclusion, unknown odometer display. Historical proof data retained; no compile or runtime test at publication. Full resource compatibility, credentials/shift intervals and assignment eligibility remain."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

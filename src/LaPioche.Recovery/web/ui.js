@@ -9,6 +9,9 @@ if(inventoryEnabled){
     $("inventory").setAttribute("data-workspace-screen","");
     const link=document.createElement("a");link.href="#inventory";link.textContent="Inventory & custody";
     $("workspace-nav").insertBefore(link,$("workspace-nav").querySelector('a[href="#fleet"]'));
+    screenNames.set("resources","Fleet & workforce");$("resources").setAttribute("data-workspace-screen","");
+    const resourceLink=document.createElement("a");resourceLink.href="#resources";resourceLink.textContent="Fleet & workforce";
+    $("workspace-nav").insertBefore(resourceLink,$("workspace-nav").querySelector('a[href="#customers"]'));
 }
 const screens=[...document.querySelectorAll("[data-workspace-screen]")];
 const navLinks=[...$("workspace-nav").querySelectorAll("a")];
@@ -170,8 +173,36 @@ async function loadInventory(){
     try{if(response.status!==200)throw Error("Unavailable");renderInventory(response.data);}
     catch{clearInventory("Inventory unavailable. Refresh to try again.");}
 }
+function clearResources(message="Awaiting authorised resources"){
+    if(!inventoryEnabled)return;
+    for(const id of ["resource-vehicles","resource-drivers","resource-maintenance","resource-vehicle","resource-driver"])$(id).replaceChildren();
+    for(const id of ["resource-vehicles-count","resource-drivers-count","resource-maintenance-count"])$(id).textContent="—";
+    for(const id of ["resource-vehicle-submit","resource-driver-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    $("resource-status").textContent=message;$("resource-feedback").textContent="";
+}
+async function loadResources(){
+    if(!inventoryEnabled)return;
+    clearResources("Loading resources…");
+    try{
+        const r=await request("/api/resources/W1");if(denied(r))return;
+        const d=r.data;if(r.status!==200||!d||!["vehicles","drivers","maintenance"].every(k=>Array.isArray(d[k])))throw Error("Resources unavailable");
+        $("resource-vehicles-count").textContent=d.vehicles.filter(v=>v.eligible).length;
+        $("resource-drivers-count").textContent=d.drivers.filter(v=>v.eligible).length;
+        $("resource-maintenance-count").textContent=d.maintenance.filter(m=>!m.closedUtc).length;
+        directoryRows("resource-vehicles",d.vehicles.map(v=>[v.id,v.name,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.reason]),7);
+        directoryRows("resource-drivers",d.drivers.map(v=>[v.id,v.name,v.facility,v.credential,v.expiry,v.onDuty?"On duty":"Off duty",v.reason]),7);
+        const date=v=>v?new Date(v).toLocaleString():"Open";
+        directoryRows("resource-maintenance",d.maintenance.map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
+        const vehicles=d.vehicles.filter(v=>v.availability!=="Inactive");
+        inventoryOptions("resource-vehicle",vehicles,v=>v.id+" · "+v.name);
+        inventoryOptions("resource-driver",d.drivers,v=>v.id+" · "+v.name);
+        $("resource-vehicle-submit").dataset.allowed=String(vehicles.length>0);
+        $("resource-driver-submit").dataset.allowed=String(d.drivers.length>0);
+        $("resource-status").textContent="Current authorised resource records";
+    }catch{clearResources("Resources unavailable. Refresh to try again.");}
+}
 function clear(){
-    clearDirectory();clearFleet();clearCustomers();clearInventory();
+    clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
     $("verified-at").textContent="Awaiting authorised state";
@@ -223,6 +254,7 @@ async function show(message="Workspace state refreshed.",tone="success"){
     }else clearCustomers("Customers unavailable. Refresh to try again.");
     render(r.data);status(message,tone);
     await loadInventory();
+    if(current==="ready")await loadResources();
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;}
 async function action(fn){if(busy)return;busy=true;controls();try{await fn();}catch{mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}finally{busy=false;controls();}}
@@ -240,6 +272,24 @@ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",(
 document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
+    $("resource-refresh").addEventListener("click",()=>action(()=>show()));
+    function submitResource(body){
+        action(async()=>{
+            await refreshToken();
+            const r=await request("/api/resources/W1","POST",body);if(denied(r))return;
+            const messages={committed:"Resource updated.",maintenance_open:"Complete open maintenance before changing availability.",no_maintenance:"No open maintenance to complete.",inactive_or_unknown:"Resource or facility is inactive or unknown.",invalid_input:"Enter valid details; a maintenance description is required when starting."};
+            const message=messages[r.data?.outcome]??"Resource change not confirmed.";
+            if(r.status===200)$("resource-description").value="";
+            await show(message,r.status===200?"success":"warning");
+            if(current==="ready")$("resource-feedback").textContent=message;
+        });
+    }
+    $("resource-vehicle-form").addEventListener("submit",ev=>{
+        ev.preventDefault();submitResource({kind:$("resource-vehicle-action").value,target:$("resource-vehicle").value,description:$("resource-description").value});
+    });
+    $("resource-driver-form").addEventListener("submit",ev=>{
+        ev.preventDefault();submitResource({kind:"duty",target:$("resource-driver").value,onDuty:$("resource-duty").value==="true"});
+    });
     $("inventory-refresh").addEventListener("click",()=>action(()=>loadInventory()));
     for(const id of ["transfer-source","dispatch-source"])$(id).addEventListener("change",updateDestinations);
     const messages={committed:"Movement committed.",already_committed:"Movement already committed.",insufficient_stock:"Insufficient stock at the selected source.",inactive_or_unknown_location:"Select an active custody location.",invalid_transfer:"Enter a positive quantity and different source and destination.",invalid_operation:"Enter valid movement details.",unknown_lot:"Select a valid lot.",operation_conflict:"Movement reference conflicts with an existing movement.",unknown_consignment:"Consignment not found.",exceeds_transit:"Quantity exceeds the cases remaining in transit.",use_consignment:"Use inter-facility dispatch for different facilities.",use_local_transfer:"Use local transfer within the same facility.",stock_limit:"Stock quantity exceeds the supported limit."};
