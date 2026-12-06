@@ -77,7 +77,7 @@ AND d.credential='Fictional heavy vehicle' AND d.expiry>=substr($p2,1,10) AND d.
 JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility
 WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Available' AND v.active=1 AND f.active=1",vehicle,facility,category)==1;
     static bool ResourceBooked(SqliteConnection c,SqliteTransaction t,string target)
-        =>Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE status='Published' AND closed_utc IS NULL AND (vehicle=$p0 OR trailer=$p0 OR driver=$p0)",target)>0;
+        =>Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL AND (vehicle=$p0 OR trailer=$p0 OR driver=$p0)",target)>0;
 
     internal (string outcome,int status) ChangePlanning(PlanningAction a)
     {
@@ -134,8 +134,8 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(trailer is not null&&(vehicle!="VEH-01"||trailer!="VEH-02"||!VehicleAvailable(c,t,trailer,facility,"Trailer")))return ("incompatible_trailer",409);
             var limit=CargoLimit(c,t,vehicle,trailer,lot);
             if(a.cases>limit)return ("cargo_capacity_exceeded",409);
-            if(Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE status='Published'
-AND ((start_utc<$p1 AND end_utc>$p0) OR (departed_utc IS NOT NULL AND closed_utc IS NULL))
+            if(Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL
+AND ((start_utc<$p1 AND end_utc>$p0) OR departed_utc IS NOT NULL)
 AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3 OR ($p4 IS NOT NULL AND (vehicle=$p4 OR trailer=$p4)))",
                 start,end,vehicle,driver,(object?)trailer??DBNull.Value)>0)return ("resource_overlap",409);
             Exec(c,t,@"INSERT INTO p_ops_plan VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published')",
@@ -147,7 +147,7 @@ AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3 OR ($p4 IS NOT NULL AND (vehicle=$
     {
         var payload=Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",vehicle);
         if(trailer is not null)payload=Math.Min(payload,Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",trailer));
-        var box=vehicle=="VEH-01"?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
+        var box=vehicle is "VEH-01" or "VEH-05"?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
         if(trailer is not null)box=(L:6000,W:2400,H:2400);
         var grams=Num(c,t,"SELECT p.grams FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
         var l=Num(c,t,"SELECT p.length_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);

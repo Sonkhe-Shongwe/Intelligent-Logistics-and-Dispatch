@@ -371,7 +371,10 @@ function simActions(){
     const j=simulation?.journeys.find(j=>j.plan===$("sim-journey").value);
     let actions=[];
     if(j){
-        if(j.pausedTick!==null)actions=j.breakdownState==="Repair required"?[["repair","Record fictional repair and inspection"]]:[["resume",j.breakdownState?"Re-screen and resume after repair":"Clear delay and resume"]];
+        if(j.pausedTick!==null){
+            actions=j.breakdownState==="Repair required"?[["repair","Record fictional repair and inspection"]]:[["resume",j.breakdownState?"Re-screen and resume after repair":"Clear delay and resume"]];
+            if(j.breakdownState)actions.push(["handover","Confirm replacement truck and custody"]);
+        }
         else if(j.stage==="Outbound"||j.stage==="Returning")actions=[["delay","Report journey delay"],["breakdown","Report simulated breakdown"]];
         else if(j.stage==="At customer")actions=[["deliver","Confirm accepted delivery"],["leave","Leave customer for depot"]];
         else if(j.stage==="At depot")actions=[["return","Confirm stock returned"],["close","Close reconciled journey"]];
@@ -400,7 +403,7 @@ async function loadSimulation(){
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
         simulation=d;const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length;
-        directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle,j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"—"]),11);
+        directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"—"]),11);
         directoryRows("sim-telemetry",d.journeys.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",m?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
         renderReplay(d);$("sim-backup").dataset.allowed="true";
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
@@ -510,14 +513,14 @@ if(inventoryEnabled){
         paceStop();
         const requestBody={id:crypto.randomUUID(),expectedTick:simulation.tick,...body};
         action(async()=>{await refreshToken();const r=await request("/api/simulation/W1","POST",requestBody);if(denied(r))return;
-            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter incident or repair evidence and confirm the action.",repair_required:"Record repair and inspection before resuming.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment.",telemetry_conflict:"Movement history inconsistent; clock not advanced."};
+            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter incident or repair evidence and confirm the action.",repair_required:"Record repair and inspection before resuming.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment.",telemetry_conflict:"Movement history inconsistent; clock not advanced.",invalid_handover:"Select a different truck and record confirmed fictional handover evidence.",handover_custody_mismatch:"Confirmed remaining cases must match custody and replacement capacity.",handover_trailer_unsupported:"Trailer handover is not supported by this fictional recovery fixture."};
             const msg=messages[r.data?.outcome]??("Simulation change not confirmed: "+(r.data?.outcome??"unavailable"));
             if(r.status===200){$("sim-inspection").checked=false;$("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";}
             await show(msg,r.status===200?"success":"warning");if(current==="ready")$("sim-feedback").textContent=msg;});
     }
     $("sim-clock-form").addEventListener("submit",ev=>{ev.preventDefault();submitSim({kind:"advance",minutes:Number($("sim-minutes").value)});});
     $("sim-start-form").addEventListener("submit",ev=>{ev.preventDefault();const p=simulation?.ready.find(p=>p.plan===$("sim-ready").value);if(p)submitSim({kind:"start",plan:p.plan,cases:p.cases,confirmed:$("sim-inspection").checked});});
-    $("sim-event-form").addEventListener("submit",ev=>{ev.preventDefault();const kind=$("sim-kind").value;submitSim({kind,plan:$("sim-journey").value,cases:["deliver","return"].includes(kind)?Number($("sim-cases").value):0,reason:$("sim-reason").value,confirmed:$("sim-confirm").checked});});
+    $("sim-event-form").addEventListener("submit",ev=>{ev.preventDefault();const kind=$("sim-kind").value;submitSim({kind,plan:$("sim-journey").value,cases:["deliver","return","handover"].includes(kind)?Number($("sim-cases").value):0,reason:$("sim-reason").value,confirmed:$("sim-confirm").checked,replacement:kind==="handover"?$("sim-replacement").value:null});});
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
     for(const id of ["geo-province","geo-type","geo-active","geo-node"])$(id).addEventListener("change",renderGeography);
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));

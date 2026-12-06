@@ -58,7 +58,7 @@ FROM p_ops_order_progress WHERE status='Reserved' AND cases>allocated ORDER BY i
         using(var cmd=Command(c,t,"SELECT driver,start_utc,end_utc FROM p_ops_shift WHERE start_utc<$p1 AND end_utc>$p0 ORDER BY driver,start_utc",horizonStart,horizonEnd))
         using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2)));
         using(var cmd=Command(c,t,@"SELECT vehicle,driver,trailer,start_utc,end_utc,CASE WHEN departed_utc IS NOT NULL AND closed_utc IS NULL THEN 1 ELSE 0 END
-FROM p_ops_plan_progress WHERE status='Published' ORDER BY start_utc,id"))
+FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL ORDER BY start_utc,id"))
         using(var row=cmd.ExecuteReader())while(row.Read())busy.Add(new(row.GetString(0),row.GetString(1),row.IsDBNull(2)?null:row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt64(5)==1));
         using(var cmd=Command(c,t,"SELECT id FROM p_vehicle WHERE workspace='W1' AND category='Truck' ORDER BY id"))
         using(var row=cmd.ExecuteReader())while(row.Read())trucks.Add(row.GetString(0));

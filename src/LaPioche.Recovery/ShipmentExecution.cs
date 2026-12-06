@@ -95,7 +95,7 @@ FROM p_ops_shipment s JOIN p_ops_plan p ON p.id=s.plan JOIN p_ops_order o ON o.i
             if(!DriverAvailable(c,t,driver,facility,end))return ("driver_unavailable",409);
             if(Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",driver,start,end)!=1)return ("outside_shift",409);
             if(trailer.Length>0&&(vehicle!="VEH-01"||trailer!="VEH-02"||!VehicleAvailable(c,t,trailer,facility,"Trailer")))return ("incompatible_trailer",409);
-            if(Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE departed_utc IS NOT NULL AND closed_utc IS NULL
+            if(Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE departed_utc IS NOT NULL AND closed_utc IS NULL
 AND (vehicle=$p0 OR driver=$p1 OR ($p2<>'' AND trailer=$p2))",vehicle,driver,trailer)>0)return ("resource_overlap",409);
             if(CasesAt(c,t,lot,source)<ReservedCases(c,t,lot,source)||Num(c,t,"SELECT reserved FROM p_ops_order_progress WHERE id=$p0",order)<quantity)return ("insufficient_stock",409);
             Exec(c,t,"INSERT INTO p_ops_shipment(plan,dispatched,departed_utc) VALUES($p0,$p1,$p2)",plan,quantity,now);

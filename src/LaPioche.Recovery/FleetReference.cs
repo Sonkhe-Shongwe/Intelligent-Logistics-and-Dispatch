@@ -15,6 +15,7 @@ internal sealed partial class RecoveryStore
         ]),
         new("W2",[new("VEH-01","Fictional Restricted Truck","Truck","General freight",9000,true,"Available")])
     ];
+    static readonly VehicleRef RecoverySpare=new("VEH-05","Fictional Atlas Spare","Truck","General freight",16000,true,"Available");
     // A separate additive schema version leaves the recovery and directory versions intact.
     // No automatic migration or creation against any existing database.
     static void CreateFleet(SqliteConnection c,SqliteTransaction t)
@@ -46,9 +47,13 @@ INSERT INTO p_fleet_schema_history VALUES(1,'fleet-v1');");
         Need(Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_fleet_schema_history'")==1,"FLEET_SCHEMA_MISSING");
         Need(Num(c,t,"SELECT count(*) FROM p_fleet_schema_history")==1&&
              Num(c,t,"SELECT count(*) FROM p_fleet_schema_history WHERE version=1 AND migration='fleet-v1'")==1,"FLEET_SCHEMA_VERSION");
-        Need(Num(c,t,"SELECT count(*) FROM p_vehicle")==5,"FLEET_COUNTS");
-        foreach(var expected in FleetSeed)
-            Need(ReadFleetRows(c,t,expected.workspace).vehicles.SequenceEqual(expected.vehicles),"FLEET_FIXTURE");
+        var expanded=Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_ops_recovery_fleet_version'")==1;
+        if(expanded)Need(Num(c,t,"SELECT count(*) FROM p_ops_recovery_fleet_version WHERE version=1")==1,"RECOVERY_FLEET_VERSION");
+        Need(Num(c,t,"SELECT count(*) FROM p_vehicle")== (expanded?6:5),"FLEET_COUNTS");
+        foreach(var expected in FleetSeed){
+            var vehicles=expanded&&expected.workspace=="W1"?expected.vehicles.Append(RecoverySpare):expected.vehicles.AsEnumerable();
+            Need(ReadFleetRows(c,t,expected.workspace).vehicles.SequenceEqual(vehicles),"FLEET_FIXTURE");
+        }
     }
     internal FleetData ReadFleet(string workspace)
     {

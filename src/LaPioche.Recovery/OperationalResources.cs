@@ -53,6 +53,13 @@ INSERT INTO p_ops_resource_version VALUES(1);");
             Exec(c,t,@"INSERT INTO p_ops_maintenance VALUES('MAINT-OPEN-001','W1','VEH-04','Initial fictional maintenance inspection',$p0,NULL)",DateTimeOffset.UtcNow.ToString("o"));
         }
         Need(Num(c,t,"SELECT count(*) FROM p_ops_resource_version WHERE version=1")==1,"RESOURCE_VERSION");
+        if(Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_ops_recovery_fleet_version'")==0){
+            Exec(c,t,"CREATE TABLE p_ops_recovery_fleet_version(version INTEGER PRIMARY KEY CHECK(version=1))");
+            var v=RecoverySpare;
+            Exec(c,t,"INSERT INTO p_vehicle VALUES('W1',$p0,$p1,$p2,$p3,$p4,1,'Available')",v.id,v.name,v.category,v.capability,v.payloadKg);
+            Exec(c,t,"INSERT INTO p_ops_vehicle VALUES('W1',$p0,'FAC-01','Available',NULL)",v.id);
+            Exec(c,t,"INSERT INTO p_ops_recovery_fleet_version VALUES(1)");
+        }
         t.Commit();
     }
 
@@ -90,7 +97,7 @@ JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility ORDER BY e.id")
     {
         var target=request.target??"";
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
-        if(Num(c,t,@"SELECT count(*) FROM p_sim_breakdown b JOIN p_ops_plan p ON p.id=b.plan WHERE b.resumed_tick IS NULL AND p.vehicle=$p0",target)>0)
+        if(Num(c,t,@"SELECT count(*) FROM p_sim_breakdown b JOIN p_ops_maintenance m ON m.id=b.maintenance WHERE b.resumed_tick IS NULL AND b.handover_tick IS NULL AND m.vehicle=$p0",target)>0)
             return ("simulation_recovery_required",409);
         if(ResourceBooked(c,t,target)&&(request.kind=="maintenance_start"||request.kind=="unavailable"||(request.kind=="duty"&&request.onDuty==false)))return ("resource_booked",409);
         if(request.kind=="duty"){
