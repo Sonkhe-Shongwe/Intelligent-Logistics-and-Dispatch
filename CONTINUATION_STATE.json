@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D233-PHYSICAL-SESSION-ISSUED",
-    "parent_sha": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+    "id": "D233-PHYSICAL-INTERIM-OBSERVATION",
+    "parent_sha": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
     "date": "2026-12-06",
-    "scope": "Reconcile actual conditional refresh success and issue one approved ordinary GUI physical session bound to exact refreshed identities",
+    "scope": "Record browser connection refusal and independent exact shortcut identity; preserve pending physical operation, no replay",
     "state": "ISSUED"
   },
   "phase": {
@@ -150,16 +150,16 @@
     "id": "D233-PHYSICAL-RECOVERY-SESSION",
     "status": "IN_PROGRESS",
     "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
-    "next_action": "Owner opens existing LaPioche-Recovery.lnk via ordinary Explorer once before 6 December 11:15:25 UTC (13:15:25 SAST), follows foreground prompts, returns actual physical-result.json or failure. No Run as administrator, no replay. If expired hold. Preserve original/backup and reconnect manually; cleanup after evidence review.",
+    "next_action": "Hold any further launch. Read existing physical-started.json/physical-result.json if present, observe exact apphost process count, port 53129 listener and lane occupancy without mutation. Reconcile actual evidence and owner GUI observation before disposition or successor. No replay or trust/build changes.",
     "read": [
-      "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
+      "docs/engineering/D233_PHYSICAL_01_INTERIM_OBSERVATION.json",
       "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
-      "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
-      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
-      "src/LaPioche.Recovery/LocalRecoveryForeground.cs"
+      "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
+      "src/LaPioche.Recovery/LocalRecoveryEntry.cs",
+      "src/LaPioche.Recovery/LocalRecoveryAdmission.cs"
     ],
     "after": [
-      "D233 preparation COMPLETE, native parser/integrity PASS, 20 outputs, zero matching/uninspectable, exact fresh descriptor/shortcut/safety and private prior preservation reported. Preparation consumed. Physical session issued within existing explicit D233 approval; actual launch NOT_RUN at publication. P0 unchanged."
+      "Owner reports did not open; browser refused connection. Uploaded shortcut SHA-256 and exact fixed arguments independently match D233; actual launch/reservation/result unknown. No new acceptance."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -181,7 +181,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+      "commit": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

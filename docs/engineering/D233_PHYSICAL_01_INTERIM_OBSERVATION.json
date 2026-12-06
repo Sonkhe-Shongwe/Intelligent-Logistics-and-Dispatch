@@ -1,0 +1,17 @@
+{
+  "operation_id": "LAP-P019-LOCAL-PHYSICAL-01",
+  "activation_sha": "fb22fe8ee0b8a1944eed3833674b382f442d142a",
+  "authority": "D-233",
+  "evidence_class": "OWNER_SCREENSHOT_AND_INDEPENDENT_UPLOADED_SHORTCUT_INSPECTION",
+  "screenshot_sha256": "33876ef0083fd34bb98d71e66c964e33ae5e841f69fd1639db1df084c10fdbeb",
+  "observed_browser": "ERR_CONNECTION_REFUSED",
+  "owner_report": "it did not open",
+  "shortcut_sha256": "9de2169197a13f62760fc228690977c80a1aa1c16ea781e9a9eaf7d1c2b1471a",
+  "shortcut_identity_match": true,
+  "shortcut_target": "RecoveryProof.exe in exact D228 retained publish directory",
+  "shortcut_arguments": "--local-proof LAP-P019-LOCAL-PHYSICAL-01 c42cf9a8a764d71998e03f708242c0933812a1c33b7a594ebc3053fbb2d519c7",
+  "descriptor_argument_match": true,
+  "limits": "Uploaded shortcut exact hash independently measured; no local executable, descriptor, process, listener, reservation or terminal receipt access. Screenshot only demonstrates refused connection at observation; launch invocation, parent admission and exit state unknown. Do not publish the shortcut binary, private path, machine name or SID.",
+  "disposition": "UNKNOWN_PHYSICAL_OUTCOME_PENDING_LOCAL_RECEIPT_INSPECTION",
+  "additional_expenditure_zar": 0
+}
