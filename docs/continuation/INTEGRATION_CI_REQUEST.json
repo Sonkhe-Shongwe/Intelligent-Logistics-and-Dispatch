@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-05",
-  "source_basis": "6234c2df14759c5e5ba126813e17d7e4d825c40a",
-  "source_tree": "4d1e8171bad015c457469d9a0a3faa94f23c3a47",
-  "scope": "D238/D240 accumulated P5 national ordinary operational regression on isolated synthetic backup copy, six new groups alongside historical integration suite; locked Windows build, logs only, no owner DB or physical/browser claims.",
+  "request_id": "INTEGRATION-CI-06",
+  "source_basis": "a44c4563b28511e20910f4cc661d15829693e155",
+  "source_tree": "791514726e9ed9f79f1cd80a735e1a3f366eb845",
+  "scope": "D238/D240 existing isolated hosted integration lane with seven operational HTTPS groups, six national store groups and retained historical checks; no physical or browser claims.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
