@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D234-INTEGRATION-CI-02-RECONCILED",
-    "parent_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+    "id": "D235-LOCAL-COMPILE-ISSUED",
+    "parent_sha": "990f1da9925db74b64fec55a21d357b8c1ea4ff1",
     "date": "2026-12-06",
-    "scope": "Reconcile terminal regression evidence; prepare D235 conventional local delivery candidate, no execution issued",
-    "state": "RECONCILED"
+    "scope": "D235 approved exact-source local compile and subsequent normal preview launch; compile handoff only",
+    "state": "ISSUED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,20 +147,20 @@
     ]
   },
   "task": {
-    "id": "D235-LOCAL-PREVIEW-DELIVERY-PROPOSAL",
-    "status": "BLOCKED",
-    "scope": "One exact-source Administrator compile-only publish, followed by reviewed ordinary Explorer launch of fictional preview under explicit D235 authority. Preserve prior files, existing trust and P0.19 requirements.",
-    "next_action": "Obtain one bounded D235 approval of the prepared exact-source compile-only workflow and conventional preview launch. On approval publish unique write-ahead, provide one verified Administrator PowerShell block; reconcile compile output before ordinary non-elevated GUI launch without another approval. No replay of D228/D233, no trust change or new packages.",
+    "id": "D235-CONVENTIONAL-LOCAL-COMPILE",
+    "status": "IN_PROGRESS",
+    "scope": "One Administrator compile-only operation for exact CI-tested D234 source, 30 source files/269357 bytes, private distinct stage, existing signed SDK/runtime and 13 retained archives, fresh complete NuGet audit, locked restore, 9 build documents, 2 imports, native/output/static hashes, 512 MiB monitored staging, 15-minute budget, no Git working-copy changes. After actual compile receipt review, one ordinary non-elevated Explorer launch of verified RecoveryProof.exe, new D234 private data/logs only; no argument descriptor or launch expiry. Existing trusted certificate only. No new package acquisition, installation, existing path ACL/trust/UAC changes, elevated runtime, provider traffic, CI, distribution, deployment, cleanup of historical evidence, physical acceptance or phase movement.",
+    "next_action": "Owner executes pinned Administrator PowerShell compile-only workflow once; returns LAP_D235_COMPILE or stop. Reconcile exact output hashes then provide ordinary Explorer launch within existing D235 approval. Do not launch before review; no replay or trust changes.",
     "read": [
-      "docs/engineering/D235_CONVENTIONAL_PREVIEW_DELIVERY_PROPOSAL.md",
+      "docs/engineering/D235_LOCAL_COMPILE_01_WRITE_AHEAD.json",
       "scripts/local-compile-d235.ps1",
+      "docs/engineering/D235_CONVENTIONAL_PREVIEW_DELIVERY_PROPOSAL.md",
       "docs/continuation/INTEGRATION_CI_02_RESULT.json",
       "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
-      "docs/DECISIONS.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/DECISIONS.md"
     ],
     "after": [
-      "INTEGRATION-CI-02 actual PASS, 25/25 core and 15/15 additional existing reference checks; new no-argument route compiled only. D235 exact-source compile candidate prepared, not approved or issued. P0 18/20; R0."
+      "D235 exact explicit owner approval. Reviewed 30 source identities against CI-tested tree, static source and lexical checks PASS; no native Windows parser or compile executed. D233 retired. Physical NOT_RUN, P0 unchanged."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,51 +182,73 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+      "commit": "990f1da9925db74b64fec55a21d357b8c1ea4ff1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-P019-LOCAL-PHYSICAL-01",
-    "authority": "D-233",
-    "state": "RECONCILED",
-    "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
-    "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
-    "approval_basis_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
-    "preparation_sha": "158b8c04971adb8d300a2ba1622b59012b1479d9",
-    "preparation_receipt": "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
-    "preparation_operation": "LAP-D233-PHYSICAL-PREP-01",
-    "descriptor_activation_sha": "1bc550254f015e48f302d6c9072b593e7745ecfe",
-    "descriptor_sha256": "c42cf9a8a764d71998e03f708242c0933812a1c33b7a594ebc3053fbb2d519c7",
-    "shortcut_sha256": "9de2169197a13f62760fc228690977c80a1aa1c16ea781e9a9eaf7d1c2b1471a",
-    "safety_receipt_sha256": "fbee961510a16ac3a13410b01e86ab834d258285e4ef9efa5211d85ff476aa0a",
-    "safety_utc": "2026-12-06T11:05:25.9819991+00:00",
-    "safety_expires_utc": "2026-12-06T11:15:25.9819991+00:00",
-    "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
-    "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
-    "compile_receipt_sha256": "7ea26160945cbab78bbaecb5d06d31d1e0d571ed913fc99ac452d6b7059aab1f",
-    "compile_expires_utc": "2026-12-07T09:15:43.9657782+00:00",
-    "certificate_sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
-    "port": 53129,
-    "marker_path": "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
+    "id": "LAP-D235-LOCAL-COMPILE-01",
+    "authority": "D-235",
+    "state": "ISSUED",
+    "source_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+    "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
+    "approval_basis_sha": "990f1da9925db74b64fec55a21d357b8c1ea4ff1",
+    "script_path": "scripts/local-compile-d235.ps1",
+    "script_blob": "33e13f639e0ffa165553ea57219abbed2cc5da99",
+    "script_sha256": "46f05b3628beffd49cd6d8f817775b0007cc3ddf7163d6103da65ae132989344",
+    "marker_path": "docs/engineering/D235_LOCAL_COMPILE_01_WRITE_AHEAD.json",
     "execution_issued": true,
-    "consumed": true,
-    "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
-    "expected_evidence": "Actual physical-result.json or actual failure/no receipt and owner account of session. No credentials, private paths or raw SID. Review exact descriptor/source/activation, all case evidence, owned exits, timing, offline/reconnect and retained data. No acceptance from preparation.",
-    "recovery": "Retired, no replay. Preserve historical unknown launch outcome; separate D234 conventional runtime, new local data only.",
+    "consumed": null,
+    "stage_name": "LaPioche_D235_LocalCompile_01",
+    "source_files": {
+      "CiProcess.cs": "f0097535a70120c8863e783d951dfb17fdfdac70",
+      "CiShellBrowser.cs": "8f14277f486b093678e2d478d13fb022744985a3",
+      "CiSynthetic.cs": "2cc93c2aa5fee86b6f812831f70cae0f69f9ffb3",
+      "ConventionalRuntime.cs": "a9e5596eeb5e2e90899943f9ee83477b3ef91f30",
+      "CustomerReference.cs": "03450e89dc7fa24f003da76229d93c9e908c5c6c",
+      "Directory.Solution.targets": "b7a656194d8bae15d353077355865b5bf7149ca6",
+      "FleetReference.cs": "f88abff5b6eb63b6c35e35aa78c53b0d6b317373",
+      "IdentitySchema.cs": "7d1c20edb925a19c81e77b963ea840e328ccb204",
+      "LocalRecoveryAdmission.cs": "14990fb0d33688b3bd7860d0d6cdeef944ce4a31",
+      "LocalRecoveryEntry.cs": "d808eb866eb200be7362de87b28d1de7bafc62ce",
+      "LocalRecoveryForeground.cs": "f683d9e25e9cc153d4bb3a3adc08e24dbc0ba04b",
+      "LocalRecoveryProcess.cs": "d76f339e49bbe1a8a2832d3e2909c48fcad40a76",
+      "OperationsDirectory.cs": "ccb35f1d492572a45338221df35211edd8388d1d",
+      "Program.cs": "8a0e9daa4025c497056412092d35a0f3021e7948",
+      "README.md": "f8e5e0d4ba939c9647a833679da103ff6585f6b3",
+      "RecoveryProof.csproj": "c725a57c8afe6ebd8c47c31c98bf03115b893961",
+      "RecoveryProof.sln": "63a442acf3806cf64c9c4aeaf2fde60764caea7a",
+      "RecoveryStore.cs": "58269e8e65a319c997093f4d3f585533c7d32faf",
+      "app.manifest": "8929edce4261ae2f1bc8d627d46bb75d6b1da488",
+      "ci-build-d208.ps1": "247b4fe6aeb9da32317ed83b3505a08ca0a11895",
+      "ci-build.ps1": "4a5dfc7dc0d0b928cb442c64f8638f19aec4e118",
+      "ci-pins.json": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
+      "ci-shell-browser.mjs": "ff88e28c20d1f85bf09979ad091d1eb8867f5f0b",
+      "ci.NuGet.Config": "69b7905f120418f49aec8564e39ec572814d4a7b",
+      "fixture.json": "5f7acf97819ca53b9ad24a88f1ec05918c543ece",
+      "global.json": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "packages.lock.json": "914b02a5e07b4ad73a883809ca7ea3318b213369",
+      "web/index.html": "7bb95055b6c955133005756eaf0c50bc7a2337cf",
+      "web/ui.css": "cd78e611c192048e70d5ceb0782111d1709b0107",
+      "web/ui.js": "bd34a5665b54cdc46ab0bf81ac0e22155ab55588"
+    },
+    "source_file_count": 30,
+    "source_bytes": 269357,
+    "pins_blob": "15fee3ea0b4896dd9c95912da9402ad75b9bf579",
+    "ci_receipt": "docs/continuation/INTEGRATION_CI_02_RESULT.json",
+    "scope": "One Administrator compile-only operation for exact CI-tested D234 source, 30 source files/269357 bytes, private distinct stage, existing signed SDK/runtime and 13 retained archives, fresh complete NuGet audit, locked restore, 9 build documents, 2 imports, native/output/static hashes, 512 MiB monitored staging, 15-minute budget, no Git working-copy changes. After actual compile receipt review, one ordinary non-elevated Explorer launch of verified RecoveryProof.exe, new D234 private data/logs only; no argument descriptor or launch expiry. Existing trusted certificate only. No new package acquisition, installation, existing path ACL/trust/UAC changes, elevated runtime, provider traffic, CI, distribution, deployment, cleanup of historical evidence, physical acceptance or phase movement.",
+    "expected_evidence": "LAP_D235_COMPILE JSON or LAP_D235_STOP/parser ID and line/column. Exact source identity, complete source count/bytes, audit/restore/publish result, all output hashes, elapsed/exit, host_started=false, physical NOT_RUN. Review actual receipt before normal GUI launch; no further owner approval within D235 scope. Keep fictional password private.",
+    "recovery": "One use only, no replay of D228/D233 or D235 partial stage. Preserve local staging/receipt/logs. Hold on any error. Separate physical acceptance, not inferred from preview. No further CI.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "76f660aaeb6825799f4d75e08a7310ad49599271",
+      "commit": "990f1da9925db74b64fec55a21d357b8c1ea4ff1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    },
-    "preparation_disposition": "PREPARATION_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
-    "result": "RETIRED_NO_REPLAY_UNRESOLVED_PRE_RESERVATION_OUTCOME",
-    "receipt": "docs/engineering/D233_PHYSICAL_01_DISPOSITION.json"
+    }
   },
   "authority": {
-    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority. D234 bounded conventional preview source and smallest existing eligible CI; no broader local compile/runtime authority inferred, no formal phase or acceptance changes.",
+    "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority. D234 bounded conventional preview source and smallest existing eligible CI; no broader local compile/runtime authority inferred, no formal phase or acceptance changes. D235 exact-source local compile-only and subsequent ordinary non-elevated preview launch after receipt review, no broader scope.",
     "research": "Start a batch only on owner direction. Routine public research and documentation within authorised batch.",
     "restricted": "No production implementation, provisioning, paid use, deployment, real data, owner-machine changes or phase advancement without applicable explicit authority. D-155: no new billing-enabled account/payment method, paid trial, overage/upgrade, unverified free service; no provisioning or actual provider request without separate applicable authority.",
     "history": {

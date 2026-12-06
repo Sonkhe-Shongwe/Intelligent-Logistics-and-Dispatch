@@ -11,3 +11,7 @@ After approval issue one write-ahead and exact verified script retrieval wrapper
 ## Static review limits
 
 30 exact source files matched CI-tested Git tree; D228 compile logic reused with isolated direct source retrieval and a distinct stage/receipt identity. Assembly loading for retained ZIP verification explicitly preserved. Windows native parser and local compile remain untested. Previous D228 successful receipt is historical, not a new compile result.
+
+## 6 December 2026 approval and issued handoff
+
+Supersedes the proposal-only status above. [D235 approval](../DECISIONS.md#d-235--exact-source-conventional-preview-delivery-approved), [write-ahead](D235_LOCAL_COMPILE_01_WRITE_AHEAD.json). The exact proposed script is unchanged. Script SHA-256 `46f05b3628beffd49cd6d8f817775b0007cc3ddf7163d6103da65ae132989344`. Native parser verification required before invocation. Local compilation and preview execution NOT_RUN at issuance.
