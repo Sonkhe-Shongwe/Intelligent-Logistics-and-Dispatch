@@ -259,7 +259,7 @@ let geography=null,optimisePreview=null,optimiseInputs=null;
 function clearOptimiser(){
     optimisePreview=null;optimiseInputs=null;
     for(const id of ["opt-comparison","opt-trips","opt-unserved"])$(id).replaceChildren();
-    $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;
+    $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
     $("opt-feedback").textContent="";$("opt-improvement").textContent="";
 }
 function clearGeography(message="Awaiting authorised network"){
@@ -328,7 +328,7 @@ function renderOptimiser(){
     $("opt-improvement").textContent=comparable?"Comparable estimated fuel improvement: "+(100*(d.baseline.fuelCostCents-d.optimised.fuelCostCents)/d.baseline.fuelCostCents).toFixed(2)+"% (same served orders and quantities; not actual savings).":"Cost improvement N/A: service differs, baseline zero or bounded search. Compare unserved cases and costs separately.";
     directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
-    $("opt-publish").dataset.allowed=String(choice.trips.length>0);controls();
+    $("opt-publish").dataset.allowed=String(choice.trips.length>0);$("opt-export").dataset.allowed="true";controls();
 }
 let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0;
 function paceStop(message="Clock stopped. Manual steps available."){
@@ -417,18 +417,30 @@ async function loadSimulation(){
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
     }catch{clearSimulation("Simulation unavailable. Refresh to try again.");paceStop("Clock stopped: simulation unavailable.");}
 }
- let bi=null,biOrderRows=[],biTripRows=[];
+ let bi=null,biOrderRows=[],biTripRows=[],biCostRows=[],biRecoveryRows=[];
 const biOrderHeaders=["Order","Facility","Customer","Lot","Requested","Accepted","Allocated","Reserved","Due by cutoff","Status"];
 const biTripHeaders=["Plan","Order","Origin","Lot","Original vehicle","Effective vehicle","Status","Planned km","Planned fuel R","Simulated km","Accrued fuel R","Accepted cases"];
+const biCostHeaders=["Plan","Version","Recorded UTC","Duty min","R/hour","Labour R","Tolls R","Reserve R/km","Maintenance R","Recovery R","Modelled total R"];
+const biRecoveryHeaders=["Plan","Origin","Lot","Opened tick","Resolved tick","Status","Virtual minutes"];
+const biCostFields=[["bi-duty","dutyMinutes",1],["bi-hourly","hourlyCents",100],["bi-toll","tollCents",100],["bi-reserve","reserveCentsPerKm",100],["bi-recovery-cost","recoveryCents",100]];
+function latestCost(plan){return bi?.costVersions.filter(x=>x.plan===plan).reduce((a,x)=>!a||x.version>a.version?x:a,null)??null;}
+function fillCostForm(){
+    const v=latestCost($("bi-cost-plan").value);
+    for(const [id,key,factor] of biCostFields)$(id).value=v?.[key]==null?"":String(v[key]/factor);
+    $("bi-cost-confirm").checked=false;
+    $("bi-cost-status").textContent=v?"Latest version "+v.version+"; saving appends a new version.":"No existing assumptions; blank values remain unknown.";
+    $("bi-cost-save").dataset.allowed=String(!!bi&&!!$("bi-cost-plan").value);
+    controls();
+}
 const biNumber=n=>Number(n).toLocaleString("en-ZA");
 const biMoney=c=>"R "+(c/100).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
 function clearAnalytics(message="Awaiting authorised snapshot"){
     if(!inventoryEnabled)return;
-    bi=null;biOrderRows=[];biTripRows=[];
-    for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet"])$(id).replaceChildren();
+    bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];
+    for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
-    $("bi-fulfilment").value=0;$("bi-status").textContent=message;
-    for(const id of ["bi-export-orders","bi-export-trips"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    $("bi-fulfilment").value=0;$("bi-status").textContent=message;$("bi-model-summary").textContent="";$("bi-recovery-summary").textContent="";$("bi-cost-status").textContent="";for(const [id] of biCostFields)$(id).value="";$("bi-cost-confirm").checked=false;
+    for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery","bi-cost-save"]){$(id).dataset.allowed="false";$(id).disabled=true;}
 }
 function renderAnalytics(){
     if(!bi)return;
@@ -457,6 +469,19 @@ function renderAnalytics(){
     biOrderRows=orders.map(x=>[x.id,x.facility,x.customer,x.lot,x.requested,x.delivered,x.allocated,x.reserved,x.due?"Yes":"No",x.status]);
     biTripRows=trips.map(x=>[x.id,x.order,x.facility,x.lot,x.originalVehicle,x.effectiveVehicle,x.status,x.plannedKm,(x.plannedFuelCents/100).toFixed(2),x.distanceMetres===null?"Unknown":(x.distanceMetres/1000).toFixed(3),x.fuelCents===null?"Unknown":(x.fuelCents/100).toFixed(2),x.delivered]);
     directoryRows("bi-orders",biOrderRows,biOrderHeaders.length);directoryRows("bi-trips",biTripRows,biTripHeaders.length);
+    const planIds=new Set(trips.map(x=>x.id));
+    const versions=bi.costVersions.filter(x=>planIds.has(x.plan));
+    const fmt=x=>x===null?"Unknown":(x/100).toFixed(2);
+    biCostRows=versions.map(x=>[x.plan,x.version,x.recordedUtc,x.dutyMinutes??"Unknown",fmt(x.hourlyCents),fmt(x.labourCents),fmt(x.tollCents),fmt(x.reserveCentsPerKm),fmt(x.maintenanceCents),fmt(x.recoveryCents),fmt(x.modelledTotalCents)]);
+    directoryRows("bi-cost-versions",biCostRows,biCostHeaders.length);
+    const latest=plans.map(x=>latestCost(x.id)).filter(Boolean),modelled=latest.filter(x=>x.modelledTotalCents!==null);
+    $("bi-model-summary").textContent=modelled.length+" / "+plans.length+" non-cancelled trips have all five scenario components specified. Modelled subset total: "+(modelled.length?biMoney(sum(modelled,"modelledTotalCents")):"N/A")+". No actual or full accounting total.";
+    inventoryOptions("bi-cost-plan",plans.map(x=>({id:x.id,name:x.id+" · "+x.facility+" · "+x.effectiveVehicle})),x=>x.name);fillCostForm();
+    const recovery=bi.recovery.filter(match),resolved=recovery.filter(x=>x.resolvedTick!==null).map(x=>x.minutes).sort((a,b)=>a-b),open=recovery.filter(x=>x.resolvedTick===null);
+    const percentile=p=>resolved.length?resolved[Math.ceil(p*resolved.length)-1]+" min":"N/A";
+    $("bi-recovery-summary").textContent=resolved.length+" resolved · "+open.length+" open · p50 "+percentile(.5)+" · p95 "+percentile(.95)+" · oldest open "+(open.length?Math.max(...open.map(x=>x.minutes))+" min":"N/A")+" (nearest-rank virtual minutes).";
+    biRecoveryRows=recovery.map(x=>[x.plan,x.facility,x.lot,x.openedTick,x.resolvedTick??"Open",x.status,x.minutes]);
+    directoryRows("bi-recovery-rows",biRecoveryRows,biRecoveryHeaders.length);
     const stock=bi.stock.filter(x=>(!lot||x.lot===lot)&&(!facility||x.facility===facility||x.custody!=="Site"));
     const site=stock.filter(x=>x.custody==="Site"),transit=stock.filter(x=>x.custody==="Transit"),customer=stock.filter(x=>x.custody==="Customer");
     $("bi-stock-summary").textContent=biNumber(sum(site,"cases"))+" site cases · "+biNumber(sum(site,"reserved"))+" reserved · "+biNumber(sum(transit,"cases"))+" pooled transit · "+biNumber(sum(customer,"cases"))+" pooled customer custody (pooled balances are lot-filtered, never assigned to a depot).";
@@ -465,7 +490,7 @@ function renderAnalytics(){
     $("bi-fleet-summary").textContent=serviceable.length+" / "+eligible.length+" active trucks available at snapshot · "+serviceable.filter(x=>!x.booked).length+" available and unbooked · "+bi.openIncidents+" paused journeys · "+bi.openBreakdowns+" open breakdowns (workspace).";
     directoryRows("bi-fleet",fleet.map(x=>[x.id,x.facility,x.status,x.booked?"Booked":"Unbooked"]),4);
     $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick+" · fictional operations";
-    for(const id of ["bi-export-orders","bi-export-trips"])$(id).dataset.allowed="true";
+    for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery"])$(id).dataset.allowed="true";
     controls();
 }
 async function loadAnalytics(){
@@ -473,7 +498,7 @@ async function loadAnalytics(){
     clearAnalytics("Loading consistent snapshot…");
     try{
         const r=await request("/api/analytics/W1");if(denied(r))return;
-        if(r.status!==200||!["orders","trips","stock","fleet"].every(k=>Array.isArray(r.data?.[k])))throw Error("Analytics unavailable");
+        if(r.status!==200||!["orders","trips","stock","fleet","costVersions","recovery"].every(k=>Array.isArray(r.data?.[k])))throw Error("Analytics unavailable");
         bi=r.data;
         const options=(id,values,label)=>inventoryOptions(id,[{id:"",name:label},...Array.from(new Set(values.filter(Boolean))).sort().map(v=>({id:v,name:v}))],x=>x.name);
         options("bi-facility",[...bi.orders,...bi.trips,...bi.stock,...bi.fleet].map(x=>x.facility),"All facilities");
@@ -483,11 +508,15 @@ async function loadAnalytics(){
 }
 function exportAnalytics(headers,rows,name){
     if(!bi||current!=="ready")return;
+    downloadCsv(headers,rows,name+"-"+bi.cutoff.slice(0,10));
+}
+function downloadCsv(headers,rows,name){
+    if(current!=="ready")return;
     // All fields are server-authorised snapshot facts; escape CSV and spreadsheet formula prefixes.
     const cell=value=>{let s=String(value??"");if(/^[=+@\-\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
     const csv=[headers,...rows].map(row=>row.map(cell).join(",")).join("\r\n")+"\r\n";
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-    const a=document.createElement("a");a.href=url;a.download=name+"-"+bi.cutoff.slice(0,10)+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=document.createElement("a");a.href=url;a.download=name+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function clear(){
     clearAnalytics();clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();clearPlanning();clearGeography();clearSimulation();
@@ -565,6 +594,15 @@ document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("cl
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
     $("bi-refresh").addEventListener("click",()=>action(()=>loadAnalytics()));
+    $("bi-cost-plan").addEventListener("change",fillCostForm);
+    $("bi-cost-form").addEventListener("submit",ev=>{ev.preventDefault();if(!bi||!$("bi-cost-plan").value||!$("bi-cost-confirm").checked)return;
+        const plan=$("bi-cost-plan").value,body={id:crypto.randomUUID(),plan,expectedVersion:latestCost(plan)?.version??0,confirmed:true};
+        for(const [id,key,factor] of biCostFields){const value=$(id).value;body[key]=value===""?null:Math.round(Number(value)*factor);}
+        action(async()=>{await refreshToken();const r=await request("/api/analytics/W1/cost","POST",body);if(denied(r))return;
+            await loadAnalytics();$("bi-cost-status").textContent=r.status===200?"Cost scenario version recorded.":"Cost scenario not saved: "+(r.data?.outcome??"unavailable")+". Review refreshed version.";});
+    });
+    $("bi-export-costs").addEventListener("click",()=>exportAnalytics(biCostHeaders,biCostRows,"cost-scenario-versions"));
+    $("bi-export-recovery").addEventListener("click",()=>exportAnalytics(biRecoveryHeaders,biRecoveryRows,"breakdown-recovery"));
     for(const id of ["bi-facility","bi-lot"])$(id).addEventListener("change",renderAnalytics);
     $("bi-reset").addEventListener("click",()=>{$("bi-facility").value="";$("bi-lot").value="";renderAnalytics();});
     $("bi-export-orders").addEventListener("click",()=>exportAnalytics(biOrderHeaders,biOrderRows,"orders"));
@@ -614,6 +652,17 @@ if(inventoryEnabled){
         action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/preview","POST",body);if(denied(r))return;
             if(r.status!==200||!r.data?.result){$("opt-feedback").textContent="Cannot compare: "+(r.data?.outcome??"unavailable");return;}
             optimiseInputs=body;optimisePreview=r.data.result;renderOptimiser();$("opt-feedback").textContent="Preview only. "+optimisePreview.provenance;});
+    });
+    $("opt-export").addEventListener("click",()=>{
+        if(!optimisePreview||!optimiseInputs||current!=="ready")return;
+        const d=optimisePreview,i=optimiseInputs,rows=[];
+        for(const [key,a,ms] of [["baseline",d.baseline,d.baselineMilliseconds],["optimised",d.optimised,d.optimisedMilliseconds]]){
+            const prefix=[d.fingerprint,d.provenance,i.start,i.end,i.litresPer100,i.priceCents,key,a.strategy,a.bounded?"Bounded":"Complete bounded-model search",Number(ms).toFixed(2)];
+            rows.push([...prefix,"Summary","","","","","",a.servedCases,a.unservedCases,a.kilometres,(a.fuelCostCents/100).toFixed(2),""]);
+            for(const t of a.trips)rows.push([...prefix,"Trip",t.order,t.vehicle,t.driver,t.start,t.end,t.cases,0,t.distanceKm,(t.fuelCostCents/100).toFixed(2),""]);
+            for(const o of a.unserved)rows.push([...prefix,"Unserved",o.order,"","","","",0,o.cases,"","",o.reason]);
+        }
+        downloadCsv(["Fingerprint","Provenance","Horizon start","Horizon end","L/100 km","Price cents/L","Strategy key","Strategy","Search","Compute ms","Record type","Order","Vehicle","Driver","Start","End","Served cases","Unserved cases","Scenario km","Estimated fuel R","Reason"],rows,"dispatch-comparison-"+d.fingerprint.slice(0,12));
     });
     $("opt-publish").addEventListener("click",()=>{if(!optimisePreview||!optimiseInputs)return;const body={...optimiseInputs,fingerprint:optimisePreview.fingerprint,strategy:$("opt-strategy").value};action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected fictional plans published.":"Nothing published: "+(r.data?.outcome??"unavailable")+". Compare again.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});});
     $("planning-refresh").addEventListener("click",()=>action(()=>show()));

@@ -9,7 +9,7 @@ D238/D239/D240, 6 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md
 | P2 / M2 | 1/4 (25%) | A accepted; B/C/D integrated source compiled by FAST-CI-02, runtime verification pending |
 | P3 / M3 | 0/4 (0%) | Initial schematic, fictional estimates, comparative optimiser and publication source |
 | P4 / M4 | 0/4 (0%) | Accumulated simulation, telemetry, recovery, replay and backup source compiled by FAST-CI-03; runtime verification pending |
-| P5 / M5 | 0/4 (0%) | Initial operational BI, fuel analytics, filtered detail export and comparison timing source; verification/refinement pending |
+| P5 / M5 | 0/4 (0%) | Operational BI, fuel analytics, versioned cost scenarios, recovery percentiles and comparison exports source; verification/refinement pending |
 | P6 / M6 | 0/3 (0%) | Planned local packaging, demo, owner release decision |
 
 P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. No overall percentage. R0 additional recorded expenditure, not a billing audit.
@@ -24,7 +24,7 @@ P1–P5 four equal exits, P6 three. Source implementation, compile-only or old u
 | P2-C/D | [Planning](engineering/P2_INTEGRATED_PLANNING.md), [shipment execution](engineering/P2_SHIPMENT_EXECUTION.md): reservations, split plans, delivery/return, closure, fuel estimates. | FAST-CI-02 compile PASS; exercise order-to-dispatch, reservation/booking and custody invariants, cancellation, stale/replay, richer site/cost data. |
 | P3 A–D | [Intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md): nine-province schematic (few actual fixture records), four fictional lanes, two bounded heuristics, atomic publication. | Real licensed basemap and reviewed route/provider suitability, larger network, richer optimisation and comparable manual/optimised evidence. |
 | P4 A–D | [Journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md): persistent explicit clock steps, arrivals, confirmed custody, delay/resume and request replay guard. JS syntax/reference check passed, not application execution. | [Recovery slice 02](engineering/P4_JOURNEY_RECOVERY_SLICE_02.md) adds breakdown, repair and same-resource rescreening, read-only replay paging and private backup/isolated restore source. [Telemetry slice 03](engineering/P4_SIMULATED_TELEMETRY_SLICE_03.md) adds cumulative simulated movement/fuel and foreground pacing source. [Replacement slice 04](engineering/P4_REPLACEMENT_HANDOVER_SLICE_04.md) adds bounded same-depot truck handover and effective booking source. Broader replacement combinations, integrated speed/load and runtime restart/duplicate/conflict/backup verification remain. |
-| P5 A–B | [Operational BI slice 01](engineering/P5_OPERATIONAL_BI_SLICE_01.md): consistent snapshot, filtered KPIs/rows, CSV exports, fuel estimates and comparison timing. | New source compile/runtime, richer cost components, aligned time and utilisation metrics, comparison export and integrated verification. |
+| P5 A–B | [Operational BI slice 01](engineering/P5_OPERATIONAL_BI_SLICE_01.md): consistent snapshot, filtered KPIs/rows, CSV exports, fuel estimates and comparison timing. | [Cost and recovery slice 02](engineering/P5_COST_RECOVERY_SLICE_02.md) adds versioned synthetic allowances, recovery timing and both-strategy export. New source compile/runtime, actual reconciliation, aligned time, utilisation metrics and integrated verification remain. |
 
 ### Evidence boundary
 

@@ -4,7 +4,7 @@ internal sealed record BiOrder(string id,string facility,string customer,string 
 internal sealed record BiTrip(string id,string order,string facility,string lot,string originalVehicle,string effectiveVehicle,string status,int plannedKm,long plannedFuelMl,long plannedFuelCents,int delivered,long? distanceMetres,long? fuelMl,long? fuelCents,bool closed,bool departed);
 internal sealed record BiStock(string facility,string location,string lot,long cases,long reserved,string custody);
 internal sealed record BiFleet(string id,string facility,string status,bool active,bool booked);
-internal sealed record BiData(string cutoff,int tick,BiOrder[] orders,BiTrip[] trips,BiStock[] stock,BiFleet[] fleet,int openBreakdowns,int openIncidents);
+internal sealed record BiData(string cutoff,int tick,BiOrder[] orders,BiTrip[] trips,BiStock[] stock,BiFleet[] fleet,int openBreakdowns,int openIncidents,CostVersion[] costVersions,BiRecovery[] recovery);
 
 internal sealed partial class RecoveryStore
 {
@@ -37,9 +37,10 @@ FROM p_inv_balance b JOIN p_inv_location l ON l.id=b.location WHERE l.workspace=
 EXISTS(SELECT 1 FROM p_ops_effective_booking e WHERE e.status='Published' AND e.closed_utc IS NULL AND (e.vehicle=o.id OR e.trailer=o.id))
 FROM p_ops_vehicle o JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id WHERE o.workspace='W1' AND v.category='Truck' ORDER BY o.id"))
         using(var r=cmd.ExecuteReader())while(r.Read())fleet.Add(new(r.GetString(0),r.GetString(1),r.GetString(2),r.GetInt64(3)==1,r.GetInt64(4)==1));
-        var result=new BiData(cutoff,SimTick(c,t),orders.ToArray(),trips.ToArray(),stock.ToArray(),fleet.ToArray(),
+        var tick=SimTick(c,t);
+        var result=new BiData(cutoff,tick,orders.ToArray(),trips.ToArray(),stock.ToArray(),fleet.ToArray(),
             Num(c,t,"SELECT count(*) FROM p_sim_breakdown WHERE resumed_tick IS NULL AND handover_tick IS NULL"),
-            Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE paused_tick IS NOT NULL"));
+            Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE paused_tick IS NOT NULL"),ReadCostVersions(c,t),ReadRecoveryMetrics(c,t,tick));
         t.Commit();return result;
     }
 }

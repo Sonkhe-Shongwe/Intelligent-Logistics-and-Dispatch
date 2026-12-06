@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-OPERATIONAL-BI-SLICE-01",
-    "parent_sha": "0ca77468763859526cc213c6eefa0fd20116fc13",
+    "id": "D240-P5-COST-RECOVERY-SLICE-02",
+    "parent_sha": "f1e3d7d41484f2d23a4f4f1933412694476a6fae",
     "date": "2026-12-06",
-    "scope": "Reconcile FAST-CI-03 PASS and implement operational BI, fuel ratios, detail CSV and comparison timing; no new runtime or acceptance credit",
+    "scope": "Versioned synthetic cost assumptions, breakdown recovery percentiles and complete comparison CSV; source only",
     "state": "RECONCILED"
   },
   "phase": {
@@ -47,7 +47,7 @@
     "source_phase": "M5_ANALYTICS_AND_REFINEMENT",
     "p5_macro": {
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
-      "B": "PARTIAL_FUEL_AND_COMPARISON_ANALYTICS_SOURCE_READY",
+      "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
       "C": "NOT_ACCEPTED",
       "D": "NOT_ACCEPTED"
     }
@@ -182,26 +182,27 @@
     ]
   },
   "task": {
-    "id": "P5-ANALYTICS-EXPANSION-AND-REFINEMENT",
+    "id": "P5-VISUAL-REFINEMENT-AND-INTEGRATED-VERIFICATION",
     "status": "READY",
-    "scope": "Expand P5 cost/optimisation and operational metrics, then visual/accessibility refinement and integrated verification; earliest unaccepted phase M2.",
-    "next_action": "Extend P5 cost components, comparable optimisation export and evidence-supported timing/coverage metrics; refine interface and expand national data/routing/optimisation gaps before integrated tests. FAST-CI-03 passed through P4 slice 04; P5 slice 01 uncompiled. No intermediate owner build.",
+    "scope": "Professional operational UI refinement and evidence-led integrated verification; retain broader original requirements.",
+    "next_action": "Reconcile next compile-only CI result if requested; refine professional shell/navigation and accessible analytics presentation, correct actual defects, then expand national fixtures and integrated regression within D240. Original routing, timing, cost and utilisation gaps remain. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P5_OPERATIONAL_BI_SLICE_01.md",
-      "src/LaPioche.Recovery/OperationalAnalytics.cs",
-      "src/LaPioche.Recovery/IntelligentDispatch.cs",
-      "src/LaPioche.Recovery/web/ui.js"
+      "docs/engineering/P5_COST_RECOVERY_SLICE_02.md",
+      "src/LaPioche.Recovery/web/index.html",
+      "src/LaPioche.Recovery/web/ui.css",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/OperationalCosts.cs"
     ],
     "after": [
-      "P0 18/20, P1 4/4, P2 1/4; others zero accepted.",
-      "FAST-CI-03 consumed PASS through P4 slice 04; no runtime.",
-      "Initial operational BI and fuel comparison source delivered, new compile/runtime pending."
+      "P0 18/20; P1 4/4; P2 1/4; P3–P6 zero accepted.",
+      "FAST-CI-03 consumed PASS through P4 only.",
+      "P5 slices 01/02 source delivered; compile/runtime pending."
     ],
     "history": {
-      "commit": "0ca77468763859526cc213c6eefa0fd20116fc13",
+      "commit": "f1e3d7d41484f2d23a4f4f1933412694476a6fae",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
