@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-03",
-  "source_basis": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
-  "source_tree": "091e9396e38785b981af6ee18846afdc3afb2688",
-  "scope": "D238/D240 accumulated P4 telemetry/pacing and replacement handover source; existing locked compile-only Windows lane, no host launch or acceptance credit",
+  "request_id": "FAST-CI-04",
+  "source_basis": "c0b10e7c11a0630de331d26dc605b4c38571e210",
+  "source_tree": "5c7a871d7ff33209ed370ded2bfb3633efab4230",
+  "scope": "D238/D240 P5 operational BI and versioned cost/recovery analytics; existing locked Windows compile-only lane; no runtime acceptance",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
