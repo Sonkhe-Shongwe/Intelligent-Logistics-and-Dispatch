@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D236-TOKEN-QUERY-SOURCE",
-    "parent_sha": "60ff2f8ec1993c100614cfce498682831196c0b9",
+    "id": "D236-INTEGRATION-CI-03-ISSUED",
+    "parent_sha": "00359aa9e8128fba43668332bdd48dd3eca063af",
     "date": "2026-12-06",
-    "scope": "Approved focused native token correction and bounded CI regression source",
-    "state": "RECONCILED"
+    "scope": "One D236 extension of D218 Integration CI, exact source and focused native token checks",
+    "state": "ISSUED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -150,8 +150,9 @@
     "id": "D236-TOKEN-QUERY-VERIFICATION",
     "status": "IN_PROGRESS",
     "scope": "Approved D236 native query correction and focused existing Integration CI03; then one exact-source local compile and ordinary launch after verification.",
-    "next_action": "Issue one exact reviewed Integration CI03 request after checking public R0 and source/workflow bindings; reconcile native and retained regression evidence before local successor.",
+    "next_action": "Reconcile exact first-attempt Integration CI03 terminal result and T01–03 plus retained 40 regression checks; if PASS prepare and issue approved D236 local compile successor, then ordinary Explorer launch after actual receipt. No extra approval within scope. No blind retry.",
     "read": [
+      "docs/continuation/INTEGRATION_CI_REQUEST.json",
       "docs/engineering/D236_TOKEN_QUERY_CORRECTION_PROPOSAL.md",
       "src/LaPioche.Recovery/LocalRecoveryProcess.cs",
       "src/LaPioche.Recovery/CiSynthetic.cs",
@@ -515,21 +516,21 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-02",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-03",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
+    "source_tree": "fbfa576f9389e79e75f626d0842c0ca0e9be6ea8",
     "additional_expenditure_zar": 0,
-    "result": "PASS",
-    "tested_head": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
-    "run_id": 47643681686,
-    "job_id": 146063587847,
-    "receipt": "docs/continuation/INTEGRATION_CI_02_RESULT.json",
+    "result": "NOT_OBSERVED",
+    "tested_head": null,
+    "run_id": null,
+    "job_id": null,
+    "receipt": null,
     "artifacts": 0,
-    "source_basis": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+    "source_basis": "00359aa9e8128fba43668332bdd48dd3eca063af",
     "prior": {
-      "commit": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+      "commit": "00359aa9e8128fba43668332bdd48dd3eca063af",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
@@ -539,7 +540,8 @@
       "active_runs_before_request": 0,
       "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
       "logs_only": true
-    }
+    },
+    "scope_extension": "D-236"
   },
   "browser_ci": {
     "authority": "D-219",
