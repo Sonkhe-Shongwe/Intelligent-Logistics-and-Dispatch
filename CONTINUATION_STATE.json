@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D233-CONDITIONAL-PREPARATION-ISSUED",
-    "parent_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
+    "id": "D233-PHYSICAL-SESSION-ISSUED",
+    "parent_sha": "158b8c04971adb8d300a2ba1622b59012b1479d9",
     "date": "2026-12-06",
-    "scope": "D233 physical and conditional safety refresh approval; exact local preparation handoff only",
+    "scope": "Reconcile actual conditional refresh success and issue one approved ordinary GUI physical session bound to exact refreshed identities",
     "state": "ISSUED"
   },
   "phase": {
@@ -147,20 +147,19 @@
     ]
   },
   "task": {
-    "id": "D233-CONDITIONAL-SAFETY-REFRESH",
+    "id": "D233-PHYSICAL-RECOVERY-SESSION",
     "status": "IN_PROGRESS",
-    "scope": "One D233 conditional preparation and one separately gated physical recovery session. Verify existing D232 descriptor, shortcut, safety and retained D228 compile/output hashes, private directories, empty lanes, same owner/session, connectivity and no existing reservation. Only when safety stale, capture fresh matching/uninspectable process snapshot, require fixed port 53129 free, replace safety/descriptor/shortcut with verified successor identities and preserve prior bytes privately. No trust change, build, acquisition, CI, elevated app/browser, automatic adapter changes, cleanup, deployment, distribution or phase movement. Physical session uses ordinary Explorer after exact receipt reconciliation, native medium-integrity admission, current safety <=10 minutes, compile <=24 hours and R01–R09 contract; data cleanup separate after review.",
-    "next_action": "Owner executes one pinned Administrator PowerShell conditional preparation, returns LAP_D233_PREP. Reconcile exact new descriptor/shortcut/safety hashes immediately; ordinary Explorer launch remains within approved D233 scope, but cannot start before exact receipt review. No elevated app/browser, no repeated trust/build. Do not double-click until instructed.",
+    "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
+    "next_action": "Owner opens existing LaPioche-Recovery.lnk via ordinary Explorer once before 6 December 11:15:25 UTC (13:15:25 SAST), follows foreground prompts, returns actual physical-result.json or failure. No Run as administrator, no replay. If expired hold. Preserve original/backup and reconnect manually; cleanup after evidence review.",
     "read": [
-      "docs/engineering/D233_PHYSICAL_PREP_01_WRITE_AHEAD.json",
-      "scripts/local-recovery-physical-preparation-d233.ps1",
-      "docs/engineering/D232_LOCAL_READINESS_01_RESULT.json",
+      "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
+      "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
       "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
       "src/LaPioche.Recovery/LocalRecoveryAdmission.cs",
       "src/LaPioche.Recovery/LocalRecoveryForeground.cs"
     ],
     "after": [
-      "D233 explicitly approved including conditional refresh. Source-level static checks passed; native Windows parser and actual refresh pending. No physical execution or new acceptance."
+      "D233 preparation COMPLETE, native parser/integrity PASS, 20 outputs, zero matching/uninspectable, exact fresh descriptor/shortcut/safety and private prior preservation reported. Preparation consumed. Physical session issued within existing explicit D233 approval; actual launch NOT_RUN at publication. P0 unchanged."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,44 +181,46 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "6577a913748d34b992a828e82e6fbebb126e6855",
+      "commit": "158b8c04971adb8d300a2ba1622b59012b1479d9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
   },
   "operation": {
-    "id": "LAP-D233-PHYSICAL-PREP-01",
+    "id": "LAP-P019-LOCAL-PHYSICAL-01",
     "authority": "D-233",
     "state": "ISSUED",
-    "source_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
+    "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
     "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
-    "approval_basis_tree": "1b84b8c66a1aa53015b37356ec9fd3b947b7c69e",
-    "script_path": "scripts/local-recovery-physical-preparation-d233.ps1",
-    "script_blob": "00435afa4d5d2ee68e09814bdfe864a02da7b443",
-    "script_sha256": "35ade0f85a7aec8cd57e0f44150d3088dd27fb2e05c82d73f97115cbfc479445",
-    "marker_path": "docs/engineering/D233_PHYSICAL_PREP_01_WRITE_AHEAD.json",
-    "execution_issued": true,
-    "consumed": null,
+    "approval_basis_sha": "6577a913748d34b992a828e82e6fbebb126e6855",
+    "preparation_sha": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+    "preparation_receipt": "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
+    "preparation_operation": "LAP-D233-PHYSICAL-PREP-01",
+    "descriptor_activation_sha": "1bc550254f015e48f302d6c9072b593e7745ecfe",
+    "descriptor_sha256": "c42cf9a8a764d71998e03f708242c0933812a1c33b7a594ebc3053fbb2d519c7",
+    "shortcut_sha256": "9de2169197a13f62760fc228690977c80a1aa1c16ea781e9a9eaf7d1c2b1471a",
+    "safety_receipt_sha256": "fbee961510a16ac3a13410b01e86ab834d258285e4ef9efa5211d85ff476aa0a",
+    "safety_utc": "2026-12-06T11:05:25.9819991+00:00",
+    "safety_expires_utc": "2026-12-06T11:15:25.9819991+00:00",
     "compile_operation": "LAP-D228-LOCAL-COMPILE-01",
     "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
-    "compiled_source": "7062c71509cbaaa9a88af301df475b2251d2cc01",
-    "compile_receipt": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
+    "compile_receipt_sha256": "7ea26160945cbab78bbaecb5d06d31d1e0d571ed913fc99ac452d6b7059aab1f",
     "compile_expires_utc": "2026-12-07T09:15:43.9657782+00:00",
     "certificate_sha256": "c962002be905c8d06b0a58ed740b70f2bc3a17fc5e1518a504361af9b20cfc49",
-    "physical_operation": "LAP-P019-LOCAL-PHYSICAL-01",
-    "prior_descriptor_sha256": "fe2dee0750a53718fd55d2c50bfd6bbe9aab4ac67d348d52e98fe3b394dfcded",
-    "prior_shortcut_sha256": "0f6605c1861512e23df5ecb05ef18b939f8d94fd217eaa9fe316c53f09435987",
-    "prior_safety_sha256": "0f3ebe409dee9785571873c917471de5425d09ff7b06b200880e2acec750bd0f",
-    "prior_safety_expires_utc": "2026-12-06T10:56:52.1280853+00:00",
-    "scope": "One D233 conditional preparation and one separately gated physical recovery session. Verify existing D232 descriptor, shortcut, safety and retained D228 compile/output hashes, private directories, empty lanes, same owner/session, connectivity and no existing reservation. Only when safety stale, capture fresh matching/uninspectable process snapshot, require fixed port 53129 free, replace safety/descriptor/shortcut with verified successor identities and preserve prior bytes privately. No trust change, build, acquisition, CI, elevated app/browser, automatic adapter changes, cleanup, deployment, distribution or phase movement. Physical session uses ordinary Explorer after exact receipt reconciliation, native medium-integrity admission, current safety <=10 minutes, compile <=24 hours and R01–R09 contract; data cleanup separate after review.",
-    "expected_evidence": "LAP_D233_PREP sanitised JSON or stop/parser IDs. Current safety time/hash, exact descriptor and shortcut hashes, refresh disposition, compile/output binding; no private paths/SID/passwords. Physical NOT_RUN. Review refreshed bindings before ordinary Explorer launch. No second approval needed within D233 scope.",
-    "recovery": "One preparation handoff, no replay of D232 or D233 partial refresh; preserve private prior/new files, inspect partial state if held. If compile expired hold. After exact preparation receipt reconciliation publish physical activation binding before one GUI session. If safety expires again hold; no automatic retry.",
+    "port": 53129,
+    "marker_path": "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
+    "execution_issued": true,
+    "consumed": null,
+    "scope": "One ordinary Explorer double-click of exact prepared shortcut, fixed parent and child apphost only. Existing ordinary browser, native medium-integrity admission and connected TLS, both freshness gates, R01–R08, retain data for R09 evidence review. No elevated runtime/browser, automatic network changes, trust/build, provider traffic, CI, cleanup/deletion or phase advancement.",
+    "expected_evidence": "Actual physical-result.json or actual failure/no receipt and owner account of session. No credentials, private paths or raw SID. Review exact descriptor/source/activation, all case evidence, owned exits, timing, offline/reconnect and retained data. No acceptance from preparation.",
+    "recovery": "One launch only while both deadlines valid; if expired do not launch. If held or interrupted, preserve files and reservation, reconnect original connectivity manually, report actual result. No replay, automatic retry or cleanup. If no result reconcile reservation and owner report before any successor.",
     "additional_expenditure_zar": 0,
     "archive": {
-      "commit": "6577a913748d34b992a828e82e6fbebb126e6855",
+      "commit": "158b8c04971adb8d300a2ba1622b59012b1479d9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
-    }
+    },
+    "preparation_disposition": "PREPARATION_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY"
   },
   "authority": {
     "approved": "Routing only; DECISIONS.md is normative. D155 strict R0; D156 proportionate assurance; D193/D197 delivery and pinned tools; D207 Administrator-only owner terminals, medium-integrity runtime remains separate; D209/D210 existing development repository, owner controls visibility and later portfolio; D203/D205/D208 bounded engineering only, not formal P1; D215 D214 retired unexecuted, P0.19 deferred not waived. D216–D220 five standing CI lanes only as specified in exact decisions and operating guide; no broader runtime, new dependency, deployment, expenditure or phase authority. Retrieve applicable exact decision and history before acting. D221/D222 bounded read-only fictional directory/fleet and their focused synthetic cases only; exact decisions govern. D223 bounded frontend-only workspace reference overview, four focused browser cases and one Browser CI request; no new schema or phase authority. D224 bounded native-fragment navigation and four focused browser cases; one Browser CI request only. D225 bounded fictional read-only customer directory and eight focused synthetic cases, one Milestone CI request. D227 one fresh exact current-source Administrator compile-only successor; no physical or new CI authority. D228 one corrected compile-only successor, no D227 replay, no physical/CI authority. D229 one consolidated local readiness/descriptor/shortcut preparation only; no physical activation. D230 one consolidated read-only diagnostic; no trust, correction, compile or physical execution authority. D231 one exact current-user trust correction for the observed ASP.NET development certificate and successor readiness/shortcut preparation; no physical launch or broader trust changes. See decision register. D232 one corrected exact-scope D231 successor approved; D231 consumed, no replay, no broader trust or physical launch authority. D233 one conditional scoped safety/descriptor/shortcut refresh and one ordinary GUI physical session approved; exact receipt review before launch, no broadened trust/build or cleanup authority.",

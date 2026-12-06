@@ -1,0 +1,53 @@
+{
+  "operation_id": "LAP-D233-PHYSICAL-PREP-01",
+  "activation_sha": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+  "script_blob": "00435afa4d5d2ee68e09814bdfe864a02da7b443",
+  "script_sha256": "35ade0f85a7aec8cd57e0f44150d3088dd27fb2e05c82d73f97115cbfc479445",
+  "evidence_class": "OWNER_SCREENSHOT_VISUAL_TRANSCRIPTION",
+  "attachment_sha256": "a712380e4a13af31e80903b9e623baf13322768df9aaf7817b07fa4405da972c",
+  "wrapper": {
+    "syntax": "PASS",
+    "integrity": "PASS"
+  },
+  "observed": {
+    "id": "LAP-D233-PHYSICAL-PREP-01",
+    "authority": "D-233",
+    "preparation_head": "158b8c04971adb8d300a2ba1622b59012b1479d9",
+    "result": "REVIEW_REQUIRED",
+    "stage": "COMPLETE",
+    "compile_id": "LAP-D228-LOCAL-COMPILE-01",
+    "source_sha": "7062c71509cbaaa9a88af301df475b2251d2cc01",
+    "source_tree": "cbe0b718a46b70002a766a85b078c14a67884cde",
+    "compile_activation": "c734b33bb3964cbcb08de4bb823def3425ba458b",
+    "compile_receipt_sha256": "7ea26160945cbab78bbaecb5d06d31d1e0d571ed913fc99ac452d6b7059aab1f",
+    "compile_completed_utc": "2026-12-06T09:15:43.9657782+00:00",
+    "compile_fresh": true,
+    "output_count": 20,
+    "output_verified": true,
+    "private_publish": true,
+    "explorer_same_user_session": true,
+    "matching_processes": 0,
+    "uninspectable_candidates": 0,
+    "safety_utc": "2026-12-06T11:05:25.9819991+00:00",
+    "safety_receipt_sha256": "fbee961510a16ac3a13410b01e86ab834d258285e4ef9efa5211d85ff476aa0a",
+    "descriptor_sha256": "c42cf9a8a764d71998e03f708242c0933812a1c33b7a594ebc3053fbb2d519c7",
+    "shortcut_sha256": "9de2169197a13f62760fc228690977c80a1aa1c16ea781e9a9eaf7d1c2b1471a",
+    "port": 53129,
+    "refresh": "COMPLETE",
+    "host_started": false,
+    "physical": "NOT_RUN",
+    "additional_expenditure_zar": 0,
+    "safety_expires_utc": "2026-12-06T11:15:25.9819991+00:00",
+    "completed_utc": "2026-12-06T11:05:26.0454205+00:00"
+  },
+  "independent_review": {
+    "marker_state_script_match": true,
+    "prior_compile_binding_match": true,
+    "all_reported_hashes_valid_length": true,
+    "refresh_freshness_math_match": true,
+    "source_scope": "D233 COMPLETE follows private original preservation, exact three replacement hashes, port and prior binding checks; actual local bytes not independently accessed. No runtime or browser launched.",
+    "limitations": "Owner-reported observations. Actual medium token, browser trust, physical offline/recovery and cleanup remain unverified."
+  },
+  "disposition": "PREPARATION_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY",
+  "additional_expenditure_zar": 0
+}
