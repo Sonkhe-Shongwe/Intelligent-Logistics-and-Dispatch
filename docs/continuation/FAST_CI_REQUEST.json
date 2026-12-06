@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-02",
-  "source_basis": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
-  "source_tree": "99ce5a340728e9ba82767f88920955c18d7fe581",
-  "scope": "D238/D240 accumulated operational source through P4 recovery slice 02; existing locked compile-only Windows lane, no host launch or acceptance credit",
+  "request_id": "FAST-CI-03",
+  "source_basis": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
+  "source_tree": "091e9396e38785b981af6ee18846afdc3afb2688",
+  "scope": "D238/D240 accumulated P4 telemetry/pacing and replacement handover source; existing locked compile-only Windows lane, no host launch or acceptance credit",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

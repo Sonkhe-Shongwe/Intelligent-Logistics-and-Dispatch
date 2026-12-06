@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-REPLACEMENT-SLICE-04",
-    "parent_sha": "54465677b40b2aeb79cd04c60913a32e4365961f",
+    "id": "D240-P4-FAST-CI-03-REQUEST",
+    "parent_sha": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
     "date": "2026-12-06",
-    "scope": "Versioned fictional replacement truck handover, effective resource booking and preserved custody; no runtime or acceptance change",
-    "state": "RECONCILED"
+    "scope": "Existing compile-only lane for combined P4 telemetry and replacement source; no runtime or acceptance change.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -179,7 +179,7 @@
     "id": "P5-OPERATIONAL-BI-AND-COST-ANALYTICS",
     "status": "READY",
     "scope": "P5 operational BI, cost and optimisation analytics under D240; earliest unaccepted phase M2.",
-    "next_action": "Implement integrated P5 operational KPI dashboard, filtered cost/consumption and optimisation comparison analytics; retain P4 replacement, telemetry and broader national/runtime verification obligations. FAST-CI-02 passed through P4 slice 02 only; successor slices 03/04 uncompiled. No intermediate owner build.",
+    "next_action": "Reconcile FAST-CI-03 terminal result. Correct any actual compile error, then implement P5 operational KPI dashboard, filtered cost/consumption and optimisation comparison analytics. Retain P4 and broader national/runtime obligations; no intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -506,12 +506,12 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-02",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-03",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
-    "source_tree": "99ce5a340728e9ba82767f88920955c18d7fe581",
+    "source_basis": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
+    "source_tree": "091e9396e38785b981af6ee18846afdc3afb2688",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -521,17 +521,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
+      "commit": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
-    },
-    "result": "PASS",
-    "tested_head": "83c785cca1a7ff3e8492a96e7f9f55c88b127d5c",
-    "run_id": 47686238969,
-    "job_id": 146198270615,
-    "receipt": "docs/continuation/FAST_CI_02_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "integration_ci": {
     "authority": "D-218",
