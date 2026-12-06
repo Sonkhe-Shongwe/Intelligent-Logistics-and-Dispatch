@@ -5,14 +5,14 @@ D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) gove
 | Phase | Macro functional acceptance | Status |
 | --- | --- | --- |
 | P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; remaining obligations transferred |
-| P1 / M1 | 1/4 (25%) | ACTIVE; A PASS, B persistence reopen next; C/D partial |
+| P1 / M1 | 2/4 (50%) | ACTIVE; A/B PASS, C/D partial |
 | P2 / M2 | 0/4 | Planned, sequential D238 authority |
 | P3 / M3 | 0/4 | Planned, sequential D238 authority |
 | P4 / M4 | 0/4 | Planned, sequential D238 authority |
 | P5 / M5 | 0/4 | Planned, sequential D238 authority |
 | P6 / M6 | 0/3 | Planned local prep; release certification separate |
 
-P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A PASS after D239 owner-observed successful launch; P1-B genuine login/seeded state observed, reopen pending; P1-C dashboard/navigation visible, interaction and state handling pending; P1-D authorised state read observed, reference views pending. One functional exit earned. No P0 historical rescore. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
+P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A PASS after D239 owner-observed successful launch; P1-B PASS: owner observed existing database reopen and READY, authenticated seeded workspace, then E01 HTTP 200 committed (stock 7, cursor 1, tick 10). Post-E01 restart remains additional evidence pending. P1-C dashboard/navigation and transaction interaction observed, unavailable state pending; P1-D authorised state and facility/employee rows observed, fleet/customer list and filter interaction pending. Two functional exits earned. No P0 historical rescore. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
 
 ## P0 engineering scorecard (historical, frozen)
 
