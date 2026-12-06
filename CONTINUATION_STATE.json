@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D234-CONVENTIONAL-RUNTIME-SOURCE",
-    "parent_sha": "76f660aaeb6825799f4d75e08a7310ad49599271",
+    "id": "D234-INTEGRATION-CI-02-REQUESTED",
+    "parent_sha": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
     "date": "2026-12-06",
-    "scope": "D233 retirement with unknown historical outcome; D234 conventional local preview source implementation; no owner execution",
-    "state": "RECONCILED"
+    "scope": "One standing D218 locked build and retained 25-case regression, exact D234 source tree",
+    "state": "ISSUED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -148,12 +148,12 @@
   },
   "task": {
     "id": "D234-CONVENTIONAL-RUNTIME",
-    "status": "REVIEW",
+    "status": "IN_PROGRESS",
     "scope": "Implement bounded fictional preview startup using existing RecoveryProof host, no-argument entry, standard lifecycle, protected separate data, existing trusted HTTPS, visible errors. Preserve historical proof/CI routes and requirements. No formal P1 or physical credit.",
-    "next_action": "Verify exact source with one standing reviewed CI lane if eligible; reconcile actual CI before separate local compile/publish and ordinary preview activation. No D233 replay or new trust. Reuse existing host/dependencies; P0.19 R01–09 unchanged.",
+    "next_action": "Reconcile actual INTEGRATION-CI-02 run for exact requested source and first attempt. Do not claim ordinary preview startup or physical acceptance from CI. Once compile and regression PASS, prepare minimum exact local compile-only and normal preview activation scope; no further CI while pending.",
     "read": [
+      "docs/continuation/INTEGRATION_CI_REQUEST.json",
       "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
-      "docs/engineering/D233_PHYSICAL_01_DISPOSITION.json",
       "src/LaPioche.Recovery/ConventionalRuntime.cs",
       "src/LaPioche.Recovery/Program.cs",
       "docs/DECISIONS.md",
@@ -522,18 +522,31 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-01",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-02",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_tree": "b08742d05b0a53f7346f1eebb1547fdfa160d3ff",
+    "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
     "additional_expenditure_zar": 0,
-    "result": "PASS",
-    "tested_head": "ee6bfc248b401be3a6253d8256c2c08b53fd05f2",
-    "run_id": 47556610085,
-    "job_id": 145788190575,
-    "receipt": "docs/continuation/INTEGRATION_CI_01_RESULT.json",
-    "artifacts": 0
+    "result": "NOT_OBSERVED",
+    "tested_head": null,
+    "run_id": null,
+    "job_id": null,
+    "receipt": null,
+    "artifacts": 0,
+    "source_basis": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+    "prior": {
+      "commit": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+      "path": "CONTINUATION_STATE.json",
+      "json_pointer": "/integration_ci"
+    },
+    "eligibility": {
+      "repository_visibility": "public",
+      "standard_runner": "windows-2025",
+      "active_runs_before_request": 0,
+      "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+      "logs_only": true
+    }
   },
   "browser_ci": {
     "authority": "D-219",

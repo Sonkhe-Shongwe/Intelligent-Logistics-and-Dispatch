@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-01",
-  "source_basis": "f97fd662d691a8dd00fe519ec962174be2fa35a0",
-  "source_tree": "b08742d05b0a53f7346f1eebb1547fdfa160d3ff",
-  "scope": "Existing 25 non-browser synthetic integration checks only; no independent process, local proof or deployment",
+  "request_id": "INTEGRATION-CI-02",
+  "source_basis": "ed82a45f93e84e94b44acb1b02f039c68821f9ca",
+  "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
+  "scope": "D234 existing 25 non-browser synthetic integration regression checks plus locked compile only. No conventional preview launch, independent process, local proof, deployment or additional dependencies.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
