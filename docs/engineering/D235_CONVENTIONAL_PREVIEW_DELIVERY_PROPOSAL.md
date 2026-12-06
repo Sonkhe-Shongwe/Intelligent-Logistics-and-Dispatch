@@ -15,3 +15,7 @@ After approval issue one write-ahead and exact verified script retrieval wrapper
 ## 6 December 2026 approval and issued handoff
 
 Supersedes the proposal-only status above. [D235 approval](../DECISIONS.md#d-235--exact-source-conventional-preview-delivery-approved), [write-ahead](D235_LOCAL_COMPILE_01_WRITE_AHEAD.json). The exact proposed script is unchanged. Script SHA-256 `46f05b3628beffd49cd6d8f817775b0007cc3ddf7163d6103da65ae132989344`. Native parser verification required before invocation. Local compilation and preview execution NOT_RUN at issuance.
+
+## Actual compile and ordinary launch handoff
+
+[Compile receipt](D235_LOCAL_COMPILE_01_RESULT.json): PASS, exact 30 source files, 20 output hashes, 24.989s, exit 0. No local byte access; screenshot verified and transcribed. [Preview launch](D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json) now issued within existing approval. Ordinary Explorer opens `%LOCALAPPDATA%\LaPioche_D235_LocalCompile_01\publish\RecoveryProof.exe` once with no arguments; no administrator execution. Save first fictional password privately, press Enter, open ordinary browser at https://localhost:53130/ only after READY. Return password-free evidence, no blind retry. P0.19 remains NOT_RUN, P0.20 OPEN, R0.

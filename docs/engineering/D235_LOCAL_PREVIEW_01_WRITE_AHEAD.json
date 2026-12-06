@@ -1,0 +1,30 @@
+{
+  "id": "LAP-D235-LOCAL-PREVIEW-01",
+  "authority": "D-235",
+  "state": "ISSUED",
+  "source_sha": "414a99807f45ed7177e2ea8f12b29a8ff942805b",
+  "source_tree": "fa351d3655d951ce9216a48610e91dac37388f6b",
+  "compile_activation": "7d20c9395a24c0075f61f39180048dd391999f3e",
+  "compile_operation": "LAP-D235-LOCAL-COMPILE-01",
+  "compile_receipt": "docs/engineering/D235_LOCAL_COMPILE_01_RESULT.json",
+  "compile_completed_utc": "2026-12-06T11:35:13.5640953+00:00",
+  "stage_name": "LaPioche_D235_LocalCompile_01",
+  "apphost": "RecoveryProof.exe",
+  "apphost_sha256": "f1f865d1c7786bcd28221da0beb13bfa0c840aac7410b5c80e1f326d29880d8e",
+  "managed_dll_sha256": "79fe724e523e281e4a5ab1aff65a858710efdfaf6a77b45c9eb082f71929f5c4",
+  "output_count": 20,
+  "port": 53130,
+  "marker_path": "docs/engineering/D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json",
+  "execution_issued": true,
+  "consumed": null,
+  "scope": "One normal non-elevated Explorer double-click of D235 publish/RecoveryProof.exe, no arguments. Existing trusted HTTPS only, new D234 private fictional preview data/logs only, first-launch password shown privately; owner confirms READY and normal browser login/six-screen shell, graceful Ctrl+C. No administrator runtime, trust changes, provider traffic, cleanup, repeat launch, new build, CI, distribution, phase or physical acceptance.",
+  "expected_evidence": "Actual READY or HELD stage/code (password excluded), ordinary browser screenshot after login with no secret, startup log if held; graceful shutdown evidence when owner stops. No private paths or credentials. No R01–09 credit.",
+  "recovery": "Do not retry if held or window closes. Preserve startup log and preview data. Reconcile actual outcome before any successor or restart. No temporary activation descriptor or ten-minute launch receipt.",
+  "additional_expenditure_zar": 0,
+  "archive": {
+    "commit": "7d20c9395a24c0075f61f39180048dd391999f3e",
+    "path": "CONTINUATION_STATE.json",
+    "json_pointer": "/operation"
+  },
+  "compile_disposition": "LOCAL_COMPILE_COMPLETE_OWNER_REPORTED_RECONCILED_CONSUMED_NO_REPLAY"
+}
