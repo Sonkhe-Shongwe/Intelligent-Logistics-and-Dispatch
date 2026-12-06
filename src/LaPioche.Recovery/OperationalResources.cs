@@ -90,6 +90,8 @@ JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility ORDER BY e.id")
     {
         var target=request.target??"";
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        if(Num(c,t,@"SELECT count(*) FROM p_sim_breakdown b JOIN p_ops_plan p ON p.id=b.plan WHERE b.resumed_tick IS NULL AND p.vehicle=$p0",target)>0)
+            return ("simulation_recovery_required",409);
         if(ResourceBooked(c,t,target)&&(request.kind=="maintenance_start"||request.kind=="unavailable"||(request.kind=="duty"&&request.onDuty==false)))return ("resource_booked",409);
         if(request.kind=="duty"){
             if(request.onDuty is null)return ("invalid_input",400);

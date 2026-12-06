@@ -325,26 +325,40 @@ function renderOptimiser(){
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
     $("opt-publish").dataset.allowed=String(choice.trips.length>0);controls();
 }
-let simulation=null;
+let simulation=null,replayBefore=null;
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;
+    simulation=null;replayBefore=null;
+    $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
-    for(const id of ["sim-advance","sim-start","sim-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup"]){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("sim-status").textContent=message;$("sim-feedback").textContent="";
 }
 function simActions(){
     const j=simulation?.journeys.find(j=>j.plan===$("sim-journey").value);
     let actions=[];
     if(j){
-        if(j.pausedTick!==null)actions=[["resume","Clear delay and resume"]];
-        else if(j.stage==="Outbound"||j.stage==="Returning")actions=[["delay","Report journey delay"]];
+        if(j.pausedTick!==null)actions=j.breakdownState==="Repair required"?[["repair","Record fictional repair and inspection"]]:[["resume",j.breakdownState?"Re-screen and resume after repair":"Clear delay and resume"]];
+        else if(j.stage==="Outbound"||j.stage==="Returning")actions=[["delay","Report journey delay"],["breakdown","Report simulated breakdown"]];
         else if(j.stage==="At customer")actions=[["deliver","Confirm accepted delivery"],["leave","Leave customer for depot"]];
         else if(j.stage==="At depot")actions=[["return","Confirm stock returned"],["close","Close reconciled journey"]];
     }
     inventoryOptions("sim-kind",actions.map(([id,name])=>({id,name})),a=>a.name);
     $("sim-submit").dataset.allowed=String(actions.length>0);controls();
+}
+function renderReplay(page){
+    directoryRows("sim-events",page.events.map(e=>[e.sequence,e.tick,e.plan?.slice(0,8)??"—",e.kind,e.detail]),5);
+    replayBefore=page.nextBefore??null;
+    $("sim-older").dataset.allowed=String(replayBefore!==null);
+    $("sim-latest").dataset.allowed="true";
+    $("sim-replay-status").textContent=page.events.length?"Events "+page.events[page.events.length-1].sequence+" to "+page.events[0].sequence+" · read-only":"No events in this page.";
+}
+async function loadReplay(before){
+    const r=await request("/api/simulation/W1/replay"+(before===null?"":"?before="+encodeURIComponent(before)));
+    if(denied(r))return;
+    if(r.status!==200||!Array.isArray(r.data?.events)){$("sim-replay-status").textContent="Event history unavailable; live state unchanged.";return;}
+    renderReplay(r.data);
 }
 async function loadSimulation(){
     if(!inventoryEnabled)return;
@@ -354,8 +368,8 @@ async function loadSimulation(){
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
         simulation=d;const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length;
-        directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle,j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,j.incident??"—"]),11);
-        directoryRows("sim-events",d.events.map(e=>[e.sequence,e.tick,short(e.plan),e.kind,e.detail]),5);
+        directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle,j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"—"]),11);
+        renderReplay(d);$("sim-backup").dataset.allowed="true";
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
         inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+j.vehicle+" · "+(j.pausedTick!==null?"Paused":j.stage));
         $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed="true";simActions();
@@ -438,11 +452,19 @@ $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();
 if(inventoryEnabled){
     $("sim-refresh").addEventListener("click",()=>action(()=>show()));
     $("sim-journey").addEventListener("change",simActions);
+    $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
+    $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
+    $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;
+        action(async()=>{await refreshToken();const r=await request("/api/simulation/W1/backup","POST",{confirmed:true});if(denied(r))return;
+            $("sim-backup-confirm").checked=false;const d=r.data;
+            $("sim-backup-status").textContent=r.status===200&&d?.status==="verified"?"Verified backup "+d.id+": "+d.tables+" tables, "+d.rows+" rows; isolated restore matches. Live database unchanged.":"Backup verification held; live database not replaced.";
+        });
+    });
     function submitSim(body){
         if(!simulation)return;
         const requestBody={id:crypto.randomUUID(),expectedTick:simulation.tick,...body};
         action(async()=>{await refreshToken();const r=await request("/api/simulation/W1","POST",requestBody);if(denied(r))return;
-            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter a delay reason or confirm clearance.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment."};
+            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter incident or repair evidence and confirm the action.",repair_required:"Record repair and inspection before resuming.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment."};
             const msg=messages[r.data?.outcome]??("Simulation change not confirmed: "+(r.data?.outcome??"unavailable"));
             if(r.status===200){$("sim-inspection").checked=false;$("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";}
             await show(msg,r.status===200?"success":"warning");if(current==="ready")$("sim-feedback").textContent=msg;});

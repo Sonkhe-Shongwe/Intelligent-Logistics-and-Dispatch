@@ -3,10 +3,11 @@ using System.Globalization;
 using System.Text.Json;
 
 internal sealed record SimAction(string? id,string? kind,string? plan,int minutes,int cases,int expectedTick,bool confirmed,string? reason);
-internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned);
+internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned,string? breakdownState);
 internal sealed record SimReady(string plan,string vehicle,string driver,string customer,int cases,int minutes);
 internal sealed record SimEvent(long sequence,int tick,string? plan,string kind,string detail);
-internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events);
+internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events,long? nextBefore);
+internal sealed record SimReplay(SimEvent[] events,long? nextBefore);
 
 internal sealed partial class RecoveryStore
 {
@@ -27,6 +28,13 @@ CREATE TABLE IF NOT EXISTS p_sim_event(
  seq INTEGER PRIMARY KEY AUTOINCREMENT,tick INTEGER NOT NULL,plan TEXT REFERENCES p_sim_journey(plan),
  kind TEXT NOT NULL,detail TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS p_sim_request(id TEXT PRIMARY KEY,fingerprint TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS p_sim_breakdown(
+ id TEXT PRIMARY KEY,plan TEXT NOT NULL REFERENCES p_sim_journey(plan),
+ maintenance TEXT NOT NULL UNIQUE REFERENCES p_ops_maintenance(id),opened_tick INTEGER NOT NULL,
+ repaired_tick INTEGER,resumed_tick INTEGER,
+ CHECK(repaired_tick IS NULL OR repaired_tick>=opened_tick),
+ CHECK(resumed_tick IS NULL OR (repaired_tick IS NOT NULL AND resumed_tick>=repaired_tick)));
+CREATE UNIQUE INDEX IF NOT EXISTS p_sim_one_breakdown ON p_sim_breakdown(plan) WHERE resumed_tick IS NULL;
 ");
         t.Commit();
     }
@@ -42,27 +50,41 @@ CREATE TABLE IF NOT EXISTS p_sim_request(id TEXT PRIMARY KEY,fingerprint TEXT NO
     static SimJourney[] SimJourneys(SqliteConnection c,SqliteTransaction t)
     {
         var list=new List<SimJourney>();
-        using var cmd=Command(c,t,@"SELECT j.plan,p.vehicle,p.driver,o.customer,j.stage,j.leg_minutes,j.due_tick,j.paused_tick,j.incident,s.dispatched,s.delivered,s.returned
+        using var cmd=Command(c,t,@"SELECT j.plan,p.vehicle,p.driver,o.customer,j.stage,j.leg_minutes,j.due_tick,j.paused_tick,j.incident,s.dispatched,s.delivered,s.returned,
+(SELECT CASE WHEN b.repaired_tick IS NULL THEN 'Repair required' ELSE 'Cleared for rescreening' END FROM p_sim_breakdown b WHERE b.plan=j.plan AND b.resumed_tick IS NULL)
 FROM p_sim_journey j JOIN p_ops_plan p ON p.id=j.plan JOIN p_ops_order o ON o.id=p.order_id JOIN p_ops_shipment s ON s.plan=j.plan ORDER BY j.plan");
         using var row=cmd.ExecuteReader();
-        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11)));
+        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12)));
         return list.ToArray();
     }
     internal SimulationData ReadSimulation()
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
-        var tick=SimTick(c,t);var journeys=SimJourneys(c,t);var ready=new List<SimReady>();var events=new List<SimEvent>();
+        var tick=SimTick(c,t);var journeys=SimJourneys(c,t);var ready=new List<SimReady>();
         using(var cmd=Command(c,t,@"SELECT p.id,p.vehicle,p.driver,o.customer,p.cases,p.start_utc,p.end_utc FROM p_ops_plan_progress p
 JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER BY p.start_utc,p.id"))
         using(var row=cmd.ExecuteReader())while(row.Read())ready.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),LegMinutes(row.GetString(5),row.GetString(6))));
-        using(var cmd=Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event ORDER BY seq DESC LIMIT 200"))
+        var replay=ReadReplay(c,t,null);
+        t.Commit();return new(tick,journeys,ready.ToArray(),replay.events,replay.nextBefore);
+    }
+
+    static SimReplay ReadReplay(SqliteConnection c,SqliteTransaction t,long? before)
+    {
+        var events=new List<SimEvent>();
+        using(var cmd=Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event WHERE ($p0 IS NULL OR seq<$p0) ORDER BY seq DESC LIMIT 201",(object?)before??DBNull.Value))
         using(var row=cmd.ExecuteReader())while(row.Read())events.Add(new(row.GetInt64(0),row.GetInt32(1),row.IsDBNull(2)?null:row.GetString(2),row.GetString(3),row.GetString(4)));
-        t.Commit();return new(tick,journeys,ready.ToArray(),events.ToArray());
+        var page=events.Take(200).ToArray();
+        return new(page,events.Count>200?page[^1].sequence:null);
+    }
+    internal SimReplay ReadSimulationReplay(long? before)
+    {
+        using var c=Open();using var t=c.BeginTransaction(deferred:true);
+        var result=ReadReplay(c,t,before);t.Commit();return result;
     }
 
     internal (string outcome,int status) ChangeSimulation(SimAction a,string actor)
     {
-        if(!Guid.TryParse(a.id,out var operation)||a.kind is not ("advance" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "resume"))
+        if(!Guid.TryParse(a.id,out var operation)||a.kind is not ("advance" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "breakdown" or "repair" or "resume"))
             return ("invalid_input",400);
         var id=operation.ToString("D");
         var fingerprint=Hash(JsonSerializer.Serialize(new{action=a,actor}));
@@ -100,21 +122,53 @@ JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER
             }else{
                 var j=SimJourneys(c,t).SingleOrDefault(x=>x.plan==plan);
                 if(j is null||j.stage=="Closed")return ("invalid_reference",409);
-                if(a.kind=="delay"){
+                if(a.kind=="breakdown"){
+                    var reason=a.reason?.Trim()??"";
+                    if(!a.confirmed||j.pausedTick is not null||j.dueTick is null||reason.Length<1||reason.Length>200)return ("invalid_incident",409);
+                    if(Scalar(c,t,"SELECT availability FROM p_ops_vehicle WHERE workspace='W1' AND id=$p0",j.vehicle)!="Available"||
+                       Num(c,t,"SELECT count(*) FROM p_ops_maintenance WHERE workspace='W1' AND vehicle=$p0 AND closed_utc IS NULL",j.vehicle)!=0)
+                        return ("resource_unavailable",409);
+                    Exec(c,t,"INSERT INTO p_ops_maintenance VALUES($p0,'W1',$p1,$p2,$p3,NULL)",id,j.vehicle,"Simulated breakdown: "+reason,DateTimeOffset.UtcNow.ToString("o"));
+                    Exec(c,t,"UPDATE p_ops_vehicle SET availability='Maintenance' WHERE workspace='W1' AND id=$p0",j.vehicle);
+                    Exec(c,t,"INSERT INTO p_sim_breakdown(id,plan,maintenance,opened_tick) VALUES($p0,$p1,$p0,$p2)",id,plan,tick);
+                    Exec(c,t,"UPDATE p_sim_journey SET paused_tick=$p0,incident=$p1 WHERE plan=$p2",tick,"Breakdown: "+reason,plan);
+                    SimLog(c,t,tick,plan,"breakdown",j.vehicle+"; "+reason+"; custody unchanged");
+                }else if(a.kind=="repair"){
+                    var evidence=a.reason?.Trim()??"";
+                    if(!a.confirmed||j.breakdownState!="Repair required"||j.pausedTick is null||evidence.Length<1||evidence.Length>200)
+                        return ("invalid_incident",409);
+                    var maintenance=Scalar(c,t,"SELECT maintenance FROM p_sim_breakdown WHERE plan=$p0 AND resumed_tick IS NULL AND repaired_tick IS NULL",plan);
+                    if(Scalar(c,t,"SELECT availability FROM p_ops_vehicle WHERE workspace='W1' AND id=$p0",j.vehicle)!="Maintenance"||
+                       Exec(c,t,"UPDATE p_ops_maintenance SET closed_utc=$p0 WHERE id=$p1 AND vehicle=$p2 AND closed_utc IS NULL",DateTimeOffset.UtcNow.ToString("o"),maintenance,j.vehicle)!=1)
+                        return ("resource_unavailable",409);
+                    Exec(c,t,"UPDATE p_ops_vehicle SET availability='Unavailable' WHERE workspace='W1' AND id=$p0",j.vehicle);
+                    Exec(c,t,"UPDATE p_sim_breakdown SET repaired_tick=$p0 WHERE plan=$p1 AND resumed_tick IS NULL",tick,plan);
+                    SimLog(c,t,tick,plan,"repair_clearance","Fictional inspection: "+evidence+"; still paused; no resource reassignment");
+                }else if(a.kind=="delay"){
                     var reason=a.reason?.Trim()??"";
                     if(j.pausedTick is not null||j.dueTick is null||reason.Length<1||reason.Length>200)return ("invalid_incident",409);
                     Exec(c,t,"UPDATE p_sim_journey SET paused_tick=$p0,incident=$p1 WHERE plan=$p2",tick,reason,plan);
                     SimLog(c,t,tick,plan,"delay",reason);
                 }else if(a.kind=="resume"){
                     if(j.pausedTick is null||!a.confirmed)return ("invalid_incident",409);
+                    if(j.breakdownState=="Repair required")return ("repair_required",409);
+                    if(j.breakdownState=="Cleared for rescreening"){
+                        if(Num(c,t,"SELECT count(*) FROM p_ops_maintenance WHERE workspace='W1' AND vehicle=$p0 AND closed_utc IS NULL",j.vehicle)!=0||
+                           Exec(c,t,"UPDATE p_ops_vehicle SET availability='Available' WHERE workspace='W1' AND id=$p0 AND availability='Unavailable'",j.vehicle)!=1)
+                            return ("resource_unavailable",409);
+                    }
                     var source=Scalar(c,t,"SELECT o.source FROM p_ops_plan p JOIN p_ops_order o ON o.id=p.order_id WHERE p.id=$p0",plan);
                     var facility=FacilityOf(c,t,source);
                     var end=Scalar(c,t,"SELECT end_utc FROM p_ops_plan WHERE id=$p0",plan);
+                    var start=Scalar(c,t,"SELECT start_utc FROM p_ops_plan WHERE id=$p0",plan);
                     var trailer=Scalar(c,t,"SELECT COALESCE(trailer,'') FROM p_ops_plan WHERE id=$p0",plan);
                     if(!ActiveCustody(c,t,source)||!VehicleAvailable(c,t,j.vehicle,facility,"Truck")||!DriverAvailable(c,t,j.driver,facility,end)
-                       ||(trailer.Length>0&&!VehicleAvailable(c,t,trailer,facility,"Trailer")))return ("resource_unavailable",409);
+                       ||Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",j.driver,start,end)!=1
+                       ||(trailer.Length>0&&(j.vehicle!="VEH-01"||trailer!="VEH-02"||!VehicleAvailable(c,t,trailer,facility,"Trailer"))))return ("resource_unavailable",409);
                     Exec(c,t,"UPDATE p_sim_journey SET due_tick=due_tick+$p0,paused_tick=NULL,incident=NULL WHERE plan=$p1",tick-j.pausedTick.Value,plan);
-                    SimLog(c,t,tick,plan,"resume","Delay cleared; same resources re-screened; original plan retained");
+                    if(j.breakdownState is not null)
+                        Exec(c,t,"UPDATE p_sim_breakdown SET resumed_tick=$p0 WHERE plan=$p1 AND resumed_tick IS NULL AND repaired_tick IS NOT NULL",tick,plan);
+                    SimLog(c,t,tick,plan,"resume",j.breakdownState is null?"Delay cleared; same resources re-screened; original plan retained":"Repair cleared; same resources re-screened; original plan and custody retained");
                 }else{
                     if(j.pausedTick is not null)return ("incident_open",409);
                     if(!a.confirmed)return ("invalid_input",400);

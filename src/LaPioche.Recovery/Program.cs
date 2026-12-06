@@ -272,6 +272,28 @@ static class Program
                     return Results.Json(store.ReadSimulation());
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapGet("/api/simulation/W1/replay",async (long? before,HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    if(before.HasValue&&before.Value<=0)return Results.BadRequest();
+                    return Results.Json(store.ReadSimulationReplay(before));
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/simulation/W1/backup",async (HttpContext ctx,IAntiforgery anti,OperationalBackupRequest body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    if(!body.confirmed)return Results.BadRequest();
+                    try{return Results.Json(store.CreateOperationalBackup(connection,fixture,hash));}
+                    catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or SqliteException or InvalidOperationException){
+                        return Results.Json(new{status="held",message="Backup or isolated restore could not be verified; live database was not replaced."},statusCode:409);
+                    }
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapPost("/api/simulation/W1",async (HttpContext ctx,IAntiforgery anti,SimAction body)=>{
                 if(!await Csrf(ctx,anti))return Results.StatusCode(403);
                 var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);

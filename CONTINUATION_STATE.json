@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-DOCUMENT-HEALTH-2026-12-06-VERIFIED",
-    "parent_sha": "dec7354f64a23cf0e76fd1061025ce57d5ec343c",
+    "id": "D240-P4-RECOVERY-SLICE-02",
+    "parent_sha": "40f73e88e66d1623f03cf40faef18014a6a51117",
     "date": "2026-12-06",
-    "scope": "Reconcile successful full repository documentation CI04; no product execution or acceptance change",
+    "scope": "P4 breakdown/maintenance clearance, read-only event replay and private isolated backup source; no runtime or acceptance change",
     "state": "RECONCILED"
   },
   "phase": {
@@ -41,8 +41,8 @@
     "p4_macro": {
       "A": "PARTIAL_PERSISTENT_STEP_CLOCK_SCHEDULER_SOURCE_READY",
       "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_SOURCE_READY",
-      "C": "PARTIAL_DELAY_RESUME_SOURCE_READY",
-      "D": "PARTIAL_ATOMIC_EVENT_HISTORY_REPLAY_GUARD_SOURCE_READY"
+      "C": "PARTIAL_BREAKDOWN_REPAIR_RESUME_SOURCE_READY",
+      "D": "PARTIAL_READONLY_REPLAY_ISOLATED_BACKUP_SOURCE_READY"
     },
     "source_phase": "M4_SIMULATION_AND_RECOVERY"
   },
@@ -176,28 +176,27 @@
     ]
   },
   "task": {
-    "id": "P4-RECOVERY-AND-P5-ANALYTICS",
+    "id": "P4-RECOVERY-CONTINUATION-AND-P5-ANALYTICS",
     "status": "READY",
-    "scope": "Continue P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
-    "next_action": "Implement P4 breakdown/maintenance and validated recovery, safe backup/isolated restore and read-only replay; then P5 operational BI/cost analytics and integrated source verification. Keep owner testing consolidated. P2-B onward uncompiled/runtime unverified; expand national/map/optimisation and simulation gaps identified in scorecard. No owner action.",
+    "scope": "Complete remaining coherent P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
+    "next_action": "Extend feasible replacement/handover and simulation telemetry/fuel/speed within reviewed fictional scope; then P5 operational BI/cost analytics and integrated source verification. Latest P4 breakdown, repair, read-only replay and isolated backup source uncompiled/runtime unverified. Preserve original requirements, no owner intermediate build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P4_JOURNEY_SIMULATION_SLICE_01.md",
+      "docs/engineering/P4_JOURNEY_RECOVERY_SLICE_02.md",
       "src/LaPioche.Recovery/JourneySimulation.cs",
-      "src/LaPioche.Recovery/ShipmentExecution.cs",
-      "src/LaPioche.Recovery/OperationalResources.cs",
-      "docs/continuation/DOCUMENT_AUDIT_2026-12-06.md"
+      "src/LaPioche.Recovery/OperationalBackup.cs",
+      "src/LaPioche.Recovery/OperationalDispatch.cs"
     ],
     "after": [
-      "P0 historical 18/20; P1 bounded 4/4 and P2-A bounded 1/4 demonstrated. Preserve owner 280-case/eight-movement inventory baseline, earlier E01 and prior receipts. See scorecard and exact archived task for observations.",
-      "D240: sequential source work, consolidated owner tests. P2-B/C/D, P3 and P4 initial source integrated but uncompiled/runtime unverified. No new acceptance.",
-      "P4 initial virtual clock, custody, delay and replay guard source ready. Next recovery/backup/replay and P5 BI. No owner build required now.",
-      "Document audit reconciled live instructions, source/acceptance distinction and canonical workflow. DOCUMENT-HEALTH-CI-04 PASS at dec7354f64a23cf0e76fd1061025ce57d5ec343c: 739 files, 2346 internal links, all 106 requirements, both negative fixtures, P0 18/20 unchanged. No product runtime or new acceptance."
+      "P0 historical 18/20, P1 4/4, P2 1/4; P3–P6 zero accepted. No new functional evidence.",
+      "D240 consolidated owner testing; P2-B onward source uncompiled/runtime unverified.",
+      "DOCUMENT-HEALTH-CI-04 PASS previously reconciled; no replay.",
+      "Recovery slice 02 source adds breakdown/repair, paginated history and private backup/restore verification. Replacement and broader simulation remain."
     ],
     "history": {
-      "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+      "commit": "40f73e88e66d1623f03cf40faef18014a6a51117",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

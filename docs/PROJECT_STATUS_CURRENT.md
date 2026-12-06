@@ -8,7 +8,7 @@ D238/D239/D240, 6 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md
 | P1 / M1 | 4/4 (100%) | Bounded foundation accepted |
 | P2 / M2 | 1/4 (25%) | A accepted; B/C/D integrated source, verification pending |
 | P3 / M3 | 0/4 (0%) | Initial schematic, fictional estimates, comparative optimiser and publication source |
-| P4 / M4 | 0/4 (0%) | Initial step clock, journey milestones, delay and replay guard source; recovery expansion next |
+| P4 / M4 | 0/4 (0%) | Initial clock, journey milestones, breakdown/repair, read-only event paging and isolated backup source; verification pending |
 | P5 / M5 | 0/4 (0%) | Planned analytics/refinement/integrated verification |
 | P6 / M6 | 0/3 (0%) | Planned local packaging, demo, owner release decision |
 
@@ -23,7 +23,7 @@ P1–P5 four equal exits, P6 three. Source implementation, compile-only or old u
 | P2-B | [Resources](engineering/P2_B_RESOURCES_SLICE_01.md): availability, maintenance, duty, shifts and fictional credential/cargo screening. | Compile and test; broader shift/credential/compatibility/incident integration. |
 | P2-C/D | [Planning](engineering/P2_INTEGRATED_PLANNING.md), [shipment execution](engineering/P2_SHIPMENT_EXECUTION.md): reservations, split plans, delivery/return, closure, fuel estimates. | Compile and exercise order-to-dispatch, reservation/booking and custody invariants, cancellation, stale/replay, richer site/cost data. |
 | P3 A–D | [Intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md): nine-province schematic (few actual fixture records), four fictional lanes, two bounded heuristics, atomic publication. | Real licensed basemap and reviewed route/provider suitability, larger network, richer optimisation and comparable manual/optimised evidence. |
-| P4 A–D | [Journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md): persistent explicit clock steps, arrivals, confirmed custody, delay/resume and request replay guard. JS syntax/reference check passed, not application execution. | Breakdown/maintenance/replacement recovery, backup and isolated restore, read-only replay, continuous speed and telemetry/fuel integration, restart/duplicate/conflict verification. |
+| P4 A–D | [Journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md): persistent explicit clock steps, arrivals, confirmed custody, delay/resume and request replay guard. JS syntax/reference check passed, not application execution. | [Recovery slice 02](engineering/P4_JOURNEY_RECOVERY_SLICE_02.md) adds breakdown, repair and same-resource rescreening, read-only replay paging and private backup/isolated restore source. Replacement/handover, continuous speed, telemetry/fuel integration and runtime restart/duplicate/conflict/backup verification remain. |
 
 ### Evidence boundary
 
