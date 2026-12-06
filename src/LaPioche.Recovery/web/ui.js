@@ -137,7 +137,7 @@ function clearInventory(message="Awaiting authorised inventory"){
     operationalInventory=null;
     inventoryLocations=[];
     for(const id of ["inventory-balances","inventory-locations","inventory-movements","inventory-consignments","transfer-lot","transfer-source","transfer-destination","receipt-lot","receipt-destination","dispatch-lot","dispatch-source","dispatch-destination","settle-consignment"])$(id).replaceChildren();
-    for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit"])$(id).textContent="—";
+    for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit","inventory-delivered"])$(id).textContent="—";
     for(const id of inventoryButtons){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("inventory-feedback").textContent="";
     $("inventory-status").textContent=message;
@@ -149,15 +149,16 @@ function renderInventory(data){
     const name=id=>locations.get(id)?.name??id;
     const remaining=c=>c.dispatched-c.received-c.returned;
     const short=id=>id?id.slice(0,8):"—";
-    $("inventory-total").textContent=data.balances.reduce((sum,b)=>sum+b.cases,0);
+    $("inventory-total").textContent=data.balances.filter(b=>!locations.get(b.location)?.delivered).reduce((sum,b)=>sum+b.cases,0);
+    $("inventory-delivered").textContent=data.balances.filter(b=>locations.get(b.location)?.delivered).reduce((sum,b)=>sum+b.cases,0);
     $("inventory-transit").textContent=data.balances.filter(b=>locations.get(b.location)?.transit).reduce((sum,b)=>sum+b.cases,0);
     $("inventory-lots").textContent=data.lots.length;
     inventoryLocations=data.locations.filter(l=>l.active&&!l.transit);
     $("inventory-active").textContent=inventoryLocations.length;
-    directoryRows("inventory-balances",data.balances.map(b=>{const l=lots.get(b.lot);return [b.lot,l.product,name(b.location),b.cases,l.gramsPerCase/1000,[l.lengthMm,l.widthMm,l.heightMm].join(" × ")];}),6);
-    directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.active?"Active":"Inactive"]),3);
+    directoryRows("inventory-balances",data.balances.map(b=>{const l=lots.get(b.lot);return [b.lot,l.product,name(b.location),b.cases,b.reserved,locations.get(b.location)?.active?b.cases-b.reserved:"—",l.gramsPerCase/1000,[l.lengthMm,l.widthMm,l.heightMm].join(" × ")];}),8);
+    directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.delivered?"Delivered custody":l.active?"Active":"Inactive"]),3);
     directoryRows("inventory-consignments",data.consignments.map(c=>[short(c.id),c.lot,name(c.source),name(c.destination),c.dispatched,c.received,c.returned,remaining(c),remaining(c)===0?"Reconciled":c.received||c.returned?"Partially reconciled":"In transit"]),9);
-    const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned"};
+    const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned",shipment_depart:"Shipment departure",shipment_deliver:"Customer delivery",shipment_return:"Shipment return"};
     directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString()]),8);
     for(const prefix of ["transfer","receipt","dispatch"])inventoryOptions(prefix+"-lot",data.lots,l=>l.id+" · "+l.product);
     for(const id of ["transfer-source","receipt-destination","dispatch-source"])inventoryOptions(id,inventoryLocations,l=>l.name);
@@ -208,26 +209,26 @@ async function loadResources(){
         $("resource-status").textContent="Current authorised resource records";
     }catch{clearResources("Resources unavailable. Refresh to try again.");}
 }
-const planButtons=["order-submit","order-cancel-submit","shift-submit","plan-submit","plan-cancel-submit"];
+const planButtons=["order-submit","order-cancel-submit","shift-submit","plan-submit","plan-cancel-submit","shipment-submit"];
 function clearPlanning(message="Awaiting authorised planning"){
     if(!inventoryEnabled)return;
-    for(const id of ["planning-orders","planning-shifts","planning-plans","order-customer","order-lot","order-source","order-cancel","shift-driver","plan-order","plan-vehicle","plan-trailer","plan-driver","plan-cancel"])$(id).replaceChildren();
+    for(const id of ["planning-orders","planning-shifts","planning-plans","order-customer","order-lot","order-source","order-cancel","shift-driver","plan-order","plan-vehicle","plan-trailer","plan-driver","plan-cancel","shipment-plan","planning-shipments"])$(id).replaceChildren();
     for(const id of ["planning-reserved","planning-published","planning-cost"])$(id).textContent="—";
     for(const id of planButtons){$(id).dataset.allowed="false";$(id).disabled=true;}
-    $("planning-status").textContent=message;$("planning-feedback").textContent="";
+    $("planning-status").textContent=message;$("planning-feedback").textContent="";$("shipment-feedback").textContent="";
 }
 async function loadPlanning(){
     if(!inventoryEnabled)return;
     clearPlanning("Loading planning…");
     try{
         const r=await request("/api/planning/W1");if(denied(r))return;
-        const d=r.data;if(r.status!==200||!d||!["orders","plans","shifts"].every(k=>Array.isArray(d[k])))throw Error("Planning unavailable");
+        const d=r.data;if(r.status!==200||!d||!["orders","plans","shifts","shipments"].every(k=>Array.isArray(d[k])))throw Error("Planning unavailable");
         const orders=d.orders.filter(o=>o.status==="Reserved"),plans=d.plans.filter(p=>p.status==="Published");
         const short=id=>id.slice(0,8),date=v=>new Date(v).toLocaleString(),money=c=>(c/100).toFixed(2);
-        $("planning-reserved").textContent=orders.reduce((sum,o)=>sum+o.cases,0);
+        $("planning-reserved").textContent=orders.reduce((sum,o)=>sum+o.reserved,0);
         $("planning-published").textContent=plans.length;
         $("planning-cost").textContent=money(plans.reduce((sum,p)=>sum+p.fuelCostCents,0));
-        directoryRows("planning-orders",d.orders.map(o=>[short(o.id),o.customer,o.lot,o.source,o.cases,o.allocated,o.status==="Reserved"?o.cases-o.allocated:0,o.status]),8);
+        directoryRows("planning-orders",d.orders.map(o=>[short(o.id),o.customer,o.lot,o.source,o.cases,o.allocated,o.delivered,o.reserved,o.status==="Reserved"?o.cases-o.allocated:0,o.status]),10);
         directoryRows("planning-shifts",d.shifts.map(s=>[s.driver,date(s.start),date(s.end)]),3);
         directoryRows("planning-plans",d.plans.map(p=>[short(p.id),short(p.order),p.cases,p.vehicle+(p.trailer?" / "+p.trailer:""),p.driver,date(p.start),date(p.end),p.distanceKm,(p.fuelMillilitres/1000).toFixed(2),money(p.fuelCostCents),p.status]),11);
         const customers=(customerData?.customers??[]).filter(c=>c.active),lots=operationalInventory?.lots??[],locations=inventoryLocations;
@@ -239,6 +240,10 @@ async function loadPlanning(){
         inventoryOptions("plan-trailer",[{id:"",name:"No trailer"},...vehicles.filter(v=>v.category==="Trailer")],v=>v.id?v.id+" · "+v.name+" · "+v.availability:v.name);
         inventoryOptions("plan-driver",drivers,v=>v.id+" · "+v.name+" · "+v.reason);
         inventoryOptions("plan-cancel",plans,p=>short(p.id)+" · "+p.vehicle);
+        const executable=d.plans.filter(p=>["Published","In transit","Awaiting depot return"].includes(p.status));
+        inventoryOptions("shipment-plan",executable,p=>short(p.id)+" · "+p.status+" · "+p.cases+" cases");
+        $("shipment-submit").dataset.allowed=String(executable.length>0);
+        directoryRows("planning-shipments",d.shipments.map(s=>[short(s.plan),s.customer,s.lot,s.dispatched,s.delivered,s.returned,s.dispatched-s.delivered-s.returned,s.closedUtc?"Closed":s.dispatched===s.delivered+s.returned?"Awaiting depot return":"In transit"]),8);
         for(const [id,allowed] of [["order-submit",customers.length&&lots.length&&locations.length],["order-cancel-submit",orders.length],["shift-submit",drivers.length],["plan-submit",$("plan-order").options.length&&$("plan-vehicle").options.length&&drivers.length],["plan-cancel-submit",plans.length]])$(id).dataset.allowed=String(Boolean(allowed));
         $("planning-status").textContent="Current authorised fictional planning records";
     }catch{clearPlanning("Planning unavailable. Refresh to try again.");}
@@ -318,8 +323,9 @@ if(inventoryEnabled){
     $("planning-refresh").addEventListener("click",()=>action(()=>show()));
     const time=id=>new Date($(id).value).toISOString();
     function submitPlanning(body){action(async()=>{await refreshToken();const r=await request("/api/planning/W1","POST",body);if(denied(r))return;
-        const messages={committed:"Planning change committed.",insufficient_stock:"Insufficient unreserved stock.",order_window:"Order not reserved or plan is outside its delivery window.",exceeds_order:"Quantity exceeds unplanned order demand.",outside_shift:"Plan must fit one driver shift.",shift_overlap:"Shift overlaps an existing roster interval.",resource_overlap:"Vehicle, trailer or driver already booked for this interval.",vehicle_unavailable:"Truck unavailable or at a different facility.",driver_unavailable:"Driver off duty, credential invalid or different facility.",incompatible_trailer:"Trailer combination not supported or unavailable.",payload_exceeded:"Payload exceeds fictional rating.",cancel_plans_first:"Cancel published plans before cancelling the order.",invalid_input:"Enter valid quantities and times.",invalid_reference:"Record inactive or unknown.",reference_exists:"Reference already exists."};
+        const messages={cargo_space_exceeded:"Cases exceed the fictional upright cargo grid.",departure_history:"A departed shipment requires exception or return handling; it cannot be cancelled.",committed:"Planning change committed.",insufficient_stock:"Insufficient unreserved stock.",order_window:"Order not reserved or plan is outside its delivery window.",exceeds_order:"Quantity exceeds unplanned order demand.",outside_shift:"Plan must fit one driver shift.",shift_overlap:"Shift overlaps an existing roster interval.",resource_overlap:"Vehicle, trailer or driver already booked for this interval.",vehicle_unavailable:"Truck unavailable or at a different facility.",driver_unavailable:"Driver off duty, credential invalid or different facility.",incompatible_trailer:"Trailer combination not supported or unavailable.",payload_exceeded:"Payload exceeds fictional rating.",cancel_plans_first:"Cancel published plans before cancelling the order.",invalid_input:"Enter valid quantities and times.",invalid_reference:"Record inactive or unknown.",reference_exists:"Reference already exists."};
         const message=messages[r.data?.outcome]??"Planning change not confirmed.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("planning-feedback").textContent=message;});}
+    $("shipment-form").addEventListener("submit",ev=>{ev.preventDefault();const body={id:crypto.randomUUID(),plan:$("shipment-plan").value,kind:$("shipment-kind").value,cases:Number($("shipment-cases").value),confirmed:$("shipment-confirmed").checked};action(async()=>{await refreshToken();const r=await request("/api/shipments/W1","POST",body);if(denied(r))return;const messages={committed:"Shipment event recorded.",already_committed:"Event already recorded.",quantity_mismatch:"Departure quantity must match published plan.",unresolved_custody:"Account for every dispatched case before closing.",exceeds_transit:"Quantity exceeds outstanding custody.",resource_overlap:"An earlier shipment still holds these resources.",vehicle_unavailable:"Vehicle unavailable.",driver_unavailable:"Driver unavailable.",outside_shift:"Plan outside roster.",incompatible_trailer:"Trailer unavailable.",invalid_reference:"Invalid plan or custody location.",already_departed:"Shipment already departed.",shipment_not_open:"Shipment not open.",insufficient_stock:"Reserved stock unavailable.",invalid_input:"Confirm the event and enter a valid quantity."};const msg=messages[r.data?.outcome]??"Shipment change not confirmed.";await show(msg,r.status===200?"success":"warning");if(current==="ready")$("shipment-feedback").textContent=msg;});});
     $("order-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"create_order",id:crypto.randomUUID(),customer:$("order-customer").value,lot:$("order-lot").value,source:$("order-source").value,cases:Number($("order-cases").value),start:time("order-start"),end:time("order-end")});});
     $("shift-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"add_shift",id:crypto.randomUUID(),driver:$("shift-driver").value,start:time("shift-start"),end:time("shift-end")});});
     $("plan-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"publish",id:crypto.randomUUID(),order:$("plan-order").value,cases:Number($("plan-cases").value),vehicle:$("plan-vehicle").value,trailer:$("plan-trailer").value,driver:$("plan-driver").value,start:time("plan-start"),end:time("plan-end"),distanceKm:Number($("plan-km").value),litresPer100:Number($("plan-rate").value),priceCents:Math.round(Number($("plan-price").value)*100)});});

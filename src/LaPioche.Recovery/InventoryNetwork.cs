@@ -36,7 +36,7 @@ INSERT INTO p_inv_network_version VALUES(1);");
     }
 
     static bool ActiveCustody(SqliteConnection c,SqliteTransaction t,string id)
-        =>id!=TransitLocation&&Num(c,t,@"SELECT count(*) FROM p_inv_location l JOIN p_facility f
+        =>id!=TransitLocation&&id!=DeliveredLocation&&Num(c,t,@"SELECT count(*) FROM p_inv_location l JOIN p_facility f
 ON f.workspace=l.workspace AND f.id=l.facility WHERE l.id=$p0 AND f.active=1",id)==1;
     static string FacilityOf(SqliteConnection c,SqliteTransaction t,string id)
         =>Scalar(c,t,"SELECT facility FROM p_inv_location WHERE id=$p0",id);

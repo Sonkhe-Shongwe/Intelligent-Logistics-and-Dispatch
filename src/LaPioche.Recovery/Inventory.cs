@@ -1,8 +1,8 @@
 using Microsoft.Data.Sqlite;
 
-internal sealed record InventoryLocation(string id,string name,string facility,bool active,string facilityId,bool transit);
+internal sealed record InventoryLocation(string id,string name,string facility,bool active,string facilityId,bool transit,bool delivered);
 internal sealed record InventoryLot(string id,string sku,string product,int gramsPerCase,int lengthMm,int widthMm,int heightMm);
-internal sealed record InventoryBalance(string lot,string location,int cases);
+internal sealed record InventoryBalance(string lot,string location,int cases,int reserved);
 internal sealed record InventoryMovement(long sequence,string id,string lot,string? source,string destination,int cases,string recordedUtc,string kind,string? consignment);
 internal sealed record InventoryData(InventoryLocation[] locations,InventoryLot[] lots,InventoryBalance[] balances,InventoryMovement[] movements,InventoryConsignment[] consignments);
 internal sealed record InventoryTransfer(string? id,string? lot,string? source,string? destination,int cases);
@@ -65,17 +65,17 @@ INSERT INTO p_inv_version VALUES(1);");
         using(var cmd=Command(c,t,@"SELECT l.id,l.name,f.name,f.active,l.facility FROM p_inv_location l
 JOIN p_facility f ON f.workspace=l.workspace AND f.id=l.facility ORDER BY l.id"))
         using(var reader=cmd.ExecuteReader())while(reader.Read()){
-            var id=reader.GetString(0);var transit=id==TransitLocation;
-            locations.Add(new(id,reader.GetString(1),transit?"In-transit custody":reader.GetString(2),!transit&&reader.GetInt64(3)==1,reader.GetString(4),transit));
+            var id=reader.GetString(0);var transit=id==TransitLocation;var delivered=id==DeliveredLocation;
+            locations.Add(new(id,reader.GetString(1),transit?"In-transit custody":delivered?"Customer custody":reader.GetString(2),!transit&&!delivered&&reader.GetInt64(3)==1,reader.GetString(4),transit,delivered));
         }
         using(var cmd=Command(c,t,@"SELECT l.id,p.sku,p.name,p.grams,p.length_mm,p.width_mm,p.height_mm FROM p_inv_lot l
 JOIN p_inv_product p ON p.sku=l.sku ORDER BY l.id"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())lots.Add(new(reader.GetString(0),reader.GetString(1),reader.GetString(2),reader.GetInt32(3),reader.GetInt32(4),reader.GetInt32(5),reader.GetInt32(6)));
-        using(var cmd=Command(c,t,"SELECT lot,location,cases FROM p_inv_balance WHERE cases<>0 ORDER BY lot,location"))
-        using(var reader=cmd.ExecuteReader())while(reader.Read())balances.Add(new(reader.GetString(0),reader.GetString(1),reader.GetInt32(2)));
+        using(var cmd=Command(c,t,"SELECT b.lot,b.location,b.cases,COALESCE((SELECT SUM(o.reserved) FROM p_ops_order_progress o WHERE o.lot=b.lot AND o.source=b.location),0) FROM p_inv_balance b WHERE b.cases<>0 ORDER BY b.lot,b.location"))
+        using(var reader=cmd.ExecuteReader())while(reader.Read())balances.Add(new(reader.GetString(0),reader.GetString(1),reader.GetInt32(2),reader.GetInt32(3)));
         using(var cmd=Command(c,t,@"SELECT m.seq,m.id,m.lot,m.source,m.destination,m.cases,m.recorded_utc,
-COALESCE(a.kind,CASE WHEN m.source IS NULL THEN 'opening' ELSE 'transfer' END),a.consignment
-FROM p_inv_movement m LEFT JOIN p_inv_action a ON a.id=m.id ORDER BY m.seq DESC"))
+COALESCE('shipment_'||s.kind,a.kind,CASE WHEN m.source IS NULL THEN 'opening' ELSE 'transfer' END),COALESCE(s.plan,a.consignment)
+FROM p_inv_movement m LEFT JOIN p_inv_action a ON a.id=m.id LEFT JOIN p_ops_shipment_event s ON s.movement=m.id ORDER BY m.seq DESC"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())movements.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetString(2),reader.IsDBNull(3)?null:reader.GetString(3),reader.GetString(4),reader.GetInt32(5),reader.GetString(6),reader.GetString(7),reader.IsDBNull(8)?null:reader.GetString(8)));
         var consignments=ReadConsignments(c,t);
         t.Commit();

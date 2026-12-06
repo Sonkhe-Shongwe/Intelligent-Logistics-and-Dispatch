@@ -1,10 +1,10 @@
 using Microsoft.Data.Sqlite;
 using System.Globalization;
 
-internal sealed record OrderRow(string id,string customer,string lot,string source,int cases,string windowStart,string windowEnd,string status,int allocated);
+internal sealed record OrderRow(string id,string customer,string lot,string source,int cases,string windowStart,string windowEnd,string status,int allocated,int delivered,int reserved);
 internal sealed record PlanRow(string id,string order,int cases,string vehicle,string driver,string? trailer,string start,string end,int distanceKm,int litresPer100,int priceCents,string status,long fuelMillilitres,long fuelCostCents);
 internal sealed record ShiftRow(string id,string driver,string start,string end);
-internal sealed record PlanningData(OrderRow[] orders,PlanRow[] plans,ShiftRow[] shifts);
+internal sealed record PlanningData(OrderRow[] orders,PlanRow[] plans,ShiftRow[] shifts,ShipmentRow[] shipments);
 internal sealed record PlanningAction(string? kind,string? id,string? customer,string? lot,string? source,int cases,string? order,string? vehicle,string? driver,string? trailer,string? start,string? end,int distanceKm,int litresPer100,int priceCents);
 
 internal sealed partial class RecoveryStore
@@ -44,7 +44,7 @@ INSERT INTO p_ops_plan_version VALUES(1);");
 
     // Reservations do not move physical stock. All other outbound inventory operations respect them.
     static int ReservedCases(SqliteConnection c,SqliteTransaction t,string lot,string source)
-        =>Num(c,t,"SELECT COALESCE(SUM(cases),0) FROM p_ops_order WHERE status='Reserved' AND lot=$p0 AND source=$p1",lot,source);
+        =>Num(c,t,"SELECT COALESCE(SUM(reserved),0) FROM p_ops_order_progress WHERE lot=$p0 AND source=$p1",lot,source);
     static int UnreservedCases(SqliteConnection c,SqliteTransaction t,string lot,string source)
         =>CasesAt(c,t,lot,source)-ReservedCases(c,t,lot,source);
 
@@ -52,11 +52,11 @@ INSERT INTO p_ops_plan_version VALUES(1);");
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
         var orders=new List<OrderRow>();var plans=new List<PlanRow>();var shifts=new List<ShiftRow>();
-        using(var cmd=Command(c,t,@"SELECT o.id,o.customer,o.lot,o.source,o.cases,o.window_start,o.window_end,o.status,
-COALESCE((SELECT SUM(p.cases) FROM p_ops_plan p WHERE p.order_id=o.id AND p.status='Published'),0)
-FROM p_ops_order o ORDER BY o.id"))
-        using(var row=cmd.ExecuteReader())while(row.Read())orders.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),row.GetString(5),row.GetString(6),row.GetString(7),row.GetInt32(8)));
-        using(var cmd=Command(c,t,@"SELECT id,order_id,cases,vehicle,driver,trailer,start_utc,end_utc,distance_km,litres_per_100,price_cents,status FROM p_ops_plan ORDER BY start_utc,id"))
+        using(var cmd=Command(c,t,@"SELECT id,customer,lot,source,cases,window_start,window_end,
+CASE WHEN status='Cancelled' THEN status WHEN delivered=cases THEN 'Delivered' ELSE status END,allocated,delivered,reserved
+FROM p_ops_order_progress ORDER BY id"))
+        using(var row=cmd.ExecuteReader())while(row.Read())orders.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),row.GetString(5),row.GetString(6),row.GetString(7),row.GetInt32(8),row.GetInt32(9),row.GetInt32(10)));
+        using(var cmd=Command(c,t,@"SELECT id,order_id,cases,vehicle,driver,trailer,start_utc,end_utc,distance_km,litres_per_100,price_cents,execution_status FROM p_ops_plan_progress ORDER BY start_utc,id"))
         using(var row=cmd.ExecuteReader())while(row.Read()){
             var km=row.GetInt32(8);var rate=row.GetInt32(9);var price=row.GetInt32(10);
             var ml=(long)km*rate*10;var cents=(ml*price+500)/1000;
@@ -64,20 +64,20 @@ FROM p_ops_order o ORDER BY o.id"))
         }
         using(var cmd=Command(c,t,"SELECT id,driver,start_utc,end_utc FROM p_ops_shift ORDER BY start_utc,id"))
         using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3)));
-        t.Commit();return new(orders.ToArray(),plans.ToArray(),shifts.ToArray());
+        var shipments=ReadShipmentRows(c,t);t.Commit();return new(orders.ToArray(),plans.ToArray(),shifts.ToArray(),shipments);
     }
 
     static bool DriverAvailable(SqliteConnection c,SqliteTransaction t,string driver,string facility,string end)
         =>Num(c,t,@"SELECT count(*) FROM p_ops_driver d JOIN p_employee e ON e.workspace=d.workspace AND e.id=d.id
 JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility
 WHERE d.id=$p0 AND d.facility=$p1 AND d.on_duty=1 AND e.active=1 AND f.active=1
-AND d.credential='Fictional heavy vehicle' AND d.expiry>=substr($p2,1,10)",driver,facility,end)==1;
+AND d.credential='Fictional heavy vehicle' AND d.expiry>=substr($p2,1,10) AND d.expiry>=date('now')",driver,facility,end)==1;
     static bool VehicleAvailable(SqliteConnection c,SqliteTransaction t,string vehicle,string facility,string category)
         =>Num(c,t,@"SELECT count(*) FROM p_ops_vehicle o JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id
 JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility
 WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Available' AND v.active=1 AND f.active=1",vehicle,facility,category)==1;
     static bool ResourceBooked(SqliteConnection c,SqliteTransaction t,string target)
-        =>Num(c,t,@"SELECT count(*) FROM p_ops_plan WHERE status='Published' AND (vehicle=$p0 OR trailer=$p0 OR driver=$p0)",target)>0;
+        =>Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE status='Published' AND closed_utc IS NULL AND (vehicle=$p0 OR trailer=$p0 OR driver=$p0)",target)>0;
 
     internal (string outcome,int status) ChangePlanning(PlanningAction a)
     {
@@ -93,6 +93,7 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(UnreservedCases(c,t,lot,source)<a.cases)return ("insufficient_stock",409);
             Exec(c,t,"INSERT INTO p_ops_order VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,'Reserved')",id,customer,lot,source,a.cases,start,end);
         }else if(a.kind=="cancel_order"){
+            if(Num(c,t,"SELECT count(*) FROM p_ops_shipment s JOIN p_ops_plan p ON p.id=s.plan WHERE p.order_id=$p0",id)>0)return ("departure_history",409);
             if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE order_id=$p0 AND status='Published'",id)>0)return ("cancel_plans_first",409);
             if(Exec(c,t,"UPDATE p_ops_order SET status='Cancelled' WHERE id=$p0 AND status='Reserved'",id)!=1)return ("invalid_reference",409);
         }else if(a.kind=="add_shift"){
@@ -110,8 +111,7 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             var source=Scalar(c,t,"SELECT source FROM p_ops_order WHERE id=$p0",order);
             var lot=Scalar(c,t,"SELECT lot FROM p_ops_order WHERE id=$p0",order);
             if(!ActiveCustody(c,t,source))return ("invalid_reference",409);
-            var outstanding=Num(c,t,@"SELECT cases-COALESCE((SELECT SUM(cases) FROM p_ops_plan WHERE order_id=$p0 AND status='Published'),0)
-FROM p_ops_order WHERE id=$p0",order);
+            var outstanding=Num(c,t,@"SELECT cases-allocated FROM p_ops_order_progress WHERE id=$p0",order);
             if(a.cases>outstanding)return ("exceeds_order",409);
             var facility=FacilityOf(c,t,source);
             if(!VehicleAvailable(c,t,vehicle,facility,"Truck"))return ("vehicle_unavailable",409);
@@ -123,12 +123,22 @@ FROM p_ops_order WHERE id=$p0",order);
             if(trailer is not null)payload=Math.Min(payload,Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",trailer));
             var grams=Num(c,t,"SELECT p.grams FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
             if((long)grams*a.cases>(long)payload*1000)return ("payload_exceeded",409);
-            if(Num(c,t,@"SELECT count(*) FROM p_ops_plan WHERE status='Published' AND start_utc<$p1 AND end_utc>$p0
+            // Fictional conservative uniform-case grid, fixed upright orientation.
+            // Unknown cargo dimensions never imply capacity.
+            var box=vehicle=="VEH-01"?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
+            if(trailer is not null)box=(L:6000,W:2400,H:2400); // bounded model for the reviewed fictional pair
+            var l=Num(c,t,"SELECT p.length_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+            var w=Num(c,t,"SELECT p.width_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+            var h=Num(c,t,"SELECT p.height_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
+            if(a.cases>(long)Math.Max((box.L/l)*(box.W/w),(box.L/w)*(box.W/l))*(box.H/h))return ("cargo_space_exceeded",409);
+            if(Num(c,t,@"SELECT count(*) FROM p_ops_plan_progress WHERE status='Published'
+AND ((start_utc<$p1 AND end_utc>$p0) OR (departed_utc IS NOT NULL AND closed_utc IS NULL))
 AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3 OR ($p4 IS NOT NULL AND (vehicle=$p4 OR trailer=$p4)))",
                 start,end,vehicle,driver,(object?)trailer??DBNull.Value)>0)return ("resource_overlap",409);
             Exec(c,t,@"INSERT INTO p_ops_plan VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published')",
                 id,order,a.cases,vehicle,driver,(object?)trailer??DBNull.Value,start,end,a.distanceKm,a.litresPer100,a.priceCents);
         }else if(a.kind=="cancel_plan"){
+            if(Num(c,t,"SELECT count(*) FROM p_ops_shipment WHERE plan=$p0",id)>0)return ("departure_history",409);
             if(Exec(c,t,"UPDATE p_ops_plan SET status='Cancelled' WHERE id=$p0 AND status='Published'",id)!=1)return ("invalid_reference",409);
         }else return ("invalid_input",400);
         t.Commit();return ("committed",200);

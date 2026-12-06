@@ -152,7 +152,7 @@ static class Program
                 Need((await users.UpdateSecurityStampAsync(existing!)).Succeeded,"STARTUP_SESSION_REVOCATION");
             }
         }
-        if(conventionalStage is not null){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();}
+        if(conventionalStage is not null){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();store.InitialiseShipments();}
         app.Use(async (ctx,next)=>{
             if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
             ctx.Response.Headers["Cache-Control"]="no-store";
@@ -261,6 +261,18 @@ static class Program
                     var access=await CurrentWriter(ctx);
                     if(access!=200)return Results.StatusCode(access);
                     var result=store.TransferInventory(body,actor);
+                    return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/shipments/W1",async (HttpContext ctx,IAntiforgery anti,ShipmentAction body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    var result=store.ChangeShipment(body,actor);
                     return Results.Json(new{result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();

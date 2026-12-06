@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P2-INTEGRATED-PLANNING-SOURCE",
-    "parent_sha": "c9ee737c155e2421e9f9f77d2cfe927fc8d1cecb",
+    "id": "D240-P2-SHIPMENT-CUSTODY-INTEGRATION",
+    "parent_sha": "ccc83301879b1261a5e86395de0d218a3dc94b00",
     "date": "2026-12-06",
-    "scope": "Consolidate owner testing; add order reservation, shift intervals, manual fictional dispatch publication and fuel estimate baseline",
+    "scope": "Integrate published plans, shipment departure/partial delivery/return/closure, stock reservations and bounded cargo geometry",
     "state": "SOURCE_READY_INTEGRATED_VERIFICATION_PENDING"
   },
   "phase": {
@@ -28,9 +28,9 @@
     "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
     "p2_macro": {
       "A": "PASS_OWNER_INVENTORY_NETWORK_CUSTODY_RECONCILIATION",
-      "B": "PARTIAL_RESOURCE_AND_SHIFT_COMPATIBILITY_SOURCE_READY",
-      "C": "PARTIAL_ORDER_RESERVATION_SPLIT_PLAN_SOURCE_READY",
-      "D": "PARTIAL_MANUAL_PLAN_FUEL_BASELINE_SOURCE_READY"
+      "B": "PARTIAL_RESOURCE_SHIFT_CARGO_SCREENING_SOURCE_READY",
+      "C": "PARTIAL_ORDER_SHIPMENT_CUSTODY_SOURCE_READY",
+      "D": "PARTIAL_MANUAL_DISPATCH_SHIPMENT_FUEL_SOURCE_READY"
     }
   },
   "research": {
@@ -163,10 +163,10 @@
     ]
   },
   "task": {
-    "id": "P2-INTEGRATED-CORE-CONTINUATION",
+    "id": "P3-INTELLIGENT-DISPATCH-SOURCE",
     "status": "READY",
-    "scope": "Complete remaining operational core source and developer verification; proceed sequentially to P3 source under D240 without intermediate owner walkthroughs.",
-    "next_action": "Review and exercise integrated P2 source using available no-cost developer checks; implement remaining operational gaps (reservation visibility, shipment execution integration, richer capacity/site checks) where required for downstream P3/P4. Continue sequential source development under D240; owner local build/test deferred to consolidated handoff. Keep P2 acceptance 1/4 until demonstrated.",
+    "scope": "Continue D240 source sequence with fictional geography, labelled estimates and managed C# optimisation; integrate candidate publication with existing planning validation.",
+    "next_action": "Continue P3 source without owner test. Build a bounded fictional network visualisation and explicit estimate provenance, then managed C# deterministic candidate generation and compare to manual plans; reuse independent publication checks. Preserve original geography/provider/road-suitability boundaries. Consolidate integrated P2/P3 developer checks and owner walkthrough later. P2 earned acceptance remains 1/4.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
@@ -175,7 +175,9 @@
       "src/LaPioche.Recovery/OperationalResources.cs",
       "docs/engineering/P2_B_RESOURCES_SLICE_01.md",
       "src/LaPioche.Recovery/OperationalDispatch.cs",
-      "docs/engineering/P2_INTEGRATED_PLANNING.md"
+      "docs/engineering/P2_INTEGRATED_PLANNING.md",
+      "src/LaPioche.Recovery/ShipmentExecution.cs",
+      "docs/engineering/P2_SHIPMENT_EXECUTION.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -190,7 +192,8 @@
       "Slice 02 source adds one active fictional distribution centre and a versioned additive network schema, external receipts and inter-facility dispatch/partial receipt/confirmed return with movement ledger and atomic quantities. Historical directory verification preserves exact original proof fixture when operational schema absent. No Windows compile or execution at publication.",
       "P2-A slice 02 owner screenshots show existing 260 cases and original 110/10 transfer retained after normal rebuild/reopen, four original movements, three active custody locations. Actual external receipt was 20 LOT-001 (not planned LOT-002). Dispatch 10 into transit consignment bf5ef3fa, then receipt 6 at Harbour and return 4 at Atlas. Final total 280, transit 0, movement count 8; LOT-001 Atlas warehouse 124, loading bay 10, Harbour 6; prior 80 canned food/60 paper shown at intermediate stage. P2-A bounded macro PASS. Exact local HEAD, E01 reopen and post-consignment restart not independently observed; original acceptance clauses and national/address/window/reservation/trip/simulation work retained.",
       "P2-B source slice adds operational resource overlay, three fictional drivers, maintenance start/complete and separate release, duty status, credential expiry screening, inactive facility/asset exclusion, unknown odometer display. Historical proof data retained; no compile or runtime test at publication. Full resource compatibility, credentials/shift intervals and assignment eligibility remain.",
-      "D240 owner requests continued building and end testing. P2-B/C/D source expanded: shifts, order reservation, split manual plans, cancellation, same-facility resource and credential checks, fictional compatible trailer pair, interval overlap and payload screening, persistent manual fuel assumptions. Existing stock movement respects reservations. Not compiled or run; no acceptance earned."
+      "D240 owner requests continued building and end testing. P2-B/C/D source expanded: shifts, order reservation, split manual plans, cancellation, same-facility resource and credential checks, fictional compatible trailer pair, interval overlap and payload screening, persistent manual fuel assumptions. Existing stock movement respects reservations. Not compiled or run; no acceptance earned.",
+      "D240 source integrates shipment custody: planned quantity moves reserved stock to transit at confirmed departure; accepted delivery moves to separately labelled delivered custody, confirmed return restores stock and re-reserves outstanding demand; explicit closure after all cases accounted and depot return confirmation releases resource hold. Additive views, event ID checks, cargo grid screening and UI reservation visibility. Manual fictional event timing, no actual route/inspection evidence or legal claim. Not compiled or runtime tested."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

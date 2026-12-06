@@ -6,7 +6,7 @@ D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) gove
 | --- | --- | --- |
 | P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; remaining obligations transferred |
 | P1 / M1 | 4/4 (100%) | COMPLETE at bounded foundation scope; local and applicable hosted evidence |
-| P2 / M2 | 1/4 (25%) | ACTIVE; A bounded macro PASS; B/C/D integrated planning source expanded, verification pending |
+| P2 / M2 | 1/4 (25%) | ACTIVE; A bounded macro PASS; B/C/D shipment and planning source integrated, verification pending |
 | P3 / M3 | 0/4 | Planned, sequential D238 authority |
 | P4 / M4 | 0/4 | Planned, sequential D238 authority |
 | P5 / M5 | 0/4 | Planned, sequential D238 authority |
