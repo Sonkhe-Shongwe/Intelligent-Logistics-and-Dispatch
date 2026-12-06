@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-RECOVERY-SLICE-02",
-    "parent_sha": "40f73e88e66d1623f03cf40faef18014a6a51117",
+    "id": "D240-P4-FAST-CI-02-REQUEST",
+    "parent_sha": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
     "date": "2026-12-06",
-    "scope": "P4 breakdown/maintenance clearance, read-only event replay and private isolated backup source; no runtime or acceptance change",
-    "state": "RECONCILED"
+    "scope": "One existing compile-only public standard Windows CI lane for accumulated P2-B to P4 recovery source. No runtime or acceptance change.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -179,7 +179,7 @@
     "id": "P4-RECOVERY-CONTINUATION-AND-P5-ANALYTICS",
     "status": "READY",
     "scope": "Complete remaining coherent P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
-    "next_action": "Extend feasible replacement/handover and simulation telemetry/fuel/speed within reviewed fictional scope; then P5 operational BI/cost analytics and integrated source verification. Latest P4 breakdown, repair, read-only replay and isolated backup source uncompiled/runtime unverified. Preserve original requirements, no owner intermediate build.",
+    "next_action": "Reconcile FAST-CI-02 exact-source compile result before retrying or claiming compilation. If successful continue remaining coherent P4 recovery and P5 analytics; if failed inspect actual compiler diagnostic and fix source without replaying the consumed request. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -507,18 +507,25 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-01",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-02",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_tree": "b7051f555a98c7fb6bc153e77bca9365874861e0",
+    "source_basis": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
+    "source_tree": "99ce5a340728e9ba82767f88920955c18d7fe581",
     "additional_expenditure_zar": 0,
-    "result": "PASS",
-    "tested_head": "6d56c9f7934ee6840002a15b0d23aa0a88e66505",
-    "run_id": 47556164088,
-    "job_id": 145786763955,
-    "receipt": "docs/continuation/FAST_CI_01_RESULT.json",
-    "artifacts": 0
+    "eligibility": {
+      "repository_visibility": "public",
+      "standard_runner": "windows-2025",
+      "active_runs_before_request": 0,
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "logs_only": true
+    },
+    "prior": {
+      "commit": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
+      "path": "CONTINUATION_STATE.json",
+      "json_pointer": "/fast_ci"
+    }
   },
   "integration_ci": {
     "authority": "D-218",

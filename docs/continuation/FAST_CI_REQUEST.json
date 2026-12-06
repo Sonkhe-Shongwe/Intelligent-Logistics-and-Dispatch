@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-01",
-  "source_basis": "77b9d6421356a9400eac0b90f79988008e28effa",
-  "source_tree": "b7051f555a98c7fb6bc153e77bca9365874861e0",
-  "scope": "Existing RecoveryProof compile only; no runtime or tests",
+  "request_id": "FAST-CI-02",
+  "source_basis": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
+  "source_tree": "99ce5a340728e9ba82767f88920955c18d7fe581",
+  "scope": "D238/D240 accumulated operational source through P4 recovery slice 02; existing locked compile-only Windows lane, no host launch or acceptance credit",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
