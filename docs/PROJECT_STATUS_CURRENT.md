@@ -1,6 +1,6 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) governs progress. P0 historical 18/20 (90%) closed for sequencing, not full original acceptance. Research 19/19 accepted at bounded scope. Historical D205 foundation 10/10 and D208 hosted process 6/6 remain separate engineering evidence; not formal P1 acceptance. D237 CI04 43/43 and reported local compile PASS; D237 ordinary launch attempt returned ADMIN_TOKEN at ADMISSION (owner screenshot); D238 source build and launch not run.
+D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) governs progress. P0 historical 18/20 (90%) closed for sequencing, not full original acceptance. Research 19/19 accepted at bounded scope. Historical D205 foundation 10/10 and D208 hosted process 6/6 remain separate engineering evidence; not formal P1 acceptance. D237 CI04 43/43 and reported local compile PASS; D237 ordinary launch attempt returned ADMIN_TOKEN at ADMISSION (owner screenshot); canonical D238 publish output observed, launch also rejected ADMIN_TOKEN. Owner Task Manager confirms elevated app/Explorer/Terminal and registry confirms UAC disabled. D239 removes the ordinary launch restriction; corrected build and READY not run.
 
 | Phase | Macro functional acceptance | Status |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ D238, 6 December 2026. [New phase pathway](specification/PHASE_WORKFLOW.md) gove
 | P5 / M5 | 0/4 | Planned, sequential D238 authority |
 | P6 / M6 | 0/3 | Planned local prep; release certification separate |
 
-P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A held after D237 admission rejection; P1-B/C/D NOT_RUN. No new functional credit. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
+P1–P5 four equal exits (25% each); P6 three equal exits (one third each). Earn only on functional demonstration, not preparation, compile or repeated tests alone. P1-A held after D237 and D238 admission rejection; D239 corrective source ready; P1-B/C/D NOT_RUN. No new functional credit. Historical evidence may support a relevant clause but does not automatically pass a macro exit. No overall average. Additional recorded expenditure R0, not independent billing audit.
 
 ## P0 engineering scorecard (historical, frozen)
 

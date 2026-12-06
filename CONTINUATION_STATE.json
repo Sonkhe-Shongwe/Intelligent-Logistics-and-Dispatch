@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "P1-A-CANONICAL-WORKSPACE",
-    "parent_sha": "a540c59a6a78122b7100d530723e9319a452de22",
+    "id": "D239-P1-A-PRIVILEGE-COMPATIBILITY",
+    "parent_sha": "ec223cfa57ee5acfbcc18b1e53da9d6aad299fda",
     "date": "2026-12-06",
-    "scope": "Reconcile owner-observed D237 ADMIN_TOKEN launch rejection; establish one reusable build in existing Git checkout under D238",
+    "scope": "Remove ordinary local administrator rejection on explicit owner direction; reconcile physical evidence; retain canonical build and essential application controls",
     "state": "SOURCE_READY_LOCAL_BUILD_REQUIRED"
   },
   "phase": {
@@ -19,7 +19,7 @@
     "sequence_authority": "D-238",
     "p0_disposition": "CLOSED_FOR_SEQUENCING_HISTORICAL_18_OF_20",
     "p1_macro": {
-      "A": "HELD_D237_ADMIN_TOKEN_D238_BUILD_NOT_RUN",
+      "A": "HELD_PRIOR_ADMIN_TOKEN_D239_CORRECTION_NOT_RUN",
       "B": "NOT_RUN",
       "C": "NOT_RUN",
       "D": "NOT_RUN"
@@ -160,7 +160,7 @@
     "id": "P1-A-CONVENTIONAL-LOCAL-APPLICATION",
     "status": "READY",
     "scope": "P1-A ordinary local startup in canonical existing Git checkout; then P1-B persistent authentication and data and P1-C/D integrated shell.",
-    "next_action": "Preserve unpublished changes, fast-forward main using GitHub Desktop, run repository-root Build.bat from Administrator PowerShell (compile only), then open .runtime/development/publish/RecoveryProof.exe from ordinary Explorer. D237 launch rejected ADMIN_TOKEN at ADMISSION; actual elevation cause not established. Do not replay old build or launch. If D238 still rejects ADMIN_TOKEN, distinguish actual elevated Windows process from check failure before further changes. No UAC/trust changes or elevated runtime. See docs/continuation/LOCAL_DEVELOPMENT.md.",
+    "next_action": "Close failed executable, preserve local changes, fast-forward main in GitHub Desktop, run .\\Build.bat in canonical checkout, double-click .runtime/development/publish/RecoveryProof.exe normally and observe READY/login. No Windows UAC/trust changes, no new workspace, no privilege diagnostic or forced elevation. D239 allows inherited elevated fictional local session; historical proof routes unchanged. Continue P1-B/C/D on demonstrated exits.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
@@ -172,7 +172,8 @@
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
       "D238 approved; P0 historical 90% closed for sequencing; P1 active 0/4. Old proof routes remain historical. Simplified startup source not compiled or run.",
-      "Owner screenshot shows D237 HELD stage=ADMISSION code=ADMIN_TOKEN; no server READY, login or physical acceptance. Owner identifies existing GitHub Desktop checkout as permanent workspace. D238 source not yet compiled or launched."
+      "Owner screenshot shows D237 HELD stage=ADMISSION code=ADMIN_TOKEN; no server READY, login or physical acceptance. Owner identifies existing GitHub Desktop checkout as permanent workspace. D238 source not yet compiled or launched.",
+      "Canonical D238 publish output observed; startup ADMIN_TOKEN. Task Manager Elevated=Yes for application, Explorer and Windows Terminal; read-only registry EnableLUA=0, ConsentPromptBehaviorAdmin=0, PromptOnSecureDesktop=1, FilterAdministratorToken blank. Owner explicitly rejects unnecessary administrator gate. D239 correction not built or run."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",
@@ -197,9 +198,9 @@
     }
   },
   "authority": {
-    "approved": "Routing only: DECISIONS D238 controls standing macro P1–P5 development, sequential evidenced exits and P6 local prep. Standard source/build/test/fix/documentation, existing verified-R0 CI and ordinary preview launch permitted. D207 Administrator terminals build-only; normal GUI app/browser. Historical scope archive retained.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
-    "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, elevated runtime/browser, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
+    "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",
       "path": "CONTINUATION_STATE.json",

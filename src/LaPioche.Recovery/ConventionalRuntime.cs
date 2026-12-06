@@ -20,7 +20,10 @@ internal static class ConventionalRuntime
         CheckPath(path);
         var acl=Directory.Exists(path)?(FileSystemSecurity)new DirectoryInfo(path).GetAccessControl():new FileInfo(path).GetAccessControl();
         var owner=acl.GetOwner(typeof(SecurityIdentifier))?.Value;
-        Need(owner==sid||(!root&&owner=="S-1-5-18"),"PREVIEW_OWNER");
+        // Windows can assign the Administrators group as the default owner of
+        // files created in an elevated session. Keep the private root user-owned
+        // and retain the existing user/SYSTEM-only access rules below.
+        Need(owner==sid||(!root&&(owner=="S-1-5-18"||owner=="S-1-5-32-544")),"PREVIEW_OWNER");
         var rules=acl.GetAccessRules(true,true,typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToArray();
         Need(rules.Length>0&&rules.All(r=>r.AccessControlType==AccessControlType.Allow&&(r.IdentityReference.Value==sid||r.IdentityReference.Value=="S-1-5-18")),"PREVIEW_ACL");
         if(root)Need(acl.AreAccessRulesProtected&&rules.Any(r=>r.IdentityReference.Value==sid&&(r.FileSystemRights&FileSystemRights.FullControl)==FileSystemRights.FullControl),"PREVIEW_PRIVATE_ROOT");
@@ -70,10 +73,9 @@ internal static class ConventionalRuntime
         }
         try{
             Need(OperatingSystem.IsWindows()&&Environment.Is64BitProcess,"WINDOWS_X64");
-            // D238: ordinary development startup uses framework identity and
-            // standard asInvoker manifest, not the historical native proof oracle.
+            // D239: ordinary fictional local development inherits the current Windows
+            // session. Do not demand elevation or reject an already elevated session.
             using var identity=WindowsIdentity.GetCurrent();
-            Need(!new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),"ADMIN_TOKEN");
             var sid=identity.User?.Value??throw new InvalidOperationException("TOKEN_USER");
             var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             CheckPath(local);

@@ -1,6 +1,6 @@
 # D238 | Macro-first delivery and progressive refinement
 
-D-238 (6 December 2026) is the controlling macro-first development decision. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
+D-238 (6 December 2026) is the controlling macro-first development decision, amended by D-239 for ordinary local privilege compatibility. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
 
 ## Standing authority and limits
 
@@ -10,7 +10,7 @@ The owner explicitly approves D238 pathway rebaseline and coherent macro develop
 
 Use the existing canonical checkout and [permanent local development workflow](LOCAL_DEVELOPMENT.md); one stable build and launch path, no decision-specific staging for normal work.
 
-- Develop one meaningful feature batch using conventional Git and framework tools. Preserve local modifications; use fast-forward only when safe, no force/reset. Standard locked restore and publish with reviewed existing sources, normal audit and visible errors. Administrator owner terminal for compile only; ordinary Explorer launch, no elevated app/browser.
+- Develop one meaningful feature batch using conventional Git and framework tools. Preserve local modifications; use fast-forward only when safe, no force/reset. Standard locked restore and publish with reviewed existing sources, normal audit and visible errors. Use the owner's existing terminal for compilation and ordinary Explorer launch. D239 accepts the existing Windows privilege context for fictional local development; no forced elevation, rejection based solely on elevation, or UAC/trust changes. Prefer least privilege when available.
 - No custom proof controller, per-launch descriptor/expiry, per-file download/hash ceremony, one-use approval or separate write-ahead for ordinary development builds. Preserve standard package integrity and security warnings; inspect material dependency changes. Existing legacy proof scripts/markers stay historical, never replay. A new meaningful test can be rerun after a fix; record actual failures rather than inventing success.
 - Use one appropriate existing CI lane where useful, not five repeated lanes or elaborate verification for minor edits. Existing request-marker implementation is a transport, not separate owner approval; no new runner or billing. Hold if entitlement cannot be verified.
 - Meaningful commits and brief evidence: commit, test or screenshot, result, limitations, next feature. No invented acceptance. Reserve strict change control for genuine risk, externally consequential work and release.
