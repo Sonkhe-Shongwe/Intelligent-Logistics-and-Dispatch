@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-INTEGRATION-CI-06-REQUEST",
-    "parent_sha": "a44c4563b28511e20910f4cc661d15829693e155",
+    "id": "D240-P2-P5-ACCEPTANCE-AUDIT",
+    "parent_sha": "700454f2197c88fd3009d9e5bb08aade9dd90789",
     "date": "2026-12-07",
-    "scope": "Existing integration lane for operational HTTPS groups H01–H07, national and historical checks.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI06 PASS; award P4-B/C bounded macro exits; add focused P2/P3 acceptance tests",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -40,16 +40,16 @@
     },
     "p4_macro": {
       "A": "PARTIAL_PERSISTENT_CLOCK_FOREGROUND_PACING_SOURCE_READY",
-      "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_TELEMETRY_SOURCE_READY",
-      "C": "PARTIAL_BREAKDOWN_REPAIR_VERSIONED_HANDOVER_SOURCE_READY",
-      "D": "PARTIAL_READONLY_REPLAY_ISOLATED_BACKUP_SOURCE_READY"
+      "B": "PASS_BOUNDED_HOSTED_SIMULATED_JOURNEY_VEHICLE_SHIPMENT_N04_H04",
+      "C": "PASS_BOUNDED_HOSTED_VALIDATED_BREAKDOWN_HANDOVER_N04",
+      "D": "PARTIAL_HOSTED_REPLAY_REOPEN_BACKUP_PASS_OFFLINE_INDEPENDENT_PENDING"
     },
     "source_phase": "M5_ANALYTICS_AND_REFINEMENT",
     "p5_macro": {
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
       "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
       "C": "PARTIAL_CONVENTIONAL_OPERATIONAL_VISUAL_REFINEMENT_SOURCE_READY",
-      "D": "PARTIAL_NATIONAL_STORE_REGRESSION_PASS_HTTP_SOURCE_READY"
+      "D": "PARTIAL_NATIONAL_STORE_AND_HTTPS_REGRESSION_PASS"
     }
   },
   "research": {
@@ -182,24 +182,23 @@
     ]
   },
   "task": {
-    "id": "P5-HTTP-REGRESSION-BROWSER-AND-WORKLOAD",
+    "id": "P2-P3-FOCUSED-ACCEPTANCE-CLOSURE",
     "status": "READY",
-    "scope": "Operational HTTP regression, browser and larger workload verification before P6.",
-    "next_action": "Reconcile actual INTEGRATION-CI-06 terminal logs and fix real failures; then operational browser and larger workload verification, followed by P6 preparation. No intermediate owner build.",
+    "scope": "Evidence-led macro closure, then browser/pacing/load and P6; earliest unaccepted M2.",
+    "next_action": "Reconcile targeted P2/P3 acceptance test result and review actual exit criteria; correct failures and award only earned packages. Then operational browser, actual pacing, larger workload and consolidated owner handoff. Preserve original individual AT and rights holds.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_OPERATIONAL_HTTP_REGRESSION_SLICE_05.md",
-      "src/LaPioche.Recovery/CiOperationalHttp.cs",
-      "src/LaPioche.Recovery/Program.cs"
+      "docs/engineering/P2_P5_ACCEPTANCE_AUDIT_2026-12-07.md",
+      "src/LaPioche.Recovery/CiAcceptanceGates.cs"
     ],
     "after": [
-      "Integration CI05 PASS_CONSUMED: 40 historical checks and six national groups.",
-      "Seven operational HTTPS groups source only; browser, physical, 150-asset workload outstanding.",
-      "No macro functional acceptance changes."
+      "Integration CI06 40 retained + 6 national + 7 HTTPS groups PASS_CONSUMED.",
+      "P4 2/4 bounded B/C accepted; P2 1/4, P3/P5 zero; original AT clauses unchanged.",
+      "Six focused P2/P3 groups pending execution."
     ],
     "history": {
-      "commit": "e507781ac586f9c8c06d66b874c7e78d6dc6ff5a",
+      "commit": "700454f2197c88fd3009d9e5bb08aade9dd90789",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -539,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-06",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -557,7 +556,14 @@
       "commit": "a44c4563b28511e20910f4cc661d15829693e155",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "700454f2197c88fd3009d9e5bb08aade9dd90789",
+    "run_id": 47717677172,
+    "job_id": 146297700562,
+    "receipt": "docs/continuation/INTEGRATION_CI_06_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

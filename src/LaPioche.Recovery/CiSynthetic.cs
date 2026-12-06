@@ -488,6 +488,7 @@ internal static partial class CiSynthetic
             if(Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Env("LAP_D236_TOKEN_QUERY") is null){
                 NationalOperationalChecks(scratch,root,fixture);
                 await OperationalHttpChecks(scratch,fixture,web,cert,password);
+                AcceptanceGateChecks(scratch,root,fixture);
             }
         }finally {
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
