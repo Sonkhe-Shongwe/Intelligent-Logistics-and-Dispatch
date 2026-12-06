@@ -8,6 +8,8 @@ The owner explicitly approves D238 pathway rebaseline and coherent macro develop
 
 ## Routine workflow
 
+Use the existing canonical checkout and [permanent local development workflow](LOCAL_DEVELOPMENT.md); one stable build and launch path, no decision-specific staging for normal work.
+
 - Develop one meaningful feature batch using conventional Git and framework tools. Preserve local modifications; use fast-forward only when safe, no force/reset. Standard locked restore and publish with reviewed existing sources, normal audit and visible errors. Administrator owner terminal for compile only; ordinary Explorer launch, no elevated app/browser.
 - No custom proof controller, per-launch descriptor/expiry, per-file download/hash ceremony, one-use approval or separate write-ahead for ordinary development builds. Preserve standard package integrity and security warnings; inspect material dependency changes. Existing legacy proof scripts/markers stay historical, never replay. A new meaningful test can be rerun after a fix; record actual failures rather than inventing success.
 - Use one appropriate existing CI lane where useful, not five repeated lanes or elaborate verification for minor edits. Existing request-marker implementation is a transport, not separate owner approval; no new runner or billing. Hold if entitlement cannot be verified.

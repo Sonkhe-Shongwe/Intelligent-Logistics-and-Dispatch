@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D238-MACRO-FIRST-PATHWAY",
-    "parent_sha": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",
+    "id": "P1-A-CANONICAL-WORKSPACE",
+    "parent_sha": "a540c59a6a78122b7100d530723e9319a452de22",
     "date": "2026-12-06",
-    "scope": "Reconcile D237 successful compile, adopt macro-first governance and P0 sequencing closure, authorise functional development and simplify ordinary startup source",
-    "state": "RECONCILED"
+    "scope": "Reconcile owner-observed D237 ADMIN_TOKEN launch rejection; establish one reusable build in existing Git checkout under D238",
+    "state": "SOURCE_READY_LOCAL_BUILD_REQUIRED"
   },
   "phase": {
     "active": "M1_APPLICATION_FOUNDATION",
@@ -19,7 +19,7 @@
     "sequence_authority": "D-238",
     "p0_disposition": "CLOSED_FOR_SEQUENCING_HISTORICAL_18_OF_20",
     "p1_macro": {
-      "A": "NOT_RUN",
+      "A": "HELD_D237_ADMIN_TOKEN_D238_BUILD_NOT_RUN",
       "B": "NOT_RUN",
       "C": "NOT_RUN",
       "D": "NOT_RUN"
@@ -159,19 +159,20 @@
   "task": {
     "id": "P1-A-CONVENTIONAL-LOCAL-APPLICATION",
     "status": "READY",
-    "scope": "Deliver reliably launchable local application, then P1-B login/persistent data and P1-C/D UI and reference integration in macro batches. D238 standing authority, ordinary non-elevated Explorer launch and normal builds, no per-operation consent.",
-    "next_action": "Use existing successful D237 publish once for immediate normal launch observation if owner chooses; no recompilation solely to reconcile. D238 simplified ordinary startup source is newer and not yet compiled; next meaningful P1 build uses standard Git/locked dotnet workflow with reviewed retained sources. If launch fails inspect actual message and fix in P1 macro without new approval. Do not run historical D237 compile script again. Advance only on demonstrated macro exits.",
+    "scope": "P1-A ordinary local startup in canonical existing Git checkout; then P1-B persistent authentication and data and P1-C/D integrated shell.",
+    "next_action": "Preserve unpublished changes, fast-forward main using GitHub Desktop, run repository-root Build.bat from Administrator PowerShell (compile only), then open .runtime/development/publish/RecoveryProof.exe from ordinary Explorer. D237 launch rejected ADMIN_TOKEN at ADMISSION; actual elevation cause not established. Do not replay old build or launch. If D238 still rejects ADMIN_TOKEN, distinguish actual elevated Windows process from check failure before further changes. No UAC/trust changes or elevated runtime. See docs/continuation/LOCAL_DEVELOPMENT.md.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "src/LaPioche.Recovery/README.md",
-      "src/LaPioche.Recovery/ConventionalRuntime.cs",
-      "docs/engineering/D237_LOCAL_COMPILE_01_RESULT.json"
+      "docs/continuation/LOCAL_DEVELOPMENT.md",
+      "Build.bat",
+      "src/LaPioche.Recovery/ConventionalRuntime.cs"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
-      "D238 approved; P0 historical 90% closed for sequencing; P1 active 0/4. Old proof routes remain historical. Simplified startup source not compiled or run."
+      "D238 approved; P0 historical 90% closed for sequencing; P1 active 0/4. Old proof routes remain historical. Simplified startup source not compiled or run.",
+      "Owner screenshot shows D237 HELD stage=ADMISSION code=ADMIN_TOKEN; no server READY, login or physical acceptance. Owner identifies existing GitHub Desktop checkout as permanent workspace. D238 source not yet compiled or launched."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",
