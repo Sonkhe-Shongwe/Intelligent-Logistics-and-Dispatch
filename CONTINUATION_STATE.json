@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D236-INTEGRATION-CI-03-ISSUED",
-    "parent_sha": "00359aa9e8128fba43668332bdd48dd3eca063af",
+    "id": "D236-CI03-RECONCILED-D237-CORRECTION-PREPARED",
+    "parent_sha": "8a0ba19ad895fa582a173aa5d100d500284a8a60",
     "date": "2026-12-06",
-    "scope": "One D236 extension of D218 Integration CI, exact source and focused native token checks",
-    "state": "ISSUED"
+    "scope": "Reconcile actual failed native test and prepare read-only group correction; no successor execution",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M0_FEASIBILITY",
@@ -147,20 +147,20 @@
     ]
   },
   "task": {
-    "id": "D236-TOKEN-QUERY-VERIFICATION",
-    "status": "IN_PROGRESS",
-    "scope": "Approved D236 native query correction and focused existing Integration CI03; then one exact-source local compile and ordinary launch after verification.",
-    "next_action": "Reconcile exact first-attempt Integration CI03 terminal result and T01–03 plus retained 40 regression checks; if PASS prepare and issue approved D236 local compile successor, then ordinary Explorer launch after actual receipt. No extra approval within scope. No blind retry.",
+    "id": "D237-READ-ONLY-ADMIN-GROUP-VERIFICATION",
+    "status": "BLOCKED",
+    "scope": "Prepared focused read-only enabled Administrators membership correction. D237 one new CI and local delivery successor require approval.",
+    "next_action": "Owner approve one D237 Integration CI04 (3 native/medium cases plus retained 40), exact corrected local compile-only and ordinary preview launch after verification. No CI03 replay; D236 local compile not issued. Preserve TOKEN_QUERY-only access and admission.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_REQUEST.json",
-      "docs/engineering/D236_TOKEN_QUERY_CORRECTION_PROPOSAL.md",
+      "docs/continuation/INTEGRATION_CI_03_RESULT.json",
+      "docs/engineering/D237_READ_ONLY_ADMIN_GROUP_CORRECTION.md",
       "src/LaPioche.Recovery/LocalRecoveryProcess.cs",
       "src/LaPioche.Recovery/CiSynthetic.cs",
       "scripts/integration-ci.ps1",
       "docs/DECISIONS.md"
     ],
     "after": [
-      "D236 explicitly approved. Native token query uses direct bounded buffers, no zero-buffer probe. Admission unchanged. Source-only, Windows CI pending."
+      "D236 CI03 compile/audit PASS, native regression HELD at WindowsPrincipal.IsInRole Access denied; no T01–03 or retained regression PASS in this run. Corrected read-only membership source prepared; no CI04 or local execution. P0 90%, R0."
     ],
     "owner_terminal_constraint": {
       "decision": "D-207",
@@ -182,7 +182,7 @@
       "execution_authority": "NONE_NEW"
     },
     "history": {
-      "commit": "60ff2f8ec1993c100614cfce498682831196c0b9",
+      "commit": "8a0ba19ad895fa582a173aa5d100d500284a8a60",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -516,17 +516,17 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-03",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
     "source_tree": "fbfa576f9389e79e75f626d0842c0ca0e9be6ea8",
     "additional_expenditure_zar": 0,
-    "result": "NOT_OBSERVED",
-    "tested_head": null,
-    "run_id": null,
-    "job_id": null,
-    "receipt": null,
+    "result": "FAIL",
+    "tested_head": "8a0ba19ad895fa582a173aa5d100d500284a8a60",
+    "run_id": 47649169873,
+    "job_id": 146081007167,
+    "receipt": "docs/continuation/INTEGRATION_CI_03_RESULT.json",
     "artifacts": 0,
     "source_basis": "00359aa9e8128fba43668332bdd48dd3eca063af",
     "prior": {
@@ -541,7 +541,8 @@
       "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
       "logs_only": true
     },
-    "scope_extension": "D-236"
+    "scope_extension": "D-236",
+    "disposition": "FAILED_CONSUMED_NO_REPLAY"
   },
   "browser_ci": {
     "authority": "D-219",

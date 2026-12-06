@@ -81,7 +81,12 @@ internal static class LocalRecoveryProcess
             int session=Dword(token,TokenSessionId);
             int elevated=Dword(token,TokenElevation);
             Need(session==process.SessionId&&elevated is 0 or 1,"TOKEN_SESSION");
-            bool admin=new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
+            // TOKEN_QUERY only: WindowsPrincipal.IsInRole on this primary token
+            // can require TOKEN_DUPLICATE internally. Use the framework's enabled
+            // group enumeration instead (disabled and deny-only groups excluded).
+            var groups=identity.Groups??throw new InvalidOperationException("TOKEN_GROUPS");
+            const string administrators="S-1-5-32-544";
+            bool admin=sid==administrators||groups.Any(group=>group.Value==administrators);
             return (new Token(sid,session,il,elevated!=0),admin);
         }
     }

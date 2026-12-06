@@ -1,0 +1,55 @@
+{
+  "authority": "D-236",
+  "request_id": "INTEGRATION-CI-03",
+  "head": "8a0ba19ad895fa582a173aa5d100d500284a8a60",
+  "source_tree": "fbfa576f9389e79e75f626d0842c0ca0e9be6ea8",
+  "workflow_blob": "2aab6c8e0cecab81d7dbad4aa790febeae88edda",
+  "script_blob": "d310da8ec4811cdc8bf54c6981ef2c85a7037027",
+  "shared_compile_blob": "e808e3c0988f4055bee5f3f671fd3d6e89be9265",
+  "request_blob": "c3f41ed715a280891632740a72c434307cd7c05d",
+  "run_id": 47649169873,
+  "job_id": 146081007167,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "failure",
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "runner_image": "20261129.326.1",
+  "audit": {
+    "projects": 1,
+    "audited": 1,
+    "skipped": 0
+  },
+  "locked_restore": "PASS",
+  "compile": "PASS",
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "outputs": {
+    "RecoveryProof.dll": "270845b60dc2b4e1be9b053c7aa832cddcd7a5963a0759e059cbc20f1a9d69ec",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "token_checks": {
+    "T01": "NOT_COMPLETED",
+    "T02": "NOT_RUN",
+    "T03": "NOT_RUN"
+  },
+  "retained_regression": "NOT_RUN",
+  "failure": {
+    "type": "System.Security.SecurityException",
+    "message": "Access is denied.",
+    "frame": "System.Security.Principal.WindowsPrincipal.IsInRole",
+    "caller": "LocalRecoveryProcess.ReadToken line 84",
+    "exit": -532462766,
+    "workflow_exit": 1
+  },
+  "inference": "By source ordering, direct native integrity, session and elevation queries returned and session/elevation structural predicate passed before role check; no complete T01 marker. .NET role membership requires an identification-token duplication for primary tokens; the inspected handle was opened with TOKEN_QUERY only. Strong explanation of this specific CI error, not a measured owner-token result or established D235 historical cause.",
+  "cleanup": "FAST_CI_BUILD_CLEANUP verified",
+  "artifacts": 0,
+  "conventional_runtime": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "disposition": "FAILED_CONSUMED_NO_REPLAY"
+}

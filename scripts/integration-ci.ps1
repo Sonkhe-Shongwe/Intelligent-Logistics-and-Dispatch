@@ -9,7 +9,7 @@ $dotnet=Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
 $env:LAP_D203_SYNTHETIC='LAP-D218-INTEGRATION'
 $request=Get-Content -LiteralPath '../../docs/continuation/INTEGRATION_CI_REQUEST.json' -Raw|ConvertFrom-Json
 try {
-    if($request.request_id -ceq 'INTEGRATION-CI-03'){$env:LAP_D236_TOKEN_QUERY='INTEGRATION-CI-03'}
+    if($request.request_id -ceq 'INTEGRATION-CI-04'){$env:LAP_D236_TOKEN_QUERY='INTEGRATION-CI-04'}
     & $dotnet 'bin/Release/net10.0/win-x64/RecoveryProof.dll' '--ci-synthetic'
     if($LASTEXITCODE -ne 0){throw "INTEGRATION_EXIT $LASTEXITCODE"}
     Write-Output 'INTEGRATION_CI_PASS physical=NOT_RUN browser=NOT_RUN independent_process=NOT_RUN'
