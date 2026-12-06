@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "authority": "D-217",
+  "request_id": "FAST-CI-03",
+  "result": "PASS",
+  "tested_head": "0ca77468763859526cc213c6eefa0fd20116fc13",
+  "source_tree": "091e9396e38785b981af6ee18846afdc3afb2688",
+  "run_id": 47687237745,
+  "job_id": 146201417419,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "NOT_RUN",
+  "packages": 13,
+  "reviewed_documents": 9,
+  "imports": 2,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 7.44,
+  "native_verified": true,
+  "output_hashes": {
+    "RecoveryProof.dll": "4eb83fdd13ea57acba101876b46b96bb4921f827f7469b857a7ec895d25a6a40",
+    "RecoveryProof.deps.json": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282",
+    "RecoveryProof.runtimeconfig.json": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca",
+    "e_sqlite3.dll": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+  },
+  "cleanup": "verified",
+  "functional_acceptance": "UNCHANGED",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

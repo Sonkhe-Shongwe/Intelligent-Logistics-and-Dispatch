@@ -9,7 +9,7 @@ internal sealed record OptimiseRequest(string? start,string? end,int litresPer10
 internal sealed record OptimisedTrip(string order,string vehicle,string driver,int cases,string start,string end,int distanceKm,long fuelMillilitres,long fuelCostCents);
 internal sealed record UnservedOrder(string order,int cases,string reason);
 internal sealed record PlanAlternative(string strategy,OptimisedTrip[] trips,UnservedOrder[] unserved,int servedCases,int unservedCases,int kilometres,long fuelCostCents,bool bounded);
-internal sealed record OptimiseResult(string fingerprint,PlanAlternative baseline,PlanAlternative optimised,string provenance);
+internal sealed record OptimiseResult(string fingerprint,PlanAlternative baseline,PlanAlternative optimised,string provenance,double baselineMilliseconds,double optimisedMilliseconds);
 internal sealed record OptimiseOrder(string id,string customer,string lot,string source,string start,string end,int cases);
 internal sealed record OptimiseShift(string driver,string start,string end);
 internal sealed record BusyInterval(string vehicle,string driver,string? trailer,string start,string end,bool openShipment);
@@ -119,10 +119,13 @@ FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL ORD
         if((DateTimeOffset.Parse(end,CultureInfo.InvariantCulture)-DateTimeOffset.Parse(start,CultureInfo.InvariantCulture)).TotalDays>31)
             return (null,"horizon_too_long",400);
         using var c=Open();using var t=c.BeginTransaction(deferred:!publish);
+        var timer=System.Diagnostics.Stopwatch.StartNew();
         var baseline=BuildAlternative(c,t,a,start,end,false);
+        var baselineMs=timer.Elapsed.TotalMilliseconds;timer.Restart();
         var optimised=BuildAlternative(c,t,a,start,end,true);
+        var optimisedMs=timer.Elapsed.TotalMilliseconds;
         var fingerprint=Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource}));
-        var result=new OptimiseResult(fingerprint,baseline,optimised,LaneSource);
+        var result=new OptimiseResult(fingerprint,baseline,optimised,LaneSource,baselineMs,optimisedMs);
         if(publish){
             if(a.fingerprint!=fingerprint)return (result,"candidate_changed",409);
             var chosen=a.strategy=="baseline"?baseline:a.strategy=="optimised"?optimised:null;

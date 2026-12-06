@@ -264,6 +264,14 @@ static class Program
                     return Results.Json(new{result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapGet("/api/analytics/W1",async (HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    return Results.Json(store.ReadAnalytics());
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapGet("/api/simulation/W1",async (HttpContext ctx)=>{
                 await gate.WaitAsync();try{
                     if(stopping)return Results.StatusCode(503);

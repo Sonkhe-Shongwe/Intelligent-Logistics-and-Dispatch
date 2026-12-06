@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-FAST-CI-03-REQUEST",
-    "parent_sha": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
+    "id": "D240-P5-OPERATIONAL-BI-SLICE-01",
+    "parent_sha": "0ca77468763859526cc213c6eefa0fd20116fc13",
     "date": "2026-12-06",
-    "scope": "Existing compile-only lane for combined P4 telemetry and replacement source; no runtime or acceptance change.",
-    "state": "PENDING"
+    "scope": "Reconcile FAST-CI-03 PASS and implement operational BI, fuel ratios, detail CSV and comparison timing; no new runtime or acceptance credit",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -44,7 +44,13 @@
       "C": "PARTIAL_BREAKDOWN_REPAIR_VERSIONED_HANDOVER_SOURCE_READY",
       "D": "PARTIAL_READONLY_REPLAY_ISOLATED_BACKUP_SOURCE_READY"
     },
-    "source_phase": "M4_SIMULATION_AND_RECOVERY"
+    "source_phase": "M5_ANALYTICS_AND_REFINEMENT",
+    "p5_macro": {
+      "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
+      "B": "PARTIAL_FUEL_AND_COMPARISON_ANALYTICS_SOURCE_READY",
+      "C": "NOT_ACCEPTED",
+      "D": "NOT_ACCEPTED"
+    }
   },
   "research": {
     "total": 19,
@@ -176,26 +182,26 @@
     ]
   },
   "task": {
-    "id": "P5-OPERATIONAL-BI-AND-COST-ANALYTICS",
+    "id": "P5-ANALYTICS-EXPANSION-AND-REFINEMENT",
     "status": "READY",
-    "scope": "P5 operational BI, cost and optimisation analytics under D240; earliest unaccepted phase M2.",
-    "next_action": "Reconcile FAST-CI-03 terminal result. Correct any actual compile error, then implement P5 operational KPI dashboard, filtered cost/consumption and optimisation comparison analytics. Retain P4 and broader national/runtime obligations; no intermediate owner build.",
+    "scope": "Expand P5 cost/optimisation and operational metrics, then visual/accessibility refinement and integrated verification; earliest unaccepted phase M2.",
+    "next_action": "Extend P5 cost components, comparable optimisation export and evidence-supported timing/coverage metrics; refine interface and expand national data/routing/optimisation gaps before integrated tests. FAST-CI-03 passed through P4 slice 04; P5 slice 01 uncompiled. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P4_REPLACEMENT_HANDOVER_SLICE_04.md",
-      "src/LaPioche.Recovery/OperationalDispatch.cs",
-      "src/LaPioche.Recovery/JourneySimulation.cs",
-      "src/LaPioche.Recovery/IntelligentDispatch.cs"
+      "docs/engineering/P5_OPERATIONAL_BI_SLICE_01.md",
+      "src/LaPioche.Recovery/OperationalAnalytics.cs",
+      "src/LaPioche.Recovery/IntelligentDispatch.cs",
+      "src/LaPioche.Recovery/web/ui.js"
     ],
     "after": [
-      "P0 18/20, P1 4/4, P2 1/4; remaining phases zero accepted.",
-      "FAST-CI-02 consumed PASS through P4 slice 02. Slice 03/04 source not compiled or runtime verified.",
-      "Bounded replacement truck handover and effective booking source delivered; broader recovery verification retained."
+      "P0 18/20, P1 4/4, P2 1/4; others zero accepted.",
+      "FAST-CI-03 consumed PASS through P4 slice 04; no runtime.",
+      "Initial operational BI and fuel comparison source delivered, new compile/runtime pending."
     ],
     "history": {
-      "commit": "54465677b40b2aeb79cd04c60913a32e4365961f",
+      "commit": "0ca77468763859526cc213c6eefa0fd20116fc13",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -506,7 +512,7 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "FAST-CI-03",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
@@ -524,7 +530,14 @@
       "commit": "55e2c6263e0f78daaea63b6325aaf8fa76122f23",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "0ca77468763859526cc213c6eefa0fd20116fc13",
+    "run_id": 47687237745,
+    "job_id": 146201417419,
+    "receipt": "docs/continuation/FAST_CI_03_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "integration_ci": {
     "authority": "D-218",
