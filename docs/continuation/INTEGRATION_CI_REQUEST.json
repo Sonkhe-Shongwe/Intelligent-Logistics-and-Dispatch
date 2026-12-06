@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-06",
-  "source_basis": "a44c4563b28511e20910f4cc661d15829693e155",
-  "source_tree": "791514726e9ed9f79f1cd80a735e1a3f366eb845",
-  "scope": "D238/D240 existing isolated hosted integration lane with seven operational HTTPS groups, six national store groups and retained historical checks; no physical or browser claims.",
+  "request_id": "INTEGRATION-CI-07",
+  "source_basis": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
+  "source_tree": "b5b09c4809e3d4484eaf41879a70a45d034cfc80",
+  "scope": "D238/D240 focused six P2/P3 macro acceptance groups on isolated synthetic fixture; retains existing integration checks; no physical or browser claims.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

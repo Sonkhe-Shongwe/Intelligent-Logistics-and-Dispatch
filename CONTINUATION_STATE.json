@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P2-P5-ACCEPTANCE-AUDIT",
-    "parent_sha": "700454f2197c88fd3009d9e5bb08aade9dd90789",
+    "id": "D240-P2-P3-INTEGRATION-CI-07-REQUEST",
+    "parent_sha": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
     "date": "2026-12-07",
-    "scope": "Consume Integration CI06 PASS; award P4-B/C bounded macro exits; add focused P2/P3 acceptance tests",
-    "state": "RECONCILED"
+    "scope": "Execute focused P2/P3 acceptance gate tests, preserve earned P4-B/C.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -185,7 +185,7 @@
     "id": "P2-P3-FOCUSED-ACCEPTANCE-CLOSURE",
     "status": "READY",
     "scope": "Evidence-led macro closure, then browser/pacing/load and P6; earliest unaccepted M2.",
-    "next_action": "Reconcile targeted P2/P3 acceptance test result and review actual exit criteria; correct failures and award only earned packages. Then operational browser, actual pacing, larger workload and consolidated owner handoff. Preserve original individual AT and rights holds.",
+    "next_action": "Reconcile actual INTEGRATION-CI-07 terminal logs, fix real failures and audit supported P2-B/C/D and P3-C/D bounded macro exits. Then browser/pacing/load and consolidated owner handoff. Preserve original clauses and R0.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -538,12 +538,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-06",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-07",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "a44c4563b28511e20910f4cc661d15829693e155",
-    "source_tree": "791514726e9ed9f79f1cd80a735e1a3f366eb845",
+    "source_basis": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
+    "source_tree": "b5b09c4809e3d4484eaf41879a70a45d034cfc80",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -553,17 +553,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a44c4563b28511e20910f4cc661d15829693e155",
+      "commit": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "700454f2197c88fd3009d9e5bb08aade9dd90789",
-    "run_id": 47717677172,
-    "job_id": 146297700562,
-    "receipt": "docs/continuation/INTEGRATION_CI_06_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
