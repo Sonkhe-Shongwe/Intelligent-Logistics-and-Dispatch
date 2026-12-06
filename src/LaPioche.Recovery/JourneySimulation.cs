@@ -3,7 +3,8 @@ using System.Globalization;
 using System.Text.Json;
 
 internal sealed record SimAction(string? id,string? kind,string? plan,int minutes,int cases,int expectedTick,bool confirmed,string? reason);
-internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned,string? breakdownState);
+internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned,string? breakdownState,SimTelemetry? telemetry);
+internal sealed record SimTelemetry(int movingMinutes,long distanceMetres,long fuelMillilitres,long fuelCostCents,int lastTick);
 internal sealed record SimReady(string plan,string vehicle,string driver,string customer,int cases,int minutes);
 internal sealed record SimEvent(long sequence,int tick,string? plan,string kind,string detail);
 internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events,long? nextBefore);
@@ -35,6 +36,13 @@ CREATE TABLE IF NOT EXISTS p_sim_breakdown(
  CHECK(repaired_tick IS NULL OR repaired_tick>=opened_tick),
  CHECK(resumed_tick IS NULL OR (repaired_tick IS NOT NULL AND resumed_tick>=repaired_tick)));
 CREATE UNIQUE INDEX IF NOT EXISTS p_sim_one_breakdown ON p_sim_breakdown(plan) WHERE resumed_tick IS NULL;
+CREATE TABLE IF NOT EXISTS p_sim_telemetry(
+ plan TEXT PRIMARY KEY REFERENCES p_sim_journey(plan),
+ moving_minutes INTEGER NOT NULL CHECK(moving_minutes>=0),
+ distance_metres INTEGER NOT NULL CHECK(distance_metres>=0),
+ fuel_ml INTEGER NOT NULL CHECK(fuel_ml>=0),
+ fuel_cost_cents INTEGER NOT NULL CHECK(fuel_cost_cents>=0),
+ last_tick INTEGER NOT NULL CHECK(last_tick>=0));
 ");
         t.Commit();
     }
@@ -51,10 +59,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS p_sim_one_breakdown ON p_sim_breakdown(plan) W
     {
         var list=new List<SimJourney>();
         using var cmd=Command(c,t,@"SELECT j.plan,p.vehicle,p.driver,o.customer,j.stage,j.leg_minutes,j.due_tick,j.paused_tick,j.incident,s.dispatched,s.delivered,s.returned,
-(SELECT CASE WHEN b.repaired_tick IS NULL THEN 'Repair required' ELSE 'Cleared for rescreening' END FROM p_sim_breakdown b WHERE b.plan=j.plan AND b.resumed_tick IS NULL)
-FROM p_sim_journey j JOIN p_ops_plan p ON p.id=j.plan JOIN p_ops_order o ON o.id=p.order_id JOIN p_ops_shipment s ON s.plan=j.plan ORDER BY j.plan");
+(SELECT CASE WHEN b.repaired_tick IS NULL THEN 'Repair required' ELSE 'Cleared for rescreening' END FROM p_sim_breakdown b WHERE b.plan=j.plan AND b.resumed_tick IS NULL),
+m.moving_minutes,m.distance_metres,m.fuel_ml,m.fuel_cost_cents,m.last_tick
+FROM p_sim_journey j JOIN p_ops_plan p ON p.id=j.plan JOIN p_ops_order o ON o.id=p.order_id JOIN p_ops_shipment s ON s.plan=j.plan
+LEFT JOIN p_sim_telemetry m ON m.plan=j.plan ORDER BY j.plan");
         using var row=cmd.ExecuteReader();
-        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12)));
+        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12),row.IsDBNull(13)?null:new SimTelemetry(row.GetInt32(13),row.GetInt64(14),row.GetInt64(15),row.GetInt64(16),row.GetInt32(17))));
         return list.ToArray();
     }
     internal SimulationData ReadSimulation()
@@ -96,8 +106,28 @@ JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER
         if(a.kind=="advance"){
             if(a.minutes<1||a.minutes>1440||tick>1000000000-a.minutes)return ("invalid_input",400);
             var target=tick+a.minutes;
+            // Accrue only moving virtual minutes; paused and stationary journeys never consume modelled distance.
+            var journeys=SimJourneys(c,t);
+            foreach(var j in journeys.Where(j=>j.telemetry is not null&&j.pausedTick is null&&j.dueTick.HasValue))
+            {
+                var until=Math.Min(target,j.dueTick!.Value);
+                var elapsed=Math.Max(0,until-tick);
+                if(elapsed==0)continue;
+                var m=j.telemetry!;
+                var moving=checked(m.movingMinutes+elapsed);
+                if(moving>2*j.legMinutes||m.lastTick>tick)return ("telemetry_conflict",409);
+                var km=Num(c,t,"SELECT distance_km FROM p_ops_plan WHERE id=$p0",j.plan);
+                var rate=Num(c,t,"SELECT litres_per_100 FROM p_ops_plan WHERE id=$p0",j.plan);
+                var price=Num(c,t,"SELECT price_cents FROM p_ops_plan WHERE id=$p0",j.plan);
+                // Cumulative integer arithmetic is independent of step partitioning. No per-step rounding drift.
+                var metres=(long)km*1000*moving/(2*j.legMinutes);
+                var ml=metres*rate/100;
+                var cents=(ml*price+500)/1000;
+                Exec(c,t,"UPDATE p_sim_telemetry SET moving_minutes=$p0,distance_metres=$p1,fuel_ml=$p2,fuel_cost_cents=$p3,last_tick=$p4 WHERE plan=$p5",
+                    moving,metres,ml,cents,until,j.plan);
+            }
             // Deterministic scheduler: emit due milestones in virtual-time order, then commit clock.
-            foreach(var j in SimJourneys(c,t).Where(j=>j.pausedTick is null&&j.dueTick.HasValue&&j.dueTick.Value<=target)
+            foreach(var j in journeys.Where(j=>j.pausedTick is null&&j.dueTick.HasValue&&j.dueTick.Value<=target)
                     .OrderBy(j=>j.dueTick).ThenBy(j=>j.plan,StringComparer.Ordinal)){
                 var next=j.stage=="Outbound"?"At customer":"At depot";
                 Exec(c,t,"UPDATE p_sim_journey SET stage=$p0,due_tick=NULL WHERE plan=$p1",next,j.plan);
@@ -118,6 +148,7 @@ JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER
                 if(result.status!=200)return result;
                 if(result.outcome!="committed")return ("operation_conflict",409);
                 Exec(c,t,"INSERT INTO p_sim_journey(plan,stage,leg_minutes,due_tick) VALUES($p0,'Outbound',$p1,$p2)",plan,leg,tick+leg);
+                Exec(c,t,"INSERT INTO p_sim_telemetry VALUES($p0,0,0,0,0,$p1)",plan,tick);
                 SimLog(c,t,tick,plan,"departure",$"{quantity} cases loaded; synthetic inspection confirmed");
             }else{
                 var j=SimJourneys(c,t).SingleOrDefault(x=>x.plan==plan);

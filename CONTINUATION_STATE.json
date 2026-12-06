@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-FAST-CI-02-REQUEST",
-    "parent_sha": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
+    "id": "D240-P4-TELEMETRY-SLICE-03",
+    "parent_sha": "83c785cca1a7ff3e8492a96e7f9f55c88b127d5c",
     "date": "2026-12-06",
-    "scope": "One existing compile-only public standard Windows CI lane for accumulated P2-B to P4 recovery source. No runtime or acceptance change.",
-    "state": "PENDING"
+    "scope": "Reconcile FAST-CI-02 PASS and implement cumulative simulated telemetry/fuel and foreground clock pacing; no new runtime or acceptance credit",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M2_OPERATIONAL_CORE",
@@ -39,8 +39,8 @@
       "D": "PARTIAL_ATOMIC_CANDIDATE_PUBLICATION_SOURCE_READY"
     },
     "p4_macro": {
-      "A": "PARTIAL_PERSISTENT_STEP_CLOCK_SCHEDULER_SOURCE_READY",
-      "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_SOURCE_READY",
+      "A": "PARTIAL_PERSISTENT_CLOCK_FOREGROUND_PACING_SOURCE_READY",
+      "B": "PARTIAL_SIMULATED_JOURNEY_CUSTODY_TELEMETRY_SOURCE_READY",
       "C": "PARTIAL_BREAKDOWN_REPAIR_RESUME_SOURCE_READY",
       "D": "PARTIAL_READONLY_REPLAY_ISOLATED_BACKUP_SOURCE_READY"
     },
@@ -176,27 +176,26 @@
     ]
   },
   "task": {
-    "id": "P4-RECOVERY-CONTINUATION-AND-P5-ANALYTICS",
+    "id": "P4-REPLACEMENT-AND-P5-ANALYTICS",
     "status": "READY",
-    "scope": "Complete remaining coherent P4 recovery and P5 analytics under D240; earliest unaccepted phase remains M2.",
-    "next_action": "Reconcile FAST-CI-02 exact-source compile result before retrying or claiming compilation. If successful continue remaining coherent P4 recovery and P5 analytics; if failed inspect actual compiler diagnostic and fix source without replaying the consumed request. No intermediate owner build.",
+    "scope": "Complete versioned replacement handover and operational analytics under D240; earliest unaccepted phase M2.",
+    "next_action": "Add eligible fictional same-facility spare and versioned recovery assignment with validated custody/booking (preserve historical fixture proof scope); then P5 BI/cost/optimisation analytics. FAST-CI-02 passed through P4 slice 02; telemetry/pacing successor uncompiled. No intermediate owner build.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/engineering/P4_JOURNEY_RECOVERY_SLICE_02.md",
+      "docs/engineering/P4_SIMULATED_TELEMETRY_SLICE_03.md",
       "src/LaPioche.Recovery/JourneySimulation.cs",
-      "src/LaPioche.Recovery/OperationalBackup.cs",
-      "src/LaPioche.Recovery/OperationalDispatch.cs"
+      "src/LaPioche.Recovery/OperationalDispatch.cs",
+      "src/LaPioche.Recovery/FleetReference.cs"
     ],
     "after": [
-      "P0 historical 18/20, P1 4/4, P2 1/4; P3–P6 zero accepted. No new functional evidence.",
-      "D240 consolidated owner testing; P2-B onward source uncompiled/runtime unverified.",
-      "DOCUMENT-HEALTH-CI-04 PASS previously reconciled; no replay.",
-      "Recovery slice 02 source adds breakdown/repair, paginated history and private backup/restore verification. Replacement and broader simulation remain."
+      "P0 18/20, P1 4/4, P2 1/4; other acceptance unchanged.",
+      "FAST-CI-02 exact prior build PASS, consumed; no runtime evidence.",
+      "Telemetry/pacing source implemented; replacement/handover and P5 analytics next."
     ],
     "history": {
-      "commit": "40f73e88e66d1623f03cf40faef18014a6a51117",
+      "commit": "83c785cca1a7ff3e8492a96e7f9f55c88b127d5c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -507,7 +506,7 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "FAST-CI-02",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
@@ -525,7 +524,14 @@
       "commit": "eedfbc22b2bf7bed01bef99bab890f05a6e383e7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "83c785cca1a7ff3e8492a96e7f9f55c88b127d5c",
+    "run_id": 47686238969,
+    "job_id": 146198270615,
+    "receipt": "docs/continuation/FAST_CI_02_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "integration_ci": {
     "authority": "D-218",

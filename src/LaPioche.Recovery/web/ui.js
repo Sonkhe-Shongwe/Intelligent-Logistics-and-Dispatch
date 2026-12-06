@@ -325,14 +325,46 @@ function renderOptimiser(){
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
     $("opt-publish").dataset.allowed=String(choice.trips.length>0);controls();
 }
-let simulation=null,replayBefore=null;
+let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0;
+function paceStop(message="Clock stopped. Manual steps available."){
+    if(paceTimer!==null)clearInterval(paceTimer);
+    paceTimer=null;paceRate=0;paceCredit=0;
+    if(!inventoryEnabled)return;
+    $("sim-pace-status").textContent=message;
+    $("sim-pause").dataset.allowed="false";
+    $("sim-run").dataset.allowed=String(simulation!==null);
+    $("sim-advance").dataset.allowed=String(simulation!==null);
+}
+async function paceTick(){
+    if(!paceRate)return;
+    if(document.hidden||current!=="ready"||!simulation||$("simulation").hidden){paceStop("Clock stopped: simulation view unavailable.");controls();return;}
+    const now=performance.now(),elapsed=now-paceLast;paceLast=now;
+    // Do not catch up after a suspended browser or stalled foreground scheduler.
+    if(elapsed>5000){paceStop("Clock stopped: pacing interrupted. Review committed time.");controls();return;}
+    if(busy){return;}
+    paceCredit+=elapsed*paceRate/60000;
+    const minutes=Math.min(1440,Math.floor(paceCredit));
+    if(minutes===0)return;
+    paceCredit-=minutes;
+    const expectedTick=simulation.tick;
+    await action(async()=>{
+        await refreshToken();
+        if(!paceRate)return;
+        const r=await request("/api/simulation/W1","POST",{id:crypto.randomUUID(),kind:"advance",minutes,expectedTick});
+        if(denied(r))return;
+        if(r.status!==200||r.data?.outcome!=="committed"){paceStop("Clock stopped: advance not confirmed. Refresh to verify committed time.");return;}
+        await loadSimulation();
+        if(!simulation||simulation.tick!==expectedTick+minutes){paceStop("Clock stopped: refreshed tick differs. Review committed time.");return;}
+        if(paceRate)$("sim-pace-status").textContent="Running "+paceRate+"× · committed tick "+simulation.tick;
+    });
+}
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
     simulation=null;replayBefore=null;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
-    for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events"])$(id).replaceChildren();
+    for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
-    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause"]){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("sim-status").textContent=message;$("sim-feedback").textContent="";
 }
 function simActions(){
@@ -369,12 +401,13 @@ async function loadSimulation(){
         simulation=d;const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length;
         directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle,j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"—"]),11);
+        directoryRows("sim-telemetry",d.journeys.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",m?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
         renderReplay(d);$("sim-backup").dataset.allowed="true";
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
         inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+j.vehicle+" · "+(j.pausedTick!==null?"Paused":j.stage));
-        $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed="true";simActions();
-        $("sim-status").textContent="Persisted virtual clock; explicit step mode";
-    }catch{clearSimulation("Simulation unavailable. Refresh to try again.");}
+        $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed=String(!paceRate);$("sim-run").dataset.allowed=String(!paceRate);$("sim-pause").dataset.allowed=String(!!paceRate);simActions();
+        $("sim-status").textContent="Persisted virtual clock; movement is simulated";
+    }catch{clearSimulation("Simulation unavailable. Refresh to try again.");paceStop("Clock stopped: simulation unavailable.");}
 }
 function clear(){
     clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();clearPlanning();clearGeography();clearSimulation();
@@ -388,7 +421,7 @@ function mode(next){
     $("signin").hidden=next!=="signin";$("protected").hidden=next!=="ready";$("workspace-nav").hidden=next!=="ready";
     $("logout").hidden=next!=="ready"&&next!=="forbidden";$("unavailable").hidden=next!=="unavailable";$("forbidden").hidden=next!=="forbidden";
     $("access-state").textContent=({checking:"Checking session",signin:"Sign-in required",ready:"Authorised · W1",forbidden:"Permission denied",unavailable:"Service unavailable"})[next];
-    if(next!=="ready"){token=null;clear();}
+    if(next!=="ready"){token=null;clear();if(inventoryEnabled)paceStop("Clock stopped: no authorised simulation.");}
     renderScreen();
 }
 async function request(path,method="GET",body,csrf=true){
@@ -450,7 +483,19 @@ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",(
 document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
-    $("sim-refresh").addEventListener("click",()=>action(()=>show()));
+    $("sim-refresh").addEventListener("click",()=>{paceStop();action(()=>show());});
+    $("sim-pace-form").addEventListener("submit",ev=>{ev.preventDefault();
+        if(busy||!simulation||paceRate||document.hidden||$("simulation").hidden)return;
+        const speed=Number($("sim-speed").value);if(![1,10,60].includes(speed))return;
+        paceRate=speed;paceCredit=0;paceLast=performance.now();
+        $("sim-run").dataset.allowed="false";$("sim-advance").dataset.allowed="false";$("sim-pause").dataset.allowed="true";
+        $("sim-pace-status").textContent="Running "+speed+"× · committed tick "+simulation.tick;
+        paceTimer=setInterval(()=>void paceTick(),1000);controls();
+    });
+    $("sim-pause").addEventListener("click",()=>{paceStop();controls();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden&&paceRate){paceStop("Clock stopped: page hidden.");controls();}});
+    window.addEventListener("hashchange",()=>{if(paceRate&&location.hash!=="#simulation"){paceStop("Clock stopped: left simulation view.");controls();}});
+    window.addEventListener("pagehide",()=>{if(paceRate)paceStop();});
     $("sim-journey").addEventListener("change",simActions);
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
@@ -462,9 +507,10 @@ if(inventoryEnabled){
     });
     function submitSim(body){
         if(!simulation)return;
+        paceStop();
         const requestBody={id:crypto.randomUUID(),expectedTick:simulation.tick,...body};
         action(async()=>{await refreshToken();const r=await request("/api/simulation/W1","POST",requestBody);if(denied(r))return;
-            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter incident or repair evidence and confirm the action.",repair_required:"Record repair and inspection before resuming.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment."};
+            const messages={committed:"Simulation event committed.",already_committed:"Event already committed.",clock_changed:"Clock changed. Review current state.",wrong_stage:"Action not available at current journey milestone.",unresolved_custody:"All cases must be accounted for before closure.",exceeds_transit:"Quantity exceeds outstanding cases.",invalid_incident:"Enter incident or repair evidence and confirm the action.",repair_required:"Record repair and inspection before resuming.",resource_unavailable:"Resource no longer passes screening.",incident_open:"Resolve delay first.",quantity_mismatch:"Loaded quantity must match plan.",invalid_reference:"Journey or plan no longer available.",invalid_input:"Check confirmation and quantity.",insufficient_stock:"Reserved stock unavailable.",resource_overlap:"Resources held by another shipment.",telemetry_conflict:"Movement history inconsistent; clock not advanced."};
             const msg=messages[r.data?.outcome]??("Simulation change not confirmed: "+(r.data?.outcome??"unavailable"));
             if(r.status===200){$("sim-inspection").checked=false;$("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";}
             await show(msg,r.status===200?"success":"warning");if(current==="ready")$("sim-feedback").textContent=msg;});
