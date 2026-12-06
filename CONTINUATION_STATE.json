@@ -5,14 +5,14 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "P1-B-PERSISTENT-FOUNDATION-ACCEPTED",
-    "parent_sha": "38949d22d3e922bc638ac43fcece7fa97999df67",
+    "id": "P2-A-INVENTORY-CUSTODY-SLICE-01",
+    "parent_sha": "a00f7c727eb953baa9319279fab5a1d68df329de",
     "date": "2026-12-06",
-    "scope": "Owner-observed existing database reopen, successful login, E01 committed and reference directory displayed; advance remaining foundation exits",
-    "state": "RECONCILED"
+    "scope": "Close P1 at demonstrated bounded macro scope using local evidence and applicable milestone CI; implement first operational inventory and custody slice",
+    "state": "SOURCE_READY_LOCAL_BUILD_REQUIRED"
   },
   "phase": {
-    "active": "M1_APPLICATION_FOUNDATION",
+    "active": "M2_OPERATIONAL_CORE",
     "implementation_authorised": true,
     "release_certified": false,
     "m0_authorised": true,
@@ -21,11 +21,17 @@
     "p1_macro": {
       "A": "PASS_OWNER_BUILD_AND_AUTHENTICATED_LOCAL_DASHBOARD",
       "B": "PASS_OWNER_REOPEN_LOGIN_AND_TRANSACTION",
-      "C": "PARTIAL_DASHBOARD_NAVIGATION_AND_TRANSACTION_OBSERVED_ERROR_STATE_PENDING",
-      "D": "PARTIAL_DIRECTORY_AND_STATE_READ_OBSERVED_FLEET_CUSTOMERS_FILTERS_PENDING"
+      "C": "PASS_LOCAL_DASHBOARD_PLUS_MILESTONE_CI04_NAV_LOADING_ERROR",
+      "D": "PASS_LOCAL_DIRECTORY_PLUS_MILESTONE_CI04_REFERENCE_API_BROWSER"
     },
     "p2_to_p5": "AUTHORISED_SEQUENTIAL_FUNCTIONAL_EXITS",
-    "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE"
+    "p6": "LOCAL_PREPARATION_AUTHORISED_OWNER_RELEASE_SEPARATE",
+    "p2_macro": {
+      "A": "PARTIAL_SOURCE_INVENTORY_CUSTODY_NOT_RUN",
+      "B": "NOT_RUN",
+      "C": "NOT_RUN",
+      "D": "NOT_RUN"
+    }
   },
   "research": {
     "total": 19,
@@ -157,17 +163,17 @@
     ]
   },
   "task": {
-    "id": "P1-CD-INTEGRATED-FOUNDATION",
+    "id": "P2-A-NETWORK-INVENTORY-CUSTODY",
     "status": "READY",
-    "scope": "Complete remaining foundation reference navigation and normal error-state observation; advance P2-A on demonstrated exits.",
-    "next_action": "No rebuild or repeat E01. Owner already reopened existing DB and authenticated, committed E01 (stock 7, cursor 1, tick 10), viewed facilities and employees. Check fleet and customer records and one filter, plus normal unavailable state at next planned shutdown. Confirm committed E01 remains after next planned reopen; this is additional transaction durability evidence, not a repeat P1-B gate. Then reconcile P1-C/D and implement P2-A. No privilege or UAC diagnostics.",
+    "scope": "Operational network, product lots, inventory and custody. First slice implements persistent case stock and atomic intra-facility transfers. Additional network/custody rules remain.",
+    "next_action": "Pull main once after preserving owner changes; stop running app normally; run Build.bat and reopen same executable. Sign in and open Inventory & custody. Expected 260 cases, three lots, two active custody locations and one inactive. Transfer 10 cases LOT-001 from Atlas warehouse to Atlas loading bay; expect 110/10 and total 260, new movement. Attempt 111 cases from warehouse; expect insufficient-stock rejection and unchanged total. Confirm historical E01 still committed. Record result; continue broader P2-A network/custody and P2-B only on demonstrated exits.",
     "read": [
       "AGENTS.md",
       "docs/specification/PHASE_WORKFLOW.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/LOCAL_DEVELOPMENT.md",
-      "Build.bat",
-      "src/LaPioche.Recovery/ConventionalRuntime.cs"
+      "src/LaPioche.Recovery/Inventory.cs",
+      "docs/engineering/P2_A_INVENTORY_SLICE_01.md"
     ],
     "after": [
       "D237 owner screenshot COMPLETE, 30 exact sources/273643 bytes, 13 archives, audit/restore/compile PASS, 20 hashes, 27.823s, exit 0; reconciled, host NOT_RUN.",
@@ -175,7 +181,9 @@
       "Owner screenshot shows D237 HELD stage=ADMISSION code=ADMIN_TOKEN; no server READY, login or physical acceptance. Owner identifies existing GitHub Desktop checkout as permanent workspace. D238 source not yet compiled or launched.",
       "Canonical D238 publish output observed; startup ADMIN_TOKEN. Task Manager Elevated=Yes for application, Explorer and Windows Terminal; read-only registry EnableLUA=0, ConsentPromptBehaviorAdmin=0, PromptOnSecureDesktop=1, FilterAdministratorToken blank. Owner explicitly rejects unnecessary administrator gate. D239 correction not built or run.",
       "Owner screenshots: Build.bat restore succeeded in 1.1s; win-x64 publish succeeded in 0.8s; first start passed local input/certificate checks; browser showed authenticated workspace W1 at localhost:53130, fresh authorised response, stock 10, committed events 0, virtual tick 0, six navigation entries. P1-A PASS, P1-B seed/login observed but persistence reopen untested; P1-C/D partial. No credentials retained in repository. Exact local HEAD and READY console line not independently observed; working authenticated localhost dashboard demonstrates service running.",
-      "Owner screenshots show REOPENING_EXISTING_DATA, OPENING_DATABASE, STARTING_HTTPS, READY; authenticated dashboard after restart, seeded stock 10, facilities 2, employees 3, vehicles 4; E01 committed HTTP 200, stock 7, events 1, tick 10; directory shows 2 facilities and 3 employees. P1-B PASS at seeded DB reopen/login scope. Post-E01 restart not yet observed. C/D partial: fleet and customer list interactions, filter and unavailable state not yet demonstrated."
+      "Owner screenshots show REOPENING_EXISTING_DATA, OPENING_DATABASE, STARTING_HTTPS, READY; authenticated dashboard after restart, seeded stock 10, facilities 2, employees 3, vehicles 4; E01 committed HTTP 200, stock 7, events 1, tick 10; directory shows 2 facilities and 3 employees. P1-B PASS at seeded DB reopen/login scope. Post-E01 restart not yet observed. C/D partial: fleet and customer list interactions, filter and unavailable state not yet demonstrated.",
+      "P1-C/D combined evidence: owner physical dashboard/navigation/directory/transaction and applicable MILESTONE-CI-04 74/74 (navigation, fleet/customer render/filter/loading/error, API and database). Compared tested 35a13a419056d8995c1e649532bc1e295884ec2d to pre-P2 main; web UI and reference modules unchanged, same API route set; later startup changes verified locally. No claim that owner individually clicked every filter or observed outage. Post-E01 physical reopen remains pending until planned restart.",
+      "P2-A first operational inventory/custody source added; no Windows build, local runtime or full P2-A acceptance yet. Historical fixture state untouched by additive inventory schema."
     ],
     "history": {
       "commit": "6c582cccf13504d64a7e0c6bd738f3c76b0e4a78",

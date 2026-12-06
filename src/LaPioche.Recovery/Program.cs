@@ -152,6 +152,7 @@ static class Program
                 Need((await users.UpdateSecurityStampAsync(existing!)).Succeeded,"STARTUP_SESSION_REVOCATION");
             }
         }
+        if(conventionalStage is not null)store.InitialiseInventory();
         app.Use(async (ctx,next)=>{
             if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
             ctx.Response.Headers["Cache-Control"]="no-store";
@@ -174,7 +175,9 @@ static class Program
             return await sign.UserManager.IsInRoleAsync(user,"writer")?200:403;
         }
         app.MapGet("/health",()=>Results.Json(new{ready=true,pid=Environment.ProcessId,fictional=true}));
-        app.MapGet("/",()=>Results.File(Path.Combine(webRoot,"index.html"),"text/html"));
+        app.MapGet("/",()=>conventionalStage is null
+            ? Results.File(Path.Combine(webRoot,"index.html"),"text/html")
+            : Results.Content(File.ReadAllText(Path.Combine(webRoot,"index.html")).Replace("<body>","<body data-inventory-enabled=\"true\">"),"text/html; charset=utf-8"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
         app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
         app.MapGet("/csrf",(HttpContext ctx,IAntiforgery anti)=>Results.Json(new{token=anti.GetAndStoreTokens(ctx).RequestToken}));
@@ -238,6 +241,30 @@ static class Program
                 return Results.Json(store.ReadCustomers(workspace));
             }finally{gate.Release();}
         }).RequireAuthorization();
+        // Operational inventory is enabled in the ordinary portfolio application.
+        // Historical synthetic proof lanes retain their previous feature scope.
+        if(conventionalStage is not null){
+            app.MapGet("/api/inventory/W1",async (HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    return Results.Json(store.ReadInventory());
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/inventory/W1/transfer",async (HttpContext ctx,IAntiforgery anti,InventoryTransfer body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    var result=store.TransferInventory(body,actor);
+                    return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+        }
         app.MapPost("/api/step/{workspace}",async (string workspace,HttpContext ctx,IAntiforgery anti,StepBody body)=>{
             if(workspace!="W1"||!ctx.User.IsInRole("writer")){Count("scope_denied");return Results.StatusCode(403);}
             if(!await Csrf(ctx,anti)){Count("csrf_denied");return Results.StatusCode(403);}

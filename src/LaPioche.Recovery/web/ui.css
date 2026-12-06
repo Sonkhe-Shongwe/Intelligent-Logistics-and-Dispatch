@@ -8,3 +8,5 @@
 
 /* D224: native fragment navigation, single visible workspace screen. */
 nav a[aria-current="page"]{background:#e5edf7;border-left-color:var(--accent);font-weight:700;color:#124781}.workspace-toolbar{padding:.65rem 0;border-bottom:1px solid var(--border)}#screen-title:focus-visible,#main:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+.inventory-form{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin:1rem 0 1.5rem}.inventory-form label{display:grid;gap:.25rem;flex:1 1 150px;font-size:.85rem}.inventory-form select,.inventory-form input{font:inherit;width:100%;min-height:42px;padding:.45rem;border:1px solid #778899;border-radius:6px;background:white;color:var(--ink)}
