@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-07",
-  "source_basis": "f7dcd733c7e4e23b85e279b16280ef7af7e6148b",
-  "source_tree": "34641cad9184b997dff76384733d7c92b9b7b65c",
-  "scope": "D219/D240 linked movement schematic, page/filter count parity, selection, exact committed progress at all three speeds, logout clearing; retain existing shell, operational and scale checks; no actual map, road, provider or physical claim.",
+  "request_id": "BROWSER-CI-08",
+  "source_basis": "cb75f72a47540d3e0d5a8c078c9456f75cb3a0dc",
+  "source_tree": "563ecf88aea7fdf090d7d4152163e9ae1c430ff8",
+  "scope": "D219/D240 coordinate-bearing fictional network API and browser, 22 records / 20 positioned / nine provinces, preserve known directory coordinates, missing unknowns, road-unavailable state, exact filter/selection and fallback. Retain prior operational and scale tests. No provider traffic, actual road, geographic basemap or physical claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
