@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-MULTI-STOP-RECOVERY",
-    "parent_sha": "459dd803ac0c0f5f5b92b750b3003a0771555c1a",
+    "id": "D240-P4-INTEGRATION-CI-16-REQUEST",
+    "parent_sha": "7ba0899b525f32a91a17b317adc256bc857d02a5",
     "date": "2026-12-07",
-    "scope": "Additive persistent multi-stop breakdown, repair, effective booking and versioned replacement; operator controls and focused L12 integration source.",
-    "state": "RECONCILED"
+    "scope": "D218/D240 two-stop breakdown, repair/rescreen, replacement with exact custody and effective bookings, incident persistence, replay and backup L12 plus retained integration/process checks; no physical or browser recovery acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
     "status": "READY",
     "scope": "Verify two-stop breakdown/repair/handover, custody, shared effective booking, replay and backup.",
-    "next_action": "Request Integration CI16; reconcile L12 and all retained groups, correct defects, then browser recovery workflow, geography, unified BI and stronger routing; D242 identity refinement before owner handoff.",
+    "next_action": "Reconcile Integration CI16 terminal evidence; correct defects, then browser recovery workflow, geography, unified BI and stronger routing. D242 identity refinement before consolidated owner testing.",
     "read": [
       "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
@@ -536,12 +536,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-15",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-16",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
-    "source_tree": "af15972cc3145a5e0ba590938937d7c64e8ec47c",
+    "source_basis": "7ba0899b525f32a91a17b317adc256bc857d02a5",
+    "source_tree": "40e627b23a81328e7aeae779699f47113bf62f85",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -551,17 +551,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
+      "commit": "7ba0899b525f32a91a17b317adc256bc857d02a5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "31367c732c700394603413ed985949051fbf31cc",
-    "run_id": 47819224623,
-    "job_id": 146629114195,
-    "receipt": "docs/continuation/INTEGRATION_CI_15_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
