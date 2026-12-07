@@ -1,6 +1,6 @@
 # Documentation index | live navigation
 
-D238–D242. Use only the active entry points for development. Historic documents, proposals, commands and receipts remain in the repository; they do not create current authority. No duplicate live status.
+D238–D243. Use only the active entry points for development. Historic documents, proposals, commands and receipts remain in the repository; they do not create current authority. No duplicate live status.
 
 ## Start and continue
 
@@ -14,10 +14,12 @@ D238–D242. Use only the active entry points for development. Historic document
 | [Continuation protocol](continuation/PROTOCOL.md) | Recovery and publication |
 | [Delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) | D238–D240 routine workflow |
 | [Canonical local development](continuation/LOCAL_DEVELOPMENT.md) | Owner checkout, build and run |
-| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Current integrated test entry, bounded dependency inventory and release holds |
+| [Map-first experience](specification/MAP_FIRST_EXPERIENCE.md) | Current operator narrative, R1–R4 and design boundaries |
+| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Paused pre-D243 handoff, dependency inventory and release holds |
 | [Integrated owner acceptance](continuation/INTEGRATED_OWNER_ACCEPTANCE.md) | Detailed physical and demo walkthrough |
-| [Source guide](../src/LaPioche.Recovery/README.md) | As-built module map |
-| [Current document audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) | Scope and audit results |
+| [Source guide (pre-refinement basis)](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ada72a31a291347fddef1936c736ce07c859ffd4/src/LaPioche.Recovery/README.md) | Existing module map; R1 changes in slice 30 |
+| [D243 document audit](continuation/DOCUMENT_AUDIT_D243_2026-12-07.md) | Current narrative and structural review |
+| [Previous document audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) | Historical evidence and validation |
 
 ## Product and engineering specification
 
@@ -30,7 +32,8 @@ D238–D242. Use only the active entry points for development. Historic document
 - P3: [intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md), [national optimiser](engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md), [split loads](engineering/P3_SPLIT_LOAD_OPTIMISATION_SLICE_14.md), [consolidation](engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md), [MapLibre](engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
 - P4: [journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md), [process recovery](engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md), [two-stop execution](engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md), [breakdown/replacement](engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md), [browser recovery](engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md), [multi-stop geography](engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md).
 - P5: [BI](engineering/P5_OPERATIONAL_BI_SLICE_01.md), [cost and recovery](engineering/P5_COST_RECOVERY_SLICE_02.md), [visual refinement](engineering/P5_VISUAL_REFINEMENT_SLICE_03.md), [national scale](engineering/P5_NATIONAL_SCALE_SLICE_07.md), [national browser board](engineering/P5_NATIONAL_BROWSER_SLICE_09.md). D242 identity direction in [product vision](company/PRODUCT_VISION.md) and [visual specification](specification/VISUAL_AND_SYNTHETIC_ASSETS.md).
-- P6: [staged publish](engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md), [validator simplification](engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md). Latest evidence: [Browser CI23 PASS](continuation/BROWSER_CI_23_RESULT.json), [Fast CI05 PASS](continuation/FAST_CI_05_RESULT.json), [Integration CI20 PASS](continuation/INTEGRATION_CI_20_RESULT.json). CI18/19 failures preserved. Live state owns the next task; scorecard owns acceptance.
+- D243: [map-first experience](specification/MAP_FIRST_EXPERIENCE.md), [owner observations](continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md), [R1 slice 30](engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md). Live state owns current browser verification and R2–R4 routing.
+- P6 pre-refinement: [staged publish](engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md), [validator simplification](engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md). Latest evidence: [Browser CI23 PASS](continuation/BROWSER_CI_23_RESULT.json), [Fast CI05 PASS](continuation/FAST_CI_05_RESULT.json), [Integration CI20 PASS](continuation/INTEGRATION_CI_20_RESULT.json). CI18/19 failures preserved. Live state owns the next task; scorecard owns acceptance.
 
 ## Registers, research and preserved evidence
 

@@ -2,6 +2,8 @@
 
 7 December 2026. Owner supplied browser screenshots during the integrated local walkthrough. Reference remote handoff 8ee44b6c7ce3950caef62d681962c45a78dc4c39; exact local checkout and console build/READY output not supplied. Screenshots demonstrate authenticated localhost W1, not independent verification of local source SHA. No screenshot bytes published.
 
+**Historical observation boundary:** pre-refinement owner walkthrough, not the live task. D243 approved full refinement after the feedback below. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) now governs. Original observations and quotations retained; no dispatch, rebuild or replay requested here.
+
 ## Observed
 - Authenticated local workspace and fresh authorised overview; 11 facilities (10 active/1 inactive), 450 employees (449 active/1 inactive), 151 fleet records (149 trucks, 1 commercial van, 1 trailer; 148 available/1 unavailable/1 maintenance/1 inactive). Customer directory count 11. Reference counts match expected national scenario.
 - Legacy overview stock 7, committed event 1, virtual tick 10 match earlier D239 evidence in scorecard. This is bounded legacy-state parity, not proof of all operational custody or a fresh restart.

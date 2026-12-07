@@ -1,6 +1,6 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238–D242, 7 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation; earliest unaccepted phase is P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
+D238–D243, 7 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation and D243 map-first refinement; earliest unaccepted phase remains P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
 
 | Phase | Macro functional acceptance | Current source / evidence |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ P1–P5 four equal exits, P6 three. Source implementation, compile-only or old u
 
 ### Evidence boundary and current functional maturity
 
-Latest owner-observed source is P2-A slice 02; exact local HEAD not independently verified. Hosted Windows and Chromium evidence below is not owner-machine or production acceptance. Full detailed pre-audit history (including every intermediate failure, correction and measurement) remains at the [immutable audit basis](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/7f961604c685ce494ffe4012dd2bff70350541dc/docs/PROJECT_STATUS_CURRENT.md).
+Latest owner evidence includes authenticated national overview, directory/fleet catalogue, legacy stock/custody parity and planning read-only observations; exact local HEAD and console build/READY output not independently verified. Hosted Windows and Chromium evidence below is not owner-machine or production acceptance. Full detailed pre-audit history (including every intermediate failure, correction and measurement) remains at the [immutable audit basis](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/7f961604c685ce494ffe4012dd2bff70350541dc/docs/PROJECT_STATUS_CURRENT.md).
 
 | Capability | Latest consumed evidence | Remaining boundary |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ CI16 failure and correction retained: [failure](continuation/INTEGRATION_CI_16_R
 
 [Current owner walkthrough observations](continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md): local authenticated overview and directory rendering observed; fleet catalogue, stock and planning read-only parity observed; owner rejected disjointed UI, [map-first refinement slice 30](engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md) source prepared; consolidated local review pending. Exact local checkout/build output not yet independently supplied.
 
-Next work and pending CI are routed by [live state](../CONTINUATION_STATE.json). [Current audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) and [previous audit](continuation/DOCUMENT_AUDIT_2026-12-06.md) preserve the documentation review. No macro points added.
+D243 [experience specification](specification/MAP_FIRST_EXPERIENCE.md) defines R1–R4; R1 source published, further refinement and owner UX acceptance pending. Previous owner handoff paused. Next work and CI routed by [live state](../CONTINUATION_STATE.json). [D243 audit](continuation/DOCUMENT_AUDIT_D243_2026-12-07.md) and [previous audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) preserve documentation review. No macro points added.
 
 ## P0 engineering scorecard (historical, frozen)
 

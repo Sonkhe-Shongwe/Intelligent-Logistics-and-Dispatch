@@ -187,19 +187,22 @@
     "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
     "next_action": "Reconcile actual Browser CI24 terminal evidence, including OP_TOWER_DEFAULT_MAP, OP_TOWER_CONTEXT, OP_TOWER_JOURNEY_OVERLAY, OP_TOWER_PACE, committed movement, navigation stop, logout and all retained groups. Correct actual material defects; then R2 cohesive planning and contextual dispatch/recovery; R3 resources/analytics and identity; R4 integrated acceptance. No owner rebuild until coherent handoff.",
     "read": [
+      "docs/specification/MAP_FIRST_EXPERIENCE.md",
+      "docs/continuation/DOCUMENT_AUDIT_D243_2026-12-07.md",
       "docs/engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md",
       "docs/continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
       "src/LaPioche.Recovery/web/ui.js",
       "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/web/ui.css",
       "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
       "Owner approved full refinement; map-first restored at source level, no database or backend changes.",
-      "Existing 12 routes retained; 450 deterministic distinct name pairs and HTML ID preservation checked by source inspection. Hosted verification pending."
+      "Existing 12 routes retained; 450 deterministic distinct name pairs and HTML ID preservation checked by source inspection. Hosted verification pending.",
+      "D243 documentation realigned; one experience specification, historical handoff paused, original requirement, score and active CI fields preserved."
     ],
     "history": {
-      "commit": "12f0ee2bb20313d9d549602d2c1c02d7138cddd7",
+      "commit": "ada72a31a291347fddef1936c736ce07c859ffd4",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

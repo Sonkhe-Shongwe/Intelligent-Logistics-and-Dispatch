@@ -1,8 +1,10 @@
 # P6 | Consolidated local handoff and release readiness
 
+**Historical pre-D243 handoff, currently paused.** Preserve its evidence and dependency inventory; do not activate owner commands until the live task directs a consolidated refinement handoff. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) | [Live state](../../CONTINUATION_STATE.json).
+
 7 December 2026. Hosted build/package/service evidence reconciled; local acceptance and final release not certified. D238/D239/D240/D241/D242, strict R0. The tested application subtree is 3297d5429ba78059ec302dcdf5f55ad8263a8da8, tested HEAD a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363. This checkpoint changes documentation/state only. [Browser CI23](BROWSER_CI_23_RESULT.json) PASS; [Fast CI05](FAST_CI_05_RESULT.json) PASS five cases; [Integration CI20](INTEGRATION_CI_20_RESULT.json) PASS actual publish, 40 retained checks, 6 national, 7 HTTP, 6 closure, 12 scale and 4 process groups. No further CI solely to repeat those results.
 
-## Owner entry: one build and one ordinary launch
+## Previous owner entry (reusable at authorised consolidated handoff)
 
 1. Stop previous host normally (Ctrl+C). Inspect GitHub Desktop local modifications; preserve them. Fetch and pull main only if safe. Use existing canonical checkout, not a new folder.
 2. Open ordinary PowerShell in that checkout. Run `.\Build.bat` and inspect output. Require explicit BUILD SUCCEEDED. If failed or held, stop; report safe error, do not launch stale output, reset database, modify execution policy/trust, or delete retained candidate.
