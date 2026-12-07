@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-21",
-  "source_basis": "b2e504a14b4804cb8ec2ffc2baeb941e4b814e53",
-  "source_tree": "313db0f775aa2a69517e50dddf27499e548b9fff",
-  "scope": "D219/D240/D242 P5 slice 26 stable presentation identity catalogue, directory/fleet/customer/product labels, 450 distinct employee and 151 vehicle labels, disclosure and retained browser, scale and multi-stop regression; no physical/provider acceptance.",
+  "request_id": "BROWSER-CI-22",
+  "source_basis": "33065cde00cedc6b08f9ef9665f2c0c6e8e088b6",
+  "source_tree": "aecceb41e15008ce3a656060997f0795af70e053",
+  "scope": "D219/D240/D242 P5 slice 27 Precision palette, role/status/category/availability filters, reset focus, status labels, initials, sticky table headers and retained browser, scale and multi-stop regression; no physical/provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
