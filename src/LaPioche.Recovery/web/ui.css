@@ -303,3 +303,43 @@ body[data-inventory-enabled="true"] .tower-heading h2{font-size:.97rem;line-heig
   .tower-map-surface #geo-online-panel .actions button{min-height:32px;padding:.25rem .5rem}
   .tower-map-surface #geo-online-panel>.map-provenance{margin:0 .4rem .15rem}
 }
+
+/* D243 CI32 render review: shared workspace composition, not hidden operational evidence. */
+body[data-inventory-enabled="true"].workbench-active main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-items:center;gap:.45rem .7rem;padding:.7rem 1rem}
+body[data-inventory-enabled="true"].workbench-active .intro .eyebrow,body[data-inventory-enabled="true"].workbench-active .intro p{display:none}
+body[data-inventory-enabled="true"].workbench-active .intro h1{font-size:1.42rem;line-height:1.25;margin:0}
+body[data-inventory-enabled="true"].workbench-active #status{margin:0;padding:.3rem .6rem;justify-self:end;font-size:.78rem;max-width:100%;border-radius:4px}
+body[data-inventory-enabled="true"].workbench-active #status:is([data-tone="warning"],[data-tone="error"]){grid-column:1/-1;justify-self:stretch}
+body[data-inventory-enabled="true"].workbench-active #protected{grid-column:1/-1;min-width:0}
+.workbench-header-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.workbench-header-actions .workspace-toolbar{margin:0!important;padding:0!important;border:0!important}
+.workbench-header-actions #workspace-scope{display:none}
+.workbench-header-actions button{min-height:34px;padding:.35rem .65rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics){padding:.8rem 1rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.section-head{margin-bottom:.4rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.section-head .eyebrow{display:none}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.section-head h2{font-size:1.05rem;margin:0}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>p{font-size:.79rem;line-height:1.4;margin:.3rem 0 .55rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.metrics{gap:.55rem;margin:.45rem 0 .7rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.metrics .metric{padding:.5rem .7rem;gap:.15rem;border-radius:7px}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.metrics .metric strong{font-size:1.45rem}
+body[data-inventory-enabled="true"].workbench-active :is(#planning,#simulation,#resources,#analytics)>.metrics .metric span{font-size:.76rem}
+.dispatch-config{margin:.5rem 0;padding:.45rem .6rem;border:1px solid var(--border);border-radius:6px;background:#f8fafc}
+.dispatch-config>summary{color:#244762}
+.dispatch-config h3{margin:.65rem 0 .25rem}
+.dispatch-config p{margin:.25rem 0}
+.dispatch-config .inventory-form{margin:.45rem 0!important}
+#opt-demand-context{margin:.4rem 0;font-size:.85rem}
+.workflow-steps{margin:.4rem 0 .65rem}
+#opt-feedback:empty{display:none}
+#analytics .bi-briefing{margin:.45rem 0;gap:.55rem}
+body[data-inventory-enabled="true"] #analytics .bi-briefing article{padding:.6rem .7rem}
+body[data-inventory-enabled="true"] #analytics .bi-briefing h3{margin:0 0 .3rem;font-size:.87rem}
+#analytics .inventory-form{margin:.5rem 0!important}
+#analytics .bi-scope{padding:.35rem 0}
+#resources .resource-inspection{margin:.4rem 0;padding:.55rem}
+#resources .directory-facets{margin:.4rem 0}
+#simulation .journey-workspace{margin:.45rem 0;padding:.55rem}
+body[data-inventory-enabled="true"].workbench-active #screen-title:focus-visible{outline-offset:2px}
+@media(min-width:1100px){#analytics .bi-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}#analytics .bi-metrics .metric strong{font-size:clamp(.95rem,1.45vw,1.35rem)}}
+@media(max-width:850px){body[data-inventory-enabled="true"].workbench-active main{display:block;padding:.65rem}body[data-inventory-enabled="true"].workbench-active #status{margin:.35rem 0}.workbench-header-actions{justify-content:flex-start}}

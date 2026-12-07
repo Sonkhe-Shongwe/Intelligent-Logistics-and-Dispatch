@@ -384,7 +384,7 @@ try {
         await click("resource-manage");need(await evaluate('document.getElementById("resource-vehicle-admin").open && document.getElementById("resource-vehicle").value==="VEH-01" && document.activeElement.id==="resource-vehicle"'),"OP_RESOURCE_EXACT_ADMIN_TARGET");
         await click("resource-mode-driver");need(await evaluate('!document.getElementById("resource-pane-driver").hidden && document.getElementById("resource-pane-vehicle").hidden && document.getElementById("resource-mode-driver-count").textContent==="0"'),"OP_RESOURCE_DRIVER_FOCUS");
         await click("resource-mode-vehicle");await click("resource-reset");
-        await evaluate('window.scrollTo(0,0)');await visualEvidence("resources-1366x768");
+        await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("resource-mode-vehicle").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="resources-toolbar-slot"'),"OP_RESOURCE_FIRST_VIEW");await visualEvidence("resources-1366x768");
         need(await evaluate('document.getElementById("resource-filter").value==="" && document.querySelectorAll("#resource-vehicles tr").length>1'),"OP_RESOURCE_FILTER_RESET");
         need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
         await screen("customers");
@@ -398,7 +398,7 @@ try {
         const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
         need(await evaluate(text("bi-demand","360")+' && '+text("bi-delivered","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-cost-km","N/A")),"OP_INITIAL_KPI");
         need(await evaluate('!document.getElementById("bi-pane-service").hidden && document.getElementById("bi-pane-cost").hidden && document.getElementById("bi-pane-recovery").hidden'),"OP_BI_SERVICE_FOCUS");
-        await evaluate('window.scrollTo(0,0)');await visualEvidence("analytics-1366x768");
+        await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("bi-view-service").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="analytics-toolbar-slot"'),"OP_BI_FIRST_VIEW");await visualEvidence("analytics-1366x768");
         await click("bi-view-recovery");need(await evaluate('!document.getElementById("bi-pane-recovery").hidden && document.getElementById("bi-pane-service").hidden && document.getElementById("bi-demand").textContent==="360"'),"OP_BI_RECOVERY_SCOPE");await click("bi-view-service");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("360 outstanding") && !document.getElementById("bi-order-detail").open && !document.getElementById("bi-export-orders").disabled'),"OP_BI_DECISION_BRIEF");
         await choose("bi-facility","NAT-FAC-001");await choose("bi-lot","LOT-001");
@@ -489,7 +489,9 @@ try {
         need(await evaluate('document.getElementById("opt-results").hidden && document.getElementById("opt-step-demand").getAttribute("aria-current")==="step"'),"OP_OPT_INITIAL_STEP");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
-        await screen("planning");await evaluate('window.scrollTo(0,0)');await visualEvidence("planning-comparison-1366x768");await screen("intelligence");
+        await screen("planning");await evaluate('window.scrollTo(0,0)');
+        need(await evaluate('!document.getElementById("opt-config").open && document.getElementById("workspace-toolbar").parentElement.id==="planning-toolbar-slot" && document.getElementById("opt-strategy-cards").getBoundingClientRect().top<innerHeight-100'),"OP_COMPARISON_FIRST_VIEW");
+        await visualEvidence("planning-comparison-1366x768");await screen("intelligence");
         need(await evaluate('!document.getElementById("opt-results").hidden && document.querySelectorAll("#opt-strategy-cards article").length===2 && document.getElementById("opt-step-review").getAttribute("aria-current")==="step"'),"OP_OPT_REVIEW_STEP");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
@@ -520,7 +522,7 @@ try {
         await evaluate('document.getElementById("sim-inspection").checked=true');await click("sim-start");
         await waitExpr(idle+' && '+text("sim-open","1")+' && document.querySelector("#sim-journeys").textContent.includes("Outbound")',"OP_JOURNEY_STARTED");
         need(await evaluate('!document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-depart").hidden && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)), "OP_START_EXACT_FOCUSED");
-        await evaluate('window.scrollTo(0,0)');await visualEvidence("journey-single-1366x768");
+        await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("journey-pane-single").getBoundingClientRect().top<innerHeight-100 && document.getElementById("workspace-toolbar").parentElement.id==="simulation-toolbar-slot"'),"OP_JOURNEY_FIRST_VIEW");await visualEvidence("journey-single-1366x768");
         need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Outbound") && document.getElementById("sim-reason").disabled===false && document.getElementById("sim-cases").disabled && document.getElementById("sim-replacement").disabled'),"OP_JOURNEY_CONTEXT_FIELDS");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));

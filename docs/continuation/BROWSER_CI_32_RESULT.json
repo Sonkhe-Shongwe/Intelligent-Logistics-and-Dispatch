@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-32",
+  "result": "PASS",
+  "tested_head": "b36f299402192f13eb3ecbf0bb43407ce8641563",
+  "source_basis": "36462ba1f0d09f93e42d166b991f72575deb03b8",
+  "source_tree": "e20dc85f8048d9a0ed1170974c4528f13a5c10aa",
+  "run_id": 47895982791,
+  "job_id": 146898536823,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 6.74,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 81412,
+        "chunks": 14,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Compact header; map dominates upper viewport; local overlay has no online basemap. Lower map/legend and journey controls still require scroll."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 74364,
+        "chunks": 13,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Passes viewport threshold; narrow inspector and lower map still scroll. Local overlay only."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 104152,
+        "chunks": 18,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Repeated header/status and large KPI cards push actual strategy cards below viewport despite review step selected."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 105660,
+        "chunks": 18,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Active single-stop mode confirmed; task form lies below initial viewport due to repeated chrome and tall metrics."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 103724,
+        "chunks": 18,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Exact vehicle inspected; matching record modes and lists below viewport; header and KPI spacing too large."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 116068,
+        "chunks": 20,
+        "retrieval": "Verified ordered chunks, length and JPEG signature; actual image decoded and inspected",
+        "review": "Shared filters and briefing visible; KPIs and view controls below fold. Initial layout too vertically stacked."
+      }
+    ],
+    "not_captured": [],
+    "developer_review": "All six actual synthetic screenshots inspected. Map threshold met, remaining four workspaces need shared header and content density refinement. No subjective approval or actual online provider imagery."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

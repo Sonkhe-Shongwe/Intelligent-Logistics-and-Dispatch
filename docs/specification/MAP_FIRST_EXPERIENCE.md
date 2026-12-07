@@ -70,3 +70,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 38](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md) adds focused resource/analytics workbenches, direct inspection and automated visual evidence relay. The combined slices 36–38 are ready for one integrated hosted verification batch; actual render and acceptance pending.
 
 [CI31 actual render review](../continuation/BROWSER_CI_31_RESULT.json): 1366×600 passed map-first layout; 1024×600 missed the 52% map-top limit by 5px. Correct compact desktop spacing, capture both views before unchanged gate. Actual synthetic screenshot relay verified for first capture; remaining views not reached. No owner review.
+
+[CI32 actual screenshot review](../continuation/BROWSER_CI_32_RESULT.json) verified all six captures and integrated tests. [Slice 39](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md) responds to the repeated workspace chrome and below-fold task controls. Preserve warning visibility, authorised data and all confirmation gates; further refinement and fresh automated evidence required.

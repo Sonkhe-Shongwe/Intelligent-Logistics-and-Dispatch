@@ -155,7 +155,9 @@ function renderScreen(focus=false){
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
     if(inventoryEnabled){
         document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
-        const toolbar=$("workspace-toolbar"),toolbarTarget=authorised&&route==="intelligence"?$("tower-toolbar-slot"):$("protected");
+        const workbench=authorised&&["planning","simulation","resources","analytics"].includes(route);
+        document.body.classList.toggle("workbench-active",workbench);
+        const toolbar=$("workspace-toolbar"),toolbarTarget=authorised&&route==="intelligence"?$("tower-toolbar-slot"):workbench?$(route+"-toolbar-slot"):$("protected");
         if(toolbar.parentElement!==toolbarTarget)toolbarTarget.prepend(toolbar);
         const planningTarget=route==="planning"?$("planning-intelligence-slot"):$("tower-planning-slot");
         if($("tower-planning").parentElement!==planningTarget)planningTarget.append($("tower-planning"));
@@ -560,7 +562,7 @@ async function openGeographicMap(){
 }
 
 function clearOptimiser(){
-    optimisePreview=null;optimiseInputs=null;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
+    optimisePreview=null;optimiseInputs=null;$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
     for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
     $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";$("multi-offer").replaceChildren();$("multi-publish").dataset.allowed="false";$("multi-publish-confirm").checked=false;
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
@@ -1374,7 +1376,7 @@ if(inventoryEnabled){
         const body=readOptimiseInputs();if(!body){$("opt-feedback").textContent="Choose a valid horizon with an end after its start.";return;}
         action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/preview","POST",body);if(denied(r))return;
             if(r.status!==200||!r.data?.result){$("opt-feedback").textContent="Cannot compare: "+(r.data?.outcome??"unavailable");return;}
-            optimiseInputs=body;optimisePreview=r.data.result;renderOptimiser();$("opt-feedback").textContent="Preview only. "+optimisePreview.provenance;});
+            optimiseInputs=body;optimisePreview=r.data.result;$("opt-config").open=false;renderOptimiser();$("opt-feedback").textContent="Preview only. "+optimisePreview.provenance;});
     });
     $("multi-route").addEventListener("change",multiControls);
     $("multi-kind").addEventListener("change",multiControls);
