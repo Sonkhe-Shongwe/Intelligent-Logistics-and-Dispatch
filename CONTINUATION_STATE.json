@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-PRODUCT-POLISH-SLICE-35",
-    "parent_sha": "1036499377391109ab77a8d98d7838d9b93d289b",
+    "id": "D243-PRODUCT-POLISH-BROWSER-CI-29-REQUEST",
+    "parent_sha": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
     "date": "2026-12-07",
-    "scope": "Resource inspection and exact administration context, outcome-led analytics, progressive detail and integrated slice 34/35 browser assertions; source only.",
-    "state": "COMPLETE"
+    "scope": "D243 integrated slices 34 and 35: dispatch review/approval stages, contextual journey action fields, filtered resource inspection and exact management target, outcome-led BI initial/empty/unavailable, retained browser groups and server oracles; no physical/live provider or actual visual acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
     "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Request one existing verified-R0 Browser CI29 on the exact current application subtree, reconcile terminal outcome and correct demonstrated defects. Review actual renders before renewed integrated owner acceptance; preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15, no replay or intermediate owner rebuild.",
+    "next_action": "Reconcile actual terminal Browser CI29 on the exact application subtree, correct demonstrated defects, and complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
     "read": [
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md",
@@ -218,7 +218,7 @@
       "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet."
     ],
     "history": {
-      "commit": "1036499377391109ab77a8d98d7838d9b93d289b",
+      "commit": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -585,12 +585,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-28",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-29",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
-    "source_tree": "94b730f4b8b98e5dfa2e8214eb1857044dada2dc",
+    "source_basis": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
+    "source_tree": "dfc6ea6bdb57e64b75775ecd8398549308f26446",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -600,17 +600,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
+      "commit": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "7361fc5800b0b73b309209ac64f0d76ca490411f",
-    "run_id": 47880451478,
-    "job_id": 146843441643,
-    "receipt": "docs/continuation/BROWSER_CI_28_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
