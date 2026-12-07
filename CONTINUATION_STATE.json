@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-CI18-DIAGNOSIS",
-    "parent_sha": "f43d2e16b661e77c366422112b4480b35411bce6",
+    "id": "D240-P6-INTEGRATION-CI-19-REQUEST",
+    "parent_sha": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
     "date": "2026-12-07",
-    "scope": "Consume actual CI18 FAIL; capture explicit command process exit and exact validator diagnostic for both negative and positive checks.",
-    "state": "COMPLETE"
+    "scope": "D218/D240 P6 CI18 correction: explicit cmd.exe child process exit code and exact diagnostic for valid/missing/modified/restored framework-dependent publish (0/1/1/0); native integrity and retained synthetic service and independent-process recovery checks. No replay, artifacts, owner physical or provider acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PUBLISH-VALIDATOR-EXIT",
     "status": "READY",
     "scope": "Verify corrected explicit Windows process exit transport and retained integration/process tests before owner handoff.",
-    "next_action": "Request Integration CI19; reconcile actual P6_VALIDATOR_EXIT and P6_PUBLISH_PASS, then retained service and process groups; no replay or owner data changes.",
+    "next_action": "Reconcile actual Integration CI19 terminal evidence, four P6_VALIDATOR_EXIT results and P6_PUBLISH_PASS, then retained service and process groups. Correct any real defects without replay. Then consolidated owner-local build/test, rights and release readiness. No release approval.",
     "read": [
       "docs/engineering/P6_INTEGRATION_CI18_PACKAGING_DIAGNOSIS.md",
       "docs/continuation/INTEGRATION_CI_18_RESULT.json",
@@ -536,11 +536,11 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-18",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-19",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+    "source_basis": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
     "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
     "additional_expenditure_zar": 0,
     "eligibility": {
@@ -551,17 +551,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+      "commit": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "f43d2e16b661e77c366422112b4480b35411bce6",
-    "run_id": 47843108444,
-    "job_id": 146711676511,
-    "receipt": "docs/continuation/INTEGRATION_CI_18_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",

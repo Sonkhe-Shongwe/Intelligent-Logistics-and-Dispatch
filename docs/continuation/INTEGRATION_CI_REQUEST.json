@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-18",
-  "source_basis": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+  "request_id": "INTEGRATION-CI-19",
+  "source_basis": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
   "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
-  "scope": "D218/D240 P6 slice 29 framework-dependent Windows x64 publish layout, native hash, required content byte parity, missing and modified file rejection using shared batch validator; retained synthetic national service and independent process recovery regression. No artifact upload, actual owner promotion, physical/provider acceptance.",
+  "scope": "D218/D240 P6 CI18 correction: explicit cmd.exe child process exit code and exact diagnostic for valid/missing/modified/restored framework-dependent publish (0/1/1/0); native integrity and retained synthetic service and independent-process recovery checks. No replay, artifacts, owner physical or provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
