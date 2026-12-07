@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-MULTI-STOP-GEOGRAPHY",
-    "parent_sha": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
+    "id": "D240-P3-P4-BROWSER-CI-15-REQUEST",
+    "parent_sha": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
     "date": "2026-12-07",
-    "scope": "Consume CI14 and integrate multi-stop committed movement into shared paged journey board and geographic view, M06 browser verification source.",
-    "state": "RECONCILED"
+    "scope": "D219/D240/D241 multi-stop committed geographic movement M06 on shared journey board and existing MapLibre renderer, retained M01–M05, operational and scale groups; no live-provider or physical acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-MOVEMENT",
     "status": "READY",
     "scope": "Verify ordered three-leg positions, pause, handover, route inspection, filter and closure on shared geographic renderer.",
-    "next_action": "Request Browser CI15, reconcile M06 and retained groups, then unified BI and stronger routing, D242 identity refinement before owner handoff.",
+    "next_action": "Reconcile Browser CI15 terminal evidence and correct any defects, then unified BI, stronger routing and D242 identity refinement before consolidated owner testing.",
     "read": [
       "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md",
       "src/LaPioche.Recovery/web/ui.js",
@@ -566,12 +566,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-14",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-15",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "93ccb420925ad28146084fd49b9306fc2a120c3d",
-    "source_tree": "bf5409e1c292ed2110a0dcf94f82e6f3ea9f95d0",
+    "source_basis": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
+    "source_tree": "90090ed1a1c7b49aa62f33a03596e037fca24abb",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,17 +581,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "93ccb420925ad28146084fd49b9306fc2a120c3d",
+      "commit": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
-    "run_id": 47823811593,
-    "job_id": 146644813764,
-    "receipt": "docs/continuation/BROWSER_CI_14_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

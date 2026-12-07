@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-14",
-  "source_basis": "93ccb420925ad28146084fd49b9306fc2a120c3d",
-  "source_tree": "bf5409e1c292ed2110a0dcf94f82e6f3ea9f95d0",
-  "scope": "D219/D240/D241 existing real-browser two-stop workflow expanded with M04 breakdown repair resume and M05 replacement reload custody; retained M01 M02 M03, existing operational and scale checks and independent persisted maintenance oracle; no physical or live-provider acceptance.",
+  "request_id": "BROWSER-CI-15",
+  "source_basis": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
+  "source_tree": "90090ed1a1c7b49aa62f33a03596e037fca24abb",
+  "scope": "D219/D240/D241 multi-stop committed geographic movement M06 on shared journey board and existing MapLibre renderer, retained M01–M05, operational and scale groups; no live-provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
