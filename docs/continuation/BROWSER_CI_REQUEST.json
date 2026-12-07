@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-17",
-  "source_basis": "1b9cd6dec2148dded43ff2da95786e2e1af669a3",
-  "source_tree": "3f81f3a1bf1af305f6dfa8d95c8bdf017c8305ca",
-  "scope": "D219/D240 P5 slice 23 unified single/two-stop journey KPIs, filtered trip CSV, recorded fuel-volume coverage and persisted multi-stop recovery, M07 plus retained browser and independent server oracles; no physical/provider acceptance.",
+  "request_id": "BROWSER-CI-18",
+  "source_basis": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
+  "source_tree": "ea5e159245836df14514515179468869eaee30e5",
+  "scope": "D219/D240 P5 slice 23 unified journey BI regression after bounded Chrome startup correction; retained browser, scale, multi-stop M01–M07 and independent server oracles. No live-provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

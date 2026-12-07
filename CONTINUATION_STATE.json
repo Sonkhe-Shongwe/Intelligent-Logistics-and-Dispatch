@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-BROWSER-CI17-STARTUP-CORRECTION",
-    "parent_sha": "cd171589ffdcd9340495ccae011e01fbd7f204da",
+    "id": "D240-P5-BROWSER-CI-18-REQUEST",
+    "parent_sha": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI17 failure and correct bounded Chrome readiness diagnostics before fresh regression.",
-    "state": "COMPLETE"
+    "scope": "D219/D240 P5 slice 23 unified journey BI regression after bounded Chrome startup correction; retained browser, scale, multi-stop M01–M07 and independent server oracles. No live-provider or physical acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P5-UNIFIED-JOURNEY-BI",
     "status": "READY",
     "scope": "Verify slice 23 unified analytics after CI17 browser startup timeout.",
-    "next_action": "Request fresh Browser CI18; reconcile actual terminal evidence, then extend cost versions, routing and D242 refinement.",
+    "next_action": "Reconcile actual Browser CI18 terminal evidence without replay; diagnose any material failure; then extend cost versions, routing and D242 identity/refinement.",
     "read": [
       "docs/engineering/P5_BROWSER_CI17_STARTUP_DIAGNOSIS.md",
       "docs/continuation/BROWSER_CI_17_RESULT.json",
@@ -565,12 +565,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-17",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-18",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "1b9cd6dec2148dded43ff2da95786e2e1af669a3",
-    "source_tree": "3f81f3a1bf1af305f6dfa8d95c8bdf017c8305ca",
+    "source_basis": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
+    "source_tree": "ea5e159245836df14514515179468869eaee30e5",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -580,17 +580,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "1b9cd6dec2148dded43ff2da95786e2e1af669a3",
+      "commit": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "cd171589ffdcd9340495ccae011e01fbd7f204da",
-    "run_id": 47829337479,
-    "job_id": 146663790944,
-    "receipt": "docs/continuation/BROWSER_CI_17_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
