@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-MAP-FIRST-OWNER-UX-REVIEW",
-    "parent_sha": "f7be94d9b6a176c0b8669b093179cc6166369072",
+    "id": "D243-P6-MAP-FIRST-REFINEMENT-SLICE-30",
+    "parent_sha": "12f0ee2bb20313d9d549602d2c1c02d7138cddd7",
     "date": "2026-12-07",
-    "scope": "Preserve local fleet/inventory/planning evidence and owner map-first feedback; design review only.",
+    "scope": "Map-first default, five areas, map inspector and committed journeys, shared simulation controls, progressive disclosure and identity diversity.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,31 +182,24 @@
     ]
   },
   "task": {
-    "id": "P6-MAP-FIRST-EXPERIENCE-REVIEW",
+    "id": "P6-MAP-FIRST-REFINEMENT",
     "status": "READY",
-    "scope": "Consolidated owner-local launch, persistence, operational walkthrough, physical offline/reconnect, rights and demo evidence; no release certification.",
-    "next_action": "Discuss map-first control tower information architecture and inspect actual current map read-only before proposing concrete redesign; owner feedback on disjointed controls is material. No dispatch publication, UI change or further CI until experience review; preserve all capabilities and data.",
+    "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
+    "next_action": "Request Browser CI24 on slice 30; reconcile actual evidence, fix material defects, then R2 cohesive planning and contextual dispatch/recovery, R3 resources/analytics usability, R4 integrated acceptance. No owner rebuild until coherent refinement handoff.",
     "read": [
+      "docs/engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md",
       "docs/continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md",
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/continuation/LOCAL_DEVELOPMENT.md",
-      "docs/continuation/INTEGRATION_CI_20_RESULT.json",
-      "docs/continuation/BROWSER_CI_23_RESULT.json",
-      "docs/continuation/FAST_CI_05_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/web/index.html",
+      "src/LaPioche.Recovery/web/ui.css",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "CI20 PASS_CONSUMED: real Windows publish, native/core checks, retained service and four process recovery groups; actual owner build not run.",
-      "All 13 current NuGet pins reconciled with lock; historical licence declarations, exact release composition and notices remain held.",
-      "D240 integrated owner handoff ready; no macro points added.",
-      "Owner screenshots verify authenticated localhost W1 and national reference counts, bounded legacy stock/event/tick parity, operations directory and portrait 55/80 allocation. Exact local SHA and console build not supplied.",
-      "Owner requests diverse employee surnames and varied facility names; queued for consolidated refinement, no scope/data change.",
-      "Owner fleet catalogue, legacy stock/consignment parity and planning read-only observations recorded.",
-      "Owner flags disjointed intimidating UI and map relegated to module; restore original map-first product direction through experience review."
+      "Owner approved full refinement; map-first restored at source level, no database or backend changes.",
+      "Existing 12 routes retained; 450 deterministic distinct name pairs and HTML ID preservation checked by source inspection. Hosted verification pending."
     ],
     "history": {
-      "commit": "f7be94d9b6a176c0b8669b093179cc6166369072",
+      "commit": "12f0ee2bb20313d9d549602d2c1c02d7138cddd7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

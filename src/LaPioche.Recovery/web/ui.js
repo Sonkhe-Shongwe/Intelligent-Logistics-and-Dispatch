@@ -11,9 +11,10 @@ const identityCities=["Gqeberha","Bloemfontein","Pietermaritzburg","Polokwane","
 const identityCustomers=["Aloe Ridge Markets","Acacia Basket Retail","Coral Bay Foods","Marula Gate Grocers","Fern Valley Stores","Kudu Crest Wholesale","Quartz Plains Retail","Protea Harbour Markets"];
 const identityGiven=["Ayanda","Naledi","Thabo","Lerato","Sibusiso","Zanele","Kabelo","Nomsa","Mandla","Refilwe","Sipho","Nokuthula","Tshepo","Bongani","Nandi","Lindiwe","Mpho","Katlego","Themba","Palesa","Siyabonga","Karabo","Nosipho","Tebogo","Lungile"];
 const identitySurnames=["Mokoena","Dlamini","Mahlangu","Ndlovu","Maseko","Mthembu","Molefe","Nkosi","Mabaso","Motaung","Mkhize","Msimang","Mokoagodi","Mabena","Masondo","Mahlase","Mothibi","Mofokeng"];
-const identityPerson=i=>identityGiven[(i-1)%25]+" "+identitySurnames[Math.floor((i-1)/25)];
+const identityPerson=i=>{const k=i-1,g=k%25;return identityGiven[g]+" "+identitySurnames[(Math.floor(k/25)+7*g)%18];};
+const identityFacilityLabels=["Bayview Distribution Centre, Gqeberha","Central Plains Hub, Bloemfontein","Midlands Distribution Centre, Pietermaritzburg","Marula Gate Depot, Polokwane","Lowveld Logistics Depot, Mbombela","Platinum Belt Hub, Rustenburg","Diamond Fields Depot, Kimberley","Atlantic Gateway DC, Cape Town"];
 const identityFixed={
-    "FAC-01":["Fictional Atlas Works","LaPioché Gauteng Manufacturing & DC"],"FAC-02":["Fictional Cedar Depot","LaPioché Cedar East Depot"],"FAC-03":["Fictional Harbour Distribution Centre","LaPioché Durban Harbour DC"],
+    "FAC-01":["Fictional Atlas Works","Highveld Manufacturing Hub"],"FAC-02":["Fictional Cedar Depot","Cedar East Depot"],"FAC-03":["Fictional Harbour Distribution Centre","Durban Harbour Distribution Centre"],
     "CUS-01":["Fictional Atlas Retail","Atlas Junction Markets"],"CUS-02":["Fictional Cedar Stores","Cedar Valley Stores"],"CUS-03":["Fictional Birch Wholesale","Birch Coast Wholesale"],
     "VEH-01":["Fictional Atlas Truck","Mercedes-Benz Actros · LP-T001"],"VEH-02":["Fictional Cedar Trailer","Dry-freight trailer · LP-R001"],"VEH-03":["Fictional Birch Van","Toyota Hiace · LP-V001"],"VEH-04":["Fictional Maple Truck","Isuzu F-Series · LP-T002"],"VEH-05":["Fictional Atlas Spare","MAN TGS · LP-T003"],
     "SKU-001":["Fictional bottled water","LaPioché Pure Spring Water"],"SKU-002":["Fictional canned food","LaPioché Pantry Canned Foods"],"SKU-003":["Fictional paper supplies","LaPioché Essentials Paper Supplies"],
@@ -26,9 +27,9 @@ function identityLabel(id,name){
     if(m){const i=Number(m[1]);if(name==="Fictional "+(i<=3?"Employee":"Driver")+" 0"+i)return identityPerson(i);}
     m=/^NAT-(FAC|CUS|DRV|TRK|LOC)-(\d{3})$/.exec(id);
     if(m){const i=Number(m[2]),site=identitySites[i-1],serial=m[2];
-        if(m[1]==="FAC"&&site&&name==="Fictional "+site+" Depot")return "LaPioché "+identityCities[i-1]+" DC";
+        if(m[1]==="FAC"&&site&&name==="Fictional "+site+" Depot")return identityFacilityLabels[i-1];
         if(m[1]==="CUS"&&site&&name==="Fictional "+site+" Retail")return identityCustomers[i-1];
-        if(m[1]==="LOC"&&site&&name==="Fictional "+site+" Depot warehouse")return identityCities[i-1]+" distribution warehouse";
+        if(m[1]==="LOC"&&site&&name==="Fictional "+site+" Depot warehouse")return identityFacilityLabels[i-1]+" warehouse";
         if(m[1]==="DRV"&&i>=1&&i<=16&&name==="Fictional National Driver "+serial)return identityPerson(i+6);
         if(m[1]==="TRK"&&i>=1&&i<=16&&name==="Fictional National Truck "+serial)return identityTruck(i+3);
     }
@@ -102,22 +103,31 @@ if(inventoryEnabled){
     screenNames.set("resources","Fleet & workforce");$("resources").setAttribute("data-workspace-screen","");
     const resourceLink=document.createElement("a");resourceLink.href="#resources";resourceLink.textContent="Fleet & workforce";
     $("workspace-nav").insertBefore(resourceLink,$("workspace-nav").querySelector('a[href="#customers"]'));
-    const groups=[["Control",["overview","simulation"]],["Distribution",["inventory","planning","intelligence"]],["Resources",["directory","fleet","resources","customers"]],["Intelligence",["analytics"]],["System",["dispatch","recovery"]]];
+    const groups=[["Control tower",["intelligence","overview","simulation"]],["Planning",["planning"]],["Resources",["inventory","directory","fleet","resources","customers"]],["Analytics",["analytics"]],["Settings",["dispatch","recovery"]]];
     const nav=$("workspace-nav"),links=new Map([...nav.querySelectorAll("a")].map(a=>[a.hash.slice(1),a]));
     const fragment=document.createDocumentFragment();
     for(const [name,routes] of groups){
         const group=document.createElement("div");group.className="nav-group";
-        const heading=document.createElement("span");heading.className="nav-group-title";heading.textContent=name;group.append(heading);
-        for(const route of routes)group.append(links.get(route));
+        if(routes.length===1){links.get(routes[0]).textContent=name;group.append(links.get(routes[0]));}
+        else{
+            const detail=document.createElement("details");detail.className="nav-subgroup";const heading=document.createElement("summary");
+            const tower=routes[0]==="intelligence";
+            if(tower){links.get("intelligence").textContent=name;group.append(links.get("intelligence"));}
+            heading.textContent=tower?"Tower details":name;detail.append(heading);
+            for(const route of tower?routes.slice(1):routes)detail.append(links.get(route));group.append(detail);
+        }
         fragment.append(group);
     }
     nav.replaceChildren(fragment);
+    screenNames.set("intelligence","Control tower");screenNames.set("planning","Planning");screenNames.set("analytics","Analytics");
+    links.get("overview").textContent="Network overview";links.get("simulation").textContent="Journey details";
     $("workspace-name").textContent="W1 · National operations";
     $("workspace-note").textContent="Local control tower · W1";$("demo-disclosure").hidden=false;
     $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";
-    $("workspace-description").textContent="Plan distribution, manage resources and monitor simulated operations. Road routing and actual costs are unavailable.";
+    $("workspace-description").textContent="Monitor distribution, plan deliveries and manage simulated journeys.";
     $("workspace-scope").textContent="Workspace W1 · Simulated operations";
     $("ops-overview").hidden=false;$("ops-foundation").append($("foundation-overview"));
+    $("tower-metrics").append($("ops-overview").querySelector(".ops-metrics"));
     for(const id of ["directory","fleet","customer"])$(id+"-facets").hidden=false;
     for(const id of ["visual-model-catalogue","visual-portrait-catalogue"])$(id).hidden=false;
     for(const [id,cls,name] of visualModelSlots){const opt=document.createElement("option");opt.value=id;opt.textContent=name??cls+" · "+id+" (unassigned slot)";$("fleet-model").append(opt);}
@@ -134,16 +144,22 @@ const navLinks=[...$("workspace-nav").querySelectorAll("a")];
 function renderScreen(focus=false){
     const requested=location.hash.slice(1);
     const authorised=current==="ready";
-    const route=screenNames.has(requested)?requested:"overview";
-    if((authorised&&requested!==route)||((current==="signin"||current==="forbidden")&&requested!=="overview"))
-        history.replaceState(null,"", "#overview");
+    const home=inventoryEnabled?"intelligence":"overview";
+    const route=screenNames.has(requested)?requested:home;
+    if((authorised&&requested!==route)||((current==="signin"||current==="forbidden")&&requested!==home))history.replaceState(null,"", "#"+home);
     screens.forEach(el=>{el.hidden=!authorised||el.id!==route;});
     navLinks.forEach(link=>{
-        if(authorised&&link.getAttribute("href")==="#"+route)link.setAttribute("aria-current","page");
+        if(authorised&&link.getAttribute("href")==="#"+route){link.setAttribute("aria-current","page");const group=link.closest("details");if(group)group.open=true;}
         else link.removeAttribute("aria-current");
     });
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
-    if(focus&&authorised)$("screen-title").focus();
+    if(inventoryEnabled){
+        document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
+        const target=route==="intelligence"?$("tower-clock-slot"):$("sim-clock-slot");
+        if($("clock-controls").parentElement!==target)target.append($("clock-controls"));
+        for(const detail of $("workspace-nav").querySelectorAll("details"))if(!detail.querySelector("[aria-current]"))detail.open=false;
+    }
+    if(focus&&authorised){$("screen-title").focus();window.scrollTo(0,0);}
     if(inventoryEnabled&&authorised)document.title=screenNames.get(route)+" | LaPioché Logistique";
 }
 window.addEventListener("hashchange",()=>renderScreen(true));
@@ -306,7 +322,7 @@ function renderInventory(data){
     directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.delivered?"Delivered custody":l.active?"Active":"Inactive"]),3);
     directoryRows("inventory-consignments",data.consignments.map(c=>[short(c.id),c.lot,name(c.source),name(c.destination),c.dispatched,c.received,c.returned,remaining(c),remaining(c)===0?"Reconciled":c.received||c.returned?"Partially reconciled":"In transit"]),9);
     const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned",shipment_depart:"Shipment departure",shipment_deliver:"Customer delivery",shipment_return:"Shipment return"};
-    directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString()]),8);
+    directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString("en-ZA")]),8);
     for(const prefix of ["transfer","receipt","dispatch"])inventoryOptions(prefix+"-lot",data.lots,l=>l.id+" · "+l.product);
     for(const id of ["transfer-source","receipt-destination","dispatch-source"])inventoryOptions(id,inventoryLocations,l=>l.name);
     $("receipt-submit").dataset.allowed=String(inventoryLocations.length>0&&data.lots.length>0);
@@ -347,7 +363,7 @@ async function loadResources(){
         $("resource-maintenance-count").textContent=d.maintenance.filter(m=>!m.closedUtc).length;
         directoryRows("resource-vehicles",d.vehicles.map(v=>[v.id,v.name,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.reason]),7);
         directoryRows("resource-drivers",d.drivers.map(v=>[v.id,v.name,v.facility,v.credential,v.expiry,v.onDuty?"On duty":"Off duty",v.reason]),7);
-        const date=v=>v?new Date(v).toLocaleString():"Open";
+        const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open";
         directoryRows("resource-maintenance",d.maintenance.map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
         const vehicles=d.vehicles.filter(v=>v.availability!=="Inactive");
         inventoryOptions("resource-vehicle",vehicles,v=>v.id+" · "+v.name);
@@ -372,7 +388,7 @@ async function loadPlanning(){
         const r=await request("/api/planning/W1");if(denied(r))return;
         const d=r.data;if(r.status!==200||!d||!["orders","plans","shifts","shipments"].every(k=>Array.isArray(d[k])))throw Error("Planning unavailable");
         const orders=d.orders.filter(o=>o.status==="Reserved"),plans=d.plans.filter(p=>p.status==="Published");
-        const short=id=>id.slice(0,8),date=v=>new Date(v).toLocaleString(),money=c=>(c/100).toFixed(2);
+        const short=id=>id.slice(0,8),date=v=>new Date(v).toLocaleString("en-ZA"),money=c=>(c/100).toFixed(2);
         $("planning-reserved").textContent=orders.reduce((sum,o)=>sum+o.reserved,0);
         const multi=(d.multiRoutes??[]).filter(r=>r.stage!=="Cancelled");
         $("planning-published").textContent=plans.length+multi.length;
@@ -403,7 +419,7 @@ let geography=null,optimisePreview=null,optimiseInputs=null;
 let geographicMap=null,mapEpoch=0,mapProvider=false,mapFacts=null;
 function closeGeographicMap(){mapEpoch++;geographicMap?.destroy();geographicMap=null;mapProvider=false;mapFacts=null;$("geo-online-panel").hidden=true;$("geo-open-map").dataset.allowed=String(!!geography);$("geo-online").dataset.allowed="false";$("geo-map-state").textContent="Geographic view closed.";controls();}
 async function openGeographicMap(){
-    if(!geography||current!=="ready"||geographicMap||$("intelligence").hidden)return;
+    if(!geography||current!=="ready"||geographicMap||!$("geo-online-panel").hidden||$("intelligence").hidden)return;
     const epoch=++mapEpoch;const valid=()=>epoch===mapEpoch&&current==="ready"&&!!geography&&!$("intelligence").hidden;
     $("geo-online-panel").hidden=false;$("geo-map-state").textContent="Loading local renderer…";$("geo-open-map").dataset.allowed="false";controls();
     try{
@@ -411,7 +427,7 @@ async function openGeographicMap(){
         mapProvider=response.data.provider===true;
         if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
         const module=await import("/operational-map.mjs");if(!valid())return;
-        geographicMap=module.createOperationalMap($("geo-basemap"),message=>{if(valid())$("geo-map-state").textContent=message;},key=>{if(valid()&&[...$("geo-node").options].some(o=>o.value===key)){$("geo-node").value=key;renderGeography();}});
+        geographicMap=module.createOperationalMap($("geo-basemap"),message=>{if(valid())$("geo-map-state").textContent=message;},key=>{if(!valid())return;if([...$("geo-node").options].some(o=>o.value===key)){$("tower-journey").value="";$("geo-node").value=key;renderGeography();}else if([...$("tower-journey").options].some(o=>o.value===key)){$("geo-node").value="";$("tower-journey").value=key;renderGeography();}});
         geographicMap.reset();$("geo-online").dataset.allowed=String(mapProvider);renderGeography();controls();
     }catch{if(valid()){closeGeographicMap();$("geo-map-state").textContent="Map renderer unavailable. Coordinate grid remains available.";}}
 }
@@ -427,7 +443,7 @@ function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
     geography=null;closeGeographicMap();closeJourneyGeography();
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node","geo-demand-rows","geo-origin","geo-destination"])$(id).replaceChildren();
-    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";$("geo-demand-summary").textContent="No authorised demand snapshot";$("geo-estimate-result").textContent="No authorised route estimate";
+    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised network selected.";$("tower-positioned").textContent="";$("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";$("geo-demand-summary").textContent="No authorised demand snapshot";$("geo-estimate-result").textContent="No authorised route estimate";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
 }
 function renderRouteEstimate(){
@@ -454,6 +470,7 @@ function renderGeography(){
     $("geo-node").value=nodes.some(n=>key(n)===selected)?selected:"";
     const chosen=nodes.find(n=>key(n)===$("geo-node").value);
     const hasCoordinate=n=>Number.isFinite(n?.latitude)&&Number.isFinite(n?.longitude)&&n.latitude>=-90&&n.latitude<=90&&n.longitude>=-180&&n.longitude<=180;
+    renderTowerContext(chosen);
     $("geo-selection").textContent=chosen?[chosen.id,chosen.name,chosen.province,chosen.active?"Active":"Inactive",hasCoordinate(chosen)?chosen.latitude.toFixed(4)+", "+chosen.longitude.toFixed(4):"Coordinates unknown",chosen.coordinateSource].join(" · "):"Select a location.";
     $("geo-road-status").textContent=geography.roadState;
     const positioned=nodes.filter(hasCoordinate);
@@ -492,17 +509,21 @@ function renderGeography(){
         const [x,y]=pos,attrs={class:"geo-point "+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),"data-location":key(n),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
         const marker=n.kind==="Facility"?add("rect",{...attrs,x:x-9,y:y-9,width:18,height:18,rx:2}):add("circle",{...attrs,cx:x,cy:y,r:9});
         const title=document.createElementNS(ns,"title");title.textContent=n.name+" · "+n.id;marker.append(title);
-        const select=()=>{$("geo-node").value=key(n);renderGeography();};
+        const select=()=>{$("tower-journey").value="";$("geo-node").value=key(n);renderGeography();};
         marker.addEventListener("click",select);marker.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
     }
     directoryRows("geo-nodes",nodes.map(n=>[n.id,n.name,n.kind,n.province,n.active?"Active":"Inactive",hasCoordinate(n)?n.latitude.toFixed(4)+", "+n.longitude.toFixed(4):"Unknown",n.coordinateSource]),7);
     const keys=new Set(nodes.map(key));
     const lanes=geography.lanes.filter(l=>keys.has("Facility:"+l.facility)&&keys.has("Customer:"+l.customer)&&(!chosen||key(chosen)==="Facility:"+l.facility||key(chosen)==="Customer:"+l.customer));
     directoryRows("geo-lanes",lanes.map(l=>[l.facility,l.customer,l.roundTripKm,l.minutes,l.provenance]),5);
-    $("geo-open-map").dataset.allowed=String(!geographicMap);controls();
+    $("geo-open-map").dataset.allowed=String(!geographicMap&&$("geo-online-panel").hidden);controls();
     if(geographicMap){const byKey=new Map(positioned.map(n=>[key(n),n]));const coordinates=n=>[n.longitude,n.latitude];const fc=features=>({type:"FeatureCollection",features});
         const points=fc(positioned.map(n=>({type:"Feature",properties:{key:key(n),kind:n.kind,selected:key(n)===key(chosen??{kind:"",id:""})},geometry:{type:"Point",coordinates:coordinates(n)}})));
         const lines=fc(chosen?lanes.filter(l=>byKey.has("Facility:"+l.facility)&&byKey.has("Customer:"+l.customer)).map(l=>({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[coordinates(byKey.get("Facility:"+l.facility)),coordinates(byKey.get("Customer:"+l.customer))]}})):[]);
+        const active=towerActiveJourneys(),selectedJourney=active.find(j=>j.plan===$("tower-journey").value);
+        const movement=journeyGeographicFeatures(active,selectedJourney);
+        points.features.push(...movement.points);lines.features.push(...movement.lines);
+        $("tower-positioned").textContent=movement.points.length+" of "+active.length+" active journeys positioned";
         geographicMap.update(points,lines);
     }
 }
@@ -523,11 +544,12 @@ async function loadGeography(){
         for(const [id,kind] of [["geo-origin","Facility"],["geo-destination","Customer"]])inventoryOptions(id,[{id:"",name:"Select "+kind.toLowerCase()},...geography.nodes.filter(n=>n.active&&n.kind===kind)],n=>n.id?n.id+" · "+n.name:n.name);
         renderRouteEstimate();renderRouteDemand();
         $("opt-preview").dataset.allowed="true";renderGeography();
+        if(!$("intelligence").hidden)await openGeographicMap();
     }catch{clearGeography("Network data unavailable. Core operations remain separate.");}
 }
 function renderOptimiser(){
     if(!optimisePreview)return;
-    const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString();
+    const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString("en-ZA");
     directoryRows("opt-comparison",[d.baseline,d.optimised].map((a,i)=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model",Number(i?d.optimisedMilliseconds:d.baselineMilliseconds).toFixed(2)]),8);
     const served=a=>{const totals=new Map();for(const t of a.trips)totals.set(t.order,(totals.get(t.order)??0)+t.cases);return JSON.stringify([...totals].sort((x,y)=>x[0].localeCompare(y[0])));};
     const comparable=served(d.baseline)===served(d.optimised)&&!d.baseline.bounded&&!d.optimised.bounded&&d.baseline.fuelCostCents>0;
@@ -560,7 +582,7 @@ function paceStop(message="Clock stopped. Manual steps available."){
 }
 async function paceTick(){
     if(!paceRate)return;
-    if(document.hidden||current!=="ready"||!simulation||$("simulation").hidden){paceStop("Clock stopped: simulation view unavailable.");controls();return;}
+    if(document.hidden||current!=="ready"||!simulation||($("simulation").hidden&&$("intelligence").hidden)){paceStop("Clock stopped: simulation view unavailable.");controls();return;}
     const now=performance.now(),elapsed=now-paceLast;paceLast=now;
     // Do not catch up after a suspended browser or stalled foreground scheduler.
     if(elapsed>5000){paceStop("Clock stopped: pacing interrupted. Review committed time.");controls();return;}
@@ -654,9 +676,8 @@ function journeyPosition(j){
     const origin=[a[0]-21,a[1]+12],destination=[b[0]+21,b[1]+12],{fraction,progress}=movement;
     return {origin,destination,x:origin[0]+(destination[0]-origin[0])*fraction,y:origin[1]+(destination[1]-origin[1])*fraction,progress};
 }
-function renderJourneyGeography(rows,selected){
-    $("sim-geo-open").dataset.allowed=String(!!simulation&&!!geography&&$("sim-geo-panel").hidden);
-    if(!journeyGeoMap||!geography)return;
+function journeyGeographicFeatures(rows,selected){
+    if(!simulation||!geography)return {points:[],lines:[]};
     const valid=n=>Number.isFinite(n?.longitude)&&Number.isFinite(n?.latitude)&&Math.abs(n.longitude)<=180&&Math.abs(n.latitude)<=90;
     const nodes=new Map(geography.nodes.filter(valid).map(n=>[n.kind+":"+n.id,n]));
     const points=[],lines=[];
@@ -676,6 +697,12 @@ function renderJourneyGeography(rows,selected){
         points.push({type:"Feature",properties:{key:j.plan,kind:"Journey",selected:isSelected,paused:j.pausedTick!==null,vehicle:j.vehicle,assignment:j.assignmentVersion,tick:simulation.tick,movingMinutes:j.telemetry?.movingMinutes??-1,lon,lat},geometry:{type:"Point",coordinates:[lon,lat]}});
         if(isSelected)lines.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[origin,destination]}});
     }
+    return {points,lines};
+}
+function renderJourneyGeography(rows,selected){
+    $("sim-geo-open").dataset.allowed=String(!!simulation&&!!geography&&$("sim-geo-panel").hidden);
+    if(!journeyGeoMap||!geography)return;
+    const {points,lines}=journeyGeographicFeatures(rows,selected);
     const fc=features=>({type:"FeatureCollection",features});
     $("sim-geo-coverage").textContent=points.length+" of "+rows.length+" page journeys positioned · "+(rows.length-points.length)+" unavailable · committed tick "+simulation.tick;
     journeyGeoMap.update(fc(points),fc(lines));
@@ -730,9 +757,24 @@ function renderJourneyBoard(){
     $("sim-next-page").dataset.allowed=String(first+visible.length<rows.length);
     renderJourneyMap(visible);controls();
 }
+function towerActiveJourneys(){return simulation?journeyBoardRows().filter(j=>!["Closed","Cancelled","Published"].includes(j.stage)):[];}
+function identityVehicleDisplay(id){return (fleetData?.vehicles??[]).find(v=>v.id===id)?.name??id;}
+function renderTowerContext(chosen){
+    const active=towerActiveJourneys(),select=$("tower-journey"),previous=select.value;
+    inventoryOptions("tower-journey",[{id:"",name:"Select an active journey"},...active.map(j=>({id:j.plan,name:identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)}))],x=>x.name);
+    select.value=active.some(j=>j.plan===previous)?previous:"";
+    select.disabled=!simulation||active.length===0;
+    const j=active.find(x=>x.plan===select.value);
+    $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+" active journeys · committed tick "+simulation.tick;
+    $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
+    $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
+    const name=id=>(customerData?.customers??[]).find(x=>x.id===id)?.name??id;
+    $("tower-context-detail").textContent=j?[j.pausedTick!==null?"Paused":j.stage,"Driver: "+((directoryData?.employees??[]).find(e=>e.id===j.driver)?.name??j.driver),"Destination: "+String(j.customer).split(" → ").map(name).join(" → "),"Dispatched "+j.dispatched+" · accepted "+j.delivered+" · returned "+j.returned+" cases",j.incident??""].filter(Boolean).join(" | "):chosen?[chosen.kind,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a site or active journey to inspect its context.";
+}
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
     simulation=null;closeJourneyGeography();replayBefore=null;journeyPage=0;
+    $("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("tower-journey-status").textContent="Journey state unavailable";$("tower-positioned").textContent="";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised journey selected.";if(geography&&!$("intelligence").hidden)renderGeography();
     for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
     $("sim-board-status").textContent="Awaiting authorised journeys";$("sim-map").replaceChildren();delete $("sim-map").dataset.virtualTick;$("sim-map-select").replaceChildren();$("sim-map-select").disabled=true;$("sim-map-status").textContent="Awaiting authorised journeys";$("sim-map-detail").textContent="No authorised journey selected.";clearJourneyDraft();$("sim-inspection").checked=false;
@@ -809,6 +851,7 @@ async function loadSimulation(){
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length+multiOpen.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length+multiOpen.filter(r=>r.pausedTick!=null).length;
         $("sim-filter").disabled=false;$("sim-stage").disabled=false;renderJourneyBoard();
         renderReplay(d);$("sim-backup").dataset.allowed="true";
+        if(geography&&!$("intelligence").hidden)renderGeography();
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
         inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+j.vehicle+" · "+(j.pausedTick!==null?"Paused":j.stage));
         $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed=String(!paceRate);$("sim-run").dataset.allowed=String(!paceRate);$("sim-pause").dataset.allowed=String(!!paceRate);simActions();
@@ -864,7 +907,7 @@ function renderOpsOverview(){
     $("ops-paused").textContent=biNumber(bi.openIncidents);$("ops-breakdowns").textContent=biNumber(bi.openBreakdowns)+" open breakdowns";
     $("ops-fulfilment").value=demand?delivered/demand:0;$("ops-fulfilment-text").textContent=demand?biNumber(delivered)+" of "+biNumber(demand)+" packages accepted":"No non-cancelled demand";
     for(const [id,kind] of [["ops-site","Site"],["ops-transit","Transit"],["ops-customer","Customer"]])$(id).textContent=biNumber(sum(bi.stock.filter(x=>x.custody===kind),"cases"))+" cases";
-    $("ops-asof").textContent="Snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick;
+    $("ops-asof").textContent="Snapshot "+new Date(bi.cutoff).toLocaleString("en-ZA")+" · virtual tick "+bi.tick;
     const alerts=[["Overdue orders",overdue.length,"#planning"],["Paused journeys",bi.openIncidents,"#simulation"],["Open breakdowns",bi.openBreakdowns,"#simulation"],["Active trucks unavailable",trucks.length-available.length,"#resources"]];
     const target=$("ops-alerts");target.replaceChildren();
     for(const [name,n,href] of alerts){
@@ -944,7 +987,7 @@ function renderAnalytics(){
     const fleet=bi.fleet.filter(x=>!facility||x.facility===facility),eligible=fleet.filter(x=>x.active),serviceable=eligible.filter(x=>x.status==="Available");
     $("bi-fleet-summary").textContent=serviceable.length+" / "+eligible.length+" active trucks available at snapshot · "+serviceable.filter(x=>!x.booked).length+" available and unbooked · "+bi.openIncidents+" paused journeys · "+bi.openBreakdowns+" open breakdowns (workspace).";
     directoryRows("bi-fleet",fleet.map(x=>[x.id,x.facility,x.status,x.booked?"Booked":"Unbooked"]),4);
-    $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick+" · simulated operations";
+    $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString("en-ZA")+" · virtual tick "+bi.tick+" · simulated operations";
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery"])$(id).dataset.allowed="true";
     controls();
 }
@@ -1067,7 +1110,7 @@ if(inventoryEnabled){
     $("bi-export-trips").addEventListener("click",()=>exportAnalytics(biTripHeaders,biTripRows,"trip-fuel-estimates"));
     $("sim-refresh").addEventListener("click",()=>{paceStop();action(()=>show());});
     $("sim-pace-form").addEventListener("submit",ev=>{ev.preventDefault();
-        if(busy||!simulation||paceRate||document.hidden||$("simulation").hidden)return;
+        if(busy||!simulation||paceRate||document.hidden||($("simulation").hidden&&$("intelligence").hidden))return;
         const speed=Number($("sim-speed").value);if(![1,10,60].includes(speed))return;
         paceRate=speed;paceCredit=0;paceLast=performance.now();
         $("sim-run").dataset.allowed="false";$("sim-advance").dataset.allowed="false";$("sim-pause").dataset.allowed="true";
@@ -1076,7 +1119,7 @@ if(inventoryEnabled){
     });
     $("sim-pause").addEventListener("click",()=>{paceStop();controls();});
     document.addEventListener("visibilitychange",()=>{if(document.hidden&&paceRate){paceStop("Clock stopped: page hidden.");controls();}});
-    window.addEventListener("hashchange",()=>{if(paceRate&&location.hash!=="#simulation"){paceStop("Clock stopped: left simulation view.");controls();}});
+    window.addEventListener("hashchange",()=>{if(paceRate){paceStop("Clock stopped: left simulation view.");controls();}});
     window.addEventListener("pagehide",()=>{if(paceRate)paceStop();});
     $("sim-journey").addEventListener("change",()=>{clearJourneyDraft();simActions();});
     $("sim-kind").addEventListener("change",clearJourneyDraft);
@@ -1115,7 +1158,10 @@ if(inventoryEnabled){
     $("sim-start-form").addEventListener("submit",ev=>{ev.preventDefault();const p=simulation?.ready.find(p=>p.plan===$("sim-ready").value);if(p)submitSim({kind:"start",plan:p.plan,cases:p.cases,confirmed:$("sim-inspection").checked});});
     $("sim-event-form").addEventListener("submit",ev=>{ev.preventDefault();const kind=$("sim-kind").value;submitSim({kind,plan:$("sim-journey").value,cases:["deliver","return","handover"].includes(kind)?Number($("sim-cases").value):0,reason:$("sim-reason").value,confirmed:$("sim-confirm").checked,replacement:kind==="handover"?$("sim-replacement").value:null});});
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
-    for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",renderGeography);
+    for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",()=>{if(id==="geo-node")$("tower-journey").value="";if(id==="geo-view"&&$("geo-view").value==="schematic"&&!$("geo-online-panel").hidden)closeGeographicMap();renderGeography();});
+    $("tower-journey").addEventListener("change",()=>{$("geo-node").value="";renderGeography();});
+    $("tower-plan").addEventListener("click",()=>{$("tower-planning").open=true;$("opt-start").focus();});
+    $("tower-advanced").addEventListener("click",()=>{$("tower-network-details").open=true;$("tower-network-details").querySelector("summary").focus();});
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));
     for(const id of ["geo-origin","geo-destination"])$(id).addEventListener("change",renderRouteEstimate);
     $("geo-demand-gap").addEventListener("change",()=>{if(geography)renderRouteDemand();});
@@ -1123,7 +1169,7 @@ if(inventoryEnabled){
     $("geo-online").addEventListener("click",()=>{if(mapProvider&&current==="ready")geographicMap?.online();});
     $("geo-close-map").addEventListener("click",closeGeographicMap);
     $("geo-reset-map").addEventListener("click",()=>geographicMap?.reset());
-    window.addEventListener("hashchange",()=>{if(location.hash!=="#intelligence"&&!$("geo-online-panel").hidden)closeGeographicMap();});
+    window.addEventListener("hashchange",()=>{if(location.hash!=="#intelligence"&&!$("geo-online-panel").hidden)closeGeographicMap();else if(location.hash==="#intelligence"&&current==="ready"&&geography){renderGeography();void openGeographicMap();}});
     window.addEventListener("offline",()=>{if(!$("geo-online-panel").hidden){closeGeographicMap();$("geo-map-state").textContent="Connectivity lost. Local coordinate grid available.";}});
     $("opt-strategy").addEventListener("change",renderOptimiser);
     for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);

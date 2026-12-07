@@ -100,3 +100,58 @@ body[data-inventory-enabled="true"] .reference-scroll tbody tr:hover{background:
 body[data-inventory-enabled="true"] #demo-disclosure{border-top:1px solid var(--border);padding-top:.75rem}
 body[data-inventory-enabled="true"] #demo-disclosure p{margin:.55rem 0 0}
 @media(forced-colors:active){.record-status{border:1px solid CanvasText}.identity-name::before{border:1px solid CanvasText}}
+
+/* Slice 30: map-first Precision control tower. */
+body[data-inventory-enabled="true"] .layout{grid-template-columns:204px minmax(0,1fr)}
+body[data-inventory-enabled="true"] main{padding:1rem 1.25rem;max-width:1900px}
+body[data-inventory-enabled="true"] .sidebar{padding:.9rem .75rem}
+body[data-inventory-enabled="true"] .sidebar .nav-group{margin-bottom:.35rem}
+body[data-inventory-enabled="true"] .nav-subgroup{margin:0}
+.nav-subgroup summary{padding:.6rem .65rem;color:var(--ink);border-radius:5px;font-size:.85rem}
+.nav-subgroup[open] summary{background:#edf1f5}
+body[data-inventory-enabled="true"] .nav-subgroup a{margin-left:.65rem;font-size:.8rem}
+.tower-active .intro .eyebrow,.tower-active .intro p{display:none}
+.tower-active .intro h1{margin:0 0 .55rem;font-size:1.55rem}
+.tower-active #status{padding:.35rem .65rem;margin:0 0 .45rem}
+.tower-active .workspace-toolbar{margin:0 0 .5rem;padding:.2rem 0}
+body[data-inventory-enabled="true"] #intelligence{padding:.85rem}
+.tower-heading{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.5rem;flex-wrap:wrap}
+.tower-heading h2{margin:0}.tower-heading p{font-size:.78rem;color:var(--muted);margin:0}
+#tower-metrics .metrics{gap:.5rem;margin-bottom:.7rem}
+#tower-metrics .metric{padding:.6rem .75rem;gap:.15rem}
+#tower-metrics .metric strong{font-size:1.4rem}
+.tower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,245px);gap:.7rem;align-items:start}
+.tower-map-column,.tower-inspector{min-width:0}
+.tower-filter .inventory-form{margin:0 0 .45rem;gap:.4rem}
+.tower-filter label{min-width:0;flex:1 1 110px;font-size:.76rem}
+.tower-filter select{min-height:34px;padding:.3rem .4rem}
+.tower-map-surface{border-radius:7px;background:#e8edf2;border:1px solid var(--border);overflow:hidden}
+.tower-map-surface #geo-online-panel{margin:0}
+.tower-map-surface #geo-online-panel .actions{margin:0;padding:.5rem;background:#fff}
+.tower-map-surface #geo-online-panel>.muted{font-size:.73rem;margin:.35rem .5rem}
+.tower-map-surface #geo-basemap{height:clamp(370px,58vh,780px);border:0;border-radius:0}
+.tower-map-surface .map-credit{padding:.25rem .5rem;margin:0;background:white;font-size:.7rem}
+.tower-map-surface:has(#geo-basemap canvas) .tower-local{display:none}
+.tower-local #geo-map{display:block;width:100%;height:auto;min-height:350px;max-height:64vh;border:0}
+.tower-map-foot{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+.tower-map-foot .actions{margin:0}
+.tower-map-foot p{flex:1 1 130px;font-size:.75rem;margin:0}
+.tower-map-foot button,.tower-map-surface button{min-height:34px;padding:.35rem .6rem;font-size:.8rem}
+.tower-map-column>p{font-size:.78rem;margin:.3rem 0}
+.tower-inspector{padding:.85rem;background:#f5f8fb;border:1px solid var(--border);border-radius:7px;display:grid;gap:.5rem}
+body[data-inventory-enabled="true"] .tower-inspector h3{margin:0;font-size:1rem;overflow-wrap:anywhere}
+.tower-inspector p{font-size:.83rem;margin:0;overflow-wrap:anywhere}
+.tower-inspector select{width:100%;max-width:100%;padding:.45rem;min-height:36px}
+.tower-inspector label{font-size:.76rem;font-weight:600}
+.tower-link{display:block;color:var(--accent);padding:.35rem;font-size:.83rem}
+.tower-clock{border:1px solid var(--border);background:#f5f8fb;border-radius:7px;padding:.55rem;margin:.75rem 0}
+#clock-controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+#clock-controls form{margin:0;flex:1 1 270px}
+#clock-controls p{font-size:.78rem;margin:.2rem 0}
+#clock-controls #sim-pace-status{font-weight:600}
+.tower-disclosure{padding:.7rem .85rem;background:#fff;border:1px solid var(--border);border-radius:6px;margin:.7rem 0}
+.tower-disclosure summary{font-size:.9rem;color:var(--ink);font-weight:650}
+body[data-inventory-enabled="true"] :is(#planning,#resources,#inventory,#analytics,#simulation) .table-scroll{max-height:min(54vh,460px);overflow:auto}
+body[data-inventory-enabled="true"] :is(#planning,#resources,#inventory,#analytics,#simulation) .table-scroll th{position:sticky;top:0;z-index:1}
+@media(max-width:1100px){.tower-grid{grid-template-columns:minmax(0,1fr) minmax(180px,210px)}}
+@media(max-width:850px){body[data-inventory-enabled="true"] .layout{grid-template-columns:1fr}body[data-inventory-enabled="true"] .sidebar nav{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.tower-grid{grid-template-columns:1fr}.tower-local #geo-map{min-height:230px}.tower-map-surface #geo-basemap{height:clamp(320px,50vh,520px)}}

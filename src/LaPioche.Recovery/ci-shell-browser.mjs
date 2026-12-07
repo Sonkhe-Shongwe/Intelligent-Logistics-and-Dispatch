@@ -66,7 +66,7 @@ try {
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
         const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
         const getRoute=()=>evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>d.multiRoutes[0])');
-        await waitExpr(screenIs("overview")+' && '+idle,"MULTI_LOGIN");
+        await waitExpr(screenIs("intelligence")+' && '+idle,"MULTI_LOGIN");
         await screen("intelligence");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json()),s=d.shifts.find(x=>x.driver==="SCL-EMP-001");const local=v=>{const x=new Date(v);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(s.start);document.getElementById("opt-end").value=local(s.end);return true})()'),"MULTI_HORIZON");
         await click("opt-preview");
@@ -215,7 +215,7 @@ try {
         await navigate();await waitExpr(visible("signin"),"SCALE_ANONYMOUS");
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
-        await waitExpr(screenIs("overview")+' && '+idle,"SCALE_LOGIN");
+        await waitExpr(screenIs("intelligence")+' && '+idle,"SCALE_LOGIN");
         await screen("directory");
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#employees tr")];return rows.length===450&&new Set(rows.map(r=>r.cells[1].textContent)).size===450&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_EMPLOYEES");
         await screen("fleet");
@@ -313,7 +313,8 @@ try {
         await navigate();await waitExpr(visible("signin")+' && document.getElementById("protected").hidden',"OP_ANONYMOUS");
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
-        await waitExpr(screenIs("overview")+' && '+text("ops-orders","16")+' && '+text("ops-cases","360")+' && '+idle,"OP_OVERVIEW");
+        await waitExpr(screenIs("intelligence")+' && '+text("ops-orders","16")+' && '+text("ops-cases","360")+' && '+idle,"OP_OVERVIEW");
+        await waitExpr('document.querySelector("#geo-basemap canvas") && document.getElementById("geo-basemap").dataset.points==="20" && !document.getElementById("tower-planning").open && !document.getElementById("tower-network-details").open',"OP_TOWER_DEFAULT_MAP");
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
         await evaluate('document.querySelector(\'#workspace-nav a[href="#analytics"]\').focus()');
@@ -329,7 +330,8 @@ try {
         }
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         await screen("directory");
-        need(await evaluate('document.getElementById("facilities").textContent.includes("LaPioché Gqeberha DC")&&document.getElementById("employees").textContent.includes("Ayanda Mokoena")&&document.getElementById("employees").textContent.includes("EMP-01")&&!document.getElementById("employees").textContent.includes("Fictional National Driver")'),"OP_IDENTITY_DIRECTORY");
+        need(await evaluate('new Set([...document.querySelectorAll("#employees tr .identity-name")].slice(0,6).map(x=>x.textContent.trim().split(" ").at(-1))).size>=5'),"OP_DIVERSE_NAMES");
+        need(await evaluate('document.getElementById("facilities").textContent.includes("Bayview Distribution Centre, Gqeberha")&&document.getElementById("employees").textContent.includes("Ayanda Mokoena")&&document.getElementById("employees").textContent.includes("EMP-01")&&!document.getElementById("employees").textContent.includes("Fictional National Driver")'),"OP_IDENTITY_DIRECTORY");
         await screen("fleet");
         need(await evaluate('document.getElementById("vehicles").textContent.includes("Mercedes-Benz Actros · LP-T001")&&document.getElementById("vehicles").textContent.includes("VEH-01")'),"OP_IDENTITY_FLEET");
         await screen("customers");
@@ -372,6 +374,7 @@ try {
         need(await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.nodes.length===22 && d.nodes.filter(n=>Number.isFinite(n.latitude)&&Number.isFinite(n.longitude)).length===20 && new Set(d.nodes.filter(n=>Number.isFinite(n.latitude)).map(n=>n.province)).size===9 && d.nodes.find(n=>n.id==="FAC-01").latitude===-26.1 && d.nodes.find(n=>n.id==="FAC-02").latitude===null && d.nodes.find(n=>n.id==="CUS-03").longitude===null && d.roadState.includes("unavailable"))'),"OP_GEO_API");
         need(await evaluate('document.querySelectorAll("#geo-map [data-location]").length===20 && document.querySelectorAll("#geo-nodes tr").length===22 && document.getElementById("geo-coordinate-status").textContent.startsWith("20 of 22")'),"OP_GEO_RENDER");
         await choose("geo-node","Facility:FAC-01");
+        need(await evaluate('document.getElementById("tower-context-title").textContent==="Highveld Manufacturing Hub"'),"OP_TOWER_CONTEXT");
         need(await evaluate('document.getElementById("geo-selection").textContent.includes("-26.1000, 28.0000") && document.querySelector("#geo-map [data-location=\\\'Facility:FAC-01\\\']").classList.contains("selected")'),"OP_GEO_SELECTION");
         await choose("geo-node","Facility:FAC-02");
         need(await evaluate('document.getElementById("geo-selection").textContent.includes("Coordinates unknown") && !document.querySelector("#geo-map [data-location=\\\'Facility:FAC-02\\\']")'),"OP_GEO_UNKNOWN");
@@ -393,7 +396,7 @@ try {
         stage="O07_MAP_RENDERER";
         need(await evaluate('fetch("/api/map/status").then(r=>r.json()).then(d=>d.renderer===true&&d.provider===false)'),"MAP_STATUS");
         need(await evaluate('fetch("/map-provider/planet").then(r=>r.status)')===503,"MAP_PROVIDER_CI_DISABLED");
-        await click("geo-open-map");
+        if(await evaluate('document.getElementById("geo-online-panel").hidden'))await click("geo-open-map");
         await waitExpr('document.getElementById("geo-basemap").dataset.points==="20" && document.querySelector("#geo-basemap canvas") && document.getElementById("geo-online").disabled',"MAP_LOCAL_RENDER");
         // First filter immediately after source installation, including the busy worker window.
         const renderedKeys=keys=>'document.getElementById("geo-basemap").dataset.renderedRevision===document.getElementById("geo-basemap").dataset.requestedRevision && document.getElementById("geo-basemap").dataset.renderedKeys==='+JSON.stringify(JSON.stringify(keys.sort()));

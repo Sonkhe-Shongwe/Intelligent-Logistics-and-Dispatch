@@ -45,7 +45,7 @@ Latest owner-observed source is P2-A slice 02; exact local HEAD not independentl
 
 CI16 failure and correction retained: [failure](continuation/INTEGRATION_CI_16_RESULT.json), [stable facility ID fix](engineering/P4_MULTI_STOP_CI16_DIAGNOSIS.md); CI17 PASS. CI15 browser failure consumed; no new acceptance. Earlier failures and corrective records remain in Git and the immutable prior scorecard. Original 106 requirement IDs and acceptance clauses retained; no individual full AT certification or release implied. Earlier isolated SQLite calculation without located receipt remains unverified. D239 resolved the previous owner startup restriction; do not recreate it.
 
-[Current owner walkthrough observations](continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md): local authenticated overview and directory rendering observed; identity diversity and remaining operator-facing development language queued for consolidated refinement; fleet catalogue and remaining walkthrough pending. Exact local checkout/build output not yet independently supplied.
+[Current owner walkthrough observations](continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md): local authenticated overview and directory rendering observed; fleet catalogue, stock and planning read-only parity observed; owner rejected disjointed UI, [map-first refinement slice 30](engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md) source prepared; consolidated local review pending. Exact local checkout/build output not yet independently supplied.
 
 Next work and pending CI are routed by [live state](../CONTINUATION_STATE.json). [Current audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) and [previous audit](continuation/DOCUMENT_AUDIT_2026-12-06.md) preserve the documentation review. No macro points added.
 
