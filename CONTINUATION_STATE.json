@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-CI16-FACILITY-ID-CORRECTION",
-    "parent_sha": "e2ecf6503a3c34ca253434564a3c5466390f6c2c",
+    "id": "D240-P4-INTEGRATION-CI-17-REQUEST",
+    "parent_sha": "7c57bff29089208060dd874e0e69d1a40b2adc93",
     "date": "2026-12-07",
-    "scope": "Consume CI16 failure; correct mismatched depot identity in resource projection, operator selectors and L12.",
-    "state": "RECONCILED"
+    "scope": "D218/D240 corrected stable depot ID resource projection and replacement candidate selection; L12 breakdown repair handover persistence and custody, retained integration/process groups; no physical/browser recovery acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
     "status": "READY",
     "scope": "Verify two-stop breakdown/repair/handover, custody, shared effective booking, replay and backup.",
-    "next_action": "Request Integration CI17 on corrected source; reconcile L12 and retained groups before browser recovery workflow, geography, BI and routing. D242 identity refinement before owner handoff.",
+    "next_action": "Reconcile Integration CI17 terminal evidence; correct any remaining defects, then browser recovery workflow, geography, unified BI and stronger routing; D242 identity refinement before owner handoff.",
     "read": [
       "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
@@ -537,12 +537,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-16",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-17",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "7ba0899b525f32a91a17b317adc256bc857d02a5",
-    "source_tree": "40e627b23a81328e7aeae779699f47113bf62f85",
+    "source_basis": "7c57bff29089208060dd874e0e69d1a40b2adc93",
+    "source_tree": "da339892bacf911dcdebae6ff53b2ba42d48ce5e",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -552,17 +552,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7ba0899b525f32a91a17b317adc256bc857d02a5",
+      "commit": "7c57bff29089208060dd874e0e69d1a40b2adc93",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "e2ecf6503a3c34ca253434564a3c5466390f6c2c",
-    "run_id": 47822275790,
-    "job_id": 146639549651,
-    "receipt": "docs/continuation/INTEGRATION_CI_16_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",

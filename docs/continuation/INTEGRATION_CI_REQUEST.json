@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-16",
-  "source_basis": "7ba0899b525f32a91a17b317adc256bc857d02a5",
-  "source_tree": "40e627b23a81328e7aeae779699f47113bf62f85",
-  "scope": "D218/D240 two-stop breakdown, repair/rescreen, replacement with exact custody and effective bookings, incident persistence, replay and backup L12 plus retained integration/process checks; no physical or browser recovery acceptance.",
+  "request_id": "INTEGRATION-CI-17",
+  "source_basis": "7c57bff29089208060dd874e0e69d1a40b2adc93",
+  "source_tree": "da339892bacf911dcdebae6ff53b2ba42d48ce5e",
+  "scope": "D218/D240 corrected stable depot ID resource projection and replacement candidate selection; L12 breakdown repair handover persistence and custody, retained integration/process groups; no physical/browser recovery acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
