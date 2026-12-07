@@ -686,7 +686,7 @@ async function loadSimulation(){
  let bi=null,biOrderRows=[],biTripRows=[],biCostRows=[],biRecoveryRows=[];
 const biOrderHeaders=["Order","Facility","Customer","Lot","Requested","Accepted","Allocated","Reserved","Due by cutoff","Status"];
 const biTripHeaders=["Plan","Order","Origin","Lot","Original vehicle","Effective vehicle","Status","Planned km","Planned fuel R","Simulated km","Accrued fuel R","Accepted cases","Journey type"];
-const biCostHeaders=["Plan","Version","Recorded UTC","Duty min","R/hour","Labour R","Tolls R","Reserve R/km","Maintenance R","Recovery R","Modelled total R"];
+const biCostHeaders=["Plan","Version","Recorded UTC","Duty min","R/hour","Labour R","Tolls R","Reserve R/km","Maintenance R","Recovery R","Modelled total R","Journey type","Planned fuel R"];
 const biRecoveryHeaders=["Plan","Origin","Lot","Opened tick","Resolved tick","Status","Virtual minutes"];
 const biCostFields=[["bi-duty","dutyMinutes",1],["bi-hourly","hourlyCents",100],["bi-toll","tollCents",100],["bi-reserve","reserveCentsPerKm",100],["bi-recovery-cost","recoveryCents",100]];
 function latestCost(plan){return bi?.costVersions.filter(x=>x.plan===plan).reduce((a,x)=>!a||x.version>a.version?x:a,null)??null;}
@@ -790,11 +790,11 @@ function renderAnalytics(){
     const planIds=new Set(trips.map(x=>x.id));
     const versions=bi.costVersions.filter(x=>planIds.has(x.plan));
     const fmt=x=>x===null?"Unknown":(x/100).toFixed(2);
-    biCostRows=versions.map(x=>[x.plan,x.version,x.recordedUtc,x.dutyMinutes??"Unknown",fmt(x.hourlyCents),fmt(x.labourCents),fmt(x.tollCents),fmt(x.reserveCentsPerKm),fmt(x.maintenanceCents),fmt(x.recoveryCents),fmt(x.modelledTotalCents)]);
+    biCostRows=versions.map(x=>[x.plan,x.version,x.recordedUtc,x.dutyMinutes??"Unknown",fmt(x.hourlyCents),fmt(x.labourCents),fmt(x.tollCents),fmt(x.reserveCentsPerKm),fmt(x.maintenanceCents),fmt(x.recoveryCents),fmt(x.modelledTotalCents),x.journeyType,fmt(x.plannedFuelCents)]);
     directoryRows("bi-cost-versions",biCostRows,biCostHeaders.length);
-    const costPlans=plans.filter(x=>x.journeyType==="Single-stop"),latest=costPlans.map(x=>latestCost(x.id)).filter(Boolean),modelled=latest.filter(x=>x.modelledTotalCents!==null);
-    $("bi-model-summary").textContent=modelled.length+" / "+costPlans.length+" non-cancelled single-stop trips have all five scenario components specified. Modelled subset total: "+(modelled.length?biMoney(sum(modelled,"modelledTotalCents")):"N/A")+". No actual or full accounting total.";
-    inventoryOptions("bi-cost-plan",costPlans.map(x=>({id:x.id,name:x.id+" · "+x.facility+" · "+x.effectiveVehicle})),x=>x.name);fillCostForm();
+    const costPlans=plans,latest=costPlans.map(x=>latestCost(x.id)).filter(Boolean),modelled=latest.filter(x=>x.modelledTotalCents!==null);
+    $("bi-model-summary").textContent=modelled.length+" / "+costPlans.length+" non-cancelled journeys have all five scenario components specified. Modelled subset total: "+(modelled.length?biMoney(sum(modelled,"modelledTotalCents")):"N/A")+". No actual or full accounting total.";
+    inventoryOptions("bi-cost-plan",costPlans.map(x=>({id:x.id,name:x.journeyType+" · "+x.id+" · "+x.facility+" · "+x.effectiveVehicle})),x=>x.name);fillCostForm();
     const recovery=bi.recovery.filter(match),resolved=recovery.filter(x=>x.resolvedTick!==null).map(x=>x.minutes).sort((a,b)=>a-b),open=recovery.filter(x=>x.resolvedTick===null);
     const percentile=p=>resolved.length?resolved[Math.ceil(p*resolved.length)-1]+" min":"N/A";
     $("bi-recovery-summary").textContent=resolved.length+" resolved · "+open.length+" open · p50 "+percentile(.5)+" · p95 "+percentile(.95)+" · oldest open "+(open.length?Math.max(...open.map(x=>x.minutes))+" min":"N/A")+" (nearest-rank virtual minutes).";

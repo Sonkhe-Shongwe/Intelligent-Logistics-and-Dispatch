@@ -1,0 +1,7 @@
+# P5 | Unified journey cost versions, slice 24
+
+[Browser CI18](../continuation/BROWSER_CI_18_RESULT.json) PASS_CONSUMED verified M07 unified journey KPIs, filtered CSV, recovery and all retained checks. All four Chrome starts succeeded. Prior CI17 failure remains historical.
+
+Additive p_bi_multi_cost_version table references p_multi_route; existing p_bi_cost_version and its original foreign key and rows are untouched. Shared writer uses a single transaction, global cost operation-ID conflict checks across histories, exactly one eligible W1 journey, expected version, explicit confirmation, integer cents, bounded values and null-vs-zero rules. Both histories use the same five-component planned-cost calculation with original distance/rate/price; no actual accounting claim. Latest version counts once per non-cancelled journey. Both route types selectable in filtered cost form; historical table and CSV include type and planned fuel. Cancelled journey history remains readable, no new versions permitted. No dependency change; backups enumerate all database tables.
+
+M08 tests UI creation of incomplete version, API completion, exact replay, changed-payload conflict, stale version, historical row preservation, explicit zero, CSV and independent server facts. 310 km at 32 L/100km and R22/L = R2182.40; 60 min at R120/h, R50 toll, R310 maintenance, R0 recovery gives R2662.40. Retained single-stop regression remains. Fresh hosted verification pending; mixed-cohort and owner migration/reopen/physical acceptance remain open, no new macro credit, R0.

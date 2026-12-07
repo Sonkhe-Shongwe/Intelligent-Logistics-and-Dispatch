@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-BROWSER-CI-18-REQUEST",
-    "parent_sha": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
+    "id": "D240-P5-UNIFIED-COST-VERSIONS-SLICE-24",
+    "parent_sha": "d5d53ca1a6973b129511caae040a9c651a8c0764",
     "date": "2026-12-07",
-    "scope": "D219/D240 P5 slice 23 unified journey BI regression after bounded Chrome startup correction; retained browser, scale, multi-stop M01–M07 and independent server oracles. No live-provider or physical acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI18 PASS; additive unified journey cost history and M08 regression.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,23 +182,22 @@
     ]
   },
   "task": {
-    "id": "P5-UNIFIED-JOURNEY-BI",
+    "id": "P5-UNIFIED-COST-VERSIONS",
     "status": "READY",
-    "scope": "Verify slice 23 unified analytics after CI17 browser startup timeout.",
-    "next_action": "Reconcile actual Browser CI18 terminal evidence without replay; diagnose any material failure; then extend cost versions, routing and D242 identity/refinement.",
+    "scope": "Verify consolidated and single-stop append-only costing, version protection and exports.",
+    "next_action": "Request fresh Browser CI19; reconcile actual results, then stronger routing and D242 identity/refinement before consolidated owner testing.",
     "read": [
-      "docs/engineering/P5_BROWSER_CI17_STARTUP_DIAGNOSIS.md",
-      "docs/continuation/BROWSER_CI_17_RESULT.json",
-      "docs/engineering/P5_UNIFIED_JOURNEY_BI_SLICE_23.md",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs",
-      "src/LaPioche.Recovery/CiShellBrowser.cs"
+      "docs/engineering/P5_UNIFIED_COST_VERSIONS_SLICE_24.md",
+      "docs/continuation/BROWSER_CI_18_RESULT.json",
+      "src/LaPioche.Recovery/OperationalCosts.cs",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "Browser CI17 FAIL_CONSUMED; restore, compile and MapLibre dependency validation pass; no functional checks reached.",
-      "Bounded startup correction and safe diagnostic output; no product acceptance credit."
+      "CI18 PASS_CONSUMED: retained, operational, scale, seven multi groups and three independent server oracles.",
+      "Slice 24 additive cost version source with explicit journey type and planned fuel; acceptance unchanged."
     ],
     "history": {
-      "commit": "cd171589ffdcd9340495ccae011e01fbd7f204da",
+      "commit": "d5d53ca1a6973b129511caae040a9c651a8c0764",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -565,7 +564,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-18",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -583,7 +582,14 @@
       "commit": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "d5d53ca1a6973b129511caae040a9c651a8c0764",
+    "run_id": 47830113800,
+    "job_id": 146666485201,
+    "receipt": "docs/continuation/BROWSER_CI_18_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",
