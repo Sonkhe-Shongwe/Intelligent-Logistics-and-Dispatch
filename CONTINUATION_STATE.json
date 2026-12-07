@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-OWNER-DIRECTORY-OBSERVATIONS",
-    "parent_sha": "8ee44b6c7ce3950caef62d681962c45a78dc4c39",
+    "id": "D240-P6-MAP-FIRST-OWNER-UX-REVIEW",
+    "parent_sha": "f7be94d9b6a176c0b8669b093179cc6166369072",
     "date": "2026-12-07",
-    "scope": "Record owner local overview and directory evidence and D242 naming diversity backlog; documentation only.",
+    "scope": "Preserve local fleet/inventory/planning evidence and owner map-first feedback; design review only.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
+    "id": "P6-MAP-FIRST-EXPERIENCE-REVIEW",
     "status": "READY",
     "scope": "Consolidated owner-local launch, persistence, operational walkthrough, physical offline/reconnect, rights and demo evidence; no release certification.",
-    "next_action": "Owner inspect Fleet directory and expanded Reusable model catalogue; verify actual counts then inventory/custody and remaining integrated walkthrough. Batch D242 naming diversity and unnecessary development wording corrections after walkthrough; preserve existing records; no rebuild or CI now.",
+    "next_action": "Discuss map-first control tower information architecture and inspect actual current map read-only before proposing concrete redesign; owner feedback on disjointed controls is material. No dispatch publication, UI change or further CI until experience review; preserve all capabilities and data.",
     "read": [
       "docs/continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
@@ -201,10 +201,12 @@
       "All 13 current NuGet pins reconciled with lock; historical licence declarations, exact release composition and notices remain held.",
       "D240 integrated owner handoff ready; no macro points added.",
       "Owner screenshots verify authenticated localhost W1 and national reference counts, bounded legacy stock/event/tick parity, operations directory and portrait 55/80 allocation. Exact local SHA and console build not supplied.",
-      "Owner requests diverse employee surnames and varied facility names; queued for consolidated refinement, no scope/data change."
+      "Owner requests diverse employee surnames and varied facility names; queued for consolidated refinement, no scope/data change.",
+      "Owner fleet catalogue, legacy stock/consignment parity and planning read-only observations recorded.",
+      "Owner flags disjointed intimidating UI and map relegated to module; restore original map-first product direction through experience review."
     ],
     "history": {
-      "commit": "8ee44b6c7ce3950caef62d681962c45a78dc4c39",
+      "commit": "f7be94d9b6a176c0b8669b093179cc6166369072",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
