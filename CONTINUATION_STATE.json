@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D241-P3-MAPLIBRE-OPENFREEMAP",
-    "parent_sha": "7d8d875eb31411d09bb57b7a3f51be2b711ae77e",
+    "id": "D241-P3-BROWSER-CI-09-REQUEST",
+    "parent_sha": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI08 PASS and implement approved MapLibre + OpenFreeMap interactive map, local fallback, pinned dependency staging and hosted no-provider regression.",
-    "state": "RECONCILED"
+    "scope": "Fresh scoped advisory and pinned MapLibre staging, actual local renderer and operational overlay, no live provider traffic, retained browser tests.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -567,12 +567,13 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-08",
+    "extension_authority": "D-241",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-09",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "cb75f72a47540d3e0d5a8c078c9456f75cb3a0dc",
-    "source_tree": "563ecf88aea7fdf090d7d4152163e9ae1c430ff8",
+    "source_basis": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
+    "source_tree": "896661bb78013128cc68af252e98f30c0e8759ce",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -582,17 +583,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "cb75f72a47540d3e0d5a8c078c9456f75cb3a0dc",
+      "commit": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "7d8d875eb31411d09bb57b7a3f51be2b711ae77e",
-    "run_id": 47799905828,
-    "job_id": 146562988447,
-    "receipt": "docs/continuation/BROWSER_CI_08_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
