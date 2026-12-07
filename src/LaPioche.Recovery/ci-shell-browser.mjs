@@ -59,13 +59,20 @@ try {
         await screen("simulation");
         const rows='document.querySelectorAll("#sim-journeys tr").length===25 && document.querySelectorAll("#sim-telemetry tr").length===25';
         await waitExpr(text("sim-open","100")+' && '+text("sim-board-status","1-25 of 100 matching journeys · 100 total")+' && '+rows,"SCALE_INITIAL_BOARD");
+        const mapCount=n=>'[...document.querySelectorAll("#sim-map [data-member-count]")].reduce((s,e)=>s+Number(e.dataset.memberCount),0)==='+n;
+        need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").options.length===25 && document.getElementById("sim-map").dataset.virtualTick==="0"'),"SCALE_MAP_INITIAL");
         await click("sim-next-page");await waitExpr(text("sim-board-status","26-50 of 100 matching journeys · 100 total")+' && '+rows,"SCALE_SECOND_PAGE");
         const change=async(id,value,event="change")=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event('+JSON.stringify(event)+'));return e.value})()');
         await change("sim-filter","SCL-TRK-099","input");
         await waitExpr(text("sim-board-status","1-1 of 1 matching journeys · 100 total")+' && document.querySelectorAll("#sim-journeys tr").length===1 && document.getElementById("sim-journeys").textContent.includes("SCL-TRK-099") && document.querySelectorAll("#sim-telemetry tr").length===1',"SCALE_FILTER");
+        need(await evaluate(mapCount(1)+' && document.getElementById("sim-map-detail").textContent.includes("SCL-TRK-099")'),"SCALE_MAP_FILTER");
         await change("sim-stage","Closed");
         await waitExpr(text("sim-board-status","0 of 0 matching journeys · 100 total")+' && document.querySelector("#sim-journeys td").colSpan===11 && document.querySelector("#sim-telemetry td").colSpan===6',"SCALE_EMPTY");
+        need(await evaluate(mapCount(0)+' && document.getElementById("sim-map-select").disabled'),"SCALE_MAP_EMPTY");
         await change("sim-stage","");await change("sim-filter","","input");await click("sim-next-page");
+        const mapPlan=await evaluate('document.getElementById("sim-map-select").options[24].value');
+        await change("sim-map-select",mapPlan);await click("sim-map-inspect");
+        need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(mapPlan)+' && document.activeElement.id==="sim-journey"'),"SCALE_MAP_INSPECT");
         await command("Emulation.setDeviceMetricsOverride",{width:760,height:768,deviceScaleFactor:1,mobile:false});
         need(await evaluate('document.documentElement.scrollWidth<=innerWidth+2'),"SCALE_REFLOW");
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
@@ -85,9 +92,11 @@ try {
             await sleep(1200);need(await evaluate(text("sim-tick",String(tick))),"SCALE_PAUSE");
             need(await evaluate(page+' && '+rows+' && document.getElementById("sim-journey").value==='+JSON.stringify(plan)+' && document.getElementById("sim-kind").value==="breakdown" && document.getElementById("sim-reason").value==="Fictional draft only" && document.getElementById("sim-confirm").checked'),"SCALE_SELECTION");
             need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>d.tick==='+tick+' && d.journeys.length===100 && d.journeys.every(j=>j.stage==="Outbound" && j.telemetry.movingMinutes===d.tick && j.telemetry.distanceMetres===d.tick*500 && j.telemetry.fuelMillilitres===d.tick*160))'),"SCALE_MOVEMENT");
+            need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").value==='+JSON.stringify(mapPlan)+' && document.getElementById("sim-map").dataset.virtualTick==='+JSON.stringify(String(tick))+' && document.querySelector("#sim-map [data-plan]").dataset.plan==='+JSON.stringify(mapPlan)+' && Math.abs(Number(document.querySelector("#sim-map [data-progress]").dataset.progress)-'+(tick/160)+')<1e-9'),"SCALE_MAP_PROGRESS");
             console.log("P5_BROWSER_SCALE_METRIC speed="+speed+" requested_steps="+steps+" committed_delta="+(tick-initial)+" observed_elapsed_ms="+elapsed);
         }
         console.log("P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY");
+        console.log("P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC");
         stage="S03_DRAFT_AND_LOGOUT_CLEAR";
         const another=await evaluate('document.getElementById("sim-journey").options[0].value');
         await change("sim-journey",another);
@@ -95,6 +104,7 @@ try {
         await change("sim-filter","SCL-TRK","input");
         await click("logout");
         await waitExpr(visible("signin")+' && document.getElementById("sim-journeys").children.length===0 && document.getElementById("sim-telemetry").children.length===0 && document.getElementById("sim-journey").options.length===0 && document.getElementById("sim-filter").value==="" && document.getElementById("sim-filter").disabled && !document.getElementById("sim-confirm").checked',"SCALE_LOGOUT");
+        need(await evaluate('document.getElementById("sim-map").children.length===0 && document.getElementById("sim-map-select").options.length===0 && document.getElementById("sim-map-inspect").disabled'),"SCALE_MAP_LOGOUT");
         need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.status)')===401,"SCALE_DENIED");
         need(external===0&&exceptions===0,"SCALE_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR");

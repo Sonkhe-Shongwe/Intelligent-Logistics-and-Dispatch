@@ -393,6 +393,52 @@ function clearJourneyDraft(){
     $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";
 }
 function journeyState(j){return j?JSON.stringify([j.plan,j.stage,j.pausedTick,j.breakdownState,j.assignmentVersion,j.dispatched,j.delivered,j.returned]):null;}
+function journeyPosition(j){
+    const a=provinceAnchors[j.originProvince],b=provinceAnchors[j.customerProvince];
+    if(!a||!b)return null;
+    const origin=[a[0]-21,a[1]+12],destination=[b[0]+21,b[1]+12];
+    let fraction,progress=null;
+    if(j.telemetry&&Number.isInteger(j.telemetry.movingMinutes)&&j.legMinutes>0&&j.telemetry.movingMinutes>=0&&j.telemetry.movingMinutes<=2*j.legMinutes)progress=j.telemetry.movingMinutes/(2*j.legMinutes);
+    if(j.stage==="At customer")fraction=1;
+    else if(j.stage==="At depot"||j.stage==="Closed")fraction=0;
+    else if(j.stage==="Outbound"&&progress!==null&&progress<=0.5)fraction=progress*2;
+    else if(j.stage==="Returning"&&progress!==null&&progress>=0.5)fraction=2-2*progress;
+    else return null;
+    return {origin,destination,x:origin[0]+(destination[0]-origin[0])*fraction,y:origin[1]+(destination[1]-origin[1])*fraction,progress};
+}
+function renderJourneyMap(rows){
+    const svg=$("sim-map"),ns="http://www.w3.org/2000/svg";
+    svg.replaceChildren();svg.dataset.virtualTick=String(simulation.tick);
+    inventoryOptions("sim-map-select",rows.map(j=>({id:j.plan,name:j.vehicle+" · "+j.plan.slice(0,8)+" · "+j.stage})),x=>x.name);
+    const selected=rows.find(j=>j.plan===$("sim-map-select").value);
+    $("sim-map-select").disabled=!rows.length;
+    $("sim-map-inspect").dataset.allowed=String(!!selected&&selected.stage!=="Closed");
+    function add(tag,attrs,content){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;svg.append(e);return e;}
+    for(const [name,[x,y]] of Object.entries(provinceAnchors)){
+        add("rect",{x:x-67,y:y-32,width:134,height:64,rx:10,class:"geo-province"});
+        add("text",{x,y:y-12,"text-anchor":"middle",class:"geo-label"},name);
+    }
+    const positioned=rows.map(j=>({j,p:journeyPosition(j)})).filter(x=>x.p);
+    const selection=positioned.find(x=>x.j.plan===selected?.plan);
+    if(selection){const p=selection.p;add("line",{x1:p.origin[0],y1:p.origin[1],x2:p.destination[0],y2:p.destination[1],class:"sim-map-route"});
+        add("rect",{x:p.origin[0]-5,y:p.origin[1]-5,width:10,height:10,class:"sim-map-origin"});
+        add("circle",{cx:p.destination[0],cy:p.destination[1],r:5,class:"sim-map-destination"});}
+    const clusters=new Map();
+    for(const item of positioned){if(item===selection)continue;const key=Math.round(item.p.x/12)+":"+Math.round(item.p.y/12);if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(item);}
+    for(const group of clusters.values()){
+        const x=group.reduce((n,o)=>n+o.p.x,0)/group.length,y=group.reduce((n,o)=>n+o.p.y,0)/group.length;
+        const g=add("g",{"data-member-count":group.length,"aria-label":group.length+" simulated journeys",class:"sim-map-cluster"});
+        const point=document.createElementNS(ns,"circle");point.setAttribute("cx",x);point.setAttribute("cy",y);point.setAttribute("r",group.length>1?11:6);g.append(point);
+        if(group.length>1){const label=document.createElementNS(ns,"text");label.setAttribute("x",x);label.setAttribute("y",y+4);label.setAttribute("text-anchor","middle");label.textContent=group.length;g.append(label);}
+    }
+    if(selection){
+        const p=selection.p,j=selection.j;
+        add("circle",{cx:p.x,cy:p.y,r:8,class:"sim-map-selected"+(j.pausedTick!==null?" paused":""),"data-plan":j.plan,"data-progress":p.progress??"unknown","data-member-count":1,"aria-label":j.vehicle+" "+(j.pausedTick!==null?"paused":j.stage)});
+    }
+    const count=positioned.length;
+    $("sim-map-status").textContent=count+" of "+rows.length+" page journeys positioned · "+(rows.length-count)+" unavailable · committed tick "+simulation.tick;
+    $("sim-map-detail").textContent=selected?[selected.vehicle,selected.originFacility??"Origin unknown",selected.originProvince??"Province unknown","to "+selected.customer,selected.customerProvince??"Province unknown",selected.pausedTick!==null?"Paused":selected.stage,selection?.p.progress!==null&&selection?.p.progress!==undefined?(selection.p.progress*100).toFixed(1)+"% round-trip movement":"Movement progress unknown",selection?"Illustrative position":"Position unavailable"].join(" · "):"No matching journey selected.";
+}
 function renderJourneyBoard(){
     if(!simulation)return;
     const query=$("sim-filter").value.trim().toLowerCase(),stage=$("sim-stage").value;
@@ -405,17 +451,17 @@ function renderJourneyBoard(){
     $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+simulation.journeys.length+" total";
     $("sim-prev-page").dataset.allowed=String(journeyPage>0);
     $("sim-next-page").dataset.allowed=String(first+visible.length<rows.length);
-    controls();
+    renderJourneyMap(visible);controls();
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
     simulation=null;replayBefore=null;journeyPage=0;
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
-    $("sim-board-status").textContent="Awaiting authorised journeys";clearJourneyDraft();$("sim-inspection").checked=false;
+    $("sim-board-status").textContent="Awaiting authorised journeys";$("sim-map").replaceChildren();delete $("sim-map").dataset.virtualTick;$("sim-map-select").replaceChildren();$("sim-map-select").disabled=true;$("sim-map-status").textContent="Awaiting authorised journeys";$("sim-map-detail").textContent="No authorised journey selected.";clearJourneyDraft();$("sim-inspection").checked=false;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
-    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page","sim-map-inspect"]){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("sim-status").textContent=message;$("sim-feedback").textContent="";
 }
 function simActions(){
@@ -721,6 +767,8 @@ if(inventoryEnabled){
     $("sim-stage").addEventListener("change",()=>{journeyPage=0;renderJourneyBoard();});
     $("sim-prev-page").addEventListener("click",()=>{journeyPage--;renderJourneyBoard();});
     $("sim-next-page").addEventListener("click",()=>{journeyPage++;renderJourneyBoard();});
+    $("sim-map-select").addEventListener("change",renderJourneyBoard);
+    $("sim-map-inspect").addEventListener("click",()=>{const j=simulation?.journeys.find(x=>x.plan===$("sim-map-select").value&&x.stage!=="Closed");if(!j)return;if($("sim-journey").value!==j.plan){$("sim-journey").value=j.plan;clearJourneyDraft();simActions();}$("sim-journey").focus();});
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
     $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;

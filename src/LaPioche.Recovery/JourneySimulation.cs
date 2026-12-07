@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text.Json;
 
 internal sealed record SimAction(string? id,string? kind,string? plan,int minutes,int cases,int expectedTick,bool confirmed,string? reason,string? replacement=null);
-internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned,string? breakdownState,SimTelemetry? telemetry,string originalVehicle,int assignmentVersion);
+internal sealed record SimJourney(string plan,string vehicle,string driver,string customer,string stage,int legMinutes,int? dueTick,int? pausedTick,string? incident,int dispatched,int delivered,int returned,string? breakdownState,SimTelemetry? telemetry,string originalVehicle,int assignmentVersion,string? originFacility,string? originProvince,string? customerProvince);
 internal sealed record SimTelemetry(int movingMinutes,long distanceMetres,long fuelMillilitres,long fuelCostCents,int lastTick);
 internal sealed record SimReady(string plan,string vehicle,string driver,string customer,int cases,int minutes);
 internal sealed record SimEvent(long sequence,int tick,string? plan,string kind,string detail);
@@ -81,11 +81,13 @@ CREATE VIEW IF NOT EXISTS p_ops_effective_booking AS
         using var cmd=Command(c,t,@"SELECT j.plan,e.vehicle,p.driver,o.customer,j.stage,j.leg_minutes,j.due_tick,j.paused_tick,j.incident,s.dispatched,s.delivered,s.returned,
 (SELECT CASE WHEN b.repaired_tick IS NULL THEN 'Repair required' ELSE 'Cleared for rescreening' END FROM p_sim_breakdown b WHERE b.plan=j.plan AND b.resumed_tick IS NULL AND b.handover_tick IS NULL),
 m.moving_minutes,m.distance_metres,m.fuel_ml,m.fuel_cost_cents,m.last_tick,p.vehicle,
-COALESCE((SELECT max(h.version) FROM p_sim_handover h WHERE h.plan=j.plan),1)
+COALESCE((SELECT max(h.version) FROM p_sim_handover h WHERE h.plan=j.plan),1),f.id,f.province,k.province
 FROM p_sim_journey j JOIN p_ops_plan p ON p.id=j.plan JOIN p_ops_effective_booking e ON e.id=j.plan JOIN p_ops_order o ON o.id=p.order_id JOIN p_ops_shipment s ON s.plan=j.plan
+LEFT JOIN p_inv_location l ON l.id=o.source LEFT JOIN p_facility f ON f.workspace=o.workspace AND f.id=l.facility
+LEFT JOIN p_customer k ON k.workspace=o.workspace AND k.id=o.customer
 LEFT JOIN p_sim_telemetry m ON m.plan=j.plan ORDER BY j.plan");
         using var row=cmd.ExecuteReader();
-        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12),row.IsDBNull(13)?null:new SimTelemetry(row.GetInt32(13),row.GetInt64(14),row.GetInt64(15),row.GetInt64(16),row.GetInt32(17)),row.GetString(18),row.GetInt32(19)));
+        while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12),row.IsDBNull(13)?null:new SimTelemetry(row.GetInt32(13),row.GetInt64(14),row.GetInt64(15),row.GetInt64(16),row.GetInt32(17)),row.GetString(18),row.GetInt32(19),row.IsDBNull(20)?null:row.GetString(20),row.IsDBNull(21)?null:row.GetString(21),row.IsDBNull(22)?null:row.GetString(22)));
         return list.ToArray();
     }
     internal SimulationData ReadSimulation()

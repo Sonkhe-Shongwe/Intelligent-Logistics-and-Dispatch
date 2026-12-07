@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-INTEGRATION-CI-10-REQUEST",
-    "parent_sha": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
+    "id": "D240-P3-P4-LINKED-JOURNEY-SCHEMATIC",
+    "parent_sha": "bceb5b9f46aac742f27dd39dafb2ce6825a34884",
     "date": "2026-12-07",
-    "scope": "Verify separate-process operational crash/restart, duplicate/conflict and isolated restore with custody and handover; retain integration regression.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI10 PASS; add committed snapshot movement overlay and explicit route selection on linked journey board.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -42,7 +42,7 @@
       "A": "PASS_BOUNDED_HOSTED_ACTIVE_JOURNEY_FOREGROUND_1X_10X_60X_BROWSER_CI05_O04",
       "B": "PASS_BOUNDED_HOSTED_SIMULATED_JOURNEY_VEHICLE_SHIPMENT_N04_H04",
       "C": "PASS_BOUNDED_HOSTED_VALIDATED_BREAKDOWN_HANDOVER_N04",
-      "D": "PARTIAL_HOSTED_REPLAY_REOPEN_BACKUP_PASS_OFFLINE_INDEPENDENT_PENDING"
+      "D": "PARTIAL_HOSTED_INDEPENDENT_PROCESS_CRASH_RESTART_RESTORE_PASS_PHYSICAL_OFFLINE_PENDING"
     },
     "source_phase": "M5_ANALYTICS_AND_REFINEMENT",
     "p5_macro": {
@@ -182,23 +182,23 @@
     ]
   },
   "task": {
-    "id": "P4-OPERATIONAL-PROCESS-RECOVERY",
+    "id": "P3-P4-LINKED-JOURNEY-SCHEMATIC",
     "status": "READY",
-    "scope": "Verify real independent hosted operational process restart and isolated restoration after active breakdown; retain integration regression.",
-    "next_action": "Reconcile Integration CI10 terminal logs. Then resolve map/routing holds within existing authority, implement outstanding in-scope functional and visual quality, reconcile all original acceptance criteria before P6 packaging. No original requirement waived; bounded macro passes are not full product acceptance.",
+    "scope": "Verify linked national journey schematic markers and committed telemetry progress with 100-journey browser workload; no real road geometry claim.",
+    "next_action": "Reconcile Browser CI07 actual terminal evidence; then review production map/routing adoption holds and continue original in-scope optimisation, analytics, operational realism and visual quality. Do not treat schematic as final geography or waive any original requirement; physical outage remains outstanding.",
     "read": [
-      "docs/specification/PHASE_WORKFLOW.md",
+      "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md",
-      "src/LaPioche.Recovery/CiOperationalProcess.cs"
+      "docs/engineering/P3_P4_LINKED_JOURNEY_SCHEMATIC_SLICE_10.md",
+      "src/LaPioche.Recovery/JourneySimulation.cs",
+      "src/LaPioche.Recovery/web/ui.js"
     ],
     "after": [
-      "Browser CI06 PASS_CONSUMED: 100 journeys, 500 cases, all three speeds, selection/filter/page/draft and server parity.",
-      "Independent operational process recovery test source only; physical internet outage and target-device evidence remain pending."
+      "Integration CI10 PASS_CONSUMED: four independent operational recovery groups and retained integration regression; actual physical outage NOT_RUN.",
+      "Telemetry-linked schematic source pending Browser CI07; map/routing adoption and actual geographic coordinates/geometry remain held."
     ],
     "history": {
-      "commit": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
+      "commit": "bceb5b9f46aac742f27dd39dafb2ce6825a34884",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -538,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-10",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -556,7 +556,14 @@
       "commit": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "bceb5b9f46aac742f27dd39dafb2ce6825a34884",
+    "run_id": 47792017075,
+    "job_id": 146536342699,
+    "receipt": "docs/continuation/INTEGRATION_CI_10_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",
