@@ -122,6 +122,25 @@ foreach($name in @('RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.
 }
 if((Get-FileHash -LiteralPath (Join-Path $out 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'NATIVE_OUTPUT'}
 if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $lock){throw 'LOCK_CHANGED'}
+if($Lane -ceq 'Integration' -and $request.request_id -ceq 'INTEGRATION-CI-18'){
+    $candidate=Join-Path $scratch 'publish-candidate'
+    Invoke-Checked $dotnet @('publish','RecoveryProof.csproj','--no-restore','--disable-build-servers','-c','Release','-r','win-x64','--self-contained','false','--output',$candidate,'-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false')
+    $validator=Join-Path $root 'scripts/validate-development-publish.bat'
+    Invoke-Checked $validator @($candidate)
+    if((Get-FileHash -LiteralPath (Join-Path $candidate 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'PUBLISH_NATIVE_HASH'}
+    # Negative checks operate only on this disposable hosted package, never local data.
+    $mapModule=Join-Path $candidate 'web/operational-map.mjs'
+    Move-Item -LiteralPath $mapModule -Destination ($mapModule+'.held')
+    & $validator $candidate
+    if($LASTEXITCODE -eq 0){throw 'PUBLISH_MISSING_CONTENT_ACCEPTED'}
+    Move-Item -LiteralPath ($mapModule+'.held') -Destination $mapModule
+    Add-Content -LiteralPath $mapModule -Value ' '
+    & $validator $candidate
+    if($LASTEXITCODE -eq 0){throw 'PUBLISH_MODIFIED_CONTENT_ACCEPTED'}
+    Copy-Item -LiteralPath 'web/operational-map.mjs' -Destination $mapModule -Force
+    Invoke-Checked $validator @($candidate)
+    Write-Output 'P6_PUBLISH_PASS framework_dependent=win-x64 core_content=verified native=verified missing_and_modified_rejected physical=NOT_RUN'
+}
 Write-Output 'D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN'
 Write-Output 'FAST_CI_COMPILE_PASS runtime=NOT_RUN unit_tests=NOT_RUN physical=NOT_RUN'
 } finally {

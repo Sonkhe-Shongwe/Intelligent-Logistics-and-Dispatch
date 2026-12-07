@@ -16,7 +16,7 @@ def request(url,cap,body=None):
 def main():
     need(len(sys.argv)==2,"DESTINATION")
     dest=pathlib.Path(sys.argv[1]).resolve()
-    allowed=(ROOT/"src/LaPioche.Recovery/web/map-vendor").resolve(),(ROOT/".runtime/development/publish/web/map-vendor").resolve()
+    allowed=(ROOT/"src/LaPioche.Recovery/web/map-vendor").resolve(),(ROOT/".runtime/development/publish/web/map-vendor").resolve(),(ROOT/".runtime/development/publish-next/web/map-vendor").resolve()
     need(dest in allowed,"DESTINATION")
     dest.mkdir(parents=True,exist_ok=True)
     ready=dest/"ready.txt"

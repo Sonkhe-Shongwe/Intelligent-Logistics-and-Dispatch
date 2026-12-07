@@ -17,12 +17,12 @@ if ($LASTEXITCODE -eq 0) {
 ```
 
 3. Only launch following successful publish. Alternatively open that same executable directly from Explorer. After READY, open https://localhost:53130/ and sign in with existing private credentials. Stop via Ctrl+C. If build fails, do not launch stale output; report the actual error without resetting the database.
-4. Run the integrated walkthrough supplied at handoff. Record actual results, not assumed passes.
+4. Run the [integrated owner acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md). Record actual results, not assumed passes.
 
 ## Boundaries
 
 - Build.bat uses the installed SDK, locked NuGet restore and reviewed retained archives; copies missing reviewed archives from the existing historical D237 feed if present. No legacy script replay or new .NET package acquisition. D241 adds optional reviewed MapLibre staging through Python and the fixed public npm archive/advisory endpoints; on failure the core build remains usable without the renderer. No provider traffic until explicit interactive map load.
-- Generated feed, package cache and publish output remain in ignored .runtime/development. Private database/logs remain in existing LocalAppData LaPioche_LocalPreview_D234. Preserve them across upgrades; no reset.
+- Generated feed, package cache and publish output remain in ignored .runtime/development. Build.bat publishes into publish-next, checks required executable/native/runtime files and byte parity of the fixture and core web assets, then stages the optional reviewed map renderer. Only then does it promote the candidate to publish, retaining any previous generated build in a publish-retained-* folder. If interrupted, stop and inspect or move the generated candidate before rebuilding; never reset private data. An unsuccessful build must not be launched. Private database/logs remain in existing LocalAppData LaPioche_LocalPreview_D234. Preserve them across upgrades; no reset.
 - D239 permits inherited ordinary Windows session privileges, including an already elevated session; prefer least privilege where available. No mandatory elevation, UAC/trust/ACL changes or bespoke launch attestation. Historical proof routes unchanged.
 - Local launch, reopen and inventory/custody walkthrough already demonstrated. Subsequent hosted integration/browser results are recorded in the [scorecard](../PROJECT_STATUS_CURRENT.md); they do not establish owner-local execution. Latest owner-local verification remains the earlier P2-A inventory/custody walkthrough. No rebuild solely for docs or historical checks.
 
