@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-17",
-  "source_basis": "7c57bff29089208060dd874e0e69d1a40b2adc93",
-  "source_tree": "da339892bacf911dcdebae6ff53b2ba42d48ce5e",
-  "scope": "D218/D240 corrected stable depot ID resource projection and replacement candidate selection; L12 breakdown repair handover persistence and custody, retained integration/process groups; no physical/browser recovery acceptance.",
+  "request_id": "INTEGRATION-CI-18",
+  "source_basis": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+  "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
+  "scope": "D218/D240 P6 slice 29 framework-dependent Windows x64 publish layout, native hash, required content byte parity, missing and modified file rejection using shared batch validator; retained synthetic national service and independent process recovery regression. No artifact upload, actual owner promotion, physical/provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

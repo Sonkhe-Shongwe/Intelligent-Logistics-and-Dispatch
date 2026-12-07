@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-INTEGRATED-PACKAGING-SLICE-29",
-    "parent_sha": "ed17a9fb6af386785cd26c22bee9887b8ff76cd6",
+    "id": "D240-P6-INTEGRATION-CI-18-REQUEST",
+    "parent_sha": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
     "date": "2026-12-07",
-    "scope": "Consume CI23 PASS; stage and validate Windows publish; integrated acceptance walkthrough and hosted publish regression.",
-    "state": "COMPLETE"
+    "scope": "D218/D240 P6 slice 29 framework-dependent Windows x64 publish layout, native hash, required content byte parity, missing and modified file rejection using shared batch validator; retained synthetic national service and independent process recovery regression. No artifact upload, actual owner promotion, physical/provider acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-INTEGRATED-PACKAGING",
     "status": "READY",
     "scope": "Verify staged package layout and negative tests plus retained integration/process groups, then consolidated owner-local test handoff.",
-    "next_action": "Request Integration CI18; reconcile actual terminal evidence; prepare final consolidated owner-local build/test handoff. No release or live routing adoption.",
+    "next_action": "Reconcile actual Integration CI18 terminal evidence, including P6_PUBLISH_PASS and retained process groups; diagnose material defects without replay. Then consolidated owner-local build/test handoff, rights and release readiness review. No release approval.",
     "read": [
       "docs/engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -537,12 +537,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-17",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-18",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "7c57bff29089208060dd874e0e69d1a40b2adc93",
-    "source_tree": "da339892bacf911dcdebae6ff53b2ba42d48ce5e",
+    "source_basis": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+    "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -552,17 +552,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7c57bff29089208060dd874e0e69d1a40b2adc93",
+      "commit": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "da92fbe0e95452209eeb3af72359e64f7670895d",
-    "run_id": 47822833106,
-    "job_id": 146641459320,
-    "receipt": "docs/continuation/INTEGRATION_CI_17_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
