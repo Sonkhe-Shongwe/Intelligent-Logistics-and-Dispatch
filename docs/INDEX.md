@@ -45,3 +45,5 @@ D238–D243. Use only the active entry points for development. Historic document
 The full previous index preserves every earlier detailed navigation entry, including historical P0 evidence, migration handoffs, research and CI receipts. No file removed. Follow original evidence at its exact revision; do not replay consumed operations.
 
 [Slice 34 task-oriented dispatch and journey refinement](engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) is the next product polish source checkpoint; see live state for verification.
+
+[Slice 35 resource inspection and decision-led analytics](engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) extends the product refinement; see live state for integrated verification.

@@ -92,6 +92,7 @@ try {
             need(await choose("sim-minutes",String(minutes))===String(minutes),"MULTI_CLOCK_OPTION");
             await click("sim-advance");await waitExpr(idle+' && '+text("sim-tick",String(target)),"MULTI_CLOCK_ADVANCE");
         };
+        need(await evaluate('document.getElementById("multi-action-context").textContent.includes("Published") && document.getElementById("multi-cases").disabled'),"MULTI_PUBLISHED_CONTEXT");
         await act("start");
         await waitExpr(text("sim-open","1"),"MULTI_OPEN_COUNT");
         const geoNodes=(await evaluate('fetch("/api/geography/W1").then(r=>r.json())')).nodes;
@@ -346,6 +347,10 @@ try {
         const resourceChoices=await evaluate('document.getElementById("resource-vehicle").options.length');
         await evaluate('(()=>{const e=document.getElementById("resource-filter");e.value="VEH-01";e.dispatchEvent(new Event("input"));})()');
         need(await evaluate('document.querySelectorAll("#resource-vehicles tr").length===1 && document.querySelector("#resource-vehicles tr").cells[0].textContent==="VEH-01" && document.getElementById("resource-vehicle").options.length==='+resourceChoices),"OP_RESOURCE_FILTER_SCOPE");
+        need(await evaluate('document.getElementById("resource-inspect").options.length===2 && document.getElementById("resource-focus-summary").textContent.includes("1 matching vehicles")'),"OP_RESOURCE_INSPECTION_SCOPE");
+        await evaluate('(()=>{const e=document.getElementById("resource-inspect");e.value="vehicle:VEH-01";e.dispatchEvent(new Event("change"));})()');
+        need(await evaluate('document.getElementById("resource-inspect-title").textContent.includes("VEH-01") && !document.getElementById("resource-manage").disabled'),"OP_RESOURCE_INSPECTION_CONTEXT");
+        await click("resource-manage");need(await evaluate('document.getElementById("resource-vehicle-admin").open && document.getElementById("resource-vehicle").value==="VEH-01" && document.activeElement.id==="resource-vehicle"'),"OP_RESOURCE_EXACT_ADMIN_TARGET");
         await click("resource-reset");
         need(await evaluate('document.getElementById("resource-filter").value==="" && document.querySelectorAll("#resource-vehicles tr").length>1'),"OP_RESOURCE_FILTER_RESET");
         need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
@@ -359,6 +364,7 @@ try {
         await screen("analytics");
         const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
         need(await evaluate(text("bi-demand","360")+' && '+text("bi-delivered","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-cost-km","N/A")),"OP_INITIAL_KPI");
+        need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("360 outstanding") && !document.getElementById("bi-order-detail").open && !document.getElementById("bi-export-orders").disabled'),"OP_BI_DECISION_BRIEF");
         await choose("bi-facility","NAT-FAC-001");await choose("bi-lot","LOT-001");
         await waitExpr(text("bi-demand","20")+' && document.querySelectorAll("#bi-orders tr").length===1',"OP_FILTER");
         need(await evaluate('document.getElementById("bi-orders").textContent.includes("Bayview Distribution Centre") && document.getElementById("bi-orders").textContent.includes("NAT-FAC-001") && document.getElementById("bi-lot").selectedOptions[0].textContent.includes("LaPioché Pure Spring Water")'),"OP_BI_IDENTITY_KEYS");
@@ -368,6 +374,7 @@ try {
         need(typeof orders==="string"&&orders.trim().split(/\r?\n/).length===2&&orders.includes('"NAT-FAC-001"')&&orders.includes('"20"')&&!orders.includes('"NAT-FAC-002"'),"OP_ORDER_CSV");
         await choose("bi-lot","LOT-003");
         await waitExpr(text("bi-demand","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-scope-count","0 order records · 0 trip records")+' && document.querySelectorAll("#bi-orders tr").length===1 && document.querySelector("#bi-orders tr").cells.length===1 && document.querySelector("#bi-orders td").colSpan===10 && document.querySelector("#bi-orders td").textContent==="No matching records"',"OP_EMPTY");
+        need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("No non-cancelled orders") && document.getElementById("bi-cost-brief").textContent.includes("No non-cancelled trips")'),"OP_BI_EMPTY_BRIEF");
         const emptyOrders=await csv("bi-export-orders");
         need(typeof emptyOrders==="string"&&emptyOrders.trim()===orders.trim().split(/\r?\n/)[0],"OP_EMPTY_CSV_HEADER_ONLY");
         await click("bi-reset");await waitExpr(text("bi-demand","360"),"OP_FILTER_RESET");
@@ -377,6 +384,7 @@ try {
         await command("Network.setBlockedURLs",{urls:[origin+"/api/analytics/W1"]});
         await click("bi-refresh");
         await waitExpr(idle+' && '+text("bi-demand","—")+' && document.getElementById("bi-status").textContent.includes("unavailable") && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-export-orders").disabled',"OP_UNAVAILABLE_CLEAR");
+        need(await evaluate('document.getElementById("bi-service-brief").textContent.startsWith("Unavailable") && document.getElementById("bi-recovery-brief").textContent.startsWith("Unavailable")'),"OP_BI_BRIEF_CLEAR");
         await command("Network.setBlockedURLs",{urls:[]});
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");
         console.log("P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT");
@@ -442,14 +450,17 @@ try {
         need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
+        need(await evaluate('document.getElementById("opt-results").hidden && document.getElementById("opt-step-demand").getAttribute("aria-current")==="step"'),"OP_OPT_INITIAL_STEP");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
+        need(await evaluate('!document.getElementById("opt-results").hidden && document.querySelectorAll("#opt-strategy-cards article").length===2 && document.getElementById("opt-step-review").getAttribute("aria-current")==="step"'),"OP_OPT_REVIEW_STEP");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
         need(await evaluate('document.getElementById("opt-publish").disabled && !document.getElementById("opt-confirm").checked'),"OP_EXPLICIT_APPROVAL");
         await choose("opt-strategy","baseline");await evaluate('(()=>{const e=document.getElementById("opt-confirm");e.checked=true;e.dispatchEvent(new Event("change"));})()');await choose("opt-strategy","optimised");
         need(await evaluate('document.getElementById("opt-publish").disabled && !document.getElementById("opt-confirm").checked'),"OP_STRATEGY_RECONFIRM");
         await evaluate('(()=>{const e=document.getElementById("opt-confirm");e.checked=true;e.dispatchEvent(new Event("change"));})()');
+        need(await evaluate('document.getElementById("opt-step-publish").getAttribute("aria-current")==="step" && !document.getElementById("opt-publish").disabled'),"OP_OPT_APPROVAL_STEP");
         await click("opt-publish");await waitExpr(idle+' && '+text("opt-feedback","Selected plans published."),"OP_PUBLISHED");
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>d.plans.length===16&&d.plans.reduce((n,p)=>n+p.cases,0)===360)'),"OP_PUBLICATION_PARITY");
         console.log("P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT");
@@ -465,6 +476,7 @@ try {
         need(typeof pacedPlan==="string"&&pacedPlan.length===36,"OP_JOURNEY_ID");
         await evaluate('document.getElementById("sim-inspection").checked=true');await click("sim-start");
         await waitExpr(idle+' && '+text("sim-open","1")+' && document.querySelector("#sim-journeys").textContent.includes("Outbound")',"OP_JOURNEY_STARTED");
+        need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Outbound") && document.getElementById("sim-reason").disabled===false && document.getElementById("sim-cases").disabled && document.getElementById("sim-replacement").disabled'),"OP_JOURNEY_CONTEXT_FIELDS");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));
             await choose("sim-speed",String(speed));await click("sim-run");

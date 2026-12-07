@@ -51,6 +51,8 @@ D243 [experience specification](specification/MAP_FIRST_EXPERIENCE.md) defines R
 
 [Slice 34](engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) adds task-led dispatch and contextual journey event desks; source-only, latest runtime and visual checks pending. Acceptance scores unchanged.
 
+[Slice 35](engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection, management selection and decision-led BI with focused slice 34/35 browser assertions. Source-only; verification pending, no macro credit.
+
 ## P0 engineering scorecard (historical, frozen)
 
 The original 20 rows are retained exactly for traceability and existing documentation validation. Their disposition/points and total are historical. P0.19 NOT_RUN and P0.20 OPEN remain; D238 transfers product outcomes to P1/P4/P6, without changing the original denominator or claiming a pass. The legacy total's ACTIVE label describes the old baseline only.

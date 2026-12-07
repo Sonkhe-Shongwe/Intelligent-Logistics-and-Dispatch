@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-PRODUCT-POLISH-SLICE-34",
-    "parent_sha": "7e378ba46cb618acfed177d69fdcdba54f33880f",
+    "id": "D243-PRODUCT-POLISH-SLICE-35",
+    "parent_sha": "1036499377391109ab77a8d98d7838d9b93d289b",
     "date": "2026-12-07",
-    "scope": "Task-oriented dispatch comparison, explicit publication decision, contextual single/two-stop journey action desks and stage-specific input disclosure; source only.",
+    "scope": "Resource inspection and exact administration context, outcome-led analytics, progressive detail and integrated slice 34/35 browser assertions; source only.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
     "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Continue D243 resource inspection and outcome-led analytics refinement; consolidate focused browser functional verification and actual render review across slices 34 onward before renewed owner handoff. Preserve plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
+    "next_action": "Request one existing verified-R0 Browser CI29 on the exact current application subtree, reconcile terminal outcome and correct demonstrated defects. Review actual renders before renewed integrated owner acceptance; preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15, no replay or intermediate owner rebuild.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md",
       "docs/continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md",
       "docs/continuation/BROWSER_CI_28_RESULT.json",
@@ -213,10 +214,11 @@
       "Owner screenshot confirms one active journey, committed tick 15, one positioned, 20 dispatched/0 accepted/0 returned; local geographic overlay, not online basemap. Selection amber conflicts with paused legend. Owner says complexity and aesthetics remain unacceptable; pause R4 walkthrough, preserve state.",
       "Slice 33 source: compact operations desk, shared clock before map, shared committed queue, simpler contextual inspector, restrained hierarchy, map renderer retained on successful geography refresh, category-consistent selection, focused browser assertions. Runtime/visual acceptance pending.",
       "Documentation audit aligns active documents, quality review and preserved owner state. CI28 bounded PASS consumed: 28 retained, 7 operational, 5 scale, 8 multi-stop groups, three server oracles, zero artifacts and verified cleanup. Physical/live provider/visual acceptance not run; no additional macro credit.",
-      "Slice 34 source: dispatch step indicator, outcome summary cards and publication desk, committed contextual journey action desks and action-specific fields. Existing DOM IDs, backend and command endpoints retained; source structural checks only, runtime/visual verification pending. CI28 remains consumed."
+      "Slice 34 source: dispatch step indicator, outcome summary cards and publication desk, committed contextual journey action desks and action-specific fields. Existing DOM IDs, backend and command endpoints retained; source structural checks only, runtime/visual verification pending. CI28 remains consumed.",
+      "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet."
     ],
     "history": {
-      "commit": "7e378ba46cb618acfed177d69fdcdba54f33880f",
+      "commit": "1036499377391109ab77a8d98d7838d9b93d289b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

@@ -371,6 +371,27 @@ function resetResourceFilters(enabled=false){
     $("resource-reset").dataset.allowed=String(enabled);
     if(!enabled){$("resource-facility").replaceChildren();$("resource-filter-status").textContent="Awaiting authorised resources.";}
 }
+function selectedResource(){
+    if(!operationalResources)return null;
+    const value=$("resource-inspect").value,kind=value.startsWith("vehicle:")?"vehicle":value.startsWith("driver:")?"driver":null;
+    if(!kind)return null;
+    const record=(kind==="vehicle"?operationalResources.vehicles:operationalResources.drivers).find(x=>kind+":"+x.id===value);
+    return record?{kind,record}:null;
+}
+function renderResourceInspector(){
+    const selection=selectedResource();
+    $("resource-inspect-title").textContent=selection?selection.record.name+" · "+selection.record.id:"No resource selected";
+    let detail="Search and select a vehicle or driver to inspect its current screening.";
+    if(selection){
+        const {kind,record:x}=selection;
+        const facts=kind==="vehicle"?[x.availability,"Payload "+(x.payloadKg??"Unknown")+" kg","Odometer "+(x.odometerKm??"Unknown")+" km"]: [x.onDuty?"On duty":"Off duty",x.credential,"Credential expiry "+(x.expiry??"Unknown")];
+        if(kind==="vehicle"){const count=operationalResources.maintenance.filter(m=>m.vehicle===x.id&&!m.closedUtc).length;facts.push(count+" open maintenance records");}
+        detail=[x.facility,...facts,x.eligible?"Passes current screening":"Does not pass current screening",x.reason].filter(Boolean).join(" · ");
+    }
+    $("resource-inspect-detail").textContent=detail;
+    $("resource-manage").dataset.allowed=String(!!selection&&(selection.kind==="driver"||selection.record.availability!=="Inactive"));
+    controls();
+}
 function renderResourceLists(){
     if(!operationalResources)return;
     const d=operationalResources,q=$("resource-filter").value.trim().toLowerCase(),facility=$("resource-facility").value,screening=$("resource-screening").value;
@@ -381,17 +402,22 @@ function renderResourceLists(){
     const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open",ids=new Set(vehicles.map(v=>v.id));
     directoryRows("resource-maintenance",d.maintenance.filter(m=>ids.has(m.vehicle)).map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
     $("resource-filter-status").textContent=vehicles.length+" of "+d.vehicles.length+" vehicle records · "+drivers.length+" of "+d.drivers.length+" drivers";
+    const screened=vehicles.filter(v=>v.eligible).length,roster=drivers.filter(v=>v.eligible).length;
+    $("resource-focus-summary").textContent=vehicles.length+" matching vehicles ("+screened+" pass screening) · "+drivers.length+" matching drivers ("+roster+" pass screening). Scope affects inspection, not booking eligibility.";
+    inventoryOptions("resource-inspect",[{id:"",name:"Choose a resource"},...vehicles.map(v=>({id:"vehicle:"+v.id,name:v.name+" · "+v.id})),...drivers.map(v=>({id:"driver:"+v.id,name:v.name+" · "+v.id}))],x=>x.name);
+    $("resource-inspect").disabled=vehicles.length+drivers.length===0;renderResourceInspector();
 }
 function clearResources(message="Awaiting authorised resources"){
     if(!inventoryEnabled)return;
     for(const id of ["resource-vehicles","resource-drivers","resource-maintenance","resource-vehicle","resource-driver"])$(id).replaceChildren();
     for(const id of ["resource-vehicles-count","resource-drivers-count","resource-maintenance-count"])$(id).textContent="—";
     for(const id of ["resource-vehicle-submit","resource-driver-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    operationalResources=null;resetResourceFilters();
+    operationalResources=null;resetResourceFilters();$("resource-inspect").replaceChildren();$("resource-inspect").disabled=true;$("resource-focus-summary").textContent=message;renderResourceInspector();$("resource-inspect-detail").textContent=message;$("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
     $("resource-status").textContent=message;$("resource-feedback").textContent="";
 }
 async function loadResources(){
     if(!inventoryEnabled)return;
+    const prior={query:$("resource-filter").value,facility:$("resource-facility").value,screening:$("resource-screening").value,inspect:$("resource-inspect").value};
     clearResources("Loading resources…");
     try{
         const r=await request("/api/resources/W1");if(denied(r))return;
@@ -403,13 +429,14 @@ async function loadResources(){
         $("resource-maintenance-count").textContent=d.maintenance.filter(m=>!m.closedUtc).length;
         const facilities=[...new Map([...d.vehicles,...d.drivers].filter(x=>x.facilityId).map(x=>[x.facilityId,{id:x.facilityId,name:x.facility}])).values()];
         inventoryOptions("resource-facility",[{id:"",name:"All facilities"},...facilities],x=>x.name);
-        resetResourceFilters(true);renderResourceLists();
+        resetResourceFilters(true);$("resource-filter").value=prior.query;if(facilities.some(f=>f.id===prior.facility))$("resource-facility").value=prior.facility;$("resource-screening").value=prior.screening;renderResourceLists();
+        if([...$("resource-inspect").options].some(o=>o.value===prior.inspect))$("resource-inspect").value=prior.inspect;
         const vehicles=d.vehicles.filter(v=>v.availability!=="Inactive");
         inventoryOptions("resource-vehicle",vehicles,v=>v.id+" · "+v.name);
         inventoryOptions("resource-driver",d.drivers,v=>v.id+" · "+v.name);
         $("resource-vehicle-submit").dataset.allowed=String(vehicles.length>0);
         $("resource-driver-submit").dataset.allowed=String(d.drivers.length>0);
-        $("resource-status").textContent="Current authorised resource records";
+        $("resource-status").textContent="Current authorised resource records";renderResourceInspector();
     }catch{clearResources("Resources unavailable. Refresh to try again.");}
 }
 const planButtons=["order-submit","order-cancel-submit","shift-submit","plan-submit","plan-cancel-submit","shipment-submit"];
@@ -1023,7 +1050,7 @@ function renderOpsOverview(){
 }
 function clearAnalytics(message="Awaiting authorised snapshot"){
     if(!inventoryEnabled)return;
-    bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];$("bi-multi-summary").textContent="";renderOpsOverview();$("bi-facility-bars").replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
+    bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];for(const id of ["bi-service-brief","bi-cost-brief","bi-recovery-brief"])$(id).textContent="Unavailable until an authorised snapshot is loaded.";$("bi-multi-summary").textContent="";renderOpsOverview();$("bi-facility-bars").replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
     for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan","bi-facility","bi-lot"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
     $("bi-volume-coverage").textContent="";$("bi-fulfilment").value=0;$("bi-status").textContent=message;$("bi-model-summary").textContent="";$("bi-recovery-summary").textContent="";$("bi-cost-status").textContent="";for(const [id] of biCostFields)$(id).value="";$("bi-cost-confirm").checked=false;
@@ -1065,6 +1092,9 @@ function renderAnalytics(){
     $("bi-planned").textContent=plans.length?biMoney(sum(plans,"plannedFuelCents")):"N/A";
     $("bi-accrued").textContent=tracked.length?biMoney(sum(tracked,"fuelCents")):"N/A";
     $("bi-coverage").textContent=tracked.length+" of "+departed.length+" departed trips tracked";
+    const overdue=sum(due,"requested")-sum(due,"delivered");
+    $("bi-service-brief").textContent=!active.length?"No non-cancelled orders in this scope.":biNumber(outstanding)+" outstanding packages · "+biNumber(overdue)+" overdue. "+(due.length?full.length+" of "+due.length+" due orders fully accepted.":"No orders due by the snapshot cutoff.");
+    $("bi-cost-brief").textContent=!plans.length?"No non-cancelled trips in this scope.":tracked.length+" of "+departed.length+" departed trips have recorded fuel cost; "+complete.length+" closed cost-tracked trips. Estimated fuel only, not actual expense.");
     $("bi-fulfilment").value=demand?accepted/demand:0;
     const dueDemand=sum(due,"requested"),singleLot=new Set(due.map(x=>x.lot)).size===1;
     $("bi-fill").textContent=biNumber(accepted)+" / "+biNumber(demand)+" packages accepted. Due fill rate: "+(dueDemand&&singleLot?(100*sum(due,"delivered")/dueDemand).toFixed(1)+"%":"N/A");
@@ -1087,6 +1117,7 @@ function renderAnalytics(){
     inventoryOptions("bi-cost-plan",costPlans.map(x=>({id:x.id,name:x.journeyType+" · "+x.id+" · "+x.facility+" · "+x.effectiveVehicle})),x=>x.name);fillCostForm();
     const recovery=bi.recovery.filter(match),resolved=recovery.filter(x=>x.resolvedTick!==null).map(x=>x.minutes).sort((a,b)=>a-b),open=recovery.filter(x=>x.resolvedTick===null);
     const percentile=p=>resolved.length?resolved[Math.ceil(p*resolved.length)-1]+" min":"N/A";
+    $("bi-recovery-brief").textContent=open.length+" open and "+resolved.length+" resolved breakdowns in the selected cohort. "+bi.openBreakdowns+" open breakdowns across the workspace; virtual time only.";
     $("bi-recovery-summary").textContent=resolved.length+" resolved · "+open.length+" open · p50 "+percentile(.5)+" · p95 "+percentile(.95)+" · oldest open "+(open.length?Math.max(...open.map(x=>x.minutes))+" min":"N/A")+" (nearest-rank virtual minutes).";
     biRecoveryRows=recovery.map(x=>[x.plan,x.facility,x.lot,x.openedTick,x.resolvedTick??"Open",x.status,x.minutes]);
     directoryRows("bi-recovery-rows",biRecoveryRows,biRecoveryHeaders.length);
@@ -1339,6 +1370,19 @@ if(inventoryEnabled){
     $("plan-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"publish",id:crypto.randomUUID(),order:$("plan-order").value,cases:Number($("plan-cases").value),vehicle:$("plan-vehicle").value,trailer:$("plan-trailer").value,driver:$("plan-driver").value,start:time("plan-start"),end:time("plan-end"),distanceKm:Number($("plan-km").value),litresPer100:Number($("plan-rate").value),priceCents:Math.round(Number($("plan-price").value)*100)});});
     $("order-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_order",id:$("order-cancel").value});});
     $("plan-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_plan",id:$("plan-cancel").value});});
+    $("resource-inspect").addEventListener("change",renderResourceInspector);
+    $("resource-manage").addEventListener("click",()=>{
+        if(busy||current!=="ready")return;
+        const selected=selectedResource();if(!selected)return;
+        const id="resource-"+selected.kind,target=$(id);
+        if(![...target.options].some(o=>o.value===selected.record.id))return;
+        target.value=selected.record.id;
+        if(selected.kind==="vehicle"){$("resource-description").value="";$("resource-vehicle-action").value="maintenance_start";}
+        else $("resource-duty").value=String(!!selected.record.onDuty);
+        $(id+"-admin").open=true;target.focus();
+    });
+    $("resource-vehicle").addEventListener("change",()=>$("resource-description").value="");
+    $("resource-driver").addEventListener("change",()=>{const selected=operationalResources?.drivers.find(x=>x.id===$("resource-driver").value);if(selected)$("resource-duty").value=String(!!selected.onDuty);});
     $("resource-filter").addEventListener("input",renderResourceLists);
     for(const id of ["resource-facility","resource-screening"])$(id).addEventListener("change",renderResourceLists);
     $("resource-reset").addEventListener("click",()=>{resetResourceFilters(true);renderResourceLists();$("resource-filter").focus();});
