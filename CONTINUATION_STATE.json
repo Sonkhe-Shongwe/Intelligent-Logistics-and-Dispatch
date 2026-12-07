@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-SLICE-46-JOURNEY-DECISION-REVIEW",
-    "parent_sha": "2d57771698c49b6a4e82a9f005d091312caa2e46",
+    "id": "D243-SLICES-44-46-BROWSER-CI-35",
+    "parent_sha": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
     "date": "2026-12-07",
-    "scope": "Committed departure and journey milestone context, exact action preview and confirmation invalidation; compact journey decision footer.",
-    "state": "COMPLETE"
+    "scope": "D243 integrated slices 44–46: precise exception review and overdue scope, decision-first allocation identities and persistent navigation, fulfilment width, committed journey milestones and explicit action review/invalidation. Retained browser/server gates and nine bounded synthetic screenshot captures; physical, live provider and owner visual acceptance excluded.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Batch slices 44–46 in existing R0 Browser CI35 after verifying public standard-runner entitlement and no active conflicting runs. Preserve CI34 receipt; no replay. Inspect actual synthetic screenshots and diagnostics, correct demonstrated defects, continue development first. No owner rebuild or private data access.",
+    "next_action": "Reconcile terminal CI35 for the exact requested source tree, inspect actual synthetic renders and all diagnostics, correct demonstrated defects autonomously. No replay, owner rebuild or private data access. Continue D243 product quality before consolidated R4.",
     "read": [
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md",
@@ -619,12 +619,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-34",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-35",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "a2d9750d2dbb306d7fc18e762e8e495d8fd77976",
-    "source_tree": "c1756a977d8461be66e509d90df23dc9a686007b",
+    "source_basis": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
+    "source_tree": "9d9a8b75e9a5ddfc326e37c16858b158bab548a8",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -634,17 +634,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a2d9750d2dbb306d7fc18e762e8e495d8fd77976",
+      "commit": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "65f40d75f15c1fc1386200cedb96df2a99a17ac3",
-    "run_id": 47903567571,
-    "job_id": 146922482808,
-    "receipt": "docs/continuation/BROWSER_CI_34_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

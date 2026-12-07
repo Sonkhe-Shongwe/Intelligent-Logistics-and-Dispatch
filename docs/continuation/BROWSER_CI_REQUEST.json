@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-34",
-  "source_basis": "a2d9750d2dbb306d7fc18e762e8e495d8fd77976",
-  "source_tree": "c1756a977d8461be66e509d90df23dc9a686007b",
-  "scope": "D243 integrated slices 42–43: evidence-first resource and analytics layout, actual record/chart visibility, operational exception parity, comparable dispatch decision evidence, committed journey movement and nine bounded synthetic visual captures. Retained browser/server gates unchanged. Physical, live provider and owner visual acceptance excluded.",
+  "request_id": "BROWSER-CI-35",
+  "source_basis": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
+  "source_tree": "9d9a8b75e9a5ddfc326e37c16858b158bab548a8",
+  "scope": "D243 integrated slices 44–46: precise exception review and overdue scope, decision-first allocation identities and persistent navigation, fulfilment width, committed journey milestones and explicit action review/invalidation. Retained browser/server gates and nine bounded synthetic screenshot captures; physical, live provider and owner visual acceptance excluded.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
