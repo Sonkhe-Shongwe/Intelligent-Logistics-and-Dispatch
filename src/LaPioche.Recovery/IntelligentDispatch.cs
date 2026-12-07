@@ -2,9 +2,9 @@ using Microsoft.Data.Sqlite;
 using System.Globalization;
 using System.Text.Json;
 
-internal sealed record GeoNode(string id,string name,string kind,string province,bool active);
+internal sealed record GeoNode(string id,string name,string kind,string province,bool active,double? latitude,double? longitude,string coordinateSource);
 internal sealed record FictionalLane(string facility,string customer,int roundTripKm,int minutes,string provenance);
-internal sealed record GeographyData(GeoNode[] nodes,FictionalLane[] lanes,string providerState);
+internal sealed record GeographyData(GeoNode[] nodes,FictionalLane[] lanes,string providerState,string roadState);
 internal sealed record OptimiseRequest(string? start,string? end,int litresPer100,int priceCents,string? fingerprint,string? strategy);
 internal sealed record OptimisedTrip(string order,string vehicle,string driver,int cases,string start,string end,int distanceKm,long fuelMillilitres,long fuelCostCents);
 internal sealed record UnservedOrder(string order,int cases,string reason);
@@ -31,12 +31,24 @@ internal sealed partial class RecoveryStore
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
         var nodes=new List<GeoNode>();
-        foreach(var (sql,kind) in new[]{("SELECT id,name,province,active FROM p_facility WHERE workspace='W1' ORDER BY id","Facility"),("SELECT id,name,province,active FROM p_customer WHERE workspace='W1' ORDER BY id","Customer")}){
+        foreach(var (sql,kind) in new[]{("SELECT id,name,province,active,latitude,longitude FROM p_facility WHERE workspace='W1' ORDER BY id","Facility"),("SELECT id,name,province,active,NULL,NULL FROM p_customer WHERE workspace='W1' ORDER BY id","Customer")}){
             using var cmd=Command(c,t,sql);using var row=cmd.ExecuteReader();
-            while(row.Read())nodes.Add(new(row.GetString(0),row.GetString(1),kind,row.GetString(2),row.GetInt64(3)==1));
+            while(row.Read()){
+                var id=row.GetString(0);var province=row.GetString(2);var active=row.GetInt64(3)==1;
+                double? lat=row.IsDBNull(4)?null:row.GetDouble(4),lon=row.IsDBNull(5)?null:row.GetDouble(5);
+                var source="Unknown";
+                if(lat.HasValue&&lon.HasValue&&double.IsFinite(lat.Value)&&double.IsFinite(lon.Value)&&lat.Value is >= -90 and <= 90&&lon.Value is >= -180 and <= 180)source="Fictional directory coordinate";
+                else{
+                    lat=null;lon=null;
+                    if(FictionalCoordinates.TryGetValue((kind,id,province),out var point)){
+                        lat=point.lat;lon=point.lon;source="Authored fictional scenario coordinate v1";
+                    }
+                }
+                nodes.Add(new(id,row.GetString(1),kind,province,active,lat,lon,source));
+            }
         }
         var lanes=ActiveLanes(c,t);t.Commit();
-        return new(nodes.ToArray(),lanes,"Local schematic only; external map and road routing not enabled");
+        return new(nodes.ToArray(),lanes,"Local coordinate view; external basemap not enabled","Road routing unavailable; scenario estimates only. No verified road geometry or truck suitability.");
     }
 
     static string Later(string a,string b)=>string.CompareOrdinal(a,b)>=0?a:b;

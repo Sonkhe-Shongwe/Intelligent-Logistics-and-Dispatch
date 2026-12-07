@@ -288,7 +288,7 @@ function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
     geography=null;
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node"])$(id).replaceChildren();
-    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";
+    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
 }
 function renderGeography(){
@@ -299,17 +299,32 @@ function renderGeography(){
     inventoryOptions("geo-node",[{id:"",name:"Select a location"},...nodes.map(n=>({id:key(n),name:n.id+" · "+n.name}))],n=>n.name);
     $("geo-node").value=nodes.some(n=>key(n)===selected)?selected:"";
     const chosen=nodes.find(n=>key(n)===$("geo-node").value);
-    $("geo-selection").textContent=chosen?[chosen.id,chosen.name,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a location.";
+    const hasCoordinate=n=>Number.isFinite(n?.latitude)&&Number.isFinite(n?.longitude)&&n.latitude>=-90&&n.latitude<=90&&n.longitude>=-180&&n.longitude<=180;
+    $("geo-selection").textContent=chosen?[chosen.id,chosen.name,chosen.province,chosen.active?"Active":"Inactive",hasCoordinate(chosen)?chosen.latitude.toFixed(4)+", "+chosen.longitude.toFixed(4):"Coordinates unknown",chosen.coordinateSource].join(" · "):"Select a location.";
+    $("geo-road-status").textContent=geography.roadState;
+    const positioned=nodes.filter(hasCoordinate);
+    $("geo-coordinate-status").textContent=positioned.length+" of "+nodes.length+" filtered locations have fictional coordinates · "+(nodes.length-positioned.length)+" unavailable";
     svg.replaceChildren();
     function add(tag,attrs,content){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;svg.append(e);return e;}
-    for(const [name,[x,y]] of Object.entries(provinceAnchors)){
-        add("rect",{x:x-67,y:y-32,width:134,height:64,rx:10,class:"geo-province"});
-        add("text",{x,y:y-12,"text-anchor":"middle",class:"geo-label"},name);
-    }
+    const coordinateMode=$("geo-view").value==="coordinates";
     const points=new Map(),groups={};
-    for(const n of nodes){if(!provinceAnchors[n.province])continue;const group=groups[n.province]??(groups[n.province]=[]);group.push(n);}
-    for(const [province,group] of Object.entries(groups)){
-        const [x,y]=provinceAnchors[province];group.forEach((n,i)=>points.set(key(n),[x+(i-(group.length-1)/2)*25,y+12]));
+    if(coordinateMode){
+        // Fixed national coordinate viewport, not a geographic basemap.
+        const project=(lat,lon)=>[44+(lon-16)*672/17.5,34+(-22-lat)*400/13.5];
+        for(let lon=18;lon<=32;lon+=2){const [x]=project(-22,lon);add("line",{x1:x,y1:34,x2:x,y2:434,class:"geo-grid"});add("text",{x,y:452,"text-anchor":"middle",class:"geo-axis"},lon+"°E");}
+        for(let lat=-24;lat>=-34;lat-=2){const [,y]=project(lat,16);add("line",{x1:44,y1:y,x2:716,y2:y,class:"geo-grid"});add("text",{x:38,y:y+4,"text-anchor":"end",class:"geo-axis"},Math.abs(lat)+"°S");}
+        for(const n of positioned){const [x,y]=project(n.latitude,n.longitude);if(x>=44&&x<=716&&y>=34&&y<=434)points.set(key(n),[x,y]);}
+        svg.setAttribute("aria-label","Fictional location coordinates on a latitude and longitude grid, no basemap");
+    }else{
+        for(const [name,[x,y]] of Object.entries(provinceAnchors)){
+            add("rect",{x:x-67,y:y-32,width:134,height:64,rx:10,class:"geo-province"});
+            add("text",{x,y:y-12,"text-anchor":"middle",class:"geo-label"},name);
+        }
+        for(const n of nodes){if(!provinceAnchors[n.province])continue;const group=groups[n.province]??(groups[n.province]=[]);group.push(n);}
+        for(const [province,group] of Object.entries(groups)){
+            const [x,y]=provinceAnchors[province];group.forEach((n,i)=>points.set(key(n),[x+(i-(group.length-1)/2)*25,y+12]));
+        }
+        svg.setAttribute("aria-label","Fictional South African province network schematic");
     }
     if(chosen)for(const lane of geography.lanes){
         const a="Facility:"+lane.facility,b="Customer:"+lane.customer;
@@ -320,13 +335,13 @@ function renderGeography(){
     }
     for(const n of nodes){
         const pos=points.get(key(n));if(!pos)continue;
-        const [x,y]=pos,attrs={class:"geo-point "+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
+        const [x,y]=pos,attrs={class:"geo-point "+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),"data-location":key(n),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
         const marker=n.kind==="Facility"?add("rect",{...attrs,x:x-9,y:y-9,width:18,height:18,rx:2}):add("circle",{...attrs,cx:x,cy:y,r:9});
         const title=document.createElementNS(ns,"title");title.textContent=n.name+" · "+n.id;marker.append(title);
         const select=()=>{$("geo-node").value=key(n);renderGeography();};
         marker.addEventListener("click",select);marker.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select();}});
     }
-    directoryRows("geo-nodes",nodes.map(n=>[n.id,n.name,n.kind,n.province,n.active?"Active":"Inactive"]),5);
+    directoryRows("geo-nodes",nodes.map(n=>[n.id,n.name,n.kind,n.province,n.active?"Active":"Inactive",hasCoordinate(n)?n.latitude.toFixed(4)+", "+n.longitude.toFixed(4):"Unknown",n.coordinateSource]),7);
     const keys=new Set(nodes.map(key));
     const lanes=geography.lanes.filter(l=>keys.has("Facility:"+l.facility)&&keys.has("Customer:"+l.customer)&&(!chosen||key(chosen)==="Facility:"+l.facility||key(chosen)==="Customer:"+l.customer));
     directoryRows("geo-lanes",lanes.map(l=>[l.facility,l.customer,l.roundTripKm,l.minutes,l.provenance]),5);
@@ -791,7 +806,7 @@ if(inventoryEnabled){
     $("sim-start-form").addEventListener("submit",ev=>{ev.preventDefault();const p=simulation?.ready.find(p=>p.plan===$("sim-ready").value);if(p)submitSim({kind:"start",plan:p.plan,cases:p.cases,confirmed:$("sim-inspection").checked});});
     $("sim-event-form").addEventListener("submit",ev=>{ev.preventDefault();const kind=$("sim-kind").value;submitSim({kind,plan:$("sim-journey").value,cases:["deliver","return","handover"].includes(kind)?Number($("sim-cases").value):0,reason:$("sim-reason").value,confirmed:$("sim-confirm").checked,replacement:kind==="handover"?$("sim-replacement").value:null});});
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
-    for(const id of ["geo-province","geo-type","geo-active","geo-node"])$(id).addEventListener("change",renderGeography);
+    for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",renderGeography);
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));
     $("opt-strategy").addEventListener("change",renderOptimiser);
     for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);
