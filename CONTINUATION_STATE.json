@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-LOCAL-PUBLICATION-PASS",
-    "parent_sha": "95609cb5d8062dc47118a47d90c0f7958170e485",
+    "id": "D243-R4-LOCAL-FIRST-DEPARTURE",
+    "parent_sha": "198bd1d7f7122538f882a3f58ffc022dc38895cc",
     "date": "2026-12-07",
-    "scope": "Owner-local publication and 16 committed assignments verified; no departure yet. No application change or macro credit.",
+    "scope": "Owner observed contextual departure selection and successful simulation commit; post-commit journey and movement evidence pending. No source or acceptance score change.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
     "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Owner selects one existing committed assignment in Planning > Committed departures, clicks Review departure, verifies exact plan, confirms inspection and planned quantity loaded in Start a published plan, then clicks Start journey once. Verify active journey and queue before clock advancement; do not repeat publication.",
+    "next_action": "Verify plan 0e15085c / NAT-TRK-006 active with 20 cases, remaining queue expected 15. Then select that journey on the control tower and advance clock 15 minutes once; inspect committed tick and movement, retain clock paused. No repeated departure or delivery confirmation.",
     "read": [
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -205,10 +205,11 @@
       "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected.",
       "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit.",
       "Renderer recovered following refresh, local geographic overlay and attribution visible; no basemap loaded in current screenshots. Owner local comparison passed: both strategies 16 trips/360 served/0 unserved/1840 km/R12953.60, 37.05 vs 10.32 ms, 0% fuel improvement. Publication not observed.",
-      "Owner screenshot confirms Selected plans published; 16 committed assignments awaiting departure, cleared approval, no shipment records; committed case total not independently summed. Publication consumed."
+      "Owner screenshot confirms Selected plans published; 16 committed assignments awaiting departure, cleared approval, no shipment records; committed case total not independently summed. Publication consumed.",
+      "Owner selected plan 0e15085c / NAT-TRK-006, 20 cases, 90 min/leg; successful simulation event feedback observed, post-commit row/count not yet shown. Start consumed."
     ],
     "history": {
-      "commit": "95609cb5d8062dc47118a47d90c0f7958170e485",
+      "commit": "198bd1d7f7122538f882a3f58ffc022dc38895cc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
