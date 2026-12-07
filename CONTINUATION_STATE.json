@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-INTEGRATION-CI-14-REQUEST",
-    "parent_sha": "fa8be69c0b6256ec205556d4d01e847e98930c49",
+    "id": "D240-P3-P4-MULTI-STOP-DELAY",
+    "parent_sha": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
     "date": "2026-12-07",
-    "scope": "Verify persistent two-stop atomic publication, shared allocation and booking, ordered partial custody, clock/telemetry, closure, reopen and backup with retained integration/process tests.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI14 PASS; persistent multi-stop moving-leg delay and re-screened same-resource resume; UI controls and L11 regression source.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,21 +182,21 @@
     ]
   },
   "task": {
-    "id": "P3-P4-TWO-STOP-EXECUTION",
+    "id": "P3-P4-MULTI-STOP-DELAY",
     "status": "READY",
-    "scope": "Verify atomic publication, per-stop partial delivery/return/closure, shared allocation and booking, deterministic clock and backup. Retain historical regression.",
-    "next_action": "Reconcile Integration CI14 terminal logs; correct defects, then verify actual browser workflow, multi-stop incident/recovery, geographic movement, combined BI and stronger routing. Live provider and physical acceptance still pending.",
+    "scope": "Verify persistent delay, replay, restart, same-resource resume and clock/custody parity; retain all existing acceptance.",
+    "next_action": "Run proportionate Integration CI for new L11 source; then actual two-stop browser workflow, breakdown/replacement, geographic movement, combined BI and stronger routing. Physical live provider and offline acceptance pending.",
     "read": [
-      "docs/engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md",
+      "docs/engineering/P3_P4_MULTI_STOP_DELAY_SLICE_17.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
       "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Integration CI13 PASS_CONSUMED: validated two-stop advisory 30 cases, 380 vs 310 fictional km, 267520 vs 218240 cents, all retained groups.",
-      "Persistent route and stop source implemented; multi-stop recovery and map movement outstanding; no physical/actual road claim."
+      "Integration CI14 PASS_CONSUMED, L10 30 cases reconciled, 26 delivered / 4 returned, 310 fictional km, 400 moving minutes; 10 scale groups and retained process regression.",
+      "Source adds delay/resume only; actual browser and new L11 runtime pending."
     ],
     "history": {
-      "commit": "e011a5499f53bcd45a13de4a34a60af3494cc784",
+      "commit": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -536,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-14",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -554,7 +554,14 @@
       "commit": "fa8be69c0b6256ec205556d4d01e847e98930c49",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
+    "run_id": 47814376277,
+    "job_id": 146612668951,
+    "receipt": "docs/continuation/INTEGRATION_CI_14_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

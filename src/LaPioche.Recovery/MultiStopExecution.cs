@@ -2,16 +2,16 @@ using Microsoft.Data.Sqlite;
 using System.Text.Json;
 
 internal sealed record MultiPublish(string? id,OptimiseRequest request,ConsolidatedRoute route,bool confirmed);
-internal sealed record MultiAction(string? id,string? route,string? kind,int stop,int cases,int expectedTick,bool confirmed);
+internal sealed record MultiAction(string? id,string? route,string? kind,int stop,int cases,int expectedTick,bool confirmed,string? reason=null);
 internal sealed record MultiStopRow(int sequence,string order,string customer,int cases,string arrival,int dispatched,int delivered,int returned);
-internal sealed record MultiRouteRow(string id,string facility,string source,string lot,string vehicle,string driver,string start,string end,int distanceKm,long fuelCostCents,string stage,int currentStop,int? dueTick,int movingMinutes,long distanceMetres,long accruedFuelCents,MultiStopRow[] stops,ConsolidationLeg[] legs);
+internal sealed record MultiRouteRow(string id,string facility,string source,string lot,string vehicle,string driver,string start,string end,int distanceKm,long fuelCostCents,string stage,int currentStop,int? dueTick,int movingMinutes,long distanceMetres,long accruedFuelCents,MultiStopRow[] stops,ConsolidationLeg[] legs,int? pausedTick=null,string? incident=null);
 
 internal sealed partial class RecoveryStore
 {
     static bool MultiInstalled(SqliteConnection c,SqliteTransaction t)=>Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_multi_version'")==1;
     static void InitialiseMultiStop(SqliteConnection c,SqliteTransaction t)
     {
-        if(MultiInstalled(c,t)){Need(Num(c,t,"SELECT count(*) FROM p_multi_version WHERE version=1")==1,"MULTI_VERSION");return;}
+        if(MultiInstalled(c,t)){Need(Num(c,t,"SELECT count(*) FROM p_multi_version WHERE version=1")==1,"MULTI_VERSION");InitialiseMultiDelay(c,t);return;}
         Exec(c,t,@"
 CREATE TABLE p_multi_version(version INTEGER PRIMARY KEY CHECK(version=1));
 CREATE TABLE p_multi_route(
@@ -46,8 +46,14 @@ CREATE VIEW p_ops_effective_booking AS
  COALESCE((SELECT h.replacement_vehicle FROM p_sim_handover h WHERE h.plan=p.id ORDER BY h.version DESC LIMIT 1),p.vehicle) AS vehicle FROM p_ops_plan_progress p
  UNION ALL SELECT id,driver,NULL,start_utc,end_utc,CASE WHEN stage='Cancelled' THEN 'Cancelled' ELSE 'Published' END,departed_utc,closed_utc,vehicle FROM p_multi_route;
 INSERT INTO p_multi_version VALUES(1);");
+        InitialiseMultiDelay(c,t);
         Need(Num(c,t,"SELECT count(*) FROM pragma_foreign_key_check")==0,"MULTI_FOREIGN_KEYS");
     }
+
+    static void InitialiseMultiDelay(SqliteConnection c,SqliteTransaction t)
+        =>Exec(c,t,@"CREATE TABLE IF NOT EXISTS p_multi_delay(
+ route TEXT PRIMARY KEY REFERENCES p_multi_route(id),paused_tick INTEGER NOT NULL CHECK(paused_tick>=0),
+ reason TEXT NOT NULL CHECK(length(trim(reason)) BETWEEN 1 AND 200));");
 
     static MultiRouteRow[] ReadMultiRoutes(SqliteConnection c,SqliteTransaction t)
     {
@@ -65,11 +71,11 @@ INSERT INTO p_multi_version VALUES(1);");
             var id=r.GetString(0);if(!legs.TryGetValue(id,out var a))legs[id]=a=[];
             a.Add(new(r.GetString(1),r.GetString(2),r.GetInt32(3),r.GetInt32(4)));
         }
-        using(var cmd=Command(c,t,"SELECT id,facility,source,lot,vehicle,driver,start_utc,end_utc,distance_km,litres_per_100,price_cents,stage,current_stop,due_tick,moving_minutes,distance_metres,fuel_cents FROM p_multi_route ORDER BY start_utc,id"))
+        using(var cmd=Command(c,t,"SELECT id,facility,source,lot,vehicle,driver,start_utc,end_utc,distance_km,litres_per_100,price_cents,stage,current_stop,due_tick,moving_minutes,distance_metres,fuel_cents,d.paused_tick,d.reason FROM p_multi_route LEFT JOIN p_multi_delay d ON d.route=p_multi_route.id ORDER BY start_utc,id"))
         using(var r=cmd.ExecuteReader())while(r.Read()){
             var id=r.GetString(0);var km=r.GetInt32(8);
             Need(stops.ContainsKey(id)&&stops[id].Count==2&&legs.ContainsKey(id)&&legs[id].Count==3,"MULTI_ROUTE_SHAPE");
-            list.Add(new(id,r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6),r.GetString(7),km,((long)km*r.GetInt32(9)*10*r.GetInt32(10)+500)/1000,r.GetString(11),r.GetInt32(12),r.IsDBNull(13)?null:r.GetInt32(13),r.GetInt32(14),r.GetInt64(15),r.GetInt64(16),stops[id].ToArray(),legs[id].ToArray()));
+            list.Add(new(id,r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6),r.GetString(7),km,((long)km*r.GetInt32(9)*10*r.GetInt32(10)+500)/1000,r.GetString(11),r.GetInt32(12),r.IsDBNull(13)?null:r.GetInt32(13),r.GetInt32(14),r.GetInt64(15),r.GetInt64(16),stops[id].ToArray(),legs[id].ToArray(),r.IsDBNull(17)?null:r.GetInt32(17),r.IsDBNull(18)?null:r.GetString(18)));
         }
         return list.ToArray();
     }
@@ -113,16 +119,30 @@ VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,rout
     }
     internal (string outcome,int status) ChangeMultiStop(MultiAction a,string actor)
     {
-        if(!Guid.TryParse(a.id,out var op)||!Guid.TryParse(a.route,out var rid)||!a.confirmed||a.kind is not ("cancel" or "start" or "deliver" or "leave" or "return" or "close"))return ("invalid_input",400);
+        if(!Guid.TryParse(a.id,out var op)||!Guid.TryParse(a.route,out var rid)||!a.confirmed||a.kind is not ("cancel" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "resume"))return ("invalid_input",400);
         if(a.kind is "deliver" or "return"?a.cases<1||a.stop is <1 or >2:a.cases!=0||a.stop!=0)return ("invalid_input",400);
-        var id=op.ToString("D");var routeId=rid.ToString("D");var fp=Hash(JsonSerializer.Serialize(new{action=a,actor}));
+        var reason=a.reason?.Trim()??"";
+        if(a.kind=="delay"?(reason.Length<1||reason.Length>200):a.reason is not null)return ("invalid_input",400);
+        var id=op.ToString("D");var routeId=rid.ToString("D");
+        // Preserve existing committed action fingerprints when the new optional field is absent.
+        var fp=a.reason is null?Hash(JsonSerializer.Serialize(new{action=new{a.id,a.route,a.kind,a.stop,a.cases,a.expectedTick,a.confirmed},actor})):Hash(JsonSerializer.Serialize(new{action=a,actor}));
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
         if(MultiReplay(c,t,id,fp) is { } replay)return replay;
         var tick=SimTick(c,t);if(a.expectedTick!=tick)return ("clock_changed",409);
         var route=ReadMultiRoutes(c,t).SingleOrDefault(r=>r.id==routeId);
         if(route is null||route.stage is "Closed" or "Cancelled")return ("invalid_reference",409);
         var now=DateTimeOffset.UtcNow.ToString("o");
-        if(a.kind=="cancel"){
+        if(a.kind=="delay"){
+            if(route.dueTick is null||route.pausedTick is not null)return ("invalid_incident",409);
+            Exec(c,t,"INSERT INTO p_multi_delay VALUES($p0,$p1,$p2)",routeId,tick,reason);
+        }else if(a.kind=="resume"){
+            if(route.pausedTick is null||route.dueTick is null)return ("invalid_incident",409);
+            if(!ActiveCustody(c,t,route.source)||!VehicleAvailable(c,t,route.vehicle,route.facility,"Truck")||!DriverAvailable(c,t,route.driver,route.facility,route.end)||Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",route.driver,route.start,route.end)!=1||route.stops.Sum(s=>s.dispatched-s.delivered-s.returned)>CargoLimit(c,t,route.vehicle,null,route.lot))return ("resource_unavailable",409);
+            if(Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE id<>$p0 AND status='Published' AND closed_utc IS NULL AND departed_utc IS NOT NULL AND (vehicle=$p1 OR trailer=$p1 OR driver=$p2)",routeId,route.vehicle,route.driver)>0)return ("resource_overlap",409);
+            Exec(c,t,"UPDATE p_multi_route SET due_tick=due_tick+$p0 WHERE id=$p1",tick-route.pausedTick.Value,routeId);
+            Exec(c,t,"DELETE FROM p_multi_delay WHERE route=$p0",routeId);
+        }else if(route.pausedTick is not null)return ("incident_open",409);
+        else if(a.kind=="cancel"){
             if(route.stage!="Published")return ("departure_history",409);
             Exec(c,t,"UPDATE p_multi_route SET stage='Cancelled' WHERE id=$p0",routeId);
         }else if(a.kind=="start"){
@@ -153,12 +173,12 @@ VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,rout
             Exec(c,t,a.kind=="deliver"?"UPDATE p_multi_stop SET delivered=delivered+$p0 WHERE route=$p1 AND sequence=$p2":"UPDATE p_multi_stop SET returned=returned+$p0 WHERE route=$p1 AND sequence=$p2",a.cases,routeId,a.stop);
         }
         Exec(c,t,"INSERT INTO p_multi_request VALUES($p0,$p1,$p2)",id,fp,routeId);
-        MultiLog(c,t,routeId,tick,a.kind,a.stop==0?null:a.stop,a.cases==0?"Confirmed fictional route action":a.cases+" cases confirmed",actor);
+        MultiLog(c,t,routeId,tick,a.kind,a.stop==0?null:a.stop,a.kind=="delay"?"Fictional delay: "+reason+"; custody unchanged":a.kind=="resume"?"Delay cleared; same resources re-screened; custody unchanged":a.cases==0?"Confirmed fictional route action":a.cases+" cases confirmed",actor);
         t.Commit();return ("committed",200);
     }
     static void AdvanceMultiStop(SqliteConnection c,SqliteTransaction t,int tick,int target)
     {
-        foreach(var r in ReadMultiRoutes(c,t).Where(r=>r.dueTick.HasValue).OrderBy(r=>r.dueTick).ThenBy(r=>r.id,StringComparer.Ordinal)){
+        foreach(var r in ReadMultiRoutes(c,t).Where(r=>r.dueTick.HasValue&&r.pausedTick is null).OrderBy(r=>r.dueTick).ThenBy(r=>r.id,StringComparer.Ordinal)){
             var i=r.stage=="Outbound"?0:r.stage=="Between stops"?1:2;var leg=r.legs[i];
             var until=Math.Min(target,r.dueTick!.Value);var elapsed=Math.Max(0,until-tick);
             if(elapsed>0){
