@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-OPERATIONAL-PROCESS-RECOVERY",
-    "parent_sha": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
+    "id": "D240-P4-INTEGRATION-CI-10-REQUEST",
+    "parent_sha": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI06 PASS; add separate-process forced exit, restart, replay, handover, custody and isolated operational restore regression.",
-    "state": "RECONCILED"
+    "scope": "Verify separate-process operational crash/restart, duplicate/conflict and isolated restore with custody and handover; retain integration regression.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -538,12 +538,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-09",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-10",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "694ab2a47f35023b1f8c8aac523900ab4173c798",
-    "source_tree": "8bb17e4bcb6bd264f7bbec679610f4d0d3c51933",
+    "source_basis": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
+    "source_tree": "cf0171d612a9fd3b8fcc7e678cd402a6231405c6",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -553,17 +553,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "694ab2a47f35023b1f8c8aac523900ab4173c798",
+      "commit": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "900650ab0e91c6fde29e8d0da608044fed646d78",
-    "run_id": 47789491563,
-    "job_id": 146527904219,
-    "receipt": "docs/continuation/INTEGRATION_CI_09_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
