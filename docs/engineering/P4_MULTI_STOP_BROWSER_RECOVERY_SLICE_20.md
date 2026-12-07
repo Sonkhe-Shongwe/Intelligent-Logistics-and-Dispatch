@@ -1,0 +1,5 @@
+# P4 | Multi-stop browser recovery, slice 20
+
+Integration CI17 consumed: L12 and all twelve scale groups, six national, seven HTTP, six closure, four independent process groups and retained checks pass. Zero warnings/errors. No macro acceptance credit.
+
+Extend existing isolated real-browser two-stop workflow without another host. Retain M01 publication and M02 delay/reload/resume. M04 confirms first-stop 16 accepted, moving-leg breakdown, maintenance, disabled resume until repair, frozen telemetry, recorded inspection and same-truck resume. M05 confirms second breakdown, reload, stable depot ID candidate selection, exact 14-case handover control, versioned assignment, effective booking transfer and frozen movement/fuel. M03 retains second delivery, return, closure, BI and logout; independent persisted server oracle now additionally verifies assignment and two maintenance records (one closed, one open) and booking release. D242 operator labels refined. Browser CI14 pending, no physical or live-provider acceptance. R0, no new dependencies.

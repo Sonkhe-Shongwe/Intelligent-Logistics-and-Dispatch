@@ -578,7 +578,7 @@ function multiControls(){
 function renderMultiJourneys(){
     const routes=simulation?.multiRoutes??[];
     directoryRows("multi-journeys",routes.map(r=>[r.id.slice(0,8),r.vehicle+(r.assignmentVersion>1?" (v"+r.assignmentVersion+")":""),r.pausedTick!=null?(r.breakdownState??"Delayed")+": "+r.incident:r.stage,r.currentStop,r.pausedTick!=null?"Paused":r.dueTick??"—",r.stops.map(s=>s.customer+": "+s.delivered+"/"+s.dispatched+" accepted, "+s.returned+" returned").join(" · "),(r.distanceMetres/1000).toFixed(2),(r.accruedFuelCents/100).toFixed(2)]),8);
-    inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+r.vehicle+" · "+(r.pausedTick!=null?"Delayed":r.stage));
+    inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+r.vehicle+" · "+(r.pausedTick!=null?(r.breakdownState??"Delayed"):r.stage));
     multiControls();
 }
 function simActions(){
@@ -586,7 +586,7 @@ function simActions(){
     let actions=[];
     if(j){
         if(j.pausedTick!==null){
-            actions=j.breakdownState==="Repair required"?[["repair","Record fictional repair and inspection"]]:[["resume",j.breakdownState?"Re-screen and resume after repair":"Clear delay and resume"]];
+            actions=j.breakdownState==="Repair required"?[["repair","Record repair and inspection"]]:[["resume",j.breakdownState?"Re-screen and resume after repair":"Clear delay and resume"]];
             if(j.breakdownState)actions.push(["handover","Confirm replacement truck and custody"]);
         }
         else if(j.stage==="Outbound"||j.stage==="Returning")actions=[["delay","Report journey delay"],["breakdown","Report simulated breakdown"]];

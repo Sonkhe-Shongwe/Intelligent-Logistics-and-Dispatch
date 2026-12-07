@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-INTEGRATION-CI-17-REQUEST",
-    "parent_sha": "7c57bff29089208060dd874e0e69d1a40b2adc93",
+    "id": "D240-P4-MULTI-STOP-BROWSER-RECOVERY",
+    "parent_sha": "da92fbe0e95452209eeb3af72359e64f7670895d",
     "date": "2026-12-07",
-    "scope": "D218/D240 corrected stable depot ID resource projection and replacement candidate selection; L12 breakdown repair handover persistence and custody, retained integration/process groups; no physical/browser recovery acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI17 and extend retained multi-stop browser workflow with actual repair/replacement and independent maintenance oracle.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,22 +182,21 @@
     ]
   },
   "task": {
-    "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
+    "id": "P4-MULTI-STOP-BROWSER-RECOVERY",
     "status": "READY",
-    "scope": "Verify two-stop breakdown/repair/handover, custody, shared effective booking, replay and backup.",
-    "next_action": "Reconcile Integration CI17 terminal evidence; correct any remaining defects, then browser recovery workflow, geography, unified BI and stronger routing; D242 identity refinement before owner handoff.",
+    "scope": "Verify actual operator breakdown, maintenance, repair/resume, replacement and closure.",
+    "next_action": "Request Browser CI14 and reconcile M04/M05 and retained groups, then multi-stop geographic movement, unified BI, stronger routing and D242 identity refinement.",
     "read": [
-      "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
-      "src/LaPioche.Recovery/MultiStopExecution.cs",
-      "src/LaPioche.Recovery/CiNationalScale.cs"
+      "docs/engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/CiSynthetic.cs"
     ],
     "after": [
-      "Browser CI13 PASS_CONSUMED; D242 owner identity direction retained.",
-      "Slice 19 recovery source not yet compiled or executed.",
-      "CI16 FAIL_CONSUMED: compiled cleanly; national/HTTP/closure groups and L10/L11 passed. L12 stopped at replacement selection because resource facility display name was compared with route stable ID. Corrected additive facilityId projection and both operator selectors; new verification pending."
+      "CI17 PASS_CONSUMED: L12 and all twelve scale groups, national/HTTP/closure and independent process groups; stable depot identity verified.",
+      "Slice 20 browser recovery source not executed; no macro acceptance increase."
     ],
     "history": {
-      "commit": "459dd803ac0c0f5f5b92b750b3003a0771555c1a",
+      "commit": "da92fbe0e95452209eeb3af72359e64f7670895d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -537,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-17",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -555,7 +554,14 @@
       "commit": "7c57bff29089208060dd874e0e69d1a40b2adc93",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "da92fbe0e95452209eeb3af72359e64f7670895d",
+    "run_id": 47822833106,
+    "job_id": 146641459320,
+    "receipt": "docs/continuation/INTEGRATION_CI_17_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",
