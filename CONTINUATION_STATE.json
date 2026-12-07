@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-BROWSER-CI-14-REQUEST",
-    "parent_sha": "93ccb420925ad28146084fd49b9306fc2a120c3d",
+    "id": "D240-P3-P4-MULTI-STOP-GEOGRAPHY",
+    "parent_sha": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
     "date": "2026-12-07",
-    "scope": "D219/D240/D241 existing real-browser two-stop workflow expanded with M04 breakdown repair resume and M05 replacement reload custody; retained M01 M02 M03, existing operational and scale checks and independent persisted maintenance oracle; no physical or live-provider acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI14 and integrate multi-stop committed movement into shared paged journey board and geographic view, M06 browser verification source.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,21 +182,21 @@
     ]
   },
   "task": {
-    "id": "P4-MULTI-STOP-BROWSER-RECOVERY",
+    "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-MOVEMENT",
     "status": "READY",
-    "scope": "Verify actual operator breakdown, maintenance, repair/resume, replacement and closure.",
-    "next_action": "Reconcile Browser CI14 terminal evidence and correct any defect, then multi-stop geographic movement, unified BI, stronger routing and D242 identity refinement before consolidated owner testing.",
+    "scope": "Verify ordered three-leg positions, pause, handover, route inspection, filter and closure on shared geographic renderer.",
+    "next_action": "Request Browser CI15, reconcile M06 and retained groups, then unified BI and stronger routing, D242 identity refinement before owner handoff.",
     "read": [
-      "docs/engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs",
-      "src/LaPioche.Recovery/CiSynthetic.cs"
+      "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "CI17 PASS_CONSUMED: L12 and all twelve scale groups, national/HTTP/closure and independent process groups; stable depot identity verified.",
-      "Slice 20 browser recovery source not executed; no macro acceptance increase."
+      "Browser CI14 PASS_CONSUMED: five multi-stop groups, retained browser checks, operational/scale groups and independent server maintenance oracle.",
+      "Slice 21 geographic source not executed; no macro acceptance increase."
     ],
     "history": {
-      "commit": "da92fbe0e95452209eeb3af72359e64f7670895d",
+      "commit": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -566,7 +566,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-14",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -584,7 +584,14 @@
       "commit": "93ccb420925ad28146084fd49b9306fc2a120c3d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
+    "run_id": 47823811593,
+    "job_id": 146644813764,
+    "receipt": "docs/continuation/BROWSER_CI_14_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

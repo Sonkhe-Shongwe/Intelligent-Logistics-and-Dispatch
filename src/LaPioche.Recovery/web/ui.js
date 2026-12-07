@@ -474,7 +474,37 @@ function journeyProgress(j){
     else return null;
     return {fraction,progress};
 }
+// Multi-stop route progress comes from committed moving minutes, never wall time.
+function multiLegPosition(j,resolve){
+    const r=j.multiRoute;
+    if(!r||r.stops?.length!==2||r.legs?.length!==3)return null;
+    const ids=[r.facility,r.stops[0].customer,r.stops[1].customer,r.facility];
+    if(r.stops.some((s,i)=>s.sequence!==i+1)||r.legs.some((l,i)=>l.from!==ids[i]||l.to!==ids[i+1]||!Number.isInteger(l.minutes)||l.minutes<=0))return null;
+    const path=ids.map((id,i)=>resolve(i===0||i===3?"Facility":"Customer",id));
+    if(path.some(p=>!p))return null;
+    const total=r.legs.reduce((n,l)=>n+l.minutes,0),m=r.movingMinutes;
+    if(!Number.isInteger(m)||m<0||m>total)return null;
+    const leg=r.stage==="Outbound"&&r.currentStop===1?0:r.stage==="Between stops"&&r.currentStop===2?1:r.stage==="Returning"&&r.currentStop===2?2:r.stage==="At stop"&&[1,2].includes(r.currentStop)?r.currentStop-1:r.stage==="At depot"||r.stage==="Closed"?2:-1;
+    if(leg<0)return null;
+    const before=r.legs.slice(0,leg).reduce((n,l)=>n+l.minutes,0),duration=r.legs[leg].minutes;
+    const fraction=(m-before)/duration;
+    if(fraction<0||fraction>1||(["At stop","At depot","Closed"].includes(r.stage)&&fraction!==1))return null;
+    const a=path[leg],b=path[leg+1];
+    return {path,x:a[0]+(b[0]-a[0])*fraction,y:a[1]+(b[1]-a[1])*fraction,progress:m/total};
+}
+function journeyBoardRows(){
+    const multi=(simulation?.multiRoutes??[]).filter(r=>!["Published","Cancelled"].includes(r.stage)).map(r=>({
+        ...r,plan:r.id,multiRoute:r,originFacility:r.facility,customer:r.stops.map(s=>s.customer).join(" → "),
+        dispatched:r.stops.reduce((n,s)=>n+s.dispatched,0),delivered:r.stops.reduce((n,s)=>n+s.delivered,0),returned:r.stops.reduce((n,s)=>n+s.returned,0),
+        telemetry:{movingMinutes:r.movingMinutes,distanceMetres:r.distanceMetres,fuelCostCents:r.accruedFuelCents}
+    }));
+    return [...simulation.journeys,...multi];
+}
 function journeyPosition(j){
+    if(j.multiRoute)return multiLegPosition(j,(kind,id)=>{
+        const n=geography?.nodes.find(x=>x.kind===kind&&x.id===id),a=provinceAnchors[n?.province];
+        return a?[a[0]+(kind==="Facility"?-21:21),a[1]+12]:null;
+    });
     const a=provinceAnchors[j.originProvince],b=provinceAnchors[j.customerProvince],movement=journeyProgress(j);
     if(!a||!b||!movement)return null;
     const origin=[a[0]-21,a[1]+12],destination=[b[0]+21,b[1]+12],{fraction,progress}=movement;
@@ -487,6 +517,14 @@ function renderJourneyGeography(rows,selected){
     const nodes=new Map(geography.nodes.filter(valid).map(n=>[n.kind+":"+n.id,n]));
     const points=[],lines=[];
     for(const j of rows){
+        if(j.multiRoute){
+            const p=multiLegPosition(j,(kind,id)=>{const n=nodes.get(kind+":"+id);return n?[n.longitude,n.latitude]:null;});
+            if(!p)continue;
+            const isSelected=j.plan===selected?.plan;
+            points.push({type:"Feature",properties:{key:j.plan,kind:"Journey",selected:isSelected,paused:j.pausedTick!==null,vehicle:j.vehicle,assignment:j.assignmentVersion,tick:simulation.tick,movingMinutes:j.movingMinutes,lon:p.x,lat:p.y},geometry:{type:"Point",coordinates:[p.x,p.y]}});
+            if(isSelected)lines.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:p.path}});
+            continue;
+        }
         const a=nodes.get("Facility:"+j.originFacility),b=nodes.get("Customer:"+j.customer),p=journeyProgress(j);
         if(!a||!b||!p||a.province!==j.originProvince||b.province!==j.customerProvince)continue;
         const origin=[a.longitude,a.latitude],destination=[b.longitude,b.latitude],isSelected=j.plan===selected?.plan;
@@ -512,9 +550,10 @@ function renderJourneyMap(rows){
     }
     const positioned=rows.map(j=>({j,p:journeyPosition(j)})).filter(x=>x.p);
     const selection=positioned.find(x=>x.j.plan===selected?.plan);
-    if(selection){const p=selection.p;add("line",{x1:p.origin[0],y1:p.origin[1],x2:p.destination[0],y2:p.destination[1],class:"sim-map-route"});
-        add("rect",{x:p.origin[0]-5,y:p.origin[1]-5,width:10,height:10,class:"sim-map-origin"});
-        add("circle",{cx:p.destination[0],cy:p.destination[1],r:5,class:"sim-map-destination"});}
+    if(selection){const p=selection.p,path=p.path??[p.origin,p.destination];
+        for(let i=1;i<path.length;i++)add("line",{x1:path[i-1][0],y1:path[i-1][1],x2:path[i][0],y2:path[i][1],class:"sim-map-route"});
+        add("rect",{x:path[0][0]-5,y:path[0][1]-5,width:10,height:10,class:"sim-map-origin"});
+        for(const destination of (p.path?path.slice(1,-1):path.slice(1)))add("circle",{cx:destination[0],cy:destination[1],r:5,class:"sim-map-destination"});}
     const clusters=new Map();
     for(const item of positioned){if(item===selection)continue;const key=Math.round(item.p.x/12)+":"+Math.round(item.p.y/12);if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(item);}
     for(const group of clusters.values()){
@@ -530,18 +569,19 @@ function renderJourneyMap(rows){
     const count=positioned.length;
     $("sim-map-status").textContent=count+" of "+rows.length+" page journeys positioned · "+(rows.length-count)+" unavailable · committed tick "+simulation.tick;
     renderJourneyGeography(rows,selected);
-    $("sim-map-detail").textContent=selected?[selected.vehicle,selected.originFacility??"Origin unknown",selected.originProvince??"Province unknown","to "+selected.customer,selected.customerProvince??"Province unknown",selected.pausedTick!==null?"Paused":selected.stage,selection?.p.progress!==null&&selection?.p.progress!==undefined?(selection.p.progress*100).toFixed(1)+"% round-trip movement":"Movement progress unknown",selection?"Illustrative position":"Position unavailable"].join(" · "):"No matching journey selected.";
+    $("sim-map-detail").textContent=selected?[selected.vehicle,selected.originFacility??"Origin unknown",...(selected.multiRoute?["Two-stop route","via "+selected.customer]:[selected.originProvince??"Province unknown","to "+selected.customer,selected.customerProvince??"Province unknown"]),selected.pausedTick!==null?"Paused":selected.stage,selection?.p.progress!==null&&selection?.p.progress!==undefined?(selection.p.progress*100).toFixed(1)+"% round-trip movement":"Movement progress unknown",selection?"Illustrative position":"Position unavailable"].join(" · "):"No matching journey selected.";
 }
 function renderJourneyBoard(){
     if(!simulation)return;
     const query=$("sim-filter").value.trim().toLowerCase(),stage=$("sim-stage").value;
-    const rows=simulation.journeys.filter(j=>(!stage||(stage==="Paused"?j.pausedTick!==null:j.stage===stage&&j.pausedTick===null))&&
+    const all=journeyBoardRows();
+    const rows=all.filter(j=>(!stage||(stage==="Paused"?j.pausedTick!==null:j.stage===stage&&j.pausedTick===null))&&
         (!query||[j.plan,j.vehicle,j.originalVehicle,j.driver,j.customer,j.incident??""].some(v=>String(v).toLowerCase().includes(query))));
     journeyPage=Math.max(0,Math.min(journeyPage,Math.ceil(rows.length/journeyPageSize)-1));
     const first=journeyPage*journeyPageSize,visible=rows.slice(first,first+journeyPageSize),short=x=>x?.slice(0,8)??"Unknown";
     directoryRows("sim-journeys",visible.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"Unknown",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"None"]),11);
-    directoryRows("sim-telemetry",visible.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",m?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
-    $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+simulation.journeys.length+" total";
+    directoryRows("sim-telemetry",visible.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",Number.isFinite(m?.fuelMillilitres)?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
+    $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+all.length+" total";
     $("sim-prev-page").dataset.allowed=String(journeyPage>0);
     $("sim-next-page").dataset.allowed=String(first+visible.length<rows.length);
     renderJourneyMap(visible);controls();
@@ -895,7 +935,7 @@ if(inventoryEnabled){
     $("sim-geo-close").addEventListener("click",closeJourneyGeography);
     window.addEventListener("hashchange",()=>{if(location.hash!=="#simulation"&&!$("sim-geo-panel").hidden)closeJourneyGeography();});
     window.addEventListener("offline",()=>{if(!$("sim-geo-panel").hidden){closeJourneyGeography();$("sim-geo-state").textContent="Connectivity lost. Local schematic available.";}});
-    $("sim-map-inspect").addEventListener("click",()=>{const j=simulation?.journeys.find(x=>x.plan===$("sim-map-select").value&&x.stage!=="Closed");if(!j)return;if($("sim-journey").value!==j.plan){$("sim-journey").value=j.plan;clearJourneyDraft();simActions();}$("sim-journey").focus();});
+    $("sim-map-inspect").addEventListener("click",()=>{const j=simulation&&journeyBoardRows().find(x=>x.plan===$("sim-map-select").value&&x.stage!=="Closed");if(!j)return;if(j.multiRoute){$("multi-route").value=j.plan;multiControls();$("multi-route").focus();return;}if($("sim-journey").value!==j.plan){$("sim-journey").value=j.plan;clearJourneyDraft();simActions();}$("sim-journey").focus();});
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
     $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;

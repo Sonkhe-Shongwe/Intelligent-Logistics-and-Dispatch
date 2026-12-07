@@ -1,0 +1,7 @@
+# P3/P4 | Multi-stop geographic movement, slice 21
+
+Browser CI14 consumed, 45 retained/new checks and groups, all three independent server oracles; zero warnings/errors. No macro credit.
+
+Shared paged journey board now includes departed and closed two-stop routes with effective vehicle, custody totals, committed moving minutes and fuel cost. Missing multi-stop fuel volume/last telemetry tick remain Unknown rather than inferred. Map and schematic use exact authorised facility/customer identities and three ordered legs. Compute position from committed moving minutes within the current leg; refuse invalid shape, missing coordinates or inconsistent stage. Freeze during pause, preserve position across repair/replacement, show assignment identity, return to depot on closure. Filter and selection apply to both route types and select the correct operator controls. Published/cancelled routes are not active movements. D242 labels; clear simulation/estimate and no actual road/GPS claims. Existing renderer, provider opt-in and rights unchanged.
+
+M06 extends the existing browser fixture through start, first leg, delay/reload, first arrival, breakdown, repair, replacement with exact frozen location, second arrival, return, closure and empty-filter restoration; compares rendered marker coordinates and assignment to committed state. Existing M01–M05 and independent custody/maintenance server oracle retained. Browser CI15 pending. No physical or actual-provider acceptance. R0.
