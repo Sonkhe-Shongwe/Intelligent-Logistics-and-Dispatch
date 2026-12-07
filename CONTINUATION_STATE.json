@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-P5-BROWSER-CI-05-REQUEST",
-    "parent_sha": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
+    "id": "D240-P4-P5-BROWSER-ACCEPTANCE-NATIONAL-SCALE",
+    "parent_sha": "5643643832d353e34d764ab093e4ee53e3fb630e",
     "date": "2026-12-07",
-    "scope": "Execute corrected and strengthened browser verification; preserve earned P5-C.",
-    "state": "PENDING"
+    "scope": "Consume Browser CI05 PASS, accept three macro exits, add national resource scale and focused workload",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -39,17 +39,17 @@
       "D": "PASS_BOUNDED_HOSTED_ATOMIC_PUBLICATION_CI07_D01"
     },
     "p4_macro": {
-      "A": "PARTIAL_PERSISTENT_CLOCK_FOREGROUND_PACING_SOURCE_READY",
+      "A": "PASS_BOUNDED_HOSTED_ACTIVE_JOURNEY_FOREGROUND_1X_10X_60X_BROWSER_CI05_O04",
       "B": "PASS_BOUNDED_HOSTED_SIMULATED_JOURNEY_VEHICLE_SHIPMENT_N04_H04",
       "C": "PASS_BOUNDED_HOSTED_VALIDATED_BREAKDOWN_HANDOVER_N04",
       "D": "PARTIAL_HOSTED_REPLAY_REOPEN_BACKUP_PASS_OFFLINE_INDEPENDENT_PENDING"
     },
     "source_phase": "M5_ANALYTICS_AND_REFINEMENT",
     "p5_macro": {
-      "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
-      "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
+      "A": "PASS_BOUNDED_HOSTED_FILTERED_KPI_EMPTY_EXPORT_RECOVERY_BROWSER_CI05_O02",
+      "B": "PASS_BOUNDED_HOSTED_COST_VERSION_COMPARISON_EXPORT_BROWSER_CI05_O03_O05",
       "C": "PASS_BOUNDED_HOSTED_OPERATIONAL_NAVIGATION_KEYBOARD_REFLOW_BROWSER_CI04_O01",
-      "D": "PARTIAL_NATIONAL_STORE_AND_HTTPS_REGRESSION_PASS"
+      "D": "PARTIAL_NATIONAL_AND_HTTPS_BROWSER_PASS_SCALE_SOURCE_READY"
     }
   },
   "research": {
@@ -182,24 +182,23 @@
     ]
   },
   "task": {
-    "id": "P4-P5-BROWSER-PACING-ACCEPTANCE",
+    "id": "P5-NATIONAL-SCALE-REGRESSION",
     "status": "READY",
-    "scope": "Close remaining browser analytics and pacing gates, then workload and independent/offline recovery.",
-    "next_action": "Reconcile actual BROWSER-CI-05 terminal logs; diagnose any remaining failures and audit P4-A/P5-A/B gates. Then scale workload, independent/offline recovery and P6; preserve map/routing/AT holds.",
+    "scope": "Verify scaled ordinary-host resource migration and 100 active journeys before independent recovery/P6.",
+    "next_action": "Reconcile integration scale test results, fix actual failures, review performance evidence and optimiser search budget without silent scope changes. Then target browser/load, independent recovery, P3 map/routing holds and P6 consolidated owner handoff.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_BROWSER_CI04_DIAGNOSIS.md",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs",
-      "src/LaPioche.Recovery/CiSynthetic.cs"
+      "docs/engineering/P5_NATIONAL_SCALE_SLICE_07.md",
+      "src/LaPioche.Recovery/NationalScale.cs",
+      "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Browser CI04 FAIL_CONSUMED at O02 OP_EMPTY; 28 retained plus O01 PASS.",
-      "P5-C bounded accepted; P5 1/4; P2 4/4, P3/P4 2/4.",
-      "Corrected and strengthened browser tests pending; no replay of consumed request."
+      "Browser CI05 PASS_CONSUMED; P4/P5 3/4 each; P2 4/4, P3 2/4.",
+      "Scale migration and five new hosted groups source only; original requirements retained."
     ],
     "history": {
-      "commit": "6a475d5411eb945ac16d09da7705875adc8f046c",
+      "commit": "5643643832d353e34d764ab093e4ee53e3fb630e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -568,7 +567,7 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-05",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -586,7 +585,14 @@
       "commit": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "5643643832d353e34d764ab093e4ee53e3fb630e",
+    "run_id": 47720871993,
+    "job_id": 146307989200,
+    "receipt": "docs/continuation/BROWSER_CI_05_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

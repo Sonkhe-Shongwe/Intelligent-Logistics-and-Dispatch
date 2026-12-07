@@ -147,7 +147,7 @@ AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3 OR ($p4 IS NOT NULL AND (vehicle=$
     {
         var payload=Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",vehicle);
         if(trailer is not null)payload=Math.Min(payload,Num(c,t,"SELECT payload_kg FROM p_vehicle WHERE workspace='W1' AND id=$p0",trailer));
-        var box=((vehicle is "VEH-01" or "VEH-05")||NationalTruck(vehicle))?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
+        var box=((vehicle is "VEH-01" or "VEH-05")||NationalTruck(vehicle)||ScaleTruck(vehicle))?(L:6000,W:2400,H:2400):vehicle=="VEH-04"?(L:4200,W:2100,H:2100):(L:0,W:0,H:0);
         if(trailer is not null)box=(L:6000,W:2400,H:2400);
         var grams=Num(c,t,"SELECT p.grams FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);
         var l=Num(c,t,"SELECT p.length_mm FROM p_inv_lot l JOIN p_inv_product p ON p.sku=l.sku WHERE l.id=$p0",lot);

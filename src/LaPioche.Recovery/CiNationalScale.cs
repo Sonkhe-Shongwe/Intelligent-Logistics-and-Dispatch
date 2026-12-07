@@ -1,0 +1,96 @@
+using Microsoft.Data.Sqlite;
+using System.Diagnostics;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+
+internal static partial class CiSynthetic
+{
+    static void NationalScaleChecks(string scratch,string root,string fixturePath)
+    {
+        var bytes=File.ReadAllBytes(fixturePath);
+        var fixture=JsonSerializer.Deserialize<Scenario>(bytes)??throw new InvalidOperationException("SCALE_FIXTURE");
+        var hash=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        var dir=Path.Combine(scratch,"national-scale");Directory.CreateDirectory(dir);
+        var path=Path.Combine(dir,"operational.db");File.Copy(Path.Combine(root,"isolated-backup.db"),path);
+        string Connection(string file)=>new SqliteConnectionStringBuilder{DataSource=file,Mode=SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
+        var connection=Connection(path);var store=new RecoveryStore(connection,fixture,hash);
+        void Init(RecoveryStore s){s.Initialise(false);s.InitialiseInventory();s.InitialiseResources();s.InitialisePlanning();s.InitialiseShipments();s.InitialiseSimulation();s.InitialiseCosts();s.InitialiseNational();s.InitialiseNationalScale();}
+        Init(store);Init(store);
+        Need(store.ReadDirectory("W1").employees.Length==450&&store.ReadFleet("W1").vehicles.Count(v=>v.category!="Trailer")==150&&store.ReadFleet("W1").vehicles.Count(v=>v.category=="Truck")==149&&store.ReadDirectory("W2").employees.Length==1&&store.ReadFleet("W2").vehicles.Length==1,"L01_REFERENCE_SCALE");
+        var initial=store.ReadAnalytics();
+        Need(initial.stock.Sum(x=>x.cases)==2660&&initial.orders.Length==16&&store.ReadPlanning().shifts.Length==146,"L01_SEED_PARITY");
+        Console.WriteLine("P5_SCALE_PASS L01_150_POWERED_450_EMPLOYEES");
+        string Id()=>Guid.NewGuid().ToString("D");
+        const string actor="scale-ci";
+        var seed=store.ReadPlanning().shifts.First(x=>x.driver=="SCL-EMP-001");
+        var start=seed.start;var end=seed.end;
+        var tripEnd=DateTimeOffset.Parse(start,CultureInfo.InvariantCulture).UtcDateTime.AddMinutes(160).ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'",CultureInfo.InvariantCulture);
+        var pairs=new List<(string order,string plan,string truck,string driver)>();
+        for(int i=1;i<=100;i++){
+            var n=i.ToString("D3",CultureInfo.InvariantCulture);var site=((i-1)%8+1).ToString("D3",CultureInfo.InvariantCulture);
+            var order=Id();var plan=Id();var truck="SCL-TRK-"+n;var driver="SCL-EMP-"+n;
+            var a=new PlanningAction("create_order",order,"NAT-CUS-"+site,"LOT-003","NAT-LOC-"+site,5,null,null,null,null,start,end,0,0,0);
+            Need(store.ChangePlanning(a).status==200,"L02_CREATE_ORDER");
+            pairs.Add((order,plan,truck,driver));
+        }
+        // Existing explicit solver budget is not silently raised. Check that all demand,
+        // including the search-limit remainder, is represented honestly at scale.
+        var timer=Stopwatch.StartNew();
+        var preview=store.Optimise(new(start,end,32,2200,null,null),false);
+        var previewMs=timer.Elapsed.TotalMilliseconds;
+        Need(preview.status==200&&preview.result is not null,"L02_PREVIEW");
+        var result=preview.result!;
+        foreach(var a in new[]{result.baseline,result.optimised})
+            Need(a.servedCases+a.unservedCases==860&&a.bounded&&a.trips.Length<=40&&a.unserved.Any(x=>x.reason.Contains("limit",StringComparison.OrdinalIgnoreCase)),"L02_BOUNDED_DEMAND");
+        Need(store.ReadPlanning().plans.Length==0,"L02_PREVIEW_NO_WRITE");
+        Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC preview_ms={previewMs:F2} baseline_trips={result.baseline.trips.Length} optimised_trips={result.optimised.trips.Length} demand=860"));
+        Console.WriteLine("P5_SCALE_PASS L02_EXPLICIT_BOUNDED_OPTIMISER");
+        timer.Restart();
+        foreach(var x in pairs){
+            var a=new PlanningAction("publish",x.plan,null,null,null,5,x.order,x.truck,x.driver,null,start,tripEnd,80,32,2200);
+            Need(store.ChangePlanning(a).status==200,"L03_PUBLISH");
+            Need(store.ChangeSimulation(new(Id(),"start",x.plan,0,5,0,true,null),actor).status==200,"L03_START");
+        }
+        var active=store.ReadSimulation();
+        Need(active.journeys.Length==100&&active.journeys.All(x=>x.stage=="Outbound"&&x.dispatched==5)&&active.journeys.Select(x=>x.vehicle).Distinct().Count()==100&&active.journeys.Select(x=>x.driver).Distinct().Count()==100,"L03_ACTIVE_PARITY");
+        Need(store.ReadAnalytics().stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==500,"L03_CUSTODY");
+        Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC publish_start_ms={timer.Elapsed.TotalMilliseconds:F2} active=100"));
+        Console.WriteLine("P5_SCALE_PASS L03_100_CONCURRENT_JOURNEYS");
+        // Snapshot at tick zero through SQLite online backup, not copying a live file.
+        var alternate=Path.Combine(dir,"partition.db");
+        using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=alternate,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        var clone=new RecoveryStore(Connection(alternate),fixture,hash);clone.Initialise(false);
+        var samples=new List<double>();
+        for(int tick=0;tick<60;tick++){
+            timer.Restart();
+            Need(store.ChangeSimulation(new(Id(),"advance",null,1,0,tick,true,null),actor).status==200,"L04_ADVANCE");
+            samples.Add(timer.Elapsed.TotalMilliseconds);
+        }
+        Need(clone.ChangeSimulation(new(Id(),"advance",null,60,0,0,true,null),actor).status==200,"L04_BATCH_ADVANCE");
+        var one=store.ReadSimulation();var sixty=clone.ReadSimulation();
+        Need(one.tick==60&&sixty.tick==60&&one.journeys.SequenceEqual(sixty.journeys)&&one.journeys.All(x=>x.telemetry?.movingMinutes==60&&x.telemetry.distanceMetres==30000&&x.telemetry.fuelMillilitres==9600&&x.telemetry.fuelCostCents==21120),"L04_PARTITION_PARITY");
+        samples.Sort();var p95=samples[(int)Math.Ceiling(samples.Count*.95)-1];
+        Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC advance_samples=60 p95_service_ms={p95:F2} max_service_ms={samples[^1]:F2} total_service_ms={samples.Sum():F2}"));
+        Console.WriteLine("P5_SCALE_PASS L04_100_JOURNEY_CLOCK_PARTITION_PARITY");
+        // Complete actual custody and movement through normal service operations.
+        void Commit(string kind,string? plan,int tick,int cases=0,int minutes=0)=>Need(store.ChangeSimulation(new(Id(),kind,plan,minutes,cases,tick,true,null),actor).status==200,"L05_"+kind);
+        Commit("advance",null,60,minutes:20);
+        Need(store.ReadSimulation().journeys.All(x=>x.stage=="At customer"&&x.delivered==0),"L05_ARRIVAL_NOT_DELIVERY");
+        foreach(var x in pairs){Commit("deliver",x.plan,80,5);Commit("leave",x.plan,80);}
+        Commit("advance",null,80,minutes:80);
+        foreach(var x in pairs)Commit("close",x.plan,160);
+        var bi=store.ReadAnalytics();
+        Need(bi.orders.Sum(x=>x.requested)==860&&bi.orders.Sum(x=>x.delivered)==500&&bi.orders.Sum(x=>x.reserved)==360&&bi.stock.Sum(x=>x.cases)==2660&&bi.stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==0&&bi.stock.Where(x=>x.custody=="Customer").Sum(x=>x.cases)==500,"L05_CUSTODY_RECONCILIATION");
+        Need(bi.trips.Length==100&&bi.trips.All(x=>x.closed&&x.distanceMetres==80000&&x.fuelMl==25600&&x.fuelCents==56320),"L05_TELEMETRY_RECONCILIATION");
+        var reopened=new RecoveryStore(connection,fixture,hash);Init(reopened);
+        var after=reopened.ReadAnalytics();
+        Need(after.orders.SequenceEqual(bi.orders)&&after.trips.SequenceEqual(bi.trips)&&after.stock.SequenceEqual(bi.stock)&&reopened.ReadSimulation().tick==160,"L05_REOPEN");
+        var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
+        Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
+        Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
+        Console.WriteLine("P5_SCALE_TOTAL groups=5 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+    }
+}

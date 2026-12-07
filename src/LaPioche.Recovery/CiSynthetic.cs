@@ -500,6 +500,7 @@ internal static partial class CiSynthetic
                 NationalOperationalChecks(scratch,root,fixture);
                 await OperationalHttpChecks(scratch,fixture,web,cert,password);
                 AcceptanceGateChecks(scratch,root,fixture);
+                NationalScaleChecks(scratch,root,fixture);
             }
         }finally {
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);
