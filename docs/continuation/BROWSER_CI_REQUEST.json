@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-24",
-  "source_basis": "3aad9d71d72bf6075d3ae7e767e297e3fe7aac4d",
-  "source_tree": "f3e6718b0f0b77476fdccf268d58197feb9ca28d",
-  "scope": "D243/D219/D240/D241 P6 R1 map-first experience: default authorised control tower, five primary areas and all original routes, central location/journey map, committed movement and shared clock, identity diversity, progressive disclosure, retained operational, historical, scale and multi-stop regressions. No live provider, new dependencies, owner physical acceptance or release.",
+  "request_id": "BROWSER-CI-25",
+  "source_basis": "a481846d7bda9c6253efea8b09be7e9472362380",
+  "source_tree": "13c0cbb60028957fbb996fbfe2a527769374f826",
+  "scope": "D243 R2 shared Planning and control tower intelligent dispatch; reserved demand and screened resource context, explicit strategy approval and reset, committed departure selection, exact journey recovery navigation; retain all existing browser regression and server oracles. No live provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
