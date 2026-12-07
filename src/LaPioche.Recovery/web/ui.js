@@ -297,9 +297,25 @@ function updateDestinations(){
     }
     controls();
 }
+function resetStockFilters(enabled=false){
+    for(const id of ["stock-filter-lot","stock-filter-facility","stock-filter-custody"]){$(id).value="";$(id).disabled=!enabled;}
+    $("stock-filter-reset").dataset.allowed=String(enabled);
+    if(!enabled){$("stock-filter-lot").replaceChildren();$("stock-filter-facility").replaceChildren();$("stock-filter-status").textContent="Awaiting authorised stock.";}
+}
+function renderStockBalances(){
+    if(!operationalInventory)return;
+    const d=operationalInventory,lots=new Map(d.lots.map(l=>[l.id,l])),locations=new Map(d.locations.map(l=>[l.id,l]));
+    const lot=$("stock-filter-lot").value,facility=$("stock-filter-facility").value,custody=$("stock-filter-custody").value;
+    const kind=l=>l?.transit?"transit":l?.delivered?"customer":l?"site":"unknown";
+    const rows=d.balances.filter(b=>{const l=locations.get(b.location),k=kind(l);return (!lot||b.lot===lot)&&(!facility||k==="transit"||k==="customer"||l?.facilityId===facility)&&(!custody||k===custody);});
+    directoryRows("inventory-balances",rows.map(b=>{const l=lots.get(b.lot),loc=locations.get(b.location);return [b.lot,l.product,loc?.name??b.location,b.cases,b.reserved,loc?.active?b.cases-b.reserved:"—",l.gramsPerCase/1000,[l.lengthMm,l.widthMm,l.heightMm].join(" × ")];}),8);
+    const sum=(a,k)=>a.reduce((n,x)=>n+x[k],0);
+    const site=rows.filter(b=>kind(locations.get(b.location))==="site"),transit=rows.filter(b=>kind(locations.get(b.location))==="transit"),customer=rows.filter(b=>kind(locations.get(b.location))==="customer");
+    $("stock-filter-status").textContent=rows.length+" balance records · "+sum(site,"cases")+" site cases ("+sum(site,"reserved")+" reserved) · "+sum(transit,"cases")+" pooled transit · "+sum(customer,"cases")+" pooled customer custody.";
+}
 function clearInventory(message="Awaiting authorised inventory"){
     if(!inventoryEnabled)return;
-    operationalInventory=null;
+    operationalInventory=null;resetStockFilters();
     inventoryLocations=[];
     for(const id of ["inventory-balances","inventory-locations","inventory-movements","inventory-consignments","transfer-lot","transfer-source","transfer-destination","receipt-lot","receipt-destination","dispatch-lot","dispatch-source","dispatch-destination","settle-consignment"])$(id).replaceChildren();
     for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit","inventory-delivered"])$(id).textContent="—";
@@ -321,7 +337,10 @@ function renderInventory(data){
     $("inventory-lots").textContent=data.lots.length;
     inventoryLocations=data.locations.filter(l=>l.active&&!l.transit);
     $("inventory-active").textContent=inventoryLocations.length;
-    directoryRows("inventory-balances",data.balances.map(b=>{const l=lots.get(b.lot);return [b.lot,l.product,name(b.location),b.cases,b.reserved,locations.get(b.location)?.active?b.cases-b.reserved:"—",l.gramsPerCase/1000,[l.lengthMm,l.widthMm,l.heightMm].join(" × ")];}),8);
+    inventoryOptions("stock-filter-lot",[{id:"",product:"All lots"},...data.lots],l=>l.id?l.id+" · "+l.product:l.product);
+    const sites=[...new Map(data.locations.filter(l=>!l.transit&&!l.delivered&&l.facilityId).map(l=>[l.facilityId,{id:l.facilityId,name:l.facility}])).values()];
+    inventoryOptions("stock-filter-facility",[{id:"",name:"All facilities"},...sites],l=>l.name);
+    resetStockFilters(true);renderStockBalances();
     directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.delivered?"Delivered custody":l.active?"Active":"Inactive"]),3);
     directoryRows("inventory-consignments",data.consignments.map(c=>[short(c.id),c.lot,name(c.source),name(c.destination),c.dispatched,c.received,c.returned,remaining(c),remaining(c)===0?"Reconciled":c.received||c.returned?"Partially reconciled":"In transit"]),9);
     const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned",shipment_depart:"Shipment departure",shipment_deliver:"Customer delivery",shipment_return:"Shipment return"};
@@ -345,12 +364,28 @@ async function loadInventory(){
     catch{clearInventory("Inventory unavailable. Refresh to try again.");}
 }
 let operationalResources=null,operationalInventory=null;
+function resetResourceFilters(enabled=false){
+    for(const id of ["resource-filter","resource-facility","resource-screening"]){$(id).value="";$(id).disabled=!enabled;}
+    $("resource-reset").dataset.allowed=String(enabled);
+    if(!enabled){$("resource-facility").replaceChildren();$("resource-filter-status").textContent="Awaiting authorised resources.";}
+}
+function renderResourceLists(){
+    if(!operationalResources)return;
+    const d=operationalResources,q=$("resource-filter").value.trim().toLowerCase(),facility=$("resource-facility").value,screening=$("resource-screening").value;
+    const match=x=>(!facility||x.facilityId===facility)&&(!screening||Boolean(x.eligible)===(screening==="eligible"))&&(!q||[x.id,x.name,x.facility,x.reason,x.availability,x.credential].some(v=>String(v??"").toLowerCase().includes(q)));
+    const vehicles=d.vehicles.filter(match),drivers=d.drivers.filter(match);
+    directoryRows("resource-vehicles",vehicles.map(v=>[v.id,v.name,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.reason]),7);
+    directoryRows("resource-drivers",drivers.map(v=>[v.id,v.name,v.facility,v.credential,v.expiry,v.onDuty?"On duty":"Off duty",v.reason]),7);
+    const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open",ids=new Set(vehicles.map(v=>v.id));
+    directoryRows("resource-maintenance",d.maintenance.filter(m=>ids.has(m.vehicle)).map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
+    $("resource-filter-status").textContent=vehicles.length+" of "+d.vehicles.length+" vehicle records · "+drivers.length+" of "+d.drivers.length+" drivers";
+}
 function clearResources(message="Awaiting authorised resources"){
     if(!inventoryEnabled)return;
     for(const id of ["resource-vehicles","resource-drivers","resource-maintenance","resource-vehicle","resource-driver"])$(id).replaceChildren();
     for(const id of ["resource-vehicles-count","resource-drivers-count","resource-maintenance-count"])$(id).textContent="—";
     for(const id of ["resource-vehicle-submit","resource-driver-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    operationalResources=null;
+    operationalResources=null;resetResourceFilters();
     $("resource-status").textContent=message;$("resource-feedback").textContent="";
 }
 async function loadResources(){
@@ -364,10 +399,9 @@ async function loadResources(){
         $("resource-vehicles-count").textContent=d.vehicles.filter(v=>v.eligible).length;
         $("resource-drivers-count").textContent=d.drivers.filter(v=>v.eligible).length;
         $("resource-maintenance-count").textContent=d.maintenance.filter(m=>!m.closedUtc).length;
-        directoryRows("resource-vehicles",d.vehicles.map(v=>[v.id,v.name,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.reason]),7);
-        directoryRows("resource-drivers",d.drivers.map(v=>[v.id,v.name,v.facility,v.credential,v.expiry,v.onDuty?"On duty":"Off duty",v.reason]),7);
-        const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open";
-        directoryRows("resource-maintenance",d.maintenance.map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
+        const facilities=[...new Map([...d.vehicles,...d.drivers].filter(x=>x.facilityId).map(x=>[x.facilityId,{id:x.facilityId,name:x.facility}])).values()];
+        inventoryOptions("resource-facility",[{id:"",name:"All facilities"},...facilities],x=>x.name);
+        resetResourceFilters(true);renderResourceLists();
         const vehicles=d.vehicles.filter(v=>v.availability!=="Inactive");
         inventoryOptions("resource-vehicle",vehicles,v=>v.id+" · "+v.name);
         inventoryOptions("resource-driver",d.drivers,v=>v.id+" · "+v.name);
@@ -980,6 +1014,10 @@ function biJourneys(snapshot){
             fuelMl:null,closed:r.stage==="Closed",departed,journeyType:"Two-stop"};
     })];
 }
+const facilityDisplay=id=>{const n=directoryData?.facilities.find(x=>x.id===id)?.name;return n?n+" · "+id:id;};
+const customerDisplay=id=>{const n=customerData?.customers.find(x=>x.id===id)?.name;return n?n+" · "+id:id;};
+const lotDisplay=id=>{const n=operationalInventory?.lots.find(x=>x.id===id)?.product;return n?n+" · "+id:id;};
+const vehicleDisplay=id=>{const n=fleetData?.vehicles.find(x=>x.id===id)?.name;return n?n+" · "+id:id;};
 function renderAnalytics(){
     if(!bi)return;
     const facility=$("bi-facility").value,lot=$("bi-lot").value;
@@ -988,8 +1026,8 @@ function renderAnalytics(){
     const multi=(bi.multiRoutes??[]).filter(match).filter(r=>r.stage!=="Cancelled");
     $("bi-multi-summary").textContent=multi.length+" two-stop routes · "+multi.reduce((n,r)=>n+r.stops.reduce((s,x)=>s+x.delivered,0),0)+" accepted cases · "+(multi.reduce((n,r)=>n+r.distanceMetres,0)/1000).toFixed(2)+" simulated km · "+biMoney(multi.reduce((n,r)=>n+r.accruedFuelCents,0))+" accrued fuel. Journey KPIs and trip exports include both route types; order totals remain at order grain.";
     const due=active.filter(x=>x.due),full=due.filter(x=>x.delivered===x.requested);
-    $("bi-scope-label").textContent=(facility||"All facilities")+" · "+(lot||"All lots");$("bi-scope-count").textContent=orders.length+" order records · "+trips.length+" trip records";
-    const groups=new Map();for(const x of active){const row=groups.get(x.facility)??[x.facility,0,0];row[1]+=x.delivered;row[2]+=x.requested;groups.set(x.facility,row);}renderBars("bi-facility-bars",[...groups.values()].sort((a,b)=>a[0].localeCompare(b[0])));
+    $("bi-scope-label").textContent=(facility?facilityDisplay(facility):"All facilities")+" · "+(lot?lotDisplay(lot):"All lots");$("bi-scope-count").textContent=orders.length+" order records · "+trips.length+" trip records";
+    const groups=new Map();for(const x of active){const row=groups.get(x.facility)??[x.facility,0,0];row[1]+=x.delivered;row[2]+=x.requested;groups.set(x.facility,row);}renderBars("bi-facility-bars",[...groups.values()].sort((a,b)=>a[0].localeCompare(b[0])).map(([id,a,b])=>[facilityDisplay(id),a,b]));
     const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
     const demand=sum(active,"requested"),accepted=sum(active,"delivered"),outstanding=demand-accepted;
     const tracked=plans.filter(x=>x.fuelCents!==null),departed=plans.filter(x=>x.departed),closed=plans.filter(x=>x.closed),complete=closed.filter(x=>x.distanceMetres!==null&&x.fuelCents!==null),volume=complete.filter(x=>x.fuelMl!==null);
@@ -1012,7 +1050,7 @@ function renderAnalytics(){
     $("bi-cost-case").textContent=cases>0&&new Set(complete.map(x=>x.lot)).size===1?"R "+(cents/100/cases).toFixed(2):"N/A";
     biOrderRows=orders.map(x=>[x.id,x.facility,x.customer,x.lot,x.requested,x.delivered,x.allocated,x.reserved,x.due?"Yes":"No",x.status]);
     biTripRows=trips.map(x=>[x.id,x.order,x.facility,x.lot,x.originalVehicle,x.effectiveVehicle,x.status,x.plannedKm,(x.plannedFuelCents/100).toFixed(2),x.distanceMetres===null?"Unknown":(x.distanceMetres/1000).toFixed(3),x.fuelCents===null?"Unknown":(x.fuelCents/100).toFixed(2),x.delivered,x.journeyType]);
-    directoryRows("bi-orders",biOrderRows,biOrderHeaders.length);directoryRows("bi-trips",biTripRows,biTripHeaders.length);
+    directoryRows("bi-orders",biOrderRows.map(([id,f,c,l,...rest])=>[id,facilityDisplay(f),customerDisplay(c),lotDisplay(l),...rest]),biOrderHeaders.length);directoryRows("bi-trips",biTripRows.map(([id,o,f,l,v,e,...rest])=>[id,o,facilityDisplay(f),lotDisplay(l),vehicleDisplay(v),vehicleDisplay(e),...rest]),biTripHeaders.length);
     const planIds=new Set(trips.map(x=>x.id));
     const versions=bi.costVersions.filter(x=>planIds.has(x.plan));
     const fmt=x=>x===null?"Unknown":(x/100).toFixed(2);
@@ -1029,10 +1067,10 @@ function renderAnalytics(){
     const stock=bi.stock.filter(x=>(!lot||x.lot===lot)&&(!facility||x.facility===facility||x.custody!=="Site"));
     const site=stock.filter(x=>x.custody==="Site"),transit=stock.filter(x=>x.custody==="Transit"),customer=stock.filter(x=>x.custody==="Customer");
     $("bi-stock-summary").textContent=biNumber(sum(site,"cases"))+" site cases · "+biNumber(sum(site,"reserved"))+" reserved · "+biNumber(sum(transit,"cases"))+" pooled transit · "+biNumber(sum(customer,"cases"))+" pooled customer custody (pooled balances are lot-filtered, never assigned to a depot).";
-    directoryRows("bi-stock",stock.map(x=>[x.facility||"Workspace pool",x.location,x.lot,x.cases,x.reserved,x.custody]),6);
+    directoryRows("bi-stock",stock.map(x=>[x.facility?facilityDisplay(x.facility):"Workspace pool",operationalInventory?.locations.find(l=>l.id===x.location)?.name??x.location,lotDisplay(x.lot),x.cases,x.reserved,x.custody]),6);
     const fleet=bi.fleet.filter(x=>!facility||x.facility===facility),eligible=fleet.filter(x=>x.active),serviceable=eligible.filter(x=>x.status==="Available");
     $("bi-fleet-summary").textContent=serviceable.length+" / "+eligible.length+" active trucks available at snapshot · "+serviceable.filter(x=>!x.booked).length+" available and unbooked · "+bi.openIncidents+" paused journeys · "+bi.openBreakdowns+" open breakdowns (workspace).";
-    directoryRows("bi-fleet",fleet.map(x=>[x.id,x.facility,x.status,x.booked?"Booked":"Unbooked"]),4);
+    directoryRows("bi-fleet",fleet.map(x=>[vehicleDisplay(x.id),facilityDisplay(x.facility),x.status,x.booked?"Booked":"Unbooked"]),4);
     $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString("en-ZA")+" · virtual tick "+bi.tick+" · simulated operations";
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery"])$(id).dataset.allowed="true";
     controls();
@@ -1045,9 +1083,9 @@ async function loadAnalytics(){
         const r=await request("/api/analytics/W1");if(denied(r))return;
         if(r.status!==200||!["orders","trips","stock","fleet","costVersions","recovery","multiRoutes"].every(k=>Array.isArray(r.data?.[k])))throw Error("Analytics unavailable");
         bi=r.data;
-        const options=(id,values,label)=>inventoryOptions(id,[{id:"",name:label},...Array.from(new Set(values.filter(Boolean))).sort().map(v=>({id:v,name:v}))],x=>x.name);
-        options("bi-facility",[...bi.orders,...biJourneys(bi),...bi.stock,...bi.fleet].map(x=>x.facility),"All facilities");
-        options("bi-lot",[...bi.orders,...biJourneys(bi),...bi.stock].map(x=>x.lot),"All lots");
+        const options=(id,values,label,display)=>inventoryOptions(id,[{id:"",name:label},...Array.from(new Set(values.filter(Boolean))).sort().map(v=>({id:v,name:display(v)}))],x=>x.name);
+        options("bi-facility",[...bi.orders,...biJourneys(bi),...bi.stock,...bi.fleet].map(x=>x.facility),"All facilities",facilityDisplay);
+        options("bi-lot",[...bi.orders,...biJourneys(bi),...bi.stock].map(x=>x.lot),"All lots",lotDisplay);
         if([...$("bi-facility").options].some(o=>o.value===priorFacility))$("bi-facility").value=priorFacility;
         if([...$("bi-lot").options].some(o=>o.value===priorLot))$("bi-lot").value=priorLot;
         renderOpsOverview();renderAnalytics();
@@ -1275,6 +1313,11 @@ if(inventoryEnabled){
     $("plan-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"publish",id:crypto.randomUUID(),order:$("plan-order").value,cases:Number($("plan-cases").value),vehicle:$("plan-vehicle").value,trailer:$("plan-trailer").value,driver:$("plan-driver").value,start:time("plan-start"),end:time("plan-end"),distanceKm:Number($("plan-km").value),litresPer100:Number($("plan-rate").value),priceCents:Math.round(Number($("plan-price").value)*100)});});
     $("order-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_order",id:$("order-cancel").value});});
     $("plan-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_plan",id:$("plan-cancel").value});});
+    $("resource-filter").addEventListener("input",renderResourceLists);
+    for(const id of ["resource-facility","resource-screening"])$(id).addEventListener("change",renderResourceLists);
+    $("resource-reset").addEventListener("click",()=>{resetResourceFilters(true);renderResourceLists();$("resource-filter").focus();});
+    for(const id of ["stock-filter-lot","stock-filter-facility","stock-filter-custody"])$(id).addEventListener("change",renderStockBalances);
+    $("stock-filter-reset").addEventListener("click",()=>{resetStockFilters(true);renderStockBalances();$("stock-filter-lot").focus();});
     $("resource-refresh").addEventListener("click",()=>action(()=>show()));
     function submitResource(body){
         action(async()=>{
