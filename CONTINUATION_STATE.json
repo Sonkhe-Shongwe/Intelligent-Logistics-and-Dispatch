@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-MULTI-STOP-DELAY",
-    "parent_sha": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
+    "id": "D240-P3-P4-INTEGRATION-CI-15-REQUEST",
+    "parent_sha": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
     "date": "2026-12-07",
-    "scope": "Consume Integration CI14 PASS; persistent multi-stop moving-leg delay and re-screened same-resource resume; UI controls and L11 regression source.",
-    "state": "RECONCILED"
+    "scope": "D218/D240 persistent moving-leg delay and same-resource resume, frozen telemetry/custody, stale tick and replay, reopened delayed route and shifted arrival L11; retain all existing integration/process groups. No live provider, browser or physical acceptance claim.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P3-P4-MULTI-STOP-DELAY",
     "status": "READY",
     "scope": "Verify persistent delay, replay, restart, same-resource resume and clock/custody parity; retain all existing acceptance.",
-    "next_action": "Run proportionate Integration CI for new L11 source; then actual two-stop browser workflow, breakdown/replacement, geographic movement, combined BI and stronger routing. Physical live provider and offline acceptance pending.",
+    "next_action": "Reconcile Integration CI15 terminal evidence; fix any defects, then actual two-stop browser workflow, breakdown/replacement, geographic movement, combined BI and stronger routing. Live provider and physical offline acceptance pending.",
     "read": [
       "docs/engineering/P3_P4_MULTI_STOP_DELAY_SLICE_17.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
@@ -536,12 +536,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-14",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-15",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "fa8be69c0b6256ec205556d4d01e847e98930c49",
-    "source_tree": "d843952161d0a6634ded47f36167086e4e411586",
+    "source_basis": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
+    "source_tree": "af15972cc3145a5e0ba590938937d7c64e8ec47c",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -551,17 +551,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "fa8be69c0b6256ec205556d4d01e847e98930c49",
+      "commit": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
-    "run_id": 47814376277,
-    "job_id": 146612668951,
-    "receipt": "docs/continuation/INTEGRATION_CI_14_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
