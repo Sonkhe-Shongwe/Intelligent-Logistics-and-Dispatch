@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-INVENTORY-PARITY-MAP-RENDERER-HELD",
-    "parent_sha": "39f332a8f89068b7837c274c0c3a65c8090a8879",
+    "id": "D243-R4-LOCAL-PREVIEW-PASS",
+    "parent_sha": "2dc0101e569c14f81fee5a296dca18d6268ec153",
     "date": "2026-12-07",
-    "scope": "Owner aggregate custody baseline verified; local renderer unavailable with functional coordinate fallback, root cause pending. No source change or macro credit.",
+    "scope": "Owner interactive renderer recovered, local bounded dispatch comparison verified; publication and live provider acceptance pending.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
     "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Retry Open interactive map once after browser refresh; if renderer unavailable persists, inspect same-origin /api/map/status and safe browser error, then preview Planning comparison in coordinate fallback without publishing. Aggregate inventory parity verified; row-level and restart checks, live basemap, physical acceptance and rights remain pending.",
+    "next_action": "Owner reviews selected earliest-deadline/feasible split loads preview and all allocations, checks explicit approval and publishes selected plans once if satisfied. Record publication feedback and committed departures; do not publish separate alternatives or depart before verification. Verify live provider separately after publication, as navigating away can clear preview. No rebuild.",
     "read": [
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -203,10 +203,11 @@
       "Comparison against CI20 packaging-tested revision shows application changes limited to web HTML/CSS/JS/map module and browser harness; backend, build scripts and lock unchanged. Latest actual local publish and physical tests remain required; no redundant hosted CI.",
       "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified.",
       "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected.",
-      "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit."
+      "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit.",
+      "Renderer recovered following refresh, local geographic overlay and attribution visible; no basemap loaded in current screenshots. Owner local comparison passed: both strategies 16 trips/360 served/0 unserved/1840 km/R12953.60, 37.05 vs 10.32 ms, 0% fuel improvement. Publication not observed."
     ],
     "history": {
-      "commit": "39f332a8f89068b7837c274c0c3a65c8090a8879",
+      "commit": "2dc0101e569c14f81fee5a296dca18d6268ec153",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
