@@ -322,7 +322,8 @@ internal static partial class CiSynthetic
                     Need(await Program.RunHost(operationalRoot,fixture,web,Port,cert,async(store,keys)=>{
                         var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
                         await CiShellBrowser.Run(source,scratch,password,spki,true);
-                        Need(keys()&&store.ReadSimulation().tick>=3&&store.ReadPlanning().plans.Length==16&&store.ReadAnalytics().costVersions.Length==1,"OPERATIONAL_BROWSER_SERVER_ORACLE");
+                        var finalClock=store.ReadSimulation();
+                        Need(keys()&&finalClock.tick>=3&&finalClock.journeys.Length==1&&finalClock.journeys[0].telemetry?.movingMinutes==finalClock.tick&&finalClock.journeys[0].telemetry?.distanceMetres>0&&store.ReadPlanning().plans.Length==16&&store.ReadAnalytics().costVersions.Length==1,"OPERATIONAL_BROWSER_SERVER_ORACLE");
                         Console.WriteLine("P5_BROWSER_SERVER_ORACLE verified");
                     },operationalSynthetic:true)==0,"OPERATIONAL_SHELL_HOST_EXIT");
                 }

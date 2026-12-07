@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-P5-BROWSER-CI-04-REQUEST",
-    "parent_sha": "fef49528284555311122b3aa76207be5e3199e3b",
+    "id": "D240-P5-BROWSER-CI04-DIAGNOSIS",
+    "parent_sha": "6a475d5411eb945ac16d09da7705875adc8f046c",
     "date": "2026-12-07",
-    "scope": "Execute five operational browser groups with retained historical shell suite; earned macro scores unchanged.",
-    "state": "PENDING"
+    "scope": "Reconcile failed Browser CI04, accept demonstrated O01 visual/navigation macro, correct empty-state oracle and strengthen remaining browser tests",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -48,7 +48,7 @@
     "p5_macro": {
       "A": "PARTIAL_OPERATIONAL_SNAPSHOT_KPI_SOURCE_READY",
       "B": "PARTIAL_VERSIONED_COST_RECOVERY_AND_COMPARISON_EXPORT_SOURCE_READY",
-      "C": "PARTIAL_CONVENTIONAL_OPERATIONAL_VISUAL_REFINEMENT_SOURCE_READY",
+      "C": "PASS_BOUNDED_HOSTED_OPERATIONAL_NAVIGATION_KEYBOARD_REFLOW_BROWSER_CI04_O01",
       "D": "PARTIAL_NATIONAL_STORE_AND_HTTPS_REGRESSION_PASS"
     }
   },
@@ -184,21 +184,22 @@
   "task": {
     "id": "P4-P5-BROWSER-PACING-ACCEPTANCE",
     "status": "READY",
-    "scope": "Verify operational browser, filters/exports and foreground pacing, then workload and P6; earliest unaccepted M3.",
-    "next_action": "Reconcile actual BROWSER-CI-04 logs, diagnose real failures and audit P4-A/P5-A/B/C exits; then scale workload, independent/offline recovery and P6. Preserve actual map/routing and original AT holds.",
+    "scope": "Close remaining browser analytics and pacing gates, then workload and independent/offline recovery.",
+    "next_action": "Execute corrected existing D219 browser lane; reconcile actual results and remaining P4-A/P5-A/B gates. Preserve original requirements, map/routing hold, workload, physical and final owner review.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_BROWSER_ACCEPTANCE_SLICE_06.md",
+      "docs/engineering/P5_BROWSER_CI04_DIAGNOSIS.md",
       "src/LaPioche.Recovery/ci-shell-browser.mjs",
-      "src/LaPioche.Recovery/web/ui.js"
+      "src/LaPioche.Recovery/CiSynthetic.cs"
     ],
     "after": [
-      "CI07 PASS_CONSUMED; P2 4/4, P3 2/4, P4 2/4, P5 0/4; original AT unchanged.",
-      "Five operational browser groups source only; owner physical pending."
+      "Browser CI04 FAIL_CONSUMED at O02 OP_EMPTY; 28 retained plus O01 PASS.",
+      "P5-C bounded accepted; P5 1/4; P2 4/4, P3/P4 2/4.",
+      "Corrected and strengthened browser tests pending; no replay of consumed request."
     ],
     "history": {
-      "commit": "d67f3dc7678ca19fcf2c46ad1c4817d2b95da5a7",
+      "commit": "6a475d5411eb945ac16d09da7705875adc8f046c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -567,7 +568,7 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-04",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -585,7 +586,14 @@
       "commit": "fef49528284555311122b3aa76207be5e3199e3b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "6a475d5411eb945ac16d09da7705875adc8f046c",
+    "run_id": 47719509604,
+    "job_id": 146303625603,
+    "receipt": "docs/continuation/BROWSER_CI_04_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -47,7 +47,7 @@ try {
     const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
     ws=new WebSocket(endpoint);
     await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
-    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank")external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
+    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!(mode==="operational"&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
     await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
     if(mode==="operational"){
@@ -81,11 +81,19 @@ try {
         const csv=async id=>evaluate('(async()=>{const original=URL.createObjectURL;let blob;URL.createObjectURL=b=>{blob=b;return original.call(URL,b)};try{document.getElementById('+JSON.stringify(id)+').click();return blob?await blob.text():null}finally{URL.createObjectURL=original}})()');
         const orders=await csv("bi-export-orders");
         need(typeof orders==="string"&&orders.trim().split(/\r?\n/).length===2&&orders.includes('"NAT-FAC-001"')&&orders.includes('"20"')&&!orders.includes('"NAT-FAC-002"'),"OP_ORDER_CSV");
-        await choose("bi-lot","LOT-003");await waitExpr(text("bi-demand","0")+' && '+text("bi-infull","N/A")+' && document.querySelectorAll("#bi-orders tr").length===0',"OP_EMPTY");
+        await choose("bi-lot","LOT-003");
+        await waitExpr(text("bi-demand","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-scope-count","0 order records · 0 trip records")+' && document.querySelectorAll("#bi-orders tr").length===1 && document.querySelector("#bi-orders tr").cells.length===1 && document.querySelector("#bi-orders td").colSpan===10 && document.querySelector("#bi-orders td").textContent==="No matching records"',"OP_EMPTY");
+        const emptyOrders=await csv("bi-export-orders");
+        need(typeof emptyOrders==="string"&&emptyOrders.trim()===orders.trim().split(/\r?\n/)[0],"OP_EMPTY_CSV_HEADER_ONLY");
         await click("bi-reset");await waitExpr(text("bi-demand","360"),"OP_FILTER_RESET");
         await choose("bi-facility","NAT-FAC-001");
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","45")+' && document.getElementById("bi-facility").value==="NAT-FAC-001"',"OP_REFRESH_SCOPE");
-        await click("bi-reset");
+        await click("bi-reset");await waitExpr(text("bi-demand","360"),"OP_FILTER_RESET_AFTER_REFRESH");
+        await command("Network.setBlockedURLs",{urls:[origin+"/api/analytics/W1"]});
+        await click("bi-refresh");
+        await waitExpr(idle+' && '+text("bi-demand","—")+' && document.getElementById("bi-status").textContent.includes("unavailable") && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-export-orders").disabled',"OP_UNAVAILABLE_CLEAR");
+        await command("Network.setBlockedURLs",{urls:[]});
+        await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");
         console.log("P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
         await screen("intelligence");
@@ -93,10 +101,16 @@ try {
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
-        await click("opt-publish");await waitExpr(idle+' && document.getElementById("opt-feedback").textContent.includes("published")',"OP_PUBLISHED");
+        await click("opt-publish");await waitExpr(idle+' && '+text("opt-feedback","Selected fictional plans published."),"OP_PUBLISHED");
+        need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>d.plans.length===16&&d.plans.reduce((n,p)=>n+p.cases,0)===360)'),"OP_PUBLICATION_PARITY");
         console.log("P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT");
         stage="O04_PACING";
         await screen("simulation");
+        await waitExpr(idle+' && !document.getElementById("sim-start").disabled',"OP_JOURNEY_READY");
+        const pacedPlan=await evaluate('document.getElementById("sim-ready").value');
+        need(typeof pacedPlan==="string"&&pacedPlan.length===36,"OP_JOURNEY_ID");
+        await evaluate('document.getElementById("sim-inspection").checked=true');await click("sim-start");
+        await waitExpr(idle+' && '+text("sim-open","1")+' && document.querySelector("#sim-journeys").textContent.includes("Outbound")',"OP_JOURNEY_STARTED");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));
             await choose("sim-speed",String(speed));await click("sim-run");
@@ -107,6 +121,8 @@ try {
             need(elapsed>=Math.floor(60000/speed)-1500,"OP_PACE_EARLY");
             const stopped=await evaluate('document.getElementById("sim-tick").textContent');
             await sleep(1200);need(await evaluate(text("sim-tick",stopped)),"OP_PAUSE_STABLE");
+            const movement=await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(j=>j.plan==='+JSON.stringify(pacedPlan)+');return {tick:d.tick,moving:j?.telemetry?.movingMinutes,distance:j?.telemetry?.distanceMetres}})');
+            need(movement.tick===Number(stopped)&&movement.moving===movement.tick&&movement.distance>0,"OP_PACING_MOVEMENT_PARITY");
         }
         await choose("sim-speed","60");await click("sim-run");await screen("analytics");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("left simulation view")'),"OP_NAV_STOP");
