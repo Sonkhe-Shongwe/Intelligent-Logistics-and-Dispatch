@@ -1,0 +1,9 @@
+# P5 | D181 visual catalogue reconciliation, slice 28
+
+D181 preserves the 450 employee/150 powered vehicle operational target and reduces the optional visual asset plan from 667 to 143 (80 individual employee portraits, 16 reusable powered vehicle model images, 12 facilities, 20 products and 15 branding). No image generation or release rights added.
+
+The current national fixture is 149 trucks, one inactive commercial van and one trailer, not the earlier proposed four-class operational mix. Preserve these tested records and load-test assumptions. D181's four visual slots per class are represented separately from operational classification: six existing D242 model labels are tentatively linked by exact seed alias and category; 10 slots remain unassigned; the trailer uses a neutral fallback. No class/model label modifies payload, booking, eligibility or any stored fact. Fleet model filtering is additive, not a physical configuration claim.
+
+A stable ID-based shortlist maps 30 driver, 15 warehouse and 10 dispatch portrait candidates (55 of 80) when the full scale directory is present, without recategorising staff or claiming imagery. The remaining 25 role-specific slots (8 fleet/maintenance, 5 administration/HR, 5 management, 4 finance/analytics, 3 IT) are explicitly unassigned because the current seed lacks those role cohorts. Candidates match the known seed identity and role; unmatched records remain unassigned. Existing initials remain default, 0 approved images installed. Role/model shortlist filters and catalogue summaries clear on failed/denied reads. No data writes, schema, dependencies, external requests or images.
+
+CI22 was still in progress when this package was prepared; its immutable marker and source basis are preserved. The new source extends scale regression for catalogue count, linkage and filters. Reconcile CI22 actual terminal evidence before requesting a new browser run. No macro credit. R0.

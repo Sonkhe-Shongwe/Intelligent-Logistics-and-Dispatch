@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-BROWSER-CI-22-REQUEST",
-    "parent_sha": "33065cde00cedc6b08f9ef9665f2c0c6e8e088b6",
+    "id": "D181-D242-P5-VISUAL-CATALOGUE-SLICE-28",
+    "parent_sha": "adb15904ab717a4f6068ed56f44ead00968e7994",
     "date": "2026-12-07",
-    "scope": "D219/D240/D242 P5 slice 27 Precision palette, role/status/category/availability filters, reset focus, status labels, initials, sticky table headers and retained browser, scale and multi-stop regression; no physical/provider acceptance.",
-    "state": "PENDING"
+    "scope": "Reconcile D181 visual asset targets with current fleet/roster without changing operational records; keep CI22 pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,23 +182,24 @@
     ]
   },
   "task": {
-    "id": "P5-PRECISION-WORKSPACE",
+    "id": "P5-D181-VISUAL-CATALOGUE",
     "status": "READY",
-    "scope": "Verify operational reference filtering and visual refinement, then integrated packaging preparation.",
-    "next_action": "Reconcile actual Browser CI22 terminal evidence without replay; correct material defects; proceed P6 integrated packaging and owner-local acceptance preparation. Live road routing provider adoption separately gated.",
+    "scope": "Reconcile CI22 then verify D181 linked model/portrait candidate filters and proceed P6 integrated packaging.",
+    "next_action": "Reconcile actual Browser CI22 terminal result at its original marker HEAD without replay; correct material defects; request CI23 for slice 28 only after CI22 is terminal. Then P6 integrated packaging and owner-local preparation.",
     "read": [
+      "docs/engineering/P5_D181_VISUAL_CATALOGUE_SLICE_28.md",
       "docs/engineering/P5_PRECISION_WORKSPACE_SLICE_27.md",
-      "docs/continuation/BROWSER_CI_21_RESULT.json",
       "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/web/ui.css",
+      "src/LaPioche.Recovery/web/index.html",
       "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "CI21 PASS_CONSUMED; 450 employee and 151 vehicle identities verified.",
-      "Slice 27 accessible directory facets, status text, identity initials, sticky headers; no dependency or database change."
+      "D181 confirmed: 80 portrait slots and 16 reusable model slots, operational 450/150 unchanged.",
+      "Slice 28 source implements six model labels and 55 matching shortlist candidates at national scale; remaining slots explicitly unassigned; no images or database changes.",
+      "CI22 still running at last observation; existing request preserved."
     ],
     "history": {
-      "commit": "59913bac50143f8d5a6e8b163e0b78ad41809425",
+      "commit": "adb15904ab717a4f6068ed56f44ead00968e7994",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

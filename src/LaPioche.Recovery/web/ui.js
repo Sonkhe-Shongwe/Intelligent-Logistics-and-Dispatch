@@ -39,6 +39,47 @@ function identityLabel(id,name){
 }
 function identityTruck(i){return ["Mercedes-Benz Actros","MAN TGS","Scania G-Series","Volvo FM"][i%4]+" · LP-T"+String(i).padStart(3,"0");}
 const identityRow=x=>({...x,name:identityLabel(x.id,x.name)});
+// D181 visual planning only. Models never determine operational category, capacity or eligibility.
+// Slots without a reviewed model remain explicitly unassigned; no image is installed.
+const visualModelSlots=[
+ ["ART-01","Articulated","Mercedes-Benz Actros","Truck"],["ART-02","Articulated","MAN TGS","Truck"],["ART-03","Articulated","Scania G-Series","Truck"],["ART-04","Articulated","Volvo FM","Truck"],
+ ["RIG-01","Medium rigid","Isuzu F-Series","Truck"],["RIG-02","Medium rigid",null,null],["RIG-03","Medium rigid",null,null],["RIG-04","Medium rigid",null,null],
+ ["VAN-01","Cargo van","Toyota Hiace","Commercial van"],["VAN-02","Cargo van",null,null],["VAN-03","Cargo van",null,null],["VAN-04","Cargo van",null,null],
+ ["UTL-01","Utility",null,null],["UTL-02","Utility",null,null],["UTL-03","Utility",null,null],["UTL-04","Utility",null,null]
+];
+function visualVehicle(v){
+    const name=identityLabel(v.id,v.name);
+    const model=name!==v.name?name.split(" · ")[0]:null;
+    const slot=visualModelSlots.find(x=>x[2]!==null&&x[2]===model&&x[3]===v.category);
+    return {...v,name,visualModel:slot?.[0]??"unassigned"};
+}
+const visualPortraitPlan=[
+ ["Driver",30],["Warehouse",15],["Fleet/maintenance",8],["Dispatch/planning",10],["Administration/HR",5],["Management",5],["Finance/analytics",4],["IT",3]
+];
+const visualPortraitIds=new Map();
+const padded=(prefix,i)=>prefix+String(i).padStart(3,"0");
+for(const id of ["EMP-04","EMP-05","EMP-06",...Array.from({length:16},(_,i)=>padded("NAT-DRV-",i+1)),...Array.from({length:11},(_,i)=>padded("SCL-EMP-",i+1))])visualPortraitIds.set(id,["Driver","Driver"]);
+for(let i=0;i<15;i++)visualPortraitIds.set(padded("SCL-EMP-",131+i*3),["Warehouse","Warehouse"]);
+for(const id of ["EMP-02",...Array.from({length:9},(_,i)=>padded("SCL-EMP-",133+i*3))])visualPortraitIds.set(id,["Dispatch","Dispatch/planning"]);
+function visualEmployee(e){
+    const name=identityLabel(e.id,e.name),slot=visualPortraitIds.get(e.id);
+    return {...e,name,portraitGroup:slot&&name!==e.name&&e.role===slot[0]?slot[1]:null};
+}
+function renderVisualModelCatalogue(){
+    if(!inventoryEnabled||!fleetData)return;
+    const counts=new Map();for(const v of fleetData.vehicles)counts.set(v.visualModel,(counts.get(v.visualModel)??0)+1);
+    const linked=fleetData.vehicles.length-(counts.get("unassigned")??0);
+    $("visual-model-summary").textContent=linked+" / "+fleetData.vehicles.length+" records linked to "+visualModelSlots.filter(x=>counts.has(x[0])).length+" reusable model labels. 16 planned slots; 0 approved images installed.";
+    directoryRows("visual-model-rows",visualModelSlots.map(x=>[x[0],x[1],x[2]??"Unassigned",counts.get(x[0])??0,"Fallback"]),5);
+}
+function renderVisualPortraitCatalogue(){
+    if(!inventoryEnabled||!directoryData)return;
+    const counts=new Map();for(const e of directoryData.employees)if(e.portraitGroup)counts.set(e.portraitGroup,(counts.get(e.portraitGroup)??0)+1);
+    const linked=[...counts.values()].reduce((a,b)=>a+b,0);
+    $("visual-portrait-summary").textContent=linked+" / 80 portrait slots have matching staff candidates; "+(80-linked)+" unassigned. 0 approved portraits installed; all staff retain initials.";
+    directoryRows("visual-portrait-rows",visualPortraitPlan.map(([role,n])=>[role,n,counts.get(role)??0,n-(counts.get(role)??0)]),4);
+}
+
 function identityFacilityName(name){
     for(const id of ["FAC-01","FAC-02","FAC-03",...identitySites.map((_,i)=>"NAT-FAC-"+String(i+1).padStart(3,"0"))]){
         const alias=identityLabel(id,name);if(alias!==name)return alias;
@@ -78,6 +119,9 @@ if(inventoryEnabled){
     $("workspace-scope").textContent="Workspace W1 · Simulated operations";
     $("ops-overview").hidden=false;$("ops-foundation").append($("foundation-overview"));
     for(const id of ["directory","fleet","customer"])$(id+"-facets").hidden=false;
+    for(const id of ["visual-model-catalogue","visual-portrait-catalogue"])$(id).hidden=false;
+    for(const [id,cls,name] of visualModelSlots){const opt=document.createElement("option");opt.value=id;opt.textContent=name??cls+" · "+id+" (unassigned slot)";$("fleet-model").append(opt);}
+    const other=document.createElement("option");other.value="unassigned";other.textContent="No linked model";$("fleet-model").append(other);
     for(const id of ["employees","vehicles","customer-rows"])$(id).closest(".table-scroll").classList.add("reference-scroll");
     for(const table of document.querySelectorAll("table")){
         table.querySelectorAll("thead th").forEach(th=>th.setAttribute("scope","col"));
@@ -106,7 +150,7 @@ window.addEventListener("hashchange",()=>renderScreen(true));
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
 let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
-const facetFields={directory:["directory-role","directory-active"],fleet:["fleet-category","fleet-availability"],customer:["customer-active"]};
+const facetFields={directory:["directory-role","directory-active","directory-portrait"],fleet:["fleet-category","fleet-availability","fleet-model"],customer:["customer-active"]};
 function resetFacets(kind,enabled=false){
     for(const id of facetFields[kind]){$(id).value="";$(id).disabled=!enabled;}
     const button=$(kind+"-reset-filters");button.dataset.allowed=String(enabled);button.disabled=!enabled||busy;
@@ -127,14 +171,14 @@ function renderOverview(){
     $("overview-reference-status").textContent="Directory: "+(directoryData?"Authorised records":directoryOverviewState)+" · Fleet: "+(fleetData?"Authorised records":fleetOverviewState);
 }
 function clearFleet(message="Awaiting authorised fleet"){
-    fleetData=null;$("vehicles").replaceChildren();$("fleet-filter").value="";resetFacets("fleet");
+    fleetData=null;$("vehicles").replaceChildren();$("visual-model-rows").replaceChildren();$("visual-model-summary").textContent="Awaiting authorised fleet";$("fleet-filter").value="";resetFacets("fleet");
     $("fleet-filter").disabled=true;$("fleet-status").textContent=message;
     fleetOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Fleet unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function filterFleet(){
     if(!fleetData)return;
     const query=$("fleet-filter").value.trim().toLowerCase();
-    const rows=fleetData.vehicles.filter(v=>facet("fleet-category",v.category)&&facet("fleet-availability",v.availability)).map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
+    const rows=fleetData.vehicles.filter(v=>facet("fleet-category",v.category)&&facet("fleet-availability",v.availability)&&facet("fleet-model",v.visualModel)).map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
     directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles"+(inventoryEnabled?"":" (fictional)");
 }
@@ -144,7 +188,7 @@ function renderFleet(data){
         Number.isInteger(v.payloadKg)&&v.payloadKg>0&&typeof v.active==="boolean"&&
         ["Truck","Trailer","Commercial van"].includes(v.category)&&["Available","Unavailable","Maintenance","Inactive"].includes(v.availability)&&
         (v.active===(v.availability!=="Inactive"))))throw Error("Invalid fleet");
-    fleetData=inventoryEnabled?{...data,vehicles:data.vehicles.map(identityRow)}:data;$("fleet-filter").disabled=false;if(inventoryEnabled)enableFacets("fleet");filterFleet();renderOverview();
+    fleetData=inventoryEnabled?{...data,vehicles:data.vehicles.map(visualVehicle)}:data;$("fleet-filter").disabled=false;if(inventoryEnabled){enableFacets("fleet");renderVisualModelCatalogue();}filterFleet();renderOverview();
 }
 $("fleet-filter").addEventListener("input",filterFleet);
 function clearCustomers(message="Awaiting authorised customers"){
@@ -166,7 +210,7 @@ function renderCustomers(data){
 }
 $("customer-filter").addEventListener("input",filterCustomers);
 function clearDirectory(message="Awaiting authorised directory"){
-    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();resetFacets("directory");
+    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();$("visual-portrait-rows").replaceChildren();$("visual-portrait-summary").textContent="Awaiting authorised directory";resetFacets("directory");
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
     directoryOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Directory unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
@@ -199,7 +243,7 @@ function filterDirectory(){
     const query=$("directory-filter").value.trim().toLowerCase();
     const matches=values=>values.some(v=>String(v).toLowerCase().includes(query));
     const facilities=directoryData.facilities.filter(f=>facet("directory-active",f.active)).map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
-    const employees=directoryData.employees.filter(e=>facet("directory-active",e.active)&&facet("directory-role",e.role)).map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
+    const employees=directoryData.employees.filter(e=>facet("directory-active",e.active)&&facet("directory-role",e.role)&&facet("directory-portrait",Boolean(e.portraitGroup))).map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
     directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);
     $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees"+(inventoryEnabled?"":" (fictional)");
 }
@@ -208,7 +252,7 @@ function renderDirectory(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.facilities)||!Array.isArray(data.employees)||
         !data.facilities.every(f=>stringFields(f,["id","name","province","region"])&&typeof f.factory==="boolean"&&typeof f.distributionCentre==="boolean"&&typeof f.active==="boolean")||
         !data.employees.every(e=>stringFields(e,["id","name","role"])&&typeof e.active==="boolean"))throw Error("Invalid directory");
-    directoryData=inventoryEnabled?{...data,facilities:data.facilities.map(identityRow),employees:data.employees.map(identityRow)}:data;$("directory-filter").disabled=false;if(inventoryEnabled)enableFacets("directory");filterDirectory();renderOverview();
+    directoryData=inventoryEnabled?{...data,facilities:data.facilities.map(identityRow),employees:data.employees.map(visualEmployee)}:data;$("directory-filter").disabled=false;if(inventoryEnabled){enableFacets("directory");renderVisualPortraitCatalogue();}filterDirectory();renderOverview();
 }
 $("directory-filter").addEventListener("input",filterDirectory);
 if(inventoryEnabled)for(const [kind,filter] of [["directory",filterDirectory],["fleet",filterFleet],["customer",filterCustomers]]){
