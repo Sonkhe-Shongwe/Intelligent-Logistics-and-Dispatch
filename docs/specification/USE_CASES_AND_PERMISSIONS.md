@@ -4,6 +4,10 @@ D-155 [delivery](GEOSPATIAL_AND_R0_DIRECTIVE.md): map/fresh route requests may b
 
 15 principal demo use cases from B16A/B18, expanded as proposals for owner review. Business actors are responsibilities, not automatically login accounts. All commands require server-side scoped grant and expected versions; hard rules cannot be bypassed. Actor-to-FR mapping is explicit per requirement in [traceability](REQUIREMENTS_TRACEABILITY.md). Primary workflow contracts below; linked BR13 and proof references per requirement. These are retained target contracts. Bounded login, inventory and custody demonstrated locally; hosted tests cover planning, national optimisation, simulated journey and replacement recovery, analytics and local geographic overlay. Full role-specific permission matrix, individual AT coverage and physical integrated acceptance are not established. See [current scorecard](../PROJECT_STATUS_CURRENT.md).
 
+## D243 presentation of existing use cases
+
+The 15 contracts below, actor responsibilities, grants, trace IDs and negative flows remain unchanged. [Map-first experience](MAP_FIRST_EXPERIENCE.md) groups monitoring, selection and journey/recovery inspection around the central map; planning exposes demand-to-approval as a coherent workflow; resources surface workforce/fleet/custody; analytics and settings retain cost, audit and recovery. Navigation and orchestration do not grant new permissions or automatic command execution. Prefill only verified eligible inputs; explicit validation and confirmation remain required.
+
 ## UC-01 | Monitor national operations
 
 Actor: Operations manager. Preconditions: Scoped authenticated reader; run exists.
