@@ -345,6 +345,15 @@ try {
         await choose("geo-view","coordinates");await choose("geo-active","true");
         need(await evaluate('document.querySelectorAll("#geo-map [data-location]").length===20 && document.querySelectorAll("#geo-nodes tr").length===20 && document.getElementById("geo-node").value===""'),"OP_GEO_FILTER");
         await choose("geo-active","");await choose("geo-node","");
+        need(await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.demand.length===16&&d.demand.reduce((s,x)=>s+x.cases,0)===360&&d.demand.every(x=>x.state==="Scenario estimate available"&&x.roundTripKm>0&&x.minutes>0&&d.lanes.some(l=>l.facility===x.facility&&l.customer===x.customer&&l.roundTripKm===x.roundTripKm&&l.minutes===x.minutes)))'),"OP_ROUTE_COVERAGE_API");
+        need(await evaluate('document.getElementById("geo-demand-summary").textContent.startsWith("16 / 16 unallocated reserved orders have scenario estimates · 360 / 360 cases covered")&&document.querySelectorAll("#geo-demand-rows tr").length===16'),"OP_ROUTE_COVERAGE_RENDER");
+        await choose("geo-origin","NAT-FAC-001");await choose("geo-destination","NAT-CUS-001");
+        need(await evaluate('document.getElementById("geo-estimate-result").textContent.startsWith("80 km round trip · 160 min")'),"OP_ROUTE_KNOWN_PAIR");
+        await choose("geo-destination","NAT-CUS-004");
+        need(await evaluate('document.getElementById("geo-estimate-result").textContent.startsWith("Estimate unavailable")'),"OP_ROUTE_UNKNOWN_PAIR");
+        await click("geo-demand-gap");
+        need(await evaluate('document.querySelector("#geo-demand-rows td").colSpan===9&&document.querySelector("#geo-demand-rows td").textContent==="No matching records"'),"OP_ROUTE_GAP_EMPTY");
+        await click("geo-demand-gap");
         console.log("P5_BROWSER_PASS O06_COORDINATE_NETWORK");
         stage="O07_MAP_RENDERER";
         need(await evaluate('fetch("/api/map/status").then(r=>r.json()).then(d=>d.renderer===true&&d.provider===false)'),"MAP_STATUS");
@@ -415,7 +424,7 @@ try {
         await evaluate('document.getElementById("bi-duty").value="60";document.getElementById("bi-hourly").value="120";document.getElementById("bi-toll").value="50";document.getElementById("bi-reserve").value="1";document.getElementById("bi-recovery-cost").value="0";document.getElementById("bi-cost-confirm").checked=true');
         await click("bi-cost-save");await waitExpr(idle+' && document.getElementById("bi-cost-status").textContent.includes("recorded") && document.querySelectorAll("#bi-cost-versions tr").length===1',"OP_COST_SAVED");
         const costs=await csv("bi-export-costs");need(typeof costs==="string"&&costs.trim().split(/\r?\n/).length===2&&costs.includes('"120.00"')&&costs.includes('"0.00"'),"OP_COST_CSV");
-        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled',"OP_LOGOUT_CLEAR");
+        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0',"OP_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.status)')===401,"OP_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"OP_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR");

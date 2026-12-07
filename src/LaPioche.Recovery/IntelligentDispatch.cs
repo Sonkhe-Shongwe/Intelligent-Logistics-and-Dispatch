@@ -4,7 +4,8 @@ using System.Text.Json;
 
 internal sealed record GeoNode(string id,string name,string kind,string province,bool active,double? latitude,double? longitude,string coordinateSource);
 internal sealed record FictionalLane(string facility,string customer,int roundTripKm,int minutes,string provenance);
-internal sealed record GeographyData(GeoNode[] nodes,FictionalLane[] lanes,string providerState,string roadState);
+internal sealed record RouteDemand(string order,string facility,string customer,string lot,int cases,int? roundTripKm,int? minutes,string state,string provenance);
+internal sealed record GeographyData(GeoNode[] nodes,FictionalLane[] lanes,string providerState,string roadState,RouteDemand[] demand);
 internal sealed record OptimiseRequest(string? start,string? end,int litresPer100,int priceCents,string? fingerprint,string? strategy);
 internal sealed record OptimisedTrip(string order,string vehicle,string driver,int cases,string start,string end,int distanceKm,long fuelMillilitres,long fuelCostCents);
 internal sealed record UnservedOrder(string order,int cases,string reason);
@@ -47,8 +48,21 @@ internal sealed partial class RecoveryStore
                 nodes.Add(new(id,row.GetString(1),kind,province,active,lat,lon,source));
             }
         }
-        var lanes=ActiveLanes(c,t);t.Commit();
-        return new(nodes.ToArray(),lanes,"Local coordinate view; external basemap not enabled","Road routing unavailable; scenario estimates only. No verified road geometry or truck suitability.");
+        var lanes=ActiveLanes(c,t);
+        // Same reserved, unallocated order grain and lane catalogue as the optimiser.
+        // Presence of a scenario estimate is not resource, window or road feasibility.
+        var demand=new List<RouteDemand>();
+        foreach(var o in OptimiseOrders(c,t)){
+            var facility=FacilityOf(c,t,o.source);
+            var activeSource=ActiveCustody(c,t,o.source);
+            var activeCustomer=nodes.Any(n=>n.kind=="Customer"&&n.id==o.customer&&n.active);
+            var lane=lanes.SingleOrDefault(l=>l.facility==facility&&l.customer==o.customer);
+            var state=!activeSource?"Inactive source":!activeCustomer?"Inactive customer":lane is null?"Estimate unavailable":"Scenario estimate available";
+            var usable=activeSource&&activeCustomer&&lane is not null;
+            demand.Add(new(o.id,facility,o.customer,o.lot,o.cases,usable?lane!.roundTripKm:null,usable?lane!.minutes:null,state,usable?lane!.provenance:"No eligible scenario estimate"));
+        }
+        t.Commit();
+        return new(nodes.ToArray(),lanes,"Local coordinate view; external basemap not enabled","Road routing unavailable; scenario estimates only. No verified road geometry or truck suitability.",demand.ToArray());
     }
 
     static string Later(string a,string b)=>string.CompareOrdinal(a,b)>=0?a:b;

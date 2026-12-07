@@ -306,9 +306,24 @@ function clearOptimiser(){
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
     geography=null;closeGeographicMap();closeJourneyGeography();
-    for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node"])$(id).replaceChildren();
-    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";
+    for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node","geo-demand-rows","geo-origin","geo-destination"])$(id).replaceChildren();
+    $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";$("geo-demand-summary").textContent="No authorised demand snapshot";$("geo-estimate-result").textContent="No authorised route estimate";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
+}
+function renderRouteEstimate(){
+    if(!geography)return;
+    const origin=$("geo-origin").value,destination=$("geo-destination").value;
+    const lane=geography.lanes.find(l=>l.facility===origin&&l.customer===destination);
+    $("geo-estimate-result").textContent=!origin||!destination?"Select an active origin and customer.":lane?
+        lane.roundTripKm+" km round trip · "+lane.minutes+" min scenario duration · "+lane.provenance:
+        "Estimate unavailable for this pair. No road distance or duration inferred.";
+}
+function renderRouteDemand(){
+    const rows=geography.demand,covered=rows.filter(x=>x.state==="Scenario estimate available");
+    const cases=a=>a.reduce((n,x)=>n+x.cases,0);
+    $("geo-demand-summary").textContent=covered.length+" / "+rows.length+" unallocated reserved orders have scenario estimates · "+cases(covered)+" / "+cases(rows)+" cases covered. Estimate coverage is not dispatch feasibility.";
+    const filtered=$("geo-demand-gap").checked?rows.filter(x=>x.state!=="Scenario estimate available"):rows;
+    directoryRows("geo-demand-rows",filtered.map(x=>[x.order,x.facility,x.customer,x.lot,x.cases,x.roundTripKm??"Unavailable",x.minutes??"Unavailable",x.state,x.provenance]),9);
 }
 function renderGeography(){
     if(!geography)return;
@@ -383,8 +398,10 @@ async function loadGeography(){
     }else clearGeography("Loading local network…");
     try{
         const r=await request("/api/geography/W1");if(denied(r))return;
-        if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes))throw Error("Network unavailable");
+        if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes)||!Array.isArray(r.data?.demand))throw Error("Network unavailable");
         geography=r.data;$("geo-status").textContent=geography.providerState;
+        for(const [id,kind] of [["geo-origin","Facility"],["geo-destination","Customer"]])inventoryOptions(id,[{id:"",name:"Select "+kind.toLowerCase()},...geography.nodes.filter(n=>n.active&&n.kind===kind)],n=>n.id?n.id+" · "+n.name:n.name);
+        renderRouteEstimate();renderRouteDemand();
         $("opt-preview").dataset.allowed="true";renderGeography();
     }catch{clearGeography("Network data unavailable. Core operations remain separate.");}
 }
@@ -980,6 +997,8 @@ if(inventoryEnabled){
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
     for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",renderGeography);
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));
+    for(const id of ["geo-origin","geo-destination"])$(id).addEventListener("change",renderRouteEstimate);
+    $("geo-demand-gap").addEventListener("change",()=>{if(geography)renderRouteDemand();});
     $("geo-open-map").addEventListener("click",openGeographicMap);
     $("geo-online").addEventListener("click",()=>{if(mapProvider&&current==="ready")geographicMap?.online();});
     $("geo-close-map").addEventListener("click",closeGeographicMap);
