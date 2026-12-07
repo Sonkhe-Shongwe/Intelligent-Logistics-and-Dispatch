@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-MULTI-STOP-BROWSER-RECOVERY",
-    "parent_sha": "da92fbe0e95452209eeb3af72359e64f7670895d",
+    "id": "D240-P4-BROWSER-CI-14-REQUEST",
+    "parent_sha": "93ccb420925ad28146084fd49b9306fc2a120c3d",
     "date": "2026-12-07",
-    "scope": "Consume CI17 and extend retained multi-stop browser workflow with actual repair/replacement and independent maintenance oracle.",
-    "state": "RECONCILED"
+    "scope": "D219/D240/D241 existing real-browser two-stop workflow expanded with M04 breakdown repair resume and M05 replacement reload custody; retained M01 M02 M03, existing operational and scale checks and independent persisted maintenance oracle; no physical or live-provider acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-MULTI-STOP-BROWSER-RECOVERY",
     "status": "READY",
     "scope": "Verify actual operator breakdown, maintenance, repair/resume, replacement and closure.",
-    "next_action": "Request Browser CI14 and reconcile M04/M05 and retained groups, then multi-stop geographic movement, unified BI, stronger routing and D242 identity refinement.",
+    "next_action": "Reconcile Browser CI14 terminal evidence and correct any defect, then multi-stop geographic movement, unified BI, stronger routing and D242 identity refinement before consolidated owner testing.",
     "read": [
       "docs/engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md",
       "src/LaPioche.Recovery/ci-shell-browser.mjs",
@@ -566,12 +566,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-13",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-14",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "6690fa02f2d4ffc29367c062bf779278b2b1e4ac",
-    "source_tree": "600f048fc2f3becc62b57e923676c883c58a8c67",
+    "source_basis": "93ccb420925ad28146084fd49b9306fc2a120c3d",
+    "source_tree": "bf5409e1c292ed2110a0dcf94f82e6f3ea9f95d0",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,17 +581,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "6690fa02f2d4ffc29367c062bf779278b2b1e4ac",
+      "commit": "93ccb420925ad28146084fd49b9306fc2a120c3d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "fa2521623eb6930ef75bee8bec57c388a521c9cf",
-    "run_id": 47820110906,
-    "job_id": 146632136753,
-    "receipt": "docs/continuation/BROWSER_CI_13_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

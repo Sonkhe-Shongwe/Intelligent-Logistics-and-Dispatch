@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-13",
-  "source_basis": "6690fa02f2d4ffc29367c062bf779278b2b1e4ac",
-  "source_tree": "600f048fc2f3becc62b57e923676c883c58a8c67",
-  "scope": "D219/D241/D240 actual two-stop browser publication, combined open/paused counts, delay/reload/resume, ordered partial custody, return, closure, order BI and logout with independent server oracle; retained shell, operational and scale groups; no live provider traffic or physical acceptance.",
+  "request_id": "BROWSER-CI-14",
+  "source_basis": "93ccb420925ad28146084fd49b9306fc2a120c3d",
+  "source_tree": "bf5409e1c292ed2110a0dcf94f82e6f3ea9f95d0",
+  "scope": "D219/D240/D241 existing real-browser two-stop workflow expanded with M04 breakdown repair resume and M05 replacement reload custody; retained M01 M02 M03, existing operational and scale checks and independent persisted maintenance oracle; no physical or live-provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
