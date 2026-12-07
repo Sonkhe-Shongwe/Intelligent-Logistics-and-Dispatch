@@ -16,7 +16,7 @@ P identifiers remain aliases of M0–M6. P0 closes for sequencing with historica
 
 ## D243 refinement within existing phases
 
-[R1–R4](MAP_FIRST_EXPERIENCE.md) are coherent source/verification packages within P6 preparation, revisiting P3–P5 presentation as needed. R1 central map/navigation; R2 intelligent dispatch and contextual recovery; R3 resources/analytics and identity; R4 consolidated integrated acceptance. No new macro phases, acceptance points or changed original exits. Previous owner handoff paused until coherent refinement; live state routes work.
+[R1–R4](MAP_FIRST_EXPERIENCE.md) are coherent source/verification packages within P6 preparation, revisiting P3–P5 presentation as needed. R1 central map/navigation; R2 intelligent dispatch and contextual recovery; R3 resources/analytics and identity; R4 consolidated integrated acceptance. No new macro phases, acceptance points or changed original exits. R4 partially exercised locally, then paused at tick 15 following further owner feedback. Additional product polish remains within D243 and P6 preparation, not a new phase; live state routes work. No local operation replay or intermediate owner rebuild.
 
 ## Explicit transfer of unfinished feasibility obligations
 

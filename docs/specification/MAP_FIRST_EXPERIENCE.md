@@ -40,3 +40,19 @@ R1 source: [slice 30](../engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md). R2 so
 ## Invariants
 
 One existing local application, private DB, framework authentication/permissions/CSRF, transaction rules, stable IDs and history. 450/150 scale and 143 optional visual slots retained. No material schema, population, eligibility, fleet category or role changes without review. No new provider, paid service, account, image generation, licence grant, deployment or release. D185/D238–D243 and strict R0 remain.
+
+## Product quality review
+
+Owner follow-up on 7 December 2026: the functioning application still feels overly complicated; aesthetics may be obscuring rational product critique. This is a product-maturity requirement within D243, not a new P-series exit or owner approval of exact styling. Source and hosted correctness do not demonstrate product quality. Preserve existing workflows and explicit approvals.
+
+| Surface | Design target | Review evidence |
+| --- | --- | --- |
+| Global shell | Consistent brand, type, colour, spacing, controls and stable navigation. One dominant task per workspace; restrained secondary information. | Actual screenshots at the owner viewport and a narrower desktop viewport; readable hierarchy, no horizontal page overflow, keyboard/focus review. |
+| Control tower | Map dominates; status, clock and selected journey actions nearby. Relevant metrics, status-consistent markers, clear degraded map and opt-in provider. | Default, selected moving/paused, missing position, local overlay and provider unavailable states; selection and refresh retain committed context. |
+| Planning | Clear demand, compare, review, approve, publish and departures stages. Readable names with stable keys, essential unserved/eligibility facts, estimates and explicit confirmation. | Guided preview and publication on a suitable new demo case only if needed; retained server checks and no stale approvals. |
+| Journey | Contextual actions based on current stage, meaningful progress/custody, recovery and next milestone; no irrelevant forms crowding main view. | Selected moving, paused, arrival, repair/handover and reconciled closure states; exact ID carried, no implicit mutation. |
+| Resources | Search, filter and inspect meaningful records; administration and history progressively disclosed. | Counts, empty/filter results, unchanged workspace totals/choices and stable identities. |
+| Analytics | Outcome-led service, custody, cost and recovery views; clear scope and provenance, accessible charts and export parity. | Compare known scenario totals, unknown/empty states and CSV keys; no invented measured savings. |
+| Settings | Diagnostics, audit, connectivity and backup accessible but visually secondary. | Actual offline/reconnect and isolated restore, no reset or security bypass. |
+
+Implementation order after slice 33: [CI28 bounded PASS](../continuation/BROWSER_CI_28_RESULT.json) reconciled; refine planning and journey workflows as a coherent batch; refine resources and decision-led analytics; run proportionate integrated functional/visual review (actual renders only); consolidate owner rebuild and resume R4 from actual preserved state. Exact aesthetics remain reviewable. Do not demand repeated owner critiques for minor changes. No guarantee of subjective perfection, no new provider, assets, costs, population, schema or role authority.

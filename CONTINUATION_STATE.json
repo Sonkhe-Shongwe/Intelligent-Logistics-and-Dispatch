@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-PRODUCT-POLISH-BROWSER-CI-28-REQUEST",
-    "parent_sha": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
+    "id": "D243-PRODUCT-POLISH-DOCUMENT-AUDIT-CI28-RECONCILED",
+    "parent_sha": "7361fc5800b0b73b309209ac64f0d76ca490411f",
     "date": "2026-12-07",
-    "scope": "D243 slice 33 operations desk, shared departure queue, compact clock, renderer retained on successful refresh, marker category/selection semantics, existing browser regression and server oracles; no physical/live provider or final visual acceptance.",
-    "state": "PENDING"
+    "scope": "Targeted active documentation audit, product quality review, preserved owner state, CI28 bounded PASS consumed; application source and earned phase unchanged.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,15 +185,19 @@
     "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
     "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Reconcile actual CI28 result on exact application subtree, correct demonstrated defects, then continue task-oriented planning and journey workflow polish before renewed integrated owner handoff. Preserve owner committed tick 15; no rebuild or local writes during source polish.",
+    "next_action": "Implement next coherent task-oriented planning and contextual journey workflow polish under D243 product quality review. Continue resources and analytics refinement and actual render review before renewed integrated owner handoff. Preserve prior owner plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay, intermediate rebuild or local writes. CI28 consumed.",
     "read": [
+      "docs/continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md",
+      "docs/continuation/BROWSER_CI_28_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_33.md",
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md",
       "src/LaPioche.Recovery/web/ui.css",
       "src/LaPioche.Recovery/web/ui.js",
       "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/web/operational-map.mjs"
+      "src/LaPioche.Recovery/web/operational-map.mjs",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md"
     ],
     "after": [
       "R1 CI24, R2 CI26, R3 CI27 bounded hosted PASS consumed. CI25 failure retained; no replay.",
@@ -206,10 +210,11 @@
       "Owner screenshot confirms Selected plans published; 16 committed assignments awaiting departure, cleared approval, no shipment records; committed case total not independently summed. Publication consumed.",
       "Owner selected plan 0e15085c / NAT-TRK-006, 20 cases, 90 min/leg; successful simulation event feedback observed, post-commit row/count not yet shown. Start consumed.",
       "Owner screenshot confirms one active journey, committed tick 15, one positioned, 20 dispatched/0 accepted/0 returned; local geographic overlay, not online basemap. Selection amber conflicts with paused legend. Owner says complexity and aesthetics remain unacceptable; pause R4 walkthrough, preserve state.",
-      "Slice 33 source: compact operations desk, shared clock before map, shared committed queue, simpler contextual inspector, restrained hierarchy, map renderer retained on successful geography refresh, category-consistent selection, focused browser assertions. Runtime/visual acceptance pending."
+      "Slice 33 source: compact operations desk, shared clock before map, shared committed queue, simpler contextual inspector, restrained hierarchy, map renderer retained on successful geography refresh, category-consistent selection, focused browser assertions. Runtime/visual acceptance pending.",
+      "Documentation audit aligns active documents, quality review and preserved owner state. CI28 bounded PASS consumed: 28 retained, 7 operational, 5 scale, 8 multi-stop groups, three server oracles, zero artifacts and verified cleanup. Physical/live provider/visual acceptance not run; no additional macro credit."
     ],
     "history": {
-      "commit": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
+      "commit": "7361fc5800b0b73b309209ac64f0d76ca490411f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -576,7 +581,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-28",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -594,7 +599,14 @@
       "commit": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "7361fc5800b0b73b309209ac64f0d76ca490411f",
+    "run_id": 47880451478,
+    "job_id": 146843441643,
+    "receipt": "docs/continuation/BROWSER_CI_28_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

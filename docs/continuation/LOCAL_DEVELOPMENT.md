@@ -17,7 +17,7 @@ R1–R3 bounded hosted verification complete. D243 R4 walkthrough paused for fur
 ```
 
 3. Only launch following successful publish. Alternatively open that same executable directly from Explorer. After READY, open https://localhost:53130/ and sign in with existing private credentials. Stop via Ctrl+C. If build fails, do not launch stale output; report the actual error without resetting the database.
-4. Run the [integrated owner acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md). Record actual results, not assumed passes.
+4. Reconcile the previously observed plan and committed tick 15, then resume the [integrated owner acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md) at unconsumed work. Do not replay publication, departure or prior clock advance. Record actual results, not assumed passes.
 
 ## Boundaries
 

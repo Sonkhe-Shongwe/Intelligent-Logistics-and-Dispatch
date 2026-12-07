@@ -11,7 +11,7 @@ D240/D243 integrated walkthrough, not a passed receipt or release approval. R1â€
 
 ## B. Integrated workflow and evidence
 
-Start with the control tower and map, then complete demand-to-dispatch-to-journey. Inspect supporting reference and stock data as context, not a sequence of unrelated administrative screens. The table is an evidence checklist, not mandatory navigation order.
+At renewed handoff begin with actual reopen and compare against [preserved owner observations](P6_R4_OWNER_OBSERVATIONS_2026-12-07.md). Expected prior observed state is plan 0e15085c, NAT-TRK-006, tick 15, one positioned outbound journey, 20 dispatched, none accepted/returned; remaining queue count expected 15 but not observed. If changed, reconcile rather than force it. Publication, departure and the tick-15 advance are consumed; do not repeat them to satisfy this checklist. Apply the [product quality review](../specification/MAP_FIRST_EXPERIENCE.md#product-quality-review) before resuming operational mutations. The table is an evidence checklist, not mandatory navigation order.
 
 | Check | Action and expected observation |
 | --- | --- |

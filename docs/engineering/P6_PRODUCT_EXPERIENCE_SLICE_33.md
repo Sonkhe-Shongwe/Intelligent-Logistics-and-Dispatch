@@ -6,4 +6,4 @@ First batch: compact navy operations navigation, smaller and consistent controls
 
 Next coherent polish work: task-oriented planning and journey-event workflows, more human-readable allocations with stable keys, focused resource views and outcome-led BI, meaningful empty/loading/error states and responsive visual hierarchy. Validate at owner device dimensions, use only actual app visuals after integrated verification, no fake screenshot or claimed finished aesthetic. Existing explicit approvals, constraints and D241 provider boundary are mandatory. R0.
 
-Source-only validation; targeted browser tests cover retained renderer on refresh and shared queue placement; existing regression retained. Owner acceptance not claimed. Do not replay local publication/departure/tick 15; no intermediate owner rebuild.
+[Browser CI28 bounded PASS](../continuation/BROWSER_CI_28_RESULT.json) verifies targeted retained renderer on refresh and shared queue placement assertions plus retained regression; actual owner visual/renderer acceptance pending. Owner acceptance not claimed. Do not replay local publication/departure/tick 15; no intermediate owner rebuild.
