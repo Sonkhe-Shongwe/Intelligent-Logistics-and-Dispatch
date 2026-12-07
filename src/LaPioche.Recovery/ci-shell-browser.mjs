@@ -173,20 +173,30 @@ try {
         await click("geo-open-map");
         await waitExpr('document.getElementById("geo-basemap").dataset.points==="20" && document.querySelector("#geo-basemap canvas") && document.getElementById("geo-online").disabled',"MAP_LOCAL_RENDER");
         // First filter immediately after source installation, including the busy worker window.
-        const renderedKeys=keys=>'document.getElementById("geo-basemap").dataset.renderedKeys==='+JSON.stringify(JSON.stringify(keys.sort()));
+        const renderedKeys=keys=>'document.getElementById("geo-basemap").dataset.renderedRevision===document.getElementById("geo-basemap").dataset.requestedRevision && document.getElementById("geo-basemap").dataset.renderedKeys==='+JSON.stringify(JSON.stringify(keys.sort()));
+        async function mapCheck(expr,code){
+            try{await waitExpr(expr,code);}
+            catch(e){
+                // Only bounded synthetic IDs, counts and viewport; no arbitrary console output.
+                const d=await evaluate('(()=>{const m=document.getElementById("geo-basemap").dataset;return {province:document.getElementById("geo-province").value,selected:document.getElementById("geo-node").value,points:m.points,requested:m.requestedRevision,submitted:m.submittedRevision,rendered:m.renderedRevision,keys:m.renderedKeys,selection:m.renderedSelected,viewport:m.viewport,list:[...document.querySelectorAll("#geo-map [data-location]")].map(x=>x.dataset.location).sort()}})()');
+                const line=JSON.stringify(d);
+                if(line.length<=2500&&/^[A-Za-z0-9_ :,.\\[\\]{}"\\\\-]+$/.test(line))console.log("P5_BROWSER_MAP_DIAGNOSTIC "+line);
+                throw e;
+            }
+        }
         const renderedSelected=keys=>'document.getElementById("geo-basemap").dataset.renderedSelected==='+JSON.stringify(JSON.stringify(keys.sort()));
         const gauteng=["Facility:FAC-01","Customer:CUS-01"];
         await choose("geo-province","Gauteng");
-        await waitExpr('document.getElementById("geo-basemap").dataset.points==="2" && '+renderedKeys(gauteng)+' && document.querySelectorAll("#geo-nodes tr").length===2',"MAP_FILTER_RENDERED_IDS");
+        await mapCheck('document.getElementById("geo-basemap").dataset.points==="2" && '+renderedKeys(gauteng)+' && document.querySelectorAll("#geo-nodes tr").length===2',"MAP_FILTER_RENDERED_IDS");
         await choose("geo-node","Facility:FAC-01");
-        await waitExpr(renderedSelected(["Facility:FAC-01"])+' && '+renderedKeys(gauteng),"MAP_SELECTED_RENDERED_ID");
+        await mapCheck(renderedSelected(["Facility:FAC-01"])+' && '+renderedKeys(gauteng),"MAP_SELECTED_RENDERED_ID");
         // Rapid updates must converge on the latest filter, never an earlier worker snapshot.
         await evaluate('(()=>{const e=document.getElementById("geo-province");for(const v of ["Western Cape","Gauteng","Eastern Cape"]){e.value=v;e.dispatchEvent(new Event("change"));}return e.value})()');
-        await waitExpr(renderedKeys(["Facility:NAT-FAC-001","Customer:NAT-CUS-001"])+' && '+renderedSelected([])+' && document.getElementById("geo-node").value===""',"MAP_RAPID_FILTER_LATEST");
+        await mapCheck(renderedKeys(["Facility:NAT-FAC-001","Customer:NAT-CUS-001"])+' && '+renderedSelected([])+' && document.getElementById("geo-node").value==="" && document.querySelectorAll("#geo-nodes tr").length===2',"MAP_RAPID_FILTER_LATEST");
         await choose("geo-province","");
         const expectedKeys=await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.nodes.filter(n=>Number.isFinite(n.latitude)&&Number.isFinite(n.longitude)).map(n=>n.kind+":"+n.id).sort())');
         need(expectedKeys.length===20,"MAP_EXPECTED_IDS");
-        await waitExpr(renderedKeys(expectedKeys)+' && document.getElementById("geo-basemap").dataset.points==="20"',"MAP_RESTORE_ALL_IDS");
+        await mapCheck(renderedKeys(expectedKeys)+' && document.getElementById("geo-basemap").dataset.points==="20"',"MAP_RESTORE_ALL_IDS");
         await click("geo-close-map");
         need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");

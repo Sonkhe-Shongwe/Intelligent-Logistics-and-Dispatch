@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-10",
+  "result": "FAIL",
+  "tested_head": "a608f963048dc9645293fa10937d4276cc27e543",
+  "source_tree": "73831fc32a427d9d2dfeb9b41040b1c38bfe657b",
+  "run_id": 47805633610,
+  "job_id": 146582753894,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 7.45,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "retained_checks": 28,
+  "operational_pass_groups": [
+    "O01_OPERATIONAL_NAVIGATION_REFLOW",
+    "O02_FILTERED_KPI_EXPORT",
+    "O06_COORDINATE_NETWORK"
+  ],
+  "failed_group": "O07_MAP_RENDERER",
+  "failure": "MAP_RAPID_FILTER_LATEST",
+  "preceding_assertions": "Initial renderer, provider disabled, Gauteng rendered identities and selected marker identity passed by reaching later assertion",
+  "remaining_operational_groups": "NOT_RUN",
+  "scale_groups": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED"
+}

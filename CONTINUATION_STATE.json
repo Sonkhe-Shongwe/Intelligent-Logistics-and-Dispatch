@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D241-P3-BROWSER-CI-10-REQUEST",
-    "parent_sha": "66e665f3faf7801c17fb30419afce0050055381d",
+    "id": "D241-P3-MAP-LATEST-SNAPSHOT-AND-CAMERA",
+    "parent_sha": "a608f963048dc9645293fa10937d4276cc27e543",
     "date": "2026-12-07",
-    "scope": "Verify corrected MapLibre source lifecycle and rendered identity parity, rapid filtering, selection and teardown; retain existing browser regression.",
-    "state": "PENDING"
+    "scope": "Consume CI10 failure at rapid filter; serialize/coalesce latest source revisions, correct national camera constraint and add bounded renderer diagnostics.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -33,7 +33,7 @@
       "D": "PASS_BOUNDED_HOSTED_MANUAL_DISPATCH_FUEL_CI07_D01"
     },
     "p3_macro": {
-      "A": "PARTIAL_HOSTED_COORDINATE_PASS_D241_DEPENDENCY_PASS_MAP_FILTER_FAIL_FIX_PENDING",
+      "A": "PARTIAL_HOSTED_COORDINATE_PASS_DEPENDENCY_PASS_SINGLE_FILTER_PASS_RAPID_FILTER_FAIL_FIX_PENDING",
       "B": "PARTIAL_LOCAL_FICTIONAL_LANE_ESTIMATE_SOURCE_READY",
       "C": "PASS_BOUNDED_HOSTED_DETERMINISTIC_COMPARISON_CI07_C01",
       "D": "PASS_BOUNDED_HOSTED_ATOMIC_PUBLICATION_CI07_D01"
@@ -182,21 +182,21 @@
     ]
   },
   "task": {
-    "id": "P3-D241-MAP-FILTER-LIFECYCLE-FIX",
+    "id": "P3-D241-MAP-LATEST-SNAPSHOT-AND-CAMERA",
     "status": "READY",
-    "scope": "Verify map filter correction with actual rendered identities, selection and rapid-filter convergence; retain prior browser regression.",
-    "next_action": "Reconcile Browser CI10 actual terminal evidence before new map work. D241 provider live display remains pending; do not award macro acceptance or replay CI09.",
+    "scope": "Verify latest-revision rendered identity convergence and national camera coverage before extending map.",
+    "next_action": "Reconcile Browser CI11 terminal logs. If failure inspect bounded actual revision/list/viewport diagnostic, do not blindly retry. D241 live provider and simulation overlay pending; no macro acceptance yet.",
     "read": [
-      "docs/engineering/P3_MAP_FILTER_CI09_DIAGNOSIS.md",
+      "docs/engineering/P3_MAP_FILTER_CI10_DIAGNOSIS.md",
       "src/LaPioche.Recovery/web/operational-map.mjs",
       "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "Browser CI09 FAIL_CONSUMED: compile, exact renderer acquisition and 27-identity advisory check passed; O07_MAP_RENDERER MAP_FILTER failed; scale not run.",
-      "Corrected likely source-lifecycle race; actual rendered identity tests pending CI10."
+      "CI10 FAIL_CONSUMED: initial, Gauteng rendered filter and selected identity passed; rapid filter latest failed; later tests not reached.",
+      "Coalesced latest revision, single in-flight source update, removed conflicting maxBounds and lowered minZoom, actual renderer diagnostics. Source pending CI11."
     ],
     "history": {
-      "commit": "2451b7e629b24da9079fbbb940a5b68a0e66d53b",
+      "commit": "a608f963048dc9645293fa10937d4276cc27e543",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -566,7 +566,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-10",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -584,7 +584,14 @@
       "commit": "66e665f3faf7801c17fb30419afce0050055381d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "a608f963048dc9645293fa10937d4276cc27e543",
+    "run_id": 47805633610,
+    "job_id": 146582753894,
+    "receipt": "docs/continuation/BROWSER_CI_10_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

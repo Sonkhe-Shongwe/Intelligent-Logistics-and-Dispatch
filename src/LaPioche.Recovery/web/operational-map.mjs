@@ -16,16 +16,22 @@ function onlineStyle(){return {version:8,glyphs:location.origin+"/map-provider/f
     layer("places","symbol","place",{"text-color":"#30465b","text-halo-color":"#fff","text-halo-width":1.5},{layout:{"text-field":["coalesce",["get","name:en"],["get","name"],""],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],4,10,10,14]},filter:["match",["get","class"],["city","town","village","state","country"],true,false]})
 ]};}
 export function createOperationalMap(container,status,select){
-    const map=new Map({container,style:localStyle(),center:[25,-28.5],zoom:4.4,minZoom:3.5,maxZoom:12,renderWorldCopies:false,prefetchZoomDelta:0,attributionControl:false,dragRotate:false,pitchWithRotate:false,maxBounds:[[15,-36],[34,-21]],transformRequest:url=>{
+    const map=new Map({container,style:localStyle(),center:[25,-28.5],zoom:4.4,minZoom:2.5,maxZoom:12,renderWorldCopies:false,prefetchZoomDelta:0,attributionControl:false,dragRotate:false,pitchWithRotate:false,transformRequest:url=>{
         const u=new URL(url,location.origin);if(u.origin!==location.origin||!u.pathname.startsWith("/map-provider/")&& !u.pathname.startsWith("/map-vendor/"))throw Error("Map resource held");return {url:u.href};
     }});
     map.addControl(new NavigationControl({showCompass:false}),"top-right");
     let facts={points:empty(),lines:empty()},active=false,disposed=false,failed=false,timer=null,styleReady=false;
-    function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;}
-    function changeStyle(style){styleReady=false;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
+    let revision=0,submitted=-1,settled=-1,frame=null;
+    function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;delete container.dataset.renderedRevision;}
+    function cancelFrame(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
+    function changeStyle(style){cancelFrame();styleReady=false;submitted=-1;settled=-1;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
+    function schedule(){if(disposed||!styleReady||frame!==null||submitted!==settled||submitted===revision)return;
+        frame=requestAnimationFrame(()=>{frame=null;overlay();});}
     function overlay(){
-        if(disposed||!styleReady)return;
+        if(disposed||!styleReady||submitted!==settled||submitted===revision)return;
         invalidateRendered();
+        submitted=revision;
+        container.dataset.submittedRevision=String(submitted);
         if(!map.getSource("ops-points")){
             map.addSource("ops-points",{type:"geojson",data:facts.points});
             map.addSource("ops-lines",{type:"geojson",data:facts.lines});
@@ -40,20 +46,24 @@ export function createOperationalMap(container,status,select){
     map.on("style.load",()=>{if(!disposed){styleReady=true;overlay();if(!active)status(failed?"Provider unavailable. Local geographic overlay; no basemap.":"Local geographic overlay; no basemap.");}});
     map.on("idle",()=>{
         if(disposed||!styleReady||!map.getLayer("ops-points"))return;
+        settled=submitted;
+        if(revision!==submitted){overlay();return;}
         const features=map.queryRenderedFeatures({layers:["ops-points"]});
         container.dataset.renderedKeys=JSON.stringify([...new Set(features.map(f=>f.properties.key))].sort());
         container.dataset.renderedSelected=JSON.stringify([...new Set(features.filter(f=>f.properties.selected===true).map(f=>f.properties.key))].sort());
+        container.dataset.renderedRevision=String(settled);
+        const bounds=map.getBounds();
+        container.dataset.viewport=JSON.stringify([bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].map(n=>Math.round(n*100)/100));
         if(active&&map.areTilesLoaded()){clearTimeout(timer);status("OpenFreeMap basemap loaded. Fictional locations and scenario links.");}
     });
     map.on("error",()=>{if(active&&!failed&&!disposed){failed=true;local("Provider unavailable. Local geographic overlay; no basemap.");}});
     map.on("click",e=>{if(disposed||!map.getLayer("ops-points"))return;const features=map.queryRenderedFeatures(e.point,{layers:["ops-points"]});if(features.length)select(features[0].properties.key);});
     return {
-        // isStyleLoaded() can be false while existing GeoJSON sources are processing.
-        // Once the style-load event has installed the sources, setData is legal even then.
-        // During a genuine style replacement keep the newest snapshot for style.load.
-        update(points,lines){facts={points,lines};if(styleReady)overlay();},
+        // Keep only the newest requested snapshot. Do not overlap source writes;
+        // idle acknowledges the submitted revision and drains any newer request.
+        update(points,lines){if(disposed)return;facts={points,lines};revision++;container.dataset.requestedRevision=String(revision);invalidateRendered();schedule();},
         online(){if(disposed||active)return;failed=false;active=true;status("Loading OpenFreeMap…");changeStyle(onlineStyle());clearTimeout(timer);timer=setTimeout(()=>{if(active&&!disposed){failed=true;local("Provider timed out. Local geographic overlay; no basemap.");}},20000);},
-        destroy(){disposed=true;clearTimeout(timer);map.remove();delete container.dataset.points;invalidateRendered();},
+        destroy(){disposed=true;clearTimeout(timer);cancelFrame();map.remove();for(const key of ["points","requestedRevision","submittedRevision","viewport"])delete container.dataset[key];invalidateRendered();},
         reset(){map.fitBounds([[16.4,-34.9],[33.1,-22.1]],{padding:32,duration:0});}
     };
 }
