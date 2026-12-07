@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-INTEGRATION-CI-13-REQUEST",
-    "parent_sha": "38fe238189e319af2f09c020776d8f6392315e1a",
+    "id": "D240-P3-P4-TWO-STOP-EXECUTION",
+    "parent_sha": "e011a5499f53bcd45a13de4a34a60af3494cc784",
     "date": "2026-12-07",
-    "scope": "Verify independent two-stop advisory constraints and tamper rejection, deterministic no-write preview and all retained integration/process regression.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI13 PASS; persistent two-stop publication, shared booking and order allocation, per-stop custody and common-clock fictional movement.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,21 +182,21 @@
     ]
   },
   "task": {
-    "id": "P3-TWO-STOP-CONSOLIDATION-PREVIEW",
+    "id": "P3-P4-TWO-STOP-EXECUTION",
     "status": "READY",
-    "scope": "Verify two-stop advisory, independent eligibility/conservation/cost checks, tamper rejection and no publication; retain integrated regression.",
-    "next_action": "Reconcile Integration CI13 terminal logs. Continue persistent multi-stop plan, per-stop shipment/custody and execution model with independent atomic publication; advanced BI next. Live provider and road geometry separate.",
+    "scope": "Verify atomic publication, per-stop partial delivery/return/closure, shared allocation and booking, deterministic clock and backup. Retain historical regression.",
+    "next_action": "Reconcile Integration CI14 terminal logs; correct defects, then verify actual browser workflow, multi-stop incident/recovery, geographic movement, combined BI and stronger routing. Live provider and physical acceptance still pending.",
     "read": [
-      "docs/engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md",
-      "src/LaPioche.Recovery/ConsolidationPreview.cs",
+      "docs/engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md",
+      "src/LaPioche.Recovery/MultiStopExecution.cs",
       "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Integration CI12 PASS_CONSUMED: split capacity 20/20 vs 10/20, 119 published stress plans, all retained integration/process groups.",
-      "Two-stop advisory source only; each option independent, same source/lot, directed fictional matrix, no publish or road claim; integration CI13 pending."
+      "Integration CI13 PASS_CONSUMED: validated two-stop advisory 30 cases, 380 vs 310 fictional km, 267520 vs 218240 cents, all retained groups.",
+      "Persistent route and stop source implemented; multi-stop recovery and map movement outstanding; no physical/actual road claim."
     ],
     "history": {
-      "commit": "c87029e4f1c61c37cb6c68aa55b8ba2470f18923",
+      "commit": "e011a5499f53bcd45a13de4a34a60af3494cc784",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -536,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-13",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -554,7 +554,14 @@
       "commit": "38fe238189e319af2f09c020776d8f6392315e1a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "e011a5499f53bcd45a13de4a34a60af3494cc784",
+    "run_id": 47812571737,
+    "job_id": 146606495105,
+    "receipt": "docs/continuation/INTEGRATION_CI_13_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

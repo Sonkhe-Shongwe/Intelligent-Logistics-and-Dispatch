@@ -130,6 +130,39 @@ internal static partial class CiSynthetic
         Need(multi.Optimise(multiReq with{fingerprint=comparison.fingerprint,strategy="consolidated"},true).status==409&&multi.ReadPlanning().plans.Length==0&&multi.ReadAnalytics().stock.Sum(x=>x.cases)==2660,"L09_PREVIEW_ONLY");
         Console.WriteLine("P5_SCALE_METRIC consolidated_cases=30 separate_trips=2 consolidated_trips=1 separate_km=380 consolidated_km=310 separate_fuel_cents=267520 consolidated_fuel_cents=218240");
         Console.WriteLine("P5_SCALE_PASS L09_TWO_STOP_ADVISORY_VALIDATION");
+        var routeId=Id();var publication=new MultiPublish(routeId,multiReq with{fingerprint=comparison.fingerprint},offer,true);
+        Need(multi.PublishMultiStop(publication with{route=offer with{distanceKm=309}},actor).status==409,"L10_TAMPER_PUBLISH");
+        Need(multi.PublishMultiStop(publication,actor).status==200&&multi.PublishMultiStop(publication,actor).outcome=="already_committed","L10_PUBLISH_REPLAY");
+        var route=multi.ReadPlanning().multiRoutes!.Single();
+        Need(route.stage=="Published"&&route.stops.Length==2&&route.stops.Sum(s=>s.cases)==30&&multi.ReadPlanning().orders.Single(o=>o.id==localOrder.id).allocated==20&&multi.ReadPlanning().orders.Single(o=>o.id==nextOrder).allocated==10,"L10_ATOMIC_ALLOCATION");
+        Need(multi.ReadAnalytics().stock.Sum(x=>x.cases)==2660&&multi.ReadAnalytics().stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==0,"L10_NO_DEPARTURE");
+        Need(multi.PublishMultiStop(publication with{id=Id()},actor).status==409&&multi.ReadPlanning().multiRoutes!.Length==1,"L10_STALE");
+        Need(multi.ChangePlanning(new("cancel_order",nextOrder,null,null,null,0,null,null,null,null,null,null,0,0,0)).status==409,"L10_ORDER_LOCK");
+        Need(multi.ChangePlanning(new("publish",Id(),null,null,null,5,pairs[0].order,offer.vehicle,offer.driver,null,offer.start,offer.end,80,32,2200)).status==409,"L10_SHARED_BOOKING");
+        MultiAction Action(string kind,int tick,int stop=0,int cases=0)=>new(Id(),routeId,kind,stop,cases,tick,true);
+        void RouteAction(string kind,int tick,int stop=0,int cases=0)=>Need(multi.ChangeMultiStop(Action(kind,tick,stop,cases),actor).status==200,"L10_"+kind);
+        void Advance(int from,int minutes)=>Need(multi.ChangeSimulation(new(Id(),"advance",null,minutes,0,from,true,null),actor).status==200,"L10_ADVANCE");
+        RouteAction("start",0);
+        Need(multi.ReadAnalytics().stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==30&&multi.ChangeMultiStop(Action("deliver",0,1,1),actor).status==409,"L10_DEPARTURE_CUSTODY");
+        Advance(0,80);
+        route=multi.ReadSimulation().multiRoutes!.Single();
+        Need(route.stage=="At stop"&&route.currentStop==1&&route.distanceMetres==40000&&route.stops.All(s=>s.delivered==0),"L10_ARRIVAL_NOT_DELIVERY");
+        Need(multi.ChangeMultiStop(Action("deliver",80,2,1),actor).status==409,"L10_STOP_ORDER");
+        var delivery=Action("deliver",80,1,16);
+        Need(multi.ChangeMultiStop(delivery,actor).status==200&&multi.ChangeMultiStop(delivery,actor).outcome=="already_committed"&&multi.ChangeMultiStop(delivery with{cases=17},actor).status==409,"L10_DELIVERY_REPLAY");
+        RouteAction("leave",80);Advance(80,140);
+        Need(multi.ReadSimulation().multiRoutes!.Single().stage=="At stop"&&multi.ReadSimulation().multiRoutes!.Single().currentStop==2,"L10_SECOND_STOP");
+        RouteAction("deliver",220,2,10);RouteAction("leave",220);Advance(220,180);
+        Need(multi.ChangeMultiStop(Action("close",400),actor).status==409,"L10_CLOSE_CUSTODY_GUARD");
+        RouteAction("return",400,1,4);RouteAction("close",400);
+        route=multi.ReadSimulation().multiRoutes!.Single();
+        var afterMulti=multi.ReadAnalytics();
+        Need(route.stage=="Closed"&&route.distanceMetres==310000&&route.movingMinutes==400&&route.accruedFuelCents==218240&&route.stops.Sum(s=>s.delivered)==26&&route.stops.Sum(s=>s.returned)==4,"L10_FINAL_ROUTE");
+        Need(afterMulti.stock.Sum(x=>x.cases)==2660&&afterMulti.stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==0&&afterMulti.stock.Where(x=>x.custody=="Customer").Sum(x=>x.cases)==26&&afterMulti.orders.Single(o=>o.id==localOrder.id).reserved==4&&afterMulti.orders.Single(o=>o.id==localOrder.id).allocated==16,"L10_FINAL_CUSTODY");
+        var multiReopen=new RecoveryStore(Connection(multiPath),fixture,hash);Init(multiReopen);
+        Need(JsonSerializer.Serialize(multiReopen.ReadSimulation().multiRoutes)==JsonSerializer.Serialize(multi.ReadSimulation().multiRoutes)&&multiReopen.CreateOperationalBackup(Connection(multiPath),fixture,hash).status=="verified","L10_REOPEN_BACKUP");
+        Console.WriteLine("P5_SCALE_METRIC multi_route_cases=30 delivered=26 returned=4 kilometres=310 fuel_cents=218240 virtual_minutes=400");
+        Console.WriteLine("P5_SCALE_PASS L10_TWO_STOP_PUBLICATION_CUSTODY_EXECUTION");
         // Exceed the 150-order cap and ensure every omitted case remains visible.
         var limitPath=Path.Combine(dir,"limited.db");
         using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=limitPath,Pooling=false,ForeignKeys=true}.ToString())){
@@ -191,6 +224,6 @@ internal static partial class CiSynthetic
         var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
         Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
         Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
-        Console.WriteLine("P5_SCALE_TOTAL groups=9 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+        Console.WriteLine("P5_SCALE_TOTAL groups=10 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
     }
 }

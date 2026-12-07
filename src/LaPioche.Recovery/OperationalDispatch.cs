@@ -4,7 +4,7 @@ using System.Globalization;
 internal sealed record OrderRow(string id,string customer,string lot,string source,int cases,string windowStart,string windowEnd,string status,int allocated,int delivered,int reserved);
 internal sealed record PlanRow(string id,string order,int cases,string vehicle,string driver,string? trailer,string start,string end,int distanceKm,int litresPer100,int priceCents,string status,long fuelMillilitres,long fuelCostCents);
 internal sealed record ShiftRow(string id,string driver,string start,string end);
-internal sealed record PlanningData(OrderRow[] orders,PlanRow[] plans,ShiftRow[] shifts,ShipmentRow[] shipments);
+internal sealed record PlanningData(OrderRow[] orders,PlanRow[] plans,ShiftRow[] shifts,ShipmentRow[] shipments,MultiRouteRow[]? multiRoutes=null);
 internal sealed record PlanningAction(string? kind,string? id,string? customer,string? lot,string? source,int cases,string? order,string? vehicle,string? driver,string? trailer,string? start,string? end,int distanceKm,int litresPer100,int priceCents);
 
 internal sealed partial class RecoveryStore
@@ -64,7 +64,7 @@ FROM p_ops_order_progress ORDER BY id"))
         }
         using(var cmd=Command(c,t,"SELECT id,driver,start_utc,end_utc FROM p_ops_shift ORDER BY start_utc,id"))
         using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3)));
-        var shipments=ReadShipmentRows(c,t);t.Commit();return new(orders.ToArray(),plans.ToArray(),shifts.ToArray(),shipments);
+        var shipments=ReadShipmentRows(c,t);var multi=ReadMultiRoutes(c,t);t.Commit();return new(orders.ToArray(),plans.ToArray(),shifts.ToArray(),shipments,multi);
     }
 
     static bool DriverAvailable(SqliteConnection c,SqliteTransaction t,string driver,string facility,string end)
@@ -93,6 +93,7 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
             if(UnreservedCases(c,t,lot,source)<a.cases)return ("insufficient_stock",409);
             Exec(c,t,"INSERT INTO p_ops_order VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,'Reserved')",id,customer,lot,source,a.cases,start,end);
         }else if(a.kind=="cancel_order"){
+            if(MultiInstalled(c,t)&&Num(c,t,"SELECT count(*) FROM p_multi_stop s JOIN p_multi_route r ON r.id=s.route WHERE s.order_id=$p0 AND r.stage<>'Cancelled'",id)>0)return ("cancel_plans_first",409);
             if(Num(c,t,"SELECT count(*) FROM p_ops_shipment s JOIN p_ops_plan p ON p.id=s.plan WHERE p.order_id=$p0",id)>0)return ("departure_history",409);
             if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE order_id=$p0 AND status='Published'",id)>0)return ("cancel_plans_first",409);
             if(Exec(c,t,"UPDATE p_ops_order SET status='Cancelled' WHERE id=$p0 AND status='Reserved'",id)!=1)return ("invalid_reference",409);
@@ -117,7 +118,7 @@ WHERE o.id=$p0 AND o.facility=$p1 AND v.category=$p2 AND o.availability='Availab
     {
             if(a.cases<1||a.cases>1000000||start is null||end is null||string.CompareOrdinal(start,end)>=0||
                a.distanceKm<1||a.distanceKm>10000||a.litresPer100<1||a.litresPer100>200||a.priceCents<1||a.priceCents>100000)return ("invalid_input",400);
-            if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE id=$p0",id)>0)return ("reference_exists",409);
+            if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE id=$p0",id)>0||(MultiInstalled(c,t)&&Num(c,t,"SELECT count(*) FROM p_multi_route WHERE id=$p0",id)>0))return ("reference_exists",409);
             var order=a.order??"";var vehicle=a.vehicle??"";var driver=a.driver??"";var trailer=string.IsNullOrEmpty(a.trailer)?null:a.trailer;
             if(Num(c,t,"SELECT count(*) FROM p_ops_order WHERE id=$p0 AND status='Reserved' AND window_start<=$p1 AND window_end>=$p2",order,start,end)!=1)return ("order_window",409);
             var source=Scalar(c,t,"SELECT source FROM p_ops_order WHERE id=$p0",order);

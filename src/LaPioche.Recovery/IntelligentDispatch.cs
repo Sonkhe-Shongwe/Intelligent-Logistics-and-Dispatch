@@ -156,6 +156,9 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
             trips.ToArray(),unserved.ToArray(),trips.Sum(x=>x.cases),unserved.Sum(x=>x.cases),trips.Sum(x=>x.distanceKm),trips.Sum(x=>x.fuelCostCents),bounded);
     }
 
+    static string OptimiseFingerprint(string start,string end,OptimiseRequest a,PlanAlternative baseline,PlanAlternative optimised,string provenance)
+        =>Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource,provenance}));
+
     internal (OptimiseResult? result,string outcome,int status) Optimise(OptimiseRequest a,bool publish)
     {
         var start=Utc(a.start);var end=Utc(a.end);
@@ -170,7 +173,7 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
         var optimised=BuildAlternative(c,t,a,start,end,true);
         var optimisedMs=timer.Elapsed.TotalMilliseconds;
         var provenance=NationalInstalled(c,t)?LaneSource+"; "+NationalLaneSource:LaneSource;
-        var fingerprint=Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource,provenance}));
+        var fingerprint=OptimiseFingerprint(start,end,a,baseline,optimised,provenance);
         // Advisory alternatives do not change the authorised single-trip publication fingerprint.
         var consolidation=publish?null:BuildConsolidation(c,t,a,start,end,optimised);
         var result=new OptimiseResult(fingerprint,baseline,optimised,provenance,baselineMs,optimisedMs,consolidation);

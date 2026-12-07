@@ -7,7 +7,7 @@ internal sealed record SimJourney(string plan,string vehicle,string driver,strin
 internal sealed record SimTelemetry(int movingMinutes,long distanceMetres,long fuelMillilitres,long fuelCostCents,int lastTick);
 internal sealed record SimReady(string plan,string vehicle,string driver,string customer,int cases,int minutes);
 internal sealed record SimEvent(long sequence,int tick,string? plan,string kind,string detail);
-internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events,long? nextBefore);
+internal sealed record SimulationData(int tick,SimJourney[] journeys,SimReady[] ready,SimEvent[] events,long? nextBefore,MultiRouteRow[]? multiRoutes=null);
 internal sealed record SimReplay(SimEvent[] events,long? nextBefore);
 
 internal sealed partial class RecoveryStore
@@ -64,6 +64,7 @@ CREATE VIEW IF NOT EXISTS p_ops_effective_booking AS
  COALESCE((SELECT h.replacement_vehicle FROM p_sim_handover h WHERE h.plan=p.id ORDER BY h.version DESC LIMIT 1),p.vehicle) AS vehicle
  FROM p_ops_plan_progress p;
 ");
+        InitialiseMultiStop(c,t);
         t.Commit();
     }
 
@@ -98,7 +99,7 @@ LEFT JOIN p_sim_telemetry m ON m.plan=j.plan ORDER BY j.plan");
 JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER BY p.start_utc,p.id"))
         using(var row=cmd.ExecuteReader())while(row.Read())ready.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),LegMinutes(row.GetString(5),row.GetString(6))));
         var replay=ReadReplay(c,t,null);
-        t.Commit();return new(tick,journeys,ready.ToArray(),replay.events,replay.nextBefore);
+        var multi=ReadMultiRoutes(c,t);t.Commit();return new(tick,journeys,ready.ToArray(),replay.events,replay.nextBefore,multi);
     }
 
     static SimReplay ReadReplay(SqliteConnection c,SqliteTransaction t,long? before)
@@ -159,6 +160,7 @@ JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER
                 Exec(c,t,"UPDATE p_sim_journey SET stage=$p0,due_tick=NULL WHERE plan=$p1",next,j.plan);
                 SimLog(c,t,j.dueTick!.Value,j.plan,"arrival",next+"; custody unchanged");
             }
+            AdvanceMultiStop(c,t,tick,target);
             Exec(c,t,"UPDATE p_sim_clock SET tick=$p0 WHERE singleton=1",target);
             SimLog(c,t,target,null,"advance",$"Advanced {a.minutes} virtual minutes");
         }else{

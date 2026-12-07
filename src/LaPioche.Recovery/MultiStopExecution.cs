@@ -1,0 +1,179 @@
+using Microsoft.Data.Sqlite;
+using System.Text.Json;
+
+internal sealed record MultiPublish(string? id,OptimiseRequest request,ConsolidatedRoute route,bool confirmed);
+internal sealed record MultiAction(string? id,string? route,string? kind,int stop,int cases,int expectedTick,bool confirmed);
+internal sealed record MultiStopRow(int sequence,string order,string customer,int cases,string arrival,int dispatched,int delivered,int returned);
+internal sealed record MultiRouteRow(string id,string facility,string source,string lot,string vehicle,string driver,string start,string end,int distanceKm,long fuelCostCents,string stage,int currentStop,int? dueTick,int movingMinutes,long distanceMetres,long accruedFuelCents,MultiStopRow[] stops,ConsolidationLeg[] legs);
+
+internal sealed partial class RecoveryStore
+{
+    static bool MultiInstalled(SqliteConnection c,SqliteTransaction t)=>Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_multi_version'")==1;
+    static void InitialiseMultiStop(SqliteConnection c,SqliteTransaction t)
+    {
+        if(MultiInstalled(c,t)){Need(Num(c,t,"SELECT count(*) FROM p_multi_version WHERE version=1")==1,"MULTI_VERSION");return;}
+        Exec(c,t,@"
+CREATE TABLE p_multi_version(version INTEGER PRIMARY KEY CHECK(version=1));
+CREATE TABLE p_multi_route(
+ id TEXT PRIMARY KEY,workspace TEXT NOT NULL CHECK(workspace='W1'),facility TEXT NOT NULL,source TEXT NOT NULL REFERENCES p_inv_location(id),lot TEXT NOT NULL REFERENCES p_inv_lot(id),
+ vehicle TEXT NOT NULL,driver TEXT NOT NULL,start_utc TEXT NOT NULL,end_utc TEXT NOT NULL,distance_km INTEGER NOT NULL CHECK(distance_km BETWEEN 1 AND 10000),
+ litres_per_100 INTEGER NOT NULL CHECK(litres_per_100 BETWEEN 1 AND 200),price_cents INTEGER NOT NULL CHECK(price_cents BETWEEN 1 AND 100000),
+ stage TEXT NOT NULL CHECK(stage IN ('Published','Outbound','At stop','Between stops','Returning','At depot','Closed','Cancelled')),
+ current_stop INTEGER NOT NULL CHECK(current_stop BETWEEN 1 AND 2),due_tick INTEGER,departed_utc TEXT,closed_utc TEXT,
+ moving_minutes INTEGER NOT NULL DEFAULT 0 CHECK(moving_minutes>=0),distance_metres INTEGER NOT NULL DEFAULT 0 CHECK(distance_metres>=0),fuel_cents INTEGER NOT NULL DEFAULT 0 CHECK(fuel_cents>=0),
+ CHECK(start_utc<end_utc),CHECK((stage IN ('Outbound','Between stops','Returning'))=(due_tick IS NOT NULL)),
+ CHECK((stage IN ('Published','Cancelled'))=(departed_utc IS NULL)),CHECK((stage='Closed')=(closed_utc IS NOT NULL)),
+ FOREIGN KEY(workspace,facility) REFERENCES p_facility(workspace,id),FOREIGN KEY(workspace,vehicle) REFERENCES p_ops_vehicle(workspace,id),FOREIGN KEY(workspace,driver) REFERENCES p_ops_driver(workspace,id));
+CREATE TABLE p_multi_stop(
+ route TEXT NOT NULL REFERENCES p_multi_route(id),sequence INTEGER NOT NULL CHECK(sequence BETWEEN 1 AND 2),order_id TEXT NOT NULL REFERENCES p_ops_order(id),customer TEXT NOT NULL,workspace TEXT NOT NULL CHECK(workspace='W1'),
+ cases INTEGER NOT NULL CHECK(cases BETWEEN 1 AND 1000000),arrival_utc TEXT NOT NULL,dispatched INTEGER NOT NULL DEFAULT 0 CHECK(dispatched=0 OR dispatched=cases),delivered INTEGER NOT NULL DEFAULT 0 CHECK(delivered>=0),returned INTEGER NOT NULL DEFAULT 0 CHECK(returned>=0),
+ PRIMARY KEY(route,sequence),UNIQUE(route,order_id),CHECK(delivered+returned<=dispatched),FOREIGN KEY(workspace,customer) REFERENCES p_customer(workspace,id));
+CREATE TABLE p_multi_leg(route TEXT NOT NULL REFERENCES p_multi_route(id),sequence INTEGER NOT NULL CHECK(sequence BETWEEN 1 AND 3),origin TEXT NOT NULL,destination TEXT NOT NULL,km INTEGER NOT NULL CHECK(km>0),minutes INTEGER NOT NULL CHECK(minutes>0),PRIMARY KEY(route,sequence));
+CREATE TABLE p_multi_request(id TEXT PRIMARY KEY,fingerprint TEXT NOT NULL,route TEXT NOT NULL REFERENCES p_multi_route(id));
+CREATE TABLE p_multi_event(seq INTEGER PRIMARY KEY AUTOINCREMENT,route TEXT NOT NULL REFERENCES p_multi_route(id),tick INTEGER NOT NULL,kind TEXT NOT NULL,stop INTEGER,detail TEXT NOT NULL,actor TEXT NOT NULL);
+CREATE TABLE p_multi_movement(id TEXT PRIMARY KEY REFERENCES p_inv_movement(id),route TEXT NOT NULL,stop INTEGER NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('depart','deliver','return')),FOREIGN KEY(route,stop) REFERENCES p_multi_stop(route,sequence));
+CREATE INDEX p_multi_stop_order ON p_multi_stop(order_id);
+DROP VIEW p_ops_order_progress;
+CREATE VIEW p_ops_order_progress AS
+ SELECT o.*,
+ COALESCE((SELECT SUM(p.allocated_cases) FROM p_ops_plan_progress p WHERE p.order_id=o.id),0)+COALESCE((SELECT SUM(s.cases-s.returned) FROM p_multi_stop s JOIN p_multi_route r ON r.id=s.route WHERE s.order_id=o.id AND r.stage<>'Cancelled'),0) AS allocated,
+ COALESCE((SELECT SUM(COALESCE(p.delivered,0)) FROM p_ops_plan_progress p WHERE p.order_id=o.id),0)+COALESCE((SELECT SUM(s.delivered) FROM p_multi_stop s JOIN p_multi_route r ON r.id=s.route WHERE s.order_id=o.id AND r.stage<>'Cancelled'),0) AS delivered,
+ CASE WHEN o.status='Cancelled' THEN 0 ELSE o.cases-COALESCE((SELECT SUM(COALESCE(p.dispatched-p.returned,0)) FROM p_ops_plan_progress p WHERE p.order_id=o.id),0)-COALESCE((SELECT SUM(s.dispatched-s.returned) FROM p_multi_stop s JOIN p_multi_route r ON r.id=s.route WHERE s.order_id=o.id AND r.stage<>'Cancelled'),0) END AS reserved
+ FROM p_ops_order o;
+DROP VIEW p_ops_effective_booking;
+CREATE VIEW p_ops_effective_booking AS
+ SELECT p.id,p.driver,p.trailer,p.start_utc,p.end_utc,p.status,p.departed_utc,p.closed_utc,
+ COALESCE((SELECT h.replacement_vehicle FROM p_sim_handover h WHERE h.plan=p.id ORDER BY h.version DESC LIMIT 1),p.vehicle) AS vehicle FROM p_ops_plan_progress p
+ UNION ALL SELECT id,driver,NULL,start_utc,end_utc,CASE WHEN stage='Cancelled' THEN 'Cancelled' ELSE 'Published' END,departed_utc,closed_utc,vehicle FROM p_multi_route;
+INSERT INTO p_multi_version VALUES(1);");
+        Need(Num(c,t,"SELECT count(*) FROM pragma_foreign_key_check")==0,"MULTI_FOREIGN_KEYS");
+    }
+
+    static MultiRouteRow[] ReadMultiRoutes(SqliteConnection c,SqliteTransaction t)
+    {
+        if(!MultiInstalled(c,t))return [];
+        var list=new List<MultiRouteRow>();
+        var stops=new Dictionary<string,List<MultiStopRow>>(StringComparer.Ordinal);
+        var legs=new Dictionary<string,List<ConsolidationLeg>>(StringComparer.Ordinal);
+        using(var cmd=Command(c,t,"SELECT route,sequence,order_id,customer,cases,arrival_utc,dispatched,delivered,returned FROM p_multi_stop ORDER BY route,sequence"))
+        using(var r=cmd.ExecuteReader())while(r.Read()){
+            var id=r.GetString(0);if(!stops.TryGetValue(id,out var a))stops[id]=a=[];
+            a.Add(new(r.GetInt32(1),r.GetString(2),r.GetString(3),r.GetInt32(4),r.GetString(5),r.GetInt32(6),r.GetInt32(7),r.GetInt32(8)));
+        }
+        using(var cmd=Command(c,t,"SELECT route,origin,destination,km,minutes FROM p_multi_leg ORDER BY route,sequence"))
+        using(var r=cmd.ExecuteReader())while(r.Read()){
+            var id=r.GetString(0);if(!legs.TryGetValue(id,out var a))legs[id]=a=[];
+            a.Add(new(r.GetString(1),r.GetString(2),r.GetInt32(3),r.GetInt32(4)));
+        }
+        using(var cmd=Command(c,t,"SELECT id,facility,source,lot,vehicle,driver,start_utc,end_utc,distance_km,litres_per_100,price_cents,stage,current_stop,due_tick,moving_minutes,distance_metres,fuel_cents FROM p_multi_route ORDER BY start_utc,id"))
+        using(var r=cmd.ExecuteReader())while(r.Read()){
+            var id=r.GetString(0);var km=r.GetInt32(8);
+            Need(stops.ContainsKey(id)&&stops[id].Count==2&&legs.ContainsKey(id)&&legs[id].Count==3,"MULTI_ROUTE_SHAPE");
+            list.Add(new(id,r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6),r.GetString(7),km,((long)km*r.GetInt32(9)*10*r.GetInt32(10)+500)/1000,r.GetString(11),r.GetInt32(12),r.IsDBNull(13)?null:r.GetInt32(13),r.GetInt32(14),r.GetInt64(15),r.GetInt64(16),stops[id].ToArray(),legs[id].ToArray()));
+        }
+        return list.ToArray();
+    }
+    static void MultiLog(SqliteConnection c,SqliteTransaction t,string route,int tick,string kind,int? stop,string detail,string actor)
+        =>Exec(c,t,"INSERT INTO p_multi_event(route,tick,kind,stop,detail,actor) VALUES($p0,$p1,$p2,$p3,$p4,$p5)",route,tick,kind,(object?)stop??DBNull.Value,detail,actor);
+    static (string outcome,int status)? MultiReplay(SqliteConnection c,SqliteTransaction t,string id,string fingerprint)
+    {
+        if(Num(c,t,"SELECT count(*) FROM p_multi_request WHERE id=$p0",id)>0)
+            return Scalar(c,t,"SELECT fingerprint FROM p_multi_request WHERE id=$p0",id)==fingerprint?("already_committed",200):("operation_conflict",409);
+        if(Num(c,t,"SELECT count(*) FROM p_sim_request WHERE id=$p0",id)>0||Num(c,t,"SELECT count(*) FROM p_ops_shipment_event WHERE id=$p0",id)>0||Num(c,t,"SELECT count(*) FROM p_inv_movement WHERE id=$p0",id)>0)return ("operation_conflict",409);
+        return null;
+    }
+    internal (string outcome,int status) PublishMultiStop(MultiPublish a,string actor)
+    {
+        if(!Guid.TryParse(a.id,out var guid)||!a.confirmed||a.request is null||a.route is null)return ("invalid_input",400);
+        var request=a.request;var start=Utc(request.start);var end=Utc(request.end);
+        if(start is null||end is null||string.CompareOrdinal(start,end)>=0||request.litresPer100 is <1 or >200||request.priceCents is <1 or >100000||(DateTimeOffset.Parse(end,System.Globalization.CultureInfo.InvariantCulture)-DateTimeOffset.Parse(start,System.Globalization.CultureInfo.InvariantCulture)).TotalDays>31)return ("invalid_input",400);
+        var id=guid.ToString("D");var fp=Hash(JsonSerializer.Serialize(new{action=a,actor}));
+        using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        if(MultiReplay(c,t,id,fp) is { } replay)return replay;
+        if(Num(c,t,"SELECT count(*) FROM p_ops_plan WHERE id=$p0",id)>0||Num(c,t,"SELECT count(*) FROM p_multi_route WHERE id=$p0",id)>0)return ("reference_exists",409);
+        var baseline=BuildAlternative(c,t,request,start,end,false);var separate=BuildAlternative(c,t,request,start,end,true);
+        var provenance=NationalInstalled(c,t)?LaneSource+"; "+NationalLaneSource:LaneSource;
+        if(request.fingerprint!=OptimiseFingerprint(start,end,request,baseline,separate,provenance))return ("candidate_changed",409);
+        var orders=OptimiseOrders(c,t).ToDictionary(o=>o.id,StringComparer.Ordinal);
+        if(!ValidateConsolidatedRoute(c,t,request,start,end,separate,a.route,orders))return ("invalid_candidate",409);
+        var route=a.route;var source=orders[route.stops[0].order].source;
+        Exec(c,t,@"INSERT INTO p_multi_route(id,workspace,facility,source,lot,vehicle,driver,start_utc,end_utc,distance_km,litres_per_100,price_cents,stage,current_stop)
+VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,route.facility,source,route.lot,route.vehicle,route.driver,route.start,route.end,route.distanceKm,request.litresPer100,request.priceCents);
+        foreach(var stop in route.stops)Exec(c,t,"INSERT INTO p_multi_stop(route,sequence,order_id,customer,workspace,cases,arrival_utc) VALUES($p0,$p1,$p2,$p3,'W1',$p4,$p5)",id,stop.sequence,stop.order,stop.customer,stop.cases,stop.arrival);
+        for(int i=0;i<route.legs.Length;i++){var leg=route.legs[i];Exec(c,t,"INSERT INTO p_multi_leg VALUES($p0,$p1,$p2,$p3,$p4,$p5)",id,i+1,leg.from,leg.to,leg.km,leg.minutes);}
+        Exec(c,t,"INSERT INTO p_multi_request VALUES($p0,$p1,$p2)",id,fp,id);
+        MultiLog(c,t,id,SimTick(c,t),"publish",null,"Fictional route reserved; no departure or stock movement",actor);
+        t.Commit();return ("committed",200);
+    }
+    static void MultiMovement(SqliteConnection c,SqliteTransaction t,MultiRouteRow route,int stop,string kind,int cases,string source,string destination,string actor,string now)
+    {
+        var id=Guid.NewGuid().ToString("D");
+        Exec(c,t,"INSERT INTO p_inv_movement(id,lot,source,destination,cases,actor,recorded_utc) VALUES($p0,$p1,$p2,$p3,$p4,$p5,$p6)",id,route.lot,source,destination,cases,actor,now);
+        Exec(c,t,"INSERT INTO p_multi_movement VALUES($p0,$p1,$p2,$p3)",id,route.id,stop,kind);
+    }
+    internal (string outcome,int status) ChangeMultiStop(MultiAction a,string actor)
+    {
+        if(!Guid.TryParse(a.id,out var op)||!Guid.TryParse(a.route,out var rid)||!a.confirmed||a.kind is not ("cancel" or "start" or "deliver" or "leave" or "return" or "close"))return ("invalid_input",400);
+        if(a.kind is "deliver" or "return"?a.cases<1||a.stop is <1 or >2:a.cases!=0||a.stop!=0)return ("invalid_input",400);
+        var id=op.ToString("D");var routeId=rid.ToString("D");var fp=Hash(JsonSerializer.Serialize(new{action=a,actor}));
+        using var c=Open();using var t=c.BeginTransaction(deferred:false);
+        if(MultiReplay(c,t,id,fp) is { } replay)return replay;
+        var tick=SimTick(c,t);if(a.expectedTick!=tick)return ("clock_changed",409);
+        var route=ReadMultiRoutes(c,t).SingleOrDefault(r=>r.id==routeId);
+        if(route is null||route.stage is "Closed" or "Cancelled")return ("invalid_reference",409);
+        var now=DateTimeOffset.UtcNow.ToString("o");
+        if(a.kind=="cancel"){
+            if(route.stage!="Published")return ("departure_history",409);
+            Exec(c,t,"UPDATE p_multi_route SET stage='Cancelled' WHERE id=$p0",routeId);
+        }else if(a.kind=="start"){
+            if(route.stage!="Published")return ("wrong_stage",409);
+            if(!ActiveCustody(c,t,route.source)||!VehicleAvailable(c,t,route.vehicle,route.facility,"Truck")||!DriverAvailable(c,t,route.driver,route.facility,route.end)||Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",route.driver,route.start,route.end)!=1||route.stops.Sum(s=>s.cases)>CargoLimit(c,t,route.vehicle,null,route.lot))return ("resource_unavailable",409);
+            if(Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE id<>$p0 AND status='Published' AND closed_utc IS NULL AND departed_utc IS NOT NULL AND (vehicle=$p1 OR trailer=$p1 OR driver=$p2)",routeId,route.vehicle,route.driver)>0)return ("resource_overlap",409);
+            if(CasesAt(c,t,route.lot,route.source)<ReservedCases(c,t,route.lot,route.source))return ("insufficient_stock",409);
+            foreach(var stop in route.stops)
+                if(Num(c,t,@"SELECT count(*) FROM p_ops_order_progress WHERE id=$p0 AND status='Reserved' AND source=$p1 AND lot=$p2 AND customer=$p3 AND reserved>=$p4 AND allocated<=cases",stop.order,route.source,route.lot,stop.customer,stop.cases)!=1||Num(c,t,"SELECT count(*) FROM p_customer WHERE workspace='W1' AND id=$p0 AND active=1",stop.customer)!=1)return ("invalid_reference",409);
+            foreach(var stop in route.stops){
+                MultiMovement(c,t,route,stop.sequence,"depart",stop.cases,route.source,TransitLocation,actor,now);
+                Exec(c,t,"UPDATE p_multi_stop SET dispatched=cases WHERE route=$p0 AND sequence=$p1",routeId,stop.sequence);
+            }
+            Exec(c,t,"UPDATE p_multi_route SET stage='Outbound',due_tick=$p0,departed_utc=$p1 WHERE id=$p2",tick+route.legs[0].minutes,now,routeId);
+        }else if(a.kind=="leave"){
+            if(route.stage!="At stop")return ("wrong_stage",409);
+            Exec(c,t,"UPDATE p_multi_route SET stage=$p0,current_stop=2,due_tick=$p1 WHERE id=$p2",route.currentStop==1?"Between stops":"Returning",tick+route.legs[route.currentStop].minutes,routeId);
+        }else if(a.kind=="close"){
+            if(route.stage!="At depot")return ("wrong_stage",409);
+            if(route.stops.Any(s=>s.dispatched!=s.delivered+s.returned))return ("unresolved_custody",409);
+            Exec(c,t,"UPDATE p_multi_route SET stage='Closed',closed_utc=$p0 WHERE id=$p1",now,routeId);
+        }else{
+            if(a.kind=="deliver"?(route.stage!="At stop"||route.currentStop!=a.stop):route.stage!="At depot")return ("wrong_stage",409);
+            var stop=route.stops[a.stop-1];
+            if(a.cases>stop.dispatched-stop.delivered-stop.returned||CasesAt(c,t,route.lot,TransitLocation)<a.cases)return ("exceeds_transit",409);
+            if(a.kind=="return"&&!ActiveCustody(c,t,route.source))return ("invalid_reference",409);
+            MultiMovement(c,t,route,a.stop,a.kind,a.cases,TransitLocation,a.kind=="deliver"?DeliveredLocation:route.source,actor,now);
+            Exec(c,t,a.kind=="deliver"?"UPDATE p_multi_stop SET delivered=delivered+$p0 WHERE route=$p1 AND sequence=$p2":"UPDATE p_multi_stop SET returned=returned+$p0 WHERE route=$p1 AND sequence=$p2",a.cases,routeId,a.stop);
+        }
+        Exec(c,t,"INSERT INTO p_multi_request VALUES($p0,$p1,$p2)",id,fp,routeId);
+        MultiLog(c,t,routeId,tick,a.kind,a.stop==0?null:a.stop,a.cases==0?"Confirmed fictional route action":a.cases+" cases confirmed",actor);
+        t.Commit();return ("committed",200);
+    }
+    static void AdvanceMultiStop(SqliteConnection c,SqliteTransaction t,int tick,int target)
+    {
+        foreach(var r in ReadMultiRoutes(c,t).Where(r=>r.dueTick.HasValue).OrderBy(r=>r.dueTick).ThenBy(r=>r.id,StringComparer.Ordinal)){
+            var i=r.stage=="Outbound"?0:r.stage=="Between stops"?1:2;var leg=r.legs[i];
+            var until=Math.Min(target,r.dueTick!.Value);var elapsed=Math.Max(0,until-tick);
+            if(elapsed>0){
+                var legElapsed=leg.minutes-(r.dueTick.Value-until);
+                Need(legElapsed>=0&&legElapsed<=leg.minutes,"MULTI_CLOCK");
+                var metres=r.legs.Take(i).Sum(l=>(long)l.km*1000)+(long)leg.km*1000*legElapsed/leg.minutes;
+                var rate=Num(c,t,"SELECT litres_per_100 FROM p_multi_route WHERE id=$p0",r.id);var price=Num(c,t,"SELECT price_cents FROM p_multi_route WHERE id=$p0",r.id);
+                var cents=(metres*rate/100*price+500)/1000;
+                Exec(c,t,"UPDATE p_multi_route SET moving_minutes=moving_minutes+$p0,distance_metres=$p1,fuel_cents=$p2 WHERE id=$p3",elapsed,metres,cents,r.id);
+            }
+            if(r.dueTick.Value<=target){
+                var stage=i==2?"At depot":"At stop";
+                Exec(c,t,"UPDATE p_multi_route SET stage=$p0,due_tick=NULL WHERE id=$p1",stage,r.id);
+                MultiLog(c,t,r.id,r.dueTick.Value,"arrival",i==2?null:i+1,stage+"; custody unchanged","simulation");
+            }
+        }
+    }
+}

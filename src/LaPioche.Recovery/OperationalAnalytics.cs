@@ -4,7 +4,7 @@ internal sealed record BiOrder(string id,string facility,string customer,string 
 internal sealed record BiTrip(string id,string order,string facility,string lot,string originalVehicle,string effectiveVehicle,string status,int plannedKm,long plannedFuelMl,long plannedFuelCents,int delivered,long? distanceMetres,long? fuelMl,long? fuelCents,bool closed,bool departed);
 internal sealed record BiStock(string facility,string location,string lot,long cases,long reserved,string custody);
 internal sealed record BiFleet(string id,string facility,string status,bool active,bool booked);
-internal sealed record BiData(string cutoff,int tick,BiOrder[] orders,BiTrip[] trips,BiStock[] stock,BiFleet[] fleet,int openBreakdowns,int openIncidents,CostVersion[] costVersions,BiRecovery[] recovery);
+internal sealed record BiData(string cutoff,int tick,BiOrder[] orders,BiTrip[] trips,BiStock[] stock,BiFleet[] fleet,int openBreakdowns,int openIncidents,CostVersion[] costVersions,BiRecovery[] recovery,MultiRouteRow[]? multiRoutes=null);
 
 internal sealed partial class RecoveryStore
 {
@@ -40,7 +40,7 @@ FROM p_ops_vehicle o JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id W
         var tick=SimTick(c,t);
         var result=new BiData(cutoff,tick,orders.ToArray(),trips.ToArray(),stock.ToArray(),fleet.ToArray(),
             Num(c,t,"SELECT count(*) FROM p_sim_breakdown WHERE resumed_tick IS NULL AND handover_tick IS NULL"),
-            Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE paused_tick IS NOT NULL"),ReadCostVersions(c,t),ReadRecoveryMetrics(c,t,tick));
+            Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE paused_tick IS NOT NULL"),ReadCostVersions(c,t),ReadRecoveryMetrics(c,t,tick),ReadMultiRoutes(c,t));
         t.Commit();return result;
     }
 }

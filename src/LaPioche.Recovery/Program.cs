@@ -366,6 +366,24 @@ static class Program
                     return Results.Json(new{result.result,result.outcome},statusCode:result.status);
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapPost("/api/multi-stop/W1/publish",async (HttpContext ctx,IAntiforgery anti,MultiPublish body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);if(access!=200)return Results.StatusCode(access);
+                    var result=store.PublishMultiStop(body,actor);return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapPost("/api/multi-stop/W1/action",async (HttpContext ctx,IAntiforgery anti,MultiAction body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);if(string.IsNullOrWhiteSpace(actor))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);if(access!=200)return Results.StatusCode(access);
+                    var result=store.ChangeMultiStop(body,actor);return Results.Json(new{result.outcome},statusCode:result.status);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapPost("/api/shipments/W1",async (HttpContext ctx,IAntiforgery anti,ShipmentAction body)=>{
                 if(!await Csrf(ctx,anti))return Results.StatusCode(403);
                 var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);

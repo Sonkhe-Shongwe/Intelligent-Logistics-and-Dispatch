@@ -93,7 +93,7 @@ AND (vehicle=$p2 OR trailer=$p2 OR driver=$p3)",route.start,end,route.vehicle,ro
                 }
             }
         }
-        return new(result.ToArray(),bounded||separate.bounded,ConsolidationSource,"Preview only; multi-stop publication and custody execution unavailable");
+        return new(result.ToArray(),bounded||separate.bounded,ConsolidationSource,"Select one fictional alternative for independent publication; other preview trips remain unpublished");
     }
 
     // Internal regression entry point recomputes the current authoritative comparison.
