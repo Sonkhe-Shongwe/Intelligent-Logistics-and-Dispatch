@@ -9,7 +9,7 @@ internal sealed record OptimiseRequest(string? start,string? end,int litresPer10
 internal sealed record OptimisedTrip(string order,string vehicle,string driver,int cases,string start,string end,int distanceKm,long fuelMillilitres,long fuelCostCents);
 internal sealed record UnservedOrder(string order,int cases,string reason);
 internal sealed record PlanAlternative(string strategy,OptimisedTrip[] trips,UnservedOrder[] unserved,int servedCases,int unservedCases,int kilometres,long fuelCostCents,bool bounded);
-internal sealed record OptimiseResult(string fingerprint,PlanAlternative baseline,PlanAlternative optimised,string provenance,double baselineMilliseconds,double optimisedMilliseconds);
+internal sealed record OptimiseResult(string fingerprint,PlanAlternative baseline,PlanAlternative optimised,string provenance,double baselineMilliseconds,double optimisedMilliseconds,ConsolidationData? consolidation=null);
 internal sealed record OptimiseOrder(string id,string customer,string lot,string source,string start,string end,int cases);
 internal sealed record OptimiseShift(string driver,string facility,string start,string end,string expiry);
 internal sealed record BusyInterval(string vehicle,string driver,string? trailer,string start,string end,bool openShipment);
@@ -171,7 +171,9 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
         var optimisedMs=timer.Elapsed.TotalMilliseconds;
         var provenance=NationalInstalled(c,t)?LaneSource+"; "+NationalLaneSource:LaneSource;
         var fingerprint=Hash(JsonSerializer.Serialize(new{start,end,a.litresPer100,a.priceCents,baseline,optimised,LaneSource,provenance}));
-        var result=new OptimiseResult(fingerprint,baseline,optimised,provenance,baselineMs,optimisedMs);
+        // Advisory alternatives do not change the authorised single-trip publication fingerprint.
+        var consolidation=publish?null:BuildConsolidation(c,t,a,start,end,optimised);
+        var result=new OptimiseResult(fingerprint,baseline,optimised,provenance,baselineMs,optimisedMs,consolidation);
         if(publish){
             if(a.fingerprint!=fingerprint)return (result,"candidate_changed",409);
             var chosen=a.strategy=="baseline"?baseline:a.strategy=="optimised"?optimised:null;

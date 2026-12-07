@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-INTEGRATION-CI-12-REQUEST",
-    "parent_sha": "379c6a0d440f234498609aa04c1a1f907a3034e1",
+    "id": "D240-P3-TWO-STOP-CONSOLIDATION-PREVIEW",
+    "parent_sha": "c87029e4f1c61c37cb6c68aa55b8ba2470f18923",
     "date": "2026-12-07",
-    "scope": "Verify runtime-accurate shell availability and split-load capacity-stress correction, all retained integration and process checks.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI12 PASS; implement independent two-stop consolidation advisory, directed fictional legs and constraint validator.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,22 +182,21 @@
     ]
   },
   "task": {
-    "id": "P3-SPLIT-LOAD-REGRESSION-CORRECTION",
+    "id": "P3-TWO-STOP-CONSOLIDATION-PREVIEW",
     "status": "READY",
-    "scope": "Verify truthful shell availability for disabled provider, authentication/disabled relay, capacity stress initialisation and split-load conservation/publication; retain integration regression.",
-    "next_action": "Reconcile Integration CI12 terminal logs; no replay of CI11. If passed continue multi-stop planning/validation and BI quality; live basemap, separate road-provider decision and physical acceptance remain outstanding.",
+    "scope": "Verify two-stop advisory, independent eligibility/conservation/cost checks, tamper rejection and no publication; retain integrated regression.",
+    "next_action": "Reconcile Integration CI13 terminal logs. Continue persistent multi-stop plan, per-stop shipment/custody and execution model with independent atomic publication; advanced BI next. Live provider and road geometry separate.",
     "read": [
-      "docs/engineering/P3_SPLIT_LOAD_CI11_DIAGNOSIS.md",
-      "src/LaPioche.Recovery/Program.cs",
-      "src/LaPioche.Recovery/CiNationalScale.cs",
-      "src/LaPioche.Recovery/CiOperationalHttp.cs"
+      "docs/engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md",
+      "src/LaPioche.Recovery/ConsolidationPreview.cs",
+      "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Integration CI11 FAIL_CONSUMED: clean compile, failed SHELL_LABEL before S01; split loads not reached.",
-      "Default recovery label restored and on-demand only when actual provider enabled; isolated stress clone verifies original before override, restores and re-verifies afterwards. No weakening of integrity checks."
+      "Integration CI12 PASS_CONSUMED: split capacity 20/20 vs 10/20, 119 published stress plans, all retained integration/process groups.",
+      "Two-stop advisory source only; each option independent, same source/lot, directed fictional matrix, no publish or road claim; integration CI13 pending."
     ],
     "history": {
-      "commit": "7060f558c20121dab0d74aee6fd82e43409a01d7",
+      "commit": "c87029e4f1c61c37cb6c68aa55b8ba2470f18923",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -537,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-12",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -555,7 +554,14 @@
       "commit": "379c6a0d440f234498609aa04c1a1f907a3034e1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "c87029e4f1c61c37cb6c68aa55b8ba2470f18923",
+    "run_id": 47809708573,
+    "job_id": 146596656760,
+    "receipt": "docs/continuation/INTEGRATION_CI_12_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

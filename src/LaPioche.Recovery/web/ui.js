@@ -296,7 +296,8 @@ async function openGeographicMap(){
 
 function clearOptimiser(){
     optimisePreview=null;optimiseInputs=null;
-    for(const id of ["opt-comparison","opt-trips","opt-unserved"])$(id).replaceChildren();
+    for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
+    $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
     $("opt-feedback").textContent="";$("opt-improvement").textContent="";$("opt-bars").replaceChildren();$("opt-visual").hidden=true;
 }
@@ -387,6 +388,12 @@ function renderOptimiser(){
     $("opt-improvement").textContent=comparable?"Comparable estimated fuel improvement: "+(100*(d.baseline.fuelCostCents-d.optimised.fuelCostCents)/d.baseline.fuelCostCents).toFixed(2)+"% (same served orders and quantities; not actual savings).":"Cost improvement N/A: service differs, baseline zero or bounded search. Compare unserved cases and costs separately.";
     directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
+    const consolidation=d.consolidation;
+    $("opt-consolidation-panel").hidden=!consolidation;
+    if(consolidation){
+        $("opt-consolidation-status").textContent=consolidation.routes.length+" independent two-stop alternatives"+(consolidation.bounded?" · bounded search":"")+" · "+consolidation.publicationState+". "+consolidation.provenance;
+        directoryRows("opt-consolidation",consolidation.routes.map(r=>[r.facility,r.vehicle,r.driver,r.stops.map(s=>s.customer+" ("+short(s.order)+": "+s.cases+" cases, "+date(s.arrival)+")").join(" → "),r.cases,r.separateKm,r.distanceKm,money(r.separateFuelCents-r.fuelCents)]),8);
+    }
     const total=Math.max(d.baseline.servedCases+d.baseline.unservedCases,d.optimised.servedCases+d.optimised.unservedCases);
     renderBars("opt-bars",[[d.baseline.strategy,d.baseline.servedCases,total],[d.optimised.strategy,d.optimised.servedCases,total]]);
     $("opt-visual").hidden=false;

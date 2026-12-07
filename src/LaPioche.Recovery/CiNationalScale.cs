@@ -109,6 +109,27 @@ internal static partial class CiSynthetic
         Need(store.ReadFleet("W1").vehicles.All(v=>v.payloadKg!=120)&&store.ReadPlanning().plans.Length==0,"L08_ORIGINAL_UNCHANGED");
         Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC split_order_cases=20 baseline_cases=10 optimised_cases=20 split_trips={parts.Length} total_published={splitPlans.Length}"));
         Console.WriteLine("P5_SCALE_PASS L08_SPLIT_LOAD_OPTIMISATION");
+        // A separate clone adds one compatible second destination; ordinary 116-order
+        // workload and earlier split-load acceptance remain unchanged.
+        var multiPath=Path.Combine(dir,"consolidation.db");
+        using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=multiPath,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        var multi=new RecoveryStore(Connection(multiPath),fixture,hash);multi.Initialise(false);
+        var localOrder=multi.ReadPlanning().orders.Single(o=>o.source=="NAT-LOC-001"&&o.lot=="LOT-001");
+        var nextOrder=Id();
+        Need(multi.ChangePlanning(new("create_order",nextOrder,"NAT-CUS-002","LOT-001","NAT-LOC-001",10,null,null,null,null,start,end,0,0,0)).status==200,"L09_SECOND_DESTINATION");
+        var multiReq=new OptimiseRequest(start,end,32,2200,null,null);
+        var comparison=multi.Optimise(multiReq,false).result??throw new InvalidOperationException("L09_PREVIEW");
+        var offer=comparison.consolidation?.routes.SingleOrDefault(r=>r.stops[0].order==localOrder.id&&r.stops[1].order==nextOrder)??throw new InvalidOperationException("L09_TWO_STOP_OFFER");
+        Need(offer.cases==30&&offer.stops.Length==2&&offer.legs.Length==3&&offer.distanceKm==310&&offer.separateKm==380&&offer.fuelCents==218240&&offer.separateFuelCents==267520,"L09_DISTANCE_COST_ORACLE");
+        Need(multi.CheckConsolidation(multiReq,offer),"L09_VALID");
+        Need(!multi.CheckConsolidation(multiReq,offer with{cases=31})&&!multi.CheckConsolidation(multiReq,offer with{distanceKm=309})&&!multi.CheckConsolidation(multiReq,offer with{vehicle="UNKNOWN"})&&!multi.CheckConsolidation(multiReq,offer with{stops=offer.stops.Reverse().ToArray()}),"L09_TAMPER_REJECT");
+        var repeat=multi.Optimise(multiReq,false).result;
+        Need(repeat?.fingerprint==comparison.fingerprint&&JsonSerializer.Serialize(repeat.consolidation)==JsonSerializer.Serialize(comparison.consolidation),"L09_DETERMINISM");
+        Need(multi.Optimise(multiReq with{fingerprint=comparison.fingerprint,strategy="consolidated"},true).status==409&&multi.ReadPlanning().plans.Length==0&&multi.ReadAnalytics().stock.Sum(x=>x.cases)==2660,"L09_PREVIEW_ONLY");
+        Console.WriteLine("P5_SCALE_METRIC consolidated_cases=30 separate_trips=2 consolidated_trips=1 separate_km=380 consolidated_km=310 separate_fuel_cents=267520 consolidated_fuel_cents=218240");
+        Console.WriteLine("P5_SCALE_PASS L09_TWO_STOP_ADVISORY_VALIDATION");
         // Exceed the 150-order cap and ensure every omitted case remains visible.
         var limitPath=Path.Combine(dir,"limited.db");
         using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=limitPath,Pooling=false,ForeignKeys=true}.ToString())){
@@ -170,6 +191,6 @@ internal static partial class CiSynthetic
         var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
         Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
         Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
-        Console.WriteLine("P5_SCALE_TOTAL groups=8 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+        Console.WriteLine("P5_SCALE_TOTAL groups=9 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
     }
 }
