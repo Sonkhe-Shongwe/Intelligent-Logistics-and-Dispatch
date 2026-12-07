@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-15",
-  "source_basis": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
-  "source_tree": "90090ed1a1c7b49aa62f33a03596e037fca24abb",
-  "scope": "D219/D240/D241 multi-stop committed geographic movement M06 on shared journey board and existing MapLibre renderer, retained M01–M05, operational and scale groups; no live-provider or physical acceptance.",
+  "request_id": "BROWSER-CI-16",
+  "source_basis": "ade63fd1c1ad9e40ff5a99e134be12604f413648",
+  "source_tree": "4c1347a228258e2060ba7097c1608510cac8e432",
+  "scope": "D219/D240/D241 slice 22 active journey renderer continuity on manual advance and multi-stop actions, M06 exact committed position/pause/assignment/filter/closure diagnostics, retained M01–M05 and operational/scale server oracles; no live-provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
