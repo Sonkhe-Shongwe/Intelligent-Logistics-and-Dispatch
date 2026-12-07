@@ -18,6 +18,12 @@ Latest D-179 [revised03 receipt](../engineering/m0/P0_16_D179_REVISED03_RECEIPT_
 
 Latest D-179 [isolated04 actual receipt](../engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json): four driver candidates, eight private WebP variants meet size and byte budgets; no approved publication or extra acceptance points. Prior generation occurred before write-ahead; retrospective reconciliation only. Next isolated P05–P08 request requires explicit authority and pre-execution record. Live state owns current routing; earlier holds are historical.
 
+## D242 | Company identity and language
+
+D242: present LaPioché as a credible branded internal logistics control tower. Use realistic invented employee, customer, facility, product and fleet identities with stable identifiers; avoid gratuitous 'fictional', fixture and synthetic labels in ordinary operator screens and actions. Retain concise accessible demonstration disclosure and explicit simulated telemetry, estimated costs/routes, unavailable/stale states and provider provenance wherever they affect interpretation. No real personal records, implied live tracking, copied brand imagery, or claims of actual road suitability.
+
+Identity quality is independent of asset count: use stable per-entity names, fleet unit identifiers, product labels/SKUs, consistent brand treatments and neutral fallbacks. Use authentic-looking invented identities without impersonating actual people or businesses. Preserve demo disclosure in an accessible About or equivalent area and clear simulation/estimate labels in operational contexts; do not add 'fictional' as a repeated prefix to names or routine action captions. Existing D181 planning target, approved sample and historical rights holds remain unchanged. No mass generation or new image rights approved.
+
 ## Asset Studio workflow proposal (3 December 2026)
 
 [Asset Studio production proposal](ASSET_STUDIO_PRODUCTION_PROPOSAL.md) consolidates the ChatGPT-only research, eight recorded technical candidate passes, focused prompts, proposed offline processing and bounded five-output completion batch. D-180 approved the bounded workflow and offline processor; D-181 revises future visual quantities only. Earlier receipts are historical; live state governs B01. Original D-179 sample and P0.16 acceptance unchanged.

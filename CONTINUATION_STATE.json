@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-BROWSER-CI-13-RESULT",
-    "parent_sha": "fa2521623eb6930ef75bee8bec57c388a521c9cf",
+    "id": "D242-AUTHENTIC-OPERATOR-IDENTITY",
+    "parent_sha": "268a85c6932ad71d00ee26ea1d342cdeae39fac6",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI13 PASS; actual multi-stop operator workflow M01–M03 and independent persisted server oracle; all retained browser groups pass.",
+    "scope": "Record owner direction on authentic company identity and operator-facing language; no source or acceptance change.",
     "state": "RECONCILED"
   },
   "phase": {
@@ -185,15 +185,18 @@
     "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
     "status": "READY",
     "scope": "Extend fictional multi-stop incident recovery to breakdown, repair and validated replacement with custody, telemetry and effective booking preservation.",
-    "next_action": "Implement multi-stop breakdown/replacement recovery, then geographic movement, unified BI and stronger routing. Consolidate physical tests at integrated handoff.",
+    "next_action": "Implement multi-stop breakdown/replacement recovery using D242 professional operator terminology, then geographic movement, unified BI, stronger routing and coherent company identity/UX refinement before consolidated physical tests.",
     "read": [
       "docs/engineering/P3_P4_MULTI_STOP_BROWSER_SLICE_18.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
       "src/LaPioche.Recovery/JourneyHandover.cs",
-      "src/LaPioche.Recovery/JourneySimulation.cs"
+      "src/LaPioche.Recovery/JourneySimulation.cs",
+      "docs/company/PRODUCT_VISION.md",
+      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md"
     ],
     "after": [
-      "Browser CI13 PASS_CONSUMED: M01–M03 and independent persisted server oracle; 28 retained, 7 operational and 5 scale groups; no physical or provider acceptance."
+      "Browser CI13 PASS_CONSUMED: M01–M03 and independent persisted server oracle; 28 retained, 7 operational and 5 scale groups; no physical or provider acceptance.",
+      "D242 owner direction recorded: authentic branded operational identity, no repeated fictional prefixes; retain truthful simulation/estimation disclosure, stable data and rights holds."
     ],
     "history": {
       "commit": "fa2521623eb6930ef75bee8bec57c388a521c9cf",
