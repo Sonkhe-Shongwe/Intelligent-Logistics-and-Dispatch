@@ -454,6 +454,17 @@ try {
             const movement=await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(j=>j.plan==='+JSON.stringify(pacedPlan)+');return {tick:d.tick,moving:j?.telemetry?.movingMinutes,distance:j?.telemetry?.distanceMetres}})');
             need(movement.tick===Number(stopped)&&movement.moving===movement.tick&&movement.distance>0,"OP_PACING_MOVEMENT_PARITY");
         }
+        // Same committed journey and the same clock controls on the primary map.
+        await screen("intelligence");
+        await waitExpr('document.getElementById("clock-controls").parentElement.id==="tower-clock-slot" && document.getElementById("geo-basemap").dataset.points==="21"',"OP_TOWER_JOURNEY_OVERLAY");
+        await choose("tower-journey",pacedPlan);
+        const towerJourney='(()=>{const x=JSON.parse(document.getElementById("geo-basemap").dataset.renderedJourney||"null");return x&&x.key==='+JSON.stringify(pacedPlan)+'&&x.tick===Number(document.getElementById("sim-tick").textContent)})()';
+        await waitExpr(towerJourney,"OP_TOWER_JOURNEY_SELECTED");
+        const towerBefore=Number(await evaluate('document.getElementById("sim-tick").textContent'));
+        await choose("sim-speed","60");await click("sim-run");
+        await until(async()=>Number(await evaluate('document.getElementById("sim-tick").textContent'))>towerBefore&&await evaluate(idle),"OP_TOWER_PACE",7000);
+        await click("sim-pause");await waitExpr(towerJourney,"OP_TOWER_COMMITTED_MOVEMENT");
+        need(await evaluate('document.getElementById("tower-context-detail").textContent.includes("Driver:") && document.getElementById("tower-context-detail").textContent.includes("Destination:")'),"OP_TOWER_JOURNEY_CONTEXT");
         await choose("sim-speed","60");await click("sim-run");await screen("analytics");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("left simulation view")'),"OP_NAV_STOP");
         console.log("P5_BROWSER_PASS O04_PACING_1X_10X_60X");
@@ -462,7 +473,7 @@ try {
         await evaluate('document.getElementById("bi-duty").value="60";document.getElementById("bi-hourly").value="120";document.getElementById("bi-toll").value="50";document.getElementById("bi-reserve").value="1";document.getElementById("bi-recovery-cost").value="0";document.getElementById("bi-cost-confirm").checked=true');
         await click("bi-cost-save");await waitExpr(idle+' && document.getElementById("bi-cost-status").textContent.includes("recorded") && document.querySelectorAll("#bi-cost-versions tr").length===1',"OP_COST_SAVED");
         const costs=await csv("bi-export-costs");need(typeof costs==="string"&&costs.trim().split(/\r?\n/).length===2&&costs.includes('"120.00"')&&costs.includes('"0.00"'),"OP_COST_CSV");
-        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0',"OP_LOGOUT_CLEAR");
+        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0 && document.getElementById("tower-journey").options.length===0 && document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas")',"OP_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.status)')===401,"OP_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"OP_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR");

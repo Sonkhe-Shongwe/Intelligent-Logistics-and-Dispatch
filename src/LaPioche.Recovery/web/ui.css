@@ -155,3 +155,5 @@ body[data-inventory-enabled="true"] :is(#planning,#resources,#inventory,#analyti
 body[data-inventory-enabled="true"] :is(#planning,#resources,#inventory,#analytics,#simulation) .table-scroll th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.tower-grid{grid-template-columns:minmax(0,1fr) minmax(180px,210px)}}
 @media(max-width:850px){body[data-inventory-enabled="true"] .layout{grid-template-columns:1fr}body[data-inventory-enabled="true"] .sidebar nav{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.tower-grid{grid-template-columns:1fr}.tower-local #geo-map{min-height:230px}.tower-map-surface #geo-basemap{height:clamp(320px,50vh,520px)}}
+
+.tower-key{display:inline-flex;align-items:center;gap:.25rem;margin-right:.6rem}.tower-key::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#155c98;border:1px solid #fff}.tower-key.customer::before{background:#168579}.tower-key.journey::before{background:#7058ae}.tower-key.paused::before{background:#e1a128}

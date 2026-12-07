@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "id": "D243-P6-MAP-FIRST-REFINEMENT-SLICE-30",
-    "parent_sha": "12f0ee2bb20313d9d549602d2c1c02d7138cddd7",
+    "parent_sha": "0236bcb9444b38ff08711481ac0e5c9aec745b34",
     "date": "2026-12-07",
-    "scope": "Map-first default, five areas, map inspector and committed journeys, shared simulation controls, progressive disclosure and identity diversity.",
+    "scope": "Map-first default, five areas, map inspector and committed journeys, shared simulation controls, progressive disclosure and identity diversity.; explicit central journey marker, pacing and logout regression assertions.",
     "state": "COMPLETE"
   },
   "phase": {

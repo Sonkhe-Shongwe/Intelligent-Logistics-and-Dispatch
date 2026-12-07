@@ -36,7 +36,7 @@ export function createOperationalMap(container,status,select){
             map.addSource("ops-points",{type:"geojson",data:facts.points});
             map.addSource("ops-lines",{type:"geojson",data:facts.lines});
             map.addLayer({id:"ops-lines",type:"line",source:"ops-lines",paint:{"line-color":"#b77820","line-width":2.5,"line-dasharray":[3,3]}});
-            map.addLayer({id:"ops-points",type:"circle",source:"ops-points",paint:{"circle-radius":["case",["get","selected"],9,6],"circle-color":["case",["==",["get","paused"],true],"#e1a128",["get","selected"],"#db8b20",["==",["get","kind"],"Facility"],"#155c98","#168579"],"circle-stroke-color":"#fff","circle-stroke-width":2}});
+            map.addLayer({id:"ops-points",type:"circle",source:"ops-points",paint:{"circle-radius":["case",["get","selected"],9,6],"circle-color":["case",["==",["get","paused"],true],"#e1a128",["get","selected"],"#db8b20",["==",["get","kind"],"Facility"],"#155c98",["==",["get","kind"],"Journey"],"#7058ae","#168579"],"circle-stroke-color":"#fff","circle-stroke-width":2}});
         }else{map.getSource("ops-points").setData(facts.points);map.getSource("ops-lines").setData(facts.lines);}
         container.dataset.points=String(facts.points.features.length);
     }
