@@ -453,6 +453,7 @@ try {
         need(await evaluate('fetch("/map-provider/planet").then(r=>r.status)')===503,"MAP_PROVIDER_CI_DISABLED");
         if(await evaluate('document.getElementById("geo-online-panel").hidden'))await click("geo-open-map");
         await waitExpr('document.getElementById("geo-basemap").dataset.points==="20" && document.querySelector("#geo-basemap canvas") && document.getElementById("geo-online").disabled',"MAP_LOCAL_RENDER");
+        need(await evaluate('document.getElementById("geo-basemap").dataset.coordinateGrid==="true" && document.getElementById("tower-map-mode").textContent.includes("Local coordinate overlay")'),"MAP_LOCAL_GRID_PROVENANCE");
         // First filter immediately after source installation, including the busy worker window.
         const renderedKeys=keys=>'document.getElementById("geo-basemap").dataset.renderedRevision===document.getElementById("geo-basemap").dataset.requestedRevision && document.getElementById("geo-basemap").dataset.renderedKeys==='+JSON.stringify(JSON.stringify(keys.sort()));
         async function mapCheck(expr,code){
@@ -548,8 +549,12 @@ try {
         await until(async()=>Number(await evaluate('document.getElementById("sim-tick").textContent'))>towerBefore&&await evaluate(idle),"OP_TOWER_PACE",7000);
         await click("sim-pause");await waitExpr(towerJourney,"OP_TOWER_COMMITTED_MOVEMENT");
         need(await evaluate('document.getElementById("tower-context-detail").textContent.includes("Driver:") && document.getElementById("tower-context-detail").textContent.includes("Destination:")'),"OP_TOWER_JOURNEY_CONTEXT");
+        need(await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan===document.getElementById("tower-journey").value);return j&&!document.getElementById("tower-custody").hidden&&document.getElementById("tower-custody-remaining").textContent===String(j.dispatched-j.delivered-j.returned)&&document.getElementById("tower-custody-accepted").textContent===String(j.delivered)&&document.getElementById("tower-custody-returned").textContent===String(j.returned)})'),"OP_TOWER_CUSTODY_PARITY");
         await click("tower-journey-action");await waitExpr(screenIs("simulation"),"OP_TOWER_CONTEXT_NAV");
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");
+        need(await evaluate('document.getElementById("board-moving").textContent==="1" && document.getElementById("board-paused").textContent==="0"'),"OP_BOARD_COMMITTED_COUNTS");
+        await evaluate('document.querySelector("#sim-journeys .journey-row-link").click()');
+        need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.activeElement.id==="sim-journey" && !document.getElementById("sim-confirm").checked'),"OP_BOARD_EXACT_INSPECT");
         await screen("intelligence");await choose("sim-speed","60");await click("sim-run");await screen("analytics");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("left simulation view")'),"OP_NAV_STOP");
         console.log("P5_BROWSER_PASS O04_PACING_1X_10X_60X");

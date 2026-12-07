@@ -546,7 +546,7 @@ async function loadPlanning(){
 const provinceAnchors={"Western Cape":[190,390],"Northern Cape":[215,235],"Eastern Cape":[380,365],"Free State":[425,230],"North West":[350,145],"Gauteng":[510,145],"Limpopo":[545,65],"Mpumalanga":[640,155],"KwaZulu-Natal":[630,300]};
 let geography=null,optimisePreview=null,optimiseInputs=null;
 let geographicMap=null,mapEpoch=0,mapProvider=false,mapFacts=null;
-function closeGeographicMap(){mapEpoch++;geographicMap?.destroy();geographicMap=null;mapProvider=false;mapFacts=null;$("geo-online-panel").hidden=true;$("geo-open-map").dataset.allowed=String(!!geography);$("geo-online").dataset.allowed="false";$("geo-map-state").textContent="Geographic view closed.";controls();}
+function closeGeographicMap(){mapEpoch++;geographicMap?.destroy();geographicMap=null;mapProvider=false;mapFacts=null;$("geo-online-panel").hidden=true;$("tower-map-mode").textContent="Local coordinate overlay";$("geo-open-map").dataset.allowed=String(!!geography);$("geo-online").dataset.allowed="false";$("geo-map-state").textContent="Geographic view closed.";controls();}
 async function openGeographicMap(){
     if(!geography||current!=="ready"||geographicMap||!$("geo-online-panel").hidden||$("intelligence").hidden)return;
     const epoch=++mapEpoch;const valid=()=>epoch===mapEpoch&&current==="ready"&&!!geography&&!$("intelligence").hidden;
@@ -556,7 +556,7 @@ async function openGeographicMap(){
         mapProvider=response.data.provider===true;
         if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
         const module=await import("/operational-map.mjs");if(!valid())return;
-        geographicMap=module.createOperationalMap($("geo-basemap"),message=>{if(valid())$("geo-map-state").textContent=message;},key=>{if(!valid())return;if([...$("geo-node").options].some(o=>o.value===key)){$("tower-journey").value="";$("geo-node").value=key;renderGeography();}else if([...$("tower-journey").options].some(o=>o.value===key)){$("geo-node").value="";$("tower-journey").value=key;renderGeography();}});
+        geographicMap=module.createOperationalMap($("geo-basemap"),message=>{if(valid()){$("geo-map-state").textContent=message;$("tower-map-mode").textContent=message.startsWith("OpenFreeMap basemap loaded")?"Online basemap · simulated overlay":message.startsWith("Loading OpenFreeMap")?"Loading online basemap":"Local coordinate overlay · no basemap";}},key=>{if(!valid())return;if([...$("geo-node").options].some(o=>o.value===key)){$("tower-journey").value="";$("geo-node").value=key;renderGeography();}else if([...$("tower-journey").options].some(o=>o.value===key)){$("geo-node").value="";$("tower-journey").value=key;renderGeography();}});
         geographicMap.reset();$("geo-online").dataset.allowed=String(mapProvider);renderGeography();controls();
     }catch{if(valid()){closeGeographicMap();$("geo-map-state").textContent="Map renderer unavailable. Coordinate grid remains available.";}}
 }
@@ -570,7 +570,7 @@ function clearOptimiser(){
 }
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
-    geography=null;closeGeographicMap();closeJourneyGeography();
+    geography=null;renderTowerCustody(null);closeGeographicMap();closeJourneyGeography();
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node","geo-demand-rows","geo-origin","geo-destination"])$(id).replaceChildren();
     $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised network selected.";$("tower-positioned").textContent="";$("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";$("geo-demand-summary").textContent="No authorised demand snapshot";$("geo-estimate-result").textContent="No authorised route estimate";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();renderDispatchContext();$("tower-journey-action").dataset.allowed="false";
@@ -884,11 +884,17 @@ function renderJourneyBoard(){
     if(!simulation)return;
     const query=$("sim-filter").value.trim().toLowerCase(),stage=$("sim-stage").value;
     const all=journeyBoardRows();
+    const active=all.filter(j=>j.stage!=="Closed"&&j.stage!=="Cancelled"),moving=active.filter(j=>j.pausedTick===null&&["Outbound","Between stops","Returning"].includes(j.stage)),service=active.filter(j=>j.pausedTick===null&&["At customer","At stop","At depot"].includes(j.stage));
+    for(const [id,n] of [["board-moving",moving.length],["board-service",service.length],["board-paused",active.filter(j=>j.pausedTick!==null).length],["board-closed",all.filter(j=>j.stage==="Closed").length]])$(id).textContent=String(n);
     const rows=all.filter(j=>(!stage||(stage==="Paused"?j.pausedTick!==null:j.stage===stage&&j.pausedTick===null))&&
         (!query||[j.plan,j.vehicle,j.originalVehicle,j.driver,j.customer,j.incident??""].some(v=>String(v).toLowerCase().includes(query))));
     journeyPage=Math.max(0,Math.min(journeyPage,Math.ceil(rows.length/journeyPageSize)-1));
     const first=journeyPage*journeyPageSize,visible=rows.slice(first,first+journeyPageSize),short=x=>x?.slice(0,8)??"Unknown";
     directoryRows("sim-journeys",visible.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"Unknown",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"None"]),11);
+    for(const [i,j] of visible.entries()){
+        if(j.stage==="Closed"||j.stage==="Cancelled")continue;
+        const cell=$("sim-journeys").rows[i].cells[0],button=document.createElement("button");button.type="button";button.className="journey-row-link";button.textContent=short(j.plan);button.setAttribute("aria-label","Inspect journey "+j.plan+" "+j.vehicle);button.addEventListener("click",()=>{const current=simulation&&journeyBoardRows().find(x=>x.plan===j.plan&&x.stage!=="Closed"&&x.stage!=="Cancelled");if(current)selectJourneyControl(current);});cell.replaceChildren(button);
+    }
     directoryRows("sim-telemetry",visible.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",Number.isFinite(m?.fuelMillilitres)?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
     $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+all.length+" total";
     $("sim-prev-page").dataset.allowed=String(journeyPage>0);
@@ -897,6 +903,10 @@ function renderJourneyBoard(){
 }
 function towerActiveJourneys(){return simulation?journeyBoardRows().filter(j=>!["Closed","Cancelled","Published"].includes(j.stage)):[];}
 function identityVehicleDisplay(id){return (fleetData?.vehicles??[]).find(v=>v.id===id)?.name??id;}
+function renderTowerCustody(j){
+    $("tower-custody").hidden=!j;
+    for(const [id,value] of [["tower-custody-remaining",j?j.dispatched-j.delivered-j.returned:"—"],["tower-custody-accepted",j?j.delivered:"—"],["tower-custody-returned",j?j.returned:"—"]])$(id).textContent=String(value);
+}
 function renderTowerContext(chosen){
     const active=towerActiveJourneys(),select=$("tower-journey"),previous=select.value;
     inventoryOptions("tower-journey",[{id:"",name:"Select an active journey"},...active.map(j=>({id:j.plan,name:identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)}))],x=>x.name);
@@ -907,6 +917,7 @@ function renderTowerContext(chosen){
     $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+(active.length===1?" active journey":" active journeys")+" · committed tick "+simulation.tick;
     $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
     $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
+    renderTowerCustody(j);
     const name=id=>(customerData?.customers??[]).find(x=>x.id===id)?.name??id;
     $("tower-context-detail").textContent=j?[j.pausedTick!==null?"Paused":j.stage,"Driver: "+((directoryData?.employees??[]).find(e=>e.id===j.driver)?.name??j.driver),"Destination: "+String(j.customer).split(" → ").map(name).join(" → "),"Dispatched "+j.dispatched+" · accepted "+j.delivered+" · returned "+j.returned+" cases",j.incident??"" ].filter(Boolean).join("\n"):chosen?[chosen.kind,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a site or active journey to inspect its context.";
 }
@@ -944,7 +955,7 @@ function selectJourneyControl(j){
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
+    simulation=null;renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
     $("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("tower-journey-status").textContent="Journey state unavailable";$("tower-positioned").textContent="";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised journey selected.";if(geography&&!$("intelligence").hidden)renderGeography();
     for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;

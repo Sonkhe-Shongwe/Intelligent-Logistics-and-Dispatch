@@ -1,7 +1,13 @@
 import {Map,setWorkerUrl,setWorkerCount,NavigationControl} from "/map-vendor/maplibre-gl.mjs";
 setWorkerUrl(location.origin+"/map-vendor/maplibre-gl-worker.mjs");setWorkerCount(1);
 const empty=()=>({type:"FeatureCollection",features:[]});
-const localStyle=()=>({version:8,sources:{},layers:[{id:"background",type:"background",paint:{"background-color":"#e8edf2"}}]});
+// Mathematical latitude/longitude reference only. No invented borders, roads or external requests.
+function localStyle(){
+    const features=[];
+    for(let lon=16;lon<=34;lon+=2)features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[[lon,-36],[lon,-20]]}});
+    for(let lat=-36;lat<=-20;lat+=2)features.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[[16,lat],[34,lat]]}});
+    return {version:8,sources:{"coordinate-grid":{type:"geojson",data:{type:"FeatureCollection",features}}},layers:[{id:"background",type:"background",paint:{"background-color":"#e8edf2"}},{id:"coordinate-grid",type:"line",source:"coordinate-grid",paint:{"line-color":"#a7b9c7","line-width":0.8,"line-opacity":0.55}}]};
+}
 const source="basemap";
 const layer=(id,type,sourceLayer,paint,extra={})=>({id,type,source,"source-layer":sourceLayer,paint,...extra});
 function onlineStyle(){return {version:8,glyphs:location.origin+"/map-provider/fonts/{fontstack}/{range}.pbf",sources:{[source]:{type:"vector",url:location.origin+"/map-provider/planet"}},layers:[
@@ -43,7 +49,7 @@ export function createOperationalMap(container,status,select){
     function local(message){
         active=false;clearTimeout(timer);changeStyle(localStyle());status(message);
     }
-    map.on("style.load",()=>{if(!disposed){styleReady=true;overlay();if(!active)status(failed?"Provider unavailable. Local geographic overlay; no basemap.":"Local geographic overlay; no basemap.");}});
+    map.on("style.load",()=>{if(!disposed){container.dataset.coordinateGrid=String(!!map.getLayer("coordinate-grid"));styleReady=true;overlay();if(!active)status(failed?"Provider unavailable. Local geographic overlay; no basemap.":"Local geographic overlay; no basemap.");}});
     map.on("idle",()=>{
         if(disposed||!styleReady||!map.getLayer("ops-points"))return;
         settled=submitted;
@@ -66,7 +72,7 @@ export function createOperationalMap(container,status,select){
         // idle acknowledges the submitted revision and drains any newer request.
         update(points,lines){if(disposed)return;facts={points,lines};revision++;container.dataset.requestedRevision=String(revision);invalidateRendered();schedule();},
         online(){if(disposed||active)return;failed=false;active=true;status("Loading OpenFreeMap…");changeStyle(onlineStyle());clearTimeout(timer);timer=setTimeout(()=>{if(active&&!disposed){failed=true;local("Provider timed out. Local geographic overlay; no basemap.");}},20000);},
-        destroy(){disposed=true;clearTimeout(timer);cancelFrame();map.remove();for(const key of ["points","requestedRevision","submittedRevision","viewport"])delete container.dataset[key];invalidateRendered();},
+        destroy(){disposed=true;clearTimeout(timer);cancelFrame();map.remove();for(const key of ["points","requestedRevision","submittedRevision","viewport","coordinateGrid"])delete container.dataset[key];invalidateRendered();},
         reset(){map.fitBounds([[16.4,-34.9],[33.1,-22.1]],{padding:32,duration:0});}
     };
 }

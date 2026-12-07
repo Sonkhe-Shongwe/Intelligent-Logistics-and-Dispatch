@@ -92,3 +92,5 @@ The original 20 rows are retained exactly for traceability and existing document
 [CI31 FAIL](continuation/BROWSER_CI_31_RESULT.json) consumed: retained 28 checks and compile passed; actual short desktop viewport gate failed by 5px at 1024×600. First actual synthetic JPEG recovered and inspected. Compact spacing corrected, screenshot ordering improved, gate unchanged. No new macro credit; CI32 pending.
 
 [CI32 PASS](continuation/BROWSER_CI_32_RESULT.json) consumed; six actual synthetic screenshots retrieved and reviewed, both map viewport gates pass. [Slice 39](engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md) corrects shared workspace vertical hierarchy and comparison-first visibility at source; runtime and acceptance pending. No macro credit.
+
+[Slice 40](engineering/P6_PRODUCT_EXPERIENCE_SLICE_40.md) truthful map context, custody and journey board inspection source; runtime and visual evidence pending, no macro credit.
