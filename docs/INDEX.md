@@ -63,3 +63,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [CI33 visual evidence](continuation/BROWSER_CI_33_RESULT.json) and [slice 42 evidence-first layout](engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md).
 
 [Slice 43 operational decision evidence](engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md).
+
+[Slice 44 exception review drill-through and CI34 transport diagnostic](engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md).

@@ -419,3 +419,9 @@ body[data-inventory-enabled="true"].workbench-active #screen-title:focus-visible
 .dispatch-decision{border:1px solid #a9becf;border-left:3px solid #447fae;background:#f4f8fc;border-radius:6px;padding:.55rem .75rem;margin:.5rem 0 .7rem}
 .dispatch-decision h4{margin:0 0 .25rem;font-size:.9rem}
 .dispatch-decision p{font-size:.79rem;line-height:1.45;margin:0}
+
+/* Slice 44: explicit record scope for operational exception review. */
+.bi-order-scope{display:flex;gap:.75rem;align-items:end;flex-wrap:wrap;padding:.55rem .65rem;background:#f7f9fc;border:1px solid var(--border);border-radius:6px;margin:.45rem 0}
+.bi-order-scope label{flex:0 1 250px;min-width:0;font-size:.78rem}
+.bi-order-scope select{display:block;width:100%;margin-top:.25rem;min-height:34px}
+.bi-order-scope p{flex:1 1 220px;margin:.15rem 0;font-size:.75rem;color:var(--muted)}

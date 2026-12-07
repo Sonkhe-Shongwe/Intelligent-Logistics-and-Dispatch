@@ -80,3 +80,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [CI33 actual visual review](../continuation/BROWSER_CI_33_RESULT.json) confirms functional pass and improved task visibility. [Slice 42](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md) prioritises actual record and chart visibility, retaining all safeguards. Further automated evidence pending.
 
 [Slice 43](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md) adds actionable exception context, comparable preview evidence and committed movement, with bounded expanded synthetic visual coverage. Actual verification pending.
+
+[Slice 44](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md) refines exception review with exact overdue order table and export scope, preserving the KPI cohort and read-only navigation. CI34 transport unresolved; no new request or verification claim.

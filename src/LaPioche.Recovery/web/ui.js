@@ -1086,6 +1086,10 @@ function renderBars(id,rows){
         row.append(text,bar);target.append(row);
     }
 }
+function openExceptionReview(route,target){
+    const focus=()=>{$(target).focus();$(target).scrollIntoView({block:"center"});};
+    if(location.hash==="#"+route)focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#"+route;}
+}
 function renderTowerExceptions(snapshot){
     const target=$("tower-exceptions-list");target.replaceChildren();
     if(!snapshot){$("tower-exceptions").open=false;$("tower-exceptions-summary").textContent="Exceptions unavailable";$("tower-exceptions-basis").textContent="Awaiting authorised operational snapshot";return;}
@@ -1094,7 +1098,7 @@ function renderTowerExceptions(snapshot){
     const flagged=rows.filter(x=>x[2]>0);
     $("tower-exceptions-summary").textContent=flagged.length?flagged.length+" flagged exception "+(flagged.length===1?"category":"categories"):"No flagged exceptions";
     $("tower-exceptions-basis").textContent="Workspace snapshot · virtual tick "+snapshot.tick+" · not filtered by map";
-    for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",()=>{if(key==="paused"&&simulation){$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();}else if(key==="overdue"&&bi){$("bi-facility").value="";$("bi-lot").value="";renderAnalytics();setWorkbenchMode("bi",biModes,"service");}else if(key==="fleet"&&operationalResources){setWorkbenchMode("resource",resourceModes,"vehicle");}});row.append(link,note);target.append(row);}
+    for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",ev=>{if(key==="paused"&&simulation){ev.preventDefault();$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();openExceptionReview("simulation","sim-stage");}else if(key==="overdue"&&bi){ev.preventDefault();$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="overdue";renderAnalytics();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;openExceptionReview("analytics","bi-order-scope");}else if(key==="fleet"&&operationalResources){ev.preventDefault();resetResourceFilters(true);renderResourceLists();setWorkbenchMode("resource",resourceModes,"vehicle");openExceptionReview("resources","resource-filter");}});row.append(link,note);target.append(row);}
 }
 function renderOpsOverview(){
     renderTowerExceptions(bi);
@@ -1125,6 +1129,7 @@ function clearAnalytics(message="Awaiting authorised snapshot"){
     setWorkbenchMode("bi",biModes,"service");bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];for(const id of ["bi-service-brief","bi-cost-brief","bi-recovery-brief"])$(id).textContent="Unavailable until an authorised snapshot is loaded.";$("bi-multi-summary").textContent="";renderOpsOverview();for(const id of ["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"])$(id).replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
     for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan","bi-facility","bi-lot"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
+    $("bi-order-scope").value="";$("bi-order-scope").disabled=true;$("bi-order-scope-status").textContent="Awaiting authorised order records";$("bi-export-orders").textContent="Export cohort orders (CSV)";$("bi-order-detail").open=false;
     $("bi-volume-coverage").textContent="";$("bi-fulfilment").value=0;$("bi-status").textContent=message;$("bi-model-summary").textContent="";$("bi-recovery-summary").textContent="";$("bi-cost-status").textContent="";for(const [id] of biCostFields)$(id).value="";$("bi-cost-confirm").checked=false;
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery","bi-cost-save"]){$(id).dataset.allowed="false";$(id).disabled=true;}
 }
@@ -1162,6 +1167,16 @@ function renderFacilityDemand(groups){
         row.append(label,track);target.append(row);
     }
 }
+function renderBiOrderRecords(){
+    if(!bi)return;
+    const facility=$("bi-facility").value,lot=$("bi-lot").value,overdue=$("bi-order-scope").value==="overdue";
+    const cohort=bi.orders.filter(x=>(!facility||x.facility===facility)&&(!lot||x.lot===lot));
+    const rows=overdue?cohort.filter(x=>x.status!=="Cancelled"&&x.due&&x.delivered<x.requested):cohort;
+    biOrderRows=rows.map(x=>[x.id,x.facility,x.customer,x.lot,x.requested,x.delivered,x.allocated,x.reserved,x.due?"Yes":"No",x.status]);
+    directoryRows("bi-orders",biOrderRows.map(([id,f,c,l,...rest])=>[id,facilityDisplay(f),customerDisplay(c),lotDisplay(l),...rest]),biOrderHeaders.length);
+    $("bi-order-scope").disabled=false;$("bi-order-scope-status").textContent=biNumber(rows.length)+" of "+biNumber(cohort.length)+" cohort records · table and order export only; KPI cohort unchanged.";
+    $("bi-export-orders").textContent=overdue?"Export overdue orders (CSV)":"Export cohort orders (CSV)";
+}
 function renderAnalytics(){
     if(!bi)return;
     const facility=$("bi-facility").value,lot=$("bi-lot").value;
@@ -1197,9 +1212,9 @@ function renderAnalytics(){
     $("bi-efficiency").textContent=volumeKm>0?(100*sum(volume,"fuelMl")/1000/volumeKm).toFixed(2):"N/A";
     $("bi-volume-coverage").textContent=volume.length+" / "+complete.length+" closed cost-tracked journeys have recorded fuel volume.";
     $("bi-cost-case").textContent=cases>0&&new Set(complete.map(x=>x.lot)).size===1?"R "+(cents/100/cases).toFixed(2):"N/A";
-    biOrderRows=orders.map(x=>[x.id,x.facility,x.customer,x.lot,x.requested,x.delivered,x.allocated,x.reserved,x.due?"Yes":"No",x.status]);
+    renderBiOrderRecords();
     biTripRows=trips.map(x=>[x.id,x.order,x.facility,x.lot,x.originalVehicle,x.effectiveVehicle,x.status,x.plannedKm,(x.plannedFuelCents/100).toFixed(2),x.distanceMetres===null?"Unknown":(x.distanceMetres/1000).toFixed(3),x.fuelCents===null?"Unknown":(x.fuelCents/100).toFixed(2),x.delivered,x.journeyType]);
-    directoryRows("bi-orders",biOrderRows.map(([id,f,c,l,...rest])=>[id,facilityDisplay(f),customerDisplay(c),lotDisplay(l),...rest]),biOrderHeaders.length);directoryRows("bi-trips",biTripRows.map(([id,o,f,l,v,e,...rest])=>[id,o,facilityDisplay(f),lotDisplay(l),vehicleDisplay(v),vehicleDisplay(e),...rest]),biTripHeaders.length);
+    directoryRows("bi-trips",biTripRows.map(([id,o,f,l,v,e,...rest])=>[id,o,facilityDisplay(f),lotDisplay(l),vehicleDisplay(v),vehicleDisplay(e),...rest]),biTripHeaders.length);
     const planIds=new Set(trips.map(x=>x.id));
     const versions=bi.costVersions.filter(x=>planIds.has(x.plan));
     const fmt=x=>x===null?"Unknown":(x/100).toFixed(2);
@@ -1229,7 +1244,7 @@ function renderAnalytics(){
 }
 async function loadAnalytics(){
     if(!inventoryEnabled)return;
-    const priorFacility=$("bi-facility").value,priorLot=$("bi-lot").value,priorView=biModes.find(k=>$("bi-view-"+k).getAttribute("aria-pressed")==="true")??"service";
+    const priorFacility=$("bi-facility").value,priorLot=$("bi-lot").value,priorOrderScope=$("bi-order-scope").value,priorOrderOpen=$("bi-order-detail").open,priorView=biModes.find(k=>$("bi-view-"+k).getAttribute("aria-pressed")==="true")??"service";
     clearAnalytics("Loading consistent snapshot…");
     try{
         const r=await request("/api/analytics/W1");if(denied(r))return;
@@ -1240,7 +1255,7 @@ async function loadAnalytics(){
         options("bi-lot",[...bi.orders,...biJourneys(bi),...bi.stock].map(x=>x.lot),"All lots",lotDisplay);
         if([...$("bi-facility").options].some(o=>o.value===priorFacility))$("bi-facility").value=priorFacility;
         if([...$("bi-lot").options].some(o=>o.value===priorLot))$("bi-lot").value=priorLot;
-        renderOpsOverview();renderAnalytics();setWorkbenchMode("bi",biModes,priorView);
+        $("bi-order-scope").value=priorOrderScope;$("bi-order-detail").open=priorOrderOpen;renderOpsOverview();renderAnalytics();setWorkbenchMode("bi",biModes,priorView);
     }catch{clearAnalytics("Analytics unavailable. Refresh to try again.");}
 }
 function exportAnalytics(headers,rows,name){
@@ -1344,7 +1359,8 @@ if(inventoryEnabled){
     $("bi-export-costs").addEventListener("click",()=>exportAnalytics(biCostHeaders,biCostRows,"cost-scenario-versions"));
     $("bi-export-recovery").addEventListener("click",()=>exportAnalytics(biRecoveryHeaders,biRecoveryRows,"breakdown-recovery"));
     for(const id of ["bi-facility","bi-lot"])$(id).addEventListener("change",renderAnalytics);
-    $("bi-reset").addEventListener("click",()=>{$("bi-facility").value="";$("bi-lot").value="";renderAnalytics();});
+    $("bi-order-scope").addEventListener("change",renderBiOrderRecords);
+    $("bi-reset").addEventListener("click",()=>{$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="";renderAnalytics();});
     $("bi-export-orders").addEventListener("click",()=>exportAnalytics(biOrderHeaders,biOrderRows,"orders"));
     $("bi-export-trips").addEventListener("click",()=>exportAnalytics(biTripHeaders,biTripRows,"trip-fuel-estimates"));
     $("sim-refresh").addEventListener("click",()=>{paceStop();action(()=>show());});
