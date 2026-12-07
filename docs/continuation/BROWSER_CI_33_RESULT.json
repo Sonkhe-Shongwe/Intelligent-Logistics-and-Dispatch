@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-33",
+  "result": "PASS",
+  "tested_head": "a0208d480ea01f626907687161361c914e3562cb",
+  "source_basis": "c50ac1fac7eab65003995cdb761be9ba4c3efdcd",
+  "source_tree": "89c895b5bed5b33af23e27089db987c0a50098aa",
+  "run_id": 47898684468,
+  "job_id": 146908054270,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 7.72,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 90000,
+        "chunks": 15,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "Grid and legend visible; primary dispatch action visible. Local grid only, bottom map partly below fold."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 84036,
+        "chunks": 15,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "Compact map threshold met; narrower operations desk and local grid visible."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 117144,
+        "chunks": 20,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "Both actual comparison cards and strategy controls visible; compact header and collapsed assumptions improved."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 111868,
+        "chunks": 19,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "Selected single-stop context and primary action inputs visible; confirmation remains below viewport."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 128336,
+        "chunks": 22,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "Selected vehicle and modes visible; records only begin at bottom. Need side-by-side records and inspector."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 127728,
+        "chunks": 22,
+        "retrieval": "Ordered chunks, length and JPEG signature verified; actual image decoded and inspected",
+        "review": "KPIs and mode controls visible; ranked facility chart still below fold. Need side-by-side chart and fulfilment."
+      }
+    ],
+    "not_captured": [],
+    "developer_review": "Six actual synthetic screenshots inspected. Planning, journey, map context and workspace chrome improved; resource table and ranked chart should be more prominent. No external basemap or owner approval."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}
