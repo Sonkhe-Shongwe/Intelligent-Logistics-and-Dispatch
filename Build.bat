@@ -33,6 +33,12 @@ echo Publishing application...
 "%DOTNET%" publish RecoveryProof.csproj --no-restore --disable-build-servers -c Release -r win-x64 --self-contained false --output "%DEV%\publish" -p:ImportDirectoryBuildProps=false -p:ImportDirectoryBuildTargets=false
 if errorlevel 1 goto failed
 if not exist "%DEV%\publish\RecoveryProof.exe" goto failed
+rem Approved optional map assets: failure leaves core application usable.
+python -B "%ROOT%scripts\stage-map.py" "%DEV%\publish\web\map-vendor"
+if errorlevel 1 (
+    if exist "%DEV%\publish\web\map-vendor\ready.txt" del "%DEV%\publish\web\map-vendor\ready.txt"
+    echo Map dependency unavailable. Local operations and coordinate grid remain available.
+)
 popd
 echo BUILD SUCCEEDED
 echo Open normally from File Explorer:

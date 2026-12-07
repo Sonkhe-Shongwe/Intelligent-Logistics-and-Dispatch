@@ -278,6 +278,22 @@ async function loadPlanning(){
 }
 const provinceAnchors={"Western Cape":[190,390],"Northern Cape":[215,235],"Eastern Cape":[380,365],"Free State":[425,230],"North West":[350,145],"Gauteng":[510,145],"Limpopo":[545,65],"Mpumalanga":[640,155],"KwaZulu-Natal":[630,300]};
 let geography=null,optimisePreview=null,optimiseInputs=null;
+let geographicMap=null,mapEpoch=0,mapProvider=false,mapFacts=null;
+function closeGeographicMap(){mapEpoch++;geographicMap?.destroy();geographicMap=null;mapProvider=false;mapFacts=null;$("geo-online-panel").hidden=true;$("geo-open-map").dataset.allowed=String(!!geography);$("geo-online").dataset.allowed="false";$("geo-map-state").textContent="Geographic view closed.";controls();}
+async function openGeographicMap(){
+    if(!geography||current!=="ready"||geographicMap||$("intelligence").hidden)return;
+    const epoch=++mapEpoch;const valid=()=>epoch===mapEpoch&&current==="ready"&&!!geography&&!$("intelligence").hidden;
+    $("geo-online-panel").hidden=false;$("geo-map-state").textContent="Loading local renderer…";$("geo-open-map").dataset.allowed="false";controls();
+    try{
+        const response=await request("/api/map/status");if(!valid())return;if(response.status!==200||!response.data?.renderer)throw Error("Renderer unavailable");
+        mapProvider=response.data.provider===true;
+        if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
+        const module=await import("/operational-map.mjs");if(!valid())return;
+        geographicMap=module.createOperationalMap($("geo-basemap"),message=>{if(valid())$("geo-map-state").textContent=message;},key=>{if(valid()&&[...$("geo-node").options].some(o=>o.value===key)){$("geo-node").value=key;renderGeography();}});
+        geographicMap.reset();$("geo-online").dataset.allowed=String(mapProvider);renderGeography();controls();
+    }catch{if(valid()){closeGeographicMap();$("geo-map-state").textContent="Map renderer unavailable. Coordinate grid remains available.";}}
+}
+
 function clearOptimiser(){
     optimisePreview=null;optimiseInputs=null;
     for(const id of ["opt-comparison","opt-trips","opt-unserved"])$(id).replaceChildren();
@@ -286,7 +302,7 @@ function clearOptimiser(){
 }
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
-    geography=null;
+    geography=null;closeGeographicMap();
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node"])$(id).replaceChildren();
     $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
@@ -345,6 +361,12 @@ function renderGeography(){
     const keys=new Set(nodes.map(key));
     const lanes=geography.lanes.filter(l=>keys.has("Facility:"+l.facility)&&keys.has("Customer:"+l.customer)&&(!chosen||key(chosen)==="Facility:"+l.facility||key(chosen)==="Customer:"+l.customer));
     directoryRows("geo-lanes",lanes.map(l=>[l.facility,l.customer,l.roundTripKm,l.minutes,l.provenance]),5);
+    $("geo-open-map").dataset.allowed=String(!geographicMap);controls();
+    if(geographicMap){const byKey=new Map(positioned.map(n=>[key(n),n]));const coordinates=n=>[n.longitude,n.latitude];const fc=features=>({type:"FeatureCollection",features});
+        const points=fc(positioned.map(n=>({type:"Feature",properties:{key:key(n),kind:n.kind,selected:key(n)===key(chosen??{kind:"",id:""})},geometry:{type:"Point",coordinates:coordinates(n)}})));
+        const lines=fc(chosen?lanes.filter(l=>byKey.has("Facility:"+l.facility)&&byKey.has("Customer:"+l.customer)).map(l=>({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[coordinates(byKey.get("Facility:"+l.facility)),coordinates(byKey.get("Customer:"+l.customer))]}})):[]);
+        geographicMap.update(points,lines);
+    }
 }
 async function loadGeography(){
     if(!inventoryEnabled)return;
@@ -808,6 +830,12 @@ if(inventoryEnabled){
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
     for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",renderGeography);
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));
+    $("geo-open-map").addEventListener("click",openGeographicMap);
+    $("geo-online").addEventListener("click",()=>{if(mapProvider&&current==="ready")geographicMap?.online();});
+    $("geo-close-map").addEventListener("click",closeGeographicMap);
+    $("geo-reset-map").addEventListener("click",()=>geographicMap?.reset());
+    window.addEventListener("hashchange",()=>{if(location.hash!=="#intelligence"&&!$("geo-online-panel").hidden)closeGeographicMap();});
+    window.addEventListener("offline",()=>{if(!$("geo-online-panel").hidden){closeGeographicMap();$("geo-map-state").textContent="Connectivity lost. Local coordinate grid available.";}});
     $("opt-strategy").addEventListener("change",renderOptimiser);
     for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);
     $("optimise-form").addEventListener("submit",ev=>{ev.preventDefault();clearOptimiser();

@@ -156,10 +156,12 @@ static class Program
             }
         }
         if(operational){store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();store.InitialiseShipments();store.InitialiseSimulation();store.InitialiseCosts();store.InitialiseNational();if(conventionalStage is not null)store.InitialiseNationalScale();}
+        var mapAssets=operational&&OperationalBasemap.Available(webRoot);
+        using var basemap=new OperationalBasemap(mapAssets&&conventionalStage is not null);
         app.Use(async (ctx,next)=>{
             if(!ctx.Request.IsHttps||ctx.Request.Host.Host!="localhost"||ctx.Request.Host.Port!=port){ctx.Response.StatusCode=400;return;}
             ctx.Response.Headers["Cache-Control"]="no-store";
-            ctx.Response.Headers["Content-Security-Policy"]="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
+            ctx.Response.Headers["Content-Security-Policy"]=operational&&mapAssets?"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'":"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";
             ctx.Response.Headers["Referrer-Policy"]="no-referrer";ctx.Response.Headers["X-Content-Type-Options"]="nosniff";
             await next();
         });
@@ -183,6 +185,17 @@ static class Program
             : Results.Content(File.ReadAllText(Path.Combine(webRoot,"index.html")).Replace("<body>","<body data-inventory-enabled=\"true\">"),"text/html; charset=utf-8"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
         app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
+        if(operational){
+            app.MapGet("/map-vendor/{name}",(string name)=>mapAssets&&OperationalBasemap.Assets.TryGetValue(name,out var asset)?Results.File(Path.Combine(webRoot,"map-vendor",name),asset.mime):Results.NotFound());
+            app.MapGet("/operational-map.mjs",()=>Results.File(Path.Combine(webRoot,"operational-map.mjs"),"application/javascript"));
+            app.MapGet("/api/map/status",async (HttpContext ctx)=>{
+                var access=await CurrentWriter(ctx);return access==200?Results.Json(new{renderer=mapAssets,provider=mapAssets&&conventionalStage is not null}):Results.StatusCode(access);
+            }).RequireAuthorization();
+            app.MapGet("/map-provider/{**path}",async (string? path,HttpContext ctx)=>{
+                var access=await CurrentWriter(ctx);
+                return access==200?await basemap.Read(path,ctx):Results.StatusCode(access);
+            }).RequireAuthorization();
+        }
         app.MapGet("/csrf",(HttpContext ctx,IAntiforgery anti)=>Results.Json(new{token=anti.GetAndStoreTokens(ctx).RequestToken}));
         app.MapPost("/login",async (HttpContext ctx,IAntiforgery anti,SignInManager<IdentityUser> sign,LoginBody body)=>{
             if(!await Csrf(ctx,anti))return Results.StatusCode(403);

@@ -167,6 +167,17 @@ try {
         need(await evaluate('document.querySelectorAll("#geo-map [data-location]").length===20 && document.querySelectorAll("#geo-nodes tr").length===20 && document.getElementById("geo-node").value===""'),"OP_GEO_FILTER");
         await choose("geo-active","");await choose("geo-node","");
         console.log("P5_BROWSER_PASS O06_COORDINATE_NETWORK");
+        stage="O07_MAP_RENDERER";
+        need(await evaluate('fetch("/api/map/status").then(r=>r.json()).then(d=>d.renderer===true&&d.provider===false)'),"MAP_STATUS");
+        need(await evaluate('fetch("/map-provider/planet").then(r=>r.status)')===503,"MAP_PROVIDER_CI_DISABLED");
+        await click("geo-open-map");
+        await waitExpr('document.getElementById("geo-basemap").dataset.points==="20" && document.querySelector("#geo-basemap canvas") && document.getElementById("geo-online").disabled',"MAP_LOCAL_RENDER");
+        await choose("geo-province","Gauteng");
+        await waitExpr('document.getElementById("geo-basemap").dataset.points==="2"',"MAP_FILTER");
+        await choose("geo-province","");
+        await click("geo-close-map");
+        need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
+        console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");

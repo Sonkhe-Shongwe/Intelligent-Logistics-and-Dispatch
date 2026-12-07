@@ -36,3 +36,6 @@ __pycache__/
 *.pmtiles
 *.mbtiles
 # Retain source, synthetic fixtures, reviewed proofs and lockfiles.
+
+# D241 generated reviewed MapLibre assets; staged at build, not redistributed in Git.
+src/LaPioche.Recovery/web/map-vendor/

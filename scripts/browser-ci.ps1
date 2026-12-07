@@ -7,6 +7,10 @@ if($env:GITHUB_WORKFLOW_REF -cne $expectedWorkflow){throw 'WORKFLOW_SCOPE'}
 & (Join-Path $PSScriptRoot 'fast-ci.ps1') -Lane $Lane
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../src/LaPioche.Recovery')).Path
 Set-Location -LiteralPath $root
+if($Lane -ceq 'Browser'){
+    python -B (Join-Path $PSScriptRoot 'stage-map.py') (Join-Path $root 'web/map-vendor')
+    if($LASTEXITCODE -ne 0){throw 'MAP_DEPENDENCY_HELD'}
+}
 $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
 $nodeExe=(Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
 if(-not (Test-Path -LiteralPath $chrome -PathType Leaf)){throw 'CHROME_MISSING'}

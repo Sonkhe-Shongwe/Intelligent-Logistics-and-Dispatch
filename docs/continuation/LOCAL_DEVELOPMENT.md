@@ -21,7 +21,7 @@ if ($LASTEXITCODE -eq 0) {
 
 ## Boundaries
 
-- Build.bat uses the installed SDK, locked NuGet restore and reviewed retained archives; copies missing reviewed archives from the existing historical D237 feed if present. No legacy script replay, new install or automatic acquisition.
+- Build.bat uses the installed SDK, locked NuGet restore and reviewed retained archives; copies missing reviewed archives from the existing historical D237 feed if present. No legacy script replay or new .NET package acquisition. D241 adds optional reviewed MapLibre staging through Python and the fixed public npm archive/advisory endpoints; on failure the core build remains usable without the renderer. No provider traffic until explicit interactive map load.
 - Generated feed, package cache and publish output remain in ignored .runtime/development. Private database/logs remain in existing LocalAppData LaPioche_LocalPreview_D234. Preserve them across upgrades; no reset.
 - D239 permits inherited ordinary Windows session privileges, including an already elevated session; prefer least privilege where available. No mandatory elevation, UAC/trust/ACL changes or bespoke launch attestation. Historical proof routes unchanged.
 - Local launch, reopen and inventory/custody walkthrough already demonstrated. Subsequent source is uncompiled/unverified unless the [scorecard](../PROJECT_STATUS_CURRENT.md) explicitly records otherwise. No rebuild solely for docs or historical checks.
