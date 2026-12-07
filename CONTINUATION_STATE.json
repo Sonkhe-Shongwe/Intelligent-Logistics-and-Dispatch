@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-P6-MAP-FIRST-REFINEMENT-SLICE-30",
-    "parent_sha": "0236bcb9444b38ff08711481ac0e5c9aec745b34",
+    "id": "D243-R1-BROWSER-CI-24-REQUEST",
+    "parent_sha": "3aad9d71d72bf6075d3ae7e767e297e3fe7aac4d",
     "date": "2026-12-07",
-    "scope": "Map-first default, five areas, map inspector and committed journeys, shared simulation controls, progressive disclosure and identity diversity.; explicit central journey marker, pacing and logout regression assertions.",
-    "state": "COMPLETE"
+    "scope": "D243/D219/D240/D241 P6 R1 map-first experience: default authorised control tower, five primary areas and all original routes, central location/journey map, committed movement and shared clock, identity diversity, progressive disclosure, retained operational, historical, scale and multi-stop regressions. No live provider, new dependencies, owner physical acceptance or release.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-MAP-FIRST-REFINEMENT",
     "status": "READY",
     "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
-    "next_action": "Request Browser CI24 on slice 30; reconcile actual evidence, fix material defects, then R2 cohesive planning and contextual dispatch/recovery, R3 resources/analytics usability, R4 integrated acceptance. No owner rebuild until coherent refinement handoff.",
+    "next_action": "Reconcile actual Browser CI24 terminal evidence, including OP_TOWER_DEFAULT_MAP, OP_TOWER_CONTEXT, OP_TOWER_JOURNEY_OVERLAY, OP_TOWER_PACE, committed movement, navigation stop, logout and all retained groups. Correct actual material defects; then R2 cohesive planning and contextual dispatch/recovery; R3 resources/analytics and identity; R4 integrated acceptance. No owner rebuild until coherent handoff.",
     "read": [
       "docs/engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md",
       "docs/continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md",
@@ -566,12 +566,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-23",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-24",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "16de5237efd3f9e3b3f57c7d321b22ec450d5a3d",
-    "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
+    "source_basis": "3aad9d71d72bf6075d3ae7e767e297e3fe7aac4d",
+    "source_tree": "f3e6718b0f0b77476fdccf268d58197feb9ca28d",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,22 +581,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "adb15904ab717a4f6068ed56f44ead00968e7994",
+      "commit": "3aad9d71d72bf6075d3ae7e767e297e3fe7aac4d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "prior_result": {
-      "request_id": "BROWSER-CI-22",
-      "disposition": "PASS_CONSUMED",
-      "receipt": "docs/continuation/BROWSER_CI_22_RESULT.json"
-    },
-    "result": "PASS",
-    "tested_head": "ed17a9fb6af386785cd26c22bee9887b8ff76cd6",
-    "run_id": 47841479662,
-    "job_id": 146705994441,
-    "receipt": "docs/continuation/BROWSER_CI_23_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
