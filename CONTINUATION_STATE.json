@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-CORRECTED-BROWSER-CI-30-REQUEST",
-    "parent_sha": "a7b1553d84f150774c93fe959a49bebe8d51184e",
+    "id": "D243-CI30-RECONCILED-CONSOLIDATED-VISUAL-ENTRY",
+    "parent_sha": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
     "date": "2026-12-07",
-    "scope": "D243 slices 34–35 integrated browser regression on corrected application: CI29 JavaScript parse defect fixed, new application entry syntax checks, dispatch workflow/approval, contextual journey actions, filtered resource inspection, analytics and retained browser/server checks. Physical, live provider and actual visual acceptance not included.",
-    "state": "PENDING"
+    "scope": "Consume CI30 PASS and activate one consolidated owner-local read-only visual entry for D243 slices 33–35. Actual visual evidence and physical/release acceptance pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "P6-PRODUCT-EXPERIENCE-POLISH",
+    "id": "P6-R4-CONSOLIDATED-VISUAL-ENTRY",
     "status": "READY",
-    "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Reconcile actual terminal Browser CI30 on the exact corrected application subtree, correct demonstrated defects, and complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
+    "scope": "D240/D243 renewed consolidated owner handoff for latest-source actual renders and safe existing-data reopen. No intermediate owner builds or operational mutation before visual review; preserve all original functions and committed state.",
+    "next_action": "Owner-local visual entry active: use the existing canonical checkout and safe fast-forward, one Build.bat and successful READY/login; first verify exact committed plan 0e15085c / NAT-TRK-006 and tick 15 or reconcile actual differences, then collect actual control tower, planning, journey, resource and analytics renders at owner and narrower desktop widths. Read-only first; no replay of publication, departure or clock advance. Review actual visuals before resuming remaining integrated R4 acceptance. No further unchanged CI.",
     "read": [
+      "docs/continuation/BROWSER_CI_30_RESULT.json",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "docs/continuation/LOCAL_DEVELOPMENT.md",
       "docs/continuation/BROWSER_CI_29_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md",
@@ -199,8 +202,7 @@
       "src/LaPioche.Recovery/web/ui.js",
       "src/LaPioche.Recovery/web/index.html",
       "src/LaPioche.Recovery/web/operational-map.mjs",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md"
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
     ],
     "after": [
       "R1 CI24, R2 CI26, R3 CI27 bounded hosted PASS consumed. CI25 failure retained; no replay.",
@@ -217,10 +219,11 @@
       "Documentation audit aligns active documents, quality review and preserved owner state. CI28 bounded PASS consumed: 28 retained, 7 operational, 5 scale, 8 multi-stop groups, three server oracles, zero artifacts and verified cleanup. Physical/live provider/visual acceptance not run; no additional macro credit.",
       "Slice 34 source: dispatch step indicator, outcome summary cards and publication desk, committed contextual journey action desks and action-specific fields. Existing DOM IDs, backend and command endpoints retained; source structural checks only, runtime/visual verification pending. CI28 remains consumed.",
       "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet.",
-      "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending."
+      "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending.",
+      "CI30 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups, three verified server oracles, both application syntax gates, compile zero warnings/errors, dependency verification and cleanup, zero artifacts. Actual render review impossible from logs-only CI; handoff guide expressly requires owner-local renders. D240 consolidated visual-entry build now active; no mutation until review. No new earned macro points."
     ],
     "history": {
-      "commit": "a7b1553d84f150774c93fe959a49bebe8d51184e",
+      "commit": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -587,7 +590,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-30",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -605,7 +608,14 @@
       "commit": "a7b1553d84f150774c93fe959a49bebe8d51184e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
+    "run_id": 47885790083,
+    "job_id": 146862373299,
+    "receipt": "docs/continuation/BROWSER_CI_30_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

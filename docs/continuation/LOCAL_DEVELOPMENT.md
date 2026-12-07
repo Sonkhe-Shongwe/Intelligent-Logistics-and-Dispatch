@@ -4,7 +4,7 @@ Use the existing owner-selected GitHub Desktop checkout. The local machine path 
 
 ## Consolidated owner workflow (D240)
 
-R1–R3 bounded hosted verification complete. D243 R4 walkthrough paused for further product polish at committed tick 15. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); perform the following only at the renewed integrated handoff:
+R1–R3 bounded hosted verification complete. D243 slices 33–35 polish and [CI30 bounded PASS](BROWSER_CI_30_RESULT.json) reconciled. D243 R4 renewed consolidated read-only visual entry active at last observed committed tick 15. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); use the single integrated handoff:
 
 1. Stop the running application normally (Ctrl+C in the console). Inspect GitHub Desktop local changes; preserve them and fetch/fast-forward main only if safe.
 2. In PowerShell in the existing checkout, run:
@@ -17,7 +17,7 @@ R1–R3 bounded hosted verification complete. D243 R4 walkthrough paused for fur
 ```
 
 3. Only launch following successful publish. Alternatively open that same executable directly from Explorer. After READY, open https://localhost:53130/ and sign in with existing private credentials. Stop via Ctrl+C. If build fails, do not launch stale output; report the actual error without resetting the database.
-4. Reconcile the previously observed plan and committed tick 15, then resume the [integrated owner acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md) at unconsumed work. Do not replay publication, departure or prior clock advance. Record actual results, not assumed passes.
+4. Reconcile the previously observed plan and committed tick 15, then collect actual read-only renders for visual review before resuming the [integrated owner acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md) at unconsumed work. Do not replay publication, departure or prior clock advance. Record actual results, not assumed passes.
 
 ## Boundaries
 

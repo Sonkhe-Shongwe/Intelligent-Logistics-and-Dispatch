@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-30",
+  "result": "PASS",
+  "tested_head": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
+  "source_basis": "a7b1553d84f150774c93fe959a49bebe8d51184e",
+  "source_tree": "ed2f1e1fdcbd0a6d9aa2996cb09ac80478912c6e",
+  "run_id": 47885790083,
+  "job_id": 146862373299,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 29.88,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "metrics": {
+    "pacing_ms": [
+      60185,
+      12104,
+      5162
+    ],
+    "chrome_start_ms": [
+      5444,
+      297,
+      379,
+      275
+    ]
+  },
+  "scope": "D243 slices 34–35 integrated synthetic browser regression on corrected source. Anonymous startup, dispatch workflow and approval, contextual journey actions, resource inspection and BI briefs within retained groups; existing assertions retained. No actual visual acceptance.",
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

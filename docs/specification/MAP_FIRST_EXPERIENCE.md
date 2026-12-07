@@ -59,4 +59,4 @@ Implementation order after slice 33: [CI28 bounded PASS](../continuation/BROWSER
 
 [Slice 34](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) implements task-led dispatch comparison and contextual journey action presentation; source verification only, no new acceptance.
 
-[Slice 35](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection and outcome-led BI; existing administration, custody, export and stable keys retained. Browser and actual render verification pending.
+[Slice 35](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection and outcome-led BI; existing administration, custody, export and stable keys retained. [CI30 bounded PASS](../continuation/BROWSER_CI_30_RESULT.json) verifies integrated slice 34/35 assertions after correction of CI29. Actual visual entry now active under the consolidated owner handoff; actual render/physical evidence remains pending.

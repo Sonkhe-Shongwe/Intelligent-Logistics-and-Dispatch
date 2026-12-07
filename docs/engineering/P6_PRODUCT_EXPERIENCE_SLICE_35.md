@@ -9,3 +9,5 @@ D243 coherent product refinement continues from slice 34. Owner R4 remains pause
 Verification: source structural checks confirm 433 retained IDs, 448 unique resulting IDs, new literal JS references present. Browser assertions added but not executed in this checkpoint. Actual usability and physical/live provider evidence still pending. One integrated R0 browser run next. No new P-series points.
 
 [CI29 failure and corrective evidence](../continuation/BROWSER_CI_29_RESULT.json): full application script parse error from unmatched closing parenthesis in cost briefing prevented startup. Corrected source parses in V8; browser lane now checks application entry syntax in addition to controller syntax. Retained tests unchanged; CI30 required for runtime verification.
+
+Subsequent [CI30 bounded PASS](../continuation/BROWSER_CI_30_RESULT.json): both syntax gates, all retained browser groups and server oracles passed. Actual owner-local visuals and physical acceptance not run; no macro points added.

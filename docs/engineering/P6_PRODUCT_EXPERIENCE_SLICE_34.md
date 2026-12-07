@@ -7,3 +7,5 @@ D243 product polish continues from slice 33 and consumed CI28. Owner R4 remains 
 - Responsive layout, existing stable element IDs, same application, no dependency/provider/schema changes or costs.
 
 Verification: connector-side source checks confirm unique DOM IDs, all previous IDs retained, new literal JS element references present. No actual runtime, hosted test or visual render was executed for this slice. CI28 is previous-source evidence only. Continue resources and analytics, then consolidated browser/render review before owner acceptance. No new earned P-series points; R0 additional expenditure.
+
+Subsequent evidence: [CI30 bounded PASS](../continuation/BROWSER_CI_30_RESULT.json) verifies the combined slice 34/35 focused and retained browser assertions. Actual owner-local visuals and acceptance remain pending.
