@@ -1,10 +1,11 @@
 # Current engineering specification | D238 development baseline
 
-D238 supersedes conflicting pre-development phase holds and routine assurance rules. [Pathway](PHASE_WORKFLOW.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decision register](../DECISIONS.md) govern. D238/D240 authorise P1–P5 sequential source development and P6 local preparation with consolidated owner testing; D241 is the scoped map integration approval, and D242 governs authentic company identity and operator terminology; original 106 requirements and acceptance strings retained, historical P0 score 90%, no release certification.
+D238 supersedes conflicting pre-development phase holds and routine assurance rules. [Pathway](PHASE_WORKFLOW.md), [scorecard](../PROJECT_STATUS_CURRENT.md) and [decision register](../DECISIONS.md) govern. D238/D240 authorise P1–P5 sequential source development and P6 local preparation with consolidated owner testing; D241 is the scoped map integration approval, D242 governs authentic company identity and operator terminology, and D243 governs the map-first experience; original 106 requirements and acceptance strings retained, historical P0 score 90%, no release certification.
 
 | Document | Responsibility |
 | --- | --- |
 | [Software requirements](SOFTWARE_REQUIREMENTS.md) | Product scope and original functional boundaries |
+| [Map-first experience](MAP_FIRST_EXPERIENCE.md) | Operator workflow, primary areas and refinement exits |
 | [System design](SYSTEM_DESIGN.md) | Development architecture, data and API |
 | [Use cases and permissions](USE_CASES_AND_PERMISSIONS.md) | UC-01–15 workflows and access |
 | [Requirements traceability](REQUIREMENTS_TRACEABILITY.md) | Original 106 IDs, acceptance and scope allocation |

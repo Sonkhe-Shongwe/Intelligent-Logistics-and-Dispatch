@@ -1,6 +1,6 @@
 # P0–P6 | D238 macro-first pathway
 
-D238 governs macro-first development, amended by D239 and D240; D241 scopes reviewed map integration and D242 company identity. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
+D238 governs macro-first development, amended by D239 and D240; D241 scopes reviewed map integration, D242 company identity and D243 map-first refinement. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
 
 P identifiers remain aliases of M0–M6. P0 closes for sequencing with historical 18/20 (90%), not a fabricated pass. D238 approves sequential P1–P5 development and P6 local packaging/demo preparation. D240 allows sequential source development before consolidated owner tests. Functional acceptance advances only on demonstrated exits; source phase and earliest unaccepted phase may differ. Owner final release certification remains separate. Preserve all 106 original requirements and original acceptance clauses, the existing 58 BASE/13 BOUNDED/21 DEFER proposed functional allocation and 14 NFRs. The allocation is the development planning baseline, not a claim of release completion or automatic removal of any requirement. Material scope changes require owner decision.
 
@@ -13,6 +13,10 @@ P identifiers remain aliases of M0–M6. P0 closes for sequencing with historica
 | P4 | A simulation clock and scheduler; B live journey/vehicle/shipment events; C incidents and validated recovery; D durable persistence, restart, duplicate/conflict, backup/isolated restore and replay. Exit: meaningful simulated journey, recovery and committed facts preserved. |
 | P5 | A operational BI/KPIs; B costs and optimisation analytics; C UI/accessibility/visual refinement; D refactor, security, performance and integrated regression (national workload, 1x/10x/60x). Implement business rules as needed in prior phases; complete integrated verification here. |
 | P6 | A reproducible local packaging, final physical offline/reconnect and recovery demonstration; B final rights/dependency inventory, docs and actual portfolio visuals; C two integrated demo rehearsals and owner release decision. Optional hosted/PWA separate, no default infrastructure. |
+
+## D243 refinement within existing phases
+
+[R1–R4](MAP_FIRST_EXPERIENCE.md) are coherent source/verification packages within P6 preparation, revisiting P3–P5 presentation as needed. R1 central map/navigation; R2 intelligent dispatch and contextual recovery; R3 resources/analytics and identity; R4 consolidated integrated acceptance. No new macro phases, acceptance points or changed original exits. Previous owner handoff paused until coherent refinement; live state routes work.
 
 ## Explicit transfer of unfinished feasibility obligations
 

@@ -1,19 +1,23 @@
 # LaPioché Logistique | Intelligent Logistics and Dispatch
 
-A fictional nationwide South African logistics platform, built as a graduate software engineering and analytics portfolio project. One local-first application, strict R0, no real operational or personal data.
+A map-first intelligent logistics control tower for an invented nationwide South African own-product distribution business. A graduate software engineering and analytics portfolio project, one local-first application under strict R0.
 
-[Start here](START_HERE.md) | [Current progress](docs/PROJECT_STATUS_CURRENT.md) | [Documentation index](docs/INDEX.md) | [Product pathway](docs/specification/PHASE_WORKFLOW.md)
+[Start here](START_HERE.md) | [Product vision](docs/company/PRODUCT_VISION.md) | [Map-first experience](docs/specification/MAP_FIRST_EXPERIENCE.md) | [Current progress](docs/PROJECT_STATUS_CURRENT.md) | [Documentation index](docs/INDEX.md)
 
-## What exists
+## Product experience
 
-Owner Windows demonstrated local authentication and inventory/custody. Subsequent hosted Windows integration and Chromium tests verified fleet/workforce, reservations, manual dispatch, comparative C# optimisation, national scale (450 staff, 150 powered assets, 100 concurrent journeys), simulated movement, breakdown/repair/replacement, consolidated two-stop deliveries and operational analytics. MapLibre local overlay and optional reviewed OpenFreeMap integration are implemented; the multi-stop geographic position correction passed CI16 and later retained checks, with Browser CI23 passing the identity and reduced visual catalogue. Fast CI05 and Integration CI20 verified the simplified packaging validator, real Windows publish and integrated recovery regression. Distances and movement are scenario estimates, not road routing or GPS. Current-source owner walkthrough, actual provider display, road suitability, integrated physical recovery and release remain outstanding. See the [scorecard](docs/PROJECT_STATUS_CURRENT.md) for exact evidence.
+The national map is the principal workspace: inspect operations and exceptions, compare dispatch strategies, explicitly approve valid allocations, monitor simulated movement, recover disruptions and reconcile stock/cost/service outcomes. Planning, Resources, Analytics and Settings support the map. D243 authorises full experience refinement; source and demonstrated acceptance remain distinct.
 
-## How to run
+## Engineering foundation and evidence
 
-Use the existing checkout, [Build.bat](Build.bat), and the fixed published executable at `.runtime/development/publish/RecoveryProof.exe`. After READY, open https://localhost:53130/. Preserve the existing local database and private credentials. Follow the [canonical local workflow](docs/continuation/LOCAL_DEVELOPMENT.md). The consolidated owner-local handoff is now ready; follow [the handoff and release readiness guide](docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md). Require BUILD SUCCEEDED before launching separately; do not rebuild simply to read documentation.
+One ASP.NET Core/.NET 10 host, SQLite operational SQL and framework Identity/EF Core, HTML/CSS/JavaScript, managed C# optimiser, reviewed local MapLibre and optional user-initiated OpenFreeMap. Hosted tests demonstrated national 450 staff/150 powered assets, 100 active journeys, reservations, manual/optimised dispatch, single/two-stop custody, recovery and analytics at bounded scope. Browser CI23, Fast CI05 and Integration CI20 are consumed pre-refinement evidence. Slice 30 introduces map-first landing, contextual inspector, shared simulation controls and initial naming diversity; current verification belongs to [live state](CONTINUATION_STATE.json).
 
-## Architecture and scope
+No real GPS, measured road routes or actual fuel expenditure. Latest-source owner acceptance, live basemap, road suitability, physical recovery, final rights and release remain pending. React/TypeScript/Vite, SignalR, actual road routing and hosting are not integrated runtimes.
 
-ASP.NET Core/.NET 10, SQLite, framework Identity, local HTML/CSS/JavaScript, and managed C# planning. The current application includes national scenario records, recovery, analytics and a reviewed MapLibre/OpenFreeMap adapter under D241. React/TypeScript/Vite and SignalR are candidate design directions, not integrated runtimes. D242 establishes professional company identity and operator language; exact roster, product branding and fleet imagery remain reviewable. Optional hosting and public distribution require separate approval.
+## Local development
 
-[Requirements](docs/specification/SOFTWARE_REQUIREMENTS.md) | [Design](docs/specification/SYSTEM_DESIGN.md) | [Traceability](docs/specification/REQUIREMENTS_TRACEABILITY.md) | [Source guide](src/LaPioche.Recovery/README.md).
+Existing checkout, [Build.bat](Build.bat), require BUILD SUCCEEDED then separately launch `.runtime/development/publish/RecoveryProof.exe`. After READY open https://localhost:53130/. Preserve private database and credentials. [Canonical workflow](docs/continuation/LOCAL_DEVELOPMENT.md). **Previous owner handoff paused during D243 refinement.** Do not rebuild merely for documentation or intermediate source; follow live task and [acceptance walkthrough](docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md) when reactivated.
+
+[Requirements](docs/specification/SOFTWARE_REQUIREMENTS.md) | [Design](docs/specification/SYSTEM_DESIGN.md) | [Traceability](docs/specification/REQUIREMENTS_TRACEABILITY.md) | [Pre-refinement source guide](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ada72a31a291347fddef1936c736ce07c859ffd4/src/LaPioche.Recovery/README.md).
+
+No deployment, release or new asset/provider authority. Original requirements, records and evidence retained.

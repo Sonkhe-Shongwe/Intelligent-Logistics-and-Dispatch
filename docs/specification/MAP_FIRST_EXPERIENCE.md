@@ -1,0 +1,42 @@
+# D243 | Map-first product experience
+
+Current presentation and workflow specification, not an acceptance ledger. [Product vision](../company/PRODUCT_VISION.md) | [Decisions](../DECISIONS.md) | [Requirements](SOFTWARE_REQUIREMENTS.md) | [Phase pathway](PHASE_WORKFLOW.md). All 106 original requirements, acceptance clauses, 58 BASE/13 BOUNDED/21 DEFER FR allocation and 14 NFRs remain.
+
+## Information architecture
+
+| Area | Purpose | Supporting capabilities |
+| --- | --- | --- |
+| Control tower | Understand national operations and exceptions | Map, contextual site/journey selection, simulation clock, summary |
+| Planning | Turn demand into valid dispatch | Reservations, strategy comparison, allocation, explicit approval, manual override |
+| Resources | Manage delivery inputs | Fleet, workforce, facilities, customers, products and custody |
+| Analytics | Explain outcomes | Service, cost, efficiency, recovery and exports |
+| Settings | Maintain the workspace | Audit, connectivity, backup, disclosure |
+
+All original 12 routes remain available. Primary navigation is not a list of backend tables. Context should carry safely across related workflows; no stale confirmation or automatic command may apply to a different assignment.
+
+## Control tower contract
+
+- After local sign-in show the national map, compact meaningful KPIs, source/freshness status and clear simulation labels. Distinct facility/customer/journey markers, accessible keyboard/list selection and explicit unknown positions.
+- Select a site or active journey to inspect relevant committed facts. Movement comes from the existing simulation, not fabricated roads or GPS. Scenario connections remain labelled; actual road routing unavailable.
+- Clock near map, with existing validated commands. Hidden page, navigation, access loss or uncertain response stops foreground pacing. No parallel clock or bypass.
+- Local renderer may open automatically; online basemap remains explicit user action under D241. Coordinate/schematic/list fallback retained.
+- Progressive disclosure, purposeful defaults, bounded tables, searchable selection, meaningful loading/empty/error states. Do not conceal unserved demand or eligibility problems. Precision-inspired styling, contrast, focus, responsive layout and reduced motion; final visual approval remains owner review.
+
+## Integrated operator flow
+
+Authenticate -> inspect map and exceptions -> review eligible demand/horizon -> compare baseline and improved candidates, consolidation alternatives, service/cost/assumptions and unserved cases -> explicitly approve validated publication -> start and monitor committed simulated journeys -> recover incident/repair/handover -> reconcile accepted/returned/outstanding stock -> inspect consistent BI and verify recovery. No guarantee of global optimality or road suitability. Manual overrides remain accessible, never bypass hard validation, permissions, versions or custody. Arrival is not acceptance.
+
+## Refinement packages
+
+| Package | Work | Evidence required |
+| --- | --- | --- |
+| R1 | Central map, five primary areas, context inspector, shared clock and initial naming | Default map, selection, committed movement, logout and all retained routes/regression |
+| R2 | Intelligent dispatch and contextual journey actions | Demand-to-comparison-to-explicit-approval-to-monitored journey, independent validation, unserved and manual fallback |
+| R3 | Resources, custody, analytics and identity | Stable IDs, natural names, usable filters/details, consistent stock/KPIs; review role/model/product changes separately |
+| R4 | Consolidated acceptance | Latest-source database reopen, actual map/provider or degraded state, physical offline/reconnect, backup/isolated restore, workload, rights, actual visuals and two rehearsals |
+
+R1 source: [slice 30](../engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md). R2–R4 are planned refinement packages, not new P-series phases or additional acceptance points. [Live state](../../CONTINUATION_STATE.json) owns next work; [scorecard](../PROJECT_STATUS_CURRENT.md) owns earned acceptance. Prior [owner walkthrough](../continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md) is historical; pause rebuild until coherent handoff.
+
+## Invariants
+
+One existing local application, private DB, framework authentication/permissions/CSRF, transaction rules, stable IDs and history. 450/150 scale and 143 optional visual slots retained. No material schema, population, eligibility, fleet category or role changes without review. No new provider, paid service, account, image generation, licence grant, deployment or release. D185/D238–D243 and strict R0 remain.

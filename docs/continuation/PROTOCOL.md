@@ -1,6 +1,6 @@
 # Continuation | Macro-first recovery
 
-D238 governs macro-first development; D239 governs ordinary Windows privilege compatibility; D240 permits sequential source delivery with consolidated owner testing. D241 narrowly authorises reviewed MapLibre/OpenFreeMap integration; D242 governs authentic operator-facing identity and language. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
+D238 governs macro-first development; D239 governs ordinary Windows privilege compatibility; D240 permits sequential source delivery with consolidated owner testing. D241 narrowly authorises reviewed MapLibre/OpenFreeMap integration; D242 governs authentic operator-facing identity and language; D243 restores the [map-first experience](../specification/MAP_FIRST_EXPERIENCE.md). Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
 
 ## Ownership
 
@@ -10,7 +10,7 @@ Owner decisions are normative. AGENTS sets standing rules; START_HERE orients; C
 
 Resolve actual main HEAD, read task and relevant files. Verify references, outstanding material results and authority. Preserve local work; do not infer owner-machine state. Reconcile unknown publication outcomes before retrying. Retire consumed legacy one-use operations without replay. No separate write-ahead for ordinary authorised builds, tests or source work; keep it for material irreversible/external operations where actually necessary. Existing CI marker mechanics remain supported, one relevant run at a time, actual terminal reconciliation.
 
-Deliver the next useful functional source package, not a procedural milestone. Under D240 continue sequential implementation before consolidated owner testing; unresolved acceptance remains visible. Publish one coherent non-force commit against expected HEAD; independently inspect ref and affected files. Update live task and score only on real evidence; record unresolved defects, not guessed outcomes. If repository access fails or authority is genuinely missing, disclose and hold that action. Do not create commits merely to repeat status.
+Deliver the next useful functional source package, not a procedural milestone. Under D240/D243 continue coherent refinement before consolidated owner testing; previous handoff remains historical, not active; unresolved acceptance remains visible. Publish one coherent non-force commit against expected HEAD; independently inspect ref and affected files. Update live task and score only on real evidence; record unresolved defects, not guessed outcomes. If repository access fails or authority is genuinely missing, disclose and hold that action. Do not create commits merely to repeat status.
 
 ## Progress and recovery
 
