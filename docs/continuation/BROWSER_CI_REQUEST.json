@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-33",
-  "source_basis": "c50ac1fac7eab65003995cdb761be9ba4c3efdcd",
-  "source_tree": "89c895b5bed5b33af23e27089db987c0a50098aa",
-  "scope": "D243 integrated slices 39–41: shared task-first composition, preview assumptions disclosure, local coordinate grid and map mode, exact custody and journey board inspection, ranked analytics demand and facility drill-through, fuel/custody/fleet evidence. Retained browser/server gates, new primary viewport assertions and six bounded synthetic captures. Physical, live provider and owner visual acceptance excluded.",
+  "request_id": "BROWSER-CI-34",
+  "source_basis": "a2d9750d2dbb306d7fc18e762e8e495d8fd77976",
+  "source_tree": "c1756a977d8461be66e509d90df23dc9a686007b",
+  "scope": "D243 integrated slices 42–43: evidence-first resource and analytics layout, actual record/chart visibility, operational exception parity, comparable dispatch decision evidence, committed journey movement and nine bounded synthetic visual captures. Retained browser/server gates unchanged. Physical, live provider and owner visual acceptance excluded.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
