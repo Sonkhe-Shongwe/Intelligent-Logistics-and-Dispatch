@@ -431,9 +431,21 @@ function readOptimiseInputs(){
     return {start:start.toISOString(),end:end.toISOString(),litresPer100:Number($("opt-rate").value),priceCents:Math.round(Number($("opt-price").value)*100)};
 }
 function previewMatchesInputs(){return !!optimiseInputs&&JSON.stringify(readOptimiseInputs())===JSON.stringify(optimiseInputs);}
+function dispatchStep(step){
+    for(const [i,id] of ["opt-step-demand","opt-step-review","opt-step-publish"].entries()){
+        const node=$(id);node.classList.toggle("done",i<step);if(i===step)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");
+    }
+}
+function renderStrategyCards(d){
+    const host=$("opt-strategy-cards");host.replaceChildren();
+    for(const [key,label] of [["baseline","Reference allocation"],["optimised","Improved allocation"]]){
+        const a=d[key],card=document.createElement("article"),heading=document.createElement("h4"),total=document.createElement("strong"),detail=document.createElement("p"),cost=document.createElement("p");
+        card.className="strategy-card";card.classList.toggle("chosen",key===$("opt-strategy").value);heading.textContent=label+(key===$("opt-strategy").value?" · selected":"");total.textContent=a.servedCases+" / "+(a.servedCases+a.unservedCases)+" cases served";detail.textContent=a.trips.length+" trips · "+a.unservedCases+" unserved"+(a.bounded?" · bounded search":"");cost.textContent="R "+(a.fuelCostCents/100).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+" estimated fuel · "+a.kilometres+" scenario km";card.append(heading,total,detail,cost);host.append(card);
+    }
+}
 function reviewStrategy(){
     const choice=optimisePreview?.[$("opt-strategy").value],valid=!!choice&&choice.trips.length>0&&previewMatchesInputs();
-    $("opt-confirm").disabled=!valid;$("opt-publish").dataset.allowed=String(valid&&$("opt-confirm").checked);
+    $("opt-confirm").disabled=!valid;$("opt-publish").dataset.allowed=String(valid&&$("opt-confirm").checked);dispatchStep(valid&&$("opt-confirm").checked?2:optimisePreview?1:0);
     $("opt-review").textContent=choice?choice.strategy+" · "+choice.trips.length+" trips · "+choice.servedCases+" cases served · "+choice.unservedCases+" unserved. "+(choice.bounded?"Bounded search; results may be incomplete. ":"")+"Publication revalidates current stock, demand, shifts and resources.":"Compare plans before allocating resources.";
     controls();
 }
@@ -497,7 +509,7 @@ async function openGeographicMap(){
 }
 
 function clearOptimiser(){
-    optimisePreview=null;optimiseInputs=null;$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
+    optimisePreview=null;optimiseInputs=null;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
     for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
     $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";$("multi-offer").replaceChildren();$("multi-publish").dataset.allowed="false";$("multi-publish-confirm").checked=false;
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
@@ -614,6 +626,7 @@ async function loadGeography(){
 function renderOptimiser(){
     if(!optimisePreview)return;
     const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString("en-ZA");
+    $("opt-results").hidden=false;renderStrategyCards(d);
     directoryRows("opt-comparison",[d.baseline,d.optimised].map((a,i)=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model",Number(i?d.optimisedMilliseconds:d.baselineMilliseconds).toFixed(2)]),8);
     const served=a=>{const totals=new Map();for(const t of a.trips)totals.set(t.order,(totals.get(t.order)??0)+t.cases);return JSON.stringify([...totals].sort((x,y)=>x[0].localeCompare(y[0])));};
     const comparable=served(d.baseline)===served(d.optimised)&&!d.baseline.bounded&&!d.optimised.bounded&&d.baseline.fuelCostCents>0;
@@ -666,6 +679,14 @@ async function paceTick(){
         if(!simulation||simulation.tick!==expectedTick+minutes){paceStop("Clock stopped: refreshed tick differs. Review committed time.");return;}
         if(paceRate)$("sim-pace-status").textContent="Running "+paceRate+"× · committed tick "+simulation.tick;
     });
+}
+function setJourneyField(id,visible){const field=$(id);field.closest("label").hidden=!visible;field.disabled=!visible;}
+function renderSingleActionContext(){
+    const j=simulation?.journeys.find(x=>x.plan===$("sim-journey").value),kind=$("sim-kind").value;
+    const quantity=["deliver","return","handover"].includes(kind),reason=["delay","breakdown","repair","handover"].includes(kind);
+    setJourneyField("sim-cases",!!j&&quantity);setJourneyField("sim-reason",!!j&&reason);setJourneyField("sim-replacement",!!j&&kind==="handover");
+    const remaining=j?j.dispatched-j.delivered-j.returned:null;
+    $("sim-action-context").textContent=j?identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)+" · "+remaining+" cases in custody · "+j.delivered+" accepted · "+j.returned+" returned"+(j.incident?" · "+j.incident:""):"No active single-stop journey selected. Use the departure queue to start a committed plan.";
 }
 function clearJourneyDraft(){
     $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";
@@ -864,7 +885,7 @@ function clearSimulation(message="Awaiting authorised simulation"){
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
     for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page","sim-map-inspect"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    $("sim-status").textContent=message;$("sim-feedback").textContent="";
+    $("sim-status").textContent=message;$("sim-feedback").textContent="";renderSingleActionContext();$("multi-action-context").textContent="Journey state unavailable.";for(const id of ["multi-stop","multi-cases","multi-reason","multi-replacement"])setJourneyField(id,false);
 }
 function multiControls(){
     const route=(simulation?.multiRoutes??[]).find(r=>r.id===$("multi-route").value);
@@ -881,7 +902,10 @@ function multiControls(){
     $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity&&!handover;
     $("multi-reason").disabled=!reason;$("multi-reason").required=reason;$("multi-reason").value="";
     $("multi-cases").value=quantity?"":String(remaining);$("multi-cases").min=String(handover?remaining:quantity?1:0);$("multi-cases").max=String(handover?remaining:selected?selected.dispatched-selected.delivered-selected.returned:0);$("multi-confirm").checked=false;
-    $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0)&&(!handover||candidates.length>0));controls();
+    $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0)&&(!handover||candidates.length>0));
+    for(const [id,visible] of [["multi-stop",quantity],["multi-cases",quantity||handover],["multi-reason",reason],["multi-replacement",handover]])setJourneyField(id,!!route&&visible);
+    $("multi-action-context").textContent=route?identityVehicleDisplay(route.vehicle)+" · "+(route.pausedTick!=null?"Paused":route.stage)+" · "+route.stops.map(s=>s.customer+": "+(s.dispatched-s.delivered-s.returned)+" in custody").join(" · "):"No two-stop route selected. Published routes can be selected here for departure.";
+    controls();
 }
 function renderMultiJourneys(){
     const routes=simulation?.multiRoutes??[];
@@ -905,7 +929,7 @@ function simActions(){
     const currentTruck=operationalResources?.vehicles.find(v=>v.id===j?.vehicle);
     const candidates=currentTruck?(operationalResources?.vehicles??[]).filter(v=>v.id!==currentTruck.id&&v.category==="Truck"&&v.facilityId===currentTruck.facilityId&&v.eligible):[];
     inventoryOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
-    $("sim-submit").dataset.allowed=String(actions.length>0);controls();
+    $("sim-submit").dataset.allowed=String(actions.length>0);renderSingleActionContext();controls();
 }
 function renderReplay(page){
     directoryRows("sim-events",page.events.map(e=>[e.sequence,e.tick,e.plan?.slice(0,8)??"—",e.kind,e.detail]),5);
@@ -1210,7 +1234,7 @@ if(inventoryEnabled){
     window.addEventListener("hashchange",()=>{if(paceRate){paceStop("Clock stopped: left simulation view.");controls();}});
     window.addEventListener("pagehide",()=>{if(paceRate)paceStop();});
     $("sim-journey").addEventListener("change",()=>{clearJourneyDraft();simActions();});
-    $("sim-kind").addEventListener("change",clearJourneyDraft);
+    $("sim-kind").addEventListener("change",()=>{clearJourneyDraft();renderSingleActionContext();});
     $("sim-ready").addEventListener("change",()=>{$("sim-inspection").checked=false;});
     $("sim-filter").addEventListener("input",()=>{journeyPage=0;renderJourneyBoard();});
     $("sim-stage").addEventListener("change",()=>{journeyPage=0;renderJourneyBoard();});

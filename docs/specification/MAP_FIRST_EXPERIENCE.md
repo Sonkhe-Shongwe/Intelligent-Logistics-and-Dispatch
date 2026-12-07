@@ -56,3 +56,5 @@ Owner follow-up on 7 December 2026: the functioning application still feels over
 | Settings | Diagnostics, audit, connectivity and backup accessible but visually secondary. | Actual offline/reconnect and isolated restore, no reset or security bypass. |
 
 Implementation order after slice 33: [CI28 bounded PASS](../continuation/BROWSER_CI_28_RESULT.json) reconciled; refine planning and journey workflows as a coherent batch; refine resources and decision-led analytics; run proportionate integrated functional/visual review (actual renders only); consolidate owner rebuild and resume R4 from actual preserved state. Exact aesthetics remain reviewable. Do not demand repeated owner critiques for minor changes. No guarantee of subjective perfection, no new provider, assets, costs, population, schema or role authority.
+
+[Slice 34](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) implements task-led dispatch comparison and contextual journey action presentation; source verification only, no new acceptance.
