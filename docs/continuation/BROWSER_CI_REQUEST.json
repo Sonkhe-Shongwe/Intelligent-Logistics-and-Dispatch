@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-06",
-  "source_basis": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
-  "source_tree": "a78f7bea5843ecc2c96e866e13617c96f8503ef6",
-  "scope": "D219/D240 retained shell and operational browser groups plus separate real 100-journey synthetic national workload, board filter/page, all three pacing speeds, safe selection/draft, logout and persisted server telemetry/custody oracle; no physical or independent process claim.",
+  "request_id": "BROWSER-CI-07",
+  "source_basis": "f7dcd733c7e4e23b85e279b16280ef7af7e6148b",
+  "source_tree": "34641cad9184b997dff76384733d7c92b9b7b65c",
+  "scope": "D219/D240 linked movement schematic, page/filter count parity, selection, exact committed progress at all three speeds, logout clearing; retain existing shell, operational and scale checks; no actual map, road, provider or physical claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

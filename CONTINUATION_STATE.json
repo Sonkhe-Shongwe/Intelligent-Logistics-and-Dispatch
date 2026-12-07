@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-LINKED-JOURNEY-SCHEMATIC",
-    "parent_sha": "bceb5b9f46aac742f27dd39dafb2ce6825a34884",
+    "id": "D240-P3-P4-BROWSER-CI-07-REQUEST",
+    "parent_sha": "f7dcd733c7e4e23b85e279b16280ef7af7e6148b",
     "date": "2026-12-07",
-    "scope": "Consume Integration CI10 PASS; add committed snapshot movement overlay and explicit route selection on linked journey board.",
-    "state": "RECONCILED"
+    "scope": "Verify telemetry-driven linked journey schematic, explicit selection and committed progression against 100-journey browser regression.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -567,12 +567,12 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-06",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-07",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
-    "source_tree": "a78f7bea5843ecc2c96e866e13617c96f8503ef6",
+    "source_basis": "f7dcd733c7e4e23b85e279b16280ef7af7e6148b",
+    "source_tree": "34641cad9184b997dff76384733d7c92b9b7b65c",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -582,17 +582,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
+      "commit": "f7dcd733c7e4e23b85e279b16280ef7af7e6148b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
-    "run_id": 47790467886,
-    "job_id": 146531168855,
-    "receipt": "docs/continuation/BROWSER_CI_06_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
