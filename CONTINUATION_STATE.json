@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D241-P3-MAP-FILTER-LIFECYCLE-FIX",
-    "parent_sha": "2451b7e629b24da9079fbbb940a5b68a0e66d53b",
+    "id": "D241-P3-BROWSER-CI-10-REQUEST",
+    "parent_sha": "66e665f3faf7801c17fb30419afce0050055381d",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI09 FAIL at MAP_FILTER; correct source lifecycle, retain latest snapshot, and strengthen actual rendered-feature regression.",
-    "state": "RECONCILED"
+    "scope": "Verify corrected MapLibre source lifecycle and rendered identity parity, rapid filtering, selection and teardown; retain existing browser regression.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -566,12 +566,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-09",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-10",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
-    "source_tree": "896661bb78013128cc68af252e98f30c0e8759ce",
+    "source_basis": "66e665f3faf7801c17fb30419afce0050055381d",
+    "source_tree": "73831fc32a427d9d2dfeb9b41040b1c38bfe657b",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,17 +581,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
+      "commit": "66e665f3faf7801c17fb30419afce0050055381d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "2451b7e629b24da9079fbbb940a5b68a0e66d53b",
-    "run_id": 47805055106,
-    "job_id": 146580703263,
-    "receipt": "docs/continuation/BROWSER_CI_09_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

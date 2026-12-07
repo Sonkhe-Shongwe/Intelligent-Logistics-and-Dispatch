@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-09",
-  "source_basis": "31abd256acc6324e58c5d2ad1ed4fa12c43688a0",
-  "source_tree": "896661bb78013128cc68af252e98f30c0e8759ce",
-  "scope": "D241 approved exact MapLibre acquisition, fresh scoped advisory and hashes, locally rendered operational overlay and linked filters, provider disabled in CI and fallback; retain historical browser, operational and 100-journey scale groups. No live provider traffic, road or physical claim.",
+  "request_id": "BROWSER-CI-10",
+  "source_basis": "66e665f3faf7801c17fb30419afce0050055381d",
+  "source_tree": "73831fc32a427d9d2dfeb9b41040b1c38bfe657b",
+  "scope": "D241 MAP_FILTER root-cause correction: exact reviewed renderer staging and genuine rendered-feature identity checks after immediate and rapid filters, selection, restored full network, teardown; no live provider traffic. Retain shell, operational and scale regression.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
