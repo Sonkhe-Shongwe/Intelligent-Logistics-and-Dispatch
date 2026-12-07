@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-05",
-  "source_basis": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
-  "source_tree": "344de235f20f18b9784f7b7d15255847cd6423bf",
-  "scope": "D219/D240 corrected empty-results browser oracle, header-only CSV and unavailable recovery, exact publication parity and active journey actual pacing. Retained historical and operational groups, no physical or independent-process claim.",
+  "request_id": "BROWSER-CI-06",
+  "source_basis": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
+  "source_tree": "a78f7bea5843ecc2c96e866e13617c96f8503ef6",
+  "scope": "D219/D240 retained shell and operational browser groups plus separate real 100-journey synthetic national workload, board filter/page, all three pacing speeds, safe selection/draft, logout and persisted server telemetry/custody oracle; no physical or independent process claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
