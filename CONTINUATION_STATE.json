@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D241-P3-MAP-LATEST-SNAPSHOT-AND-CAMERA",
-    "parent_sha": "a608f963048dc9645293fa10937d4276cc27e543",
+    "id": "D241-P3-BROWSER-CI-11-REQUEST",
+    "parent_sha": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
     "date": "2026-12-07",
-    "scope": "Consume CI10 failure at rapid filter; serialize/coalesce latest source revisions, correct national camera constraint and add bounded renderer diagnostics.",
-    "state": "RECONCILED"
+    "scope": "Verify coalesced latest source revisions and national camera fit; actual rendered IDs, selection, rapid filters, teardown and retained regression.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -566,12 +566,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-10",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-11",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "66e665f3faf7801c17fb30419afce0050055381d",
-    "source_tree": "73831fc32a427d9d2dfeb9b41040b1c38bfe657b",
+    "source_basis": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
+    "source_tree": "c189a2da984fccb167c49d5f8f5fb7e81f86065f",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,17 +581,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "66e665f3faf7801c17fb30419afce0050055381d",
+      "commit": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "a608f963048dc9645293fa10937d4276cc27e543",
-    "run_id": 47805633610,
-    "job_id": 146582753894,
-    "receipt": "docs/continuation/BROWSER_CI_10_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

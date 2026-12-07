@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-10",
-  "source_basis": "66e665f3faf7801c17fb30419afce0050055381d",
-  "source_tree": "73831fc32a427d9d2dfeb9b41040b1c38bfe657b",
-  "scope": "D241 MAP_FILTER root-cause correction: exact reviewed renderer staging and genuine rendered-feature identity checks after immediate and rapid filters, selection, restored full network, teardown; no live provider traffic. Retain shell, operational and scale regression.",
+  "request_id": "BROWSER-CI-11",
+  "source_basis": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
+  "source_tree": "c189a2da984fccb167c49d5f8f5fb7e81f86065f",
+  "scope": "D241 latest-revision coalescing, national viewport correction, rendered identity and selection parity, rapid filtering, restored national network and teardown; bounded diagnostic on failure, all retained regression. No live provider traffic.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
