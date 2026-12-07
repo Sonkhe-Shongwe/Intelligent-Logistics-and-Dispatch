@@ -1,0 +1,7 @@
+# P5 | National journey control board, slice 09
+
+Integration CI09 [terminal evidence](../continuation/INTEGRATION_CI_09_RESULT.json) verifies 116 national trips, 860 cases, atomic publication and explicit search limits. All seven scale groups passed. Preserve existing acceptance scores.
+
+At national scale, the journey board and telemetry tables now share a searchable, status-filtered, 25-record page. Workspace counts and event actions remain independent of the visible page; no data is omitted silently. Preserve selected journey, action and page across successful clock refreshes; clear a draft and confirmation if assignment, stage, custody or action changes, and clear state upon loss of access. Existing backend validation remains authoritative. No new dependencies or schema changes.
+
+Browser CI06 retains prior 28 shell checks and five operational groups. A separate disposable operational host invokes the existing national scale migration and uses actual service operations to create and start 100 journeys. Three new browser groups exercise filter/page/empty/reflow, foreground pacing at 1x/10x/60x with retained selection, exact server telemetry parity, draft clearing and logout. Per-speed elapsed wall time is observed, not pure end-to-visible latency. A separate server oracle verifies all 100 moving journeys and 500 cases in transit. No response substitution for scaled workload; no external network requests, provider activation or physical claim. No new owner build. Source only pending execution. R0.

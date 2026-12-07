@@ -355,7 +355,8 @@ function renderOptimiser(){
     $("opt-visual").hidden=false;
     $("opt-publish").dataset.allowed=String(choice.trips.length>0);$("opt-export").dataset.allowed="true";controls();
 }
-let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0;
+let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0,journeyPage=0;
+const journeyPageSize=25;
 function paceStop(message="Clock stopped. Manual steps available."){
     if(paceTimer!==null)clearInterval(paceTimer);
     paceTimer=null;paceRate=0;paceCredit=0;
@@ -388,13 +389,33 @@ async function paceTick(){
         if(paceRate)$("sim-pace-status").textContent="Running "+paceRate+"× · committed tick "+simulation.tick;
     });
 }
+function clearJourneyDraft(){
+    $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";
+}
+function journeyState(j){return j?JSON.stringify([j.plan,j.stage,j.pausedTick,j.breakdownState,j.assignmentVersion,j.dispatched,j.delivered,j.returned]):null;}
+function renderJourneyBoard(){
+    if(!simulation)return;
+    const query=$("sim-filter").value.trim().toLowerCase(),stage=$("sim-stage").value;
+    const rows=simulation.journeys.filter(j=>(!stage||(stage==="Paused"?j.pausedTick!==null:j.stage===stage&&j.pausedTick===null))&&
+        (!query||[j.plan,j.vehicle,j.originalVehicle,j.driver,j.customer,j.incident??""].some(v=>String(v).toLowerCase().includes(query))));
+    journeyPage=Math.max(0,Math.min(journeyPage,Math.ceil(rows.length/journeyPageSize)-1));
+    const first=journeyPage*journeyPageSize,visible=rows.slice(first,first+journeyPageSize),short=x=>x?.slice(0,8)??"Unknown";
+    directoryRows("sim-journeys",visible.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"Unknown",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"None"]),11);
+    directoryRows("sim-telemetry",visible.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",m?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
+    $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+simulation.journeys.length+" total";
+    $("sim-prev-page").dataset.allowed=String(journeyPage>0);
+    $("sim-next-page").dataset.allowed=String(first+visible.length<rows.length);
+    controls();
+}
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;replayBefore=null;
+    simulation=null;replayBefore=null;journeyPage=0;
+    $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
+    $("sim-board-status").textContent="Awaiting authorised journeys";clearJourneyDraft();$("sim-inspection").checked=false;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
-    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page"]){$(id).dataset.allowed="false";$(id).disabled=true;}
     $("sim-status").textContent=message;$("sim-feedback").textContent="";
 }
 function simActions(){
@@ -430,18 +451,23 @@ async function loadReplay(before){
 }
 async function loadSimulation(){
     if(!inventoryEnabled)return;
-    clearSimulation("Loading journeys…");
+    const previous=simulation,selected=$("sim-journey").value,ready=$("sim-ready").value,kind=$("sim-kind").value;
+    $("sim-status").textContent="Loading journeys…";
     try{
         const r=await request("/api/simulation/W1");if(denied(r))return;
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
         simulation=d;const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length;
-        directoryRows("sim-journeys",d.journeys.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"—",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"—"]),11);
-        directoryRows("sim-telemetry",d.journeys.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",m?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
+        $("sim-filter").disabled=false;$("sim-stage").disabled=false;renderJourneyBoard();
         renderReplay(d);$("sim-backup").dataset.allowed="true";
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
         inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+j.vehicle+" · "+(j.pausedTick!==null?"Paused":j.stage));
         $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed=String(!paceRate);$("sim-run").dataset.allowed=String(!paceRate);$("sim-pause").dataset.allowed=String(!!paceRate);simActions();
+        // Never carry an incident/delivery confirmation to another assignment or changed custody state.
+        const oldJourney=previous?.journeys.find(j=>j.plan===selected),newJourney=d.journeys.find(j=>j.plan===$("sim-journey").value);
+        if(journeyState(oldJourney)!==journeyState(newJourney)||kind!==$("sim-kind").value)clearJourneyDraft();
+        if(ready!==$("sim-ready").value)$("sim-inspection").checked=false;
+        $("sim-backup-confirm").checked=false;
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
     }catch{clearSimulation("Simulation unavailable. Refresh to try again.");paceStop("Clock stopped: simulation unavailable.");}
 }
@@ -688,7 +714,13 @@ if(inventoryEnabled){
     document.addEventListener("visibilitychange",()=>{if(document.hidden&&paceRate){paceStop("Clock stopped: page hidden.");controls();}});
     window.addEventListener("hashchange",()=>{if(paceRate&&location.hash!=="#simulation"){paceStop("Clock stopped: left simulation view.");controls();}});
     window.addEventListener("pagehide",()=>{if(paceRate)paceStop();});
-    $("sim-journey").addEventListener("change",simActions);
+    $("sim-journey").addEventListener("change",()=>{clearJourneyDraft();simActions();});
+    $("sim-kind").addEventListener("change",clearJourneyDraft);
+    $("sim-ready").addEventListener("change",()=>{$("sim-inspection").checked=false;});
+    $("sim-filter").addEventListener("input",()=>{journeyPage=0;renderJourneyBoard();});
+    $("sim-stage").addEventListener("change",()=>{journeyPage=0;renderJourneyBoard();});
+    $("sim-prev-page").addEventListener("click",()=>{journeyPage--;renderJourneyBoard();});
+    $("sim-next-page").addEventListener("click",()=>{journeyPage++;renderJourneyBoard();});
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
     $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;

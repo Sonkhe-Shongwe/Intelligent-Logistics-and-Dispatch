@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-INTEGRATION-CI-09-REQUEST",
-    "parent_sha": "694ab2a47f35023b1f8c8aac523900ab4173c798",
+    "id": "D240-P5-NATIONAL-BROWSER-JOURNEY-BOARD",
+    "parent_sha": "900650ab0e91c6fde29e8d0da608044fed646d78",
     "date": "2026-12-07",
-    "scope": "Verify expanded national optimiser coverage, atomic publication and explicit search cap; retain original integration checks.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI09 PASS; deliver national journey board filtering/paging and safe selection continuity, with scaled browser workload.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -49,7 +49,7 @@
       "A": "PASS_BOUNDED_HOSTED_FILTERED_KPI_EMPTY_EXPORT_RECOVERY_BROWSER_CI05_O02",
       "B": "PASS_BOUNDED_HOSTED_COST_VERSION_COMPARISON_EXPORT_BROWSER_CI05_O03_O05",
       "C": "PASS_BOUNDED_HOSTED_OPERATIONAL_NAVIGATION_KEYBOARD_REFLOW_BROWSER_CI04_O01",
-      "D": "PARTIAL_HOSTED_NATIONAL_100_JOURNEY_SERVICE_PASS_BROWSER_SCALE_PHYSICAL_PENDING"
+      "D": "PARTIAL_HOSTED_NATIONAL_OPTIMISER_AND_100_JOURNEY_SERVICE_PASS_BROWSER_SCALE_PHYSICAL_PENDING"
     }
   },
   "research": {
@@ -182,23 +182,23 @@
     ]
   },
   "task": {
-    "id": "P5-NATIONAL-OPTIMISER-COVERAGE",
+    "id": "P5-NATIONAL-BROWSER-JOURNEY-BOARD",
     "status": "READY",
-    "scope": "Verify national optimiser source, 116 feasible orders and explicit 150-order cap in existing synthetic integration lane.",
-    "next_action": "Verify exact source on Integration CI09; reconcile actual terminal output, then browser-scale and independent recovery, P3 map/routing holds and P6 local preparation. No original requirement waived.",
+    "scope": "Verify national journey board and foreground pacing against real 100-journey fixture, preserving existing browser groups.",
+    "next_action": "Reconcile Browser CI06 actual terminal logs; correct failures, then independent operational process recovery, actual map/routing holds and P6 local preparation. No original requirement waived.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md",
-      "src/LaPioche.Recovery/IntelligentDispatch.cs",
-      "src/LaPioche.Recovery/CiNationalScale.cs"
+      "docs/engineering/P5_NATIONAL_BROWSER_SLICE_09.md",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "Integration CI08 PASS_CONSUMED: 150 powered assets, 450 employees, 100 concurrent journeys; 2 optimiser trips under old cap.",
-      "National optimiser source and new integration oracles uncompiled/unexecuted."
+      "Integration CI09 PASS_CONSUMED: both strategies plan 116 trips/860 cases, atomic publication and search-cap checks; original 100-journey workload retained.",
+      "National journey board and three scaled browser groups source only."
     ],
     "history": {
-      "commit": "67e24d27275379342825eb9b3d16833a46d9b62d",
+      "commit": "900650ab0e91c6fde29e8d0da608044fed646d78",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -538,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-09",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -556,7 +556,14 @@
       "commit": "694ab2a47f35023b1f8c8aac523900ab4173c798",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "900650ab0e91c6fde29e8d0da608044fed646d78",
+    "run_id": 47789491563,
+    "job_id": 146527904219,
+    "receipt": "docs/continuation/INTEGRATION_CI_09_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

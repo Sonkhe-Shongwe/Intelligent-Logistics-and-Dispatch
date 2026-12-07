@@ -6,4 +6,4 @@ Improve actual managed C# planning: pre-screen static vehicle/driver eligibility
 
 Updated isolated scale oracle requires both strategies to cover 116 feasible orders/860 cases with no remainder, deterministic repeat and no preview writes. L06 publishes the optimised candidate in a separate SQLite backup copy and checks exact quantities and replay rejection. L07 creates 151 orders/895 cases in another isolated copy to verify explicit bounded remainder and no writes. Original 100 manually published concurrent journey test and independent custody/telemetry/clock oracle retained. Former L02 exact evidence remains immutable at CI08.
 
-Source only, awaiting Integration CI09. No target-device, browser-scale, independent process, road routing or physical evidence. R0.
+[Integration CI09 terminal receipt](../continuation/INTEGRATION_CI_09_RESULT.json): all seven scale groups passed; both strategies 116 trips/860 cases in 222.05 ms preview; 116-trip publication/replay measurement 258.27 ms. Explicit cap and 100-journey original workload passed. No target-device, browser-scale, independent process, road routing or physical evidence. R0.

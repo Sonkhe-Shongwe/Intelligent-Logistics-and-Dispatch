@@ -326,6 +326,28 @@ internal static partial class CiSynthetic
                         Need(keys()&&finalClock.tick>=3&&finalClock.journeys.Length==1&&finalClock.journeys[0].telemetry?.movingMinutes==finalClock.tick&&finalClock.journeys[0].telemetry?.distanceMetres>0&&store.ReadPlanning().plans.Length==16&&store.ReadAnalytics().costVersions.Length==1,"OPERATIONAL_BROWSER_SERVER_ORACLE");
                         Console.WriteLine("P5_BROWSER_SERVER_ORACLE verified");
                     },operationalSynthetic:true)==0,"OPERATIONAL_SHELL_HOST_EXIT");
+                    var scaleRoot=Path.Combine(scratch,"scale-browser");Directory.CreateDirectory(scaleRoot);
+                    Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
+                    Need(await Program.RunHost(scaleRoot,fixture,web,Port,cert,async(store,keys)=>{
+                        store.InitialiseNationalScale();
+                        var seed=store.ReadPlanning().shifts.First(x=>x.driver=="SCL-EMP-001");
+                        var start=seed.start;var end=seed.end;
+                        var tripEnd=DateTimeOffset.Parse(start,System.Globalization.CultureInfo.InvariantCulture).UtcDateTime.AddMinutes(160).ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'",System.Globalization.CultureInfo.InvariantCulture);
+                        for(int i=1;i<=100;i++){
+                            var n=i.ToString("D3",System.Globalization.CultureInfo.InvariantCulture);
+                            var site=((i-1)%8+1).ToString("D3",System.Globalization.CultureInfo.InvariantCulture);
+                            var order=Guid.NewGuid().ToString("D");var plan=Guid.NewGuid().ToString("D");
+                            Need(store.ChangePlanning(new("create_order",order,"NAT-CUS-"+site,"LOT-003","NAT-LOC-"+site,5,null,null,null,null,start,end,0,0,0)).status==200,"BROWSER_SCALE_ORDER");
+                            Need(store.ChangePlanning(new("publish",plan,null,null,null,5,order,"SCL-TRK-"+n,"SCL-EMP-"+n,null,start,tripEnd,80,32,2200)).status==200,"BROWSER_SCALE_PUBLISH");
+                            Need(store.ChangeSimulation(new(Guid.NewGuid().ToString("D"),"start",plan,0,5,0,true,null),"browser-scale-ci").status==200,"BROWSER_SCALE_START");
+                        }
+                        Need(store.ReadDirectory("W1").employees.Length==450&&store.ReadFleet("W1").vehicles.Count(v=>v.category!="Trailer")==150,"BROWSER_SCALE_RESOURCE_COUNT");
+                        var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
+                        await CiShellBrowser.Run(source,scratch,password,spki,true,true);
+                        var scaled=store.ReadSimulation();
+                        Need(keys()&&scaled.tick>=8&&scaled.tick<80&&scaled.journeys.Length==100&&scaled.journeys.All(j=>j.stage=="Outbound"&&j.dispatched==5&&j.delivered==0&&j.telemetry is { } m&&m.movingMinutes==scaled.tick&&m.distanceMetres==scaled.tick*500L&&m.fuelMillilitres==scaled.tick*160L)&&store.ReadAnalytics().stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==500,"BROWSER_SCALE_SERVER_ORACLE");
+                        Console.WriteLine("P5_BROWSER_SCALE_SERVER_ORACLE verified");
+                    },operationalSynthetic:true)==0,"SCALE_SHELL_HOST_EXIT");
                 }
                 return 0;
             }
