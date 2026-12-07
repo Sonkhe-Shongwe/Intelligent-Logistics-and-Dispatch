@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-22",
+  "result": "PASS",
+  "tested_head": "adb15904ab717a4f6068ed56f44ead00968e7994",
+  "source_tree": "aecceb41e15008ce3a656060997f0795af70e053",
+  "run_id": 47840410643,
+  "job_id": 146702267338,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 8.46,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "multi_group_ids": [
+    "M01_PUBLICATION",
+    "M02_DELAY_RELOAD_RESUME",
+    "M04_BREAKDOWN_REPAIR_RESUME",
+    "M05_REPLACEMENT_RELOAD_CUSTODY",
+    "M06_GEOGRAPHIC_MOVEMENT",
+    "M07_UNIFIED_JOURNEY_BI",
+    "M08_UNIFIED_COST_HISTORY",
+    "M03_CUSTODY_CLOSURE_LOGOUT"
+  ],
+  "metrics": {
+    "active_journeys": 100,
+    "pacing_ms": [
+      60175,
+      12084,
+      5120
+    ],
+    "multi_delivered": 26,
+    "multi_returned": 4,
+    "multi_distance_metres": 310000,
+    "multi_moving_minutes": 400,
+    "multi_accrued_fuel_cents": 218240,
+    "multi_modelled_cost_cents": 266240,
+    "route_coverage_orders": 16,
+    "route_coverage_cases": 360,
+    "employee_identities": 450,
+    "vehicle_identities": 151
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED",
+  "chrome_startup_ms": [
+    3271,
+    378,
+    295,
+    309
+  ]
+}

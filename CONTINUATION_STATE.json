@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D181-D242-P5-VISUAL-CATALOGUE-SLICE-28",
-    "parent_sha": "adb15904ab717a4f6068ed56f44ead00968e7994",
+    "id": "D181-P5-BROWSER-CI-23-REQUEST",
+    "parent_sha": "16de5237efd3f9e3b3f57c7d321b22ec450d5a3d",
     "date": "2026-12-07",
-    "scope": "Reconcile D181 visual asset targets with current fleet/roster without changing operational records; keep CI22 pending.",
-    "state": "COMPLETE"
+    "scope": "D181/D219/D240/D242 P5 slice 28 reusable model visual catalogue, exact seed identity links, portrait shortlist counts and filters, unchanged operational population, retained browser, scale and multi-stop regression. No images, actual vehicle class migration, physical/provider acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,18 +185,18 @@
     "id": "P5-D181-VISUAL-CATALOGUE",
     "status": "READY",
     "scope": "Reconcile CI22 then verify D181 linked model/portrait candidate filters and proceed P6 integrated packaging.",
-    "next_action": "Reconcile actual Browser CI22 terminal result at its original marker HEAD without replay; correct material defects; request CI23 for slice 28 only after CI22 is terminal. Then P6 integrated packaging and owner-local preparation.",
+    "next_action": "Reconcile actual Browser CI23 terminal evidence without replay; correct material defects; proceed P6 integrated packaging and consolidated owner-local acceptance preparation. Unassigned visual slots and operational fleet composition remain explicit, live road provider separately gated.",
     "read": [
       "docs/engineering/P5_D181_VISUAL_CATALOGUE_SLICE_28.md",
       "docs/engineering/P5_PRECISION_WORKSPACE_SLICE_27.md",
       "src/LaPioche.Recovery/web/ui.js",
       "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs"
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "docs/continuation/BROWSER_CI_22_RESULT.json"
     ],
     "after": [
-      "D181 confirmed: 80 portrait slots and 16 reusable model slots, operational 450/150 unchanged.",
-      "Slice 28 source implements six model labels and 55 matching shortlist candidates at national scale; remaining slots explicitly unassigned; no images or database changes.",
-      "CI22 still running at last observation; existing request preserved."
+      "CI22 PASS_CONSUMED: Precision filters, identity, retained groups and server oracles.",
+      "Slice 28 source: 16 model slots (6 named, 10 unassigned), 80 portrait slots (55 matching candidates at scale, 25 unassigned), zero approved images installed; no operational change."
     ],
     "history": {
       "commit": "adb15904ab717a4f6068ed56f44ead00968e7994",
@@ -567,11 +567,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-22",
+    "request_id": "BROWSER-CI-23",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "33065cde00cedc6b08f9ef9665f2c0c6e8e088b6",
-    "source_tree": "aecceb41e15008ce3a656060997f0795af70e053",
+    "source_basis": "16de5237efd3f9e3b3f57c7d321b22ec450d5a3d",
+    "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -581,9 +581,14 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "33065cde00cedc6b08f9ef9665f2c0c6e8e088b6",
+      "commit": "adb15904ab717a4f6068ed56f44ead00968e7994",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
+    },
+    "prior_result": {
+      "request_id": "BROWSER-CI-22",
+      "disposition": "PASS_CONSUMED",
+      "receipt": "docs/continuation/BROWSER_CI_22_RESULT.json"
     }
   },
   "milestone_ci": {
