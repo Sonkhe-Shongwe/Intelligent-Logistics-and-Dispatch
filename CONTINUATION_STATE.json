@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-CI30-RECONCILED-CONSOLIDATED-VISUAL-ENTRY",
-    "parent_sha": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
+    "id": "D243-R4-OWNER-CONTROL-TOWER-OBSERVED",
+    "parent_sha": "cf3a88db025a6aab9b59207d3b76399a17f7daf9",
     "date": "2026-12-07",
-    "scope": "Consume CI30 PASS and activate one consolidated owner-local read-only visual entry for D243 slices 33–35. Actual visual evidence and physical/release acceptance pending.",
+    "scope": "Record actual local control tower and visible provider/queue evidence, review layout/status defects, continue read-only visual entry.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-R4-CONSOLIDATED-VISUAL-ENTRY",
     "status": "READY",
     "scope": "D240/D243 renewed consolidated owner handoff for latest-source actual renders and safe existing-data reopen. No intermediate owner builds or operational mutation before visual review; preserve all original functions and committed state.",
-    "next_action": "Owner-local visual entry active: use the existing canonical checkout and safe fast-forward, one Build.bat and successful READY/login; first verify exact committed plan 0e15085c / NAT-TRK-006 and tick 15 or reconcile actual differences, then collect actual control tower, planning, journey, resource and analytics renders at owner and narrower desktop widths. Read-only first; no replay of publication, departure or clock advance. Review actual visuals before resuming remaining integrated R4 acceptance. No further unchanged CI.",
+    "next_action": "Continue read-only actual owner visual entry: select the sole active journey in Control tower Track a journey; inspect exact plan 0e15085c / NAT-TRK-006, stage/custody and map context, then Manage selected journey without recording any action. Review planning, resources and analytics renders before batching visual/status corrections. No advance, run, departure or publication replay; no intermediate rebuild.",
     "read": [
       "docs/continuation/BROWSER_CI_30_RESULT.json",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
@@ -220,10 +220,11 @@
       "Slice 34 source: dispatch step indicator, outcome summary cards and publication desk, committed contextual journey action desks and action-specific fields. Existing DOM IDs, backend and command endpoints retained; source structural checks only, runtime/visual verification pending. CI28 remains consumed.",
       "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet.",
       "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending.",
-      "CI30 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups, three verified server oracles, both application syntax gates, compile zero warnings/errors, dependency verification and cleanup, zero artifacts. Actual render review impossible from logs-only CI; handoff guide expressly requires owner-local renders. D240 consolidated visual-entry build now active; no mutation until review. No new earned macro points."
+      "CI30 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups, three verified server oracles, both application syntax gates, compile zero warnings/errors, dependency verification and cleanup, zero artifacts. Actual render review impossible from logs-only CI; handoff guide expressly requires owner-local renders. D240 consolidated visual-entry build now active; no mutation until review. No new earned macro points.",
+      "Renewed owner-local control tower observed in two 1366×720 browser screenshots: authenticated W1, 16 open orders, 360 outstanding/0 overdue, 148/149 available trucks, 132 unbooked, zero paused/open breakdowns, one active/positioned journey, committed tick 15, 15 published assignments awaiting departure. Visible OpenFreeMap basemap and attribution in second screenshot, 20 of 22 filtered locations positioned. No current provider traffic logs, exact local HEAD or build/READY output; selected journey ID/custody and exact allocation rows not yet reconfirmed. Map starts below initial viewport because of stacked header/status/KPIs/controls. Clock says no authorised simulation while one active journey is visible; stale status suspected, actual source/runtime cause pending. Heading in first screenshot describes local coordinate view, second shows loaded basemap; different capture moments mean heading staleness after provider load not established. Review national framing and redundant controls. No write or new P-series acceptance."
     ],
     "history": {
-      "commit": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
+      "commit": "cf3a88db025a6aab9b59207d3b76399a17f7daf9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
