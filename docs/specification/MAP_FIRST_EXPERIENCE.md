@@ -88,3 +88,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 46](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md) adds committed departure context, virtual milestones and exact action review with fresh confirmation after input edits. Compact decision footer preserves explicit event authority; runtime pending.
 
 [Slice 47](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md) integrates selected map location demand with exact origin cohort/customer record drill, preserving KPI and export grain. Runtime pending.
+
+[CI35 actual visual review](../continuation/BROWSER_CI_35_RESULT.json) verifies slices 44–46 within hosted scope. [Slice 48](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md) prioritises selected map context and provides focused allocation review with accessible detailed comparison evidence. Runtime pending.

@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-35",
+  "result": "PASS",
+  "tested_head": "7a0257b98200b66c520f39c8976199071d01f61a",
+  "source_basis": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
+  "source_tree": "9d9a8b75e9a5ddfc326e37c16858b158bab548a8",
+  "run_id": 47906292718,
+  "job_id": 146931594051,
+  "runner": "windows-2025",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 5.09,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 89804,
+        "chunks": 15,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Map threshold passes; default context remains low."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 81368,
+        "chunks": 14,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Narrow map threshold passes; controls crowd context."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 122552,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Decision before strategy cards; selection controls near bottom."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 115112,
+        "chunks": 20,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Milestone and draft preview visible, confirmation below fold."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 141448,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Records and adjacent inspector visible, sidebar persists."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 141100,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Fulfilment now fills its column; demand bars visible."
+      },
+      {
+        "tag": "planning-decision-1366x768",
+        "jpeg_base64_chars": 117752,
+        "chunks": 20,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Persistent navigation confirmed; repeated comparison table/chart precede allocation."
+      },
+      {
+        "tag": "tower-active-1366x768",
+        "jpeg_base64_chars": 112468,
+        "chunks": 19,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Selected simulated marker and vehicle context; custody below fold."
+      },
+      {
+        "tag": "analytics-demand-1366x768",
+        "jpeg_base64_chars": 121840,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Eight ranked origin rows and full-width fulfilment panel visible."
+      }
+    ],
+    "not_captured": [],
+    "developer_review": "Nine synthetic captures confirm earlier decision-first comparison, sticky navigation, milestone context and fulfilment width. Selected tower context and duplicate planning detail addressed in slice 48 source; journey confirmation remains below viewport. No live provider or owner approval."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED",
+  "limitations": "Exact FAST_CI_SOURCE marker/tree verified. Slices 47–48 excluded. No physical or owner acceptance."
+}

@@ -562,7 +562,7 @@ async function openGeographicMap(){
 }
 
 function clearOptimiser(){
-    optimisePreview=null;optimiseInputs=null;$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();$("opt-decision-title").textContent="Comparison unavailable";$("opt-decision-detail").textContent="";dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
+    optimisePreview=null;optimiseInputs=null;$("opt-evidence").open=false;$("opt-open-allocation").dataset.allowed="false";$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();$("opt-decision-title").textContent="Comparison unavailable";$("opt-decision-detail").textContent="";dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
     for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
     $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";$("multi-offer").replaceChildren();$("multi-publish").dataset.allowed="false";$("multi-publish-confirm").checked=false;
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
@@ -679,7 +679,7 @@ async function loadGeography(){
 function renderOptimiser(){
     if(!optimisePreview)return;
     const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString("en-ZA");
-    $("opt-results").hidden=false;renderStrategyCards(d);
+    $("opt-results").hidden=false;$("opt-open-allocation").dataset.allowed="true";renderStrategyCards(d);
     directoryRows("opt-comparison",[d.baseline,d.optimised].map((a,i)=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model",Number(i?d.optimisedMilliseconds:d.baselineMilliseconds).toFixed(2)]),8);
     const served=a=>{const totals=new Map();for(const t of a.trips)totals.set(t.order,(totals.get(t.order)??0)+t.cases);return JSON.stringify([...totals].sort((x,y)=>x[0].localeCompare(y[0])));};
     const comparable=served(d.baseline)===served(d.optimised)&&!d.baseline.bounded&&!d.optimised.bounded&&d.baseline.fuelCostCents>0;
@@ -940,7 +940,7 @@ function towerActiveJourneys(){return simulation?journeyBoardRows().filter(j=>![
 function identityVehicleDisplay(id){return (fleetData?.vehicles??[]).find(v=>v.id===id)?.name??id;}
 function renderTowerCustody(j){
     $("tower-custody").hidden=!j;
-    $("tower-movement").hidden=!j;
+    $("tower-movement").hidden=!j;$("tower-journey-action").hidden=!j;
     const p=j?(j.multiRoute?journeyPosition(j):journeyProgress(j)):null,progress=p?.progress;
     const known=Number.isFinite(progress)&&progress>=0&&progress<=1;
     $("tower-movement-progress").hidden=!known;$("tower-movement-progress").value=known?progress:0;
@@ -960,6 +960,7 @@ function locationDemand(snapshot,node){
 function renderTowerLocation(node){
     const target=$("tower-location-demand"),review=$("tower-location-review"),counts=locationDemand(bi,node);
     target.hidden=!node;
+    $("tower-focus-card").dataset.selection=node?"location":$("tower-journey-action").hidden?"network":"journey";
     $("tower-location-demand-title").textContent=node?.kind==="Facility"?"Origin demand":node?.kind==="Customer"?"Destination demand":"Location demand";
     for(const [id,key] of [["tower-location-open","open"],["tower-location-outstanding","outstanding"],["tower-location-overdue","overdue"]])$(id).textContent=counts?biNumber(counts[key]):"—";
     $("tower-location-basis").textContent=!node?"":!counts?"Authorised analytics snapshot unavailable.":(node.kind==="Facility"?"Orders originating here":"Orders destined here")+" · all lots · non-cancelled outstanding orders · snapshot tick "+bi.tick+". Package counts are descriptive across lots.";
@@ -1507,6 +1508,7 @@ if(inventoryEnabled){
     window.addEventListener("offline",()=>{if(!$("geo-online-panel").hidden){closeGeographicMap();$("geo-map-state").textContent="Connectivity lost. Local coordinate grid available.";}});
     $("opt-strategy").addEventListener("change",()=>{$("opt-confirm").checked=false;$("multi-publish-confirm").checked=false;renderOptimiser();});
     $("opt-confirm").addEventListener("change",reviewStrategy);
+    $("opt-open-allocation").addEventListener("click",()=>{if(!optimisePreview||$("opt-results").hidden)return;$("opt-allocation-title").focus({preventScroll:true});$("opt-allocation-title").scrollIntoView({block:"start"});});
     for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);
     $("optimise-form").addEventListener("submit",ev=>{ev.preventDefault();clearOptimiser();
         const body=readOptimiseInputs();if(!body){$("opt-feedback").textContent="Choose a valid horizon with an end after its start.";return;}

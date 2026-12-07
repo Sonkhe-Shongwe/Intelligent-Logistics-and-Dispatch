@@ -454,3 +454,10 @@ body[data-inventory-enabled="true"] .intro h1{width:fit-content;max-width:100%;o
 .tower-location-metrics span{display:block;font-size:.62rem;overflow-wrap:anywhere;color:var(--muted)}.tower-location-metrics strong{font-size:.98rem;font-variant-numeric:tabular-nums}
 .tower-location-demand p{font-size:.68rem;line-height:1.4;margin:.4rem 0}.tower-location-demand button{width:100%;min-height:32px;font-size:.75rem}
 .bi-order-scope label{min-width:0;flex:1 1 180px}.bi-order-scope p{flex-basis:100%}
+
+/* Slice 48: selected context before secondary operations; focused dispatch evidence. */
+.tower-focus-card[data-selection="network"]{padding:.4rem .55rem;background:#fff;border-style:dashed}.tower-focus-card[data-selection="network"] #tower-context-detail{font-size:.73rem;line-height:1.35;margin-top:.2rem}
+.tower-focus-card[data-selection="network"] .tower-location-details{margin-top:.25rem}.tower-focus-card #tower-journey-action{width:100%;min-height:32px;font-size:.75rem;margin:.4rem 0 .1rem;background:var(--accent);color:white;border-color:var(--accent)}
+.dispatch-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .65rem}.dispatch-review-actions button{min-height:34px;padding:.35rem .65rem}.dispatch-review-actions span{font-size:.77rem}
+.dispatch-evidence{border:1px solid var(--border);border-radius:7px;padding:.5rem .65rem;margin:.5rem 0 .75rem;background:#f7f9fc}.dispatch-evidence summary{font-size:.82rem;font-weight:650}.dispatch-evidence[open] summary{margin-bottom:.6rem}.dispatch-evidence #opt-visual{margin-bottom:.3rem}
+#opt-allocation-title{scroll-margin-top:1rem}#opt-allocation-title:focus-visible{outline:2px solid var(--accent);outline-offset:3px;width:fit-content}
