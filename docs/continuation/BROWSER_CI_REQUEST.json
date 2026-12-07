@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-30",
-  "source_basis": "a7b1553d84f150774c93fe959a49bebe8d51184e",
-  "source_tree": "ed2f1e1fdcbd0a6d9aa2996cb09ac80478912c6e",
-  "scope": "D243 slices 34–35 integrated browser regression on corrected application: CI29 JavaScript parse defect fixed, new application entry syntax checks, dispatch workflow/approval, contextual journey actions, filtered resource inspection, analytics and retained browser/server checks. Physical, live provider and actual visual acceptance not included.",
+  "request_id": "BROWSER-CI-31",
+  "source_basis": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+  "source_tree": "41303d4d63df694f7f69d77c2054fec27a5eb225",
+  "scope": "D243 integrated development-first slices 36–38: compact map viewport and status, task-led planning and journey action desk, scoped resource and BI workbenches, retained browser/server regression and bounded synthetic visual capture/relay. Physical, live provider and owner visual acceptance not included.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-DEVELOPMENT-FIRST-SLICE-38",
-    "parent_sha": "ada45139aea9f8d5c71c3f3d9d365ea282b45dab",
+    "id": "D243-SLICES-36-38-BROWSER-CI-31",
+    "parent_sha": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
     "date": "2026-12-07",
-    "scope": "Resource and BI workbenches and bounded synthetic visual log relay; source checks only.",
-    "state": "COMPLETE"
+    "scope": "D243 integrated development-first slices 36–38: compact map viewport and status, task-led planning and journey action desk, scoped resource and BI workbenches, retained browser/server regression and bounded synthetic visual capture/relay. Physical, live provider and owner visual acceptance not included.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Request one fresh R0 integrated Browser CI31 for slices 36–38 on exact current app subtree. Reconcile actual terminal results; extract bounded complete synthetic JPEG log chunks and inspect actual screenshots/viewport metrics, correct defects autonomously. No owner rebuild, private database access or operation replay.",
+    "next_action": "Reconcile actual terminal Browser CI31 against exact tested app subtree; inspect logs for compile, retained functional groups, actual layout diagnostics and complete synthetic visual chunks. Retrieve and inspect actual rendered images, correct demonstrated defects autonomously; owner R4 paused, no owner rebuild or operation replay.",
     "read": [
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md",
@@ -231,7 +231,7 @@
       "Slice 38 source: focused fleet/driver/maintenance records, direct exact-ID inspection from matching rows, service/cost/recovery analytics workbenches with shared KPIs/filters, retained exports and cost confirmation clearing on mode changes; synthetic resource/analytics captures and explicit bounded C# relay for six named screenshot tags. Source JS checks and ID retention pass. C# compile, runtime and screenshot retrieval pending."
     ],
     "history": {
-      "commit": "ada45139aea9f8d5c71c3f3d9d365ea282b45dab",
+      "commit": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -598,12 +598,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-30",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-31",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "a7b1553d84f150774c93fe959a49bebe8d51184e",
-    "source_tree": "ed2f1e1fdcbd0a6d9aa2996cb09ac80478912c6e",
+    "source_basis": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+    "source_tree": "41303d4d63df694f7f69d77c2054fec27a5eb225",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -613,17 +613,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a7b1553d84f150774c93fe959a49bebe8d51184e",
+      "commit": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "fac09985f7103a567af550fbfa5a54dcb222bdf4",
-    "run_id": 47885790083,
-    "job_id": 146862373299,
-    "receipt": "docs/continuation/BROWSER_CI_30_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
