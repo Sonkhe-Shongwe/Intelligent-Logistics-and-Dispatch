@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-04",
-  "source_basis": "c0b10e7c11a0630de331d26dc605b4c38571e210",
-  "source_tree": "5c7a871d7ff33209ed370ded2bfb3633efab4230",
-  "scope": "D238/D240 P5 operational BI and versioned cost/recovery analytics; existing locked Windows compile-only lane; no runtime acceptance",
+  "request_id": "FAST-CI-05",
+  "source_basis": "5c48403fed5833bb818af79f77b1518ab393d01d",
+  "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
+  "scope": "D217/D238/D240 P6 focused native PowerShell validator five isolated disposable-file tests, same installed Windows PowerShell invocation as local build; exact diagnostics and exit 0/1/1/1/0. No restore, compile, host, provider or owner execution. No artifact.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

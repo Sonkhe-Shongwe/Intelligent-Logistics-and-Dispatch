@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-VALIDATOR-SIMPLIFICATION",
-    "parent_sha": "5ee6bdc35cac942537434e9c527393c6aaf336b1",
+    "id": "D240-P6-FAST-CI-05-REQUEST",
+    "parent_sha": "5c48403fed5833bb818af79f77b1518ab393d01d",
     "date": "2026-12-07",
-    "scope": "Consume CI19 FAIL; replace batch gate with native PowerShell, isolate five cases in existing Fast lane before real publish.",
-    "state": "COMPLETE"
+    "scope": "D217/D238/D240 P6 focused native PowerShell validator five isolated disposable-file tests, same installed Windows PowerShell invocation as local build; exact diagnostics and exit 0/1/1/1/0. No restore, compile, host, provider or owner execution. No artifact.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PUBLISH-VALIDATOR-SIMPLIFIED",
     "status": "READY",
     "scope": "Focused isolated native PowerShell validation using exact local invocation; no build or application execution.",
-    "next_action": "Request Fast CI05 isolated five-case validator test. After actual PASS, request Integration CI20 real publish and retained service/process regression. No owner test until hosted packaging reconciled.",
+    "next_action": "Reconcile actual Fast CI05 terminal evidence, five P6_VALIDATOR_CASE lines, P6_VALIDATOR_ISOLATED_PASS and cleanup. Only after PASS request Integration CI20 actual publish plus retained service/process tests. No owner test until hosted packaging reconciled.",
     "read": [
       "docs/engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md",
       "docs/continuation/INTEGRATION_CI_19_RESULT.json",
@@ -508,12 +508,12 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-04",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-05",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "c0b10e7c11a0630de331d26dc605b4c38571e210",
-    "source_tree": "5c7a871d7ff33209ed370ded2bfb3633efab4230",
+    "source_basis": "5c48403fed5833bb818af79f77b1518ab393d01d",
+    "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -523,17 +523,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "c0b10e7c11a0630de331d26dc605b4c38571e210",
+      "commit": "5c48403fed5833bb818af79f77b1518ab393d01d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
-    },
-    "result": "PASS",
-    "tested_head": "69274c76fa77f0d75b1bafdb1d9fec506470a14a",
-    "run_id": 47688198516,
-    "job_id": 146204450956,
-    "receipt": "docs/continuation/FAST_CI_04_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "integration_ci": {
     "authority": "D-218",
