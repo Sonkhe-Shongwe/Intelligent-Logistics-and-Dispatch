@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-19",
-  "source_basis": "e5914e763d9daa95178057834305a689d1be7132",
-  "source_tree": "1ebfd6fc0f9684fe0d924c4fe7398207d4f9297a",
-  "scope": "D219/D240 P5 slice 24 unified append-only journey cost versions, null/zero, idempotency and conflicts, stale version, history, CSV and server facts; retained browser, scale and multi-stop M01-M08. No physical/provider acceptance.",
+  "request_id": "BROWSER-CI-20",
+  "source_basis": "0b40e1bb61ceef970d13ef7fa533c82e2d1c69f0",
+  "source_tree": "aa1437d10a69300506033b910616c9a99d6ebfe8",
+  "scope": "D219/D240 P3/P5 slice 25 exact-pair local routing estimates, unallocated demand coverage, unknown pair and empty gap, logout clearance; retained browser, scale and multi-stop M01-M08. No live provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
