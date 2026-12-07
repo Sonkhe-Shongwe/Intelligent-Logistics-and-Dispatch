@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-D242-DOCUMENT-AUDIT-2026-12-07",
-    "parent_sha": "05d74fbc03378301fc5ee1bb997f76d7dacacb64",
+    "id": "D216-DOCUMENT-HEALTH-CI-05-REQUEST",
+    "parent_sha": "12e51ab78d187c3dfa961098f1f8e081690598f0",
     "date": "2026-12-07",
-    "scope": "Documentation-only audit, current evidence alignment and consume Browser CI15 failure; preserve phase scores, original requirements, history and application source.",
-    "state": "RECONCILED"
+    "scope": "Repository-wide D216 structural and narrow semantic validation of D241/D242 documentation audit, original 106 requirements, phase/state consistency and preserved history; no product runtime.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -487,26 +487,19 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-04",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-05",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
-    "scope": "Repository-wide documentation structural and narrow semantic audit; no product runtime",
+    "basis": "12e51ab78d187c3dfa961098f1f8e081690598f0",
+    "scope": "Repository-wide D216 structural and narrow semantic validation of D241/D242 documentation audit, original 106 requirements, phase/state consistency and preserved history; no product runtime.",
     "previous": {
-      "commit": "815f0a1814f21656a62f085c2ac11ed8f8a1f200",
+      "commit": "12e51ab78d187c3dfa961098f1f8e081690598f0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    },
-    "result": "PASS",
-    "tested_head": "dec7354f64a23cf0e76fd1061025ce57d5ec343c",
-    "run_id": 47684995181,
-    "job_id": 146194407509,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_04_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "fast_ci": {
     "authority": "D-217",
