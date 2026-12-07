@@ -2,16 +2,16 @@ using Microsoft.Data.Sqlite;
 using System.Text.Json;
 
 internal sealed record MultiPublish(string? id,OptimiseRequest request,ConsolidatedRoute route,bool confirmed);
-internal sealed record MultiAction(string? id,string? route,string? kind,int stop,int cases,int expectedTick,bool confirmed,string? reason=null);
+internal sealed record MultiAction(string? id,string? route,string? kind,int stop,int cases,int expectedTick,bool confirmed,string? reason=null,string? replacement=null);
 internal sealed record MultiStopRow(int sequence,string order,string customer,int cases,string arrival,int dispatched,int delivered,int returned);
-internal sealed record MultiRouteRow(string id,string facility,string source,string lot,string vehicle,string driver,string start,string end,int distanceKm,long fuelCostCents,string stage,int currentStop,int? dueTick,int movingMinutes,long distanceMetres,long accruedFuelCents,MultiStopRow[] stops,ConsolidationLeg[] legs,int? pausedTick=null,string? incident=null);
+internal sealed record MultiRouteRow(string id,string facility,string source,string lot,string vehicle,string driver,string start,string end,int distanceKm,long fuelCostCents,string stage,int currentStop,int? dueTick,int movingMinutes,long distanceMetres,long accruedFuelCents,MultiStopRow[] stops,ConsolidationLeg[] legs,int? pausedTick=null,string? incident=null,string? originalVehicle=null,int assignmentVersion=1,string? breakdownState=null);
 
 internal sealed partial class RecoveryStore
 {
     static bool MultiInstalled(SqliteConnection c,SqliteTransaction t)=>Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_multi_version'")==1;
     static void InitialiseMultiStop(SqliteConnection c,SqliteTransaction t)
     {
-        if(MultiInstalled(c,t)){Need(Num(c,t,"SELECT count(*) FROM p_multi_version WHERE version=1")==1,"MULTI_VERSION");InitialiseMultiDelay(c,t);return;}
+        if(MultiInstalled(c,t)){Need(Num(c,t,"SELECT count(*) FROM p_multi_version WHERE version=1")==1,"MULTI_VERSION");InitialiseMultiDelay(c,t);InitialiseMultiRecovery(c,t);return;}
         Exec(c,t,@"
 CREATE TABLE p_multi_version(version INTEGER PRIMARY KEY CHECK(version=1));
 CREATE TABLE p_multi_route(
@@ -46,7 +46,7 @@ CREATE VIEW p_ops_effective_booking AS
  COALESCE((SELECT h.replacement_vehicle FROM p_sim_handover h WHERE h.plan=p.id ORDER BY h.version DESC LIMIT 1),p.vehicle) AS vehicle FROM p_ops_plan_progress p
  UNION ALL SELECT id,driver,NULL,start_utc,end_utc,CASE WHEN stage='Cancelled' THEN 'Cancelled' ELSE 'Published' END,departed_utc,closed_utc,vehicle FROM p_multi_route;
 INSERT INTO p_multi_version VALUES(1);");
-        InitialiseMultiDelay(c,t);
+        InitialiseMultiDelay(c,t);InitialiseMultiRecovery(c,t);
         Need(Num(c,t,"SELECT count(*) FROM pragma_foreign_key_check")==0,"MULTI_FOREIGN_KEYS");
     }
 
@@ -54,6 +54,34 @@ INSERT INTO p_multi_version VALUES(1);");
         =>Exec(c,t,@"CREATE TABLE IF NOT EXISTS p_multi_delay(
  route TEXT PRIMARY KEY REFERENCES p_multi_route(id),paused_tick INTEGER NOT NULL CHECK(paused_tick>=0),
  reason TEXT NOT NULL CHECK(length(trim(reason)) BETWEEN 1 AND 200));");
+
+    // Additive migration: retain the published original truck and all prior action fingerprints.
+    static void InitialiseMultiRecovery(SqliteConnection c,SqliteTransaction t)
+    {
+        if(Num(c,t,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name='p_multi_breakdown'")!=0)return;
+        Exec(c,t,@"
+CREATE TABLE p_multi_breakdown(
+ id TEXT PRIMARY KEY,route TEXT NOT NULL REFERENCES p_multi_route(id),maintenance TEXT NOT NULL UNIQUE REFERENCES p_ops_maintenance(id),
+ opened_tick INTEGER NOT NULL CHECK(opened_tick>=0),repaired_tick INTEGER,resumed_tick INTEGER,handover_tick INTEGER,
+ CHECK(repaired_tick IS NULL OR repaired_tick>=opened_tick),
+ CHECK(resumed_tick IS NULL OR (repaired_tick IS NOT NULL AND resumed_tick>=repaired_tick)),
+ CHECK(handover_tick IS NULL OR (handover_tick>=opened_tick AND resumed_tick IS NULL)));
+CREATE UNIQUE INDEX p_multi_one_breakdown ON p_multi_breakdown(route) WHERE resumed_tick IS NULL AND handover_tick IS NULL;
+CREATE TABLE p_multi_handover(
+ id TEXT PRIMARY KEY,route TEXT NOT NULL REFERENCES p_multi_route(id),breakdown TEXT NOT NULL UNIQUE REFERENCES p_multi_breakdown(id),
+ version INTEGER NOT NULL CHECK(version>=2),workspace TEXT NOT NULL CHECK(workspace='W1'),old_vehicle TEXT NOT NULL,replacement_vehicle TEXT NOT NULL,
+ tick INTEGER NOT NULL CHECK(tick>=0),cases INTEGER NOT NULL CHECK(cases>=0),actor TEXT NOT NULL,evidence TEXT NOT NULL,
+ UNIQUE(route,version),CHECK(old_vehicle<>replacement_vehicle),
+ FOREIGN KEY(workspace,old_vehicle) REFERENCES p_ops_vehicle(workspace,id),
+ FOREIGN KEY(workspace,replacement_vehicle) REFERENCES p_ops_vehicle(workspace,id));
+DROP VIEW p_ops_effective_booking;
+CREATE VIEW p_ops_effective_booking AS
+ SELECT p.id,p.driver,p.trailer,p.start_utc,p.end_utc,p.status,p.departed_utc,p.closed_utc,
+ COALESCE((SELECT h.replacement_vehicle FROM p_sim_handover h WHERE h.plan=p.id ORDER BY h.version DESC LIMIT 1),p.vehicle) AS vehicle FROM p_ops_plan_progress p
+ UNION ALL SELECT r.id,r.driver,NULL,r.start_utc,r.end_utc,CASE WHEN r.stage='Cancelled' THEN 'Cancelled' ELSE 'Published' END,r.departed_utc,r.closed_utc,
+ COALESCE((SELECT h.replacement_vehicle FROM p_multi_handover h WHERE h.route=r.id ORDER BY h.version DESC LIMIT 1),r.vehicle) FROM p_multi_route r;");
+        Need(Num(c,t,"SELECT count(*) FROM pragma_foreign_key_check")==0,"MULTI_RECOVERY_FOREIGN_KEYS");
+    }
 
     static MultiRouteRow[] ReadMultiRoutes(SqliteConnection c,SqliteTransaction t)
     {
@@ -71,11 +99,11 @@ INSERT INTO p_multi_version VALUES(1);");
             var id=r.GetString(0);if(!legs.TryGetValue(id,out var a))legs[id]=a=[];
             a.Add(new(r.GetString(1),r.GetString(2),r.GetInt32(3),r.GetInt32(4)));
         }
-        using(var cmd=Command(c,t,"SELECT id,facility,source,lot,vehicle,driver,start_utc,end_utc,distance_km,litres_per_100,price_cents,stage,current_stop,due_tick,moving_minutes,distance_metres,fuel_cents,d.paused_tick,d.reason FROM p_multi_route LEFT JOIN p_multi_delay d ON d.route=p_multi_route.id ORDER BY start_utc,id"))
+        using(var cmd=Command(c,t,"SELECT r.id,r.facility,r.source,r.lot,e.vehicle,r.driver,r.start_utc,r.end_utc,r.distance_km,r.litres_per_100,r.price_cents,r.stage,r.current_stop,r.due_tick,r.moving_minutes,r.distance_metres,r.fuel_cents,d.paused_tick,d.reason,r.vehicle,COALESCE((SELECT MAX(h.version) FROM p_multi_handover h WHERE h.route=r.id),1),(SELECT CASE WHEN b.repaired_tick IS NULL THEN 'Repair required' ELSE 'Cleared for rescreening' END FROM p_multi_breakdown b WHERE b.route=r.id AND b.resumed_tick IS NULL AND b.handover_tick IS NULL) FROM p_multi_route r JOIN p_ops_effective_booking e ON e.id=r.id LEFT JOIN p_multi_delay d ON d.route=r.id ORDER BY r.start_utc,r.id"))
         using(var r=cmd.ExecuteReader())while(r.Read()){
             var id=r.GetString(0);var km=r.GetInt32(8);
             Need(stops.ContainsKey(id)&&stops[id].Count==2&&legs.ContainsKey(id)&&legs[id].Count==3,"MULTI_ROUTE_SHAPE");
-            list.Add(new(id,r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6),r.GetString(7),km,((long)km*r.GetInt32(9)*10*r.GetInt32(10)+500)/1000,r.GetString(11),r.GetInt32(12),r.IsDBNull(13)?null:r.GetInt32(13),r.GetInt32(14),r.GetInt64(15),r.GetInt64(16),stops[id].ToArray(),legs[id].ToArray(),r.IsDBNull(17)?null:r.GetInt32(17),r.IsDBNull(18)?null:r.GetString(18)));
+            list.Add(new(id,r.GetString(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetString(5),r.GetString(6),r.GetString(7),km,((long)km*r.GetInt32(9)*10*r.GetInt32(10)+500)/1000,r.GetString(11),r.GetInt32(12),r.IsDBNull(13)?null:r.GetInt32(13),r.GetInt32(14),r.GetInt64(15),r.GetInt64(16),stops[id].ToArray(),legs[id].ToArray(),r.IsDBNull(17)?null:r.GetInt32(17),r.IsDBNull(18)?null:r.GetString(18),r.GetString(19),r.GetInt32(20),r.IsDBNull(21)?null:r.GetString(21)));
         }
         return list.ToArray();
     }
@@ -108,7 +136,7 @@ VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,rout
         foreach(var stop in route.stops)Exec(c,t,"INSERT INTO p_multi_stop(route,sequence,order_id,customer,workspace,cases,arrival_utc) VALUES($p0,$p1,$p2,$p3,'W1',$p4,$p5)",id,stop.sequence,stop.order,stop.customer,stop.cases,stop.arrival);
         for(int i=0;i<route.legs.Length;i++){var leg=route.legs[i];Exec(c,t,"INSERT INTO p_multi_leg VALUES($p0,$p1,$p2,$p3,$p4,$p5)",id,i+1,leg.from,leg.to,leg.km,leg.minutes);}
         Exec(c,t,"INSERT INTO p_multi_request VALUES($p0,$p1,$p2)",id,fp,id);
-        MultiLog(c,t,id,SimTick(c,t),"publish",null,"Fictional route reserved; no departure or stock movement",actor);
+        MultiLog(c,t,id,SimTick(c,t),"publish",null,"Route reserved; no departure or stock movement",actor);
         t.Commit();return ("committed",200);
     }
     static void MultiMovement(SqliteConnection c,SqliteTransaction t,MultiRouteRow route,int stop,string kind,int cases,string source,string destination,string actor,string now)
@@ -119,24 +147,56 @@ VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,rout
     }
     internal (string outcome,int status) ChangeMultiStop(MultiAction a,string actor)
     {
-        if(!Guid.TryParse(a.id,out var op)||!Guid.TryParse(a.route,out var rid)||!a.confirmed||a.kind is not ("cancel" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "resume"))return ("invalid_input",400);
-        if(a.kind is "deliver" or "return"?a.cases<1||a.stop is <1 or >2:a.cases!=0||a.stop!=0)return ("invalid_input",400);
+        if(!Guid.TryParse(a.id,out var op)||!Guid.TryParse(a.route,out var rid)||!a.confirmed||a.kind is not ("cancel" or "start" or "deliver" or "leave" or "return" or "close" or "delay" or "resume" or "breakdown" or "repair" or "handover"))return ("invalid_input",400);
+        if(a.kind is "deliver" or "return"?a.cases<1||a.stop is <1 or >2:a.kind=="handover"?a.cases<0||a.stop!=0:a.cases!=0||a.stop!=0)return ("invalid_input",400);
         var reason=a.reason?.Trim()??"";
-        if(a.kind=="delay"?(reason.Length<1||reason.Length>200):a.reason is not null)return ("invalid_input",400);
+        if(a.kind is "delay" or "breakdown" or "repair" or "handover"?(reason.Length<1||reason.Length>200):a.reason is not null)return ("invalid_input",400);
+        if(a.kind=="handover"?string.IsNullOrWhiteSpace(a.replacement)||a.replacement.Length>100:a.replacement is not null)return ("invalid_input",400);
         var id=op.ToString("D");var routeId=rid.ToString("D");
         // Preserve existing committed action fingerprints when the new optional field is absent.
-        var fp=a.reason is null?Hash(JsonSerializer.Serialize(new{action=new{a.id,a.route,a.kind,a.stop,a.cases,a.expectedTick,a.confirmed},actor})):Hash(JsonSerializer.Serialize(new{action=a,actor}));
+        var fp=a.replacement is not null?Hash(JsonSerializer.Serialize(new{action=a,actor})):a.reason is null?Hash(JsonSerializer.Serialize(new{action=new{a.id,a.route,a.kind,a.stop,a.cases,a.expectedTick,a.confirmed},actor})):Hash(JsonSerializer.Serialize(new{action=new{a.id,a.route,a.kind,a.stop,a.cases,a.expectedTick,a.confirmed,a.reason},actor}));
         using var c=Open();using var t=c.BeginTransaction(deferred:false);
         if(MultiReplay(c,t,id,fp) is { } replay)return replay;
         var tick=SimTick(c,t);if(a.expectedTick!=tick)return ("clock_changed",409);
         var route=ReadMultiRoutes(c,t).SingleOrDefault(r=>r.id==routeId);
         if(route is null||route.stage is "Closed" or "Cancelled")return ("invalid_reference",409);
         var now=DateTimeOffset.UtcNow.ToString("o");
-        if(a.kind=="delay"){
+        if(a.kind=="breakdown"){
+            if(route.dueTick is null||route.pausedTick is not null)return ("invalid_incident",409);
+            if(!VehicleAvailable(c,t,route.vehicle,route.facility,"Truck")||Num(c,t,"SELECT count(*) FROM p_ops_maintenance WHERE workspace='W1' AND vehicle=$p0 AND closed_utc IS NULL",route.vehicle)!=0)return ("resource_unavailable",409);
+            Exec(c,t,"INSERT INTO p_ops_maintenance VALUES($p0,'W1',$p1,$p2,$p3,NULL)",id,route.vehicle,"Simulated breakdown: "+reason,now);
+            Exec(c,t,"UPDATE p_ops_vehicle SET availability='Maintenance' WHERE workspace='W1' AND id=$p0",route.vehicle);
+            Exec(c,t,"INSERT INTO p_multi_breakdown(id,route,maintenance,opened_tick) VALUES($p0,$p1,$p0,$p2)",id,routeId,tick);
+            Exec(c,t,"INSERT INTO p_multi_delay VALUES($p0,$p1,$p2)",routeId,tick,reason);
+        }else if(a.kind=="repair"){
+            if(route.breakdownState!="Repair required"||route.pausedTick is null)return ("invalid_incident",409);
+            var maintenance=Scalar(c,t,"SELECT maintenance FROM p_multi_breakdown WHERE route=$p0 AND resumed_tick IS NULL AND handover_tick IS NULL AND repaired_tick IS NULL",routeId);
+            if(Scalar(c,t,"SELECT availability FROM p_ops_vehicle WHERE workspace='W1' AND id=$p0",route.vehicle)!="Maintenance"||Exec(c,t,"UPDATE p_ops_maintenance SET closed_utc=$p0 WHERE id=$p1 AND vehicle=$p2 AND closed_utc IS NULL",now,maintenance,route.vehicle)!=1)return ("resource_unavailable",409);
+            Exec(c,t,"UPDATE p_ops_vehicle SET availability='Unavailable' WHERE workspace='W1' AND id=$p0",route.vehicle);
+            Exec(c,t,"UPDATE p_multi_breakdown SET repaired_tick=$p0 WHERE route=$p1 AND resumed_tick IS NULL AND handover_tick IS NULL",tick,routeId);
+        }else if(a.kind=="handover"){
+            if(route.breakdownState is null||route.pausedTick is null||route.dueTick is null||a.replacement==route.vehicle)return ("invalid_handover",409);
+            var replacement=a.replacement!;
+            var remaining=route.stops.Sum(s=>s.dispatched-s.delivered-s.returned);
+            if(a.cases!=remaining||CasesAt(c,t,route.lot,TransitLocation)<remaining)return ("handover_custody_mismatch",409);
+            if(!ActiveCustody(c,t,route.source)||!VehicleAvailable(c,t,replacement,route.facility,"Truck")||!DriverAvailable(c,t,route.driver,route.facility,route.end)||Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",route.driver,route.start,route.end)!=1||remaining>CargoLimit(c,t,replacement,null,route.lot))return ("resource_unavailable",409);
+            if(ResourceBooked(c,t,replacement)||Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE id<>$p0 AND status='Published' AND closed_utc IS NULL AND departed_utc IS NOT NULL AND driver=$p1",routeId,route.driver)>0)return ("resource_overlap",409);
+            var breakdown=Scalar(c,t,"SELECT id FROM p_multi_breakdown WHERE route=$p0 AND resumed_tick IS NULL AND handover_tick IS NULL",routeId);
+            if(breakdown.Length==0)return ("invalid_handover",409);
+            Exec(c,t,"INSERT INTO p_multi_handover VALUES($p0,$p1,$p2,$p3,'W1',$p4,$p5,$p6,$p7,$p8,$p9)",id,routeId,breakdown,route.assignmentVersion+1,route.vehicle,replacement,tick,remaining,actor,reason);
+            Exec(c,t,"UPDATE p_multi_breakdown SET handover_tick=$p0 WHERE id=$p1",tick,breakdown);
+            Exec(c,t,"UPDATE p_multi_route SET due_tick=due_tick+$p0 WHERE id=$p1",tick-route.pausedTick.Value,routeId);
+            Exec(c,t,"DELETE FROM p_multi_delay WHERE route=$p0",routeId);
+        }else if(a.kind=="delay"){
             if(route.dueTick is null||route.pausedTick is not null)return ("invalid_incident",409);
             Exec(c,t,"INSERT INTO p_multi_delay VALUES($p0,$p1,$p2)",routeId,tick,reason);
         }else if(a.kind=="resume"){
             if(route.pausedTick is null||route.dueTick is null)return ("invalid_incident",409);
+            if(route.breakdownState=="Repair required")return ("repair_required",409);
+            if(route.breakdownState=="Cleared for rescreening"){
+                if(Num(c,t,"SELECT count(*) FROM p_ops_maintenance WHERE workspace='W1' AND vehicle=$p0 AND closed_utc IS NULL",route.vehicle)!=0||Exec(c,t,"UPDATE p_ops_vehicle SET availability='Available' WHERE workspace='W1' AND id=$p0 AND availability='Unavailable'",route.vehicle)!=1)return ("resource_unavailable",409);
+                Exec(c,t,"UPDATE p_multi_breakdown SET resumed_tick=$p0 WHERE route=$p1 AND resumed_tick IS NULL AND handover_tick IS NULL AND repaired_tick IS NOT NULL",tick,routeId);
+            }
             if(!ActiveCustody(c,t,route.source)||!VehicleAvailable(c,t,route.vehicle,route.facility,"Truck")||!DriverAvailable(c,t,route.driver,route.facility,route.end)||Num(c,t,"SELECT count(*) FROM p_ops_shift WHERE driver=$p0 AND start_utc<=$p1 AND end_utc>=$p2",route.driver,route.start,route.end)!=1||route.stops.Sum(s=>s.dispatched-s.delivered-s.returned)>CargoLimit(c,t,route.vehicle,null,route.lot))return ("resource_unavailable",409);
             if(Num(c,t,@"SELECT count(*) FROM p_ops_effective_booking WHERE id<>$p0 AND status='Published' AND closed_utc IS NULL AND departed_utc IS NOT NULL AND (vehicle=$p1 OR trailer=$p1 OR driver=$p2)",routeId,route.vehicle,route.driver)>0)return ("resource_overlap",409);
             Exec(c,t,"UPDATE p_multi_route SET due_tick=due_tick+$p0 WHERE id=$p1",tick-route.pausedTick.Value,routeId);
@@ -173,7 +233,7 @@ VALUES($p0,'W1',$p1,$p2,$p3,$p4,$p5,$p6,$p7,$p8,$p9,$p10,'Published',1)",id,rout
             Exec(c,t,a.kind=="deliver"?"UPDATE p_multi_stop SET delivered=delivered+$p0 WHERE route=$p1 AND sequence=$p2":"UPDATE p_multi_stop SET returned=returned+$p0 WHERE route=$p1 AND sequence=$p2",a.cases,routeId,a.stop);
         }
         Exec(c,t,"INSERT INTO p_multi_request VALUES($p0,$p1,$p2)",id,fp,routeId);
-        MultiLog(c,t,routeId,tick,a.kind,a.stop==0?null:a.stop,a.kind=="delay"?"Fictional delay: "+reason+"; custody unchanged":a.kind=="resume"?"Delay cleared; same resources re-screened; custody unchanged":a.cases==0?"Confirmed fictional route action":a.cases+" cases confirmed",actor);
+        MultiLog(c,t,routeId,tick,a.kind,a.stop==0?null:a.stop,a.kind=="breakdown"?"Breakdown: "+reason+"; maintenance opened; custody unchanged":a.kind=="repair"?"Inspection recorded: "+reason+"; still paused":a.kind=="handover"?$"Assignment v{route.assignmentVersion+1}: {route.vehicle} to {a.replacement}; {a.cases} cases confirmed; {reason}":a.kind=="delay"?"Delay: "+reason+"; custody unchanged":a.kind=="resume"?"Incident cleared; same resources re-screened; custody unchanged":a.cases==0?"Confirmed route action":a.cases+" cases confirmed",actor);
         t.Commit();return ("committed",200);
     }
     static void AdvanceMultiStop(SqliteConnection c,SqliteTransaction t,int tick,int target)

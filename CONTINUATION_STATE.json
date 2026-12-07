@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D242-AUTHENTIC-OPERATOR-IDENTITY",
-    "parent_sha": "268a85c6932ad71d00ee26ea1d342cdeae39fac6",
+    "id": "D240-P4-MULTI-STOP-RECOVERY",
+    "parent_sha": "459dd803ac0c0f5f5b92b750b3003a0771555c1a",
     "date": "2026-12-07",
-    "scope": "Record owner direction on authentic company identity and operator-facing language; no source or acceptance change.",
+    "scope": "Additive persistent multi-stop breakdown, repair, effective booking and versioned replacement; operator controls and focused L12 integration source.",
     "state": "RECONCILED"
   },
   "phase": {
@@ -184,22 +184,19 @@
   "task": {
     "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
     "status": "READY",
-    "scope": "Extend fictional multi-stop incident recovery to breakdown, repair and validated replacement with custody, telemetry and effective booking preservation.",
-    "next_action": "Implement multi-stop breakdown/replacement recovery using D242 professional operator terminology, then geographic movement, unified BI, stronger routing and coherent company identity/UX refinement before consolidated physical tests.",
+    "scope": "Verify two-stop breakdown/repair/handover, custody, shared effective booking, replay and backup.",
+    "next_action": "Request Integration CI16; reconcile L12 and all retained groups, correct defects, then browser recovery workflow, geography, unified BI and stronger routing; D242 identity refinement before owner handoff.",
     "read": [
-      "docs/engineering/P3_P4_MULTI_STOP_BROWSER_SLICE_18.md",
+      "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
-      "src/LaPioche.Recovery/JourneyHandover.cs",
-      "src/LaPioche.Recovery/JourneySimulation.cs",
-      "docs/company/PRODUCT_VISION.md",
-      "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md"
+      "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Browser CI13 PASS_CONSUMED: M01–M03 and independent persisted server oracle; 28 retained, 7 operational and 5 scale groups; no physical or provider acceptance.",
-      "D242 owner direction recorded: authentic branded operational identity, no repeated fictional prefixes; retain truthful simulation/estimation disclosure, stable data and rights holds."
+      "Browser CI13 PASS_CONSUMED; D242 owner identity direction retained.",
+      "Slice 19 recovery source not yet compiled or executed."
     ],
     "history": {
-      "commit": "fa2521623eb6930ef75bee8bec57c388a521c9cf",
+      "commit": "459dd803ac0c0f5f5b92b750b3003a0771555c1a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

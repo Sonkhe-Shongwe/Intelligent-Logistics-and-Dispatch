@@ -186,6 +186,44 @@ internal static partial class CiSynthetic
         var arrived=resumedStore.ReadSimulation().multiRoutes!.Single();
         Need(arrived.stage=="At stop"&&arrived.currentStop==1&&arrived.pausedTick is null&&arrived.distanceMetres==40000&&arrived.movingMinutes==80&&arrived.stops.All(s=>s.delivered==0),"L11_ARRIVAL_PARITY");
         Console.WriteLine("P5_SCALE_PASS L11_TWO_STOP_DELAY_REOPEN_RESUME");
+        // Isolated continuation after first arrival. Two incidents on one route, with
+        // partial first-stop delivery before the replacement and no stock transfer on handover.
+        var recoveryPath=Path.Combine(dir,"multi-recovery.db");
+        using(var source=new SqliteConnection(Connection(delayedPath)))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=recoveryPath,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        var recovery=new RecoveryStore(Connection(recoveryPath),fixture,hash);Init(recovery);
+        var original=arrived.vehicle;
+        Need(recovery.ChangeMultiStop(Action("deliver",180,1,16),actor).status==200&&recovery.ChangeMultiStop(Action("leave",180),actor).status==200,"L12_FIRST_STOP");
+        Need(recovery.ChangeSimulation(new(Id(),"advance",null,20,0,180,true,null),actor).status==200,"L12_MOVE");
+        var breakdown=Action("breakdown",200) with{reason="Engine fault"};
+        Need(recovery.ChangeMultiStop(breakdown,actor).status==200&&recovery.ChangeMultiStop(breakdown,actor).outcome=="already_committed","L12_BREAKDOWN_REPLAY");
+        var broken=recovery.ReadSimulation().multiRoutes!.Single();
+        Need(broken.breakdownState=="Repair required"&&broken.pausedTick==200&&recovery.ReadResources().vehicles.Single(v=>v.id==original).availability=="Maintenance"&&recovery.ReadAnalytics().openBreakdowns==1,"L12_BREAKDOWN");
+        Need(recovery.ChangeResource(new("maintenance_complete",original,"Bypass",null)).status==409&&recovery.ChangeMultiStop(Action("resume",200),actor).status==409,"L12_GUARDS");
+        Need(recovery.ChangeSimulation(new(Id(),"advance",null,30,0,200,true,null),actor).status==200,"L12_PAUSE");
+        Need(recovery.ChangeMultiStop(Action("repair",230) with{reason="Inspection passed"},actor).status==200,"L12_REPAIR");
+        Need(recovery.ReadSimulation().multiRoutes!.Single().breakdownState=="Cleared for rescreening"&&recovery.ReadResources().vehicles.Single(v=>v.id==original).availability=="Unavailable","L12_STILL_HELD");
+        Need(recovery.ChangeMultiStop(Action("resume",230),actor).status==200,"L12_RESUME");
+        Need(recovery.ReadSimulation().multiRoutes!.Single().dueTick==350&&recovery.ReadResources().vehicles.Single(v=>v.id==original).availability=="Available","L12_RESUME_DUE");
+        Need(recovery.ChangeSimulation(new(Id(),"advance",null,10,0,230,true,null),actor).status==200,"L12_MOVE_AGAIN");
+        Need(recovery.ChangeMultiStop(Action("breakdown",240) with{reason="Second fault"},actor).status==200,"L12_SECOND_BREAKDOWN");
+        var beforeSwap=recovery.ReadSimulation().multiRoutes!.Single();
+        var replacement=recovery.ReadResources().vehicles.First(v=>v.id!=original&&v.facility==beforeSwap.facility&&v.category=="Truck"&&v.eligible).id;
+        var transfer=Action("handover",270) with{replacement=replacement,cases=14,reason="Cargo and inspection confirmed"};
+        Need(recovery.ChangeSimulation(new(Id(),"advance",null,30,0,240,true,null),actor).status==200,"L12_SECOND_PAUSE");
+        var reopenedRecovery=new RecoveryStore(Connection(recoveryPath),fixture,hash);Init(reopenedRecovery);
+        Need(reopenedRecovery.ChangeMultiStop(transfer with{cases=13},actor).status==409&&reopenedRecovery.ChangeMultiStop(transfer with{replacement=original},actor).status==409,"L12_HANDOVER_GUARDS");
+        Need(reopenedRecovery.ChangeMultiStop(transfer,actor).status==200&&reopenedRecovery.ChangeMultiStop(transfer,actor).outcome=="already_committed"&&reopenedRecovery.ChangeMultiStop(transfer with{reason="Changed"},actor).status==409,"L12_HANDOVER_REPLAY");
+        var swapped=reopenedRecovery.ReadSimulation().multiRoutes!.Single();var swapBi=reopenedRecovery.ReadAnalytics();
+        Need(swapped.vehicle==replacement&&swapped.originalVehicle==original&&swapped.assignmentVersion==2&&swapped.pausedTick is null&&swapped.breakdownState is null&&swapped.dueTick==380&&swapped.distanceMetres==beforeSwap.distanceMetres&&swapped.accruedFuelCents==beforeSwap.accruedFuelCents&&swapBi.stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==14&&swapBi.openBreakdowns==0&&swapBi.fleet.Single(x=>x.id==replacement).booked&&!swapBi.fleet.Single(x=>x.id==original).booked&&reopenedRecovery.ReadResources().vehicles.Single(v=>v.id==original).availability=="Maintenance","L12_HANDOVER_PARITY");
+        Need(reopenedRecovery.ChangeResource(new("unavailable",replacement,null,null)).status==409,"L12_REPLACEMENT_BOOKING");
+        Need(reopenedRecovery.ChangeSimulation(new(Id(),"advance",null,110,0,270,true,null),actor).status==200&&reopenedRecovery.ReadSimulation().multiRoutes!.Single().stage=="At stop","L12_ARRIVAL");
+        Need(reopenedRecovery.ChangeMultiStop(Action("deliver",380,2,10),actor).status==200&&reopenedRecovery.ChangeMultiStop(Action("leave",380),actor).status==200,"L12_SECOND_STOP");
+        Need(reopenedRecovery.ChangeSimulation(new(Id(),"advance",null,180,0,380,true,null),actor).status==200&&reopenedRecovery.ChangeMultiStop(Action("return",560,1,4),actor).status==200&&reopenedRecovery.ChangeMultiStop(Action("close",560),actor).status==200,"L12_CLOSE");
+        var recovered=reopenedRecovery.ReadSimulation().multiRoutes!.Single();var recoveredBi=reopenedRecovery.ReadAnalytics();
+        Need(recovered.stage=="Closed"&&recovered.movingMinutes==400&&recovered.distanceMetres==310000&&recovered.accruedFuelCents==218240&&recovered.stops.Sum(s=>s.delivered)==26&&recovered.stops.Sum(s=>s.returned)==4&&recoveredBi.stock.Sum(s=>s.cases)==2660&&recoveredBi.stock.Where(s=>s.custody=="Transit").Sum(s=>s.cases)==0&&!recoveredBi.fleet.Single(x=>x.id==replacement).booked&&reopenedRecovery.CreateOperationalBackup(Connection(recoveryPath),fixture,hash).status=="verified","L12_CLOSE_PARITY");
+        Console.WriteLine("P5_SCALE_PASS L12_TWO_STOP_BREAKDOWN_REPAIR_HANDOVER");
 
         // Exceed the 150-order cap and ensure every omitted case remains visible.
         var limitPath=Path.Combine(dir,"limited.db");
@@ -248,6 +286,6 @@ internal static partial class CiSynthetic
         var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
         Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
         Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
-        Console.WriteLine("P5_SCALE_TOTAL groups=11 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+        Console.WriteLine("P5_SCALE_TOTAL groups=12 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
     }
 }

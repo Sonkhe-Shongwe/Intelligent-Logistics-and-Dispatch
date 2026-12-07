@@ -549,7 +549,7 @@ function renderJourneyBoard(){
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
     simulation=null;closeJourneyGeography();replayBefore=null;journeyPage=0;
-    for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-feedback").textContent="";
+    for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
     $("sim-board-status").textContent="Awaiting authorised journeys";$("sim-map").replaceChildren();delete $("sim-map").dataset.virtualTick;$("sim-map-select").replaceChildren();$("sim-map-select").disabled=true;$("sim-map-status").textContent="Awaiting authorised journeys";$("sim-map-detail").textContent="No authorised journey selected.";clearJourneyDraft();$("sim-inspection").checked=false;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
@@ -560,19 +560,24 @@ function clearSimulation(message="Awaiting authorised simulation"){
 }
 function multiControls(){
     const route=(simulation?.multiRoutes??[]).find(r=>r.id===$("multi-route").value);
-    const allowed=route?.pausedTick!=null?["resume"]:route?.stage==="Published"?["start","cancel"]:route?.stage==="At stop"?["deliver","leave"]:route?.stage==="At depot"?["return","close"]:route?.dueTick!=null?["delay"]:[];
-    inventoryOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report fictional journey delay",resume:"Re-screen same resources and resume"}[x.id]));
-    const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return";
+    const allowed=route?.pausedTick!=null?(route.breakdownState==="Repair required"?["repair","handover"]:route.breakdownState?["resume","handover"]:["resume"]):route?.stage==="Published"?["start","cancel"]:route?.stage==="At stop"?["deliver","leave"]:route?.stage==="At depot"?["return","close"]:route?.dueTick!=null?["delay","breakdown"]:[];
+    inventoryOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report journey delay",breakdown:"Report vehicle breakdown",repair:"Record repair and inspection",resume:"Re-screen same resources and resume",handover:"Confirm replacement vehicle and cargo"}[x.id]));
+    const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return",handover=kind==="handover",reason=["delay","breakdown","repair","handover"].includes(kind);
     const stops=quantity?(route?.stops??[]).filter(s=>kind==="deliver"?s.sequence===route.currentStop&&s.dispatched>s.delivered+s.returned:s.dispatched>s.delivered+s.returned):[];
     inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>s.customer+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
-    $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity;
-    $("multi-reason").disabled=kind!=="delay";$("multi-reason").required=kind==="delay";$("multi-reason").value="";
-    $("multi-cases").value=quantity?"":"0";$("multi-cases").min=quantity?"1":"0";$("multi-cases").max=String(quantity?(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.dispatched??0)-(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.delivered??0)-(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.returned??0):0);$("multi-confirm").checked=false;
-    $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0));controls();
+    const remaining=handover?route.stops.reduce((n,s)=>n+s.dispatched-s.delivered-s.returned,0):0;
+    const selected=stops.find(s=>String(s.sequence)===$("multi-stop").value);
+    const candidates=handover?(operationalResources?.vehicles??[]).filter(v=>v.id!==route.vehicle&&v.facility===route.facility&&v.category==="Truck"&&v.eligible):[];
+    inventoryOptions("multi-replacement",[{id:"",name:"Select replacement"},...candidates],v=>v.id?v.id+" · "+v.name:v.name);
+    $("multi-replacement").disabled=!handover;$("multi-replacement").required=handover;$("multi-replacement").value="";
+    $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity&&!handover;
+    $("multi-reason").disabled=!reason;$("multi-reason").required=reason;$("multi-reason").value="";
+    $("multi-cases").value=quantity?"":String(remaining);$("multi-cases").min=String(handover?remaining:quantity?1:0);$("multi-cases").max=String(handover?remaining:selected?selected.dispatched-selected.delivered-selected.returned:0);$("multi-confirm").checked=false;
+    $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0)&&(!handover||candidates.length>0));controls();
 }
 function renderMultiJourneys(){
     const routes=simulation?.multiRoutes??[];
-    directoryRows("multi-journeys",routes.map(r=>[r.id.slice(0,8),r.vehicle,r.pausedTick!=null?"Delayed: "+r.incident:r.stage,r.currentStop,r.pausedTick!=null?"Paused":r.dueTick??"—",r.stops.map(s=>s.customer+": "+s.delivered+"/"+s.dispatched+" accepted, "+s.returned+" returned").join(" · "),(r.distanceMetres/1000).toFixed(2),(r.accruedFuelCents/100).toFixed(2)]),8);
+    directoryRows("multi-journeys",routes.map(r=>[r.id.slice(0,8),r.vehicle+(r.assignmentVersion>1?" (v"+r.assignmentVersion+")":""),r.pausedTick!=null?(r.breakdownState??"Delayed")+": "+r.incident:r.stage,r.currentStop,r.pausedTick!=null?"Paused":r.dueTick??"—",r.stops.map(s=>s.customer+": "+s.delivered+"/"+s.dispatched+" accepted, "+s.returned+" returned").join(" · "),(r.distanceMetres/1000).toFixed(2),(r.accruedFuelCents/100).toFixed(2)]),8);
     inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+r.vehicle+" · "+(r.pausedTick!=null?"Delayed":r.stage));
     multiControls();
 }
@@ -932,16 +937,17 @@ if(inventoryEnabled){
     $("multi-route").addEventListener("change",multiControls);
     $("multi-kind").addEventListener("change",multiControls);
     $("multi-stop").addEventListener("change",multiControls);
+    $("multi-replacement").addEventListener("change",()=>$("multi-confirm").checked=false);
     $("multi-action-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("multi-route").value||!$("multi-confirm").checked)return;
         const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return";
-        const body={id:crypto.randomUUID(),route:$("multi-route").value,kind,stop:quantity?Number($("multi-stop").value):0,cases:quantity?Number($("multi-cases").value):0,expectedTick:simulation.tick,confirmed:true,...(kind==="delay"?{reason:$("multi-reason").value}: {})};
+        const body={id:crypto.randomUUID(),route:$("multi-route").value,kind,stop:quantity?Number($("multi-stop").value):0,cases:quantity||kind==="handover"?Number($("multi-cases").value):0,expectedTick:simulation.tick,confirmed:true,...(["delay","breakdown","repair","handover"].includes(kind)?{reason:$("multi-reason").value}: {}),...(kind==="handover"?{replacement:$("multi-replacement").value}:{})};
         paceStop();action(async()=>{await refreshToken();const r=await request("/api/multi-stop/W1/action","POST",body);if(denied(r))return;const message=r.status===200?"Multi-stop action committed.":"Action not committed: "+(r.data?.outcome??"unavailable");await show(message,r.status===200?"success":"warning");if(current==="ready")$("multi-feedback").textContent=message;});
     });
     $("multi-offer").addEventListener("change",()=>$("multi-publish-confirm").checked=false);
     $("multi-publish-form").addEventListener("submit",ev=>{ev.preventDefault();const route=optimisePreview?.consolidation?.routes[Number($("multi-offer").value)];
         if(!route||!optimiseInputs||!$("multi-publish-confirm").checked)return;
         const body={id:crypto.randomUUID(),request:{...optimiseInputs,fingerprint:optimisePreview.fingerprint},route,confirmed:true};
-        action(async()=>{await refreshToken();const r=await request("/api/multi-stop/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected fictional two-stop route published; other preview trips not published.":"Route not published: "+(r.data?.outcome??"unavailable");await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});
+        action(async()=>{await refreshToken();const r=await request("/api/multi-stop/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected two-stop route published; other preview trips not published.":"Route not published: "+(r.data?.outcome??"unavailable");await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});
     });
     $("opt-export").addEventListener("click",()=>{
         if(!optimisePreview||!optimiseInputs||current!=="ready")return;

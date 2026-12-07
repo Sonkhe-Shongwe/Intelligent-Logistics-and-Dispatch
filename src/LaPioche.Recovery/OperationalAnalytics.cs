@@ -39,7 +39,7 @@ FROM p_ops_vehicle o JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id W
         using(var r=cmd.ExecuteReader())while(r.Read())fleet.Add(new(r.GetString(0),r.GetString(1),r.GetString(2),r.GetInt64(3)==1,r.GetInt64(4)==1));
         var tick=SimTick(c,t);
         var result=new BiData(cutoff,tick,orders.ToArray(),trips.ToArray(),stock.ToArray(),fleet.ToArray(),
-            Num(c,t,"SELECT count(*) FROM p_sim_breakdown WHERE resumed_tick IS NULL AND handover_tick IS NULL"),
+            Num(c,t,"SELECT count(*) FROM p_sim_breakdown WHERE resumed_tick IS NULL AND handover_tick IS NULL")+(MultiInstalled(c,t)?Num(c,t,"SELECT count(*) FROM p_multi_breakdown WHERE resumed_tick IS NULL AND handover_tick IS NULL"):0),
             Num(c,t,"SELECT count(*) FROM p_sim_journey WHERE paused_tick IS NOT NULL")+(MultiInstalled(c,t)?Num(c,t,"SELECT count(*) FROM p_multi_delay"):0),ReadCostVersions(c,t),ReadRecoveryMetrics(c,t,tick),ReadMultiRoutes(c,t));
         t.Commit();return result;
     }
