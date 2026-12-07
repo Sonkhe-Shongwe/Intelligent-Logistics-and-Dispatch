@@ -57,3 +57,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [CI32 actual visual evidence](continuation/BROWSER_CI_32_RESULT.json) and [slice 39 shared workspace composition](engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md).
 
 [Slice 40 operational map and journey board context](engineering/P6_PRODUCT_EXPERIENCE_SLICE_40.md).
+
+[Slice 41 analytical storytelling](engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md) completes the second development-first source batch.

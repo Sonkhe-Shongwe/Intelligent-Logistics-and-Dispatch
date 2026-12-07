@@ -399,6 +399,11 @@ try {
         need(await evaluate(text("bi-demand","360")+' && '+text("bi-delivered","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-cost-km","N/A")),"OP_INITIAL_KPI");
         need(await evaluate('!document.getElementById("bi-pane-service").hidden && document.getElementById("bi-pane-cost").hidden && document.getElementById("bi-pane-recovery").hidden'),"OP_BI_SERVICE_FOCUS");
         await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("bi-view-service").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="analytics-toolbar-slot"'),"OP_BI_FIRST_VIEW");await visualEvidence("analytics-1366x768");
+        need(await evaluate('document.querySelectorAll("#bi-facility-bars .bi-demand-row").length>1 && document.querySelectorAll("#bi-facility-bars .bi-drill").length===document.querySelectorAll("#bi-facility-bars .bi-demand-row").length'),"OP_BI_RANKED_DEMAND");
+        const drillFacility=await evaluate('document.querySelector("#bi-facility-bars .bi-demand-row").dataset.facility');
+        await evaluate('document.querySelector("#bi-facility-bars .bi-drill").click()');
+        need(await evaluate('document.getElementById("bi-facility").value==='+JSON.stringify(drillFacility)+' && document.querySelectorAll("#bi-facility-bars .bi-demand-row").length===1 && document.activeElement.id==="bi-facility"'),"OP_BI_EXACT_DRILL");
+        await click("bi-reset");
         await click("bi-view-recovery");need(await evaluate('!document.getElementById("bi-pane-recovery").hidden && document.getElementById("bi-pane-service").hidden && document.getElementById("bi-demand").textContent==="360"'),"OP_BI_RECOVERY_SCOPE");await click("bi-view-service");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("360 outstanding") && !document.getElementById("bi-order-detail").open && !document.getElementById("bi-export-orders").disabled'),"OP_BI_DECISION_BRIEF");
         await choose("bi-facility","NAT-FAC-001");await choose("bi-lot","LOT-001");
@@ -410,6 +415,7 @@ try {
         need(typeof orders==="string"&&orders.trim().split(/\r?\n/).length===2&&orders.includes('"NAT-FAC-001"')&&orders.includes('"20"')&&!orders.includes('"NAT-FAC-002"'),"OP_ORDER_CSV");
         await choose("bi-lot","LOT-003");
         await waitExpr(text("bi-demand","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-scope-count","0 order records · 0 trip records")+' && document.querySelectorAll("#bi-orders tr").length===1 && document.querySelector("#bi-orders tr").cells.length===1 && document.querySelector("#bi-orders td").colSpan===10 && document.querySelector("#bi-orders td").textContent==="No matching records"',"OP_EMPTY");
+        need(await evaluate('document.getElementById("bi-facility-bars").textContent==="No matching demand" && document.querySelectorAll("#bi-facility-bars .bi-drill").length===0'),"OP_BI_DRILL_EMPTY");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("No non-cancelled orders") && document.getElementById("bi-cost-brief").textContent.includes("No non-cancelled trips")'),"OP_BI_EMPTY_BRIEF");
         const emptyOrders=await csv("bi-export-orders");
         need(typeof emptyOrders==="string"&&emptyOrders.trim()===orders.trim().split(/\r?\n/)[0],"OP_EMPTY_CSV_HEADER_ONLY");
@@ -420,6 +426,7 @@ try {
         await command("Network.setBlockedURLs",{urls:[origin+"/api/analytics/W1"]});
         await click("bi-refresh");
         await waitExpr(idle+' && '+text("bi-demand","—")+' && document.getElementById("bi-status").textContent.includes("unavailable") && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-export-orders").disabled',"OP_UNAVAILABLE_CLEAR");
+        need(await evaluate('["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"].every(id=>document.getElementById(id).children.length===0)'),"OP_BI_EVIDENCE_CLEAR");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.startsWith("Unavailable") && document.getElementById("bi-recovery-brief").textContent.startsWith("Unavailable")'),"OP_BI_BRIEF_CLEAR");
         await command("Network.setBlockedURLs",{urls:[]});
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");

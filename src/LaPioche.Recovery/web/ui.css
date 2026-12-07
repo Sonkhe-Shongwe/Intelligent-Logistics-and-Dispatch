@@ -360,3 +360,22 @@ body[data-inventory-enabled="true"].workbench-active #screen-title:focus-visible
 .journey-board-brief strong{margin-left:auto;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
 .journey-row-link{font:inherit!important;background:transparent!important;border:0!important;color:#18578c!important;text-decoration:underline;text-underline-offset:2px;min-height:28px!important;padding:.1rem .2rem!important}
 .journey-row-link:hover:not(:disabled){text-decoration-thickness:2px}
+
+/* Slice 41: comparable magnitude, explicit scope and actionable analytical evidence. */
+.bi-chart-key{display:flex;flex-wrap:wrap;gap:.65rem;color:var(--muted);font-size:.73rem;margin:.25rem 0 .6rem}
+.bi-key{display:inline-flex;gap:.3rem;align-items:center}
+.bi-key::before{content:"";width:.75rem;height:.65rem;border-radius:2px;background:#117e71}
+.bi-key.outstanding::before{background:#527fa6}
+.bi-demand-row{margin:.45rem 0 .7rem}
+.bi-demand-label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem;font-size:.75rem;line-height:1.35}
+.bi-drill{background:transparent!important;border:0!important;color:#18578c!important;text-decoration:underline;text-underline-offset:2px;font:inherit!important;font-weight:650!important;min-height:30px!important;text-align:left;padding:.15rem .15rem!important}
+.bi-demand-label>span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.bi-demand-track{height:14px;background:#edf2f7;border-radius:3px;overflow:hidden;display:flex}
+.bi-demand-accepted{background:#117e71;height:100%}
+.bi-demand-outstanding{background:#527fa6;height:100%}
+.bi-evidence-card{padding:.5rem .65rem;border:1px solid var(--border);border-radius:7px;background:white;margin:.5rem 0}
+.bi-evidence-card h4{margin:.1rem 0 .4rem}
+#bi-fuel-evidence,.bi-custody-visual{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.45rem;margin:.4rem 0 .65rem}
+#bi-fuel-evidence>div,.bi-custody-visual>div{border:1px solid var(--border);border-radius:6px;padding:.5rem .65rem;background:#f7f9fc}
+#bi-fuel-evidence span,.bi-custody-visual span{display:block;font-size:.73rem;color:var(--muted)}
+#bi-fuel-evidence strong,.bi-custody-visual strong{display:block;font-size:1.25rem;line-height:1.5;font-variant-numeric:tabular-nums}

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-DEVELOPMENT-FIRST-SLICE-40",
-    "parent_sha": "964f9e61f73629e4a2fd80f5a9d39055afaea645",
+    "id": "D243-DEVELOPMENT-FIRST-SLICE-41",
+    "parent_sha": "96975f537cab68c9478a08ab198d130fe3376c29",
     "date": "2026-12-07",
-    "scope": "Local map reference grid and contextual operational desk, exact journey board inspection and workspace stage counts; source verified.",
+    "scope": "Ranked demand, exact origin drill-through and scoped fuel/custody/fleet evidence tiles; source verification only.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Continue analytical storytelling and workflow maturity package, then request one integrated R0 Browser CI33 for slices 39–41 with retained tests and six actual synthetic captures. Reconcile and correct actual defects without owner rebuild, screenshots or private state changes.",
+    "next_action": "Request one fresh R0 integrated Browser CI33 on exact app subtree for slices 39–41. Reconcile terminal results and six actual synthetic screenshots; correct demonstrated defects autonomously, preserve owner local state and no intermediate owner rebuild.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_40.md",
       "docs/continuation/BROWSER_CI_32_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md",
@@ -235,10 +236,11 @@
       "Slice 38 source: focused fleet/driver/maintenance records, direct exact-ID inspection from matching rows, service/cost/recovery analytics workbenches with shared KPIs/filters, retained exports and cost confirmation clearing on mode changes; synthetic resource/analytics captures and explicit bounded C# relay for six named screenshot tags. Source JS checks and ID retention pass. C# compile, runtime and screenshot retrieval pending.",
       "CI31 FAIL consumed: compile, both application syntax gates and 28 retained checks passed. O01 map-first viewport gate failed at 1024×600 (map top 317px vs maximum 312px; visible map 283px, no overflow); 1366×600 passed (top 302, visible 298). Recovered and inspected actual synthetic JPEG from 14 validated log chunks. Other five captures not reached. Short desktop spacing corrected, both captures moved before unchanged assertion, fresh integrated regression pending.",
       "CI32 PASS consumed: 28 retained, 7 operational, 5 scale, 8 multi groups; three server oracles, zero warnings/errors. Both short viewport map gates passed (271/286px top). All six synthetic JPEGs recovered and actually inspected. Visual review identified excessive shared chrome and primary work below viewport in planning, journeys, resources, analytics. Slice 39 source compacts shared header/status/refresh and KPI density, collapses preview inputs only after successful comparison, adds first-viewport assertions without removing previous tests. Runtime of new source pending; no new acceptance points.",
-      "Slice 40 source: mathematical local coordinate grid (not a basemap), compact in-map legend and explicit renderer mode, primary tower actions above inspector, exact selected journey custody counts, workspace journey board stage counts and accessible exact-ID row inspection. No road/provider or transaction changes. Added local-grid provenance, server custody parity and exact board inspection assertions. Source parses and IDs retained; runtime and actual renders pending."
+      "Slice 40 source: mathematical local coordinate grid (not a basemap), compact in-map legend and explicit renderer mode, primary tower actions above inspector, exact selected journey custody counts, workspace journey board stage counts and accessible exact-ID row inspection. No road/provider or transaction changes. Added local-grid provenance, server custody parity and exact board inspection assertions. Source parses and IDs retained; runtime and actual renders pending.",
+      "Slice 41 source: common-scale facility demand bars ranked by outstanding packages, exact read-only facility drill-through preserving lot scope, fuel telemetry coverage and explicitly scoped custody/fleet tiles; original KPI, export and scenario cost rules retained. Empty and denied states cleared; added exact drill, empty and denied assertions. Source parse and IDs pass; integrated hosted run pending."
     ],
     "history": {
-      "commit": "964f9e61f73629e4a2fd80f5a9d39055afaea645",
+      "commit": "96975f537cab68c9478a08ab198d130fe3376c29",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
