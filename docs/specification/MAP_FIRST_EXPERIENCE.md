@@ -35,7 +35,7 @@ Authenticate -> inspect map and exceptions -> review eligible demand/horizon -> 
 | R3 | Resources, custody, analytics and identity | Stable IDs, natural names, usable filters/details, consistent stock/KPIs; review role/model/product changes separately |
 | R4 | Consolidated acceptance | Latest-source database reopen, actual map/provider or degraded state, physical offline/reconnect, backup/isolated restore, workload, rights, actual visuals and two rehearsals |
 
-R1 source: [slice 30](../engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md). R2–R4 are planned refinement packages, not new P-series phases or additional acceptance points. [Live state](../../CONTINUATION_STATE.json) owns next work; [scorecard](../PROJECT_STATUS_CURRENT.md) owns earned acceptance. Prior [owner walkthrough](../continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md) is historical; pause rebuild until coherent handoff.
+R1 source: [slice 30](../engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md). R2 source: [slice 31](../engineering/P6_INTELLIGENT_DISPATCH_SLICE_31.md), browser verification pending. R3–R4 are planned refinement packages, not new P-series phases or additional acceptance points. [Live state](../../CONTINUATION_STATE.json) owns next work; [scorecard](../PROJECT_STATUS_CURRENT.md) owns earned acceptance. Prior [owner walkthrough](../continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md) is historical; pause rebuild until coherent handoff.
 
 ## Invariants
 

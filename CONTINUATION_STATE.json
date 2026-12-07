@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-DOCUMENT-AUDIT-R1-RECONCILED",
-    "parent_sha": "41e3e369ad6259cd7887127ffce9ebfa373b01ee",
+    "id": "D243-R2-INTELLIGENT-DISPATCH-SOURCE",
+    "parent_sha": "efee1fbcdda11a2a9c8ff12c13a5b360ac38feec",
     "date": "2026-12-07",
-    "scope": "D243 narrative audit; R1 Browser CI24 terminal PASS consumed; R2 next. No application source change.",
+    "scope": "R2 shared planning, demand defaults, explicit approval, committed departure queue and contextual journey controls. Browser verification pending.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-MAP-FIRST-REFINEMENT",
     "status": "READY",
     "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
-    "next_action": "Implement R2 cohesive intelligent dispatch and contextual journey/recovery workflow under D243; use eligible existing demand and resource facts, comparison, explicit publication, unserved/error handling, preserved manual fallback and committed journey context. Then R3 resources/analytics/identity and R4 consolidated acceptance. No owner rebuild until coherent handoff; no new provider, dependencies, material data changes or release authority.",
+    "next_action": "Run one existing verified-R0 Browser CI lane against R2 source with targeted assertions; reconcile terminal result without replay. Then continue R3 resources, custody, analytics and identity. Consolidate owner testing at R4.",
     "read": [
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/specification/SOFTWARE_REQUIREMENTS.md",
@@ -201,10 +201,11 @@
       "Existing 12 routes retained; 450 deterministic distinct name pairs and HTML ID preservation checked by source inspection. Hosted verification pending.",
       "D243 documentation realigned; one experience specification, historical handoff paused, original requirement, score and active CI fields preserved.",
       "Browser CI24 terminal PASS_CONSUMED: 28 retained, 7 operational, 5 national-scale and 8 multi-stop groups, three server oracles, verified cleanup, zero artifacts; physical and live provider NOT_RUN.",
-      "Document audit verified 24 Markdown files, 434 relative links and matching 106 original requirement IDs across the catalogue, trace and allocation. Phase acceptance unchanged."
+      "Document audit verified 24 Markdown files, 434 relative links and matching 106 original requirement IDs across the catalogue, trace and allocation. Phase acceptance unchanged.",
+      "R2 coherent source implemented; existing endpoints, schema and acceptance unchanged. Browser assertions added, not yet executed."
     ],
     "history": {
-      "commit": "41e3e369ad6259cd7887127ffce9ebfa373b01ee",
+      "commit": "efee1fbcdda11a2a9c8ff12c13a5b360ac38feec",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
