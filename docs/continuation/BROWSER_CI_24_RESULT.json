@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-24",
+  "result": "PASS",
+  "tested_head": "ada72a31a291347fddef1936c736ce07c859ffd4",
+  "source_tree": "f3e6718b0f0b77476fdccf268d58197feb9ca28d",
+  "run_id": 47852471350,
+  "job_id": 146744499894,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 6.06,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "multi_group_ids": [
+    "M01_PUBLICATION",
+    "M02_DELAY_RELOAD_RESUME",
+    "M04_BREAKDOWN_REPAIR_RESUME",
+    "M05_REPLACEMENT_RELOAD_CUSTODY",
+    "M06_GEOGRAPHIC_MOVEMENT",
+    "M07_UNIFIED_JOURNEY_BI",
+    "M08_UNIFIED_COST_HISTORY",
+    "M03_CUSTODY_CLOSURE_LOGOUT"
+  ],
+  "metrics": {
+    "pacing_ms": [
+      60108,
+      12108,
+      5138
+    ]
+  },
+  "chrome_startup_ms": [
+    2866,
+    303,
+    303,
+    288
+  ],
+  "scope": "D243 R1 bounded map-first source and retained browser regression; O01/O04 include default map, contextual selection, committed journey overlay, shared clock and logout assertions.",
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}
