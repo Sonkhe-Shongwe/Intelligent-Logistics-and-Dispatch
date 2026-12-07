@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "authority": "D-217",
+  "request_id": "FAST-CI-05",
+  "result": "PASS",
+  "tested_head": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
+  "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
+  "run_id": 47844822313,
+  "job_id": 146717701328,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "scope": "isolated native Windows PowerShell publish validator",
+  "cases": [
+    {
+      "case": "complete",
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "PUBLISH_LAYOUT_PASS core=5 content=5"
+    },
+    {
+      "case": "missing",
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "PUBLISH_HELD missing web/operational-map.mjs"
+    },
+    {
+      "case": "empty",
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "PUBLISH_HELD empty RecoveryProof.exe"
+    },
+    {
+      "case": "modified",
+      "expected": 1,
+      "actual": 1,
+      "diagnostic": "PUBLISH_HELD content mismatch web/operational-map.mjs"
+    },
+    {
+      "case": "restored",
+      "expected": 0,
+      "actual": 0,
+      "diagnostic": "PUBLISH_LAYOUT_PASS core=5 content=5"
+    }
+  ],
+  "passed": 5,
+  "restore": "NOT_RUN",
+  "compile": "NOT_RUN",
+  "application": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

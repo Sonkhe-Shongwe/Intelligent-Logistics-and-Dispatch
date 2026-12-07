@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-19",
-  "source_basis": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
+  "request_id": "INTEGRATION-CI-20",
+  "source_basis": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
   "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
-  "scope": "D218/D240 P6 CI18 correction: explicit cmd.exe child process exit code and exact diagnostic for valid/missing/modified/restored framework-dependent publish (0/1/1/0); native integrity and retained synthetic service and independent-process recovery checks. No replay, artifacts, owner physical or provider acceptance.",
+  "scope": "D218/D240 P6 real framework-dependent Windows x64 publish using the isolated-PASS native PowerShell validator, pinned native SQLite integrity and retained synthetic national service and independent-process recovery regression. No replay of isolated negative tests, no artifact upload, owner promotion, physical/provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
