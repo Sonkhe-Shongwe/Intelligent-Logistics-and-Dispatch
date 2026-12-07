@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-CI31-RECONCILED-VIEWPORT-CORRECTION",
-    "parent_sha": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
+    "id": "D243-CORRECTED-BROWSER-CI-32-REQUEST",
+    "parent_sha": "36462ba1f0d09f93e42d166b991f72575deb03b8",
     "date": "2026-12-07",
-    "scope": "Consume CI31 failure, review actual recovered synthetic screenshot and compact short desktop tower spacing; keep acceptance gate unchanged.",
-    "state": "COMPLETE"
+    "scope": "D243 slices 36–38 integrated regression after CI31 short desktop map composition correction; both tower screenshots before unchanged viewport assertions; retained functional and server gates and bounded synthetic evidence relay. Physical, live provider and owner visual acceptance excluded.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Request fresh R0 Browser CI32 on corrected subtree; inspect all actual terminal results and synthetic screenshot evidence, correct defects autonomously. No owner rebuild, no private state change or replay.",
+    "next_action": "Reconcile terminal CI32 on exact corrected subtree, review actual bounded synthetic screenshot evidence and diagnostics, correct demonstrated defects autonomously. Owner R4 paused; no owner rebuild or operational replay.",
     "read": [
       "docs/continuation/BROWSER_CI_31_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md",
@@ -233,7 +233,7 @@
       "CI31 FAIL consumed: compile, both application syntax gates and 28 retained checks passed. O01 map-first viewport gate failed at 1024×600 (map top 317px vs maximum 312px; visible map 283px, no overflow); 1366×600 passed (top 302, visible 298). Recovered and inspected actual synthetic JPEG from 14 validated log chunks. Other five captures not reached. Short desktop spacing corrected, both captures moved before unchanged assertion, fresh integrated regression pending."
     ],
     "history": {
-      "commit": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
+      "commit": "36462ba1f0d09f93e42d166b991f72575deb03b8",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -600,12 +600,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-31",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-32",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
-    "source_tree": "41303d4d63df694f7f69d77c2054fec27a5eb225",
+    "source_basis": "36462ba1f0d09f93e42d166b991f72575deb03b8",
+    "source_tree": "e20dc85f8048d9a0ed1170974c4528f13a5c10aa",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -615,17 +615,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+      "commit": "36462ba1f0d09f93e42d166b991f72575deb03b8",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
-    "run_id": 47894543816,
-    "job_id": 146893428356,
-    "receipt": "docs/continuation/BROWSER_CI_31_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED_NO_REPLAY"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

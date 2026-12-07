@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-31",
-  "source_basis": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
-  "source_tree": "41303d4d63df694f7f69d77c2054fec27a5eb225",
-  "scope": "D243 integrated development-first slices 36–38: compact map viewport and status, task-led planning and journey action desk, scoped resource and BI workbenches, retained browser/server regression and bounded synthetic visual capture/relay. Physical, live provider and owner visual acceptance not included.",
+  "request_id": "BROWSER-CI-32",
+  "source_basis": "36462ba1f0d09f93e42d166b991f72575deb03b8",
+  "source_tree": "e20dc85f8048d9a0ed1170974c4528f13a5c10aa",
+  "scope": "D243 slices 36–38 integrated regression after CI31 short desktop map composition correction; both tower screenshots before unchanged viewport assertions; retained functional and server gates and bounded synthetic evidence relay. Physical, live provider and owner visual acceptance excluded.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
