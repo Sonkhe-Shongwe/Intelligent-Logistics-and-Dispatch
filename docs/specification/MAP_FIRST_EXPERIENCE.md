@@ -94,3 +94,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 49](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md) reduces journey decision depth, retains authorised location selection on successful refresh and strengthens exact customer records/export verification. Runtime pending.
 
 [CI36 actual visual review](../continuation/BROWSER_CI_36_RESULT.json) confirms slices 47–49 within hosted scope, nine of ten images. [Slice 50](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) prioritises location selection and exact outstanding-record drill, correcting the bounded screenshot relay. Runtime pending.
+
+[CI37 terminal PASS](../continuation/BROWSER_CI_37_RESULT.json) closes this developer-side refinement batch through slice 50. Ten actual synthetic images reviewed; location selector and selected facility drill, journey confirmation and allocation context demonstrated. Planning first-view strategy buttons and secondary selected-journey selector still require scroll. Consolidated R4 owner-local entry active via live state; actual owner visual, physical, provider and release acceptance remain pending.

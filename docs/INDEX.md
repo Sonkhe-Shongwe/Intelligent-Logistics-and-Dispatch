@@ -15,7 +15,7 @@ D238–D243. Use only the active entry points for development. Historic document
 | [Delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) | D238–D240 routine workflow |
 | [Canonical local development](continuation/LOCAL_DEVELOPMENT.md) | Owner checkout, build and run |
 | [Map-first experience](specification/MAP_FIRST_EXPERIENCE.md) | Current operator narrative, R1–R4 and design boundaries |
-| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Paused D243 R4 handoff, dependency inventory and release holds |
+| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Active consolidated R4 owner entry, dependency inventory and release holds |
 | [Integrated owner acceptance](continuation/INTEGRATED_OWNER_ACCEPTANCE.md) | Detailed physical and demo walkthrough |
 | [Source guide (pre-refinement basis)](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ada72a31a291347fddef1936c736ce07c859ffd4/src/LaPioche.Recovery/README.md) | Historical module map; current shell changes in slices 30–33 |
 | [Product polish document audit](continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md) | Latest targeted narrative and structural review |
@@ -77,3 +77,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [Slice 49 compact journey decisions and retained location scope](engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md).
 
 [CI36 terminal evidence](continuation/BROWSER_CI_36_RESULT.json) and [slice 50](engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md).
+
+[CI37 terminal evidence](continuation/BROWSER_CI_37_RESULT.json): current tested application tree through slice 50; all ten synthetic screenshots reviewed. Follow live state for owner-local entry.

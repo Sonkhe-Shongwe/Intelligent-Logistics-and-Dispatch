@@ -4,7 +4,7 @@ Use the existing owner-selected GitHub Desktop checkout. The local machine path 
 
 ## Consolidated owner workflow (D240)
 
-R1–R3 bounded hosted verification complete. D243 slices 33–35 polish and [CI30 bounded PASS](BROWSER_CI_30_RESULT.json) reconciled. D243 R4 renewed consolidated read-only visual entry active at last observed committed tick 15. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); use the single integrated handoff:
+R1–R3 bounded hosted verification complete. D243 slices 33–50 polish complete for this batch; [CI37 bounded PASS](BROWSER_CI_37_RESULT.json) and all ten actual synthetic renders reconciled. D243 R4 consolidated read-only owner entry active at last observed committed tick 15. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); use the single integrated handoff:
 
 1. Stop the running application normally (Ctrl+C in the console). Inspect GitHub Desktop local changes; preserve them and fetch/fast-forward main only if safe.
 2. In PowerShell in the existing checkout, run:

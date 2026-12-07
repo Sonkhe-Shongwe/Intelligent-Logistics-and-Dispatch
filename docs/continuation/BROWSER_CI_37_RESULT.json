@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-37",
+  "result": "PASS",
+  "tested_head": "011d3f5b03777d94c30ecfd9d997ed5f396deef9",
+  "source_basis": "3d170377d572c5d131cd989f24b5e2196a5be8f9",
+  "source_tree": "88469d0a6d1bcd2c9e98a34504bf9ed7db47b994",
+  "run_id": 47918257903,
+  "job_id": 146973974401,
+  "runner": "windows-2025",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 8.03,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 91976,
+        "chunks": 16,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Map and location selector visible; no horizontal overflow."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 83800,
+        "chunks": 14,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Map and location selector visible; no horizontal overflow."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 122652,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Comparable service and cost decision visible; card buttons require scrolling."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 117924,
+        "chunks": 20,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Committed state, virtual milestone, action inputs and explicit confirmation visible together."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 141448,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Resource filters, records and adjacent inspector visible."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 141144,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "KPI scope, service priorities and demand chart visible."
+      },
+      {
+        "tag": "planning-decision-1366x768",
+        "jpeg_base64_chars": 141164,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Selected strategy, allocation review control and readable allocation rows visible; detailed comparison retained in disclosure."
+      },
+      {
+        "tag": "tower-active-1366x768",
+        "jpeg_base64_chars": 111724,
+        "chunks": 19,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Selected vehicle, driver, destination, movement and custody visible; secondary journey selector extends below viewport."
+      },
+      {
+        "tag": "analytics-demand-1366x768",
+        "jpeg_base64_chars": 121840,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Eight origin rows and fulfilment panel visible."
+      },
+      {
+        "tag": "tower-location-1366x768",
+        "jpeg_base64_chars": 114776,
+        "chunks": 20,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Bayview Distribution Centre selected; two open orders, 45 outstanding, zero overdue, exact inspection action and clear selection visible."
+      }
+    ],
+    "not_captured": [],
+    "relay_summary": {
+      "captured": 10,
+      "expected": 10
+    },
+    "developer_review": "Sufficient bounded developer-side maturity for one consolidated R4 owner-local handoff. Planning comparison first-view buttons and secondary active journey selector still require scroll; not material blockers to the integrated workflow. No claim of subjective perfection, owner acceptance or actual provider rendering."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED",
+  "limitations": "Exact marker/tree established by FAST_CI_SOURCE. Hosted isolated synthetic fixtures only; owner build, private database reopen, live provider, actual outage, backup/recovery and physical device workload remain separate. No billing audit or release certification."
+}

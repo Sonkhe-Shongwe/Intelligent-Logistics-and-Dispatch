@@ -114,3 +114,7 @@ The original 20 rows are retained exactly for traceability and existing document
 [Slice 49](engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md) compact journey confirmation, readable selections and valid location refresh source; integrated slices 47–49 runtime pending, no macro credit.
 
 [CI36 PASS](continuation/BROWSER_CI_36_RESULT.json) consumed; 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles and nine actual images reviewed. Missing selected-location relay corrected in [slice 50](engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) together with precise outstanding drill and selectors. Slice 50 source only; no macro credit.
+
+## Consolidated R4 entry after slice 50
+
+[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) verifies exact current application subtree `88469d0a6d1bcd2c9e98a34504bf9ed7db47b994` at `011d3f5b03777d94c30ecfd9d997ed5f396deef9`: compilation, retained browser regression, 7 operational, 5 scale, 8 multi groups, three server oracles and 10/10 actual synthetic renders. Developer-side maturity sufficient for consolidated owner-local entry; no new earned macro credit. P3-A/B, P4-D, P5-D and P6 physical, rights and release obligations remain. Follow [live state](../CONTINUATION_STATE.json), not older suspended task instructions.
