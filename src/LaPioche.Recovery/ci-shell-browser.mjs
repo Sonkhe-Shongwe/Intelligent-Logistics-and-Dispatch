@@ -180,7 +180,7 @@ try {
                 // Only bounded synthetic IDs, counts and viewport; no arbitrary console output.
                 const d=await evaluate('(()=>{const m=document.getElementById("geo-basemap").dataset;return {province:document.getElementById("geo-province").value,selected:document.getElementById("geo-node").value,points:m.points,requested:m.requestedRevision,submitted:m.submittedRevision,rendered:m.renderedRevision,keys:m.renderedKeys,selection:m.renderedSelected,viewport:m.viewport,list:[...document.querySelectorAll("#geo-map [data-location]")].map(x=>x.dataset.location).sort()}})()');
                 const line=JSON.stringify(d);
-                if(line.length<=2500&&/^[A-Za-z0-9_ :,.\\[\\]{}"\\\\-]+$/.test(line))console.log("P5_BROWSER_MAP_DIAGNOSTIC "+line);
+                if(line.length<=2500&&[...line].every(c=>c.charCodeAt(0)>=32&&c.charCodeAt(0)<=126))console.log("P5_BROWSER_MAP_DIAGNOSTIC "+line);
                 throw e;
             }
         }
