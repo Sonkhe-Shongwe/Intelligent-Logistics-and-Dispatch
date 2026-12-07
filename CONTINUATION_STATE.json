@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-INTEGRATION-CI-18-REQUEST",
-    "parent_sha": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
+    "id": "D240-P6-CI18-DIAGNOSIS",
+    "parent_sha": "f43d2e16b661e77c366422112b4480b35411bce6",
     "date": "2026-12-07",
-    "scope": "D218/D240 P6 slice 29 framework-dependent Windows x64 publish layout, native hash, required content byte parity, missing and modified file rejection using shared batch validator; retained synthetic national service and independent process recovery regression. No artifact upload, actual owner promotion, physical/provider acceptance.",
-    "state": "PENDING"
+    "scope": "Consume actual CI18 FAIL; capture explicit command process exit and exact validator diagnostic for both negative and positive checks.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,25 +182,24 @@
     ]
   },
   "task": {
-    "id": "P6-INTEGRATED-PACKAGING",
+    "id": "P6-PUBLISH-VALIDATOR-EXIT",
     "status": "READY",
-    "scope": "Verify staged package layout and negative tests plus retained integration/process groups, then consolidated owner-local test handoff.",
-    "next_action": "Reconcile actual Integration CI18 terminal evidence, including P6_PUBLISH_PASS and retained process groups; diagnose material defects without replay. Then consolidated owner-local build/test handoff, rights and release readiness review. No release approval.",
+    "scope": "Verify corrected explicit Windows process exit transport and retained integration/process tests before owner handoff.",
+    "next_action": "Request Integration CI19; reconcile actual P6_VALIDATOR_EXIT and P6_PUBLISH_PASS, then retained service and process groups; no replay or owner data changes.",
     "read": [
+      "docs/engineering/P6_INTEGRATION_CI18_PACKAGING_DIAGNOSIS.md",
+      "docs/continuation/INTEGRATION_CI_18_RESULT.json",
       "docs/engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/continuation/BROWSER_CI_23_RESULT.json",
-      "Build.bat",
-      "scripts/validate-development-publish.bat",
       "scripts/fast-ci.ps1",
-      "docs/continuation/LOCAL_DEVELOPMENT.md"
+      "scripts/validate-development-publish.bat",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
     ],
     "after": [
-      "CI23 PASS_CONSUMED: 55/80 portrait candidates, 16 model slots, 150 linked powered records, retained browser groups and server oracles.",
-      "Slice 29 staged local Windows publish and shared layout verifier, P6 owner acceptance plan; hosted verification and owner execution pending."
+      "CI18 FAIL_CONSUMED: restore, compile, publish, initial layout and native integrity passed; negative missing-file diagnostic emitted but ambient status zero; other tests not run.",
+      "Correction requires explicit cmd.exe process ExitCode and exact stdout, empty stderr; 0/1/1/0 expected; no acceptance credit."
     ],
     "history": {
-      "commit": "ed17a9fb6af386785cd26c22bee9887b8ff76cd6",
+      "commit": "f43d2e16b661e77c366422112b4480b35411bce6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -537,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-18",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -555,7 +554,14 @@
       "commit": "9b1d039e7f05bf0dec255e4e620ee2aafead9817",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "f43d2e16b661e77c366422112b4480b35411bce6",
+    "run_id": 47843108444,
+    "job_id": 146711676511,
+    "receipt": "docs/continuation/INTEGRATION_CI_18_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",
