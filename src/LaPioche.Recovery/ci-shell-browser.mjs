@@ -169,6 +169,15 @@ try {
         console.log("P5_BROWSER_MULTI_PASS M06_GEOGRAPHIC_MOVEMENT");
         await waitExpr(text("sim-open","0")+' && document.getElementById("multi-act").disabled',"MULTI_CLOSED_CONTROLS");
         await screen("analytics");await waitExpr(text("bi-delivered","26")+' && document.getElementById("bi-multi-summary").textContent.includes("26 accepted cases")',"MULTI_BI_PARITY");
+        need(await evaluate(text("bi-scope-count","2 order records · 1 trip records")+' && '+text("bi-closed","1 / 1")+' && '+text("bi-cost-km","R 7.04")+' && '+text("bi-cost-case","R 83.94")+' && '+text("bi-efficiency","N/A")+' && '+text("bi-volume-coverage","0 / 1 closed cost-tracked journeys have recorded fuel volume.")+' && document.getElementById("bi-cost-plan").options.length===0'),"MULTI_BI_JOURNEY_GRAIN");
+        need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#bi-trips tr")];return rows.length===1&&rows[0].cells.length===13&&rows[0].cells[0].textContent==='+JSON.stringify(route.id)+'&&rows[0].cells[8].textContent==="2182.40"&&rows[0].cells[9].textContent==="310.000"&&rows[0].cells[10].textContent==="2182.40"&&rows[0].cells[11].textContent==="26"&&rows[0].cells[12].textContent==="Two-stop"})()'),"MULTI_BI_TRIP_ROW");
+        need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>d.recovery.length===2&&d.recovery.every(x=>x.minutes===60&&x.plan==='+JSON.stringify(route.id)+')&&d.recovery.some(x=>x.status==="Resumed")&&d.recovery.some(x=>x.status==="Replaced"))'),"MULTI_BI_RECOVERY_ORACLE");
+        need(await evaluate('document.getElementById("bi-recovery-summary").textContent.includes("2 resolved · 0 open · p50 60 min · p95 60 min")'),"MULTI_BI_RECOVERY_RENDER");
+        const tripCsv=await evaluate('(async()=>{const original=URL.createObjectURL;let blob;URL.createObjectURL=b=>{blob=b;return original.call(URL,b)};try{document.getElementById("bi-export-trips").click();return blob?await blob.text():null}finally{URL.createObjectURL=original}})()');
+        need(typeof tripCsv==="string"&&tripCsv.trim().split(/\r?\n/).length===2&&tripCsv.includes('"Two-stop"')&&tripCsv.includes('"2182.40"'),"MULTI_BI_TRIP_CSV");
+        await choose("bi-facility",route.facility);
+        await waitExpr(text("bi-closed","1 / 1"),"MULTI_BI_ORIGIN_FILTER");
+        console.log("P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI");
         await click("logout");await waitExpr(visible("signin")+' && document.getElementById("multi-journeys").children.length===0 && document.getElementById("multi-route").options.length===0 && document.getElementById("multi-replacement").options.length===0 && document.getElementById("multi-act").disabled',"MULTI_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/simulation/W1").then(r=>r.status)')===401,"MULTI_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"MULTI_NETWORK_OR_JS_EXCEPTION");

@@ -75,6 +75,18 @@ internal sealed partial class RecoveryStore
             var end=handover??resumed;
             rows.Add(new(r.GetString(0),r.GetString(1),r.GetString(2),opened,end,handover.HasValue?"Replaced":resumed.HasValue?"Resumed":"Open",(end??tick)-opened));
         }
-        return rows.ToArray();
+        r.Close();
+        if(MultiInstalled(c,t)){
+            using var multi=Command(c,t,@"SELECT b.route,r.facility,r.lot,b.opened_tick,b.resumed_tick,b.handover_tick
+ FROM p_multi_breakdown b JOIN p_multi_route r ON r.id=b.route WHERE r.workspace='W1' ORDER BY b.opened_tick,b.id");
+            using var m=multi.ExecuteReader();
+            while(m.Read()){
+                var opened=m.GetInt32(3);
+                int? resumed=m.IsDBNull(4)?null:m.GetInt32(4);int? handover=m.IsDBNull(5)?null:m.GetInt32(5);
+                var end=handover??resumed;
+                rows.Add(new(m.GetString(0),m.GetString(1),m.GetString(2),opened,end,handover.HasValue?"Replaced":resumed.HasValue?"Resumed":"Open",(end??tick)-opened));
+            }
+        }
+        return rows.OrderBy(x=>x.openedTick).ThenBy(x=>x.plan,StringComparer.Ordinal).ToArray();
     }
 }

@@ -1,0 +1,7 @@
+# P5 | Unified journey BI, slice 23
+
+[Browser CI16](../continuation/BROWSER_CI_16_RESULT.json) PASS_CONSUMED: all retained checks, 7 operational groups, 5 scale groups, 6 multi-stop groups, all three server oracles, zero compile warnings/errors. Physical/provider evidence remains open.
+
+Unified read-only journey projection retains one row per single-stop plan or two-stop route, never one fuel row per order/stop. Order KPIs remain at canonical order grain. Facility/lot filters apply to both types; cancelled plans excluded from KPI totals, retained in detail. Planned fuel, committed accrued cost, closed distance and accepted cases support ratio-of-sums across both route types. Fuel volume remains unknown for two-stop routes and efficiency uses only the recorded-volume subset, with explicit coverage. Trip table and CSV share identical rows, type, ordered order references, original/effective vehicle and cost provenance. Undeparted multi routes have unknown accrued telemetry. Multi-stop breakdowns now join the same snapshot and nearest-rank recovery summaries/export. Cost-version entry remains single-stop only; no invalid multi-route writes. No schema or dependency change.
+
+M07 extends the existing multi-stop browser lifecycle with route-grain, ratio, unknown volume, filter, recovery and CSV assertions. Existing operational and server checks retained. Further mixed-cohort verification, multi-stop append-only cost versions, aligned time, actual costs, routing and identity remain. Source only pending hosted regression; no new acceptance credit, R0.
