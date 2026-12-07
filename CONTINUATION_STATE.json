@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-BROWSER-CI-29-RECONCILED-SYNTAX-CORRECTION",
-    "parent_sha": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
+    "id": "D243-CORRECTED-BROWSER-CI-30-REQUEST",
+    "parent_sha": "a7b1553d84f150774c93fe959a49bebe8d51184e",
     "date": "2026-12-07",
-    "scope": "Consume CI29 failure, correct analytics JavaScript parse defect, add existing-runner application syntax gate; source parse verified, runtime pending.",
-    "state": "COMPLETE"
+    "scope": "D243 slices 34–35 integrated browser regression on corrected application: CI29 JavaScript parse defect fixed, new application entry syntax checks, dispatch workflow/approval, contextual journey actions, filtered resource inspection, analytics and retained browser/server checks. Physical, live provider and actual visual acceptance not included.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
     "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Request fresh R0 Browser CI30 on corrected application subtree; reconcile terminal result, correct demonstrated defects, complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
+    "next_action": "Reconcile actual terminal Browser CI30 on the exact corrected application subtree, correct demonstrated defects, and complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
     "read": [
       "docs/continuation/BROWSER_CI_29_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
@@ -220,7 +220,7 @@
       "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending."
     ],
     "history": {
-      "commit": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
+      "commit": "a7b1553d84f150774c93fe959a49bebe8d51184e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -587,12 +587,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-29",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-30",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
-    "source_tree": "dfc6ea6bdb57e64b75775ecd8398549308f26446",
+    "source_basis": "a7b1553d84f150774c93fe959a49bebe8d51184e",
+    "source_tree": "ed2f1e1fdcbd0a6d9aa2996cb09ac80478912c6e",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -602,17 +602,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
+      "commit": "a7b1553d84f150774c93fe959a49bebe8d51184e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
-    "run_id": 47884599336,
-    "job_id": 146858147544,
-    "receipt": "docs/continuation/BROWSER_CI_29_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED_NO_REPLAY"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
