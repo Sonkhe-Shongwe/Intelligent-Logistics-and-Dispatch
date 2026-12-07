@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-18",
-  "source_basis": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
-  "source_tree": "ea5e159245836df14514515179468869eaee30e5",
-  "scope": "D219/D240 P5 slice 23 unified journey BI regression after bounded Chrome startup correction; retained browser, scale, multi-stop M01–M07 and independent server oracles. No live-provider or physical acceptance.",
+  "request_id": "BROWSER-CI-19",
+  "source_basis": "e5914e763d9daa95178057834305a689d1be7132",
+  "source_tree": "1ebfd6fc0f9684fe0d924c4fe7398207d4f9297a",
+  "scope": "D219/D240 P5 slice 24 unified append-only journey cost versions, null/zero, idempotency and conflicts, stale version, history, CSV and server facts; retained browser, scale and multi-stop M01-M08. No physical/provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

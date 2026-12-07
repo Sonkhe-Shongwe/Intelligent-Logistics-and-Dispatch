@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-UNIFIED-COST-VERSIONS-SLICE-24",
-    "parent_sha": "d5d53ca1a6973b129511caae040a9c651a8c0764",
+    "id": "D240-P5-BROWSER-CI-19-REQUEST",
+    "parent_sha": "e5914e763d9daa95178057834305a689d1be7132",
     "date": "2026-12-07",
-    "scope": "Consume CI18 PASS; additive unified journey cost history and M08 regression.",
-    "state": "COMPLETE"
+    "scope": "D219/D240 P5 slice 24 unified append-only journey cost versions, null/zero, idempotency and conflicts, stale version, history, CSV and server facts; retained browser, scale and multi-stop M01-M08. No physical/provider acceptance.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P5-UNIFIED-COST-VERSIONS",
     "status": "READY",
     "scope": "Verify consolidated and single-stop append-only costing, version protection and exports.",
-    "next_action": "Request fresh Browser CI19; reconcile actual results, then stronger routing and D242 identity/refinement before consolidated owner testing.",
+    "next_action": "Reconcile actual Browser CI19 terminal evidence without replay; diagnose any material failure; then stronger routing and D242 identity/refinement before consolidated owner testing.",
     "read": [
       "docs/engineering/P5_UNIFIED_COST_VERSIONS_SLICE_24.md",
       "docs/continuation/BROWSER_CI_18_RESULT.json",
@@ -564,12 +564,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-18",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-19",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
-    "source_tree": "ea5e159245836df14514515179468869eaee30e5",
+    "source_basis": "e5914e763d9daa95178057834305a689d1be7132",
+    "source_tree": "1ebfd6fc0f9684fe0d924c4fe7398207d4f9297a",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -579,17 +579,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "8da99fd41700ac03c8a1ea1ed4821d92e470ec60",
+      "commit": "e5914e763d9daa95178057834305a689d1be7132",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "d5d53ca1a6973b129511caae040a9c651a8c0764",
-    "run_id": 47830113800,
-    "job_id": 146666485201,
-    "receipt": "docs/continuation/BROWSER_CI_18_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
