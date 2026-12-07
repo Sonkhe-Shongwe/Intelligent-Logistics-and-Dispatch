@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P2-P3-ACCEPTANCE-BROWSER-SLICE-06",
-    "parent_sha": "d67f3dc7678ca19fcf2c46ad1c4817d2b95da5a7",
+    "id": "D240-P4-P5-BROWSER-CI-04-REQUEST",
+    "parent_sha": "fef49528284555311122b3aa76207be5e3199e3b",
     "date": "2026-12-07",
-    "scope": "Consume CI07 PASS and credit five bounded macro exits; operational browser test source and filter clearance fix",
-    "state": "RECONCILED"
+    "scope": "Execute five operational browser groups with retained historical shell suite; earned macro scores unchanged.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-P5-BROWSER-PACING-ACCEPTANCE",
     "status": "READY",
     "scope": "Verify operational browser, filters/exports and foreground pacing, then workload and P6; earliest unaccepted M3.",
-    "next_action": "Reconcile operational browser CI terminal result; fix actual failures; audit P4-A/P5-A/B/C bounded gates without waiving original requirements. Then 150-asset/450-employee workload, independent-process/offline core and P6 owner handoff; preserve map/routing holds.",
+    "next_action": "Reconcile actual BROWSER-CI-04 logs, diagnose real failures and audit P4-A/P5-A/B/C exits; then scale workload, independent/offline recovery and P6. Preserve actual map/routing and original AT holds.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -567,19 +567,25 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "extension_authority": "D-224",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-03",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-04",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_tree": "75f9eeb4fb0530029ffe3818ea3892f28b9d9619",
-    "result": "PASS",
-    "tested_head": "9a51573ba88768dcc556e734dbe84ae641206fe2",
-    "run_id": 47565246772,
-    "job_id": 145815409384,
-    "receipt": "docs/continuation/BROWSER_CI_03_RESULT.json",
-    "artifacts": 0,
-    "additional_expenditure_zar": 0
+    "source_basis": "fef49528284555311122b3aa76207be5e3199e3b",
+    "source_tree": "db46d67562a9967b809bec74b193625acfa46627",
+    "additional_expenditure_zar": 0,
+    "eligibility": {
+      "repository_visibility": "public",
+      "standard_runner": "windows-2025",
+      "active_runs_before_request": 0,
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "logs_only": true
+    },
+    "prior": {
+      "commit": "fef49528284555311122b3aa76207be5e3199e3b",
+      "path": "CONTINUATION_STATE.json",
+      "json_pointer": "/browser_ci"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
