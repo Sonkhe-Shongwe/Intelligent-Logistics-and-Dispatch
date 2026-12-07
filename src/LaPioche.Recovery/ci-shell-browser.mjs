@@ -434,6 +434,10 @@ try {
         const expectedKeys=await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.nodes.filter(n=>Number.isFinite(n.latitude)&&Number.isFinite(n.longitude)).map(n=>n.kind+":"+n.id).sort())');
         need(expectedKeys.length===20,"MAP_EXPECTED_IDS");
         await mapCheck(renderedKeys(expectedKeys)+' && document.getElementById("geo-basemap").dataset.points==="20"',"MAP_RESTORE_ALL_IDS");
+        await evaluate('window.__retainedTowerCanvas=document.querySelector("#geo-basemap canvas")');
+        await click("geo-refresh");await waitExpr(idle+' && document.querySelector("#geo-basemap canvas")===window.__retainedTowerCanvas',"MAP_REFRESH_RETAINS_RENDERER");
+        await mapCheck(renderedKeys(expectedKeys),"MAP_REFRESH_RETAINS_FACTS");
+        await evaluate('delete window.__retainedTowerCanvas');
         await click("geo-close-map");
         need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
@@ -450,7 +454,9 @@ try {
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>d.plans.length===16&&d.plans.reduce((n,p)=>n+p.cases,0)===360)'),"OP_PUBLICATION_PARITY");
         console.log("P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT");
         stage="O04_PACING";
+        need(await evaluate('document.getElementById("committed-departure-queue").parentElement.id==="tower-departure-slot"'),"OP_TOWER_DEPARTURE_QUEUE");
         await screen("planning");
+        need(await evaluate('document.getElementById("committed-departure-queue").parentElement.id==="planning-departure-slot"'),"OP_PLANNING_DEPARTURE_QUEUE");
         need(await evaluate('document.getElementById("tower-planning").parentElement.id==="planning-intelligence-slot" && document.getElementById("tower-planning").open'),"OP_PLANNING_INTEGRATED");
         const readyAssignment=await evaluate('document.getElementById("opt-ready").options[1]?.value');need(typeof readyAssignment==="string"&&readyAssignment.startsWith("single:"),"OP_COMMITTED_QUEUE");
         await choose("opt-ready",readyAssignment);await click("opt-open-ready");await waitExpr(screenIs("simulation")+' && '+idle+' && !document.getElementById("sim-start").disabled',"OP_JOURNEY_READY");

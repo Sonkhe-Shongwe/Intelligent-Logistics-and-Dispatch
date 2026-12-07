@@ -16,7 +16,7 @@ No real GPS, measured road routes or actual fuel expenditure. Latest-source owne
 
 ## Local development
 
-Existing checkout, [Build.bat](Build.bat), require BUILD SUCCEEDED then separately launch `.runtime/development/publish/RecoveryProof.exe`. After READY open https://localhost:53130/. Preserve private database and credentials. [Canonical workflow](docs/continuation/LOCAL_DEVELOPMENT.md). **D243 R4 consolidated owner handoff active.** Follow live task and [acceptance walkthrough](docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md); one integrated build, no per-feature or documentation-only rebuild.
+Existing checkout, [Build.bat](Build.bat), require BUILD SUCCEEDED then separately launch `.runtime/development/publish/RecoveryProof.exe`. After READY open https://localhost:53130/. Preserve private database and credentials. [Canonical workflow](docs/continuation/LOCAL_DEVELOPMENT.md). **D243 R4 walkthrough paused for further product polish.** Preserve the committed local state. Follow live task and [acceptance walkthrough](docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md) only at the renewed integrated handoff.
 
 [Requirements](docs/specification/SOFTWARE_REQUIREMENTS.md) | [Design](docs/specification/SYSTEM_DESIGN.md) | [Traceability](docs/specification/REQUIREMENTS_TRACEABILITY.md) | [Pre-refinement source guide](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ada72a31a291347fddef1936c736ce07c859ffd4/src/LaPioche.Recovery/README.md).
 

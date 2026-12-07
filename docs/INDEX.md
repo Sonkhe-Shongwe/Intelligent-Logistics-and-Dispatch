@@ -15,7 +15,7 @@ D238–D243. Use only the active entry points for development. Historic document
 | [Delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) | D238–D240 routine workflow |
 | [Canonical local development](continuation/LOCAL_DEVELOPMENT.md) | Owner checkout, build and run |
 | [Map-first experience](specification/MAP_FIRST_EXPERIENCE.md) | Current operator narrative, R1–R4 and design boundaries |
-| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Active D243 R4 handoff, dependency inventory and release holds |
+| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Paused D243 R4 handoff, dependency inventory and release holds |
 | [Integrated owner acceptance](continuation/INTEGRATED_OWNER_ACCEPTANCE.md) | Detailed physical and demo walkthrough |
 | [Source guide (pre-refinement basis)](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ada72a31a291347fddef1936c736ce07c859ffd4/src/LaPioche.Recovery/README.md) | Existing module map; R1 changes in slice 30 |
 | [D243 document audit](continuation/DOCUMENT_AUDIT_D243_2026-12-07.md) | Current narrative and structural review |

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-LOCAL-FIRST-DEPARTURE",
-    "parent_sha": "198bd1d7f7122538f882a3f58ffc022dc38895cc",
+    "id": "D243-PRODUCT-EXPERIENCE-SLICE-33",
+    "parent_sha": "8104576b15804205aea145cf412cc124388e5591",
     "date": "2026-12-07",
-    "scope": "Owner observed contextual departure selection and successful simulation commit; post-commit journey and movement evidence pending. No source or acceptance score change.",
+    "scope": "Owner UX hold at committed tick 15; first coherent visual/workflow polish batch, map refresh continuity and distinct selection styling; runtime pending.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,20 +182,18 @@
     ]
   },
   "task": {
-    "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
+    "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
-    "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Verify plan 0e15085c / NAT-TRK-006 active with 20 cases, remaining queue expected 15. Then select that journey on the control tower and advance clock 15 minutes once; inspect committed tick and movement, retain clock paused. No repeated departure or delivery confirmation.",
+    "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
+    "next_action": "Run one existing browser CI lane for slice 33 on exact application subtree. Reconcile result; continue coherent polish of planning, journey action workspace, resource/analytics details and meaningful release-quality visual evidence before renewed integrated owner handoff. Do not replay publication, departure or tick 15.",
     "read": [
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/continuation/LOCAL_DEVELOPMENT.md",
-      "docs/continuation/BROWSER_CI_27_RESULT.json",
-      "docs/continuation/BROWSER_CI_26_RESULT.json",
-      "docs/continuation/BROWSER_CI_24_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_20_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md"
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_33.md",
+      "docs/specification/MAP_FIRST_EXPERIENCE.md",
+      "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md",
+      "src/LaPioche.Recovery/web/ui.css",
+      "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/web/index.html",
+      "src/LaPioche.Recovery/web/operational-map.mjs"
     ],
     "after": [
       "R1 CI24, R2 CI26, R3 CI27 bounded hosted PASS consumed. CI25 failure retained; no replay.",
@@ -206,10 +204,12 @@
       "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit.",
       "Renderer recovered following refresh, local geographic overlay and attribution visible; no basemap loaded in current screenshots. Owner local comparison passed: both strategies 16 trips/360 served/0 unserved/1840 km/R12953.60, 37.05 vs 10.32 ms, 0% fuel improvement. Publication not observed.",
       "Owner screenshot confirms Selected plans published; 16 committed assignments awaiting departure, cleared approval, no shipment records; committed case total not independently summed. Publication consumed.",
-      "Owner selected plan 0e15085c / NAT-TRK-006, 20 cases, 90 min/leg; successful simulation event feedback observed, post-commit row/count not yet shown. Start consumed."
+      "Owner selected plan 0e15085c / NAT-TRK-006, 20 cases, 90 min/leg; successful simulation event feedback observed, post-commit row/count not yet shown. Start consumed.",
+      "Owner screenshot confirms one active journey, committed tick 15, one positioned, 20 dispatched/0 accepted/0 returned; local geographic overlay, not online basemap. Selection amber conflicts with paused legend. Owner says complexity and aesthetics remain unacceptable; pause R4 walkthrough, preserve state.",
+      "Slice 33 source: compact operations desk, shared clock before map, shared committed queue, simpler contextual inspector, restrained hierarchy, map renderer retained on successful geography refresh, category-consistent selection, focused browser assertions. Runtime/visual acceptance pending."
     ],
     "history": {
-      "commit": "198bd1d7f7122538f882a3f58ffc022dc38895cc",
+      "commit": "8104576b15804205aea145cf412cc124388e5591",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

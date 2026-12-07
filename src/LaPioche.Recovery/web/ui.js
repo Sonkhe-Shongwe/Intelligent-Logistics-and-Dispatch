@@ -158,6 +158,8 @@ function renderScreen(focus=false){
         const planningTarget=route==="planning"?$("planning-intelligence-slot"):$("tower-planning-slot");
         if($("tower-planning").parentElement!==planningTarget)planningTarget.append($("tower-planning"));
         if(route==="planning")$("tower-planning").open=true;
+        const departureTarget=route==="intelligence"?$("tower-departure-slot"):$("planning-departure-slot");
+        if($("committed-departure-queue").parentElement!==departureTarget)departureTarget.append($("committed-departure-queue"));
         const target=route==="intelligence"?$("tower-clock-slot"):$("sim-clock-slot");
         if($("clock-controls").parentElement!==target)target.append($("clock-controls"));
         for(const detail of $("workspace-nav").querySelectorAll("details"))if(!detail.querySelector("[aria-current]"))detail.open=false;
@@ -568,7 +570,7 @@ function renderGeography(){
     }
     for(const n of nodes){
         const pos=points.get(key(n));if(!pos)continue;
-        const [x,y]=pos,attrs={class:"geo-point "+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),"data-location":key(n),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
+        const [x,y]=pos,attrs={class:"geo-point "+(n.kind==="Customer"?"customer ":"facility ")+(n.active?"":"inactive")+(key(n)===$("geo-node").value?" selected":""),"data-location":key(n),tabindex:0,role:"button","aria-label":n.id+" "+n.name+(n.active?" active":" inactive")};
         const marker=n.kind==="Facility"?add("rect",{...attrs,x:x-9,y:y-9,width:18,height:18,rx:2}):add("circle",{...attrs,cx:x,cy:y,r:9});
         const title=document.createElementNS(ns,"title");title.textContent=n.name+" · "+n.id;marker.append(title);
         const select=()=>{$("tower-journey").value="";$("geo-node").value=key(n);renderGeography();};
@@ -594,7 +596,7 @@ async function loadGeography(){
     // A successful workspace refresh must not destroy an open journey map.
     // Keep the last committed overlay visible until loadSimulation supplies fresh facts.
     // Failed or denied reads still clear the map via the existing fail-closed path.
-    if(journeyGeoMap&&!$("sim-geo-panel").hidden){
+    if((journeyGeoMap&&!$("sim-geo-panel").hidden)||(geographicMap&&!$("geo-online-panel").hidden&&!$("intelligence").hidden)){
         $("geo-status").textContent="Refreshing local network…";
         $("sim-geo-coverage").textContent="Refreshing network and journey facts · last committed view";
         $("opt-preview").dataset.allowed="false";clearOptimiser();
@@ -832,7 +834,7 @@ function renderTowerContext(chosen){
     $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
     $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
     const name=id=>(customerData?.customers??[]).find(x=>x.id===id)?.name??id;
-    $("tower-context-detail").textContent=j?[j.pausedTick!==null?"Paused":j.stage,"Driver: "+((directoryData?.employees??[]).find(e=>e.id===j.driver)?.name??j.driver),"Destination: "+String(j.customer).split(" → ").map(name).join(" → "),"Dispatched "+j.dispatched+" · accepted "+j.delivered+" · returned "+j.returned+" cases",j.incident??""].filter(Boolean).join(" | "):chosen?[chosen.kind,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a site or active journey to inspect its context.";
+    $("tower-context-detail").textContent=j?[j.pausedTick!==null?"Paused":j.stage,"Driver: "+((directoryData?.employees??[]).find(e=>e.id===j.driver)?.name??j.driver),"Destination: "+String(j.customer).split(" → ").map(name).join(" → "),"Dispatched "+j.dispatched+" · accepted "+j.delivered+" · returned "+j.returned+" cases",j.incident??"" ].filter(Boolean).join("\n"):chosen?[chosen.kind,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a site or active journey to inspect its context.";
 }
 function renderDepartureQueue(){
     const rows=[...(simulation?.ready??[]).map(p=>({id:"single:"+p.plan,label:identityVehicleDisplay(p.vehicle)+" · "+p.cases+" cases · "+p.plan.slice(0,8)})),...(simulation?.multiRoutes??[]).filter(r=>r.stage==="Published").map(r=>({id:"multi:"+r.id,label:identityVehicleDisplay(r.vehicle)+" · two stops · "+r.stops.reduce((n,s)=>n+s.cases,0)+" cases · "+r.id.slice(0,8)}))];

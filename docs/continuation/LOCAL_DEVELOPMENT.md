@@ -4,7 +4,7 @@ Use the existing owner-selected GitHub Desktop checkout. The local machine path 
 
 ## Consolidated owner workflow (D240)
 
-R1–R3 bounded hosted verification complete. D243 R4 consolidated handoff is active under [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md). Perform one integrated build and walkthrough, not per-feature rebuilds:
+R1–R3 bounded hosted verification complete. D243 R4 walkthrough paused for further product polish at committed tick 15. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); perform the following only at the renewed integrated handoff:
 
 1. Stop the running application normally (Ctrl+C in the console). Inspect GitHub Desktop local changes; preserve them and fetch/fast-forward main only if safe.
 2. In PowerShell in the existing checkout, run:
