@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-INTEGRATION-CI-15-REQUEST",
-    "parent_sha": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
+    "id": "D240-P3-P4-MULTI-STOP-BROWSER",
+    "parent_sha": "31367c732c700394603413ed985949051fbf31cc",
     "date": "2026-12-07",
-    "scope": "D218/D240 persistent moving-leg delay and same-resource resume, frozen telemetry/custody, stale tick and replay, reopened delayed route and shifted arrival L11; retain all existing integration/process groups. No live provider, browser or physical acceptance claim.",
-    "state": "PENDING"
+    "scope": "Consume CI15; integrate multi-stop simulation and overview counters, bounded quantity controls and isolated actual browser workflow source.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,21 +182,21 @@
     ]
   },
   "task": {
-    "id": "P3-P4-MULTI-STOP-DELAY",
+    "id": "P3-P4-MULTI-STOP-BROWSER",
     "status": "READY",
-    "scope": "Verify persistent delay, replay, restart, same-resource resume and clock/custody parity; retain all existing acceptance.",
-    "next_action": "Reconcile Integration CI15 terminal evidence; fix any defects, then actual two-stop browser workflow, breakdown/replacement, geographic movement, combined BI and stronger routing. Live provider and physical offline acceptance pending.",
+    "scope": "Verify actual browser two-stop publication, clock, delay/reload/resume, per-stop accepted quantities, return, closure, analytics and logout.",
+    "next_action": "Request Browser CI13 then reconcile terminal logs, correct defects; proceed to multi-stop breakdown/replacement, geography, combined BI and stronger routing.",
     "read": [
-      "docs/engineering/P3_P4_MULTI_STOP_DELAY_SLICE_17.md",
-      "src/LaPioche.Recovery/MultiStopExecution.cs",
-      "src/LaPioche.Recovery/CiNationalScale.cs"
+      "docs/engineering/P3_P4_MULTI_STOP_BROWSER_SLICE_18.md",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/CiSynthetic.cs"
     ],
     "after": [
-      "Integration CI14 PASS_CONSUMED, L10 30 cases reconciled, 26 delivered / 4 returned, 310 fictional km, 400 moving minutes; 10 scale groups and retained process regression.",
-      "Source adds delay/resume only; actual browser and new L11 runtime pending."
+      "Integration CI15 PASS_CONSUMED: L11 delay/reopen/resume, eleven scale and retained integration/process groups.",
+      "Slice 18 browser workflow source and counters not yet executed."
     ],
     "history": {
-      "commit": "21753fcfb5e1f1a8199298c1c89581188d7165a5",
+      "commit": "31367c732c700394603413ed985949051fbf31cc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -536,7 +536,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-15",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -554,7 +554,14 @@
       "commit": "bd55c43e4a60b6095eb3f90e86a289441b9b8f33",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "31367c732c700394603413ed985949051fbf31cc",
+    "run_id": 47819224623,
+    "job_id": 146629114195,
+    "receipt": "docs/continuation/INTEGRATION_CI_15_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

@@ -563,11 +563,11 @@ function multiControls(){
     const allowed=route?.pausedTick!=null?["resume"]:route?.stage==="Published"?["start","cancel"]:route?.stage==="At stop"?["deliver","leave"]:route?.stage==="At depot"?["return","close"]:route?.dueTick!=null?["delay"]:[];
     inventoryOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report fictional journey delay",resume:"Re-screen same resources and resume"}[x.id]));
     const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return";
-    const stops=quantity?(route?.stops??[]).filter(s=>kind==="deliver"?s.sequence===route.currentStop:s.dispatched>s.delivered+s.returned):[];
+    const stops=quantity?(route?.stops??[]).filter(s=>kind==="deliver"?s.sequence===route.currentStop&&s.dispatched>s.delivered+s.returned:s.dispatched>s.delivered+s.returned):[];
     inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>s.customer+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
     $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity;
     $("multi-reason").disabled=kind!=="delay";$("multi-reason").required=kind==="delay";$("multi-reason").value="";
-    $("multi-cases").value="0";$("multi-confirm").checked=false;
+    $("multi-cases").value=quantity?"":"0";$("multi-cases").min=quantity?"1":"0";$("multi-cases").max=String(quantity?(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.dispatched??0)-(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.delivered??0)-(stops.find(s=>String(s.sequence)===$("multi-stop").value)?.returned??0):0);$("multi-confirm").checked=false;
     $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0));controls();
 }
 function renderMultiJourneys(){
@@ -613,10 +613,11 @@ async function loadSimulation(){
     $("sim-status").textContent="Loading journeys…";
     try{
         const r=await request("/api/simulation/W1");if(denied(r))return;
-        const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
+        const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events","multiRoutes"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
         simulation=d;const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         renderMultiJourneys();
-        $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length;
+        const multiOpen=(d.multiRoutes??[]).filter(r=>!["Published","Cancelled","Closed"].includes(r.stage));
+        $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length+multiOpen.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length+multiOpen.filter(r=>r.pausedTick!=null).length;
         $("sim-filter").disabled=false;$("sim-stage").disabled=false;renderJourneyBoard();
         renderReplay(d);$("sim-backup").dataset.allowed="true";
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
@@ -930,7 +931,7 @@ if(inventoryEnabled){
     });
     $("multi-route").addEventListener("change",multiControls);
     $("multi-kind").addEventListener("change",multiControls);
-    $("multi-stop").addEventListener("change",()=>$("multi-confirm").checked=false);
+    $("multi-stop").addEventListener("change",multiControls);
     $("multi-action-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("multi-route").value||!$("multi-confirm").checked)return;
         const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return";
         const body={id:crypto.randomUUID(),route:$("multi-route").value,kind,stop:quantity?Number($("multi-stop").value):0,cases:quantity?Number($("multi-cases").value):0,expectedTick:simulation.tick,confirmed:true,...(kind==="delay"?{reason:$("multi-reason").value}: {})};

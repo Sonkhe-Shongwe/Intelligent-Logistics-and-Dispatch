@@ -3,7 +3,7 @@ using System.Text.Json;
 
 internal static class CiShellBrowser
 {
-    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false)
+    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
         var chrome=Environment.GetEnvironmentVariable("LAP_D203_CHROME")??throw new InvalidOperationException("CHROME_MISSING");
@@ -27,8 +27,8 @@ internal static class CiShellBrowser
         var start=new ProcessStartInfo(node){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
         start.ArgumentList.Add(Path.Combine(source,"ci-shell-browser.mjs"));
         start.ArgumentList.Add(chrome);
-        start.ArgumentList.Add(Path.Combine(scratch,scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
-        if(operational)start.ArgumentList.Add(scale?"scale":"operational");
+        start.ArgumentList.Add(Path.Combine(scratch,multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
+        if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
         using var child=Process.Start(start)??throw new InvalidOperationException("BROWSER_CONTROLLER_START");
         var stdout=child.StandardOutput.ReadToEndAsync();
         var stderr=child.StandardError.ReadToEndAsync();
@@ -38,6 +38,13 @@ internal static class CiShellBrowser
             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(operational?180:120));
             await child.WaitForExitAsync(deadline.Token);
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
+            if(multi){
+                foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
+                _=await stderr;
+                var groups=new[]{"P5_BROWSER_MULTI_PASS M01_PUBLICATION","P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME","P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT"};
+                if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("MULTI_BROWSER_ASSERTIONS");
+                return;
+            }
             if(scale){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_SCALE_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_SCALE_METRIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;

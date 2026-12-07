@@ -50,7 +50,67 @@ try {
     ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!(mode==="operational"&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
     await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
-    if(mode==="scale"){
+    if(mode==="multi"){
+        stage="M01_PUBLICATION";
+        await navigate();await waitExpr(visible("signin"),"MULTI_ANONYMOUS");
+        await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
+        const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
+        const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
+        const getRoute=()=>evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>d.multiRoutes[0])');
+        await waitExpr(screenIs("overview")+' && '+idle,"MULTI_LOGIN");
+        await screen("intelligence");
+        need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json()),s=d.shifts.find(x=>x.driver==="SCL-EMP-001");const local=v=>{const x=new Date(v);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(s.start);document.getElementById("opt-end").value=local(s.end);return true})()'),"MULTI_HORIZON");
+        await click("opt-preview");
+        await waitExpr(idle+' && !document.getElementById("multi-publish").disabled && !document.getElementById("opt-consolidation-panel").hidden',"MULTI_PREVIEW");
+        const offer=await evaluate('[...document.getElementById("multi-offer").options].find(o=>o.textContent.includes("NAT-FAC-001")&&o.textContent.includes("NAT-CUS-001 → NAT-CUS-002"))?.value');
+        need(typeof offer==="string","MULTI_OFFER");
+        await choose("multi-offer",offer);
+        await evaluate('document.getElementById("multi-publish-confirm").checked=true');await click("multi-publish");
+        await waitExpr(idle+' && document.getElementById("opt-feedback").textContent.includes("published")',"MULTI_PUBLISH");
+        need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>d.plans.length===0&&d.multiRoutes.length===1&&d.multiRoutes[0].stage==="Published"&&d.multiRoutes[0].stops.reduce((n,s)=>n+s.cases,0)===30)'),"MULTI_PUBLISH_PARITY");
+        console.log("P5_BROWSER_MULTI_PASS M01_PUBLICATION");
+        stage="M02_DELAY_RELOAD_RESUME";
+        await screen("simulation");
+        const act=async(kind,stop=0,cases=0,reason="")=>{
+            need(await choose("multi-kind",kind)===kind,"MULTI_ACTION_AVAILABLE");
+            if(stop)need(await choose("multi-stop",String(stop))===String(stop),"MULTI_STOP_AVAILABLE");
+            await evaluate('document.getElementById("multi-cases").value='+JSON.stringify(String(cases))+';document.getElementById("multi-reason").value='+JSON.stringify(reason)+';document.getElementById("multi-confirm").checked=true');
+            await click("multi-act");
+            await waitExpr(idle+' && '+text("multi-feedback","Multi-stop action committed."),"MULTI_ACTION_"+kind.toUpperCase());
+        };
+        const advance=async(minutes,target)=>{
+            need(await choose("sim-minutes",String(minutes))===String(minutes),"MULTI_CLOCK_OPTION");
+            await click("sim-advance");await waitExpr(idle+' && '+text("sim-tick",String(target)),"MULTI_CLOCK_ADVANCE");
+        };
+        await act("start");
+        await waitExpr(text("sim-open","1"),"MULTI_OPEN_COUNT");
+        await advance(15,15);await act("delay",0,0,"Fictional traffic delay");
+        const held=await getRoute();
+        need(held.pausedTick===15&&held.distanceMetres===7500&&held.movingMinutes===15,"MULTI_PAUSE_ORACLE");
+        await waitExpr(text("sim-paused","1"),"MULTI_PAUSE_COUNT");
+        await advance(60,75);
+        const beforeReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>beforeReload,"MULTI_RELOAD");
+        await waitExpr(screenIs("simulation")+' && '+idle+' && '+text("sim-tick","75")+' && '+text("sim-paused","1"),"MULTI_RELOAD_PARITY");
+        const reopened=await getRoute();
+        need(reopened.distanceMetres===held.distanceMetres&&reopened.accruedFuelCents===held.accruedFuelCents&&reopened.stops.every(s=>s.delivered===0)&&reopened.pausedTick===15,"MULTI_FREEZE");
+        await act("resume");need((await getRoute()).dueTick===140,"MULTI_RESUME_DUE");
+        await advance(240,315);let route=await getRoute();
+        need(route.stage==="At stop"&&route.currentStop===1&&route.distanceMetres===40000&&route.stops.every(s=>s.delivered===0),"MULTI_FIRST_ARRIVAL");
+        console.log("P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME");
+        stage="M03_CUSTODY_CLOSURE_LOGOUT";
+        await act("deliver",1,16);await act("leave");await advance(240,555);route=await getRoute();
+        need(route.stage==="At stop"&&route.currentStop===2&&route.stops[0].delivered===16&&route.stops[1].delivered===0,"MULTI_SECOND_ARRIVAL");
+        await act("deliver",2,10);await act("leave");await advance(240,795);
+        await act("return",1,4);await act("close");
+        route=await getRoute();
+        need(route.stage==="Closed"&&route.distanceMetres===310000&&route.movingMinutes===400&&route.accruedFuelCents===218240&&route.stops[0].returned===4&&route.stops.reduce((n,s)=>n+s.delivered,0)===26,"MULTI_FINAL_ORACLE");
+        await waitExpr(text("sim-open","0")+' && document.getElementById("multi-act").disabled',"MULTI_CLOSED_CONTROLS");
+        await screen("analytics");await waitExpr(text("bi-delivered","26")+' && document.getElementById("bi-multi-summary").textContent.includes("26 accepted cases")',"MULTI_BI_PARITY");
+        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("multi-journeys").children.length===0 && document.getElementById("multi-route").options.length===0 && document.getElementById("multi-act").disabled',"MULTI_LOGOUT_CLEAR");
+        need(await evaluate('fetch("/api/simulation/W1").then(r=>r.status)')===401,"MULTI_LOGOUT_DENIED");
+        need(external===0&&exceptions===0,"MULTI_NETWORK_OR_JS_EXCEPTION");
+        console.log("P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT");
+    }else if(mode==="scale"){
         stage="S01_BOARD_FILTER_PAGE";
         await navigate();await waitExpr(visible("signin"),"SCALE_ANONYMOUS");
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');

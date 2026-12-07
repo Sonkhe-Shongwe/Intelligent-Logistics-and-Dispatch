@@ -348,6 +348,22 @@ internal static partial class CiSynthetic
                         Need(keys()&&scaled.tick>=8&&scaled.tick<80&&scaled.journeys.Length==100&&scaled.journeys.All(j=>j.stage=="Outbound"&&j.dispatched==5&&j.delivered==0&&j.telemetry is { } m&&m.movingMinutes==scaled.tick&&m.distanceMetres==scaled.tick*500L&&m.fuelMillilitres==scaled.tick*160L)&&store.ReadAnalytics().stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==500,"BROWSER_SCALE_SERVER_ORACLE");
                         Console.WriteLine("P5_BROWSER_SCALE_SERVER_ORACLE verified");
                     },operationalSynthetic:true)==0,"SCALE_SHELL_HOST_EXIT");
+                    var multiRoot=Path.Combine(scratch,"multi-browser");Directory.CreateDirectory(multiRoot);
+                    Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
+                    Need(await Program.RunHost(multiRoot,fixture,web,Port,cert,async(store,keys)=>{
+                        store.InitialiseNationalScale();
+                        var seed=store.ReadPlanning().shifts.First(x=>x.driver=="SCL-EMP-001");
+                        var local=store.ReadPlanning().orders.Single(o=>o.source=="NAT-LOC-001"&&o.lot=="LOT-001");
+                        var next=Guid.NewGuid().ToString("D");
+                        Need(store.ChangePlanning(new("create_order",next,"NAT-CUS-002","LOT-001","NAT-LOC-001",10,null,null,null,null,seed.start,seed.end,0,0,0)).status==200,"MULTI_BROWSER_ORDER");
+                        var preview=store.Optimise(new(seed.start,seed.end,32,2200,null,null),false).result;
+                        Need(preview?.consolidation?.routes.Any(x=>x.stops[0].order==local.id&&x.stops[1].order==next&&x.cases==30&&x.distanceKm==310)==true,"MULTI_BROWSER_FIXTURE");
+                        var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
+                        await CiShellBrowser.Run(source,scratch,password,spki,multi:true);
+                        var final=store.ReadSimulation();var route=final.multiRoutes!.Single();var analytics=store.ReadAnalytics();
+                        Need(keys()&&final.journeys.Length==0&&route.stage=="Closed"&&route.pausedTick is null&&route.movingMinutes==400&&route.distanceMetres==310000&&route.accruedFuelCents==218240&&route.stops.Sum(x=>x.delivered)==26&&route.stops.Sum(x=>x.returned)==4&&analytics.stock.Sum(x=>x.cases)==2660&&analytics.stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==0&&analytics.stock.Where(x=>x.custody=="Customer").Sum(x=>x.cases)==26&&analytics.openIncidents==0&&analytics.trips.Length==0,"MULTI_BROWSER_SERVER_ORACLE");
+                        Console.WriteLine("P5_BROWSER_MULTI_SERVER_ORACLE verified");
+                    },operationalSynthetic:true)==0,"MULTI_SHELL_HOST_EXIT");
                 }
                 return 0;
             }
