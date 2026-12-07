@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-27",
-  "source_basis": "649f4eacd17b15a35d82de8b5c170898a2840e6c",
-  "source_tree": "20724fd93e3f6d928c960872049ad85944ceda02",
-  "scope": "D243 R3 resource and custody list filters, stable key identity in analytics, unchanged workspace totals and transaction choices, progressive disclosure and logout clearing; retain existing browser and server-oracle regression. No physical or live provider acceptance.",
+  "request_id": "BROWSER-CI-28",
+  "source_basis": "129e17624eb1b5cbf5a76bb93c6e5e99de2fb132",
+  "source_tree": "94b730f4b8b98e5dfa2e8214eb1857044dada2dc",
+  "scope": "D243 slice 33 operations desk, shared departure queue, compact clock, renderer retained on successful refresh, marker category/selection semantics, existing browser regression and server oracles; no physical/live provider or final visual acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
