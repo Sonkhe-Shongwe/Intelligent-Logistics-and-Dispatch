@@ -69,12 +69,14 @@ internal static partial class CiSynthetic
         using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=splitPath,Pooling=false,ForeignKeys=true}.ToString())){
             source.Open();dest.Open();source.BackupDatabase(dest);
         }
+        // Verify the original clone before the temporary stress-only override.
+        var splitStore=new RecoveryStore(Connection(splitPath),fixture,hash);splitStore.Initialise(false);
+        int capacityRows;
         using(var db=new SqliteConnection(Connection(splitPath))){
             db.Open();using var cmd=db.CreateCommand();
-            cmd.CommandText="UPDATE p_vehicle SET payload_kg=120 WHERE workspace='W1' AND id IN (SELECT id FROM p_ops_vehicle WHERE workspace='W1' AND facility='NAT-FAC-001') AND category='Truck'";
-            Need(cmd.ExecuteNonQuery()>2,"L08_CAPACITY_FIXTURE");
+            cmd.CommandText="UPDATE p_vehicle SET payload_kg=120 WHERE workspace='W1' AND id IN (SELECT id FROM p_ops_vehicle WHERE workspace='W1' AND facility='NAT-FAC-001') AND category='Truck' AND payload_kg=16000";
+            capacityRows=cmd.ExecuteNonQuery();Need(capacityRows>2,"L08_CAPACITY_FIXTURE");
         }
-        var splitStore=new RecoveryStore(Connection(splitPath),fixture,hash);splitStore.Initialise(false);
         var splitOrder=splitStore.ReadPlanning().orders.Single(o=>o.source=="NAT-LOC-001"&&o.lot=="LOT-001");
         Need(splitOrder.cases==20,"L08_ORDER_FIXTURE");
         var splitReq=new OptimiseRequest(start,end,32,2200,null,null);
@@ -97,6 +99,14 @@ internal static partial class CiSynthetic
         var splitPlans=splitStore.ReadPlanning().plans;
         Need(splitPlans.Length==split.optimised.trips.Length&&splitPlans.Where(x=>x.order==splitOrder.id).Sum(x=>x.cases)==20&&splitStore.Optimise(splitPublish,true).status==409,"L08_PUBLISHED_REPLAY");
         Need(splitStore.ReadPlanning().orders.Single(x=>x.id==splitOrder.id).allocated==20&&splitStore.ReadAnalytics().stock.Sum(x=>x.cases)==2660,"L08_CUSTODY_UNCHANGED");
+        // Restore the clone's immutable reference values and re-verify.
+        using(var db=new SqliteConnection(Connection(splitPath))){
+            db.Open();using var cmd=db.CreateCommand();
+            cmd.CommandText="UPDATE p_vehicle SET payload_kg=16000 WHERE workspace='W1' AND id IN (SELECT id FROM p_ops_vehicle WHERE workspace='W1' AND facility='NAT-FAC-001') AND category='Truck' AND payload_kg=120";
+            Need(cmd.ExecuteNonQuery()==capacityRows,"L08_CAPACITY_RESTORE");
+        }
+        splitStore.Initialise(false);
+        Need(store.ReadFleet("W1").vehicles.All(v=>v.payloadKg!=120)&&store.ReadPlanning().plans.Length==0,"L08_ORIGINAL_UNCHANGED");
         Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC split_order_cases=20 baseline_cases=10 optimised_cases=20 split_trips={parts.Length} total_published={splitPlans.Length}"));
         Console.WriteLine("P5_SCALE_PASS L08_SPLIT_LOAD_OPTIMISATION");
         // Exceed the 150-order cap and ensure every omitted case remains visible.

@@ -25,13 +25,22 @@ internal static partial class CiSynthetic
                 await Status(client,HttpMethod.Post,path,expected,body,token,origin);
             }
             using(var shell=await Send(client,HttpMethod.Get,"/",200)){
-                Need((await shell.Content.ReadAsStringAsync()).Contains("data-inventory-enabled=\"true\""),"H01_SHELL");
+                var html=await shell.Content.ReadAsStringAsync();
+                Need(html.Contains("data-inventory-enabled=\"true\""),"H01_SHELL");
+                Need(html.Contains("Basemap: unavailable")&&!html.Contains("Basemap: on demand")&&html.Contains("Routing: unavailable"),"H01_MAP_DISABLED_LABEL");
                 Need(shell.Headers.TryGetValues("Content-Security-Policy",out var csp)&&csp.Single().Contains("connect-src 'self'"),"H01_CSP");
             }
             foreach(var route in paths)await Status(client,HttpMethod.Get,"/api/"+route+"/W1",401);
+            await Status(client,HttpMethod.Get,"/api/map/status",401);
+            await Status(client,HttpMethod.Get,"/map-provider/planet",401);
             await Post("/api/simulation/W1",new {kind="advance"},401,null);
             var token=await Login(client,password,true);
             Need(keys(),"H01_KEYS");
+            using(var map=await Send(client,HttpMethod.Get,"/api/map/status",200)){
+                using var data=JsonDocument.Parse(await map.Content.ReadAsStringAsync());
+                Need(!data.RootElement.GetProperty("provider").GetBoolean(),"H01_MAP_PROVIDER_DISABLED");
+            }
+            await Status(client,HttpMethod.Get,"/map-provider/planet",503);
             foreach(var route in paths)await Status(client,HttpMethod.Get,"/api/"+route+"/W2",404);
             await Status(client,HttpMethod.Get,"/api/directory/W2",403);
             var before=await Read<BiData>("/api/analytics/W1");

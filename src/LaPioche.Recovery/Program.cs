@@ -180,9 +180,14 @@ static class Program
             return await sign.UserManager.IsInRoleAsync(user,"writer")?200:403;
         }
         app.MapGet("/health",()=>Results.Json(new{ready=true,pid=Environment.ProcessId,fictional=true}));
-        app.MapGet("/",()=>!operational
-            ? Results.File(Path.Combine(webRoot,"index.html"),"text/html")
-            : Results.Content(File.ReadAllText(Path.Combine(webRoot,"index.html")).Replace("<body>","<body data-inventory-enabled=\"true\">"),"text/html; charset=utf-8"));
+        app.MapGet("/",()=>{
+            if(!operational)return Results.File(Path.Combine(webRoot,"index.html"),"text/html");
+            var html=File.ReadAllText(Path.Combine(webRoot,"index.html")).Replace("<body>","<body data-inventory-enabled=\"true\">");
+            // Match the actual provider enable condition and preserve recovery mode.
+            if(mapAssets&&conventionalStage is not null)
+                html=html.Replace("<strong>Basemap: unavailable</strong><p>Online map display is not enabled in this runtime. Local views remain available where supported.</p>","<strong>Basemap: on demand</strong><p>Operational geography may load the approved online basemap when requested. Local coordinate view remains available.</p>");
+            return Results.Content(html,"text/html; charset=utf-8");
+        });
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
         app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
         if(operational){
