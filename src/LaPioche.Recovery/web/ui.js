@@ -1094,7 +1094,7 @@ function renderAnalytics(){
     $("bi-coverage").textContent=tracked.length+" of "+departed.length+" departed trips tracked";
     const overdue=sum(due,"requested")-sum(due,"delivered");
     $("bi-service-brief").textContent=!active.length?"No non-cancelled orders in this scope.":biNumber(outstanding)+" outstanding packages · "+biNumber(overdue)+" overdue. "+(due.length?full.length+" of "+due.length+" due orders fully accepted.":"No orders due by the snapshot cutoff.");
-    $("bi-cost-brief").textContent=!plans.length?"No non-cancelled trips in this scope.":tracked.length+" of "+departed.length+" departed trips have recorded fuel cost; "+complete.length+" closed cost-tracked trips. Estimated fuel only, not actual expense.");
+    $("bi-cost-brief").textContent=!plans.length?"No non-cancelled trips in this scope.":tracked.length+" of "+departed.length+" departed trips have recorded fuel cost; "+complete.length+" closed cost-tracked trips. Estimated fuel only, not actual expense.";
     $("bi-fulfilment").value=demand?accepted/demand:0;
     const dueDemand=sum(due,"requested"),singleLot=new Set(due.map(x=>x.lot)).size===1;
     $("bi-fill").textContent=biNumber(accepted)+" / "+biNumber(demand)+" packages accepted. Due fill rate: "+(dueDemand&&singleLot?(100*sum(due,"delivered")/dueDemand).toFixed(1)+"%":"N/A");

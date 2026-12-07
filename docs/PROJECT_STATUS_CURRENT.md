@@ -51,7 +51,7 @@ D243 [experience specification](specification/MAP_FIRST_EXPERIENCE.md) defines R
 
 [Slice 34](engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) adds task-led dispatch and contextual journey event desks; source-only, latest runtime and visual checks pending. Acceptance scores unchanged.
 
-[Slice 35](engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection, management selection and decision-led BI with focused slice 34/35 browser assertions. Source-only; verification pending, no macro credit.
+[Slice 35](engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection, management selection and decision-led BI with focused slice 34/35 browser assertions. [Browser CI29 FAIL](continuation/BROWSER_CI_29_RESULT.json) consumed: compile passed, anonymous startup failed; application syntax defect corrected and syntax gate added. Fresh integrated regression and actual visual evidence pending; no macro credit.
 
 ## P0 engineering scorecard (historical, frozen)
 

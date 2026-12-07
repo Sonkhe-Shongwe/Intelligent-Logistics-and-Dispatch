@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-PRODUCT-POLISH-BROWSER-CI-29-REQUEST",
-    "parent_sha": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
+    "id": "D243-BROWSER-CI-29-RECONCILED-SYNTAX-CORRECTION",
+    "parent_sha": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
     "date": "2026-12-07",
-    "scope": "D243 integrated slices 34 and 35: dispatch review/approval stages, contextual journey action fields, filtered resource inspection and exact management target, outcome-led BI initial/empty/unavailable, retained browser groups and server oracles; no physical/live provider or actual visual acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI29 failure, correct analytics JavaScript parse defect, add existing-runner application syntax gate; source parse verified, runtime pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-EXPERIENCE-POLISH",
     "status": "READY",
     "scope": "Owner requested mature cohesive product before further critique. D243 presentation/workflow polish without new dependencies/providers, schema or operational population changes. Preserve committed journey and local database. No intermediate owner rebuild.",
-    "next_action": "Reconcile actual terminal Browser CI29 on the exact application subtree, correct demonstrated defects, and complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
+    "next_action": "Request fresh R0 Browser CI30 on corrected application subtree; reconcile terminal result, correct demonstrated defects, complete actual render/visual review before renewed integrated owner acceptance. Preserve committed plan 0e15085c / NAT-TRK-006 at last observed tick 15; no replay or intermediate owner rebuild.",
     "read": [
+      "docs/continuation/BROWSER_CI_29_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md",
       "docs/continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md",
@@ -215,10 +216,11 @@
       "Slice 33 source: compact operations desk, shared clock before map, shared committed queue, simpler contextual inspector, restrained hierarchy, map renderer retained on successful geography refresh, category-consistent selection, focused browser assertions. Runtime/visual acceptance pending.",
       "Documentation audit aligns active documents, quality review and preserved owner state. CI28 bounded PASS consumed: 28 retained, 7 operational, 5 scale, 8 multi-stop groups, three server oracles, zero artifacts and verified cleanup. Physical/live provider/visual acceptance not run; no additional macro credit.",
       "Slice 34 source: dispatch step indicator, outcome summary cards and publication desk, committed contextual journey action desks and action-specific fields. Existing DOM IDs, backend and command endpoints retained; source structural checks only, runtime/visual verification pending. CI28 remains consumed.",
-      "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet."
+      "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet.",
+      "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending."
     ],
     "history": {
-      "commit": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
+      "commit": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -585,7 +587,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-29",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -603,7 +605,14 @@
       "commit": "91b79517e63d243c0f9bf4d9e11e901c7fbdfd8f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "d8c0402494cb410ec1d0f6b8424e5f8bc4865ad7",
+    "run_id": 47884599336,
+    "job_id": 146858147544,
+    "receipt": "docs/continuation/BROWSER_CI_29_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED_NO_REPLAY"
   },
   "milestone_ci": {
     "authority": "D-220",

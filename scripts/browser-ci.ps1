@@ -24,6 +24,11 @@ if($Matches[1] -eq '22' -and [int]$Matches[2] -lt 15){throw 'NODE_WEBSOCKET_VERS
 if($LASTEXITCODE -ne 0){throw 'NODE_WEBSOCKET_CAPABILITY'}
 & $nodeExe --check (Join-Path $root 'ci-shell-browser.mjs')
 if($LASTEXITCODE -ne 0){throw 'BROWSER_CONTROLLER_SYNTAX'}
+foreach($webSource in @('web/ui.js','web/operational-map.mjs')){
+    & $nodeExe --check (Join-Path $root $webSource)
+    if($LASTEXITCODE -ne 0){throw "APPLICATION_JS_SYNTAX $webSource"}
+    Write-Output "APPLICATION_JS_SYNTAX_PASS $webSource"
+}
 Write-Output "D203_BROWSER_TOOLS chrome=$((Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion) node=$nodeVersion"
 $dotnet=Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
 $env:LAP_D203_SYNTHETIC=if($Lane -ceq 'Milestone'){'LAP-D220-MILESTONE'}else{'LAP-D219-BROWSER'}

@@ -7,3 +7,5 @@ D243 coherent product refinement continues from slice 34. Owner R4 remains pause
 - Existing browser harness adds focused assertions for resource inspector scope and exact target, analytics initial/empty/error briefs, dispatch workflow states, single-stop and multi-stop contextual fields. No new runner or dependency. All existing checks retained.
 
 Verification: source structural checks confirm 433 retained IDs, 448 unique resulting IDs, new literal JS references present. Browser assertions added but not executed in this checkpoint. Actual usability and physical/live provider evidence still pending. One integrated R0 browser run next. No new P-series points.
+
+[CI29 failure and corrective evidence](../continuation/BROWSER_CI_29_RESULT.json): full application script parse error from unmatched closing parenthesis in cost briefing prevented startup. Corrected source parses in V8; browser lane now checks application entry syntax in addition to controller syntax. Retained tests unchanged; CI30 required for runtime verification.
