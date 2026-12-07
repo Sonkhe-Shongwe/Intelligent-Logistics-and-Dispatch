@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-10",
-  "source_basis": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
-  "source_tree": "cf0171d612a9fd3b8fcc7e678cd402a6231405c6",
-  "scope": "D218/D240 retain historical, national, HTTP, closure and scale integration checks; four additional independent operational process recovery groups, exact paused snapshot/replay, replacement and closure, isolated restore. No physical internet outage or owner acceptance claim.",
+  "request_id": "INTEGRATION-CI-11",
+  "source_basis": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
+  "source_tree": "f38f55ed0b518c1bcf5bb4aafdcc38d996bc97ae",
+  "scope": "D218/D240 split-load optimisation capacity stress, 20-case order baseline 10 versus two 10-case improved trips, conservation, booking nonoverlap, deterministic preview, atomic publication, replay rejection and custody parity; retain all prior integration and independent-process tests. No actual road, live provider, browser or physical acceptance claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-SPLIT-LOAD-OPTIMISATION",
-    "parent_sha": "ee8031fc31499ca9adbfc364444ac0d8951e8a66",
+    "id": "D240-P3-INTEGRATION-CI-11-REQUEST",
+    "parent_sha": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI12 PASS; implement capacity-constrained split loads, order-grain comparison and isolated publication regression.",
-    "state": "RECONCILED"
+    "scope": "Verify capacity-constrained split-load optimisation, deterministic demand conservation, independent atomic publication and retained integration regression.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -536,12 +536,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-10",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-11",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
-    "source_tree": "cf0171d612a9fd3b8fcc7e678cd402a6231405c6",
+    "source_basis": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
+    "source_tree": "f38f55ed0b518c1bcf5bb4aafdcc38d996bc97ae",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -551,17 +551,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7319fd1b29af8d24372fb1ff50e0449b2da56645",
+      "commit": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "bceb5b9f46aac742f27dd39dafb2ce6825a34884",
-    "run_id": 47792017075,
-    "job_id": 146536342699,
-    "receipt": "docs/continuation/INTEGRATION_CI_10_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
