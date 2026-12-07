@@ -439,6 +439,7 @@ try {
         need(await evaluate('["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"].every(id=>document.getElementById(id).children.length===0)'),"OP_BI_EVIDENCE_CLEAR");
         need(await evaluate('document.getElementById("tower-exceptions-list").children.length===0 && document.getElementById("tower-exceptions-summary").textContent==="Exceptions unavailable"'),"OP_TOWER_EXCEPTION_CLEAR");
         need(await evaluate('document.getElementById("bi-order-scope").disabled && document.getElementById("bi-order-scope").value==="" && !document.getElementById("bi-order-detail").open'),"OP_ORDER_SCOPE_CLEAR");
+        need(await evaluate('document.getElementById("bi-order-customer").disabled&&document.getElementById("bi-order-customer").options.length===0&&document.getElementById("tower-location-review").disabled'),"OP_CUSTOMER_SCOPE_CLEAR");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.startsWith("Unavailable") && document.getElementById("bi-recovery-brief").textContent.startsWith("Unavailable")'),"OP_BI_BRIEF_CLEAR");
         await command("Network.setBlockedURLs",{urls:[]});
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");
@@ -450,6 +451,16 @@ try {
         await choose("geo-node","Facility:FAC-01");
         need(await evaluate('document.getElementById("tower-context-title").textContent==="Highveld Manufacturing Hub"'),"OP_TOWER_CONTEXT");
         need(await evaluate('document.getElementById("geo-selection").textContent.includes("-26.1000, 28.0000") && document.querySelector("#geo-map [data-location=\\\'Facility:FAC-01\\\']").classList.contains("selected")'),"OP_GEO_SELECTION");
+        need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>{const a=d.orders.filter(x=>x.facility==="FAC-01"&&x.status!=="Cancelled"&&x.delivered<x.requested);return !document.getElementById("tower-location-demand").hidden&&document.getElementById("tower-location-open").textContent===String(a.length)&&document.getElementById("tower-location-outstanding").textContent===String(a.reduce((n,o)=>n+o.requested-o.delivered,0))})'),"OP_TOWER_LOCATION_ZERO_PARITY");
+        await choose("geo-node","Facility:NAT-FAC-001");
+        need(await evaluate('!document.getElementById("tower-location-review").disabled && document.getElementById("tower-location-outstanding").textContent==="45"'),"OP_TOWER_FACILITY_DEMAND");
+        await click("tower-location-review");await waitExpr(screenIs("analytics"),"OP_TOWER_FACILITY_DRILL");
+        need(await evaluate('document.getElementById("bi-facility").value==="NAT-FAC-001"&&document.getElementById("bi-order-detail").open&&document.getElementById("bi-demand").textContent==="45"'),"OP_TOWER_FACILITY_EXACT_SCOPE");
+        await screen("intelligence");await choose("geo-node","Customer:NAT-CUS-001");
+        need(await evaluate('!document.getElementById("tower-location-review").disabled&&document.getElementById("tower-location-demand-title").textContent==="Destination demand"'),"OP_TOWER_CUSTOMER_DEMAND");
+        await click("tower-location-review");await waitExpr(screenIs("analytics"),"OP_TOWER_CUSTOMER_DRILL");
+        need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>{const rows=[...document.querySelectorAll("#bi-orders tr")].filter(r=>r.cells.length===10);const expected=d.orders.filter(x=>x.customer==="NAT-CUS-001");return document.getElementById("bi-order-customer").value==="NAT-CUS-001"&&document.getElementById("bi-facility").value===""&&document.getElementById("bi-demand").textContent==="360"&&rows.length===expected.length&&expected.every(o=>rows.some(r=>r.cells[0].textContent===o.id))})'),"OP_TOWER_CUSTOMER_RECORD_SCOPE");
+        await click("bi-reset");await evaluate('document.getElementById("bi-order-detail").open=false');await screen("intelligence");
         await choose("geo-node","Facility:FAC-02");
         need(await evaluate('document.getElementById("geo-selection").textContent.includes("Coordinates unknown") && !document.querySelector("#geo-map [data-location=\\\'Facility:FAC-02\\\']")'),"OP_GEO_UNKNOWN");
         await choose("geo-view","schematic");
@@ -576,6 +587,7 @@ try {
         need(await evaluate('document.getElementById("tower-context-detail").textContent.includes("Driver:") && document.getElementById("tower-context-detail").textContent.includes("Destination:")'),"OP_TOWER_JOURNEY_CONTEXT");
         need(await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan===document.getElementById("tower-journey").value);return j&&!document.getElementById("tower-custody").hidden&&document.getElementById("tower-custody-remaining").textContent===String(j.dispatched-j.delivered-j.returned)&&document.getElementById("tower-custody-accepted").textContent===String(j.delivered)&&document.getElementById("tower-custody-returned").textContent===String(j.returned)})'),"OP_TOWER_CUSTODY_PARITY");
         need(await evaluate('!document.getElementById("tower-movement").hidden && !document.getElementById("tower-movement-progress").hidden && document.getElementById("tower-movement-progress").value>0 && document.getElementById("tower-movement-detail").textContent.includes("committed tick")'),"OP_TOWER_MOVEMENT_EVIDENCE");
+        need(await evaluate('document.getElementById("tower-location-demand").hidden'),"OP_TOWER_LOCATION_HIDDEN_FOR_JOURNEY");
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-active-1366x768");
         await click("tower-journey-action");await waitExpr(screenIs("simulation"),"OP_TOWER_CONTEXT_NAV");
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");

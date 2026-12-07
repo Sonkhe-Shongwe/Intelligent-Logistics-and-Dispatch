@@ -69,3 +69,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [CI34 terminal evidence](continuation/BROWSER_CI_34_RESULT.json) and [slice 45](engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md).
 
 [Slice 46 committed journey action review](engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md).
+
+[Slice 47 map-to-demand operator workflow](engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md).

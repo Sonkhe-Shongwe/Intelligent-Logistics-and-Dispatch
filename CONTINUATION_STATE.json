@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-SLICES-44-46-BROWSER-CI-35",
-    "parent_sha": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
+    "id": "D243-SLICE-47-MAP-DEMAND-CI35-ACTIVE",
+    "parent_sha": "7a0257b98200b66c520f39c8976199071d01f61a",
     "date": "2026-12-07",
-    "scope": "D243 integrated slices 44–46: precise exception review and overdue scope, decision-first allocation identities and persistent navigation, fulfilment width, committed journey milestones and explicit action review/invalidation. Retained browser/server gates and nine bounded synthetic screenshot captures; physical, live provider and owner visual acceptance excluded.",
-    "state": "PENDING"
+    "scope": "Map-to-order demand review and exact record-only customer filter; CI35 remains pending on original marker.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Reconcile terminal CI35 for the exact requested source tree, inspect actual synthetic renders and all diagnostics, correct demonstrated defects autonomously. No replay, owner rebuild or private data access. Continue D243 product quality before consolidated R4.",
+    "next_action": "Reconcile CI35 against original marker 7a0257b98200b66c520f39c8976199071d01f61a (run 47906292718, job 146931594051 observed in progress); inspect terminal logs and actual synthetic captures, correct demonstrated defects. Slice 47 excluded from CI35. Continue authorised source packages, then integrated browser batch after CI35 reconciliation. No replay, owner rebuild or private data access.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md",
       "docs/continuation/BROWSER_CI_34_RESULT.json",
@@ -249,10 +250,11 @@
       "Slice 43 source: workspace snapshot exception categories ordered paused, overdue and unavailable trucks, separate overlapping breakdown detail, read-only review links; comparable dispatch decision brief with no unsupported savings, committed movement indicator from validated journey position/progress; nine bounded capture tags including selected active tower, comparison decision and ranked demand details. Source parses and stable IDs retained, C# compile/runtime/render pending; no new macro points.",
       "CI34 transport diagnostic: live marker commit verified, compare shows marker changed, workflow active, repository workflow list latest observed CI33, head-filtered runs/check-runs/statuses empty for exact CI34 commit; events, workflow-specific list and permissions endpoints denied. No terminal outcome, run ID or reason established. Request retained unchanged, no replay. Slice 44 adds exact overdue table/export scope with unchanged KPI cohort, targeted paused board and unfiltered fleet review navigation, successful refresh preservation and unavailable-state clearing. Source syntax/ID checks passed; runtime pending and excluded from CI34.",
       "CI34 PASS consumed at original marker: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual synthetic images inspected, cleanup verified. Slice 44 excluded. Slice 45 source decision-first allocation identity, focus, navigation and fulfilment; source checks pass, runtime pending, no macro credit.",
-      "Slice 46 source: committed departure identity/cases/duration, virtual milestone context, exact single/multi action review, draft edits clear confirmation, changed departure data clears inspection; compact footer and timing disclosure. Stable IDs, source parses and seven isolated milestone branches PASS; integrated browser and actual render pending. No new macro credit."
+      "Slice 46 source: committed departure identity/cases/duration, virtual milestone context, exact single/multi action review, draft edits clear confirmation, changed departure data clears inspection; compact footer and timing disclosure. Stable IDs, source parses and seven isolated milestone branches PASS; integrated browser and actual render pending. No new macro credit.",
+      "CI35 run 47906292718/job 146931594051 observed in progress, setup and checkout success, no terminal outcome. Slice 47 source: exact location demand, origin cohort drill and customer record-only drill with CSV parity and independent KPI scope, clear/reset/refresh handling. Five isolated scope cases and syntax/ID checks pass; runtime pending, outside CI35. No new macro credit."
     ],
     "history": {
-      "commit": "2d57771698c49b6a4e82a9f005d091312caa2e46",
+      "commit": "7a0257b98200b66c520f39c8976199071d01f61a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

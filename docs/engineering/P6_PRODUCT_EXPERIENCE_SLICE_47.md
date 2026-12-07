@@ -1,0 +1,7 @@
+# P6 | Slice 47 map-to-demand operator workflow
+
+CI35 observed in progress (run 47906292718, job 146931594051) on immutable marker 7a0257b98200b66c520f39c8976199071d01f61a; this separate source slice is excluded. No replay or second run while CI35 unresolved.
+
+Selected facility/customer now exposes exact authorised open order count, outstanding and overdue package quantities, all lots, snapshot tick and origin/destination scope. Cancels and fully accepted orders excluded. No snapshot means unavailable, not zero; an unserved but known location can show a true zero. Facility drill opens matching origin cohort and order detail, resetting unrelated lot/record scopes. Customer drill opens exact customer order records and CSV without changing workspace-wide KPI cohort or trip/cost exports. Both are read-only navigation; the action is disabled without a corresponding authorised filter key. Customer and overdue scopes compose, reset and clear on access loss; successful refresh preserves existing valid customer scope. Location context hides for journey selection. No schema, business, provider or dependency change.
+
+Source checks: 517 prior IDs retained, 525 unique; app/controller syntax passed; five isolated location-demand tests passed. Added browser assertions for zero parity, both exact drills, customer scope and unavailable/selected journey clearing. Runtime/render pending. No new macro credit, owner rebuild or spending.
