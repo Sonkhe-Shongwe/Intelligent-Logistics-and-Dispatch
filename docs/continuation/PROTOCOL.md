@@ -1,6 +1,6 @@
 # Continuation | Macro-first recovery
 
-D238 governs macro-first development; D239 governs ordinary Windows privilege compatibility; D240 permits sequential source delivery with consolidated owner testing. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
+D238 governs macro-first development; D239 governs ordinary Windows privilege compatibility; D240 permits sequential source delivery with consolidated owner testing. D241 narrowly authorises reviewed MapLibre/OpenFreeMap integration; D242 governs authentic operator-facing identity and language. Earlier conflicting routine execution, phase-entry and assurance rules are superseded only for the bounded fictional local development pathway below. Historical approvals, proofs, failures, rights holds and original requirements remain intact. No historical command is reactivated.
 
 ## Ownership
 
