@@ -90,3 +90,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 47](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md) integrates selected map location demand with exact origin cohort/customer record drill, preserving KPI and export grain. Runtime pending.
 
 [CI35 actual visual review](../continuation/BROWSER_CI_35_RESULT.json) verifies slices 44–46 within hosted scope. [Slice 48](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md) prioritises selected map context and provides focused allocation review with accessible detailed comparison evidence. Runtime pending.
+
+[Slice 49](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md) reduces journey decision depth, retains authorised location selection on successful refresh and strengthens exact customer records/export verification. Runtime pending.

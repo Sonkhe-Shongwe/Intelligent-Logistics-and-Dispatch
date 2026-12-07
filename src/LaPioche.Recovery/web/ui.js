@@ -658,6 +658,7 @@ function renderGeography(){
 }
 async function loadGeography(){
     if(!inventoryEnabled)return;
+    const priorLocation=$("tower-journey").value?"":$("geo-node").value;
     // A successful workspace refresh must not destroy an open journey map.
     // Keep the last committed overlay visible until loadSimulation supplies fresh facts.
     // Failed or denied reads still clear the map via the existing fail-closed path.
@@ -673,6 +674,7 @@ async function loadGeography(){
         for(const [id,kind] of [["geo-origin","Facility"],["geo-destination","Customer"]])inventoryOptions(id,[{id:"",name:"Select "+kind.toLowerCase()},...geography.nodes.filter(n=>n.active&&n.kind===kind)],n=>n.id?n.id+" · "+n.name:n.name);
         renderRouteEstimate();renderRouteDemand();
         $("opt-preview").dataset.allowed="true";renderDispatchContext();renderGeography();
+        if(priorLocation&&!$("tower-journey").value&&[...$("geo-node").options].some(o=>o.value===priorLocation)){$("geo-node").value=priorLocation;renderGeography();}
         if(!$("intelligence").hidden)await openGeographicMap();
     }catch{clearGeography("Network data unavailable. Core operations remain separate.");}
 }
@@ -1042,7 +1044,7 @@ function multiControls(){
     inventoryOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report journey delay",breakdown:"Report vehicle breakdown",repair:"Record repair and inspection",resume:"Re-screen same resources and resume",handover:"Confirm replacement vehicle and cargo"}[x.id]));
     const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return",handover=kind==="handover",reason=["delay","breakdown","repair","handover"].includes(kind);
     const stops=quantity?(route?.stops??[]).filter(s=>kind==="deliver"?s.sequence===route.currentStop&&s.dispatched>s.delivered+s.returned:s.dispatched>s.delivered+s.returned):[];
-    inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>s.customer+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
+    inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>customerDisplay(s.customer)+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
     const remaining=handover?route.stops.reduce((n,s)=>n+s.dispatched-s.delivered-s.returned,0):0;
     const selected=stops.find(s=>String(s.sequence)===$("multi-stop").value);
     const candidates=handover?(operationalResources?.vehicles??[]).filter(v=>v.id!==route.vehicle&&v.facilityId===route.facility&&v.category==="Truck"&&v.eligible):[];
@@ -1053,14 +1055,14 @@ function multiControls(){
     $("multi-cases").value=quantity?"":String(remaining);$("multi-cases").min=String(handover?remaining:quantity?1:0);$("multi-cases").max=String(handover?remaining:selected?selected.dispatched-selected.delivered-selected.returned:0);$("multi-confirm").checked=false;
     $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0)&&(!handover||candidates.length>0));
     for(const [id,visible] of [["multi-stop",quantity],["multi-cases",quantity||handover],["multi-reason",reason],["multi-replacement",handover]])setJourneyField(id,!!route&&visible);
-    $("multi-action-context").textContent=route?identityVehicleDisplay(route.vehicle)+" · "+(route.pausedTick!=null?"Paused":route.stage)+" · "+route.stops.map(s=>s.customer+": "+(s.dispatched-s.delivered-s.returned)+" in custody").join(" · ")+" · "+journeyMilestone(route,simulation.tick):"No two-stop route selected. Published routes can be selected here for departure.";
+    $("multi-action-context").textContent=route?identityVehicleDisplay(route.vehicle)+" · "+(route.pausedTick!=null?"Paused":route.stage)+" · "+route.stops.map(s=>customerDisplay(s.customer)+": "+(s.dispatched-s.delivered-s.returned)+" in custody").join(" · ")+" · "+journeyMilestone(route,simulation.tick):"No two-stop route selected. Published routes can be selected here for departure.";
     renderJourneyActionReview("multi");
     controls();
 }
 function renderMultiJourneys(){
     const routes=simulation?.multiRoutes??[];
     directoryRows("multi-journeys",routes.map(r=>[r.id.slice(0,8),r.vehicle+(r.assignmentVersion>1?" (v"+r.assignmentVersion+")":""),r.pausedTick!=null?(r.breakdownState??"Delayed")+": "+r.incident:r.stage,r.currentStop,r.pausedTick!=null?"Paused":r.dueTick??"—",r.stops.map(s=>s.customer+": "+s.delivered+"/"+s.dispatched+" accepted, "+s.returned+" returned").join(" · "),(r.distanceMetres/1000).toFixed(2),(r.accruedFuelCents/100).toFixed(2)]),8);
-    inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+r.vehicle+" · "+(r.pausedTick!=null?(r.breakdownState??"Delayed"):r.stage));
+    inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+vehicleDisplay(r.vehicle)+" · "+(r.pausedTick!=null?(r.breakdownState??"Delayed"):r.stage));
     multiControls();
 }
 function simActions(){
@@ -1109,7 +1111,7 @@ async function loadSimulation(){
         renderReplay(d);$("sim-backup").dataset.allowed="true";
         if(geography&&!$("intelligence").hidden)renderGeography();
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
-        inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+j.vehicle+" · "+(j.pausedTick!==null?"Paused":j.stage));
+        inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+vehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage));
         $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed=String(!paceRate);$("sim-run").dataset.allowed=String(!paceRate);$("sim-pause").dataset.allowed=String(!!paceRate);simActions();
         // Never carry an incident/delivery confirmation to another assignment or changed custody state.
         const oldJourney=previous?.journeys.find(j=>j.plan===selected),newJourney=d.journeys.find(j=>j.plan===$("sim-journey").value);

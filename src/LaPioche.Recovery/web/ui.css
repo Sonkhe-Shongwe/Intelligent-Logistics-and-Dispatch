@@ -461,3 +461,11 @@ body[data-inventory-enabled="true"] .intro h1{width:fit-content;max-width:100%;o
 .dispatch-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .65rem}.dispatch-review-actions button{min-height:34px;padding:.35rem .65rem}.dispatch-review-actions span{font-size:.77rem}
 .dispatch-evidence{border:1px solid var(--border);border-radius:7px;padding:.5rem .65rem;margin:.5rem 0 .75rem;background:#f7f9fc}.dispatch-evidence summary{font-size:.82rem;font-weight:650}.dispatch-evidence[open] summary{margin-bottom:.6rem}.dispatch-evidence #opt-visual{margin-bottom:.3rem}
 #opt-allocation-title{scroll-margin-top:1rem}#opt-allocation-title:focus-visible{outline:2px solid var(--accent);outline-offset:3px;width:fit-content}
+
+/* Slice 49: compact clock summary and visible contextual journey confirmation. */
+body[data-inventory-enabled="true"].workbench-active #simulation>.journey-clock-metrics .metric{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .65rem}
+body[data-inventory-enabled="true"].workbench-active #simulation>.journey-clock-metrics .metric strong{font-size:1.2rem}
+#simulation .journey-workspace{padding:.5rem .65rem}#simulation .journey-modes{margin:.35rem 0 .45rem}#simulation .journey-modes button{padding:.35rem .6rem!important;min-height:36px}
+#simulation .journey-desk{padding:.5rem .65rem}#simulation .journey-desk h3{margin:0 0 .3rem}#simulation .journey-desk .inventory-form{gap:.45rem .65rem;margin:.35rem 0}#simulation .journey-desk .inventory-form label{font-size:.78rem}#simulation .journey-confirmation{gap:.25rem .6rem;padding:.4rem .55rem}
+#simulation #sim-feedback:empty,#simulation #multi-feedback:empty{display:none}
+@media(min-width:1100px){#simulation .journey-desk .inventory-form{grid-template-columns:repeat(3,minmax(0,1fr))}#simulation #sim-start-form>label{grid-column:1/-1}}

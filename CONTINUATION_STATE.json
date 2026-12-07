@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-SLICE-48-CI35-RECONCILED",
-    "parent_sha": "e90dbf8a7230968bc356d1a2dd4f40d278a50559",
+    "id": "D243-SLICE-49-COMPACT-JOURNEY-LOCATION-REFRESH",
+    "parent_sha": "413da1b09fdab545ad10e135a454ce92de524b37",
     "date": "2026-12-07",
-    "scope": "CI35 terminal PASS consumed; selected map context priority and focused allocation review source.",
+    "scope": "Compact explicit journey decision desk; readable exact selections; retain valid map location across successful refresh, strengthen customer CSV/refresh evidence.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Continue D243 coherent refinement, particularly journey confirmation visibility and map-to-demand/selection evidence. Batch slices 47–48 and subsequent coherent source in existing R0 Browser CI36 after verifying public standard-runner eligibility and no active conflicting runs. CI35 consumed; no replay or owner rebuild. Inspect actual rendered evidence before R4.",
+    "next_action": "Request integrated Browser CI36 for slices 47–49 after checking public standard-runner entitlement and no conflicting active runs. Reconcile terminal exact-source evidence and inspect actual synthetic images including selected location; correct demonstrated defects. CI35 consumed, no replay, no owner build or private data access.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md",
       "docs/continuation/BROWSER_CI_35_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md",
@@ -254,10 +255,11 @@
       "CI34 PASS consumed at original marker: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual synthetic images inspected, cleanup verified. Slice 44 excluded. Slice 45 source decision-first allocation identity, focus, navigation and fulfilment; source checks pass, runtime pending, no macro credit.",
       "Slice 46 source: committed departure identity/cases/duration, virtual milestone context, exact single/multi action review, draft edits clear confirmation, changed departure data clears inspection; compact footer and timing disclosure. Stable IDs, source parses and seven isolated milestone branches PASS; integrated browser and actual render pending. No new macro credit.",
       "CI35 run 47906292718/job 146931594051 observed in progress, setup and checkout success, no terminal outcome. Slice 47 source: exact location demand, origin cohort drill and customer record-only drill with CSV parity and independent KPI scope, clear/reset/refresh handling. Five isolated scope cases and syntax/ID checks pass; runtime pending, outside CI35. No new macro credit.",
-      "CI35 PASS consumed at exact marker/tree; 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual JPEGs inspected; cleanup verified. Slices 47–48 excluded. Slice 48 source: selected location/journey context before secondary operations, contextual journey management, direct allocation focus and disclosed detailed comparison; no implicit approval or evidence removal. IDs/syntax pass, runtime pending; no macro credit."
+      "CI35 PASS consumed at exact marker/tree; 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual JPEGs inspected; cleanup verified. Slices 47–48 excluded. Slice 48 source: selected location/journey context before secondary operations, contextual journey management, direct allocation focus and disclosed detailed comparison; no implicit approval or evidence removal. IDs/syntax pass, runtime pending; no macro credit.",
+      "Slice 49 source: compact journey clock/decision layout with responsive three-column relevant inputs, exact readable vehicle/customer identities, authorised map location refresh restoration; add first-view confirmation gate, selected location capture, location refresh and customer CSV/refresh assertions. IDs and syntax pass, integrated runtime pending; no macro credit."
     ],
     "history": {
-      "commit": "e90dbf8a7230968bc356d1a2dd4f40d278a50559",
+      "commit": "413da1b09fdab545ad10e135a454ce92de524b37",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
