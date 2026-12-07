@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R3-BROWSER-CI-27-REQUEST",
-    "parent_sha": "649f4eacd17b15a35d82de8b5c170898a2840e6c",
+    "id": "D243-R4-CONSOLIDATED-OWNER-HANDOFF",
+    "parent_sha": "ace25c2809c694a1da9897c6939cb93c06c7c296",
     "date": "2026-12-07",
-    "scope": "D243 R3 resource and custody list filters, stable key identity in analytics, unchanged workspace totals and transaction choices, progressive disclosure and logout clearing; retain existing browser and server-oracle regression. No physical or live provider acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI27 PASS; R1-R3 bounded hosted refinement verified; activate one consolidated local build and R4 acceptance workflow. No application change, owner evidence or macro credit.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,33 +182,28 @@
     ]
   },
   "task": {
-    "id": "P6-MAP-FIRST-REFINEMENT",
+    "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
-    "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
-    "next_action": "Reconcile actual terminal Browser CI27 result for R3 resource, custody and analytics refinement, including all retained regression and independent server oracles. Correct any demonstrated material defects. Then R4 consolidated owner acceptance, no intermediate rebuild.",
+    "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
+    "next_action": "Owner safely fast-forwards existing canonical checkout, runs Build.bat, requires BUILD SUCCEEDED, then separately launches RecoveryProof.exe and checks READY, login, map-first landing and earlier committed facts. Report actual stage A result; then continue integrated workflow B/C and outstanding rights/physical evidence. No historical command replay, no reset, no repeat CI on unchanged source.",
     "read": [
-      "docs/specification/MAP_FIRST_EXPERIENCE.md",
-      "docs/specification/SOFTWARE_REQUIREMENTS.md",
-      "docs/specification/USE_CASES_AND_PERMISSIONS.md",
-      "docs/engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "docs/continuation/LOCAL_DEVELOPMENT.md",
+      "docs/continuation/BROWSER_CI_27_RESULT.json",
+      "docs/continuation/BROWSER_CI_26_RESULT.json",
       "docs/continuation/BROWSER_CI_24_RESULT.json",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/web/index.html",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs"
+      "docs/continuation/INTEGRATION_CI_20_RESULT.json",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "Owner approved full refinement; map-first restored at source level, no database or backend changes.",
-      "Existing 12 routes retained; 450 deterministic distinct name pairs and HTML ID preservation checked by source inspection. Hosted verification pending.",
-      "D243 documentation realigned; one experience specification, historical handoff paused, original requirement, score and active CI fields preserved.",
-      "Browser CI24 terminal PASS_CONSUMED: 28 retained, 7 operational, 5 national-scale and 8 multi-stop groups, three server oracles, verified cleanup, zero artifacts; physical and live provider NOT_RUN.",
-      "Document audit verified 24 Markdown files, 434 relative links and matching 106 original requirement IDs across the catalogue, trace and allocation. Phase acceptance unchanged.",
-      "R2 coherent source implemented; existing endpoints, schema and acceptance unchanged. Browser assertions added, not yet executed.",
-      "Browser CI25 failed before compile at REVIEWED_SOURCE_TREE: previous assistant pinned root rather than application subtree. Corrected marker only, application source and seven protected build inputs verified unchanged. CI25 failure consumed; CI26 new request.",
-      "CI26 PASS_CONSUMED with 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups and three server oracles; physical/live provider NOT_RUN.",
-      "R3 source: read-only resource screening and custody facets, unchanged global totals/command choices, named analytics with stable identifiers and unchanged export grain, progressive disclosures; runtime pending."
+      "R1 CI24, R2 CI26, R3 CI27 bounded hosted PASS consumed. CI25 failure retained; no replay.",
+      "CI27 exact application subtree verified; 28 retained, 7 operational, 5 scale, 8 multi-stop groups and three server oracles passed; zero artifacts, cleanup verified.",
+      "Comparison against CI20 packaging-tested revision shows application changes limited to web HTML/CSS/JS/map module and browser harness; backend, build scripts and lock unchanged. Latest actual local publish and physical tests remain required; no redundant hosted CI.",
+      "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified."
     ],
     "history": {
-      "commit": "649f4eacd17b15a35d82de8b5c170898a2840e6c",
+      "commit": "ace25c2809c694a1da9897c6939cb93c06c7c296",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -575,7 +570,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-27",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -593,7 +588,14 @@
       "commit": "649f4eacd17b15a35d82de8b5c170898a2840e6c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "ace25c2809c694a1da9897c6939cb93c06c7c296",
+    "run_id": 47858475365,
+    "job_id": 146765820376,
+    "receipt": "docs/continuation/BROWSER_CI_27_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -1,10 +1,14 @@
 # P6 | Consolidated local handoff and release readiness
 
-**Historical pre-D243 handoff, currently paused.** Preserve its evidence and dependency inventory; do not activate owner commands until the live task directs a consolidated refinement handoff. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) | [Live state](../../CONTINUATION_STATE.json).
+**D243 R4 consolidated handoff active.** The pre-D243 handoff remains in immutable [history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ace25c2809c694a1da9897c6939cb93c06c7c296/docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md). Follow live task only; no previous operation replay. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) | [Live state](../../CONTINUATION_STATE.json).
 
-7 December 2026. Hosted build/package/service evidence reconciled; local acceptance and final release not certified. D238/D239/D240/D241/D242, strict R0. The tested application subtree is 3297d5429ba78059ec302dcdf5f55ad8263a8da8, tested HEAD a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363. This checkpoint changes documentation/state only. [Browser CI23](BROWSER_CI_23_RESULT.json) PASS; [Fast CI05](FAST_CI_05_RESULT.json) PASS five cases; [Integration CI20](INTEGRATION_CI_20_RESULT.json) PASS actual publish, 40 retained checks, 6 national, 7 HTTP, 6 closure, 12 scale and 4 process groups. No further CI solely to repeat those results.
+7 December 2026. Hosted build/package/service evidence reconciled; local acceptance and final release not certified. D238/D239/D240/D241/D242, strict R0. The tested application subtree is 3297d5429ba78059ec302dcdf5f55ad8263a8da8, tested HEAD a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363. The pre-refinement checkpoint changed documentation/state only. [Browser CI23](BROWSER_CI_23_RESULT.json) PASS; [Fast CI05](FAST_CI_05_RESULT.json) PASS five cases; [Integration CI20](INTEGRATION_CI_20_RESULT.json) PASS actual publish, 40 retained checks, 6 national, 7 HTTP, 6 closure, 12 scale and 4 process groups. No further CI solely to repeat those results.
 
-## Previous owner entry (reusable at authorised consolidated handoff)
+## Current R4 evidence and owner entry
+
+Latest hosted browser tested HEAD `ace25c2809c694a1da9897c6939cb93c06c7c296`, application subtree `20724fd93e3f6d928c960872049ad85944ceda02`: [CI27 PASS](BROWSER_CI_27_RESULT.json), including R3 and retained R1/R2; [CI24 PASS](BROWSER_CI_24_RESULT.json) and [CI26 PASS](BROWSER_CI_26_RESULT.json) consumed, [CI25 failure](BROWSER_CI_25_RESULT.json) retained. Relative to CI20 packaging-tested revision, application changes are web HTML/CSS/JS, map module and browser harness only; backend, build scripts and lock are unchanged. CI27 confirms latest compile/browser, not actual owner publish or current-source independent process proof. No redundant hosted suite on unchanged source. Owner build and physical acceptance remain the genuine execution boundary.
+
+
 
 1. Stop previous host normally (Ctrl+C). Inspect GitHub Desktop local modifications; preserve them. Fetch and pull main only if safe. Use existing canonical checkout, not a new folder.
 2. Open ordinary PowerShell in that checkout. Run `.\Build.bat` and inspect output. Require explicit BUILD SUCCEEDED. If failed or held, stop; report safe error, do not launch stale output, reset database, modify execution policy/trust, or delete retained candidate.
@@ -31,7 +35,7 @@ Reconciled all 13 exact pinned NuGet identities against the current lock; CI20 v
 | SQLitePCLRaw.core | 3.0.5 | Transitive | Apache-2.0 |
 | SQLitePCLRaw.provider.e_sqlite3 | 3.0.5 | Transitive | Apache-2.0 |
 
-Framework-dependent win-x64: SDK 10.0.404 and installed .NET/ASP.NET Core 10.0.15 were verified in CI20, not reverified on owner machine. Standard Windows PowerShell used by the validator, Python for optional map staging; no added dependency or install. MapLibre 6.20.0 optional, pinned archive and five staged assets including LICENSE.txt, latest Browser CI23 scoped advisory check 27 identities. No new provider acquisition or live traffic in CI20. Exact shipped native SQLite and transitive licence/notice composition and current owner-local versions still require review. React/Vite, PostgreSQL, OR-Tools and HeiGIT are not current integrated runtime dependencies; historical candidate studies retained. See [map integration](../engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
+Framework-dependent win-x64: SDK 10.0.404 and installed .NET/ASP.NET Core 10.0.15 were verified in CI20, not reverified on owner machine. Standard Windows PowerShell used by the validator, Python for optional map staging; no added dependency or install. MapLibre 6.20.0 optional, pinned archive and five staged assets including LICENSE.txt, latest Browser CI27 scoped advisory check 27 identities. No new provider acquisition or live traffic in CI20. Exact shipped native SQLite and transitive licence/notice composition and current owner-local versions still require review. React/Vite, PostgreSQL, OR-Tools and HeiGIT are not current integrated runtime dependencies; historical candidate studies retained. See [map integration](../engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
 
 ## Rights and release holds
 
