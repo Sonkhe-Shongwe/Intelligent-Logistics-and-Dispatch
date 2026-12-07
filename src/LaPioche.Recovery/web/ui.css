@@ -469,3 +469,6 @@ body[data-inventory-enabled="true"].workbench-active #simulation>.journey-clock-
 #simulation .journey-desk{padding:.5rem .65rem}#simulation .journey-desk h3{margin:0 0 .3rem}#simulation .journey-desk .inventory-form{gap:.45rem .65rem;margin:.35rem 0}#simulation .journey-desk .inventory-form label{font-size:.78rem}#simulation .journey-confirmation{gap:.25rem .6rem;padding:.4rem .55rem}
 #simulation #sim-feedback:empty,#simulation #multi-feedback:empty{display:none}
 @media(min-width:1100px){#simulation .journey-desk .inventory-form{grid-template-columns:repeat(3,minmax(0,1fr))}#simulation #sim-start-form>label{grid-column:1/-1}}
+
+/* Slice 50: accessible selection controls before secondary operations. */
+.tower-selection-controls{display:grid;gap:.2rem;min-width:0}.tower-selection-controls select{min-height:32px;padding:.3rem .4rem}.tower-selection-controls #tower-clear-selection{min-height:30px;padding:.2rem .45rem;font-size:.73rem;justify-self:start}.tower-focus-card[data-selection="network"]{margin:.1rem 0;padding:.35rem .5rem}.tower-inspector .tower-focus-card[data-selection="network"] #tower-context-detail{margin:.2rem 0}.tower-inspector .tower-primary-actions{margin:.1rem 0}

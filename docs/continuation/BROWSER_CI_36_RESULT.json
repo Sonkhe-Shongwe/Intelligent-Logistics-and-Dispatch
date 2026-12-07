@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-36",
+  "result": "PASS",
+  "tested_head": "abe556bdefdff0581384273ea824dcc0412a50d7",
+  "source_basis": "dacdac15cc0b13b2c103ed29d00795a2aeb536aa",
+  "source_tree": "a033aa40cf5b1d2d46ca1a689e4596b60ac38c18",
+  "run_id": 47910320059,
+  "job_id": 146945706761,
+  "runner": "windows-2025",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 8.12,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 89900,
+        "chunks": 15,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Map visible; location selector below fold."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 83172,
+        "chunks": 14,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Map visible; location selector below fold."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 122652,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Decision and strategy cards visible; card buttons below fold."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 117852,
+        "chunks": 20,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Action, evidence, confirmation and submission visible together."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 141448,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Records and adjacent inspector visible."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 141204,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Scope, KPI cards and first demand rows visible."
+      },
+      {
+        "tag": "planning-decision-1366x768",
+        "jpeg_base64_chars": 141164,
+        "chunks": 24,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Allocation jump, collapsed evidence and readable allocation rows visible."
+      },
+      {
+        "tag": "tower-active-1366x768",
+        "jpeg_base64_chars": 110920,
+        "chunks": 19,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "Selected vehicle, driver, destination, custody and simulated movement visible."
+      },
+      {
+        "tag": "analytics-demand-1366x768",
+        "jpeg_base64_chars": 121840,
+        "chunks": 21,
+        "retrieval": "Complete ordered chunks recovered and actual JPEG inspected",
+        "review": "All eight ranked origins and fulfilment panel visible."
+      }
+    ],
+    "not_captured": [
+      {
+        "tag": "tower-location-1366x768",
+        "reason": "C# relay explicit visualTags allowlist at tested source excludes tag; capture itself not independently established from returned logs."
+      }
+    ],
+    "developer_review": "Nine actual hosted images confirm compact journey and selected-journey context, allocation visibility. Default location selection falls below 600px viewport; selected-location render not available. No owner approval."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED",
+  "limitations": "FAST_CI_SOURCE matches exact marker/tree. One planned screenshot not relayed. Slice 50 excluded. No owner acceptance or billing audit."
+}

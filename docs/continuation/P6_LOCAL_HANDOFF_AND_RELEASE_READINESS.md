@@ -49,3 +49,7 @@ Framework-dependent win-x64: SDK 10.0.404 and installed .NET/ASP.NET Core 10.0.1
 | Final readiness | All original 106 IDs/clauses retained; no automatic BASE/BOUNDED/DEFER change or claim of full production compliance. P6-A/B/C not accepted until evidence and explicit owner release decision. |
 
 No additional expenditure recorded, no billing audit, deployment, publication or release certification. Current score remains in [scorecard](../PROJECT_STATUS_CURRENT.md); this guide owns the handoff, not an alternate progress ledger.
+
+## Latest developer-side checkpoint
+
+[CI36 terminal PASS](BROWSER_CI_36_RESULT.json) covers slices 47–49, nine actual synthetic captures reviewed; selected-location image unavailable due to relay allowlist omission. [Slice 50](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) corrects that relay and map selection/outstanding review. One integrated developer verification pending; owner handoff remains paused until that result is reconciled. All earlier physical, private-state, rights and release holds remain.

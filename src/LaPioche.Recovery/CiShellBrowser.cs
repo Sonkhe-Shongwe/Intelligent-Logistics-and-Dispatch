@@ -56,9 +56,10 @@ internal static class CiShellBrowser
             if(operational){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_MAP_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 // Bounded, explicit synthetic-only visual evidence; never relay arbitrary browser output.
-                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768"};
+                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768","tower-location-1366x768"};
                 foreach(var line in lines.Where(x=>x.StartsWith("D243_VISUAL_LAYOUT ",StringComparison.Ordinal)).Take(2))
                     if(line.Length<=400&&line.All(c=>c>=32&&c<=126))Console.WriteLine(line);
+                var visualCount=0;
                 foreach(var tag in visualTags){
                     var prefix="D243_VISUAL_CHUNK "+tag+" ";
                     var chunks=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Take(33).ToArray();
@@ -68,9 +69,10 @@ internal static class CiShellBrowser
                         var header=prefix+(i+1)+"/"+chunks.Length+" ";
                         valid=chunks[i].StartsWith(header,StringComparison.Ordinal)&&chunks[i].Length<=header.Length+6000&&chunks[i].Skip(header.Length).All(c=>char.IsAsciiLetterOrDigit(c)||c=='+'||c=='/'||c=='=');
                     }
-                    if(valid){foreach(var chunk in chunks)Console.WriteLine(chunk);Console.WriteLine(complete);}
+                    if(valid){foreach(var chunk in chunks)Console.WriteLine(chunk);Console.WriteLine(complete);visualCount++;}
                     else Console.WriteLine("D243_VISUAL_HELD "+tag+" NO_VALID_COMPLETE_CAPTURE");
                 }
+                Console.WriteLine("D243_VISUAL_SUMMARY captured="+visualCount+" expected="+visualTags.Length);
                 _=await stderr;
                 var expectedGroups=new[]{"P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW","P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT","P5_BROWSER_PASS O06_COORDINATE_NETWORK","P5_BROWSER_PASS O07_MAP_RENDERER","P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT","P5_BROWSER_PASS O04_PACING_1X_10X_60X","P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");

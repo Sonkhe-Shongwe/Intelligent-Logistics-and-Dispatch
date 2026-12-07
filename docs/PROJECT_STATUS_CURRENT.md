@@ -112,3 +112,5 @@ The original 20 rows are retained exactly for traceability and existing document
 [CI35 PASS](continuation/BROWSER_CI_35_RESULT.json) consumed: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual images reviewed. [Slice 48](engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md) prioritises selected map context and focused allocation review; slices 47–48 runtime pending, no macro credit.
 
 [Slice 49](engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md) compact journey confirmation, readable selections and valid location refresh source; integrated slices 47–49 runtime pending, no macro credit.
+
+[CI36 PASS](continuation/BROWSER_CI_36_RESULT.json) consumed; 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles and nine actual images reviewed. Missing selected-location relay corrected in [slice 50](engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) together with precise outstanding drill and selectors. Slice 50 source only; no macro credit.

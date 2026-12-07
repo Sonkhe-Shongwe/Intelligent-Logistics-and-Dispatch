@@ -570,7 +570,7 @@ function clearOptimiser(){
 }
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
-    geography=null;renderTowerCustody(null);renderTowerLocation(null);closeGeographicMap();closeJourneyGeography();
+    geography=null;renderTowerCustody(null);renderTowerLocation(null);$("tower-clear-selection").hidden=true;$("tower-clear-selection").dataset.allowed="false";$("tower-location-reference").hidden=true;$("tower-journey-label").hidden=true;$("tower-journey").hidden=true;closeGeographicMap();closeJourneyGeography();
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node","geo-demand-rows","geo-origin","geo-destination"])$(id).replaceChildren();
     $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised network selected.";$("tower-positioned").textContent="";$("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";$("geo-demand-summary").textContent="No authorised demand snapshot";$("geo-estimate-result").textContent="No authorised route estimate";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();renderDispatchContext();$("tower-journey-action").dataset.allowed="false";
@@ -953,10 +953,14 @@ function towerSelectedLocation(){
     if(!geography||$("tower-journey").value)return null;
     return geography.nodes.find(n=>n.kind+":"+n.id===$("geo-node").value)??null;
 }
+function orderMatchesRecordScope(order,scope){
+    if(scope==="outstanding"||scope==="overdue")return order.status!=="Cancelled"&&order.delivered<order.requested&&(scope!=="overdue"||order.due);
+    return true;
+}
 function locationDemand(snapshot,node){
     if(!snapshot||!node||!["Facility","Customer"].includes(node.kind))return null;
     const key=node.kind==="Facility"?"facility":"customer";
-    const orders=snapshot.orders.filter(o=>o[key]===node.id&&o.status!=="Cancelled"&&o.delivered<o.requested);
+    const orders=snapshot.orders.filter(o=>o[key]===node.id&&orderMatchesRecordScope(o,"outstanding"));
     return {open:orders.length,outstanding:orders.reduce((n,o)=>n+o.requested-o.delivered,0),overdue:orders.filter(o=>o.due).reduce((n,o)=>n+o.requested-o.delivered,0)};
 }
 function renderTowerLocation(node){
@@ -975,7 +979,7 @@ function openTowerLocationOrders(){
     if(!bi||!node)return;
     const select=node.kind==="Facility"?$("bi-facility"):$("bi-order-customer");
     if(![...select.options].some(o=>o.value===node.id))return;
-    $("bi-facility").value=node.kind==="Facility"?node.id:"";$("bi-lot").value="";$("bi-order-customer").value=node.kind==="Customer"?node.id:"";$("bi-order-scope").value="";
+    $("bi-facility").value=node.kind==="Facility"?node.id:"";$("bi-lot").value="";$("bi-order-customer").value=node.kind==="Customer"?node.id:"";$("bi-order-scope").value="outstanding";
     renderAnalytics();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;
     openExceptionReview("analytics",node.kind==="Facility"?"bi-facility":"bi-order-customer");
 }
@@ -983,13 +987,14 @@ function renderTowerContext(chosen){
     const active=towerActiveJourneys(),select=$("tower-journey"),previous=select.value;
     inventoryOptions("tower-journey",[{id:"",name:"Select an active journey"},...active.map(j=>({id:j.plan,name:identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)}))],x=>x.name);
     select.value=active.some(j=>j.plan===previous)?previous:"";
-    select.disabled=!simulation||active.length===0;
+    select.disabled=!simulation||active.length===0;select.hidden=select.disabled;$("tower-journey-label").hidden=select.disabled;
     const j=active.find(x=>x.plan===select.value);
     $("tower-journey-action").dataset.allowed=String(!!j);$("tower-journey-action").disabled=busy||!j;
     $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+(active.length===1?" active journey":" active journeys")+" · committed tick "+simulation.tick;
     $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
     $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
     renderTowerCustody(j);renderTowerLocation(j?null:chosen);
+    const selected=!!j||!!chosen;$("tower-clear-selection").hidden=!selected;$("tower-clear-selection").dataset.allowed=String(selected);$("tower-clear-selection").disabled=busy||!selected;$("tower-location-reference").hidden=!!j||!chosen;
     const name=id=>(customerData?.customers??[]).find(x=>x.id===id)?.name??id;
     $("tower-context-detail").textContent=j?[j.pausedTick!==null?"Paused":j.stage,"Driver: "+((directoryData?.employees??[]).find(e=>e.id===j.driver)?.name??j.driver),"Destination: "+String(j.customer).split(" → ").map(name).join(" → "),"Dispatched "+j.dispatched+" · accepted "+j.delivered+" · returned "+j.returned+" cases",j.incident??"" ].filter(Boolean).join("\n"):chosen?[chosen.kind,chosen.province,chosen.active?"Active":"Inactive"].join(" · "):"Select a site or active journey to inspect its context.";
 }
@@ -1235,13 +1240,13 @@ function renderFacilityDemand(groups){
 }
 function renderBiOrderRecords(){
     if(!bi)return;
-    const facility=$("bi-facility").value,lot=$("bi-lot").value,customer=$("bi-order-customer").value,overdue=$("bi-order-scope").value==="overdue";
+    const facility=$("bi-facility").value,lot=$("bi-lot").value,customer=$("bi-order-customer").value,scope=$("bi-order-scope").value;
     const cohort=bi.orders.filter(x=>(!facility||x.facility===facility)&&(!lot||x.lot===lot));
-    const rows=cohort.filter(x=>(!customer||x.customer===customer)&&(!overdue||(x.status!=="Cancelled"&&x.due&&x.delivered<x.requested)));
+    const rows=cohort.filter(x=>(!customer||x.customer===customer)&&orderMatchesRecordScope(x,scope));
     biOrderRows=rows.map(x=>[x.id,x.facility,x.customer,x.lot,x.requested,x.delivered,x.allocated,x.reserved,x.due?"Yes":"No",x.status]);
     directoryRows("bi-orders",biOrderRows.map(([id,f,c,l,...rest])=>[id,facilityDisplay(f),customerDisplay(c),lotDisplay(l),...rest]),biOrderHeaders.length);
     $("bi-order-scope").disabled=false;$("bi-order-customer").disabled=false;$("bi-order-scope-status").textContent=biNumber(rows.length)+" of "+biNumber(cohort.length)+" cohort records"+(customer?" · "+customerDisplay(customer):"")+" · table and order export only; KPI cohort unchanged.";
-    $("bi-export-orders").textContent=customer?(overdue?"Export customer overdue orders (CSV)":"Export customer orders (CSV)"):overdue?"Export overdue orders (CSV)":"Export cohort orders (CSV)";
+    $("bi-export-orders").textContent="Export "+(customer?"customer ":"")+(scope==="overdue"?"overdue ":scope==="outstanding"?"outstanding ":customer?"":"cohort ")+"orders (CSV)";
 }
 function renderAnalytics(){
     if(!bi)return;
@@ -1487,6 +1492,7 @@ if(inventoryEnabled){
     for(const province of Object.keys(provinceAnchors).sort()){const opt=document.createElement("option");opt.value=province;opt.textContent=province;$("geo-province").append(opt);}
     for(const id of ["geo-province","geo-type","geo-active","geo-node","geo-view"])$(id).addEventListener("change",()=>{if(id==="geo-node")$("tower-journey").value="";if(id==="geo-view"&&$("geo-view").value==="schematic"&&!$("geo-online-panel").hidden)closeGeographicMap();renderGeography();});
     $("tower-journey").addEventListener("change",()=>{$("geo-node").value="";renderGeography();});
+    $("tower-clear-selection").addEventListener("click",()=>{if(!geography)return;$("geo-node").value="";$("tower-journey").value="";renderGeography();$("geo-node").focus();});
     $("tower-plan").addEventListener("click",()=>{location.hash="#planning";});
     $("tower-location-review").addEventListener("click",openTowerLocationOrders);
     $("tower-journey-action").addEventListener("click",()=>selectJourneyControl(towerActiveJourneys().find(j=>j.plan===$("tower-journey").value)));
