@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-INTEGRATION-CI-08-REQUEST",
-    "parent_sha": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
+    "id": "D240-P5-NATIONAL-OPTIMISER-COVERAGE",
+    "parent_sha": "67e24d27275379342825eb9b3d16833a46d9b62d",
     "date": "2026-12-07",
-    "scope": "Execute national-scale migration and workload test; preserve earned macro acceptance.",
-    "state": "PENDING"
+    "scope": "Consume Integration CI08 PASS; deliver depot-scoped national optimiser and expanded coverage/publication tests.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -49,7 +49,7 @@
       "A": "PASS_BOUNDED_HOSTED_FILTERED_KPI_EMPTY_EXPORT_RECOVERY_BROWSER_CI05_O02",
       "B": "PASS_BOUNDED_HOSTED_COST_VERSION_COMPARISON_EXPORT_BROWSER_CI05_O03_O05",
       "C": "PASS_BOUNDED_HOSTED_OPERATIONAL_NAVIGATION_KEYBOARD_REFLOW_BROWSER_CI04_O01",
-      "D": "PARTIAL_NATIONAL_AND_HTTPS_BROWSER_PASS_SCALE_SOURCE_READY"
+      "D": "PARTIAL_HOSTED_NATIONAL_100_JOURNEY_SERVICE_PASS_BROWSER_SCALE_PHYSICAL_PENDING"
     }
   },
   "research": {
@@ -182,23 +182,23 @@
     ]
   },
   "task": {
-    "id": "P5-NATIONAL-SCALE-REGRESSION",
+    "id": "P5-NATIONAL-OPTIMISER-COVERAGE",
     "status": "READY",
-    "scope": "Verify scaled ordinary-host resource migration and 100 active journeys before independent recovery/P6.",
-    "next_action": "Reconcile actual INTEGRATION-CI-08 terminal logs and workload timings; correct failures. Review scale/optimiser gaps and independent recovery, actual map/routing holds and P6. No original requirement waived.",
+    "scope": "Verify national optimiser source, 116 feasible orders and explicit 150-order cap in existing synthetic integration lane.",
+    "next_action": "Verify exact source on Integration CI09; reconcile actual terminal output, then browser-scale and independent recovery, P3 map/routing holds and P6 local preparation. No original requirement waived.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_NATIONAL_SCALE_SLICE_07.md",
-      "src/LaPioche.Recovery/NationalScale.cs",
+      "docs/engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md",
+      "src/LaPioche.Recovery/IntelligentDispatch.cs",
       "src/LaPioche.Recovery/CiNationalScale.cs"
     ],
     "after": [
-      "Browser CI05 PASS_CONSUMED; P4/P5 3/4 each; P2 4/4, P3 2/4.",
-      "Scale migration and five new hosted groups source only; original requirements retained."
+      "Integration CI08 PASS_CONSUMED: 150 powered assets, 450 employees, 100 concurrent journeys; 2 optimiser trips under old cap.",
+      "National optimiser source and new integration oracles uncompiled/unexecuted."
     ],
     "history": {
-      "commit": "5643643832d353e34d764ab093e4ee53e3fb630e",
+      "commit": "67e24d27275379342825eb9b3d16833a46d9b62d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -538,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-08",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -556,7 +556,14 @@
       "commit": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "67e24d27275379342825eb9b3d16833a46d9b62d",
+    "run_id": 47722491983,
+    "job_id": 146313126862,
+    "receipt": "docs/continuation/INTEGRATION_CI_08_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

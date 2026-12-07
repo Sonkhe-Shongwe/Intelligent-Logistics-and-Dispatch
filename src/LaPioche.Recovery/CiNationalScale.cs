@@ -34,18 +34,51 @@ internal static partial class CiSynthetic
             Need(store.ChangePlanning(a).status==200,"L02_CREATE_ORDER");
             pairs.Add((order,plan,truck,driver));
         }
-        // Existing explicit solver budget is not silently raised. Check that all demand,
-        // including the search-limit remainder, is represented honestly at scale.
+        // National planning should now cover this feasible 116-order fixture, not exhaust
+        // the search budget on unrelated depots. Both strategies retain finite work limits.
         var timer=Stopwatch.StartNew();
         var preview=store.Optimise(new(start,end,32,2200,null,null),false);
         var previewMs=timer.Elapsed.TotalMilliseconds;
         Need(preview.status==200&&preview.result is not null,"L02_PREVIEW");
         var result=preview.result!;
-        foreach(var a in new[]{result.baseline,result.optimised})
-            Need(a.servedCases+a.unservedCases==860&&a.bounded&&a.trips.Length<=40&&a.unserved.Any(x=>x.reason.Contains("limit",StringComparison.OrdinalIgnoreCase)),"L02_BOUNDED_DEMAND");
+        foreach(var a in new[]{result.baseline,result.optimised}){
+            Need(a.servedCases==860&&a.unservedCases==0&&!a.bounded&&a.trips.Length==116&&a.trips.Select(x=>x.order).Distinct().Count()==116,"L02_NATIONAL_DEMAND");
+            Need(a.trips.All(x=>x.cases>0&&x.fuelCostCents==((long)x.distanceKm*32*10*2200+500)/1000),"L02_COST_ORACLE");
+        }
+        Need(store.Optimise(new(start,end,32,2200,null,null),false).result?.fingerprint==result.fingerprint,"L02_REPEAT_DETERMINISM");
         Need(store.ReadPlanning().plans.Length==0,"L02_PREVIEW_NO_WRITE");
         Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC preview_ms={previewMs:F2} baseline_trips={result.baseline.trips.Length} optimised_trips={result.optimised.trips.Length} demand=860"));
-        Console.WriteLine("P5_SCALE_PASS L02_EXPLICIT_BOUNDED_OPTIMISER");
+        Console.WriteLine("P5_SCALE_PASS L02_NATIONAL_OPTIMISER_COVERAGE");
+        // Publish a real complete candidate in an isolated copy, retaining the original
+        // manual 100-journey workload and its independent telemetry/custody oracle.
+        var plannedPath=Path.Combine(dir,"optimised.db");
+        using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=plannedPath,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        var planned=new RecoveryStore(Connection(plannedPath),fixture,hash);planned.Initialise(false);
+        var publish=new OptimiseRequest(start,end,32,2200,result.fingerprint,"optimised");
+        timer.Restart();
+        Need(planned.Optimise(publish,true).status==200,"L06_NATIONAL_PUBLICATION");
+        var published=planned.ReadPlanning().plans;
+        Need(published.Length==116&&published.Sum(x=>x.cases)==860&&planned.Optimise(publish,true).status==409&&planned.ReadPlanning().plans.Length==116,"L06_ATOMIC_REPLAY");
+        Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC national_plan_publish_ms={timer.Elapsed.TotalMilliseconds:F2} trips={published.Length}"));
+        Console.WriteLine("P5_SCALE_PASS L06_NATIONAL_ATOMIC_PUBLICATION");
+        // Exceed the 150-order cap and ensure every omitted case remains visible.
+        var limitPath=Path.Combine(dir,"limited.db");
+        using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=limitPath,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        var limitedStore=new RecoveryStore(Connection(limitPath),fixture,hash);limitedStore.Initialise(false);
+        for(int i=0;i<35;i++){
+            var site=(i%8+1).ToString("D3",CultureInfo.InvariantCulture);var order=Id();
+            Need(limitedStore.ChangePlanning(new("create_order",order,"NAT-CUS-"+site,"LOT-003","NAT-LOC-"+site,1,null,null,null,null,start,end,0,0,0)).status==200,"L07_EXTRA_ORDER");
+        }
+        var limited=limitedStore.Optimise(new(start,end,32,2200,null,null),false);
+        Need(limited.status==200&&limited.result is not null,"L07_PREVIEW");
+        foreach(var a in new[]{limited.result!.baseline,limited.result!.optimised})
+            Need(a.bounded&&a.trips.Length<=150&&a.servedCases+a.unservedCases==895&&a.unserved.Any(x=>x.reason.Contains("limit",StringComparison.OrdinalIgnoreCase)),"L07_EXPLICIT_LIMIT");
+        Need(limitedStore.ReadPlanning().plans.Length==0,"L07_NO_WRITE");
+        Console.WriteLine("P5_SCALE_PASS L07_EXPLICIT_SEARCH_LIMIT");
         timer.Restart();
         foreach(var x in pairs){
             var a=new PlanningAction("publish",x.plan,null,null,null,5,x.order,x.truck,x.driver,null,start,tripEnd,80,32,2200);
@@ -91,6 +124,6 @@ internal static partial class CiSynthetic
         var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
         Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
         Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
-        Console.WriteLine("P5_SCALE_TOTAL groups=5 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+        Console.WriteLine("P5_SCALE_TOTAL groups=7 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
     }
 }

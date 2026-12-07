@@ -11,11 +11,13 @@ internal sealed record UnservedOrder(string order,int cases,string reason);
 internal sealed record PlanAlternative(string strategy,OptimisedTrip[] trips,UnservedOrder[] unserved,int servedCases,int unservedCases,int kilometres,long fuelCostCents,bool bounded);
 internal sealed record OptimiseResult(string fingerprint,PlanAlternative baseline,PlanAlternative optimised,string provenance,double baselineMilliseconds,double optimisedMilliseconds);
 internal sealed record OptimiseOrder(string id,string customer,string lot,string source,string start,string end,int cases);
-internal sealed record OptimiseShift(string driver,string start,string end);
+internal sealed record OptimiseShift(string driver,string facility,string start,string end,string expiry);
 internal sealed record BusyInterval(string vehicle,string driver,string? trailer,string start,string end,bool openShipment);
 
 internal sealed partial class RecoveryStore
 {
+    // Explicit work limits, applied independently to each strategy.
+    const int OptimiseOrderLimit=150,OptimiseProbeLimit=100000;
     const string LaneSource="Fictional lane matrix v1; round-trip scenario distance; not a road route";
     // Explicit invented scenario assumptions, not geographical measurements.
     static readonly FictionalLane[] ScenarioLanes=[
@@ -54,53 +56,77 @@ FROM p_ops_order_progress WHERE status='Reserved' AND cases>allocated ORDER BY i
     static PlanAlternative BuildAlternative(SqliteConnection c,SqliteTransaction t,OptimiseRequest a,string horizonStart,string horizonEnd,bool greedy)
     {
         var orders=OptimiseOrders(c,t);var lanes=ActiveLanes(c,t);
-        var shifts=new List<OptimiseShift>();var busy=new List<BusyInterval>();var trucks=new List<string>();
-        using(var cmd=Command(c,t,"SELECT driver,start_utc,end_utc FROM p_ops_shift WHERE start_utc<$p1 AND end_utc>$p0 ORDER BY driver,start_utc",horizonStart,horizonEnd))
-        using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2)));
+        var shifts=new List<OptimiseShift>();var busy=new List<BusyInterval>();var trucks=new List<(string id,string facility)>();
+        // Screen the static eligibility predicates once within the same planning snapshot.
+        // The candidate's end-date credential and booking checks still apply below.
+        using(var cmd=Command(c,t,@"SELECT s.driver,d.facility,s.start_utc,s.end_utc,d.expiry
+FROM p_ops_shift s JOIN p_ops_driver d ON d.workspace=s.workspace AND d.id=s.driver
+JOIN p_employee e ON e.workspace=d.workspace AND e.id=d.id
+JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility
+WHERE s.workspace='W1' AND s.start_utc<$p1 AND s.end_utc>$p0
+AND d.on_duty=1 AND e.active=1 AND f.active=1
+AND d.credential='Fictional heavy vehicle' AND d.expiry>=date('now')
+ORDER BY s.driver,s.start_utc",horizonStart,horizonEnd))
+        using(var row=cmd.ExecuteReader())while(row.Read())shifts.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4)));
         using(var cmd=Command(c,t,@"SELECT vehicle,driver,trailer,start_utc,end_utc,CASE WHEN departed_utc IS NOT NULL AND closed_utc IS NULL THEN 1 ELSE 0 END
 FROM p_ops_effective_booking WHERE status='Published' AND closed_utc IS NULL ORDER BY start_utc,id"))
         using(var row=cmd.ExecuteReader())while(row.Read())busy.Add(new(row.GetString(0),row.GetString(1),row.IsDBNull(2)?null:row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt64(5)==1));
-        using(var cmd=Command(c,t,"SELECT id FROM p_vehicle WHERE workspace='W1' AND category='Truck' ORDER BY id"))
-        using(var row=cmd.ExecuteReader())while(row.Read())trucks.Add(row.GetString(0));
+        using(var cmd=Command(c,t,@"SELECT v.id,o.facility FROM p_ops_vehicle o
+JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id
+JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility
+WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND v.active=1 AND f.active=1 ORDER BY v.id"))
+        using(var row=cmd.ExecuteReader())while(row.Read())trucks.Add((row.GetString(0),row.GetString(1)));
+        var depotTrucks=trucks.ToLookup(x=>x.facility,x=>x.id,StringComparer.Ordinal);
+        var depotShifts=shifts.ToLookup(x=>x.facility,StringComparer.Ordinal);
+        var cargoLimits=new Dictionary<(string vehicle,string lot),int>();
         var ordered=greedy?orders.OrderBy(o=>o.end,StringComparer.Ordinal).ThenByDescending(o=>o.cases).ThenBy(o=>o.id,StringComparer.Ordinal):orders.OrderBy(o=>o.id,StringComparer.Ordinal);
         var trips=new List<OptimisedTrip>();var unserved=new List<UnservedOrder>();
         int checks=0,seen=0;bool bounded=false;
         foreach(var o in ordered){
-            if(++seen>40||checks>=4000){bounded=true;unserved.Add(new(o.id,o.cases,"Scenario search limit reached"));continue;}
+            if(++seen>OptimiseOrderLimit||checks>=OptimiseProbeLimit){bounded=true;unserved.Add(new(o.id,o.cases,"Scenario search limit reached"));continue;}
             var earliest=Later(horizonStart,o.start);var latest=Earlier(horizonEnd,o.end);
             if(string.CompareOrdinal(earliest,latest)>=0){unserved.Add(new(o.id,o.cases,"Outside selected planning horizon"));continue;}
             if(!ActiveCustody(c,t,o.source)){unserved.Add(new(o.id,o.cases,"Inactive source"));continue;}
+            if(Num(c,t,"SELECT count(*) FROM p_customer WHERE workspace='W1' AND id=$p0 AND active=1",o.customer)!=1){unserved.Add(new(o.id,o.cases,"Inactive customer"));continue;}
             var facility=FacilityOf(c,t,o.source);
             var lane=lanes.SingleOrDefault(l=>l.facility==facility&&l.customer==o.customer);
             if(lane is null){unserved.Add(new(o.id,o.cases,"No fictional lane estimate"));continue;}
             if(CasesAt(c,t,o.lot,o.source)<ReservedCases(c,t,o.lot,o.source)){unserved.Add(new(o.id,o.cases,"Reserved stock unavailable"));continue;}
             var candidates=new List<OptimisedTrip>();
-            foreach(var vehicle in trucks){
-                if(checks>=4000)break;
-                if(!VehicleAvailable(c,t,vehicle,facility,"Truck"))continue;
-                var quantity=Math.Min(o.cases,CargoLimit(c,t,vehicle,null,o.lot));
+            bool stopSearch=false;
+            foreach(var vehicle in depotTrucks[facility]){
+                if(checks>=OptimiseProbeLimit||stopSearch)break;
+                var key=(vehicle,o.lot);
+                if(!cargoLimits.TryGetValue(key,out var limit)){
+                    limit=CargoLimit(c,t,vehicle,null,o.lot);cargoLimits.Add(key,limit);
+                }
+                var quantity=Math.Min(o.cases,limit);
                 if(quantity<1)continue;
-                foreach(var shift in shifts){
-                    if(checks>=4000)break;
+                foreach(var shift in depotShifts[facility]){
+                    if(checks>=OptimiseProbeLimit||stopSearch)break;
                     var first=Later(earliest,shift.start);var last=Earlier(latest,shift.end);
+                    if(string.CompareOrdinal(first,last)>=0||string.CompareOrdinal(PlusMinutes(first,lane.minutes),last)>0)continue;
                     var overlaps=busy.Where(b=>b.vehicle==vehicle||b.trailer==vehicle||b.driver==shift.driver).ToArray();
                     if(overlaps.Any(b=>b.openShipment))continue;
                     // Earliest feasible time occurs at the interval start or an existing booking's end.
                     var starts=overlaps.Select(b=>Later(first,b.end)).Append(first).Distinct().OrderBy(x=>x,StringComparer.Ordinal);
                     foreach(var candidateStart in starts){
-                        if(checks>=4000)break;
+                        if(checks>=OptimiseProbeLimit)break;
                         checks++;
                         if(string.CompareOrdinal(candidateStart,last)>=0)continue;
                         var candidateEnd=PlusMinutes(candidateStart,lane.minutes);
-                        if(string.CompareOrdinal(candidateEnd,last)>0||!DriverAvailable(c,t,shift.driver,facility,candidateEnd))continue;
+                        if(string.CompareOrdinal(candidateEnd,last)>0||string.CompareOrdinal(shift.expiry,candidateEnd[..10])<0)continue;
                         if(overlaps.Any(b=>string.CompareOrdinal(b.start,candidateEnd)<0&&string.CompareOrdinal(b.end,candidateStart)>0))continue;
                         var ml=(long)lane.roundTripKm*a.litresPer100*10;
                         candidates.Add(new(o.id,vehicle,shift.driver,quantity,candidateStart,candidateEnd,lane.roundTripKm,ml,(ml*a.priceCents+500)/1000));
+                        // Sorted vehicle/driver/shift traversal preserves baseline tie-breaks.
+                        // Full cargo at the earliest possible time cannot be outranked by later candidates.
+                        stopSearch=!greedy||(quantity==o.cases&&candidateStart==earliest);
                         break;
                     }
                 }
             }
-            if(checks>=4000)bounded=true;
+            if(checks>=OptimiseProbeLimit)bounded=true;
             var ranked=greedy?candidates.OrderByDescending(x=>x.cases).ThenBy(x=>x.end,StringComparer.Ordinal).ThenBy(x=>x.vehicle,StringComparer.Ordinal).ThenBy(x=>x.driver,StringComparer.Ordinal):candidates.OrderBy(x=>x.vehicle,StringComparer.Ordinal).ThenBy(x=>x.driver,StringComparer.Ordinal).ThenBy(x=>x.start,StringComparer.Ordinal);
             var best=ranked.FirstOrDefault();
             if(best is null){unserved.Add(new(o.id,o.cases,bounded?"Search limit reached":"No eligible truck, driver and shift combination for scenario duration"));continue;}

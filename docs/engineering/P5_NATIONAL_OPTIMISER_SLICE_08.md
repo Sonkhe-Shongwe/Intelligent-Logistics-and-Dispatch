@@ -1,0 +1,9 @@
+# P5 | National optimiser coverage, slice 08
+
+[Integration CI08](../continuation/INTEGRATION_CI_08_RESULT.json) passed L01–L05 at the previous exact source. The two strategies found only two trips each for 860 cases/116 orders under the old 40-order/4000-probe budget. The 100 concurrent journeys were published manually by the test harness, not by that optimiser. No new macro exit awarded.
+
+Improve actual managed C# planning: pre-screen static vehicle/driver eligibility in the same transaction, group eligible resources by depot, cache cargo capacity by vehicle/lot, check credential expiry at candidate end, reject inactive customers, skip impossible shift windows. Keep existing deterministic strategy ordering and early stop only when the ranking cannot be improved (baseline first feasible; greedy full load at earliest possible time). Preserve busy/open-shipment handling, stock, cargo, shifts, explicit fictional lane estimates, same-input comparison and independent transactional publication validation. Search cap increases to 150 orders and 100000 actual slot probes per strategy, with every omission explicit; no global optimum claim, no trailer search or real routing claim. No new dependency, provider or schema change.
+
+Updated isolated scale oracle requires both strategies to cover 116 feasible orders/860 cases with no remainder, deterministic repeat and no preview writes. L06 publishes the optimised candidate in a separate SQLite backup copy and checks exact quantities and replay rejection. L07 creates 151 orders/895 cases in another isolated copy to verify explicit bounded remainder and no writes. Original 100 manually published concurrent journey test and independent custody/telemetry/clock oracle retained. Former L02 exact evidence remains immutable at CI08.
+
+Source only, awaiting Integration CI09. No target-device, browser-scale, independent process, road routing or physical evidence. R0.
