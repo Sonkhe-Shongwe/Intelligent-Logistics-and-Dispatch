@@ -1,6 +1,6 @@
 using Microsoft.Data.Sqlite;
 
-internal sealed record OperationalVehicle(string id,string name,string category,int payloadKg,string facility,string availability,int? odometerKm,bool eligible,string reason);
+internal sealed record OperationalVehicle(string id,string name,string category,int payloadKg,string facility,string availability,int? odometerKm,bool eligible,string reason,string facilityId);
 internal sealed record OperationalDriver(string id,string name,string facility,string credential,string expiry,bool onDuty,bool eligible,string reason);
 internal sealed record MaintenanceEntry(string id,string vehicle,string description,string openedUtc,string? closedUtc);
 internal sealed record ResourceData(OperationalVehicle[] vehicles,OperationalDriver[] drivers,MaintenanceEntry[] maintenance);
@@ -67,7 +67,7 @@ INSERT INTO p_ops_resource_version VALUES(1);");
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
         var vehicles=new List<OperationalVehicle>();var drivers=new List<OperationalDriver>();var maintenance=new List<MaintenanceEntry>();
-        using(var cmd=Command(c,t,@"SELECT v.id,v.name,v.category,v.payload_kg,f.name,o.availability,o.odometer_km,v.active,f.active
+        using(var cmd=Command(c,t,@"SELECT v.id,v.name,v.category,v.payload_kg,f.name,o.availability,o.odometer_km,v.active,f.active,o.facility
 FROM p_ops_vehicle o JOIN p_vehicle v ON v.workspace=o.workspace AND v.id=o.id
 JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility ORDER BY v.id"))
         using(var row=cmd.ExecuteReader())while(row.Read()){
@@ -75,7 +75,7 @@ JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility ORDER BY v.id")
             var reason=row.GetInt64(7)==0?"Inactive vehicle":row.GetInt64(8)==0?"Inactive facility":
                 availability!="Available"?availability:category=="Trailer"?"Requires compatible powered vehicle":"Available for resource screening";
             vehicles.Add(new(row.GetString(0),row.GetString(1),category,row.GetInt32(3),row.GetString(4),availability,
-                row.IsDBNull(6)?null:row.GetInt32(6),row.GetInt64(7)==1&&row.GetInt64(8)==1&&availability=="Available"&&category!="Trailer",reason));
+                row.IsDBNull(6)?null:row.GetInt32(6),row.GetInt64(7)==1&&row.GetInt64(8)==1&&availability=="Available"&&category!="Trailer",reason,row.GetString(9)));
         }
         using(var cmd=Command(c,t,@"SELECT e.id,e.name,f.name,d.credential,d.expiry,d.on_duty,e.active,f.active
 FROM p_ops_driver d JOIN p_employee e ON e.workspace=d.workspace AND e.id=d.id

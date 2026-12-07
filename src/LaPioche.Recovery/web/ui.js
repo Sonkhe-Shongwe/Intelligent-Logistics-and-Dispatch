@@ -567,7 +567,7 @@ function multiControls(){
     inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>s.customer+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
     const remaining=handover?route.stops.reduce((n,s)=>n+s.dispatched-s.delivered-s.returned,0):0;
     const selected=stops.find(s=>String(s.sequence)===$("multi-stop").value);
-    const candidates=handover?(operationalResources?.vehicles??[]).filter(v=>v.id!==route.vehicle&&v.facility===route.facility&&v.category==="Truck"&&v.eligible):[];
+    const candidates=handover?(operationalResources?.vehicles??[]).filter(v=>v.id!==route.vehicle&&v.facilityId===route.facility&&v.category==="Truck"&&v.eligible):[];
     inventoryOptions("multi-replacement",[{id:"",name:"Select replacement"},...candidates],v=>v.id?v.id+" · "+v.name:v.name);
     $("multi-replacement").disabled=!handover;$("multi-replacement").required=handover;$("multi-replacement").value="";
     $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity&&!handover;
@@ -595,7 +595,7 @@ function simActions(){
     }
     inventoryOptions("sim-kind",actions.map(([id,name])=>({id,name})),a=>a.name);
     const currentTruck=operationalResources?.vehicles.find(v=>v.id===j?.vehicle);
-    const candidates=currentTruck?(operationalResources?.vehicles??[]).filter(v=>v.id!==currentTruck.id&&v.category==="Truck"&&v.facility===currentTruck.facility&&v.eligible):[];
+    const candidates=currentTruck?(operationalResources?.vehicles??[]).filter(v=>v.id!==currentTruck.id&&v.category==="Truck"&&v.facilityId===currentTruck.facilityId&&v.eligible):[];
     inventoryOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
     $("sim-submit").dataset.allowed=String(actions.length>0);controls();
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P4-INTEGRATION-CI-16-REQUEST",
-    "parent_sha": "7ba0899b525f32a91a17b317adc256bc857d02a5",
+    "id": "D240-P4-CI16-FACILITY-ID-CORRECTION",
+    "parent_sha": "e2ecf6503a3c34ca253434564a3c5466390f6c2c",
     "date": "2026-12-07",
-    "scope": "D218/D240 two-stop breakdown, repair/rescreen, replacement with exact custody and effective bookings, incident persistence, replay and backup L12 plus retained integration/process checks; no physical or browser recovery acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI16 failure; correct mismatched depot identity in resource projection, operator selectors and L12.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-MULTI-STOP-BREAKDOWN-REPLACEMENT",
     "status": "READY",
     "scope": "Verify two-stop breakdown/repair/handover, custody, shared effective booking, replay and backup.",
-    "next_action": "Reconcile Integration CI16 terminal evidence; correct defects, then browser recovery workflow, geography, unified BI and stronger routing. D242 identity refinement before consolidated owner testing.",
+    "next_action": "Request Integration CI17 on corrected source; reconcile L12 and retained groups before browser recovery workflow, geography, BI and routing. D242 identity refinement before owner handoff.",
     "read": [
       "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
       "src/LaPioche.Recovery/MultiStopExecution.cs",
@@ -193,7 +193,8 @@
     ],
     "after": [
       "Browser CI13 PASS_CONSUMED; D242 owner identity direction retained.",
-      "Slice 19 recovery source not yet compiled or executed."
+      "Slice 19 recovery source not yet compiled or executed.",
+      "CI16 FAIL_CONSUMED: compiled cleanly; national/HTTP/closure groups and L10/L11 passed. L12 stopped at replacement selection because resource facility display name was compared with route stable ID. Corrected additive facilityId projection and both operator selectors; new verification pending."
     ],
     "history": {
       "commit": "459dd803ac0c0f5f5b92b750b3003a0771555c1a",
@@ -536,7 +537,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-16",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -554,7 +555,14 @@
       "commit": "7ba0899b525f32a91a17b317adc256bc857d02a5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "e2ecf6503a3c34ca253434564a3c5466390f6c2c",
+    "run_id": 47822275790,
+    "job_id": 146639549651,
+    "receipt": "docs/continuation/INTEGRATION_CI_16_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

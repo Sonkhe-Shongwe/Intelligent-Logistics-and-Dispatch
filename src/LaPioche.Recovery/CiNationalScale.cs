@@ -209,7 +209,12 @@ internal static partial class CiSynthetic
         Need(recovery.ChangeSimulation(new(Id(),"advance",null,10,0,230,true,null),actor).status==200,"L12_MOVE_AGAIN");
         Need(recovery.ChangeMultiStop(Action("breakdown",240) with{reason="Second fault"},actor).status==200,"L12_SECOND_BREAKDOWN");
         var beforeSwap=recovery.ReadSimulation().multiRoutes!.Single();
-        var replacement=recovery.ReadResources().vehicles.First(v=>v.id!=original&&v.facility==beforeSwap.facility&&v.category=="Truck"&&v.eligible).id;
+        var recoveryResources=recovery.ReadResources().vehicles;
+        var originalResource=recoveryResources.Single(v=>v.id==original);
+        Need(originalResource.facilityId==beforeSwap.facility&&originalResource.facility!=originalResource.facilityId,"L12_STABLE_FACILITY_ID");
+        var replacementCandidates=recoveryResources.Where(v=>v.id!=original&&v.facilityId==beforeSwap.facility&&v.category=="Truck"&&v.eligible).ToArray();
+        Need(replacementCandidates.Length>0&&replacementCandidates.All(v=>v.facility==originalResource.facility),"L12_REPLACEMENT_CANDIDATES");
+        var replacement=replacementCandidates[0].id;
         var transfer=Action("handover",270) with{replacement=replacement,cases=14,reason="Cargo and inspection confirmed"};
         Need(recovery.ChangeSimulation(new(Id(),"advance",null,30,0,240,true,null),actor).status==200,"L12_SECOND_PAUSE");
         var reopenedRecovery=new RecoveryStore(Connection(recoveryPath),fixture,hash);Init(reopenedRecovery);
