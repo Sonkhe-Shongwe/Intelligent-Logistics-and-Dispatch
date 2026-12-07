@@ -77,6 +77,8 @@ if(inventoryEnabled){
     $("workspace-description").textContent="Plan distribution, manage resources and monitor simulated operations. Road routing and actual costs are unavailable.";
     $("workspace-scope").textContent="Workspace W1 · Simulated operations";
     $("ops-overview").hidden=false;$("ops-foundation").append($("foundation-overview"));
+    for(const id of ["directory","fleet","customer"])$(id+"-facets").hidden=false;
+    for(const id of ["employees","vehicles","customer-rows"])$(id).closest(".table-scroll").classList.add("reference-scroll");
     for(const table of document.querySelectorAll("table")){
         table.querySelectorAll("thead th").forEach(th=>th.setAttribute("scope","col"));
         const wrapper=table.closest(".table-scroll");
@@ -104,6 +106,14 @@ window.addEventListener("hashchange",()=>renderScreen(true));
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
 let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
+const facetFields={directory:["directory-role","directory-active"],fleet:["fleet-category","fleet-availability"],customer:["customer-active"]};
+function resetFacets(kind,enabled=false){
+    for(const id of facetFields[kind]){$(id).value="";$(id).disabled=!enabled;}
+    const button=$(kind+"-reset-filters");button.dataset.allowed=String(enabled);button.disabled=!enabled||busy;
+}
+function facet(id,value){return !inventoryEnabled||!$(id).value||$(id).value===String(value);}
+function enableFacets(kind){for(const id of facetFields[kind])$(id).disabled=false;$(kind+"-reset-filters").dataset.allowed="true";}
+
 function renderOverview(){
     const count=(rows,predicate)=>rows.filter(predicate).length;
     const activeSummary=rows=>rows.length?count(rows,x=>x.active)+" active · "+count(rows,x=>!x.active)+" inactive":"No records";
@@ -117,14 +127,14 @@ function renderOverview(){
     $("overview-reference-status").textContent="Directory: "+(directoryData?"Authorised records":directoryOverviewState)+" · Fleet: "+(fleetData?"Authorised records":fleetOverviewState);
 }
 function clearFleet(message="Awaiting authorised fleet"){
-    fleetData=null;$("vehicles").replaceChildren();$("fleet-filter").value="";
+    fleetData=null;$("vehicles").replaceChildren();$("fleet-filter").value="";resetFacets("fleet");
     $("fleet-filter").disabled=true;$("fleet-status").textContent=message;
     fleetOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Fleet unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function filterFleet(){
     if(!fleetData)return;
     const query=$("fleet-filter").value.trim().toLowerCase();
-    const rows=fleetData.vehicles.map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
+    const rows=fleetData.vehicles.filter(v=>facet("fleet-category",v.category)&&facet("fleet-availability",v.availability)).map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
     directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles"+(inventoryEnabled?"":" (fictional)");
 }
@@ -134,17 +144,17 @@ function renderFleet(data){
         Number.isInteger(v.payloadKg)&&v.payloadKg>0&&typeof v.active==="boolean"&&
         ["Truck","Trailer","Commercial van"].includes(v.category)&&["Available","Unavailable","Maintenance","Inactive"].includes(v.availability)&&
         (v.active===(v.availability!=="Inactive"))))throw Error("Invalid fleet");
-    fleetData=inventoryEnabled?{...data,vehicles:data.vehicles.map(identityRow)}:data;$("fleet-filter").disabled=false;filterFleet();renderOverview();
+    fleetData=inventoryEnabled?{...data,vehicles:data.vehicles.map(identityRow)}:data;$("fleet-filter").disabled=false;if(inventoryEnabled)enableFacets("fleet");filterFleet();renderOverview();
 }
 $("fleet-filter").addEventListener("input",filterFleet);
 function clearCustomers(message="Awaiting authorised customers"){
-    customerData=null;$("customer-rows").replaceChildren();$("customer-filter").value="";
+    customerData=null;$("customer-rows").replaceChildren();$("customer-filter").value="";resetFacets("customer");
     $("customer-filter").disabled=true;$("customer-status").textContent=message;
 }
 function filterCustomers(){
     if(!customerData)return;
     const query=$("customer-filter").value.trim().toLowerCase();
-    const rows=customerData.customers.map(v=>[v.id,v.name,v.province,v.region,v.active?"Active":"Inactive"])
+    const rows=customerData.customers.filter(v=>facet("customer-active",v.active)).map(v=>[v.id,v.name,v.province,v.region,v.active?"Active":"Inactive"])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
     directoryRows("customer-rows",rows,5);$("customer-status").textContent=rows.length+" customers"+(inventoryEnabled?"":" (fictional)");
 }
@@ -152,25 +162,44 @@ function renderCustomers(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.customers)||!data.customers.every(v=>
         ["id","name","province","region"].every(k=>typeof v?.[k]==="string"&&v[k].trim().length>0)&&typeof v.active==="boolean")||
         new Set(data.customers.map(v=>v.id)).size!==data.customers.length)throw Error("Invalid customers");
-    customerData=inventoryEnabled?{...data,customers:data.customers.map(identityRow)}:data;$("customer-filter").disabled=false;filterCustomers();
+    customerData=inventoryEnabled?{...data,customers:data.customers.map(identityRow)}:data;$("customer-filter").disabled=false;if(inventoryEnabled)enableFacets("customer");filterCustomers();
 }
 $("customer-filter").addEventListener("input",filterCustomers);
 function clearDirectory(message="Awaiting authorised directory"){
-    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();
+    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();resetFacets("directory");
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
     directoryOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Directory unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function directoryRows(id,rows,columns){
     const target=$(id);target.replaceChildren();
-    for(const cells of rows){const tr=document.createElement("tr");for(const value of cells){const td=document.createElement("td");td.textContent=value;if(inventoryEnabled&&typeof value==="number")td.classList.add("numeric");tr.append(td);}target.append(tr);}
+    const fragment=document.createDocumentFragment();
+    const statusColumns={facilities:[5],employees:[3],vehicles:[5,6],"customer-rows":[4],"resource-vehicles":[5],"resource-drivers":[5]};
+    const tones={"Active":"positive","Available":"positive","On duty":"positive","Inactive":"neutral","Unavailable":"attention","Maintenance":"attention","Off duty":"neutral"};
+    for(const cells of rows){
+        const tr=document.createElement("tr");
+        for(const [i,value] of cells.entries()){
+            const td=document.createElement("td");td.textContent=value;
+            if(inventoryEnabled){
+                if(typeof value==="number")td.classList.add("numeric");
+                if(i===0&&["facilities","employees","vehicles","customer-rows"].includes(id))td.classList.add("record-key");
+                if(id==="employees"&&i===1){td.classList.add("identity-name");td.dataset.initials=String(value).split(/\s+/).slice(0,2).map(x=>x[0]??"").join("").toUpperCase();}
+                if(statusColumns[id]?.includes(i)&&Object.hasOwn(tones,value)){
+                    const badge=document.createElement("span");badge.className="record-status "+tones[value];badge.textContent=value;td.replaceChildren(badge);
+                }
+            }
+            tr.append(td);
+        }
+        fragment.append(tr);
+    }
+    target.append(fragment);
     if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=columns;td.textContent="No matching records";tr.append(td);target.append(tr);}
 }
 function filterDirectory(){
     if(!directoryData)return;
     const query=$("directory-filter").value.trim().toLowerCase();
     const matches=values=>values.some(v=>String(v).toLowerCase().includes(query));
-    const facilities=directoryData.facilities.map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
-    const employees=directoryData.employees.map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
+    const facilities=directoryData.facilities.filter(f=>facet("directory-active",f.active)).map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
+    const employees=directoryData.employees.filter(e=>facet("directory-active",e.active)&&facet("directory-role",e.role)).map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
     directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);
     $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees"+(inventoryEnabled?"":" (fictional)");
 }
@@ -179,10 +208,14 @@ function renderDirectory(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.facilities)||!Array.isArray(data.employees)||
         !data.facilities.every(f=>stringFields(f,["id","name","province","region"])&&typeof f.factory==="boolean"&&typeof f.distributionCentre==="boolean"&&typeof f.active==="boolean")||
         !data.employees.every(e=>stringFields(e,["id","name","role"])&&typeof e.active==="boolean"))throw Error("Invalid directory");
-    directoryData=inventoryEnabled?{...data,facilities:data.facilities.map(identityRow),employees:data.employees.map(identityRow)}:data;$("directory-filter").disabled=false;filterDirectory();renderOverview();
+    directoryData=inventoryEnabled?{...data,facilities:data.facilities.map(identityRow),employees:data.employees.map(identityRow)}:data;$("directory-filter").disabled=false;if(inventoryEnabled)enableFacets("directory");filterDirectory();renderOverview();
 }
 $("directory-filter").addEventListener("input",filterDirectory);
-function connection(){$("connection").textContent=navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only";}
+if(inventoryEnabled)for(const [kind,filter] of [["directory",filterDirectory],["fleet",filterFleet],["customer",filterCustomers]]){
+    for(const id of facetFields[kind])$(id).addEventListener("change",filter);
+    $(kind+"-reset-filters").addEventListener("click",()=>{$(kind+"-filter").value="";resetFacets(kind,true);filter();$(kind+"-filter").focus();});
+}
+function connection(){$("connection").textContent=inventoryEnabled?(navigator.onLine?"Browser online · local workspace":"Browser offline · local workspace"):(navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only");}
 window.addEventListener("online",connection);window.addEventListener("offline",connection);connection();
 function status(message,tone="info"){$("status").textContent=message;$("status").dataset.tone=tone;}
 let inventoryLocations=[];

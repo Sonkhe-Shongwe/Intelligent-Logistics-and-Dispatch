@@ -220,6 +220,15 @@ try {
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#employees tr")];return rows.length===450&&new Set(rows.map(r=>r.cells[1].textContent)).size===450&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_EMPLOYEES");
         await screen("fleet");
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#vehicles tr")];return rows.length===151&&new Set(rows.map(r=>r.cells[1].textContent)).size===151&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_FLEET");
+        await evaluate('document.getElementById("fleet-category").value="Trailer";document.getElementById("fleet-category").dispatchEvent(new Event("change"))');
+        need(await evaluate('document.querySelectorAll("#vehicles tr").length===1&&document.querySelector("#vehicles tr").cells[2].textContent==="Trailer"&&document.querySelector("#vehicles tr").cells[6].querySelector(".record-status").textContent==="Unavailable"'),"SCALE_FLEET_FACET");
+        await click("fleet-reset-filters");
+        need(await evaluate('document.querySelectorAll("#vehicles tr").length===151&&document.activeElement.id==="fleet-filter"&&getComputedStyle(document.querySelector("#vehicles").closest("table").querySelector("th")).position==="sticky"'),"SCALE_FLEET_RESET_STICKY");
+        await screen("directory");
+        await evaluate('document.getElementById("directory-role").value="Driver";document.getElementById("directory-role").dispatchEvent(new Event("change"))');
+        need(await evaluate('document.querySelectorAll("#employees tr").length===149&&[...document.querySelectorAll("#employees tr")].every(r=>r.cells[2].textContent==="Driver"&&r.cells[1].dataset.initials.length===2)&&document.querySelectorAll("#facilities tr").length===11'),"SCALE_ROSTER_ROLE");
+        await click("directory-reset-filters");
+        need(await evaluate('document.querySelectorAll("#employees tr").length===450&&document.activeElement.id==="directory-filter"'),"SCALE_ROSTER_RESET");
         await screen("simulation");
         const rows='document.querySelectorAll("#sim-journeys tr").length===25 && document.querySelectorAll("#sim-telemetry tr").length===25';
         await waitExpr(text("sim-open","100")+' && '+text("sim-board-status","1-25 of 100 matching journeys · 100 total")+' && '+rows,"SCALE_INITIAL_BOARD");
@@ -320,6 +329,11 @@ try {
         await screen("inventory");
         need(await evaluate('document.getElementById("inventory-balances").textContent.includes("LaPioché Pure Spring Water")&&document.getElementById("inventory-balances").textContent.includes("LOT-001")&&document.getElementById("transfer-lot").options[0].value==="LOT-001"'),"OP_IDENTITY_PRODUCT");
         need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
+        await screen("customers");
+        await evaluate('document.getElementById("customer-active").value="false";document.getElementById("customer-active").dispatchEvent(new Event("change"))');
+        need(await evaluate('document.querySelectorAll("#customer-rows tr").length===1&&document.querySelector("#customer-rows .record-status").textContent==="Inactive"'),"OP_CUSTOMER_STATUS_FACET");
+        await click("customer-reset-filters");
+        need(await evaluate('document.querySelectorAll("#customer-rows tr").length===11&&document.activeElement.id==="customer-filter"'),"OP_CUSTOMER_RESET");
         console.log("P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW");
         stage="O02_FILTERED_KPI_EXPORT";
         await screen("analytics");

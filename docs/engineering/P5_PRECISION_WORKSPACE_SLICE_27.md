@@ -1,0 +1,7 @@
+# P5 | Precision workspace refinement, slice 27
+
+[Browser CI21](../continuation/BROWSER_CI_21_RESULT.json) PASS_CONSUMED verified the D242 catalogue, including 450 distinct employee names and 151 unique vehicle labels, all retained groups and 3 server oracles.
+
+Operational UI now uses the reviewable D139 Precision cool-blue palette with existing restrained gold wordmark treatment, employee initial fallbacks (no images), text-labelled status treatments, bounded scrollable reference tables with sticky headers and existing accessible regions. Role/active-state, category/availability and customer-status filters combine with search; clear controls return focus to search. Directory filters apply status to both tables and role only to employees. Reference rows retain canonical IDs, counts, names and full underlying data; no paging truncation, writes, API changes or new dependencies. Unauthorised or failed reads clear filters and disable controls. Browser connectivity text no longer claims geography disabled merely because the browser is online. Existing simulation and estimate caveats remain.
+
+O01 adds inactive customer filtering and reset. S01 tests 151 vehicles, trailer-only, reset, sticky header, 450 employees, driver cohort, initials and keyboard focus. Retained layout at 1366/760 widths and all prior assertions remain. Actual browser zoom, assistive technology, owner visual approval, live provider and physical tests remain unverified. No new macro credit, R0.
