@@ -102,3 +102,5 @@ The original 20 rows are retained exactly for traceability and existing document
 [Slice 43](engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md) exception desk, comparable dispatch evidence, movement and expanded visual capture source; integrated CI34 pending, no macro credit.
 
 [Slice 44](engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md) exact exception review and separate order record scope source. CI34 marker verified but no run/check observed; unresolved, no replay or new request. Slice 44 outside CI34, runtime pending; no macro credit.
+
+[CI34 PASS](continuation/BROWSER_CI_34_RESULT.json) consumed: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles and nine actual synthetic images reviewed. [Slice 45](engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md) decision-first comparison, exact allocation identity, persistent navigation and fulfilment width source; slices 44–45 runtime pending, no macro credit.

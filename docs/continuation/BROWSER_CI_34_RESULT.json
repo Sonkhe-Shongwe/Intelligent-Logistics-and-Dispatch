@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-34",
+  "result": "PASS",
+  "tested_head": "65f40d75f15c1fc1386200cedb96df2a99a17ac3",
+  "source_basis": "a2d9750d2dbb306d7fc18e762e8e495d8fd77976",
+  "source_tree": "c1756a977d8461be66e509d90df23dc9a686007b",
+  "run_id": 47903567571,
+  "job_id": 146922482808,
+  "runner": "windows-2025",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 6.23,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 89888,
+        "chunks": 15,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Local overlay and primary action visible."
+      },
+      {
+        "tag": "tower-1024x600",
+        "jpeg_base64_chars": 81388,
+        "chunks": 14,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Compact map threshold passes."
+      },
+      {
+        "tag": "planning-comparison-1366x768",
+        "jpeg_base64_chars": 117144,
+        "chunks": 20,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Cards visible, decision evidence below fold."
+      },
+      {
+        "tag": "journey-single-1366x768",
+        "jpeg_base64_chars": 112412,
+        "chunks": 19,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Action inputs visible, confirmation below fold."
+      },
+      {
+        "tag": "resources-1366x768",
+        "jpeg_base64_chars": 139108,
+        "chunks": 24,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Actual records and adjacent inspector visible."
+      },
+      {
+        "tag": "analytics-1366x768",
+        "jpeg_base64_chars": 136492,
+        "chunks": 23,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Ranked demand visible, fulfilment column underfilled."
+      },
+      {
+        "tag": "planning-decision-1366x768",
+        "jpeg_base64_chars": 109852,
+        "chunks": 19,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Equal fuel evidence, ID-heavy allocation table, navigation offscreen."
+      },
+      {
+        "tag": "tower-active-1366x768",
+        "jpeg_base64_chars": 115116,
+        "chunks": 20,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Committed tick 4 and selected journey context visible; local overlay."
+      },
+      {
+        "tag": "analytics-demand-1366x768",
+        "jpeg_base64_chars": 111300,
+        "chunks": 19,
+        "retrieval": "Ordered chunks recovered; actual JPEG inspected",
+        "review": "Eight ranked origins visible; wasted fulfilment space."
+      }
+    ],
+    "not_captured": [],
+    "developer_review": "Nine actual synthetic images inspected. Decision evidence, allocation identity, persistent navigation and fulfilment width addressed in slice 45 source. No owner approval."
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "multi_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED",
+  "limitations": "Marker-to-basis comparison only state and request changes. Slices 44–45 excluded; delayed visibility cause unknown."
+}

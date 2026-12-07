@@ -425,3 +425,14 @@ body[data-inventory-enabled="true"].workbench-active #screen-title:focus-visible
 .bi-order-scope label{flex:0 1 250px;min-width:0;font-size:.78rem}
 .bi-order-scope select{display:block;width:100%;margin-top:.25rem;min-height:34px}
 .bi-order-scope p{flex:1 1 220px;margin:.15rem 0;font-size:.75rem;color:var(--muted)}
+
+/* Slice 45: persistent orientation, decision-led review and full-width fulfilment. */
+@media(min-width:851px){body[data-inventory-enabled="true"] .sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;scrollbar-width:thin}}
+body[data-inventory-enabled="true"] .intro h1{width:fit-content;max-width:100%;overflow-wrap:anywhere}
+#analytics .bi-service-grid>.bi-columns{grid-template-columns:minmax(0,1fr);min-width:0}
+#analytics .bi-service-grid>.bi-columns>div{min-width:0}
+#opt-results .dispatch-decision{margin:.35rem 0 .5rem;padding:.45rem .65rem}
+#opt-results .dispatch-decision h4{margin:0 0 .15rem}
+#opt-results .strategy-cards{margin:.5rem 0}
+#opt-trips td:nth-child(-n+3),#opt-unserved td:first-child{overflow-wrap:anywhere;min-width:115px}
+.strategy-card h4:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
