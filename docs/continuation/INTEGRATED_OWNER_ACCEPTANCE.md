@@ -1,6 +1,6 @@
 # Consolidated owner-local acceptance | P6 preparation
 
-D240 integrated walkthrough, not a passed receipt or release approval. Begin only after current hosted packaging verification is reconciled. Use the existing canonical checkout and private data; no reset, forced checkout, second workspace, UAC change, certificate installation, account creation or paid path. Record actual starting balances, counts and IDs; hosted fixtures are not the owner's current state. Do not share credentials, private paths or raw database/log content.
+D240 integrated walkthrough, not a passed receipt or release approval. Current hosted packaging verification is reconciled in [Integration CI20 PASS](INTEGRATION_CI_20_RESULT.json). Begin with the [handoff](P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md); complete A before any B or C transactions. Use the existing canonical checkout and private data; no reset, forced checkout, second workspace, UAC change, certificate installation, account creation or paid path. Record actual starting balances, counts and IDs; hosted fixtures are not the owner's current state. Do not share credentials, private paths or raw database/log content.
 
 ## A. Build and startup
 

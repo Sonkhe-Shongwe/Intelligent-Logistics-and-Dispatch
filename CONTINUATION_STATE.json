@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-INTEGRATION-CI-20-REQUEST",
-    "parent_sha": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
+    "id": "D240-P6-INTEGRATED-OWNER-HANDOFF",
+    "parent_sha": "a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363",
     "date": "2026-12-07",
-    "scope": "D218/D240 P6 real framework-dependent Windows x64 publish using the isolated-PASS native PowerShell validator, pinned native SQLite integrity and retained synthetic national service and independent-process recovery regression. No replay of isolated negative tests, no artifact upload, owner promotion, physical/provider acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI20 PASS; consolidated local handoff and bounded dependency/rights inventory; no application change.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,28 +182,26 @@
     ]
   },
   "task": {
-    "id": "P6-VERIFIED-VALIDATOR-REAL-PUBLISH",
+    "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
-    "scope": "Real publish validation and integrated regression after isolated five-case PASS.",
-    "next_action": "Reconcile actual Integration CI20 terminal evidence, including P6_PUBLISH_PASS, retained service and independent-process recovery groups and cleanup; diagnose real defects without replay. If PASS, proceed consolidated owner-local handoff and rights/release readiness; no release certification.",
+    "scope": "Consolidated owner-local launch, persistence, operational walkthrough, physical offline/reconnect, rights and demo evidence; no release certification.",
+    "next_action": "Owner performs canonical Build.bat and separate RecoveryProof.exe launch after explicit BUILD SUCCEEDED; report READY, existing login, overview counts and prior committed facts. Then integrated walkthrough, rights/actual visuals and two rehearsals; verify actual results, diagnose failures without replay; no further CI on unchanged source.",
     "read": [
-      "docs/engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md",
-      "docs/continuation/INTEGRATION_CI_19_RESULT.json",
-      "scripts/validate-development-publish.ps1",
-      "scripts/test-development-publish-validator.ps1",
-      "scripts/fast-ci.ps1",
-      "Build.bat",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
       "docs/continuation/LOCAL_DEVELOPMENT.md",
+      "docs/continuation/INTEGRATION_CI_20_RESULT.json",
+      "docs/continuation/BROWSER_CI_23_RESULT.json",
       "docs/continuation/FAST_CI_05_RESULT.json",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "Fast CI05 PASS_CONSUMED: all five exact diagnostics and exit codes 0/1/1/1/0, cleanup verified, no restore/compile/application execution.",
-      "CI18 and CI19 FAIL_CONSUMED remain historical; application subtree unchanged.",
-      "Integration CI20 requested for real package and retained regression."
+      "CI20 PASS_CONSUMED: real Windows publish, native/core checks, retained service and four process recovery groups; actual owner build not run.",
+      "All 13 current NuGet pins reconciled with lock; historical licence declarations, exact release composition and notices remain held.",
+      "D240 integrated owner handoff ready; no macro points added."
     ],
     "history": {
-      "commit": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
+      "commit": "a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -540,7 +538,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-20",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -558,7 +556,14 @@
       "commit": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363",
+    "run_id": 47845190476,
+    "job_id": 146719001040,
+    "receipt": "docs/continuation/INTEGRATION_CI_20_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",

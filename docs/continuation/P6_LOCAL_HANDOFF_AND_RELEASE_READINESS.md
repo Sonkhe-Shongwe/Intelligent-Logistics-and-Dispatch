@@ -1,0 +1,45 @@
+# P6 | Consolidated local handoff and release readiness
+
+7 December 2026. Hosted build/package/service evidence reconciled; local acceptance and final release not certified. D238/D239/D240/D241/D242, strict R0. The tested application subtree is 3297d5429ba78059ec302dcdf5f55ad8263a8da8, tested HEAD a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363. This checkpoint changes documentation/state only. [Browser CI23](BROWSER_CI_23_RESULT.json) PASS; [Fast CI05](FAST_CI_05_RESULT.json) PASS five cases; [Integration CI20](INTEGRATION_CI_20_RESULT.json) PASS actual publish, 40 retained checks, 6 national, 7 HTTP, 6 closure, 12 scale and 4 process groups. No further CI solely to repeat those results.
+
+## Owner entry: one build and one ordinary launch
+
+1. Stop previous host normally (Ctrl+C). Inspect GitHub Desktop local modifications; preserve them. Fetch and pull main only if safe. Use existing canonical checkout, not a new folder.
+2. Open ordinary PowerShell in that checkout. Run `.\Build.bat` and inspect output. Require explicit BUILD SUCCEEDED. If failed or held, stop; report safe error, do not launch stale output, reset database, modify execution policy/trust, or delete retained candidate.
+3. Separately run `.\.runtime\development\publish\RecoveryProof.exe` or open that same file from Explorer. Require READY and open https://localhost:53130/. Use existing private credentials. Report safe stage if held; no fresh password requested if existing database opens.
+4. First report only build outcome, READY, login, overview counts and preservation of earlier stock/events. No screenshot of passwords, private paths or raw logs. If successful continue the [detailed integrated acceptance walkthrough](INTEGRATED_OWNER_ACCEPTANCE.md), recording real results. No forced new transactions, no historical command replay. Two coherent rehearsals and actual offline/reconnect/backup remain necessary.
+
+## Selected dependency inventory (bounded, not final shipped BOM)
+
+Reconciled all 13 exact pinned NuGet identities against the current lock; CI20 verified archive identity, locked restore, audit, reviewed imports and native hash. Licence declarations are from the existing [P0.17 bounded rights review](../engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md), not new legal certification or actual distributed notice inventory. Direct/transitive is restore-graph role, not proof of shipped file presence.
+
+| NuGet identity | Version | Lock role | Historical licence declaration |
+| --- | --- | --- | --- |
+| Microsoft.AspNetCore.Identity.EntityFrameworkCore | 10.0.15 | Direct | MIT |
+| Microsoft.Data.Sqlite.Core | 10.0.15 | Transitive | MIT |
+| Microsoft.EntityFrameworkCore | 10.0.15 | Direct | MIT |
+| Microsoft.EntityFrameworkCore.Abstractions | 10.0.15 | Transitive | MIT |
+| Microsoft.EntityFrameworkCore.Analyzers | 10.0.15 | Transitive | MIT |
+| Microsoft.EntityFrameworkCore.Relational | 10.0.15 | Direct | MIT |
+| Microsoft.EntityFrameworkCore.Sqlite.Core | 10.0.15 | Direct | MIT |
+| Microsoft.Extensions.DependencyModel | 10.0.15 | Transitive | MIT |
+| SQLite | 3.54.1 | Direct | Public-domain declaration |
+| SQLitePCLRaw.bundle_e_sqlite3 | 3.0.5 | Direct | Apache-2.0 |
+| SQLitePCLRaw.config.e_sqlite3 | 3.0.5 | Transitive | Apache-2.0 |
+| SQLitePCLRaw.core | 3.0.5 | Transitive | Apache-2.0 |
+| SQLitePCLRaw.provider.e_sqlite3 | 3.0.5 | Transitive | Apache-2.0 |
+
+Framework-dependent win-x64: SDK 10.0.404 and installed .NET/ASP.NET Core 10.0.15 were verified in CI20, not reverified on owner machine. Standard Windows PowerShell used by the validator, Python for optional map staging; no added dependency or install. MapLibre 6.20.0 optional, pinned archive and five staged assets including LICENSE.txt, latest Browser CI23 scoped advisory check 27 identities. No new provider acquisition or live traffic in CI20. Exact shipped native SQLite and transitive licence/notice composition and current owner-local versions still require review. React/Vite, PostgreSQL, OR-Tools and HeiGIT are not current integrated runtime dependencies; historical candidate studies retained. See [map integration](../engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
+
+## Rights and release holds
+
+| Item | Current boundary |
+| --- | --- |
+| Own source | D185 reserved rights, no root open-source grant; public repository viewing/forking rights and third-party obligations unaffected. No new distribution or licence authority. |
+| Geography | D241 local renderer and optional user-initiated OpenFreeMap only, attribution and bounded relay; actual provider display pending, no live road routing adoption, no bulk harvesting. |
+| Identity and images | D181/D242 143 optional planning slots; 55/80 portrait candidates, 6/16 named reusable model slots, zero approved images installed. No copied logos or real records. Prior samples remain under provenance/rights holds. Model names are illustrative, not physical configurations. |
+| Actual visuals | Obtain only from the owner's successful local walkthrough with secrets/private paths excluded; no synthetic screenshot presented as actual application evidence. No new imagery acquisition authority. |
+| Physical verification | Existing database migration/reopen, offline/reconnect, device workload, live basemap if available, safe backup and isolated restore pending. |
+| Final readiness | All original 106 IDs/clauses retained; no automatic BASE/BOUNDED/DEFER change or claim of full production compliance. P6-A/B/C not accepted until evidence and explicit owner release decision. |
+
+No additional expenditure recorded, no billing audit, deployment, publication or release certification. Current score remains in [scorecard](../PROJECT_STATUS_CURRENT.md); this guide owns the handoff, not an alternate progress ledger.

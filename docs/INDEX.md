@@ -14,6 +14,8 @@ D238–D242. Use only the active entry points for development. Historic document
 | [Continuation protocol](continuation/PROTOCOL.md) | Recovery and publication |
 | [Delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) | D238–D240 routine workflow |
 | [Canonical local development](continuation/LOCAL_DEVELOPMENT.md) | Owner checkout, build and run |
+| [P6 owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Current integrated test entry, bounded dependency inventory and release holds |
+| [Integrated owner acceptance](continuation/INTEGRATED_OWNER_ACCEPTANCE.md) | Detailed physical and demo walkthrough |
 | [Source guide](../src/LaPioche.Recovery/README.md) | As-built module map |
 | [Current document audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) | Scope and audit results |
 
@@ -28,7 +30,7 @@ D238–D242. Use only the active entry points for development. Historic document
 - P3: [intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md), [national optimiser](engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md), [split loads](engineering/P3_SPLIT_LOAD_OPTIMISATION_SLICE_14.md), [consolidation](engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md), [MapLibre](engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
 - P4: [journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md), [process recovery](engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md), [two-stop execution](engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md), [breakdown/replacement](engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md), [browser recovery](engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md), [multi-stop geography](engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md).
 - P5: [BI](engineering/P5_OPERATIONAL_BI_SLICE_01.md), [cost and recovery](engineering/P5_COST_RECOVERY_SLICE_02.md), [visual refinement](engineering/P5_VISUAL_REFINEMENT_SLICE_03.md), [national scale](engineering/P5_NATIONAL_SCALE_SLICE_07.md), [national browser board](engineering/P5_NATIONAL_BROWSER_SLICE_09.md). D242 identity direction in [product vision](company/PRODUCT_VISION.md) and [visual specification](specification/VISUAL_AND_SYNTHETIC_ASSETS.md).
-- Evidence at this audit: [Integration CI17 PASS](continuation/INTEGRATION_CI_17_RESULT.json), [Browser CI14 PASS](continuation/BROWSER_CI_14_RESULT.json), [Browser CI15 FAIL](continuation/BROWSER_CI_15_RESULT.json). Live state owns the next task; scorecard owns acceptance.
+- P6: [staged publish](engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md), [validator simplification](engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md). Latest evidence: [Browser CI23 PASS](continuation/BROWSER_CI_23_RESULT.json), [Fast CI05 PASS](continuation/FAST_CI_05_RESULT.json), [Integration CI20 PASS](continuation/INTEGRATION_CI_20_RESULT.json). CI18/19 failures preserved. Live state owns the next task; scorecard owns acceptance.
 
 ## Registers, research and preserved evidence
 
