@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-09",
+  "result": "FAIL",
+  "tested_head": "2451b7e629b24da9079fbbb940a5b68a0e66d53b",
+  "source_tree": "896661bb78013128cc68af252e98f30c0e8759ce",
+  "run_id": 47805055106,
+  "job_id": 146580703263,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 4.72,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "retained_checks": 28,
+  "operational_pass_groups": [
+    "O01_OPERATIONAL_NAVIGATION_REFLOW",
+    "O02_FILTERED_KPI_EXPORT",
+    "O06_COORDINATE_NETWORK"
+  ],
+  "failed_group": "O07_MAP_RENDERER",
+  "failure": "MAP_FILTER",
+  "initial_map_assertions": "PASS_BY_REACHING_MAP_FILTER",
+  "remaining_operational_groups": "NOT_RUN",
+  "scale_groups": "NOT_RUN",
+  "operational_server_oracle": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED"
+}

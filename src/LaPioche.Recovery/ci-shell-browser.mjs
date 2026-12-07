@@ -172,11 +172,23 @@ try {
         need(await evaluate('fetch("/map-provider/planet").then(r=>r.status)')===503,"MAP_PROVIDER_CI_DISABLED");
         await click("geo-open-map");
         await waitExpr('document.getElementById("geo-basemap").dataset.points==="20" && document.querySelector("#geo-basemap canvas") && document.getElementById("geo-online").disabled',"MAP_LOCAL_RENDER");
+        // First filter immediately after source installation, including the busy worker window.
+        const renderedKeys=keys=>'document.getElementById("geo-basemap").dataset.renderedKeys==='+JSON.stringify(JSON.stringify(keys.sort()));
+        const renderedSelected=keys=>'document.getElementById("geo-basemap").dataset.renderedSelected==='+JSON.stringify(JSON.stringify(keys.sort()));
+        const gauteng=["Facility:FAC-01","Customer:CUS-01"];
         await choose("geo-province","Gauteng");
-        await waitExpr('document.getElementById("geo-basemap").dataset.points==="2"',"MAP_FILTER");
+        await waitExpr('document.getElementById("geo-basemap").dataset.points==="2" && '+renderedKeys(gauteng)+' && document.querySelectorAll("#geo-nodes tr").length===2',"MAP_FILTER_RENDERED_IDS");
+        await choose("geo-node","Facility:FAC-01");
+        await waitExpr(renderedSelected(["Facility:FAC-01"])+' && '+renderedKeys(gauteng),"MAP_SELECTED_RENDERED_ID");
+        // Rapid updates must converge on the latest filter, never an earlier worker snapshot.
+        await evaluate('(()=>{const e=document.getElementById("geo-province");for(const v of ["Western Cape","Gauteng","Eastern Cape"]){e.value=v;e.dispatchEvent(new Event("change"));}return e.value})()');
+        await waitExpr(renderedKeys(["Facility:NAT-FAC-001","Customer:NAT-CUS-001"])+' && '+renderedSelected([])+' && document.getElementById("geo-node").value===""',"MAP_RAPID_FILTER_LATEST");
         await choose("geo-province","");
+        const expectedKeys=await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.nodes.filter(n=>Number.isFinite(n.latitude)&&Number.isFinite(n.longitude)).map(n=>n.kind+":"+n.id).sort())');
+        need(expectedKeys.length===20,"MAP_EXPECTED_IDS");
+        await waitExpr(renderedKeys(expectedKeys)+' && document.getElementById("geo-basemap").dataset.points==="20"',"MAP_RESTORE_ALL_IDS");
         await click("geo-close-map");
-        need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
+        need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");

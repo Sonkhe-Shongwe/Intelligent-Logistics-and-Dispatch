@@ -20,8 +20,12 @@ export function createOperationalMap(container,status,select){
         const u=new URL(url,location.origin);if(u.origin!==location.origin||!u.pathname.startsWith("/map-provider/")&& !u.pathname.startsWith("/map-vendor/"))throw Error("Map resource held");return {url:u.href};
     }});
     map.addControl(new NavigationControl({showCompass:false}),"top-right");
-    let facts={points:empty(),lines:empty()},active=false,disposed=false,failed=false,timer=null;
+    let facts={points:empty(),lines:empty()},active=false,disposed=false,failed=false,timer=null,styleReady=false;
+    function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;}
+    function changeStyle(style){styleReady=false;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
     function overlay(){
+        if(disposed||!styleReady)return;
+        invalidateRendered();
         if(!map.getSource("ops-points")){
             map.addSource("ops-points",{type:"geojson",data:facts.points});
             map.addSource("ops-lines",{type:"geojson",data:facts.lines});
@@ -31,16 +35,25 @@ export function createOperationalMap(container,status,select){
         container.dataset.points=String(facts.points.features.length);
     }
     function local(message){
-        active=false;clearTimeout(timer);map.setStyle(localStyle(),{diff:false});status(message);
+        active=false;clearTimeout(timer);changeStyle(localStyle());status(message);
     }
-    map.on("style.load",()=>{if(!disposed){overlay();if(!active)status(failed?"Provider unavailable. Local geographic overlay; no basemap.":"Local geographic overlay; no basemap.");}});
-    map.on("idle",()=>{if(active&&!disposed&&map.areTilesLoaded()){clearTimeout(timer);status("OpenFreeMap basemap loaded. Fictional locations and scenario links.");}});
+    map.on("style.load",()=>{if(!disposed){styleReady=true;overlay();if(!active)status(failed?"Provider unavailable. Local geographic overlay; no basemap.":"Local geographic overlay; no basemap.");}});
+    map.on("idle",()=>{
+        if(disposed||!styleReady||!map.getLayer("ops-points"))return;
+        const features=map.queryRenderedFeatures({layers:["ops-points"]});
+        container.dataset.renderedKeys=JSON.stringify([...new Set(features.map(f=>f.properties.key))].sort());
+        container.dataset.renderedSelected=JSON.stringify([...new Set(features.filter(f=>f.properties.selected===true).map(f=>f.properties.key))].sort());
+        if(active&&map.areTilesLoaded()){clearTimeout(timer);status("OpenFreeMap basemap loaded. Fictional locations and scenario links.");}
+    });
     map.on("error",()=>{if(active&&!failed&&!disposed){failed=true;local("Provider unavailable. Local geographic overlay; no basemap.");}});
     map.on("click",e=>{if(disposed||!map.getLayer("ops-points"))return;const features=map.queryRenderedFeatures(e.point,{layers:["ops-points"]});if(features.length)select(features[0].properties.key);});
     return {
-        update(points,lines){facts={points,lines};if(map.isStyleLoaded())overlay();},
-        online(){if(disposed||active)return;failed=false;active=true;status("Loading OpenFreeMap…");map.setStyle(onlineStyle(),{diff:false});clearTimeout(timer);timer=setTimeout(()=>{if(active&&!disposed){failed=true;local("Provider timed out. Local geographic overlay; no basemap.");}},20000);},
-        destroy(){disposed=true;clearTimeout(timer);map.remove();delete container.dataset.points;},
+        // isStyleLoaded() can be false while existing GeoJSON sources are processing.
+        // Once the style-load event has installed the sources, setData is legal even then.
+        // During a genuine style replacement keep the newest snapshot for style.load.
+        update(points,lines){facts={points,lines};if(styleReady)overlay();},
+        online(){if(disposed||active)return;failed=false;active=true;status("Loading OpenFreeMap…");changeStyle(onlineStyle());clearTimeout(timer);timer=setTimeout(()=>{if(active&&!disposed){failed=true;local("Provider timed out. Local geographic overlay; no basemap.");}},20000);},
+        destroy(){disposed=true;clearTimeout(timer);map.remove();delete container.dataset.points;invalidateRendered();},
         reset(){map.fitBounds([[16.4,-34.9],[33.1,-22.1]],{padding:32,duration:0});}
     };
 }
