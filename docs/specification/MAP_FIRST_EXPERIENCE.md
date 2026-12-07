@@ -60,3 +60,7 @@ Implementation order after slice 33: [CI28 bounded PASS](../continuation/BROWSER
 [Slice 34](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) implements task-led dispatch comparison and contextual journey action presentation; source verification only, no new acceptance.
 
 [Slice 35](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) integrates resource inspection and outcome-led BI; existing administration, custody, export and stable keys retained. [CI30 bounded PASS](../continuation/BROWSER_CI_30_RESULT.json) verifies integrated slice 34/35 assertions after correction of CI29. Actual visual entry now active under the consolidated owner handoff; actual render/physical evidence remains pending.
+
+### Development-first follow-up (7 December 2026)
+
+Owner directs multiple product improvement cycles before consolidated review. Prioritise the actual map-first viewport, a compact workspace header, coherent clock/status language, purposeful planning and journey interaction, usable resources and informative analytics. Use the existing synthetic browser harness to navigate, measure actual viewport layout and capture bounded authenticated fictional screenshots for developer review; no private owner screenshots or repeated owner rebuilds during routine refinement. Screenshot evidence is not subjective owner approval. [Slice 36](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md) starts the composition/status and automated visual-evidence improvement; additional product packages precede the next integrated test.

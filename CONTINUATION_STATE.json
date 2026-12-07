@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-OWNER-CONTROL-TOWER-OBSERVED",
-    "parent_sha": "cf3a88db025a6aab9b59207d3b76399a17f7daf9",
+    "id": "D243-DEVELOPMENT-FIRST-SLICE-36",
+    "parent_sha": "81c1f8cafae4529dd2d98c6d7959540b5fc51523",
     "date": "2026-12-07",
-    "scope": "Record actual local control tower and visible provider/queue evidence, review layout/status defects, continue read-only visual entry.",
+    "scope": "Map-led desktop composition, consistent clock/status and automated synthetic viewport evidence source; owner review paused.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,11 +182,13 @@
     ]
   },
   "task": {
-    "id": "P6-R4-CONSOLIDATED-VISUAL-ENTRY",
+    "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
-    "scope": "D240/D243 renewed consolidated owner handoff for latest-source actual renders and safe existing-data reopen. No intermediate owner builds or operational mutation before visual review; preserve all original functions and committed state.",
-    "next_action": "Continue read-only actual owner visual entry: select the sole active journey in Control tower Track a journey; inspect exact plan 0e15085c / NAT-TRK-006, stage/custody and map context, then Manage selected journey without recording any action. Review planning, resources and analytics renders before batching visual/status corrections. No advance, run, departure or publication replay; no intermediate rebuild.",
+    "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
+    "next_action": "Continue substantive coherent product development: simplify planning demand-to-dispatch and single/multi journey management into purposeful task-led workflows; then refine resource and analytics information hierarchy, accessibility and navigation. Batch integrated R0 synthetic browser regression and retrieve actual bounded screenshot log chunks for developer visual review; iterate defects without owner review. Owner-local R4 paused; preserve plan 0e15085c / NAT-TRK-006, tick 15, one positioned journey and 15 queued departures as last observations; no replay, no intermediate owner build.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md",
+      "docs/DECISIONS.md",
       "docs/continuation/BROWSER_CI_30_RESULT.json",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/LOCAL_DEVELOPMENT.md",
@@ -221,10 +223,11 @@
       "Slice 35 source: filtered resource inspection and explicit exact-target management navigation, read-only scope preservation on successful refresh, decision-led analytics briefs and collapsible record detail, focused existing browser assertions for slices 34–35. No runtime or visual acceptance yet.",
       "CI29 FAIL consumed: compile and MapLibre dependency PASS; B01 anonymous startup failed before retained check completion; reproduced slice 35 full-script syntax error and corrected unmatched parenthesis. V8 full app parse and async-wrapped browser controller body parse passed; added Node application entry syntax checks. Actual hosted regression and renders pending.",
       "CI30 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups, three verified server oracles, both application syntax gates, compile zero warnings/errors, dependency verification and cleanup, zero artifacts. Actual render review impossible from logs-only CI; handoff guide expressly requires owner-local renders. D240 consolidated visual-entry build now active; no mutation until review. No new earned macro points.",
-      "Renewed owner-local control tower observed in two 1366×720 browser screenshots: authenticated W1, 16 open orders, 360 outstanding/0 overdue, 148/149 available trucks, 132 unbooked, zero paused/open breakdowns, one active/positioned journey, committed tick 15, 15 published assignments awaiting departure. Visible OpenFreeMap basemap and attribution in second screenshot, 20 of 22 filtered locations positioned. No current provider traffic logs, exact local HEAD or build/READY output; selected journey ID/custody and exact allocation rows not yet reconfirmed. Map starts below initial viewport because of stacked header/status/KPIs/controls. Clock says no authorised simulation while one active journey is visible; stale status suspected, actual source/runtime cause pending. Heading in first screenshot describes local coordinate view, second shows loaded basemap; different capture moments mean heading staleness after provider load not established. Review national framing and redundant controls. No write or new P-series acceptance."
+      "Renewed owner-local control tower observed in two 1366×720 browser screenshots: authenticated W1, 16 open orders, 360 outstanding/0 overdue, 148/149 available trucks, 132 unbooked, zero paused/open breakdowns, one active/positioned journey, committed tick 15, 15 published assignments awaiting departure. Visible OpenFreeMap basemap and attribution in second screenshot, 20 of 22 filtered locations positioned. No current provider traffic logs, exact local HEAD or build/READY output; selected journey ID/custody and exact allocation rows not yet reconfirmed. Map starts below initial viewport because of stacked header/status/KPIs/controls. Clock says no authorised simulation while one active journey is visible; stale status suspected, actual source/runtime cause pending. Heading in first screenshot describes local coordinate view, second shows loaded basemap; different capture moments mean heading staleness after provider load not established. Review national framing and redundant controls. No write or new P-series acceptance.",
+      "Owner explicitly directs multiple product improvements before review and automated test/navigation/screenshot evidence rather than routine owner participation. Slice 36 source moves map ahead of filters/clock, compacts tower header/KPIs, fixes initial stale clock message, separates network/provider labels and adds short viewport and bounded synthetic JPEG screenshot diagnostics. Source syntax and ID retention checked; no hosted execution, actual render or new acceptance."
     ],
     "history": {
-      "commit": "cf3a88db025a6aab9b59207d3b76399a17f7daf9",
+      "commit": "81c1f8cafae4529dd2d98c6d7959540b5fc51523",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

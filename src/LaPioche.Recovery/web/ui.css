@@ -224,3 +224,37 @@ body[data-inventory-enabled="true"] #intelligence{background:transparent;border:
 /* D243 slice 35: inspect resources before mutation, brief outcomes before detail. */
 .resource-inspection{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.85rem;padding:.8rem;border:1px solid var(--border);border-radius:8px;background:#f7f9fc;margin:.65rem 0}.resource-inspection h3,.resource-inspection h4{margin:0 0 .4rem}.resource-inspection p{font-size:.81rem;line-height:1.55;margin:.4rem 0;overflow-wrap:anywhere}.resource-inspection label{display:block;margin:.4rem 0}.resource-inspection select{width:100%;max-width:100%}.resource-inspection-facts{min-width:0;background:white;padding:.7rem;border-radius:6px;border:1px solid var(--border)}.resource-inspection-facts button{margin-top:.35rem}.bi-briefing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.75rem 0}.bi-briefing article{min-width:0;border:1px solid var(--border);border-top:3px solid #447fae;border-radius:7px;background:#f7f9fc;padding:.7rem}.bi-briefing h3{font-size:.9rem;margin:0 0 .4rem}.bi-briefing p{font-size:.79rem;line-height:1.5;margin:0;overflow-wrap:anywhere}.bi-detail{margin:.45rem 0 .8rem}.bi-detail summary{color:#244762}
 @media(max-width:900px){.resource-inspection,.bi-briefing{grid-template-columns:1fr}}
+
+/* D243 slice 36: map-led desktop composition and compact operational chrome. */
+body[data-inventory-enabled="true"].tower-active main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;align-items:center;gap:.3rem .8rem;padding:.65rem 1rem}
+body[data-inventory-enabled="true"].tower-active .intro h1{margin:0;font-size:1.42rem;line-height:1.25}
+body[data-inventory-enabled="true"].tower-active #status{margin:0;justify-self:end;padding:.25rem .55rem;font-size:.76rem;max-width:100%;border-radius:4px}
+body[data-inventory-enabled="true"].tower-active #status:is([data-tone="warning"],[data-tone="error"]){grid-column:1/-1;justify-self:stretch}
+body[data-inventory-enabled="true"].tower-active #protected{grid-column:1/-1;min-width:0}
+#tower-toolbar-slot .workspace-toolbar{padding:0;margin:0;border:0;gap:.4rem}
+#tower-toolbar-slot #workspace-scope{display:none}
+.tower-heading{margin:.15rem 0 .45rem;gap:.35rem}
+body[data-inventory-enabled="true"] .tower-heading h2{font-size:.97rem;line-height:1.2;margin:0}
+.tower-heading p{line-height:1.25}
+#tower-metrics .metrics{gap:.5rem;margin:0 0 .5rem}
+#tower-metrics .metric{margin:0;padding:.4rem .65rem;gap:.08rem;min-width:0}
+#tower-metrics .metric span{font-size:.74rem;line-height:1.25}
+#tower-metrics .metric strong{font-size:1.3rem}
+#tower-metrics .metric small{font-size:.68rem;line-height:1.3}
+.tower-grid{gap:.65rem}
+.tower-map-column{padding:.45rem;border-radius:9px}
+.tower-map-surface #geo-basemap{height:clamp(340px,54vh,650px)}
+.tower-local #geo-map{min-height:320px;max-height:54vh}
+.tower-map-surface #geo-online-panel .actions{padding:.3rem .4rem;gap:.35rem}
+.tower-map-surface #geo-online-panel>.map-provenance{margin:.2rem .4rem;font-size:.68rem}
+.tower-map-tools{display:flex;align-items:end;gap:.5rem;margin:.45rem 0;flex-wrap:wrap}
+.tower-map-tools .tower-filter{flex:1 1 280px;min-width:0}
+.tower-map-tools .tower-filter .inventory-form{margin:0!important;gap:.35rem}
+.tower-map-tools .tower-filter label{flex:1 1 100px}
+.tower-map-tools>button{flex:none}
+.tower-inspector{padding:.65rem;gap:.3rem}
+.tower-inspector .tower-focus-card{padding:.55rem}
+.tower-map-column .tower-clock{margin:.45rem 0;padding:.4rem .5rem}
+.tower-map-column #clock-controls form{flex:1 1 215px}
+@media(min-width:1000px){body[data-inventory-enabled="true"] #tower-metrics .ops-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){body[data-inventory-enabled="true"].tower-active main{display:block;padding:.65rem}body[data-inventory-enabled="true"].tower-active #status{margin:.35rem 0}.tower-map-surface #geo-basemap{height:clamp(300px,48vh,520px)}.tower-local #geo-map{min-height:230px}.tower-map-tools .tower-filter{flex-basis:100%}}

@@ -155,6 +155,8 @@ function renderScreen(focus=false){
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
     if(inventoryEnabled){
         document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
+        const toolbar=$("workspace-toolbar"),toolbarTarget=authorised&&route==="intelligence"?$("tower-toolbar-slot"):$("protected");
+        if(toolbar.parentElement!==toolbarTarget)toolbarTarget.prepend(toolbar);
         const planningTarget=route==="planning"?$("planning-intelligence-slot"):$("tower-planning-slot");
         if($("tower-planning").parentElement!==planningTarget)planningTarget.append($("tower-planning"));
         if(route==="planning")$("tower-planning").open=true;
@@ -643,7 +645,7 @@ async function loadGeography(){
     try{
         const r=await request("/api/geography/W1");if(denied(r))return;
         if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes)||!Array.isArray(r.data?.demand))throw Error("Network unavailable");
-        geography={...r.data,nodes:r.data.nodes.map(identityRow)};$("geo-status").textContent=geography.providerState;
+        geography={...r.data,nodes:r.data.nodes.map(identityRow)};$("geo-status").textContent="Network snapshot loaded · local scenario data";
         for(const [id,kind] of [["geo-origin","Facility"],["geo-destination","Customer"]])inventoryOptions(id,[{id:"",name:"Select "+kind.toLowerCase()},...geography.nodes.filter(n=>n.active&&n.kind===kind)],n=>n.id?n.id+" · "+n.name:n.name);
         renderRouteEstimate();renderRouteDemand();
         $("opt-preview").dataset.allowed="true";renderDispatchContext();renderGeography();
@@ -878,7 +880,7 @@ function renderTowerContext(chosen){
     select.disabled=!simulation||active.length===0;
     const j=active.find(x=>x.plan===select.value);
     $("tower-journey-action").dataset.allowed=String(!!j);$("tower-journey-action").disabled=busy||!j;
-    $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+" active journeys · committed tick "+simulation.tick;
+    $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+(active.length===1?" active journey":" active journeys")+" · committed tick "+simulation.tick;
     $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
     $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
     const name=id=>(customerData?.customers??[]).find(x=>x.id===id)?.name??id;
@@ -994,6 +996,7 @@ async function loadSimulation(){
         if(ready!==$("sim-ready").value)$("sim-inspection").checked=false;
         $("sim-backup-confirm").checked=false;
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
+        if(!paceRate&&!previous)$("sim-pace-status").textContent="Clock idle · committed tick "+d.tick+" · manual steps available";
     }catch{clearSimulation("Simulation unavailable. Refresh to try again.");paceStop("Clock stopped: simulation unavailable.");}
 }
  let bi=null,biOrderRows=[],biTripRows=[],biCostRows=[],biRecoveryRows=[];

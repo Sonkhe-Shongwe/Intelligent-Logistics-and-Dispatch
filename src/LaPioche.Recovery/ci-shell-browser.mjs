@@ -22,6 +22,21 @@ async function evaluate(expression){
     const r=await command("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
     need(!r.exceptionDetails,"PAGE_EVALUATION");return r.result.value;
 }
+
+// Bounded JPEG evidence from the existing isolated synthetic Chrome session only.
+// No credentials, owner database, provider traffic, new artifact action or external service.
+async function visualEvidence(tag){
+    try{
+        need(await evaluate('!document.getElementById("protected").hidden && document.getElementById("signin").hidden && !document.getElementById("password").value'),"VISUAL_AUTH_SCOPE");
+        const shot=await command("Page.captureScreenshot",{format:"jpeg",quality:65,fromSurface:true,captureBeyondViewport:false});
+        const data=shot.data;
+        if(typeof data!=="string"||! /^[A-Za-z0-9+/=]+$/.test(data)||data.length>192000){console.log("D243_VISUAL_HELD "+tag+" SIZE_OR_FORMAT");return;}
+        const size=6000,total=Math.ceil(data.length/size);
+        for(let i=0;i<total;i++)console.log("D243_VISUAL_CHUNK "+tag+" "+(i+1)+"/"+total+" "+data.slice(i*size,(i+1)*size));
+        console.log("D243_VISUAL_CAPTURE "+tag+" jpeg_base64_chars="+data.length+" chunks="+total);
+    }catch{console.log("D243_VISUAL_HELD "+tag+" CAPTURE_UNAVAILABLE");}
+}
+
 const visible=id=>'!document.getElementById('+JSON.stringify(id)+').hidden';
 const text=(id,value)=>'document.getElementById('+JSON.stringify(id)+').textContent==='+JSON.stringify(value);
 const overviewReady=text("overview-facilities","2")+" && "+text("overview-facility-detail","1 active · 1 inactive")+" && "+text("overview-employees","3")+" && "+text("overview-employee-detail","2 active · 1 inactive")+" && "+text("overview-vehicles","4")+" && "+text("overview-category-detail","Truck: 2 · Trailer: 1 · Commercial van: 1")+" && "+text("overview-availability-detail","Available: 1 · Unavailable: 1 · Maintenance: 1 · Inactive: 1");
@@ -316,6 +331,16 @@ try {
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
         await waitExpr(screenIs("intelligence")+' && '+text("ops-orders","16")+' && '+text("ops-cases","360")+' && '+idle,"OP_OVERVIEW");
         await waitExpr('document.querySelector("#geo-basemap canvas") && document.getElementById("geo-basemap").dataset.points==="20" && !document.getElementById("tower-planning").open && !document.getElementById("tower-network-details").open',"OP_TOWER_DEFAULT_MAP");
+        need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("committed tick") && !document.getElementById("sim-pace-status").textContent.includes("no authorised simulation")'),"OP_AUTHORISED_CLOCK_STATUS");
+        for(const width of [1366,1024]){
+            await command("Emulation.setDeviceMetricsOverride",{width,height:600,deviceScaleFactor:1,mobile:false});
+            await evaluate('window.scrollTo(0,0)');
+            const layout=await evaluate('(()=>{const b=document.getElementById("geo-basemap").getBoundingClientRect();return {width:innerWidth,height:innerHeight,mapTop:Math.round(b.top),mapHeight:Math.round(b.height),visibleMap:Math.round(Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))),overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
+            console.log("D243_VISUAL_LAYOUT "+JSON.stringify(layout));
+            need(!layout.overflow&&layout.mapTop<=layout.height*.52&&layout.visibleMap>=layout.height*.35,"OP_MAP_FIRST_VIEWPORT_"+width);
+            await visualEvidence("tower-"+width+"x600");
+        }
+        await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
         await evaluate('document.querySelector(\'#workspace-nav a[href="#analytics"]\').focus()');

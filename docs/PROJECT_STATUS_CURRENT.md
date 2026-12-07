@@ -82,3 +82,5 @@ The original 20 rows are retained exactly for traceability and existing document
 | **Total** | **18/20 checks evidenced** | **ACTIVE** | **Owner phase signoff pending** | **90/100** |
 
 [Complete pre-D238 scorecard and engineering evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json).
+
+[Slice 36](engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md): owner development-first direction recorded; map-led composition, clock/status correction and automated viewport synthetic screenshot/navigation evidence source. CI30 consumed for prior source; runtime, actual captured visual evidence and owner acceptance pending. No new macro credit.

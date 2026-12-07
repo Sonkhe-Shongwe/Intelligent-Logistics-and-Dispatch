@@ -47,3 +47,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [Slice 34 task-oriented dispatch and journey refinement](engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md) is the next product polish source checkpoint; see live state for verification.
 
 [Slice 35 resource inspection and decision-led analytics](engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md) extends the product refinement; see live state for integrated verification.
+
+[Slice 36 map-led composition and automated evidence](engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md) records the development-first direction and first corrective package.
