@@ -373,7 +373,14 @@ function renderGeography(){
 }
 async function loadGeography(){
     if(!inventoryEnabled)return;
-    clearGeography("Loading local network…");
+    // A successful workspace refresh must not destroy an open journey map.
+    // Keep the last committed overlay visible until loadSimulation supplies fresh facts.
+    // Failed or denied reads still clear the map via the existing fail-closed path.
+    if(journeyGeoMap&&!$("sim-geo-panel").hidden){
+        $("geo-status").textContent="Refreshing local network…";
+        $("sim-geo-coverage").textContent="Refreshing network and journey facts · last committed view";
+        $("opt-preview").dataset.allowed="false";clearOptimiser();
+    }else clearGeography("Loading local network…");
     try{
         const r=await request("/api/geography/W1");if(denied(r))return;
         if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes))throw Error("Network unavailable");

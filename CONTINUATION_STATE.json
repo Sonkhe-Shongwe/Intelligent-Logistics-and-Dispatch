@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D216-DOCUMENT-HEALTH-CI-05-CONSUMED",
-    "parent_sha": "1214bc683d83181befe858efc09b524c6e0380f9",
+    "id": "D240-P3-P4-GEOGRAPHY-REFRESH-SLICE-22",
+    "parent_sha": "775ca32f9b037deeb60698a529147c67b6923c1c",
     "date": "2026-12-07",
-    "scope": "Consume actual successful documentation CI05; no application or phase acceptance changes.",
+    "scope": "Preserve active journey geography on authorised workspace refresh; strengthen geographic failure diagnostics without relaxing prior assertions.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,25 +182,22 @@
     ]
   },
   "task": {
-    "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-DIAGNOSIS",
+    "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-REFRESH",
     "status": "READY",
-    "scope": "Diagnose Browser CI15 M02 MULTI_GEO_TICK_15; preserve all previous tests and committed movement/custody invariants.",
-    "next_action": "Inspect actual geographic marker/geometry and timing discrepancy at virtual tick 15; correct root cause and run a fresh Browser CI16. Then unified BI, stronger routing, D242 identity/refinement and consolidated owner testing.",
+    "scope": "Verify slice 22 renderer continuity and all committed geographic movement/custody assertions.",
+    "next_action": "Request fresh Browser CI16 under existing D219/D241 R0 lane, reconcile actual result; then unified BI, stronger routing, D242 identity/refinement and consolidated owner testing.",
     "read": [
-      "docs/continuation/DOCUMENT_AUDIT_2026-12-07.md",
+      "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_22.md",
       "docs/continuation/BROWSER_CI_15_RESULT.json",
-      "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md",
       "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/web/operational-map.mjs",
       "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "Browser CI14 PASS_CONSUMED; Browser CI15 FAIL_CONSUMED at M02/MULTI_GEO_TICK_15, zero warnings/errors, seven operational and five scale groups passed, M01 passed; multi-stop server oracle not reached.",
-      "Document audit aligned current modules, evidence, governance, D241/D242, risks and navigation; no application change or new macro credit.",
-      "Documentation CI05 PASS_CONSUMED: 817 files, 2474 internal links, 106 requirements, both negative fixtures passed; zero structural failures. No new product acceptance."
+      "Browser CI15 FAIL_CONSUMED; source trace identifies unconditional clearGeography teardown on manual clock and multi-stop actions.",
+      "Slice 22 source correction and stronger failure diagnostics; no runtime pass or macro credit."
     ],
     "history": {
-      "commit": "7f961604c685ce494ffe4012dd2bff70350541dc",
+      "commit": "775ca32f9b037deeb60698a529147c67b6923c1c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
