@@ -562,7 +562,7 @@ async function openGeographicMap(){
 }
 
 function clearOptimiser(){
-    optimisePreview=null;optimiseInputs=null;$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
+    optimisePreview=null;optimiseInputs=null;$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();$("opt-decision-title").textContent="Comparison unavailable";$("opt-decision-detail").textContent="";dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
     for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
     $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";$("multi-offer").replaceChildren();$("multi-publish").dataset.allowed="false";$("multi-publish-confirm").checked=false;
     $("opt-publish").dataset.allowed="false";$("opt-publish").disabled=true;$("opt-export").dataset.allowed="false";$("opt-export").disabled=true;
@@ -683,6 +683,9 @@ function renderOptimiser(){
     directoryRows("opt-comparison",[d.baseline,d.optimised].map((a,i)=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model",Number(i?d.optimisedMilliseconds:d.baselineMilliseconds).toFixed(2)]),8);
     const served=a=>{const totals=new Map();for(const t of a.trips)totals.set(t.order,(totals.get(t.order)??0)+t.cases);return JSON.stringify([...totals].sort((x,y)=>x[0].localeCompare(y[0])));};
     const comparable=served(d.baseline)===served(d.optimised)&&!d.baseline.bounded&&!d.optimised.bounded&&d.baseline.fuelCostCents>0;
+    const sameService=served(d.baseline)===served(d.optimised),delta=d.baseline.fuelCostCents-d.optimised.fuelCostCents,caseDelta=d.optimised.servedCases-d.baseline.servedCases;
+    $("opt-decision-title").textContent=comparable?(delta===0?"Comparable fuel estimates are equal":delta>0?"Improved allocation has lower estimated fuel":"Reference allocation has lower estimated fuel"):!sameService?"Different served demand: compare coverage first":"Fuel comparison not established";
+    $("opt-decision-detail").textContent=(caseDelta===0?"Same total served packages":(caseDelta>0?"+":"")+caseDelta+" packages served by improved allocation relative to reference")+". "+(comparable?"Estimated fuel difference: "+biMoney(Math.abs(delta))+". Scenario only, not actual savings.":"Cost differences are not comparable under the current service or search evidence.")+" Review allocations and unserved demand before approval.";
     $("opt-improvement").textContent=comparable?"Comparable estimated fuel improvement: "+(100*(d.baseline.fuelCostCents-d.optimised.fuelCostCents)/d.baseline.fuelCostCents).toFixed(2)+"% (same served orders and quantities; not actual savings).":"Cost improvement N/A: service differs, baseline zero or bounded search. Compare unserved cases and costs separately.";
     directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);
     directoryRows("opt-unserved",choice.unserved.map(o=>[short(o.order),o.cases,o.reason]),3);
@@ -905,6 +908,11 @@ function towerActiveJourneys(){return simulation?journeyBoardRows().filter(j=>![
 function identityVehicleDisplay(id){return (fleetData?.vehicles??[]).find(v=>v.id===id)?.name??id;}
 function renderTowerCustody(j){
     $("tower-custody").hidden=!j;
+    $("tower-movement").hidden=!j;
+    const p=j?(j.multiRoute?journeyPosition(j):journeyProgress(j)):null,progress=p?.progress;
+    const known=Number.isFinite(progress)&&progress>=0&&progress<=1;
+    $("tower-movement-progress").hidden=!known;$("tower-movement-progress").value=known?progress:0;
+    $("tower-movement-detail").textContent=!j?"Movement evidence unavailable":(known?(progress*100).toFixed(1)+"% of scenario movement · ":"Movement progress unavailable · ")+(j.pausedTick!==null?"Paused":j.stage)+" · committed tick "+simulation.tick;
     for(const [id,value] of [["tower-custody-remaining",j?j.dispatched-j.delivered-j.returned:"—"],["tower-custody-accepted",j?j.delivered:"—"],["tower-custody-returned",j?j.returned:"—"]])$(id).textContent=String(value);
 }
 function renderTowerContext(chosen){
@@ -1078,7 +1086,18 @@ function renderBars(id,rows){
         row.append(text,bar);target.append(row);
     }
 }
+function renderTowerExceptions(snapshot){
+    const target=$("tower-exceptions-list");target.replaceChildren();
+    if(!snapshot){$("tower-exceptions").open=false;$("tower-exceptions-summary").textContent="Exceptions unavailable";$("tower-exceptions-basis").textContent="Awaiting authorised operational snapshot";return;}
+    const orders=snapshot.orders.filter(x=>x.status!=="Cancelled"&&x.due&&x.delivered<x.requested),trucks=snapshot.fleet.filter(x=>x.active&&x.status!=="Available");
+    const rows=[["paused","Paused journeys",snapshot.openIncidents,"#simulation",snapshot.openBreakdowns+" open breakdowns (may overlap)"],["overdue","Overdue orders",orders.length,"#analytics",biNumber(orders.reduce((n,x)=>n+x.requested-x.delivered,0))+" outstanding packages in due orders"],["fleet","Active trucks unavailable",trucks.length,"#resources","Point-in-time status, not shift eligibility"]];
+    const flagged=rows.filter(x=>x[2]>0);
+    $("tower-exceptions-summary").textContent=flagged.length?flagged.length+" flagged exception "+(flagged.length===1?"category":"categories"):"No flagged exceptions";
+    $("tower-exceptions-basis").textContent="Workspace snapshot · virtual tick "+snapshot.tick+" · not filtered by map";
+    for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",()=>{if(key==="paused"&&simulation){$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();}else if(key==="overdue"&&bi){$("bi-facility").value="";$("bi-lot").value="";renderAnalytics();setWorkbenchMode("bi",biModes,"service");}else if(key==="fleet"&&operationalResources){setWorkbenchMode("resource",resourceModes,"vehicle");}});row.append(link,note);target.append(row);}
+}
 function renderOpsOverview(){
+    renderTowerExceptions(bi);
     const fields=["ops-orders","ops-cases","ops-overdue","ops-trucks","ops-trucks-detail","ops-paused","ops-breakdowns","ops-site","ops-transit","ops-customer","ops-fulfilment-text"];
     if(!bi){
         for(const id of fields)$(id).textContent="—";

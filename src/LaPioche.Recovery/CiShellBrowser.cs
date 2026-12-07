@@ -56,7 +56,7 @@ internal static class CiShellBrowser
             if(operational){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_MAP_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 // Bounded, explicit synthetic-only visual evidence; never relay arbitrary browser output.
-                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768"};
+                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768"};
                 foreach(var line in lines.Where(x=>x.StartsWith("D243_VISUAL_LAYOUT ",StringComparison.Ordinal)).Take(2))
                     if(line.Length<=400&&line.All(c=>c>=32&&c<=126))Console.WriteLine(line);
                 foreach(var tag in visualTags){

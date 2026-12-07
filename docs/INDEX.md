@@ -61,3 +61,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [Slice 41 analytical storytelling](engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md) completes the second development-first source batch.
 
 [CI33 visual evidence](continuation/BROWSER_CI_33_RESULT.json) and [slice 42 evidence-first layout](engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md).
+
+[Slice 43 operational decision evidence](engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md).

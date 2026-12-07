@@ -98,3 +98,5 @@ The original 20 rows are retained exactly for traceability and existing document
 [Slice 41](engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md) ranked facility demand, exact read-only drill-through and scoped fuel/custody/fleet evidence source; integrated CI33 pending, no macro credit.
 
 [CI33 PASS](continuation/BROWSER_CI_33_RESULT.json) consumed; six real synthetic captures reviewed. [Slice 42](engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md) improves evidence-first resource and analytics composition at source; new first-record/chart gates pending. No macro credit.
+
+[Slice 43](engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md) exception desk, comparable dispatch evidence, movement and expanded visual capture source; integrated CI34 pending, no macro credit.

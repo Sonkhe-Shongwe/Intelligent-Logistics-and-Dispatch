@@ -334,6 +334,7 @@ try {
         await waitExpr(screenIs("intelligence")+' && '+text("ops-orders","16")+' && '+text("ops-cases","360")+' && '+idle,"OP_OVERVIEW");
         await waitExpr('document.querySelector("#geo-basemap canvas") && document.getElementById("geo-basemap").dataset.points==="20" && !document.getElementById("tower-planning").open && !document.getElementById("tower-network-details").open',"OP_TOWER_DEFAULT_MAP");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("committed tick") && !document.getElementById("sim-pace-status").textContent.includes("no authorised simulation")'),"OP_AUTHORISED_CLOCK_STATUS");
+        need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>{const expected=[["paused",d.openIncidents],["overdue",d.orders.filter(x=>x.status!=="Cancelled"&&x.due&&x.delivered<x.requested).length],["fleet",d.fleet.filter(x=>x.active&&x.status!=="Available").length]].filter(x=>x[1]>0);const rows=[...document.querySelectorAll("#tower-exceptions-list .tower-exception-row")];return rows.length===expected.length&&expected.every(([key,n],i)=>rows[i].dataset.exception===key&&Number(rows[i].dataset.count)===n)})'),"OP_TOWER_EXCEPTION_PARITY");
         const towerLayouts=[];
         for(const width of [1366,1024]){
             await command("Emulation.setDeviceMetricsOverride",{width,height:600,deviceScaleFactor:1,mobile:false});
@@ -406,6 +407,7 @@ try {
         await evaluate('document.querySelector("#bi-facility-bars .bi-drill").click()');
         need(await evaluate('document.getElementById("bi-facility").value==='+JSON.stringify(drillFacility)+' && document.querySelectorAll("#bi-facility-bars .bi-demand-row").length===1 && document.activeElement.id==="bi-facility"'),"OP_BI_EXACT_DRILL");
         await click("bi-reset");
+        await evaluate('document.getElementById("bi-facility-bars").scrollIntoView({block:"start"})');await visualEvidence("analytics-demand-1366x768");
         await click("bi-view-recovery");need(await evaluate('!document.getElementById("bi-pane-recovery").hidden && document.getElementById("bi-pane-service").hidden && document.getElementById("bi-demand").textContent==="360"'),"OP_BI_RECOVERY_SCOPE");await click("bi-view-service");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("360 outstanding") && !document.getElementById("bi-order-detail").open && !document.getElementById("bi-export-orders").disabled'),"OP_BI_DECISION_BRIEF");
         await choose("bi-facility","NAT-FAC-001");await choose("bi-lot","LOT-001");
@@ -429,6 +431,7 @@ try {
         await click("bi-refresh");
         await waitExpr(idle+' && '+text("bi-demand","—")+' && document.getElementById("bi-status").textContent.includes("unavailable") && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-export-orders").disabled',"OP_UNAVAILABLE_CLEAR");
         need(await evaluate('["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"].every(id=>document.getElementById(id).children.length===0)'),"OP_BI_EVIDENCE_CLEAR");
+        need(await evaluate('document.getElementById("tower-exceptions-list").children.length===0 && document.getElementById("tower-exceptions-summary").textContent==="Exceptions unavailable"'),"OP_TOWER_EXCEPTION_CLEAR");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.startsWith("Unavailable") && document.getElementById("bi-recovery-brief").textContent.startsWith("Unavailable")'),"OP_BI_BRIEF_CLEAR");
         await command("Network.setBlockedURLs",{urls:[]});
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");
@@ -501,7 +504,9 @@ try {
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
         await screen("planning");await evaluate('window.scrollTo(0,0)');
         need(await evaluate('!document.getElementById("opt-config").open && document.getElementById("workspace-toolbar").parentElement.id==="planning-toolbar-slot" && document.getElementById("opt-strategy-cards").getBoundingClientRect().top<innerHeight-100'),"OP_COMPARISON_FIRST_VIEW");
-        await visualEvidence("planning-comparison-1366x768");await screen("intelligence");
+        await visualEvidence("planning-comparison-1366x768");
+        need(await evaluate('document.getElementById("opt-decision-title").textContent==="Comparable fuel estimates are equal" && document.getElementById("opt-decision-detail").textContent.includes("not actual savings")'),"OP_COMPARABLE_DECISION");
+        await evaluate('document.getElementById("opt-decision-title").scrollIntoView({block:"start"})');await visualEvidence("planning-decision-1366x768");await screen("intelligence");
         need(await evaluate('!document.getElementById("opt-results").hidden && document.querySelectorAll("#opt-strategy-cards article").length===2 && document.getElementById("opt-step-review").getAttribute("aria-current")==="step"'),"OP_OPT_REVIEW_STEP");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
@@ -559,6 +564,8 @@ try {
         await click("sim-pause");await waitExpr(towerJourney,"OP_TOWER_COMMITTED_MOVEMENT");
         need(await evaluate('document.getElementById("tower-context-detail").textContent.includes("Driver:") && document.getElementById("tower-context-detail").textContent.includes("Destination:")'),"OP_TOWER_JOURNEY_CONTEXT");
         need(await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan===document.getElementById("tower-journey").value);return j&&!document.getElementById("tower-custody").hidden&&document.getElementById("tower-custody-remaining").textContent===String(j.dispatched-j.delivered-j.returned)&&document.getElementById("tower-custody-accepted").textContent===String(j.delivered)&&document.getElementById("tower-custody-returned").textContent===String(j.returned)})'),"OP_TOWER_CUSTODY_PARITY");
+        need(await evaluate('!document.getElementById("tower-movement").hidden && !document.getElementById("tower-movement-progress").hidden && document.getElementById("tower-movement-progress").value>0 && document.getElementById("tower-movement-detail").textContent.includes("committed tick")'),"OP_TOWER_MOVEMENT_EVIDENCE");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-active-1366x768");
         await click("tower-journey-action");await waitExpr(screenIs("simulation"),"OP_TOWER_CONTEXT_NAV");
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");
         need(await evaluate('document.getElementById("board-moving").textContent==="1" && document.getElementById("board-paused").textContent==="0"'),"OP_BOARD_COMMITTED_COUNTS");

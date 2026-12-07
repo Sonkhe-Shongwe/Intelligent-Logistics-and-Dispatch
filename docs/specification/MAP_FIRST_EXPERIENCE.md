@@ -78,3 +78,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 41](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md) analytical storytelling with comparable magnitude, exact origin scope and explicit evidence coverage. Combined slices 39–41 ready for integrated hosted verification; actual renders pending.
 
 [CI33 actual visual review](../continuation/BROWSER_CI_33_RESULT.json) confirms functional pass and improved task visibility. [Slice 42](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md) prioritises actual record and chart visibility, retaining all safeguards. Further automated evidence pending.
+
+[Slice 43](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md) adds actionable exception context, comparable preview evidence and committed movement, with bounded expanded synthetic visual coverage. Actual verification pending.
