@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-07",
-  "source_basis": "4ca0a0fd9ba1fab83a15ae8449ff290b5d609d63",
-  "source_tree": "b5b09c4809e3d4484eaf41879a70a45d034cfc80",
-  "scope": "D238/D240 focused six P2/P3 macro acceptance groups on isolated synthetic fixture; retains existing integration checks; no physical or browser claims.",
+  "request_id": "INTEGRATION-CI-08",
+  "source_basis": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
+  "source_tree": "25b530a3a9ad321285402aad347e792392f7dd98",
+  "scope": "D218/D240 isolated 150 powered asset/450 employee migration and five national-scale workload groups, 100 active journeys, clock partition parity, custody/analytics/reopen/backup. Retain prior integration groups. No target-device/browser-scale/physical claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
