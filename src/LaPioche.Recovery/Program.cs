@@ -59,12 +59,13 @@ static class Program
         using var cert=found[0];
         return await RunHost(root,fixturePath,webRoot,port,cert,null);
     }
-    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null,Action<string>? conventionalStage=null,string? initialPassword=null,bool operationalSynthetic=false)
+    internal static async Task<int> RunHost(string root,string fixturePath,string webRoot,int port,X509Certificate2 cert,Func<RecoveryStore,Func<bool>,Task>? synthetic,TimeProvider? syntheticClock=null,Action<string>? conventionalStage=null,string? initialPassword=null,bool operationalSynthetic=false,bool operationalProcess=false)
     {
         Need(syntheticClock is null||synthetic is not null,"CLOCK_SCOPE");
         Need(conventionalStage is null||synthetic is null,"RUNTIME_MODE");
         if(operationalSynthetic)Need(synthetic is not null&&conventionalStage is null&&Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&((Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main")||(Environment.GetEnvironmentVariable("LAP_D203_SYNTHETIC")=="LAP-D219-BROWSER"&&Environment.GetEnvironmentVariable("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/browser-ci.yml@refs/heads/main"))&&Environment.GetEnvironmentVariable("GITHUB_RUN_ATTEMPT")=="1","OPERATIONAL_CI_SCOPE");
-        var operational=conventionalStage is not null||operationalSynthetic;
+        if(operationalProcess){Need(synthetic is null&&conventionalStage is null&&!operationalSynthetic,"PROCESS_RUNTIME_MODE");CiSynthetic.OperationalProcessScope();}
+        var operational=conventionalStage is not null||operationalSynthetic||operationalProcess;
         conventionalStage?.Invoke("VALIDATING_FIXTURE");
         var fbytes=File.ReadAllBytes(fixturePath);
         var fixture=JsonSerializer.Deserialize<Scenario>(fbytes)??throw new InvalidOperationException("FIXTURE");

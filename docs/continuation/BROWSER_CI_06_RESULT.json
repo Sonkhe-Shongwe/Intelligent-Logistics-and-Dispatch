@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-06",
+  "result": "PASS",
+  "tested_head": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
+  "source_tree": "a78f7bea5843ecc2c96e866e13617c96f8503ef6",
+  "run_id": 47790467886,
+  "job_id": 146531168855,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 5.08,
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "retained_checks": 28,
+  "operational_groups": [
+    "O01_OPERATIONAL_NAVIGATION_REFLOW",
+    "O02_FILTERED_KPI_EXPORT",
+    "O03_OPTIMISATION_COMPARISON_EXPORT",
+    "O04_PACING_1X_10X_60X",
+    "O05_COST_VERSION_AND_LOGOUT_CLEAR"
+  ],
+  "scale_groups": [
+    "S01_BOARD_FILTER_PAGE",
+    "S02_PACING_SELECTION_PARITY",
+    "S03_DRAFT_AND_LOGOUT_CLEAR"
+  ],
+  "metrics": {
+    "active_journeys": 100,
+    "cases_in_transit": 500,
+    "pacing": [
+      {
+        "speed": 1,
+        "committed_delta": 1,
+        "observed_elapsed_ms": 60119
+      },
+      {
+        "speed": 10,
+        "committed_delta": 2,
+        "observed_elapsed_ms": 12153
+      },
+      {
+        "speed": 60,
+        "committed_delta": 5,
+        "observed_elapsed_ms": 5091
+      }
+    ]
+  },
+  "operational_server_oracle": "verified",
+  "scale_server_oracle": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED"
+}

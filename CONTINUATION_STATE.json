@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-BROWSER-CI-06-REQUEST",
-    "parent_sha": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
+    "id": "D240-P4-OPERATIONAL-PROCESS-RECOVERY",
+    "parent_sha": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
     "date": "2026-12-07",
-    "scope": "Verify national journey board, scaled foreground pacing and selection/draft continuity on 100 active journeys; retain existing browser groups.",
-    "state": "PENDING"
+    "scope": "Consume Browser CI06 PASS; add separate-process forced exit, restart, replay, handover, custody and isolated operational restore regression.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -49,7 +49,7 @@
       "A": "PASS_BOUNDED_HOSTED_FILTERED_KPI_EMPTY_EXPORT_RECOVERY_BROWSER_CI05_O02",
       "B": "PASS_BOUNDED_HOSTED_COST_VERSION_COMPARISON_EXPORT_BROWSER_CI05_O03_O05",
       "C": "PASS_BOUNDED_HOSTED_OPERATIONAL_NAVIGATION_KEYBOARD_REFLOW_BROWSER_CI04_O01",
-      "D": "PARTIAL_HOSTED_NATIONAL_OPTIMISER_AND_100_JOURNEY_SERVICE_PASS_BROWSER_SCALE_PHYSICAL_PENDING"
+      "D": "PARTIAL_HOSTED_NATIONAL_SERVICE_AND_BROWSER_SCALE_PASS_PHYSICAL_PENDING"
     }
   },
   "research": {
@@ -182,23 +182,23 @@
     ]
   },
   "task": {
-    "id": "P5-NATIONAL-BROWSER-JOURNEY-BOARD",
+    "id": "P4-OPERATIONAL-PROCESS-RECOVERY",
     "status": "READY",
-    "scope": "Verify national journey board and foreground pacing against real 100-journey fixture, preserving existing browser groups.",
-    "next_action": "Reconcile Browser CI06 actual terminal logs; correct failures, then independent operational process recovery, actual map/routing holds and P6 local preparation. No original requirement waived.",
+    "scope": "Verify real independent hosted operational process restart and isolated restoration after active breakdown; retain integration regression.",
+    "next_action": "Reconcile Integration CI10 terminal logs. Then resolve map/routing holds within existing authority, implement outstanding in-scope functional and visual quality, reconcile all original acceptance criteria before P6 packaging. No original requirement waived; bounded macro passes are not full product acceptance.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/P5_NATIONAL_BROWSER_SLICE_09.md",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs"
+      "docs/engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md",
+      "src/LaPioche.Recovery/CiOperationalProcess.cs"
     ],
     "after": [
-      "Integration CI09 PASS_CONSUMED: both strategies plan 116 trips/860 cases, atomic publication and search-cap checks; original 100-journey workload retained.",
-      "National journey board and three scaled browser groups source only."
+      "Browser CI06 PASS_CONSUMED: 100 journeys, 500 cases, all three speeds, selection/filter/page/draft and server parity.",
+      "Independent operational process recovery test source only; physical internet outage and target-device evidence remain pending."
     ],
     "history": {
-      "commit": "900650ab0e91c6fde29e8d0da608044fed646d78",
+      "commit": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -567,7 +567,7 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-06",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -585,7 +585,14 @@
       "commit": "2b901c27d95fe1a6c6055125c8a9b767318046ab",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "337ec22e8a645682bafb5e00bcc40eb00b3c5584",
+    "run_id": 47790467886,
+    "job_id": 146531168855,
+    "receipt": "docs/continuation/BROWSER_CI_06_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

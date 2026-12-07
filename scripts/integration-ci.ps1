@@ -12,7 +12,8 @@ try {
     if($request.request_id -ceq 'INTEGRATION-CI-04'){$env:LAP_D236_TOKEN_QUERY='INTEGRATION-CI-04'}
     & $dotnet 'bin/Release/net10.0/win-x64/RecoveryProof.dll' '--ci-synthetic'
     if($LASTEXITCODE -ne 0){throw "INTEGRATION_EXIT $LASTEXITCODE"}
-    Write-Output 'INTEGRATION_CI_PASS physical=NOT_RUN browser=NOT_RUN independent_process=NOT_RUN'
+    if($request.request_id -ceq 'INTEGRATION-CI-04'){Write-Output 'INTEGRATION_CI_PASS physical=NOT_RUN browser=NOT_RUN independent_process=NOT_RUN'}
+    else{Write-Output 'INTEGRATION_CI_PASS physical=NOT_RUN browser=NOT_RUN independent_process=PASS'}
 } finally {
     Remove-Item Env:LAP_D236_TOKEN_QUERY -ErrorAction SilentlyContinue
     Remove-Item Env:LAP_D203_SYNTHETIC -ErrorAction SilentlyContinue

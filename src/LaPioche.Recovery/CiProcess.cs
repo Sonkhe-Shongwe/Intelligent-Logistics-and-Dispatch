@@ -35,9 +35,10 @@ internal static partial class CiSynthetic
     internal static async Task<int> ProcessChild(string[] args)
     {
         try {
-            ProcessScope();
             Need(args.Length==2,"PROCESS_ARGUMENTS");
-            var root=Lane(args[1]);
+            var operational=args[1] is "ops-original" or "ops-restored";
+            if(operational)OperationalProcessScope();else ProcessScope();
+            var root=operational?OperationalProcessLane(args[1]):Lane(args[1]);
             // Fixed anonymous inherited pipe; no certificate/password on argv, disk or logs.
             using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(10));
             var secret=await Console.In.ReadLineAsync(timeout.Token);
@@ -55,7 +56,7 @@ internal static partial class CiSynthetic
             Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
             try {
                 return await Program.RunHost(root,Path.Combine(Directory.GetCurrentDirectory(),"fixture.json"),
-                    Path.Combine(Directory.GetCurrentDirectory(),"web"),Port,cert,null);
+                    Path.Combine(Directory.GetCurrentDirectory(),"web"),Port,cert,null,operationalProcess:operational);
             }finally{Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",null);}
         }catch(InvalidOperationException e) when(e.Message is "PROCESS_SCOPE" or "PROCESS_ARGUMENTS" or "PROCESS_LANE" or "IDENTITY_SCHEMA_VERSION"){
             Reject(e.Message);return 2;
