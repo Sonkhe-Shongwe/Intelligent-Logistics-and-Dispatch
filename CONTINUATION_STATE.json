@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-BROWSER-CI04-DIAGNOSIS",
-    "parent_sha": "6a475d5411eb945ac16d09da7705875adc8f046c",
+    "id": "D240-P4-P5-BROWSER-CI-05-REQUEST",
+    "parent_sha": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
     "date": "2026-12-07",
-    "scope": "Reconcile failed Browser CI04, accept demonstrated O01 visual/navigation macro, correct empty-state oracle and strengthen remaining browser tests",
-    "state": "RECONCILED"
+    "scope": "Execute corrected and strengthened browser verification; preserve earned P5-C.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "P4-P5-BROWSER-PACING-ACCEPTANCE",
     "status": "READY",
     "scope": "Close remaining browser analytics and pacing gates, then workload and independent/offline recovery.",
-    "next_action": "Execute corrected existing D219 browser lane; reconcile actual results and remaining P4-A/P5-A/B gates. Preserve original requirements, map/routing hold, workload, physical and final owner review.",
+    "next_action": "Reconcile actual BROWSER-CI-05 terminal logs; diagnose any remaining failures and audit P4-A/P5-A/B gates. Then scale workload, independent/offline recovery and P6; preserve map/routing/AT holds.",
     "read": [
       "docs/specification/PHASE_WORKFLOW.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -568,12 +568,12 @@
   },
   "browser_ci": {
     "authority": "D-219",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-04",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-05",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "fef49528284555311122b3aa76207be5e3199e3b",
-    "source_tree": "db46d67562a9967b809bec74b193625acfa46627",
+    "source_basis": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
+    "source_tree": "344de235f20f18b9784f7b7d15255847cd6423bf",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -583,17 +583,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "fef49528284555311122b3aa76207be5e3199e3b",
+      "commit": "fc055d7e2ca5ff5ecb2a5f9c10534d2d7d43e1a6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "6a475d5411eb945ac16d09da7705875adc8f046c",
-    "run_id": 47719509604,
-    "job_id": 146303625603,
-    "receipt": "docs/continuation/BROWSER_CI_04_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
