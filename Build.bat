@@ -38,7 +38,7 @@ if errorlevel 1 goto failed
 echo Publishing new candidate application...
 "%DOTNET%" publish RecoveryProof.csproj --no-restore --disable-build-servers -c Release -r win-x64 --self-contained false --output "%CANDIDATE%" -p:ImportDirectoryBuildProps=false -p:ImportDirectoryBuildTargets=false
 if errorlevel 1 goto failed
-call "%ROOT%scripts\validate-development-publish.bat" "%CANDIDATE%"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -File "%ROOT%scripts\validate-development-publish.ps1" -Candidate "%CANDIDATE%"
 if errorlevel 1 goto failed
 rem Approved optional map assets: failure leaves core application usable.
 python -B "%ROOT%scripts\stage-map.py" "%CANDIDATE%\web\map-vendor"

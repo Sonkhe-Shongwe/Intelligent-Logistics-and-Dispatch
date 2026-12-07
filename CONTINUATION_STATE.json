@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P6-INTEGRATION-CI-19-REQUEST",
-    "parent_sha": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
+    "id": "D240-P6-VALIDATOR-SIMPLIFICATION",
+    "parent_sha": "5ee6bdc35cac942537434e9c527393c6aaf336b1",
     "date": "2026-12-07",
-    "scope": "D218/D240 P6 CI18 correction: explicit cmd.exe child process exit code and exact diagnostic for valid/missing/modified/restored framework-dependent publish (0/1/1/0); native integrity and retained synthetic service and independent-process recovery checks. No replay, artifacts, owner physical or provider acceptance.",
-    "state": "PENDING"
+    "scope": "Consume CI19 FAIL; replace batch gate with native PowerShell, isolate five cases in existing Fast lane before real publish.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,24 +182,25 @@
     ]
   },
   "task": {
-    "id": "P6-PUBLISH-VALIDATOR-EXIT",
+    "id": "P6-PUBLISH-VALIDATOR-SIMPLIFIED",
     "status": "READY",
-    "scope": "Verify corrected explicit Windows process exit transport and retained integration/process tests before owner handoff.",
-    "next_action": "Reconcile actual Integration CI19 terminal evidence, four P6_VALIDATOR_EXIT results and P6_PUBLISH_PASS, then retained service and process groups. Correct any real defects without replay. Then consolidated owner-local build/test, rights and release readiness. No release approval.",
+    "scope": "Focused isolated native PowerShell validation using exact local invocation; no build or application execution.",
+    "next_action": "Request Fast CI05 isolated five-case validator test. After actual PASS, request Integration CI20 real publish and retained service/process regression. No owner test until hosted packaging reconciled.",
     "read": [
-      "docs/engineering/P6_INTEGRATION_CI18_PACKAGING_DIAGNOSIS.md",
-      "docs/continuation/INTEGRATION_CI_18_RESULT.json",
-      "docs/engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md",
+      "docs/engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md",
+      "docs/continuation/INTEGRATION_CI_19_RESULT.json",
+      "scripts/validate-development-publish.ps1",
+      "scripts/test-development-publish-validator.ps1",
       "scripts/fast-ci.ps1",
-      "scripts/validate-development-publish.bat",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
+      "Build.bat",
+      "docs/continuation/LOCAL_DEVELOPMENT.md"
     ],
     "after": [
-      "CI18 FAIL_CONSUMED: restore, compile, publish, initial layout and native integrity passed; negative missing-file diagnostic emitted but ambient status zero; other tests not run.",
-      "Correction requires explicit cmd.exe process ExitCode and exact stdout, empty stderr; 0/1/1/0 expected; no acceptance credit."
+      "CI19 FAIL_CONSUMED: explicit child exit code 0 despite missing module diagnostic; earlier explanation disproved.",
+      "Native PowerShell replacement and focused disposable test source; prior batch validator retained only as historical source, no active callers."
     ],
     "history": {
-      "commit": "f43d2e16b661e77c366422112b4480b35411bce6",
+      "commit": "5ee6bdc35cac942537434e9c527393c6aaf336b1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -536,7 +537,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-19",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -554,7 +555,14 @@
       "commit": "ab8cc885bf904df71762da4c4ffc070e96199b7a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "5ee6bdc35cac942537434e9c527393c6aaf336b1",
+    "run_id": 47843779078,
+    "job_id": 146714030534,
+    "receipt": "docs/continuation/INTEGRATION_CI_19_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "browser_ci": {
     "authority": "D-219",
