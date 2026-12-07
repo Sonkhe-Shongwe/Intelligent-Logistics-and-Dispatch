@@ -41,7 +41,7 @@ internal static class CiShellBrowser
             if(multi){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;
-                var groups=new[]{"P5_BROWSER_MULTI_PASS M01_PUBLICATION","P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME","P5_BROWSER_MULTI_PASS M04_BREAKDOWN_REPAIR_RESUME","P5_BROWSER_MULTI_PASS M05_REPLACEMENT_RELOAD_CUSTODY","P5_BROWSER_MULTI_PASS M06_GEOGRAPHIC_MOVEMENT","P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT"};
+                var groups=new[]{"P5_BROWSER_MULTI_PASS M01_PUBLICATION","P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME","P5_BROWSER_MULTI_PASS M04_BREAKDOWN_REPAIR_RESUME","P5_BROWSER_MULTI_PASS M05_REPLACEMENT_RELOAD_CUSTODY","P5_BROWSER_MULTI_PASS M06_GEOGRAPHIC_MOVEMENT","P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI","P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("MULTI_BROWSER_ASSERTIONS");
                 return;
             }
