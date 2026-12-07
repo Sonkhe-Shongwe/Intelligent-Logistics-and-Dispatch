@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-32",
-  "source_basis": "36462ba1f0d09f93e42d166b991f72575deb03b8",
-  "source_tree": "e20dc85f8048d9a0ed1170974c4528f13a5c10aa",
-  "scope": "D243 slices 36–38 integrated regression after CI31 short desktop map composition correction; both tower screenshots before unchanged viewport assertions; retained functional and server gates and bounded synthetic evidence relay. Physical, live provider and owner visual acceptance excluded.",
+  "request_id": "BROWSER-CI-33",
+  "source_basis": "c50ac1fac7eab65003995cdb761be9ba4c3efdcd",
+  "source_tree": "89c895b5bed5b33af23e27089db987c0a50098aa",
+  "scope": "D243 integrated slices 39–41: shared task-first composition, preview assumptions disclosure, local coordinate grid and map mode, exact custody and journey board inspection, ranked analytics demand and facility drill-through, fuel/custody/fleet evidence. Retained browser/server gates, new primary viewport assertions and six bounded synthetic captures. Physical, live provider and owner visual acceptance excluded.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
