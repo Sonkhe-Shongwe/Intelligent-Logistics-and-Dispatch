@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P5-NATIONAL-OPTIMISER-COVERAGE",
-    "parent_sha": "67e24d27275379342825eb9b3d16833a46d9b62d",
+    "id": "D240-P5-INTEGRATION-CI-09-REQUEST",
+    "parent_sha": "694ab2a47f35023b1f8c8aac523900ab4173c798",
     "date": "2026-12-07",
-    "scope": "Consume Integration CI08 PASS; deliver depot-scoped national optimiser and expanded coverage/publication tests.",
-    "state": "RECONCILED"
+    "scope": "Verify expanded national optimiser coverage, atomic publication and explicit search cap; retain original integration checks.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -538,12 +538,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-08",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-09",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
-    "source_tree": "25b530a3a9ad321285402aad347e792392f7dd98",
+    "source_basis": "694ab2a47f35023b1f8c8aac523900ab4173c798",
+    "source_tree": "8bb17e4bcb6bd264f7bbec679610f4d0d3c51933",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -553,17 +553,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
+      "commit": "694ab2a47f35023b1f8c8aac523900ab4173c798",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "PASS",
-    "tested_head": "67e24d27275379342825eb9b3d16833a46d9b62d",
-    "run_id": 47722491983,
-    "job_id": 146313126862,
-    "receipt": "docs/continuation/INTEGRATION_CI_08_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",

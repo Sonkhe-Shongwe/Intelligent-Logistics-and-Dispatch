@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-08",
-  "source_basis": "6386dc7e3eb50f75616781e52308ec12f79eb4c9",
-  "source_tree": "25b530a3a9ad321285402aad347e792392f7dd98",
-  "scope": "D218/D240 isolated 150 powered asset/450 employee migration and five national-scale workload groups, 100 active journeys, clock partition parity, custody/analytics/reopen/backup. Retain prior integration groups. No target-device/browser-scale/physical claim.",
+  "request_id": "INTEGRATION-CI-09",
+  "source_basis": "694ab2a47f35023b1f8c8aac523900ab4173c798",
+  "source_tree": "8bb17e4bcb6bd264f7bbec679610f4d0d3c51933",
+  "scope": "D218/D240 depot-scoped national optimiser, both strategies cover 116 feasible orders/860 cases, atomic publication/replay, explicit 150-order cap; retain prior 100-journey workload and all existing integration checks. No browser/target-device/physical claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
