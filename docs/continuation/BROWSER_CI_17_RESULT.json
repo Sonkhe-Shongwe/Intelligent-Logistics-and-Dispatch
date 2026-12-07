@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-17",
+  "result": "FAIL",
+  "tested_head": "cd171589ffdcd9340495ccae011e01fbd7f204da",
+  "source_tree": "3f81f3a1bf1af305f6dfa8d95c8bdf017c8305ca",
+  "run_id": 47829337479,
+  "job_id": 146663790944,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 17.5,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 0,
+  "operational_groups": 0,
+  "scale_groups": 0,
+  "multi_groups": 0,
+  "failure": {
+    "stage": "CHROME_START",
+    "assertion": "DEVTOOLS_READY",
+    "exception": "BROWSER_ASSERTIONS",
+    "root_cause": "DevToolsActivePort readiness not observed within 12s; exact Chrome startup cause unverified."
+  },
+  "operational_server_oracle": "NOT_REACHED",
+  "scale_server_oracle": "NOT_REACHED",
+  "multi_server_oracle": "NOT_REACHED",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED"
+}

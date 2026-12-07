@@ -39,15 +39,24 @@ try {
     stage="CHROME_START";
     try{await stat(profile);throw Error("PROFILE_EXISTS")}catch(e){if(e.code!=="ENOENT")throw e}
     child=spawn(chrome,["--headless","--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--user-data-dir="+profile,"--ignore-certificate-errors-spki-list="+spki,"--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-sync","--disable-default-apps","--disable-extensions","--proxy-server=http://127.0.0.1:1","about:blank"],{stdio:"ignore",windowsHide:true});
-    child.on("error",()=>{});child.on("exit",()=>{closed=true});
+    const startup=Date.now();let spawnFailed=false,exitCode=null,portFile="pending";
+    child.on("error",()=>{spawnFailed=true});child.on("exit",code=>{closed=true;exitCode=code});
     let port;
-    await until(async()=>{if(closed)throw Error("CHROME_EXIT");try{port=Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split(/\r?\n/)[0]);return Number.isInteger(port)&&port>0&&port<65536}catch{return false}},"DEVTOOLS_READY");
+    try{
+        await until(async()=>{
+            if(spawnFailed)throw Error("CHROME_SPAWN");
+            if(closed)throw Error("CHROME_EXIT");
+            try{port=Number((await readFile(join(profile,"DevToolsActivePort"),"utf8")).split(/\r?\n/)[0]);portFile="read";return Number.isInteger(port)&&port>0&&port<65536}
+            catch(e){portFile=e.code==="ENOENT"?"missing":"unreadable";return false}
+        },"DEVTOOLS_READY",40000);
+    }catch(e){console.log("D203_CHROME_START_DIAGNOSTIC "+JSON.stringify({elapsedMs:Date.now()-startup,spawnFailed,closed,exitCode,portFile}));throw e}
+    console.log("D203_CHROME_START_DIAGNOSTIC "+JSON.stringify({elapsedMs:Date.now()-startup,spawnFailed,closed,exitCode,portFile}));
     const list=await (await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(5000)})).json();
     const target=list.find(x=>x.type==="page");need(target,"PAGE_TARGET");
     const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
     ws=new WebSocket(endpoint);
     await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
-    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!(mode==="operational"&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
+    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!((mode==="operational"||mode==="multi")&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
     await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
     if(mode==="multi"){
