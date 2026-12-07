@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-SLICES-36-38-BROWSER-CI-31",
-    "parent_sha": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+    "id": "D243-CI31-RECONCILED-VIEWPORT-CORRECTION",
+    "parent_sha": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
     "date": "2026-12-07",
-    "scope": "D243 integrated development-first slices 36–38: compact map viewport and status, task-led planning and journey action desk, scoped resource and BI workbenches, retained browser/server regression and bounded synthetic visual capture/relay. Physical, live provider and owner visual acceptance not included.",
-    "state": "PENDING"
+    "scope": "Consume CI31 failure, review actual recovered synthetic screenshot and compact short desktop tower spacing; keep acceptance gate unchanged.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Reconcile actual terminal Browser CI31 against exact tested app subtree; inspect logs for compile, retained functional groups, actual layout diagnostics and complete synthetic visual chunks. Retrieve and inspect actual rendered images, correct demonstrated defects autonomously; owner R4 paused, no owner rebuild or operation replay.",
+    "next_action": "Request fresh R0 Browser CI32 on corrected subtree; inspect all actual terminal results and synthetic screenshot evidence, correct defects autonomously. No owner rebuild, no private state change or replay.",
     "read": [
+      "docs/continuation/BROWSER_CI_31_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md",
@@ -228,10 +229,11 @@
       "Renewed owner-local control tower observed in two 1366×720 browser screenshots: authenticated W1, 16 open orders, 360 outstanding/0 overdue, 148/149 available trucks, 132 unbooked, zero paused/open breakdowns, one active/positioned journey, committed tick 15, 15 published assignments awaiting departure. Visible OpenFreeMap basemap and attribution in second screenshot, 20 of 22 filtered locations positioned. No current provider traffic logs, exact local HEAD or build/READY output; selected journey ID/custody and exact allocation rows not yet reconfirmed. Map starts below initial viewport because of stacked header/status/KPIs/controls. Clock says no authorised simulation while one active journey is visible; stale status suspected, actual source/runtime cause pending. Heading in first screenshot describes local coordinate view, second shows loaded basemap; different capture moments mean heading staleness after provider load not established. Review national framing and redundant controls. No write or new P-series acceptance.",
       "Owner explicitly directs multiple product improvements before review and automated test/navigation/screenshot evidence rather than routine owner participation. Slice 36 source moves map ahead of filters/clock, compacts tower header/KPIs, fixes initial stale clock message, separates network/provider labels and adds short viewport and bounded synthetic JPEG screenshot diagnostics. Source syntax and ID retention checked; no hosted execution, actual render or new acceptance.",
       "Slice 37 source: planning order desk read-only filter and secondary disclosures; direct strategy card selection with approval invalidation; focused departure/single/multi journey action modes and exact started assignment selection; secondary history, telemetry, backup and multi-stop records remain accessible. Added automated focus, scope and screenshot assertions. Source syntax/ID checks only, no actual runtime or visual evidence.",
-      "Slice 38 source: focused fleet/driver/maintenance records, direct exact-ID inspection from matching rows, service/cost/recovery analytics workbenches with shared KPIs/filters, retained exports and cost confirmation clearing on mode changes; synthetic resource/analytics captures and explicit bounded C# relay for six named screenshot tags. Source JS checks and ID retention pass. C# compile, runtime and screenshot retrieval pending."
+      "Slice 38 source: focused fleet/driver/maintenance records, direct exact-ID inspection from matching rows, service/cost/recovery analytics workbenches with shared KPIs/filters, retained exports and cost confirmation clearing on mode changes; synthetic resource/analytics captures and explicit bounded C# relay for six named screenshot tags. Source JS checks and ID retention pass. C# compile, runtime and screenshot retrieval pending.",
+      "CI31 FAIL consumed: compile, both application syntax gates and 28 retained checks passed. O01 map-first viewport gate failed at 1024×600 (map top 317px vs maximum 312px; visible map 283px, no overflow); 1366×600 passed (top 302, visible 298). Recovered and inspected actual synthetic JPEG from 14 validated log chunks. Other five captures not reached. Short desktop spacing corrected, both captures moved before unchanged assertion, fresh integrated regression pending."
     ],
     "history": {
-      "commit": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+      "commit": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -598,7 +600,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-31",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -616,7 +618,14 @@
       "commit": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
+    "run_id": 47894543816,
+    "job_id": 146893428356,
+    "receipt": "docs/continuation/BROWSER_CI_31_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED_NO_REPLAY"
   },
   "milestone_ci": {
     "authority": "D-220",

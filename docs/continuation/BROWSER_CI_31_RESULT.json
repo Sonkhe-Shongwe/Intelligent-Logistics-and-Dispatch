@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-31",
+  "result": "FAIL",
+  "tested_head": "a45d5198164cf20e43539d3d69d8c60ffe1dcb9a",
+  "source_basis": "7cdde460bb3bee994f75fab0ddf89f647f05e3a6",
+  "source_tree": "41303d4d63df694f7f69d77c2054fec27a5eb225",
+  "run_id": 47894543816,
+  "job_id": 146893428356,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "packages": 13,
+  "warnings": 0,
+  "errors": 0,
+  "compile_seconds": 7.62,
+  "dependency": {
+    "version": "6.20.0",
+    "assets": 5,
+    "advisory_identities": 27,
+    "result": "PASS"
+  },
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "browser_tools": {
+    "chrome": "158.0.8127.89",
+    "node": "v22.23.5"
+  },
+  "retained_checks": 28,
+  "operational_groups": 0,
+  "scale_groups": 0,
+  "multi_groups": 0,
+  "failure_stage": "O01_NAVIGATION_REFLOW",
+  "failure": "OP_MAP_FIRST_VIEWPORT_1024",
+  "layout_gate": {
+    "max_top_fraction": 0.52,
+    "min_visible_fraction": 0.35,
+    "overflow": false
+  },
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 302,
+      "mapHeight": 340,
+      "visibleMap": 298,
+      "overflow": false,
+      "result": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 317,
+      "mapHeight": 340,
+      "visibleMap": 283,
+      "overflow": false,
+      "result": "FAIL"
+    }
+  ],
+  "visual": {
+    "captured": [
+      {
+        "tag": "tower-1366x600",
+        "jpeg_base64_chars": 78608,
+        "chunks": 14,
+        "retrieval": "verified ordered chunks and JPEG signature, decoded and inspected actual render",
+        "review": "Compact header and visible map, large residual vertical chrome and controls at viewport bottom. Local geographic overlay only; external provider disabled in CI. No subjective acceptance."
+      }
+    ],
+    "not_captured": [
+      "tower-1024x600",
+      "planning-comparison-1366x768",
+      "journey-single-1366x768",
+      "resources-1366x768",
+      "analytics-1366x768"
+    ]
+  },
+  "physical": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN",
+  "cleanup": "verified",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_NO_REPLAY",
+  "correction": "Reduce short desktop header, card and map toolbar vertical spacing without hiding controls or disclosures. Capture both viewport screenshots before enforcing unchanged layout gate. Fresh CI32 required."
+}

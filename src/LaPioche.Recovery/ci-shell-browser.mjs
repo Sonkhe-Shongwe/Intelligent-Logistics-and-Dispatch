@@ -334,14 +334,16 @@ try {
         await waitExpr(screenIs("intelligence")+' && '+text("ops-orders","16")+' && '+text("ops-cases","360")+' && '+idle,"OP_OVERVIEW");
         await waitExpr('document.querySelector("#geo-basemap canvas") && document.getElementById("geo-basemap").dataset.points==="20" && !document.getElementById("tower-planning").open && !document.getElementById("tower-network-details").open',"OP_TOWER_DEFAULT_MAP");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("committed tick") && !document.getElementById("sim-pace-status").textContent.includes("no authorised simulation")'),"OP_AUTHORISED_CLOCK_STATUS");
+        const towerLayouts=[];
         for(const width of [1366,1024]){
             await command("Emulation.setDeviceMetricsOverride",{width,height:600,deviceScaleFactor:1,mobile:false});
             await evaluate('window.scrollTo(0,0)');
             const layout=await evaluate('(()=>{const b=document.getElementById("geo-basemap").getBoundingClientRect();return {width:innerWidth,height:innerHeight,mapTop:Math.round(b.top),mapHeight:Math.round(b.height),visibleMap:Math.round(Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))),overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
             console.log("D243_VISUAL_LAYOUT "+JSON.stringify(layout));
-            need(!layout.overflow&&layout.mapTop<=layout.height*.52&&layout.visibleMap>=layout.height*.35,"OP_MAP_FIRST_VIEWPORT_"+width);
+            towerLayouts.push(layout);
             await visualEvidence("tower-"+width+"x600");
         }
+        for(const layout of towerLayouts)need(!layout.overflow&&layout.mapTop<=layout.height*.52&&layout.visibleMap>=layout.height*.35,"OP_MAP_FIRST_VIEWPORT_"+layout.width);
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");

@@ -68,3 +68,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 37](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md) develops focused planning and single/multi journey action desks, with secondary records retained and automated scope/focus/capture checks. Verification pending.
 
 [Slice 38](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md) adds focused resource/analytics workbenches, direct inspection and automated visual evidence relay. The combined slices 36–38 are ready for one integrated hosted verification batch; actual render and acceptance pending.
+
+[CI31 actual render review](../continuation/BROWSER_CI_31_RESULT.json): 1366×600 passed map-first layout; 1024×600 missed the 52% map-top limit by 5px. Correct compact desktop spacing, capture both views before unchanged gate. Actual synthetic screenshot relay verified for first capture; remaining views not reached. No owner review.

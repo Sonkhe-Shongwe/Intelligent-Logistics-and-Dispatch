@@ -291,3 +291,15 @@ body[data-inventory-enabled="true"] .tower-heading h2{font-size:.97rem;line-heig
 #analytics .bi-detail{margin:.4rem 0 .7rem}
 @media(max-width:760px){#analytics .bi-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#analytics .bi-metrics{grid-template-columns:1fr}}
+
+/* CI31 actual short-viewport review: recover map space, retain all controls and disclosure. */
+@media(min-width:851px) and (max-height:760px){
+  body[data-inventory-enabled="true"].tower-active main{padding:.45rem 1rem;row-gap:.2rem}
+  .tower-heading{margin:0 0 .3rem}
+  #tower-toolbar-slot button{min-height:32px;padding:.25rem .5rem}
+  #tower-metrics .metric{padding:.3rem .65rem}
+  #tower-metrics .metrics{margin-bottom:.35rem}
+  .tower-map-surface #geo-online-panel .actions{padding:.15rem .4rem;gap:.3rem}
+  .tower-map-surface #geo-online-panel .actions button{min-height:32px;padding:.25rem .5rem}
+  .tower-map-surface #geo-online-panel>.map-provenance{margin:0 .4rem .15rem}
+}
