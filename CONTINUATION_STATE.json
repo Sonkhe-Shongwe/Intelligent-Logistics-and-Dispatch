@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R2-BROWSER-CI-25-REQUEST",
-    "parent_sha": "a481846d7bda9c6253efea8b09be7e9472362380",
+    "id": "D243-R2-BROWSER-CI-26-CORRECTED-REQUEST",
+    "parent_sha": "e7d35c3d4ea70716ef0e2c261e0370c56db4c949",
     "date": "2026-12-07",
-    "scope": "D243 R2 shared Planning and control tower intelligent dispatch; reserved demand and screened resource context, explicit strategy approval and reset, committed departure selection, exact journey recovery navigation; retain all existing browser regression and server oracles. No live provider or physical acceptance.",
+    "scope": "D243 R2 Browser CI26 corrected source-subtree marker after CI25 pre-compile rejection; unchanged shared planning, demand defaults, explicit strategy approval/reset, committed departure selection, exact journey recovery navigation and retained browser regression/server oracles. No physical acceptance or live provider.",
     "state": "PENDING"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-MAP-FIRST-REFINEMENT",
     "status": "READY",
     "scope": "D243 full product refinement in coherent packages, preserve all functions and operational data.",
-    "next_action": "Reconcile actual terminal Browser CI25 result for R2, including explicit approval/reset, committed departure selection, exact map journey context and retained regression. Correct material defects if evidenced. Then R3 resources, custody, analytics and identity; R4 integrated acceptance. No intermediate owner rebuild.",
+    "next_action": "Reconcile actual terminal Browser CI26 on independently verified application subtree. Correct demonstrated material defects if needed; then R3 resources, custody, analytics and identity before R4 consolidated owner acceptance. Do not replay CI25.",
     "read": [
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/specification/SOFTWARE_REQUIREMENTS.md",
@@ -202,10 +202,11 @@
       "D243 documentation realigned; one experience specification, historical handoff paused, original requirement, score and active CI fields preserved.",
       "Browser CI24 terminal PASS_CONSUMED: 28 retained, 7 operational, 5 national-scale and 8 multi-stop groups, three server oracles, verified cleanup, zero artifacts; physical and live provider NOT_RUN.",
       "Document audit verified 24 Markdown files, 434 relative links and matching 106 original requirement IDs across the catalogue, trace and allocation. Phase acceptance unchanged.",
-      "R2 coherent source implemented; existing endpoints, schema and acceptance unchanged. Browser assertions added, not yet executed."
+      "R2 coherent source implemented; existing endpoints, schema and acceptance unchanged. Browser assertions added, not yet executed.",
+      "Browser CI25 failed before compile at REVIEWED_SOURCE_TREE: previous assistant pinned root rather than application subtree. Corrected marker only, application source and seven protected build inputs verified unchanged. CI25 failure consumed; CI26 new request."
     ],
     "history": {
-      "commit": "a481846d7bda9c6253efea8b09be7e9472362380",
+      "commit": "e7d35c3d4ea70716ef0e2c261e0370c56db4c949",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -573,11 +574,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-25",
+    "request_id": "BROWSER-CI-26",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
     "source_basis": "a481846d7bda9c6253efea8b09be7e9472362380",
-    "source_tree": "13c0cbb60028957fbb996fbfe2a527769374f826",
+    "source_tree": "2c5705785f656e7ff8e96b4a899d69514d5fa42e",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -587,9 +588,14 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a481846d7bda9c6253efea8b09be7e9472362380",
+      "commit": "e7d35c3d4ea70716ef0e2c261e0370c56db4c949",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
+    },
+    "prior_result": {
+      "path": "docs/continuation/BROWSER_CI_25_RESULT.json",
+      "disposition": "FAIL_CONSUMED_NO_REPLAY",
+      "run_id": 47856145292
     }
   },
   "milestone_ci": {

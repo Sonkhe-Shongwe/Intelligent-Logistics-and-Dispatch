@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-25",
+  "request_id": "BROWSER-CI-26",
   "source_basis": "a481846d7bda9c6253efea8b09be7e9472362380",
-  "source_tree": "13c0cbb60028957fbb996fbfe2a527769374f826",
-  "scope": "D243 R2 shared Planning and control tower intelligent dispatch; reserved demand and screened resource context, explicit strategy approval and reset, committed departure selection, exact journey recovery navigation; retain all existing browser regression and server oracles. No live provider or physical acceptance.",
+  "source_tree": "2c5705785f656e7ff8e96b4a899d69514d5fa42e",
+  "scope": "D243 R2 Browser CI26 corrected source-subtree marker after CI25 pre-compile rejection; unchanged shared planning, demand defaults, explicit strategy approval/reset, committed departure selection, exact journey recovery navigation and retained browser regression/server oracles. No physical acceptance or live provider.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

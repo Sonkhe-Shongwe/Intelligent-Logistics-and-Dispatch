@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-25",
+  "result": "FAIL",
+  "tested_head": "e7d35c3d4ea70716ef0e2c261e0370c56db4c949",
+  "source_basis": "a481846d7bda9c6253efea8b09be7e9472362380",
+  "requested_source_tree": "13c0cbb60028957fbb996fbfe2a527769374f826",
+  "actual_source_tree": "2c5705785f656e7ff8e96b4a899d69514d5fa42e",
+  "run_id": 47856145292,
+  "job_id": 146757513845,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "failure_stage": "PRE_COMPILE_SOURCE_GUARD",
+  "error": "REVIEWED_SOURCE_TREE",
+  "location": "scripts/fast-ci.ps1:20",
+  "cause": "Marker mistakenly used the repository root tree instead of src/LaPioche.Recovery subtree. Both source basis and tested HEAD have identical application subtree; seven protected build input blobs independently match guard pins.",
+  "checkout": "PASS",
+  "compile": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "artifacts": 0,
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_NO_REPLAY",
+  "correction": "New request BROWSER-CI-26 with independently resolved application subtree; unchanged application source and unchanged guard.",
+  "prior_request": {
+    "commit": "e7d35c3d4ea70716ef0e2c261e0370c56db4c949",
+    "path": "docs/continuation/BROWSER_CI_REQUEST.json"
+  }
+}
