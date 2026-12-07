@@ -216,6 +216,10 @@ try {
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
         await waitExpr(screenIs("overview")+' && '+idle,"SCALE_LOGIN");
+        await screen("directory");
+        need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#employees tr")];return rows.length===450&&new Set(rows.map(r=>r.cells[1].textContent)).size===450&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_EMPLOYEES");
+        await screen("fleet");
+        need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#vehicles tr")];return rows.length===151&&new Set(rows.map(r=>r.cells[1].textContent)).size===151&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_FLEET");
         await screen("simulation");
         const rows='document.querySelectorAll("#sim-journeys tr").length===25 && document.querySelectorAll("#sim-telemetry tr").length===25';
         await waitExpr(text("sim-open","100")+' && '+text("sim-board-status","1-25 of 100 matching journeys · 100 total")+' && '+rows,"SCALE_INITIAL_BOARD");
@@ -307,6 +311,15 @@ try {
             }
         }
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
+        await screen("directory");
+        need(await evaluate('document.getElementById("facilities").textContent.includes("LaPioché Gqeberha DC")&&document.getElementById("employees").textContent.includes("Ayanda Mokoena")&&document.getElementById("employees").textContent.includes("EMP-01")&&!document.getElementById("employees").textContent.includes("Fictional National Driver")'),"OP_IDENTITY_DIRECTORY");
+        await screen("fleet");
+        need(await evaluate('document.getElementById("vehicles").textContent.includes("Mercedes-Benz Actros · LP-T001")&&document.getElementById("vehicles").textContent.includes("VEH-01")'),"OP_IDENTITY_FLEET");
+        await screen("customers");
+        need(await evaluate('document.getElementById("customer-rows").textContent.includes("Aloe Ridge Markets")&&document.getElementById("customer-rows").textContent.includes("NAT-CUS-001")'),"OP_IDENTITY_CUSTOMERS");
+        await screen("inventory");
+        need(await evaluate('document.getElementById("inventory-balances").textContent.includes("LaPioché Pure Spring Water")&&document.getElementById("inventory-balances").textContent.includes("LOT-001")&&document.getElementById("transfer-lot").options[0].value==="LOT-001"'),"OP_IDENTITY_PRODUCT");
+        need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
         console.log("P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW");
         stage="O02_FILTERED_KPI_EXPORT";
         await screen("analytics");
@@ -393,7 +406,7 @@ try {
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
-        await click("opt-publish");await waitExpr(idle+' && '+text("opt-feedback","Selected fictional plans published."),"OP_PUBLISHED");
+        await click("opt-publish");await waitExpr(idle+' && '+text("opt-feedback","Selected plans published."),"OP_PUBLISHED");
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>d.plans.length===16&&d.plans.reduce((n,p)=>n+p.cases,0)===360)'),"OP_PUBLICATION_PARITY");
         console.log("P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT");
         stage="O04_PACING";

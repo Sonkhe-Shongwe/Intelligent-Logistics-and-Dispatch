@@ -4,6 +4,47 @@ const ids=["E01","E02","E03"];
 let token=null,busy=false,current="checking";
 const screenNames=new Map([["overview","Operations overview"],["directory","Operations directory"],["fleet","Fleet directory"],["customers","Customer directory"],["dispatch","Event ledger"],["recovery","Recovery & connectivity"]]);
 const inventoryEnabled=document.body.dataset.inventoryEnabled==="true";
+// D242 presentation aliases for exact known seed names and stable IDs only.
+// Descriptive model labels are not verified specifications or real registrations.
+const identitySites=["Aloe","Acacia","Coral","Marula","Fern","Kudu","Quartz","Protea"];
+const identityCities=["Gqeberha","Bloemfontein","Pietermaritzburg","Polokwane","Mbombela","Rustenburg","Kimberley","Cape Town"];
+const identityCustomers=["Aloe Ridge Markets","Acacia Basket Retail","Coral Bay Foods","Marula Gate Grocers","Fern Valley Stores","Kudu Crest Wholesale","Quartz Plains Retail","Protea Harbour Markets"];
+const identityGiven=["Ayanda","Naledi","Thabo","Lerato","Sibusiso","Zanele","Kabelo","Nomsa","Mandla","Refilwe","Sipho","Nokuthula","Tshepo","Bongani","Nandi","Lindiwe","Mpho","Katlego","Themba","Palesa","Siyabonga","Karabo","Nosipho","Tebogo","Lungile"];
+const identitySurnames=["Mokoena","Dlamini","Mahlangu","Ndlovu","Maseko","Mthembu","Molefe","Nkosi","Mabaso","Motaung","Mkhize","Msimang","Mokoagodi","Mabena","Masondo","Mahlase","Mothibi","Mofokeng"];
+const identityPerson=i=>identityGiven[(i-1)%25]+" "+identitySurnames[Math.floor((i-1)/25)];
+const identityFixed={
+    "FAC-01":["Fictional Atlas Works","LaPioché Gauteng Manufacturing & DC"],"FAC-02":["Fictional Cedar Depot","LaPioché Cedar East Depot"],"FAC-03":["Fictional Harbour Distribution Centre","LaPioché Durban Harbour DC"],
+    "CUS-01":["Fictional Atlas Retail","Atlas Junction Markets"],"CUS-02":["Fictional Cedar Stores","Cedar Valley Stores"],"CUS-03":["Fictional Birch Wholesale","Birch Coast Wholesale"],
+    "VEH-01":["Fictional Atlas Truck","Mercedes-Benz Actros · LP-T001"],"VEH-02":["Fictional Cedar Trailer","Dry-freight trailer · LP-R001"],"VEH-03":["Fictional Birch Van","Toyota Hiace · LP-V001"],"VEH-04":["Fictional Maple Truck","Isuzu F-Series · LP-T002"],"VEH-05":["Fictional Atlas Spare","MAN TGS · LP-T003"],
+    "SKU-001":["Fictional bottled water","LaPioché Pure Spring Water"],"SKU-002":["Fictional canned food","LaPioché Pantry Canned Foods"],"SKU-003":["Fictional paper supplies","LaPioché Essentials Paper Supplies"],
+    "LOC-01":["Atlas warehouse","Gauteng finished goods warehouse"],"LOC-02":["Atlas loading bay","Gauteng dispatch bay"],"LOC-03":["Cedar depot","Cedar East depot"],"LOC-04":["Harbour receiving warehouse","Durban Harbour receiving warehouse"]
+};
+function identityLabel(id,name){
+    if(!inventoryEnabled||typeof name!=="string")return name;
+    const fixed=identityFixed[id];if(fixed&&name===fixed[0])return fixed[1];
+    let m=/^EMP-0([1-6])$/.exec(id);
+    if(m){const i=Number(m[1]);if(name==="Fictional "+(i<=3?"Employee":"Driver")+" 0"+i)return identityPerson(i);}
+    m=/^NAT-(FAC|CUS|DRV|TRK|LOC)-(\d{3})$/.exec(id);
+    if(m){const i=Number(m[2]),site=identitySites[i-1],serial=m[2];
+        if(m[1]==="FAC"&&site&&name==="Fictional "+site+" Depot")return "LaPioché "+identityCities[i-1]+" DC";
+        if(m[1]==="CUS"&&site&&name==="Fictional "+site+" Retail")return identityCustomers[i-1];
+        if(m[1]==="LOC"&&site&&name==="Fictional "+site+" Depot warehouse")return identityCities[i-1]+" distribution warehouse";
+        if(m[1]==="DRV"&&i>=1&&i<=16&&name==="Fictional National Driver "+serial)return identityPerson(i+6);
+        if(m[1]==="TRK"&&i>=1&&i<=16&&name==="Fictional National Truck "+serial)return identityTruck(i+3);
+    }
+    m=/^SCL-(EMP|TRK)-(\d{3})$/.exec(id);
+    if(m){const i=Number(m[2]);if(m[1]==="EMP"&&i>=1&&i<=428&&name==="Fictional Scale Employee "+m[2])return identityPerson(i+22);
+        if(m[1]==="TRK"&&i>=1&&i<=130&&name==="Fictional Scale Truck "+m[2])return identityTruck(i+19);}
+    return name;
+}
+function identityTruck(i){return ["Mercedes-Benz Actros","MAN TGS","Scania G-Series","Volvo FM"][i%4]+" · LP-T"+String(i).padStart(3,"0");}
+const identityRow=x=>({...x,name:identityLabel(x.id,x.name)});
+function identityFacilityName(name){
+    for(const id of ["FAC-01","FAC-02","FAC-03",...identitySites.map((_,i)=>"NAT-FAC-"+String(i+1).padStart(3,"0"))]){
+        const alias=identityLabel(id,name);if(alias!==name)return alias;
+    }return name;
+}
+
 if(inventoryEnabled){
     screenNames.set("inventory","Inventory & custody");
     $("inventory").setAttribute("data-workspace-screen","");
@@ -31,9 +72,9 @@ if(inventoryEnabled){
     }
     nav.replaceChildren(fragment);
     $("workspace-name").textContent="W1 · National operations";
-    $("workspace-note").textContent="Local-first · fictional data";
+    $("workspace-note").textContent="Local control tower · W1";$("demo-disclosure").hidden=false;
     $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";
-    $("workspace-description").textContent="Plan, simulate and analyse fictional logistics. No live GPS, road routing or actual costs.";
+    $("workspace-description").textContent="Plan distribution, manage resources and monitor simulated operations. Road routing and actual costs are unavailable.";
     $("workspace-scope").textContent="Workspace W1 · Simulated operations";
     $("ops-overview").hidden=false;$("ops-foundation").append($("foundation-overview"));
     for(const table of document.querySelectorAll("table")){
@@ -85,7 +126,7 @@ function filterFleet(){
     const query=$("fleet-filter").value.trim().toLowerCase();
     const rows=fleetData.vehicles.map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
-    directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles (fictional)";
+    directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles"+(inventoryEnabled?"":" (fictional)");
 }
 function renderFleet(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.vehicles)||!data.vehicles.every(v=>
@@ -93,7 +134,7 @@ function renderFleet(data){
         Number.isInteger(v.payloadKg)&&v.payloadKg>0&&typeof v.active==="boolean"&&
         ["Truck","Trailer","Commercial van"].includes(v.category)&&["Available","Unavailable","Maintenance","Inactive"].includes(v.availability)&&
         (v.active===(v.availability!=="Inactive"))))throw Error("Invalid fleet");
-    fleetData=data;$("fleet-filter").disabled=false;filterFleet();renderOverview();
+    fleetData=inventoryEnabled?{...data,vehicles:data.vehicles.map(identityRow)}:data;$("fleet-filter").disabled=false;filterFleet();renderOverview();
 }
 $("fleet-filter").addEventListener("input",filterFleet);
 function clearCustomers(message="Awaiting authorised customers"){
@@ -105,13 +146,13 @@ function filterCustomers(){
     const query=$("customer-filter").value.trim().toLowerCase();
     const rows=customerData.customers.map(v=>[v.id,v.name,v.province,v.region,v.active?"Active":"Inactive"])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
-    directoryRows("customer-rows",rows,5);$("customer-status").textContent=rows.length+" customers (fictional)";
+    directoryRows("customer-rows",rows,5);$("customer-status").textContent=rows.length+" customers"+(inventoryEnabled?"":" (fictional)");
 }
 function renderCustomers(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.customers)||!data.customers.every(v=>
         ["id","name","province","region"].every(k=>typeof v?.[k]==="string"&&v[k].trim().length>0)&&typeof v.active==="boolean")||
         new Set(data.customers.map(v=>v.id)).size!==data.customers.length)throw Error("Invalid customers");
-    customerData=data;$("customer-filter").disabled=false;filterCustomers();
+    customerData=inventoryEnabled?{...data,customers:data.customers.map(identityRow)}:data;$("customer-filter").disabled=false;filterCustomers();
 }
 $("customer-filter").addEventListener("input",filterCustomers);
 function clearDirectory(message="Awaiting authorised directory"){
@@ -131,14 +172,14 @@ function filterDirectory(){
     const facilities=directoryData.facilities.map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
     const employees=directoryData.employees.map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
     directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);
-    $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees (fictional)";
+    $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees"+(inventoryEnabled?"":" (fictional)");
 }
 function renderDirectory(data){
     const stringFields=(obj,fields)=>fields.every(k=>typeof obj?.[k]==="string"&&obj[k].length>0);
     if(data?.workspace!=="W1"||!Array.isArray(data.facilities)||!Array.isArray(data.employees)||
         !data.facilities.every(f=>stringFields(f,["id","name","province","region"])&&typeof f.factory==="boolean"&&typeof f.distributionCentre==="boolean"&&typeof f.active==="boolean")||
         !data.employees.every(e=>stringFields(e,["id","name","role"])&&typeof e.active==="boolean"))throw Error("Invalid directory");
-    directoryData=data;$("directory-filter").disabled=false;filterDirectory();renderOverview();
+    directoryData=inventoryEnabled?{...data,facilities:data.facilities.map(identityRow),employees:data.employees.map(identityRow)}:data;$("directory-filter").disabled=false;filterDirectory();renderOverview();
 }
 $("directory-filter").addEventListener("input",filterDirectory);
 function connection(){$("connection").textContent=navigator.onLine?"Browser online · geography disabled":"Browser offline · local core only";}
@@ -172,6 +213,7 @@ function clearInventory(message="Awaiting authorised inventory"){
 }
 function renderInventory(data){
     if(!data||!["locations","lots","balances","movements","consignments"].every(k=>Array.isArray(data[k])))throw Error("Invalid inventory");
+    data={...data,locations:data.locations.map(l=>({...identityRow(l),facility:identityFacilityName(l.facility)})),lots:data.lots.map(l=>({...l,product:identityLabel(l.sku,l.product)}))};
     operationalInventory=data;
     const lots=new Map(data.lots.map(l=>[l.id,l])),locations=new Map(data.locations.map(l=>[l.id,l]));
     const name=id=>locations.get(id)?.name??id;
@@ -220,7 +262,8 @@ async function loadResources(){
     clearResources("Loading resources…");
     try{
         const r=await request("/api/resources/W1");if(denied(r))return;
-        const d=r.data;if(r.status!==200||!d||!["vehicles","drivers","maintenance"].every(k=>Array.isArray(d[k])))throw Error("Resources unavailable");
+        let d=r.data;if(r.status!==200||!d||!["vehicles","drivers","maintenance"].every(k=>Array.isArray(d[k])))throw Error("Resources unavailable");
+        d={...d,vehicles:d.vehicles.map(v=>({...identityRow(v),facility:identityFacilityName(v.facility)})),drivers:d.drivers.map(v=>({...identityRow(v),facility:identityFacilityName(v.facility),credential:v.credential==="Fictional heavy vehicle"?"Scenario heavy-vehicle credential":v.credential}))};
         operationalResources=d;
         $("resource-vehicles-count").textContent=d.vehicles.filter(v=>v.eligible).length;
         $("resource-drivers-count").textContent=d.drivers.filter(v=>v.eligible).length;
@@ -275,7 +318,7 @@ async function loadPlanning(){
         $("shipment-submit").dataset.allowed=String(executable.length>0);
         directoryRows("planning-shipments",d.shipments.map(s=>[short(s.plan),s.customer,s.lot,s.dispatched,s.delivered,s.returned,s.dispatched-s.delivered-s.returned,s.closedUtc?"Closed":s.dispatched===s.delivered+s.returned?"Awaiting depot return":"In transit"]),8);
         for(const [id,allowed] of [["order-submit",customers.length&&lots.length&&locations.length],["order-cancel-submit",orders.length],["shift-submit",drivers.length],["plan-submit",$("plan-order").options.length&&$("plan-vehicle").options.length&&drivers.length],["plan-cancel-submit",plans.length]])$(id).dataset.allowed=String(Boolean(allowed));
-        $("planning-status").textContent="Current authorised fictional planning records";
+        $("planning-status").textContent="Current authorised planning records";
     }catch{clearPlanning("Planning unavailable. Refresh to try again.");}
 }
 const provinceAnchors={"Western Cape":[190,390],"Northern Cape":[215,235],"Eastern Cape":[380,365],"Free State":[425,230],"North West":[350,145],"Gauteng":[510,145],"Limpopo":[545,65],"Mpumalanga":[640,155],"KwaZulu-Natal":[630,300]};
@@ -399,7 +442,7 @@ async function loadGeography(){
     try{
         const r=await request("/api/geography/W1");if(denied(r))return;
         if(r.status!==200||!Array.isArray(r.data?.nodes)||!Array.isArray(r.data?.lanes)||!Array.isArray(r.data?.demand))throw Error("Network unavailable");
-        geography=r.data;$("geo-status").textContent=geography.providerState;
+        geography={...r.data,nodes:r.data.nodes.map(identityRow)};$("geo-status").textContent=geography.providerState;
         for(const [id,kind] of [["geo-origin","Facility"],["geo-destination","Customer"]])inventoryOptions(id,[{id:"",name:"Select "+kind.toLowerCase()},...geography.nodes.filter(n=>n.active&&n.kind===kind)],n=>n.id?n.id+" · "+n.name:n.name);
         renderRouteEstimate();renderRouteDemand();
         $("opt-preview").dataset.allowed="true";renderGeography();
@@ -824,7 +867,7 @@ function renderAnalytics(){
     const fleet=bi.fleet.filter(x=>!facility||x.facility===facility),eligible=fleet.filter(x=>x.active),serviceable=eligible.filter(x=>x.status==="Available");
     $("bi-fleet-summary").textContent=serviceable.length+" / "+eligible.length+" active trucks available at snapshot · "+serviceable.filter(x=>!x.booked).length+" available and unbooked · "+bi.openIncidents+" paused journeys · "+bi.openBreakdowns+" open breakdowns (workspace).";
     directoryRows("bi-fleet",fleet.map(x=>[x.id,x.facility,x.status,x.booked?"Booked":"Unbooked"]),4);
-    $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick+" · fictional operations";
+    $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString()+" · virtual tick "+bi.tick+" · simulated operations";
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery"])$(id).dataset.allowed="true";
     controls();
 }
@@ -1039,7 +1082,7 @@ if(inventoryEnabled){
         }
         downloadCsv(["Fingerprint","Provenance","Horizon start","Horizon end","L/100 km","Price cents/L","Strategy key","Strategy","Search","Compute ms","Record type","Order","Vehicle","Driver","Start","End","Served cases","Unserved cases","Scenario km","Estimated fuel R","Reason"],rows,"dispatch-comparison-"+d.fingerprint.slice(0,12));
     });
-    $("opt-publish").addEventListener("click",()=>{if(!optimisePreview||!optimiseInputs)return;const body={...optimiseInputs,fingerprint:optimisePreview.fingerprint,strategy:$("opt-strategy").value};action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected fictional plans published.":"Nothing published: "+(r.data?.outcome??"unavailable")+". Compare again.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});});
+    $("opt-publish").addEventListener("click",()=>{if(!optimisePreview||!optimiseInputs)return;const body={...optimiseInputs,fingerprint:optimisePreview.fingerprint,strategy:$("opt-strategy").value};action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/publish","POST",body);if(denied(r))return;const message=r.status===200?"Selected plans published.":"Nothing published: "+(r.data?.outcome??"unavailable")+". Compare again.";await show(message,r.status===200?"success":"warning");if(current==="ready")$("opt-feedback").textContent=message;});});
     $("planning-refresh").addEventListener("click",()=>action(()=>show()));
     const time=id=>new Date($(id).value).toISOString();
     function submitPlanning(body){action(async()=>{await refreshToken();const r=await request("/api/planning/W1","POST",body);if(denied(r))return;
