@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-26",
-  "source_basis": "a481846d7bda9c6253efea8b09be7e9472362380",
-  "source_tree": "2c5705785f656e7ff8e96b4a899d69514d5fa42e",
-  "scope": "D243 R2 Browser CI26 corrected source-subtree marker after CI25 pre-compile rejection; unchanged shared planning, demand defaults, explicit strategy approval/reset, committed departure selection, exact journey recovery navigation and retained browser regression/server oracles. No physical acceptance or live provider.",
+  "request_id": "BROWSER-CI-27",
+  "source_basis": "649f4eacd17b15a35d82de8b5c170898a2840e6c",
+  "source_tree": "20724fd93e3f6d928c960872049ad85944ceda02",
+  "scope": "D243 R3 resource and custody list filters, stable key identity in analytics, unchanged workspace totals and transaction choices, progressive disclosure and logout clearing; retain existing browser and server-oracle regression. No physical or live provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
