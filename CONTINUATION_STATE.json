@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-LOCAL-PREVIEW-PASS",
-    "parent_sha": "2dc0101e569c14f81fee5a296dca18d6268ec153",
+    "id": "D243-R4-LOCAL-PUBLICATION-PASS",
+    "parent_sha": "95609cb5d8062dc47118a47d90c0f7958170e485",
     "date": "2026-12-07",
-    "scope": "Owner interactive renderer recovered, local bounded dispatch comparison verified; publication and live provider acceptance pending.",
+    "scope": "Owner-local publication and 16 committed assignments verified; no departure yet. No application change or macro credit.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
     "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Owner reviews selected earliest-deadline/feasible split loads preview and all allocations, checks explicit approval and publishes selected plans once if satisfied. Record publication feedback and committed departures; do not publish separate alternatives or depart before verification. Verify live provider separately after publication, as navigating away can clear preview. No rebuild.",
+    "next_action": "Owner selects one existing committed assignment in Planning > Committed departures, clicks Review departure, verifies exact plan, confirms inspection and planned quantity loaded in Start a published plan, then clicks Start journey once. Verify active journey and queue before clock advancement; do not repeat publication.",
     "read": [
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -204,10 +204,11 @@
       "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified.",
       "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected.",
       "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit.",
-      "Renderer recovered following refresh, local geographic overlay and attribution visible; no basemap loaded in current screenshots. Owner local comparison passed: both strategies 16 trips/360 served/0 unserved/1840 km/R12953.60, 37.05 vs 10.32 ms, 0% fuel improvement. Publication not observed."
+      "Renderer recovered following refresh, local geographic overlay and attribution visible; no basemap loaded in current screenshots. Owner local comparison passed: both strategies 16 trips/360 served/0 unserved/1840 km/R12953.60, 37.05 vs 10.32 ms, 0% fuel improvement. Publication not observed.",
+      "Owner screenshot confirms Selected plans published; 16 committed assignments awaiting departure, cleared approval, no shipment records; committed case total not independently summed. Publication consumed."
     ],
     "history": {
-      "commit": "2dc0101e569c14f81fee5a296dca18d6268ec153",
+      "commit": "95609cb5d8062dc47118a47d90c0f7958170e485",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
