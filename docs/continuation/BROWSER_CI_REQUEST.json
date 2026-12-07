@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-12",
-  "source_basis": "58cbf928bd16be8eb052166e8caa1b20ad0f35b4",
-  "source_tree": "1f777a40f1d0c3924dda0f62972a79553c93db9e",
-  "scope": "D241 committed geographic journey overlay, 100 journeys, exact rendered page/filter/empty identity, selected simulated coordinates and tick/assignment at 1x/10x/60x, logout teardown, all prior shell/operational/scale regression; no live provider traffic or actual road geometry.",
+  "request_id": "BROWSER-CI-13",
+  "source_basis": "6690fa02f2d4ffc29367c062bf779278b2b1e4ac",
+  "source_tree": "600f048fc2f3becc62b57e923676c883c58a8c67",
+  "scope": "D219/D241/D240 actual two-stop browser publication, combined open/paused counts, delay/reload/resume, ordered partial custody, return, closure, order BI and logout with independent server oracle; retained shell, operational and scale groups; no live provider traffic or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
