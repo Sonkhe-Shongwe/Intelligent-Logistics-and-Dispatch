@@ -1,6 +1,6 @@
 # Documentation index | live navigation
 
-D238/D239/D240. Use only the active entry points for development. Historic documents, proposals, commands and receipts remain in the repository; they do not create current authority. No duplicate live status.
+D238–D242. Use only the active entry points for development. Historic documents, proposals, commands and receipts remain in the repository; they do not create current authority. No duplicate live status.
 
 ## Start and continue
 
@@ -15,7 +15,7 @@ D238/D239/D240. Use only the active entry points for development. Historic docum
 | [Delivery policy](continuation/DELIVERY_EXECUTION_POLICY.md) | D238–D240 routine workflow |
 | [Canonical local development](continuation/LOCAL_DEVELOPMENT.md) | Owner checkout, build and run |
 | [Source guide](../src/LaPioche.Recovery/README.md) | As-built module map |
-| [Current document audit](continuation/DOCUMENT_AUDIT_2026-12-06.md) | Scope and audit results |
+| [Current document audit](continuation/DOCUMENT_AUDIT_2026-12-07.md) | Scope and audit results |
 
 ## Product and engineering specification
 
@@ -25,8 +25,10 @@ D238/D239/D240. Use only the active entry points for development. Historic docum
 
 - P2-A: [inventory](engineering/P2_A_INVENTORY_SLICE_01.md), [network custody](engineering/P2_A_INVENTORY_SLICE_02.md).
 - P2-B/C/D: [resources](engineering/P2_B_RESOURCES_SLICE_01.md), [planning](engineering/P2_INTEGRATED_PLANNING.md), [shipments](engineering/P2_SHIPMENT_EXECUTION.md).
-- P3: [intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md).
-- P4: [journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md).
+- P3: [intelligent dispatch](engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md), [national optimiser](engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md), [split loads](engineering/P3_SPLIT_LOAD_OPTIMISATION_SLICE_14.md), [consolidation](engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md), [MapLibre](engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md).
+- P4: [journey simulation](engineering/P4_JOURNEY_SIMULATION_SLICE_01.md), [process recovery](engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md), [two-stop execution](engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md), [breakdown/replacement](engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md), [browser recovery](engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md), [multi-stop geography](engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md).
+- P5: [BI](engineering/P5_OPERATIONAL_BI_SLICE_01.md), [cost and recovery](engineering/P5_COST_RECOVERY_SLICE_02.md), [visual refinement](engineering/P5_VISUAL_REFINEMENT_SLICE_03.md), [national scale](engineering/P5_NATIONAL_SCALE_SLICE_07.md), [national browser board](engineering/P5_NATIONAL_BROWSER_SLICE_09.md). D242 identity direction in [product vision](company/PRODUCT_VISION.md) and [visual specification](specification/VISUAL_AND_SYNTHETIC_ASSETS.md).
+- Evidence at this audit: [Integration CI17 PASS](continuation/INTEGRATION_CI_17_RESULT.json), [Browser CI14 PASS](continuation/BROWSER_CI_14_RESULT.json), [Browser CI15 FAIL](continuation/BROWSER_CI_15_RESULT.json). Live state owns the next task; scorecard owns acceptance.
 
 ## Registers, research and preserved evidence
 

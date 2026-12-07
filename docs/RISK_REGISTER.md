@@ -1,6 +1,6 @@
 # Preliminary risk register
 
-**Current sequencing (D238–D240):** P0 historical 18/20 closed for sequencing, P1 accepted at bounded scope, P2-A accepted, later P2–P4 source awaiting consolidated verification. Earlier startup restriction was resolved under D239 and owner demonstrated local launch/reopen. Address critical product/data/privacy/rights risks as introduced; defer noncritical hardening and broad release assurance to P5/P6. Prior M0-only and launch-controller holds below are historical. All existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
+**Current sequencing (D238–D240):** P0 historical 18/20 closed for sequencing, P1 accepted at bounded scope, P2 accepted at bounded scope, P3–P5 partially accepted; subsequent hosted evidence and physical gaps are separated in the scorecard. D241/D242 map and identity boundaries apply. Earlier startup restriction was resolved under D239 and owner demonstrated local launch/reopen. Address critical product/data/privacy/rights risks as introduced; defer noncritical hardening and broad release assurance to P5/P6. Prior M0-only and launch-controller holds below are historical. All existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
 
 These are prospective risks and dated observed feasibility indicators, not automatically observed product defects. Severity is provisional. Risk status remains OPEN until resolved with documented proof. The current disposition below supersedes stale historical readiness statements without erasing them.
 
@@ -248,16 +248,17 @@ R-10/R-12/R-25/R-63/R-66/R-132: repeated assurance work and version churn threat
 
 D213 earlier-source compile passed at owner-reported evidence scope. D214 retired unexecuted at owner direction; P0.19 physical R01–09 remains NOT_RUN and P0.20 OPEN. No risk closure or new execution authority. [Live state](../CONTINUATION_STATE.json) controls current routing; [document health V3](continuation/DOCUMENT_HEALTH_V3.md) addresses recursive history and stale instructions. D202 unknown child exit remains historical and unresolved as to actual exit.
 
-## Current implementation risk overlay | 6 December 2026
+## Current implementation risk overlay | 7 December 2026
 
-This overlay updates priorities for existing risks; it does not close risks or assert a comprehensive code/security audit.
+No risk closed by this update. Earlier overlay retained at [audit basis](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/7f961604c685ce494ffe4012dd2bff70350541dc/docs/RISK_REGISTER.md). Current evidence and remaining exposure:
 
-| Existing risk | Material current gap / action |
+| Existing risk | Verified mitigation and remaining action |
 | --- | --- |
-| R-02/R-03/R-09 | P2-B onward migrations, resource overlap, reservation and shipment/consignment custody have not been compiled or exercised together. Prior P2-A data must survive upgrade; verify failure rollback, replay, contention and restart. |
-| R-01/R-06/R-07/R-14 | P3 schematic and four invented round-trip lane assumptions are not actual routes, truck suitability or nationwide service. Retain explicit unknown/unserved; do not infer provider activation rights. Verify candidate staleness, hard-rule enforcement and comparable inputs. |
-| R-04/R-08/R-09 | P4 virtual time is explicit step mode, independent of calendar shifts; delay recovery only. No live GPS, measured fuel, continuous speeds or proof of actual restore. Keep estimated and observed values separate. |
-| R-10/R-11/R-13 | Small fictional fixture, not 450 staff/150 powered assets or national 100-route workload. Expand source progressively, then measure integrated target workload. |
-| R-05/R-12/R-16 | Preserve local authentication, private data and historical rights/security holds. No external provider, hosting, asset distribution or final security approval inferred. |
+| R-02/R-03/R-09/R-17/R-26/R-46 | Integration CI17 covers custody, replay, booking, repair and handover; Browser CI14 covers operator recovery; independent hosted restart/restore verified. Physical owner database upgrade, outage/reconnect and integrated recovery remain. |
+| R-01/R-06/R-07/R-14/R-23/R-33/R-36–38 | D241 local MapLibre overlay verified; Browser CI15 failed the new multi-stop geographic position assertion at tick 15. Diagnose before advancing. Scenario links are not roads; actual live basemap, routing rights/profile, directional geometry and truck suitability remain. |
+| R-04/R-08/R-20/R-27 | Committed simulation, pause and replacement preserve movement/cost. Multi-stop cost retains original planned rate; unified trip BI, exports, actual-vs-estimated and comparable utilisation remain. No measured GPS/fuel claim. |
+| R-10/R-11/R-13/R-32/R-129 | Hosted national 450 employees/150 powered assets, 100 journeys and browser scale verified. Physical target device, full realistic identity, workload and visual assets remain. |
+| R-05/R-12/R-16/R-21/R-31/R-35 | Preserve scoped auth, privacy, provider rights and R0; D242 naming and visual identity must not use real personal records or unapproved assets. Final rights, security/privacy review and release remain open. |
+| R-29/R-132 | Keep current state and scorecard concise, exact receipts preserved, no credit for source-only work. Consolidated owner testing under D240. |
 
-See [current scorecard](PROJECT_STATUS_CURRENT.md) and [audit](continuation/DOCUMENT_AUDIT_2026-12-06.md). R0 additional recorded expenditure; no independent billing audit.
+[Current scorecard](PROJECT_STATUS_CURRENT.md) | [audit](continuation/DOCUMENT_AUDIT_2026-12-07.md). R0 additional recorded expenditure, not billing audit.

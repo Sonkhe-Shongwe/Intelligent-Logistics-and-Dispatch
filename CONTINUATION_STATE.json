@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-P4-BROWSER-CI-15-REQUEST",
-    "parent_sha": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
+    "id": "D240-D242-DOCUMENT-AUDIT-2026-12-07",
+    "parent_sha": "05d74fbc03378301fc5ee1bb997f76d7dacacb64",
     "date": "2026-12-07",
-    "scope": "D219/D240/D241 multi-stop committed geographic movement M06 on shared journey board and existing MapLibre renderer, retained M01–M05, operational and scale groups; no live-provider or physical acceptance.",
-    "state": "PENDING"
+    "scope": "Documentation-only audit, current evidence alignment and consume Browser CI15 failure; preserve phase scores, original requirements, history and application source.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,21 +182,24 @@
     ]
   },
   "task": {
-    "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-MOVEMENT",
+    "id": "P3-P4-MULTI-STOP-GEOGRAPHIC-DIAGNOSIS",
     "status": "READY",
-    "scope": "Verify ordered three-leg positions, pause, handover, route inspection, filter and closure on shared geographic renderer.",
-    "next_action": "Reconcile Browser CI15 terminal evidence and correct any defects, then unified BI, stronger routing and D242 identity refinement before consolidated owner testing.",
+    "scope": "Diagnose Browser CI15 M02 MULTI_GEO_TICK_15; preserve all previous tests and committed movement/custody invariants.",
+    "next_action": "Inspect actual geographic marker/geometry and timing discrepancy at virtual tick 15; correct root cause and run a fresh Browser CI16 after documentation CI is terminal. Then unified BI, stronger routing, D242 identity/refinement and consolidated owner testing.",
     "read": [
+      "docs/continuation/DOCUMENT_AUDIT_2026-12-07.md",
+      "docs/continuation/BROWSER_CI_15_RESULT.json",
       "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md",
       "src/LaPioche.Recovery/web/ui.js",
+      "src/LaPioche.Recovery/web/operational-map.mjs",
       "src/LaPioche.Recovery/ci-shell-browser.mjs"
     ],
     "after": [
-      "Browser CI14 PASS_CONSUMED: five multi-stop groups, retained browser checks, operational/scale groups and independent server maintenance oracle.",
-      "Slice 21 geographic source not executed; no macro acceptance increase."
+      "Browser CI14 PASS_CONSUMED; Browser CI15 FAIL_CONSUMED at M02/MULTI_GEO_TICK_15, zero warnings/errors, seven operational and five scale groups passed, M01 passed; multi-stop server oracle not reached.",
+      "Document audit aligned current modules, evidence, governance, D241/D242, risks and navigation; no application change or new macro credit."
     ],
     "history": {
-      "commit": "16683ad163dff0982cbc2dee4de6bab56dcf2c40",
+      "commit": "7f961604c685ce494ffe4012dd2bff70350541dc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -218,7 +221,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {
@@ -566,7 +569,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-15",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -584,7 +587,14 @@
       "commit": "5130ca0028059cdd52bb9e81d208b36a1fce3518",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "7f961604c685ce494ffe4012dd2bff70350541dc",
+    "run_id": 47824985464,
+    "job_id": 146648850612,
+    "receipt": "docs/continuation/BROWSER_CI_15_RESULT.json",
+    "artifacts": 0,
+    "disposition": "FAIL_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",
