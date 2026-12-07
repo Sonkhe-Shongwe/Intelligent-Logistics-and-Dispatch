@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-20",
-  "source_basis": "0b40e1bb61ceef970d13ef7fa533c82e2d1c69f0",
-  "source_tree": "aa1437d10a69300506033b910616c9a99d6ebfe8",
-  "scope": "D219/D240 P3/P5 slice 25 exact-pair local routing estimates, unallocated demand coverage, unknown pair and empty gap, logout clearance; retained browser, scale and multi-stop M01-M08. No live provider or physical acceptance.",
+  "request_id": "BROWSER-CI-21",
+  "source_basis": "b2e504a14b4804cb8ec2ffc2baeb941e4b814e53",
+  "source_tree": "313db0f775aa2a69517e50dddf27499e548b9fff",
+  "scope": "D219/D240/D242 P5 slice 26 stable presentation identity catalogue, directory/fleet/customer/product labels, 450 distinct employee and 151 vehicle labels, disclosure and retained browser, scale and multi-stop regression; no physical/provider acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
