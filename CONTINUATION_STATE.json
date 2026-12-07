@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-CONSOLIDATED-OWNER-HANDOFF",
-    "parent_sha": "ace25c2809c694a1da9897c6939cb93c06c7c296",
+    "id": "D243-R4-OWNER-INITIAL-OBSERVATIONS",
+    "parent_sha": "613e825ad285184df52d9a36ce941b990537624c",
     "date": "2026-12-07",
-    "scope": "Consume CI27 PASS; R1-R3 bounded hosted refinement verified; activate one consolidated local build and R4 acceptance workflow. No application change, owner evidence or macro credit.",
+    "scope": "Reconcile owner-reported startup checklist and observed local control tower, geographic rendering and preserved legacy E01. Stage A complete data parity and provider status pending; no source change or acceptance credit.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
     "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Owner safely fast-forwards existing canonical checkout, runs Build.bat, requires BUILD SUCCEEDED, then separately launches RecoveryProof.exe and checks READY, login, map-first landing and earlier committed facts. Report actual stage A result; then continue integrated workflow B/C and outstanding rights/physical evidence. No historical command replay, no reset, no repeat CI on unchanged source.",
+    "next_action": "Owner completes stage A read-only inventory and overview parity against prior observations and confirms actual map provider status/attribution; then preview eligible dispatch comparison with existing demand and no write until explicit confirmation. Do not rebuild, replay E01 or change data merely for verification. Record actual findings and then continue B/C.",
     "read": [
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -194,16 +194,18 @@
       "docs/continuation/BROWSER_CI_26_RESULT.json",
       "docs/continuation/BROWSER_CI_24_RESULT.json",
       "docs/continuation/INTEGRATION_CI_20_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md"
     ],
     "after": [
       "R1 CI24, R2 CI26, R3 CI27 bounded hosted PASS consumed. CI25 failure retained; no replay.",
       "CI27 exact application subtree verified; 28 retained, 7 operational, 5 scale, 8 multi-stop groups and three server oracles passed; zero artifacts, cleanup verified.",
       "Comparison against CI20 packaging-tested revision shows application changes limited to web HTML/CSS/JS/map module and browser harness; backend, build scripts and lock unchanged. Latest actual local publish and physical tests remain required; no redundant hosted CI.",
-      "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified."
+      "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified.",
+      "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected."
     ],
     "history": {
-      "commit": "ace25c2809c694a1da9897c6939cb93c06c7c296",
+      "commit": "613e825ad285184df52d9a36ce941b990537624c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
