@@ -41,7 +41,7 @@ internal static class CiShellBrowser
             if(scale){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_SCALE_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_SCALE_METRIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;
-                var groups=new[]{"P5_BROWSER_SCALE_PASS S01_BOARD_FILTER_PAGE","P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY","P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC","P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR"};
+                var groups=new[]{"P5_BROWSER_SCALE_PASS S01_BOARD_FILTER_PAGE","P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY","P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC","P5_BROWSER_SCALE_PASS S05_GEOGRAPHIC_JOURNEY_OVERLAY","P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_SCALE_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("SCALE_BROWSER_ASSERTIONS");
                 return;
             }

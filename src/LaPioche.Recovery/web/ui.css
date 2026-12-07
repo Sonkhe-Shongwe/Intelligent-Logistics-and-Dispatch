@@ -71,4 +71,4 @@ body[data-inventory-enabled="true"] .ops-metrics{grid-template-columns:repeat(4,
 
 .geo-grid{stroke:#cbd5df;stroke-width:1;stroke-dasharray:3 4;pointer-events:none}.geo-axis{font-size:11px;fill:#526273;pointer-events:none}#geo-view{max-width:100%;padding:.5rem}#geo-road-status{color:#704d17}
 
-#geo-basemap{height:clamp(340px,56vh,650px);width:100%;position:relative;background:#e8edf2;border:1px solid var(--border);border-radius:8px;overflow:hidden}.map-credit{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}#geo-online-panel{margin:1rem 0}
+#geo-basemap,#sim-geo-map{height:clamp(340px,56vh,650px);width:100%;position:relative;background:#e8edf2;border:1px solid var(--border);border-radius:8px;overflow:hidden}.map-credit{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}#geo-online-panel{margin:1rem 0}

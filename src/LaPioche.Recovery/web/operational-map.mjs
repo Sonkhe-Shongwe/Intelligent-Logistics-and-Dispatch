@@ -22,7 +22,7 @@ export function createOperationalMap(container,status,select){
     map.addControl(new NavigationControl({showCompass:false}),"top-right");
     let facts={points:empty(),lines:empty()},active=false,disposed=false,failed=false,timer=null,styleReady=false;
     let revision=0,submitted=-1,settled=-1,frame=null;
-    function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;delete container.dataset.renderedRevision;}
+    function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;delete container.dataset.renderedRevision;delete container.dataset.renderedJourney;}
     function cancelFrame(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
     function changeStyle(style){cancelFrame();styleReady=false;submitted=-1;settled=-1;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
     function schedule(){if(disposed||!styleReady||frame!==null||submitted!==settled||submitted===revision)return;
@@ -36,7 +36,7 @@ export function createOperationalMap(container,status,select){
             map.addSource("ops-points",{type:"geojson",data:facts.points});
             map.addSource("ops-lines",{type:"geojson",data:facts.lines});
             map.addLayer({id:"ops-lines",type:"line",source:"ops-lines",paint:{"line-color":"#b77820","line-width":2.5,"line-dasharray":[3,3]}});
-            map.addLayer({id:"ops-points",type:"circle",source:"ops-points",paint:{"circle-radius":["case",["get","selected"],9,6],"circle-color":["case",["get","selected"],"#db8b20",["==",["get","kind"],"Facility"],"#155c98","#168579"],"circle-stroke-color":"#fff","circle-stroke-width":2}});
+            map.addLayer({id:"ops-points",type:"circle",source:"ops-points",paint:{"circle-radius":["case",["get","selected"],9,6],"circle-color":["case",["==",["get","paused"],true],"#e1a128",["get","selected"],"#db8b20",["==",["get","kind"],"Facility"],"#155c98","#168579"],"circle-stroke-color":"#fff","circle-stroke-width":2}});
         }else{map.getSource("ops-points").setData(facts.points);map.getSource("ops-lines").setData(facts.lines);}
         container.dataset.points=String(facts.points.features.length);
     }
@@ -51,6 +51,9 @@ export function createOperationalMap(container,status,select){
         const features=map.queryRenderedFeatures({layers:["ops-points"]});
         container.dataset.renderedKeys=JSON.stringify([...new Set(features.map(f=>f.properties.key))].sort());
         container.dataset.renderedSelected=JSON.stringify([...new Set(features.filter(f=>f.properties.selected===true).map(f=>f.properties.key))].sort());
+        const selectedJourney=features.find(f=>f.properties.kind==="Journey"&&f.properties.selected===true);
+        if(selectedJourney){const p=selectedJourney.properties;container.dataset.renderedJourney=JSON.stringify({key:p.key,tick:p.tick,movingMinutes:p.movingMinutes,vehicle:p.vehicle,assignment:p.assignment,paused:p.paused,lon:p.lon,lat:p.lat,geometry:selectedJourney.geometry.coordinates});}
+        else delete container.dataset.renderedJourney;
         container.dataset.renderedRevision=String(settled);
         const bounds=map.getBounds();
         container.dataset.viewport=JSON.stringify([bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].map(n=>Math.round(n*100)/100));

@@ -302,7 +302,7 @@ function clearOptimiser(){
 }
 function clearGeography(message="Awaiting authorised network"){
     if(!inventoryEnabled)return;
-    geography=null;closeGeographicMap();
+    geography=null;closeGeographicMap();closeJourneyGeography();
     for(const id of ["geo-map","geo-nodes","geo-lanes","geo-node"])$(id).replaceChildren();
     $("geo-status").textContent=message;$("geo-selection").textContent="No authorised location selected.";$("geo-coordinate-status").textContent="Awaiting authorised coordinates";$("geo-road-status").textContent="Road routing unavailable";
     $("opt-preview").dataset.allowed="false";$("opt-preview").disabled=true;clearOptimiser();
@@ -430,10 +430,30 @@ function clearJourneyDraft(){
     $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";
 }
 function journeyState(j){return j?JSON.stringify([j.plan,j.stage,j.pausedTick,j.breakdownState,j.assignmentVersion,j.dispatched,j.delivered,j.returned]):null;}
-function journeyPosition(j){
-    const a=provinceAnchors[j.originProvince],b=provinceAnchors[j.customerProvince];
-    if(!a||!b)return null;
-    const origin=[a[0]-21,a[1]+12],destination=[b[0]+21,b[1]+12];
+let journeyGeoMap=null,journeyGeoEpoch=0,journeyGeoProvider=false;
+function closeJourneyGeography(){
+    journeyGeoEpoch++;journeyGeoMap?.destroy();journeyGeoMap=null;journeyGeoProvider=false;
+    $("sim-geo-panel").hidden=true;$("sim-geo-open").dataset.allowed=String(!!simulation&&!!geography);$("sim-geo-online").dataset.allowed="false";
+    $("sim-geo-state").textContent="Geographic journey view closed.";$("sim-geo-coverage").textContent="";controls();
+}
+async function openJourneyGeography(){
+    if(!simulation||!geography||current!=="ready"||!$("sim-geo-panel").hidden||$("simulation").hidden)return;
+    const epoch=++journeyGeoEpoch;
+    const valid=()=>epoch===journeyGeoEpoch&&current==="ready"&&!!simulation&&!!geography&&!$("simulation").hidden;
+    $("sim-geo-panel").hidden=false;$("sim-geo-state").textContent="Loading local renderer…";$("sim-geo-open").dataset.allowed="false";controls();
+    try{
+        const r=await request("/api/map/status");if(!valid())return;
+        if(r.status!==200||!r.data?.renderer)throw Error("Renderer unavailable");
+        journeyGeoProvider=r.data.provider===true;
+        if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
+        const module=await import("/operational-map.mjs");if(!valid())return;
+        journeyGeoMap=module.createOperationalMap($("sim-geo-map"),message=>{if(valid())$("sim-geo-state").textContent=message;},key=>{
+            if(valid()&&[...$("sim-map-select").options].some(o=>o.value===key)){$("sim-map-select").value=key;renderJourneyBoard();}
+        });
+        journeyGeoMap.reset();$("sim-geo-online").dataset.allowed=String(journeyGeoProvider);renderJourneyBoard();
+    }catch{if(valid()){closeJourneyGeography();$("sim-geo-state").textContent="Renderer unavailable. The local schematic remains available.";}}
+}
+function journeyProgress(j){
     let fraction,progress=null;
     if(j.telemetry&&Number.isInteger(j.telemetry.movingMinutes)&&j.legMinutes>0&&j.telemetry.movingMinutes>=0&&j.telemetry.movingMinutes<=2*j.legMinutes)progress=j.telemetry.movingMinutes/(2*j.legMinutes);
     if(j.stage==="At customer")fraction=1;
@@ -441,7 +461,31 @@ function journeyPosition(j){
     else if(j.stage==="Outbound"&&progress!==null&&progress<=0.5)fraction=progress*2;
     else if(j.stage==="Returning"&&progress!==null&&progress>=0.5)fraction=2-2*progress;
     else return null;
+    return {fraction,progress};
+}
+function journeyPosition(j){
+    const a=provinceAnchors[j.originProvince],b=provinceAnchors[j.customerProvince],movement=journeyProgress(j);
+    if(!a||!b||!movement)return null;
+    const origin=[a[0]-21,a[1]+12],destination=[b[0]+21,b[1]+12],{fraction,progress}=movement;
     return {origin,destination,x:origin[0]+(destination[0]-origin[0])*fraction,y:origin[1]+(destination[1]-origin[1])*fraction,progress};
+}
+function renderJourneyGeography(rows,selected){
+    $("sim-geo-open").dataset.allowed=String(!!simulation&&!!geography&&$("sim-geo-panel").hidden);
+    if(!journeyGeoMap||!geography)return;
+    const valid=n=>Number.isFinite(n?.longitude)&&Number.isFinite(n?.latitude)&&Math.abs(n.longitude)<=180&&Math.abs(n.latitude)<=90;
+    const nodes=new Map(geography.nodes.filter(valid).map(n=>[n.kind+":"+n.id,n]));
+    const points=[],lines=[];
+    for(const j of rows){
+        const a=nodes.get("Facility:"+j.originFacility),b=nodes.get("Customer:"+j.customer),p=journeyProgress(j);
+        if(!a||!b||!p||a.province!==j.originProvince||b.province!==j.customerProvince)continue;
+        const origin=[a.longitude,a.latitude],destination=[b.longitude,b.latitude],isSelected=j.plan===selected?.plan;
+        const lon=origin[0]+(destination[0]-origin[0])*p.fraction,lat=origin[1]+(destination[1]-origin[1])*p.fraction;
+        points.push({type:"Feature",properties:{key:j.plan,kind:"Journey",selected:isSelected,paused:j.pausedTick!==null,vehicle:j.vehicle,assignment:j.assignmentVersion,tick:simulation.tick,movingMinutes:j.telemetry?.movingMinutes??-1,lon,lat},geometry:{type:"Point",coordinates:[lon,lat]}});
+        if(isSelected)lines.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:[origin,destination]}});
+    }
+    const fc=features=>({type:"FeatureCollection",features});
+    $("sim-geo-coverage").textContent=points.length+" of "+rows.length+" page journeys positioned · "+(rows.length-points.length)+" unavailable · committed tick "+simulation.tick;
+    journeyGeoMap.update(fc(points),fc(lines));
 }
 function renderJourneyMap(rows){
     const svg=$("sim-map"),ns="http://www.w3.org/2000/svg";
@@ -474,6 +518,7 @@ function renderJourneyMap(rows){
     }
     const count=positioned.length;
     $("sim-map-status").textContent=count+" of "+rows.length+" page journeys positioned · "+(rows.length-count)+" unavailable · committed tick "+simulation.tick;
+    renderJourneyGeography(rows,selected);
     $("sim-map-detail").textContent=selected?[selected.vehicle,selected.originFacility??"Origin unknown",selected.originProvince??"Province unknown","to "+selected.customer,selected.customerProvince??"Province unknown",selected.pausedTick!==null?"Paused":selected.stage,selection?.p.progress!==null&&selection?.p.progress!==undefined?(selection.p.progress*100).toFixed(1)+"% round-trip movement":"Movement progress unknown",selection?"Illustrative position":"Position unavailable"].join(" · "):"No matching journey selected.";
 }
 function renderJourneyBoard(){
@@ -492,7 +537,7 @@ function renderJourneyBoard(){
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;replayBefore=null;journeyPage=0;
+    simulation=null;closeJourneyGeography();replayBefore=null;journeyPage=0;
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
     $("sim-board-status").textContent="Awaiting authorised journeys";$("sim-map").replaceChildren();delete $("sim-map").dataset.virtualTick;$("sim-map-select").replaceChildren();$("sim-map-select").disabled=true;$("sim-map-status").textContent="Awaiting authorised journeys";$("sim-map-detail").textContent="No authorised journey selected.";clearJourneyDraft();$("sim-inspection").checked=false;
     $("sim-replay-status").textContent="Awaiting event history";$("sim-backup-status").textContent="";$("sim-backup-confirm").checked=false;
@@ -805,6 +850,12 @@ if(inventoryEnabled){
     $("sim-prev-page").addEventListener("click",()=>{journeyPage--;renderJourneyBoard();});
     $("sim-next-page").addEventListener("click",()=>{journeyPage++;renderJourneyBoard();});
     $("sim-map-select").addEventListener("change",renderJourneyBoard);
+    $("sim-geo-open").addEventListener("click",openJourneyGeography);
+    $("sim-geo-online").addEventListener("click",()=>{if(journeyGeoProvider&&current==="ready")journeyGeoMap?.online();});
+    $("sim-geo-reset").addEventListener("click",()=>journeyGeoMap?.reset());
+    $("sim-geo-close").addEventListener("click",closeJourneyGeography);
+    window.addEventListener("hashchange",()=>{if(location.hash!=="#simulation"&&!$("sim-geo-panel").hidden)closeJourneyGeography();});
+    window.addEventListener("offline",()=>{if(!$("sim-geo-panel").hidden){closeJourneyGeography();$("sim-geo-state").textContent="Connectivity lost. Local schematic available.";}});
     $("sim-map-inspect").addEventListener("click",()=>{const j=simulation?.journeys.find(x=>x.plan===$("sim-map-select").value&&x.stage!=="Closed");if(!j)return;if($("sim-journey").value!==j.plan){$("sim-journey").value=j.plan;clearJourneyDraft();simActions();}$("sim-journey").focus();});
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
