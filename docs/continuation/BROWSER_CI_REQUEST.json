@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-35",
-  "source_basis": "9ea8960e4ecf45d7745ff0ef42f2bfd3f2fb2781",
-  "source_tree": "9d9a8b75e9a5ddfc326e37c16858b158bab548a8",
-  "scope": "D243 integrated slices 44–46: precise exception review and overdue scope, decision-first allocation identities and persistent navigation, fulfilment width, committed journey milestones and explicit action review/invalidation. Retained browser/server gates and nine bounded synthetic screenshot captures; physical, live provider and owner visual acceptance excluded.",
+  "request_id": "BROWSER-CI-36",
+  "source_basis": "dacdac15cc0b13b2c103ed29d00795a2aeb536aa",
+  "source_tree": "a033aa40cf5b1d2d46ca1a689e4596b60ac38c18",
+  "scope": "D243 integrated slices 47–49: exact map-to-order demand, customer record and CSV scope, selected context priority, focused allocation review, compact explicit journey confirmation and retained valid location refresh. Existing regression/server gates and ten bounded synthetic screenshots including selected location; physical, live provider and owner acceptance excluded.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
