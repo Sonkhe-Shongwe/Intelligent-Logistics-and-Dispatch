@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-OWNER-INITIAL-OBSERVATIONS",
-    "parent_sha": "613e825ad285184df52d9a36ce941b990537624c",
+    "id": "D243-R4-INVENTORY-PARITY-MAP-RENDERER-HELD",
+    "parent_sha": "39f332a8f89068b7837c274c0c3a65c8090a8879",
     "date": "2026-12-07",
-    "scope": "Reconcile owner-reported startup checklist and observed local control tower, geographic rendering and preserved legacy E01. Stage A complete data parity and provider status pending; no source change or acceptance credit.",
+    "scope": "Owner aggregate custody baseline verified; local renderer unavailable with functional coordinate fallback, root cause pending. No source change or macro credit.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "P6-OWNER-INTEGRATED-ACCEPTANCE",
     "status": "READY",
     "scope": "D243 R4 consolidated latest-source owner-local build, reopen/persistence, map-first operational journey, resource/custody/BI, physical offline/reconnect and workload, backup/isolated restoration, rights, actual visuals and two rehearsals; owner release separate.",
-    "next_action": "Owner completes stage A read-only inventory and overview parity against prior observations and confirms actual map provider status/attribution; then preview eligible dispatch comparison with existing demand and no write until explicit confirmation. Do not rebuild, replay E01 or change data merely for verification. Record actual findings and then continue B/C.",
+    "next_action": "Retry Open interactive map once after browser refresh; if renderer unavailable persists, inspect same-origin /api/map/status and safe browser error, then preview Planning comparison in coordinate fallback without publishing. Aggregate inventory parity verified; row-level and restart checks, live basemap, physical acceptance and rights remain pending.",
     "read": [
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -202,10 +202,11 @@
       "CI27 exact application subtree verified; 28 retained, 7 operational, 5 scale, 8 multi-stop groups and three server oracles passed; zero artifacts, cleanup verified.",
       "Comparison against CI20 packaging-tested revision shows application changes limited to web HTML/CSS/JS/map module and browser harness; backend, build scripts and lock unchanged. Latest actual local publish and physical tests remain required; no redundant hosted CI.",
       "R4 handoff active, no new acceptance points. Physical/local results, rights and final release remain unverified.",
-      "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected."
+      "Owner checked build success, READY, login, default control tower and map/degraded view; screenshots show authorised W1, coordinate fallback and rendered geographic basemap, 16 orders/360 outstanding, 148/149 available trucks, zero active journeys; E01 committed. Complete data parity and provider status/attribution remain pending. Exact local SHA and console output not independently inspected.",
+      "Owner inventory baseline matches all six totals; 29 balance records and 360 reserved. Local map renderer unavailable on follow-up, coordinate fallback and FAC-01 contextual selection work; cause unverified. No macro credit."
     ],
     "history": {
-      "commit": "613e825ad285184df52d9a36ce941b990537624c",
+      "commit": "39f332a8f89068b7837c274c0c3a65c8090a8879",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
