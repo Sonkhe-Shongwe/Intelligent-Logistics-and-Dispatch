@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-11",
-  "source_basis": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
-  "source_tree": "c189a2da984fccb167c49d5f8f5fb7e81f86065f",
-  "scope": "D241 latest-revision coalescing, national viewport correction, rendered identity and selection parity, rapid filtering, restored national network and teardown; bounded diagnostic on failure, all retained regression. No live provider traffic.",
+  "request_id": "BROWSER-CI-12",
+  "source_basis": "58cbf928bd16be8eb052166e8caa1b20ad0f35b4",
+  "source_tree": "1f777a40f1d0c3924dda0f62972a79553c93db9e",
+  "scope": "D241 committed geographic journey overlay, 100 journeys, exact rendered page/filter/empty identity, selected simulated coordinates and tick/assignment at 1x/10x/60x, logout teardown, all prior shell/operational/scale regression; no live provider traffic or actual road geometry.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

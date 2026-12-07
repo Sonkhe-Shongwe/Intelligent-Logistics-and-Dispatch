@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D241-P3-P4-GEOGRAPHIC-JOURNEY-OVERLAY",
-    "parent_sha": "f04a36ea55d2d4704b9f66587f9aec7ef6f997b4",
+    "id": "D241-P3-P4-BROWSER-CI-12-REQUEST",
+    "parent_sha": "58cbf928bd16be8eb052166e8caa1b20ad0f35b4",
     "date": "2026-12-07",
-    "scope": "Consume Browser CI11 PASS; reuse verified map renderer for committed geographic journey positions, page selection and fallback.",
-    "state": "RECONCILED"
+    "scope": "Verify committed geographic journey overlay using actual MapLibre rendered identities, position, page/filter and all three clock speeds; retain previous checks.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -567,12 +567,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-11",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-12",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
-    "source_tree": "c189a2da984fccb167c49d5f8f5fb7e81f86065f",
+    "source_basis": "58cbf928bd16be8eb052166e8caa1b20ad0f35b4",
+    "source_tree": "1f777a40f1d0c3924dda0f62972a79553c93db9e",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -582,17 +582,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "744d4e64ae07e9085cdf6e06e3900f493ff096c7",
+      "commit": "58cbf928bd16be8eb052166e8caa1b20ad0f35b4",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "f04a36ea55d2d4704b9f66587f9aec7ef6f997b4",
-    "run_id": 47806479765,
-    "job_id": 146585618644,
-    "receipt": "docs/continuation/BROWSER_CI_11_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
