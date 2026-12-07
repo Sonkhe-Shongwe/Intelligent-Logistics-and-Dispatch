@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-36",
-  "source_basis": "dacdac15cc0b13b2c103ed29d00795a2aeb536aa",
-  "source_tree": "a033aa40cf5b1d2d46ca1a689e4596b60ac38c18",
-  "scope": "D243 integrated slices 47–49: exact map-to-order demand, customer record and CSV scope, selected context priority, focused allocation review, compact explicit journey confirmation and retained valid location refresh. Existing regression/server gates and ten bounded synthetic screenshots including selected location; physical, live provider and owner acceptance excluded.",
+  "request_id": "BROWSER-CI-37",
+  "source_basis": "3d170377d572c5d131cd989f24b5e2196a5be8f9",
+  "source_tree": "88469d0a6d1bcd2c9e98a34504bf9ed7db47b994",
+  "scope": "D243 slice 50 integrated correction: visible location selection at both desktop heights, exact outstanding-order map drill, read-only clear selection, retained regression suite and bounded ten-tag visual relay. Reconcile actual selected-location evidence before consolidated R4 handoff; no physical/provider/owner acceptance claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
