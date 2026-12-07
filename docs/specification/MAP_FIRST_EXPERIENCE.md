@@ -64,3 +64,5 @@ Implementation order after slice 33: [CI28 bounded PASS](../continuation/BROWSER
 ### Development-first follow-up (7 December 2026)
 
 Owner directs multiple product improvement cycles before consolidated review. Prioritise the actual map-first viewport, a compact workspace header, coherent clock/status language, purposeful planning and journey interaction, usable resources and informative analytics. Use the existing synthetic browser harness to navigate, measure actual viewport layout and capture bounded authenticated fictional screenshots for developer review; no private owner screenshots or repeated owner rebuilds during routine refinement. Screenshot evidence is not subjective owner approval. [Slice 36](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md) starts the composition/status and automated visual-evidence improvement; additional product packages precede the next integrated test.
+
+[Slice 37](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md) develops focused planning and single/multi journey action desks, with secondary records retained and automated scope/focus/capture checks. Verification pending.

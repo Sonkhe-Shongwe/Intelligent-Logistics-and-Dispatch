@@ -107,6 +107,7 @@ try {
             need(await choose("sim-minutes",String(minutes))===String(minutes),"MULTI_CLOCK_OPTION");
             await click("sim-advance");await waitExpr(idle+' && '+text("sim-tick",String(target)),"MULTI_CLOCK_ADVANCE");
         };
+        await click("journey-mode-multi");need(await evaluate('!document.getElementById("journey-pane-multi").hidden && document.getElementById("journey-pane-single").hidden'),"MULTI_FOCUSED_DESK");
         need(await evaluate('document.getElementById("multi-action-context").textContent.includes("Published") && document.getElementById("multi-cases").disabled'),"MULTI_PUBLISHED_CONTEXT");
         await act("start");
         await waitExpr(text("sim-open","1"),"MULTI_OPEN_COUNT");
@@ -478,6 +479,7 @@ try {
         need(await evaluate('document.getElementById("opt-results").hidden && document.getElementById("opt-step-demand").getAttribute("aria-current")==="step"'),"OP_OPT_INITIAL_STEP");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
+        await screen("planning");await evaluate('window.scrollTo(0,0)');await visualEvidence("planning-comparison-1366x768");await screen("intelligence");
         need(await evaluate('!document.getElementById("opt-results").hidden && document.querySelectorAll("#opt-strategy-cards article").length===2 && document.getElementById("opt-step-review").getAttribute("aria-current")==="step"'),"OP_OPT_REVIEW_STEP");
         const comparison=await csv("opt-export");
         need(typeof comparison==="string"&&comparison.includes('"baseline"')&&comparison.includes('"optimised"')&&comparison.trim().split(/\r?\n/).length===35,"OP_OPT_CSV");
@@ -494,13 +496,21 @@ try {
         await screen("planning");
         need(await evaluate('document.getElementById("committed-departure-queue").parentElement.id==="planning-departure-slot"'),"OP_PLANNING_DEPARTURE_QUEUE");
         need(await evaluate('document.getElementById("tower-planning").parentElement.id==="planning-intelligence-slot" && document.getElementById("tower-planning").open'),"OP_PLANNING_INTEGRATED");
+        need(await evaluate('!document.getElementById("planning-records").open && !document.getElementById("planning-execution-details").open'),"OP_PLANNING_SECONDARY_CLOSED");
+        await evaluate('document.getElementById("planning-records").open=true');
+        await evaluate('(()=>{const e=document.getElementById("planning-order-search");e.value="no-matching-order-xyz";e.dispatchEvent(new Event("input"));})()');
+        need(await evaluate('document.getElementById("planning-order-scope-status").textContent.startsWith("0 of 16") && document.querySelector("#planning-orders td").textContent==="No matching records" && document.getElementById("planning-published").textContent==="16"'),"OP_ORDER_FILTER_INDEPENDENCE");
+        await evaluate('(()=>{const e=document.getElementById("planning-order-search");e.value="";e.dispatchEvent(new Event("input"));document.getElementById("planning-records").open=false;})()');
         const readyAssignment=await evaluate('document.getElementById("opt-ready").options[1]?.value');need(typeof readyAssignment==="string"&&readyAssignment.startsWith("single:"),"OP_COMMITTED_QUEUE");
         await choose("opt-ready",readyAssignment);await click("opt-open-ready");await waitExpr(screenIs("simulation")+' && '+idle+' && !document.getElementById("sim-start").disabled',"OP_JOURNEY_READY");
         need(await evaluate('document.getElementById("sim-ready").value==='+JSON.stringify(readyAssignment.slice(7))+' && !document.getElementById("sim-inspection").checked'),"OP_EXACT_DEPARTURE_CONTEXT");
         const pacedPlan=await evaluate('document.getElementById("sim-ready").value');
         need(typeof pacedPlan==="string"&&pacedPlan.length===36,"OP_JOURNEY_ID");
+        need(await evaluate('!document.getElementById("journey-pane-depart").hidden && document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-multi").hidden'),"OP_DEPARTURE_FOCUSED");
         await evaluate('document.getElementById("sim-inspection").checked=true');await click("sim-start");
         await waitExpr(idle+' && '+text("sim-open","1")+' && document.querySelector("#sim-journeys").textContent.includes("Outbound")',"OP_JOURNEY_STARTED");
+        need(await evaluate('!document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-depart").hidden && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)), "OP_START_EXACT_FOCUSED");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("journey-single-1366x768");
         need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Outbound") && document.getElementById("sim-reason").disabled===false && document.getElementById("sim-cases").disabled && document.getElementById("sim-replacement").disabled'),"OP_JOURNEY_CONTEXT_FIELDS");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));
