@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-SLICE-45-CI34-RECONCILED",
-    "parent_sha": "988f69f95fc478de43bc935af35c47f57161b7e2",
+    "id": "D243-SLICE-46-JOURNEY-DECISION-REVIEW",
+    "parent_sha": "2d57771698c49b6a4e82a9f005d091312caa2e46",
     "date": "2026-12-07",
-    "scope": "CI34 terminal PASS consumed; decision-first allocation identity, navigation and fulfilment source refinement.",
+    "scope": "Committed departure and journey milestone context, exact action preview and confirmation invalidation; compact journey decision footer.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Continue D243 product quality; batch slices 44–45 and subsequent coherent source in one existing R0 browser lane after entitlement and no conflicting active run confirmed. CI34 consumed, no replay. Consolidate real synthetic render review before owner R4; preserve private tick 15, no owner build now.",
+    "next_action": "Batch slices 44–46 in existing R0 Browser CI35 after verifying public standard-runner entitlement and no active conflicting runs. Preserve CI34 receipt; no replay. Inspect actual synthetic screenshots and diagnostics, correct demonstrated defects, continue development first. No owner rebuild or private data access.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md",
       "docs/continuation/BROWSER_CI_34_RESULT.json",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md",
@@ -247,10 +248,11 @@
       "CI33 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi groups, three server oracles and six recovered/inspected synthetic images. Both map viewport gates pass. Actual comparison cards and journey inputs visible, resource records and demand chart below fold. Slice 42 source places records with adjacent inspector, demand chart beside fulfilment, responsive stacked fallback, adds actual row and chart visibility gates; prior assertions retained. No runtime claim for changed source, no new macro credit.",
       "Slice 43 source: workspace snapshot exception categories ordered paused, overdue and unavailable trucks, separate overlapping breakdown detail, read-only review links; comparable dispatch decision brief with no unsupported savings, committed movement indicator from validated journey position/progress; nine bounded capture tags including selected active tower, comparison decision and ranked demand details. Source parses and stable IDs retained, C# compile/runtime/render pending; no new macro points.",
       "CI34 transport diagnostic: live marker commit verified, compare shows marker changed, workflow active, repository workflow list latest observed CI33, head-filtered runs/check-runs/statuses empty for exact CI34 commit; events, workflow-specific list and permissions endpoints denied. No terminal outcome, run ID or reason established. Request retained unchanged, no replay. Slice 44 adds exact overdue table/export scope with unchanged KPI cohort, targeted paused board and unfiltered fleet review navigation, successful refresh preservation and unavailable-state clearing. Source syntax/ID checks passed; runtime pending and excluded from CI34.",
-      "CI34 PASS consumed at original marker: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual synthetic images inspected, cleanup verified. Slice 44 excluded. Slice 45 source decision-first allocation identity, focus, navigation and fulfilment; source checks pass, runtime pending, no macro credit."
+      "CI34 PASS consumed at original marker: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual synthetic images inspected, cleanup verified. Slice 44 excluded. Slice 45 source decision-first allocation identity, focus, navigation and fulfilment; source checks pass, runtime pending, no macro credit.",
+      "Slice 46 source: committed departure identity/cases/duration, virtual milestone context, exact single/multi action review, draft edits clear confirmation, changed departure data clears inspection; compact footer and timing disclosure. Stable IDs, source parses and seven isolated milestone branches PASS; integrated browser and actual render pending. No new macro credit."
     ],
     "history": {
-      "commit": "988f69f95fc478de43bc935af35c47f57161b7e2",
+      "commit": "2d57771698c49b6a4e82a9f005d091312caa2e46",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

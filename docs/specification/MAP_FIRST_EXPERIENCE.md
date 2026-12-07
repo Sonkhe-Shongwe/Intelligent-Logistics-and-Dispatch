@@ -84,3 +84,5 @@ Owner directs multiple product improvement cycles before consolidated review. Pr
 [Slice 44](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md) refines exception review with exact overdue order table and export scope, preserving the KPI cohort and read-only navigation. CI34 transport unresolved; no new request or verification claim.
 
 [CI34 actual visual review](../continuation/BROWSER_CI_34_RESULT.json) confirms bounded functional pass and improved record/chart visibility. [Slice 45](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md) places decision evidence first, retains exact allocation keys with readable identities, keeps navigation available on scroll and corrects fulfilment composition. Runtime pending.
+
+[Slice 46](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md) adds committed departure context, virtual milestones and exact action review with fresh confirmation after input edits. Compact decision footer preserves explicit event authority; runtime pending.

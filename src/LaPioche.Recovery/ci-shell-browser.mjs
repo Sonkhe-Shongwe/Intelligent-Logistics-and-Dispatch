@@ -109,6 +109,7 @@ try {
         };
         await click("journey-mode-multi");need(await evaluate('!document.getElementById("journey-pane-multi").hidden && document.getElementById("journey-pane-single").hidden'),"MULTI_FOCUSED_DESK");
         need(await evaluate('document.getElementById("multi-action-context").textContent.includes("Published") && document.getElementById("multi-cases").disabled'),"MULTI_PUBLISHED_CONTEXT");
+        need(await evaluate('document.getElementById("multi-action-context").textContent.includes("Awaiting confirmed departure") && document.getElementById("multi-action-review").textContent.includes(document.getElementById("multi-route").value.slice(0,8))'),"MULTI_DEPARTURE_REVIEW");
         await act("start");
         await waitExpr(text("sim-open","1"),"MULTI_OPEN_COUNT");
         const geoNodes=(await evaluate('fetch("/api/geography/W1").then(r=>r.json())')).nodes;
@@ -538,6 +539,7 @@ try {
         const readyAssignment=await evaluate('document.getElementById("opt-ready").options[1]?.value');need(typeof readyAssignment==="string"&&readyAssignment.startsWith("single:"),"OP_COMMITTED_QUEUE");
         await choose("opt-ready",readyAssignment);await click("opt-open-ready");await waitExpr(screenIs("simulation")+' && '+idle+' && !document.getElementById("sim-start").disabled',"OP_JOURNEY_READY");
         need(await evaluate('document.getElementById("sim-ready").value==='+JSON.stringify(readyAssignment.slice(7))+' && !document.getElementById("sim-inspection").checked'),"OP_EXACT_DEPARTURE_CONTEXT");
+        need(await evaluate('document.getElementById("sim-depart-context").textContent.includes(document.getElementById("sim-ready").value.slice(0,8)) && document.getElementById("sim-depart-context").textContent.includes("planned cases")'),"OP_DEPARTURE_REVIEW");
         const pacedPlan=await evaluate('document.getElementById("sim-ready").value');
         need(typeof pacedPlan==="string"&&pacedPlan.length===36,"OP_JOURNEY_ID");
         need(await evaluate('!document.getElementById("journey-pane-depart").hidden && document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-multi").hidden'),"OP_DEPARTURE_FOCUSED");
@@ -546,6 +548,8 @@ try {
         need(await evaluate('!document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-depart").hidden && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)), "OP_START_EXACT_FOCUSED");
         await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("journey-pane-single").getBoundingClientRect().top<innerHeight-100 && document.getElementById("workspace-toolbar").parentElement.id==="simulation-toolbar-slot"'),"OP_JOURNEY_FIRST_VIEW");await visualEvidence("journey-single-1366x768");
         need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Outbound") && document.getElementById("sim-reason").disabled===false && document.getElementById("sim-cases").disabled && document.getElementById("sim-replacement").disabled'),"OP_JOURNEY_CONTEXT_FIELDS");
+        need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Next scheduled milestone") && document.getElementById("sim-action-review").textContent.includes(document.getElementById("sim-journey").value.slice(0,8)) && document.getElementById("sim-action-review").textContent.includes("not committed")'),"OP_JOURNEY_MILESTONE_REVIEW");
+        need(await evaluate('(()=>{const r=document.getElementById("sim-reason"),c=document.getElementById("sim-confirm");c.checked=true;r.value="Draft review only";r.dispatchEvent(new Event("input"));const ok=!c.checked&&document.getElementById("sim-action-review").textContent.includes("Evidence entered");r.value="";r.dispatchEvent(new Event("input"));return ok})()'),"OP_JOURNEY_EDIT_RECONFIRM");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));
             await choose("sim-speed",String(speed));await click("sim-run");

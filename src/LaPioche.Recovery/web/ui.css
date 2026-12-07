@@ -436,3 +436,12 @@ body[data-inventory-enabled="true"] .intro h1{width:fit-content;max-width:100%;o
 #opt-results .strategy-cards{margin:.5rem 0}
 #opt-trips td:nth-child(-n+3),#opt-unserved td:first-child{overflow-wrap:anywhere;min-width:115px}
 .strategy-card h4:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* Slice 46: committed journey context and one compact, explicit decision footer. */
+#simulation .journey-clock-note{margin:.15rem 0 .4rem;color:var(--muted);font-size:.78rem}
+#simulation .journey-clock-note summary{font-size:.78rem}#simulation .journey-clock-note p{margin:.35rem 0}
+#simulation .journey-workspace{padding:.65rem .8rem}#simulation .journey-workspace>.section-head{margin:0 0 .4rem}#simulation .journey-workspace>.section-head h3{margin:.15rem 0}#simulation .journey-workspace>.section-head p{margin:.15rem 0}
+#simulation .journey-desk{padding:.65rem .75rem}#simulation .journey-context{margin:.3rem 0 .45rem;padding:.4rem .55rem}
+.journey-workspace .journey-confirmation{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .75rem;padding:.5rem .65rem;background:white;border:1px solid var(--border);border-radius:6px}
+.journey-workspace .journey-confirmation label{flex:1 1 230px;font-size:.8rem;line-height:1.4;margin:0}.journey-workspace .journey-confirmation button{margin-left:auto;min-height:34px;padding:.35rem .65rem}.journey-review{flex:1 0 100%;margin:0;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+@media(max-width:600px){.journey-workspace .journey-confirmation button{margin-left:0}}

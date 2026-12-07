@@ -742,15 +742,42 @@ async function paceTick(){
     });
 }
 function setJourneyField(id,visible){const field=$(id);field.closest("label").hidden=!visible;field.disabled=!visible;}
+function journeyMilestone(j,tick){
+    if(!j)return "No committed journey selected";
+    if(j.pausedTick!=null)return "Movement paused; resolve the incident before continuing";
+    if(j.stage==="Published")return "Awaiting confirmed departure";
+    if(["At customer","At stop"].includes(j.stage))return "Service decision required; arrival is not acceptance";
+    if(j.stage==="At depot")return "Reconcile outstanding custody before closure";
+    if(["Closed","Cancelled"].includes(j.stage))return j.stage;
+    if(Number.isInteger(j.dueTick)&&Number.isInteger(tick))return "Next scheduled milestone: virtual tick "+j.dueTick+" · "+Math.max(0,j.dueTick-tick)+" virtual min remaining";
+    return "Next scheduled milestone unavailable";
+}
+function renderDepartureContext(){
+    const p=simulation?.ready.find(x=>x.plan===$("sim-ready").value);
+    $("sim-depart-context").textContent=p?identityVehicleDisplay(p.vehicle)+" · "+p.plan.slice(0,8)+" · "+p.cases+" planned cases · "+p.minutes+" virtual min/leg · Awaiting confirmed inspection and loading.":"No committed assignment selected.";
+}
+function renderJourneyActionReview(prefix){
+    const multi=prefix==="multi",select=$(multi?"multi-route":"sim-journey"),kind=$(prefix+"-kind"),key=select.value;
+    const j=multi?simulation?.multiRoutes.find(x=>x.id===key):simulation?.journeys.find(x=>x.plan===key);
+    const target=$(prefix+"-action-review");
+    if(!j||!kind.value){target.textContent="No authorised action selected.";return;}
+    const fields=[kind.selectedOptions[0]?.textContent??kind.value,"Assignment "+key.slice(0,8)];
+    if(multi&&!$("multi-stop").disabled)fields.push($("multi-stop").selectedOptions[0]?.textContent??"No stop selected");
+    if(!$(prefix+"-cases").disabled)fields.push("Cases: "+($(prefix+"-cases").value===""?"not entered":$(prefix+"-cases").value));
+    if(!$(prefix+"-replacement").disabled)fields.push("Replacement: "+($(prefix+"-replacement").selectedOptions[0]?.textContent??"not selected"));
+    if(!$(prefix+"-reason").disabled)fields.push($(prefix+"-reason").value.trim()?"Evidence entered":"Evidence not entered");
+    target.textContent=fields.join(" · ")+". Pending confirmation; not committed.";
+}
 function renderSingleActionContext(){
     const j=simulation?.journeys.find(x=>x.plan===$("sim-journey").value),kind=$("sim-kind").value;
     const quantity=["deliver","return","handover"].includes(kind),reason=["delay","breakdown","repair","handover"].includes(kind);
     setJourneyField("sim-cases",!!j&&quantity);setJourneyField("sim-reason",!!j&&reason);setJourneyField("sim-replacement",!!j&&kind==="handover");
     const remaining=j?j.dispatched-j.delivered-j.returned:null;
-    $("sim-action-context").textContent=j?identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)+" · "+remaining+" cases in custody · "+j.delivered+" accepted · "+j.returned+" returned"+(j.incident?" · "+j.incident:""):"No active single-stop journey selected. Use the departure queue to start a committed plan.";
+    $("sim-action-context").textContent=j?identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)+" · "+remaining+" cases in custody · "+j.delivered+" accepted · "+j.returned+" returned"+(j.incident?" · "+j.incident:"")+" · "+journeyMilestone(j,simulation.tick):"No active single-stop journey selected. Use the departure queue to start a committed plan.";
+    renderJourneyActionReview("sim");
 }
 function clearJourneyDraft(){
-    $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";
+    $("sim-confirm").checked=false;$("sim-cases").value="0";$("sim-reason").value="";$("sim-replacement").value="";renderJourneyActionReview("sim");
 }
 function journeyState(j){return j?JSON.stringify([j.plan,j.stage,j.pausedTick,j.breakdownState,j.assignmentVersion,j.dispatched,j.delivered,j.returned]):null;}
 let journeyGeoMap=null,journeyGeoEpoch=0,journeyGeoProvider=false;
@@ -977,7 +1004,7 @@ function clearSimulation(message="Awaiting authorised simulation"){
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
     for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page","sim-map-inspect"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    $("sim-status").textContent=message;$("sim-feedback").textContent="";renderSingleActionContext();$("multi-action-context").textContent="Journey state unavailable.";for(const id of ["multi-stop","multi-cases","multi-reason","multi-replacement"])setJourneyField(id,false);
+    $("sim-status").textContent=message;$("sim-feedback").textContent="";renderSingleActionContext();$("multi-action-context").textContent="Journey state unavailable.";for(const id of ["multi-stop","multi-cases","multi-reason","multi-replacement"])setJourneyField(id,false);renderDepartureContext();renderJourneyActionReview("multi");
 }
 function multiControls(){
     const route=(simulation?.multiRoutes??[]).find(r=>r.id===$("multi-route").value);
@@ -996,7 +1023,8 @@ function multiControls(){
     $("multi-cases").value=quantity?"":String(remaining);$("multi-cases").min=String(handover?remaining:quantity?1:0);$("multi-cases").max=String(handover?remaining:selected?selected.dispatched-selected.delivered-selected.returned:0);$("multi-confirm").checked=false;
     $("multi-act").dataset.allowed=String(!!route&&allowed.length>0&&(!quantity||stops.length>0)&&(!handover||candidates.length>0));
     for(const [id,visible] of [["multi-stop",quantity],["multi-cases",quantity||handover],["multi-reason",reason],["multi-replacement",handover]])setJourneyField(id,!!route&&visible);
-    $("multi-action-context").textContent=route?identityVehicleDisplay(route.vehicle)+" · "+(route.pausedTick!=null?"Paused":route.stage)+" · "+route.stops.map(s=>s.customer+": "+(s.dispatched-s.delivered-s.returned)+" in custody").join(" · "):"No two-stop route selected. Published routes can be selected here for departure.";
+    $("multi-action-context").textContent=route?identityVehicleDisplay(route.vehicle)+" · "+(route.pausedTick!=null?"Paused":route.stage)+" · "+route.stops.map(s=>s.customer+": "+(s.dispatched-s.delivered-s.returned)+" in custody").join(" · ")+" · "+journeyMilestone(route,simulation.tick):"No two-stop route selected. Published routes can be selected here for departure.";
+    renderJourneyActionReview("multi");
     controls();
 }
 function renderMultiJourneys(){
@@ -1056,7 +1084,8 @@ async function loadSimulation(){
         // Never carry an incident/delivery confirmation to another assignment or changed custody state.
         const oldJourney=previous?.journeys.find(j=>j.plan===selected),newJourney=d.journeys.find(j=>j.plan===$("sim-journey").value);
         if(journeyState(oldJourney)!==journeyState(newJourney)||kind!==$("sim-kind").value)clearJourneyDraft();
-        if(ready!==$("sim-ready").value)$("sim-inspection").checked=false;
+        if(ready!==$("sim-ready").value||JSON.stringify(previous?.ready.find(p=>p.plan===ready))!==JSON.stringify(d.ready.find(p=>p.plan===$("sim-ready").value)))$("sim-inspection").checked=false;
+        renderDepartureContext();
         $("sim-backup-confirm").checked=false;
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
         if(!paceRate&&(!previous||$("sim-pace-status").textContent.startsWith("Clock idle")))$("sim-pace-status").textContent="Clock idle · committed tick "+d.tick+" · manual steps available";
@@ -1386,7 +1415,8 @@ if(inventoryEnabled){
     $("planning-order-scope").addEventListener("change",renderPlanningOrders);
     $("sim-journey").addEventListener("change",()=>{clearJourneyDraft();simActions();});
     $("sim-kind").addEventListener("change",()=>{clearJourneyDraft();renderSingleActionContext();});
-    $("sim-ready").addEventListener("change",()=>{$("sim-inspection").checked=false;});
+    $("sim-ready").addEventListener("change",()=>{$("sim-inspection").checked=false;renderDepartureContext();});
+    for(const prefix of ["sim","multi"])for(const field of ["cases","reason","replacement"])for(const event of ["input","change"])$(prefix+"-"+field).addEventListener(event,()=>{$(prefix+"-confirm").checked=false;renderJourneyActionReview(prefix);});
     $("sim-filter").addEventListener("input",()=>{journeyPage=0;renderJourneyBoard();});
     $("sim-stage").addEventListener("change",()=>{journeyPage=0;renderJourneyBoard();});
     $("sim-prev-page").addEventListener("click",()=>{journeyPage--;renderJourneyBoard();});
@@ -1430,7 +1460,7 @@ if(inventoryEnabled){
     $("opt-open-ready").addEventListener("click",()=>{
         if(!simulation)return;
         const [kind,id]=$("opt-ready").value.split(":");
-        if(kind==="single"&&simulation.ready.some(p=>p.plan===id)){$("sim-ready").value=id;$("sim-inspection").checked=false;focusJourneyControl("sim-ready");}
+        if(kind==="single"&&simulation.ready.some(p=>p.plan===id)){$("sim-ready").value=id;$("sim-inspection").checked=false;renderDepartureContext();focusJourneyControl("sim-ready");}
         else if(kind==="multi"&&simulation.multiRoutes.some(r=>r.id===id&&r.stage==="Published")){$("multi-route").value=id;multiControls();focusJourneyControl("multi-route");}
     });
     $("tower-advanced").addEventListener("click",()=>{$("tower-network-details").open=true;$("tower-network-details").querySelector("summary").focus();});
