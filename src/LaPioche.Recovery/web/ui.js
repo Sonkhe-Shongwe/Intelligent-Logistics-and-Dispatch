@@ -382,7 +382,7 @@ function renderOptimiser(){
     if(!optimisePreview)return;
     const d=optimisePreview,choice=d[$("opt-strategy").value],money=x=>(x/100).toFixed(2),short=x=>x.slice(0,8),date=x=>new Date(x).toLocaleString();
     directoryRows("opt-comparison",[d.baseline,d.optimised].map((a,i)=>[a.strategy,a.trips.length,a.servedCases,a.unservedCases,a.kilometres,money(a.fuelCostCents),a.bounded?"Partial search":"Within bounded model",Number(i?d.optimisedMilliseconds:d.baselineMilliseconds).toFixed(2)]),8);
-    const served=a=>JSON.stringify(a.trips.map(t=>[t.order,t.cases]).sort((x,y)=>x[0].localeCompare(y[0])));
+    const served=a=>{const totals=new Map();for(const t of a.trips)totals.set(t.order,(totals.get(t.order)??0)+t.cases);return JSON.stringify([...totals].sort((x,y)=>x[0].localeCompare(y[0])));};
     const comparable=served(d.baseline)===served(d.optimised)&&!d.baseline.bounded&&!d.optimised.bounded&&d.baseline.fuelCostCents>0;
     $("opt-improvement").textContent=comparable?"Comparable estimated fuel improvement: "+(100*(d.baseline.fuelCostCents-d.optimised.fuelCostCents)/d.baseline.fuelCostCents).toFixed(2)+"% (same served orders and quantities; not actual savings).":"Cost improvement N/A: service differs, baseline zero or bounded search. Compare unserved cases and costs separately.";
     directoryRows("opt-trips",choice.trips.map(t=>[short(t.order),t.vehicle,t.driver,t.cases,date(t.start),date(t.end),t.distanceKm,money(t.fuelCostCents)]),8);

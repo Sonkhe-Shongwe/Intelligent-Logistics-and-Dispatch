@@ -17,7 +17,7 @@ internal sealed record BusyInterval(string vehicle,string driver,string? trailer
 internal sealed partial class RecoveryStore
 {
     // Explicit work limits, applied independently to each strategy.
-    const int OptimiseOrderLimit=150,OptimiseProbeLimit=100000;
+    const int OptimiseOrderLimit=150,OptimiseProbeLimit=100000,OptimiseTripLimit=300;
     const string LaneSource="Fictional lane matrix v1; round-trip scenario distance; not a road route";
     // Explicit invented scenario assumptions, not geographical measurements.
     static readonly FictionalLane[] ScenarioLanes=[
@@ -95,7 +95,7 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
         var trips=new List<OptimisedTrip>();var unserved=new List<UnservedOrder>();
         int checks=0,seen=0;bool bounded=false;
         foreach(var o in ordered){
-            if(++seen>OptimiseOrderLimit||checks>=OptimiseProbeLimit){bounded=true;unserved.Add(new(o.id,o.cases,"Scenario search limit reached"));continue;}
+            if(++seen>OptimiseOrderLimit||checks>=OptimiseProbeLimit||trips.Count>=OptimiseTripLimit){bounded=true;unserved.Add(new(o.id,o.cases,"Scenario search limit reached"));continue;}
             var earliest=Later(horizonStart,o.start);var latest=Earlier(horizonEnd,o.end);
             if(string.CompareOrdinal(earliest,latest)>=0){unserved.Add(new(o.id,o.cases,"Outside selected planning horizon"));continue;}
             if(!ActiveCustody(c,t,o.source)){unserved.Add(new(o.id,o.cases,"Inactive source"));continue;}
@@ -104,6 +104,9 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
             var lane=lanes.SingleOrDefault(l=>l.facility==facility&&l.customer==o.customer);
             if(lane is null){unserved.Add(new(o.id,o.cases,"No fictional lane estimate"));continue;}
             if(CasesAt(c,t,o.lot,o.source)<ReservedCases(c,t,o.lot,o.source)){unserved.Add(new(o.id,o.cases,"Reserved stock unavailable"));continue;}
+            var remaining=o.cases;
+            while(remaining>0){
+            if(checks>=OptimiseProbeLimit||trips.Count>=OptimiseTripLimit){bounded=true;unserved.Add(new(o.id,remaining,"Scenario search limit reached"));break;}
             var candidates=new List<OptimisedTrip>();
             bool stopSearch=false;
             foreach(var vehicle in depotTrucks[facility]){
@@ -112,7 +115,7 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
                 if(!cargoLimits.TryGetValue(key,out var limit)){
                     limit=CargoLimit(c,t,vehicle,null,o.lot);cargoLimits.Add(key,limit);
                 }
-                var quantity=Math.Min(o.cases,limit);
+                var quantity=Math.Min(remaining,limit);
                 if(quantity<1)continue;
                 foreach(var shift in depotShifts[facility]){
                     if(checks>=OptimiseProbeLimit||stopSearch)break;
@@ -133,7 +136,7 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
                         candidates.Add(new(o.id,vehicle,shift.driver,quantity,candidateStart,candidateEnd,lane.roundTripKm,ml,(ml*a.priceCents+500)/1000));
                         // Sorted vehicle/driver/shift traversal preserves baseline tie-breaks.
                         // Full cargo at the earliest possible time cannot be outranked by later candidates.
-                        stopSearch=!greedy||(quantity==o.cases&&candidateStart==earliest);
+                        stopSearch=!greedy||(quantity==remaining&&candidateStart==earliest);
                         break;
                     }
                 }
@@ -141,11 +144,15 @@ WHERE o.workspace='W1' AND v.category='Truck' AND o.availability='Available' AND
             if(checks>=OptimiseProbeLimit)bounded=true;
             var ranked=greedy?candidates.OrderByDescending(x=>x.cases).ThenBy(x=>x.end,StringComparer.Ordinal).ThenBy(x=>x.vehicle,StringComparer.Ordinal).ThenBy(x=>x.driver,StringComparer.Ordinal):candidates.OrderBy(x=>x.vehicle,StringComparer.Ordinal).ThenBy(x=>x.driver,StringComparer.Ordinal).ThenBy(x=>x.start,StringComparer.Ordinal);
             var best=ranked.FirstOrDefault();
-            if(best is null){unserved.Add(new(o.id,o.cases,bounded?"Search limit reached":"No eligible truck, driver and shift combination for scenario duration"));continue;}
+            if(best is null){unserved.Add(new(o.id,remaining,bounded?"Search limit reached":"No eligible truck, driver and shift combination for remaining scenario load"));break;}
             trips.Add(best);busy.Add(new(best.vehicle,best.driver,null,best.start,best.end,false));
-            if(best.cases<o.cases)unserved.Add(new(o.id,o.cases-best.cases,"Bounded one-trip-per-order candidate; remainder needs another planning run"));
+            remaining-=best.cases;
+            // Baseline remains one trip per order; the improved strategy may allocate
+            // multiple independently feasible depot-return trips, never a multi-stop route.
+            if(!greedy&&remaining>0){unserved.Add(new(o.id,remaining,"Baseline one-trip-per-order remainder"));break;}
+            }
         }
-        return new(greedy?"Earliest deadline / largest feasible load":"Reference-order first feasible",
+        return new(greedy?"Earliest deadline / feasible split loads":"Reference-order first feasible",
             trips.ToArray(),unserved.ToArray(),trips.Sum(x=>x.cases),unserved.Sum(x=>x.cases),trips.Sum(x=>x.distanceKm),trips.Sum(x=>x.fuelCostCents),bounded);
     }
 

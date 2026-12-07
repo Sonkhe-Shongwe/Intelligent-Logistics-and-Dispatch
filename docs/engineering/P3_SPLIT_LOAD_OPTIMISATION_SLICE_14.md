@@ -1,0 +1,7 @@
+# P3 | Capacity-constrained split-load optimisation, slice 14
+
+[Browser CI12](../continuation/BROWSER_CI_12_RESULT.json) terminal PASS: seven operational and five scale groups, 28 retained checks, actual rendered geographic journey overlay at 1x/10x/60x and both server oracles. No live provider/physical test.
+
+The existing baseline remains reference-order first feasible, one trip per order. Improved earliest-deadline strategy now repeatedly selects independently eligible truck/driver/time/cargo allocations for an order's remaining cases; each trip returns to its origin and is a separate plan/shipment. Each accepted candidate immediately occupies its booking interval. Preserve finite 150-order/100000-probe limits and add 300-trip cap, explicitly account for all unserved demand. Preserve current snapshot/fingerprint and independent transaction-scoped publication validator; no new database schema or custody rules. Compare estimated fuel only for equivalent served quantities aggregated by order rather than by trip identity. No claim of optimality or actual road geometry. No true multi-stop consolidation yet.
+
+L08 creates an isolated capacity-stress clone of the national scale fixture, reduces first-depot truck payload to 120 kg, tests 20-case order baseline 10 served / 10 unserved versus two 10-case improved trips, all-order conservation, resource nonoverlap, deterministic preview, atomic publication, stale replay and unchanged physical custody totals. Existing ordinary fixture remains untouched. Tests pending Integration CI11; no new macro points. R0.

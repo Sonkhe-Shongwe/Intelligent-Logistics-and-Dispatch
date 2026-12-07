@@ -63,6 +63,42 @@ internal static partial class CiSynthetic
         Need(published.Length==116&&published.Sum(x=>x.cases)==860&&planned.Optimise(publish,true).status==409&&planned.ReadPlanning().plans.Length==116,"L06_ATOMIC_REPLAY");
         Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC national_plan_publish_ms={timer.Elapsed.TotalMilliseconds:F2} trips={published.Length}"));
         Console.WriteLine("P5_SCALE_PASS L06_NATIONAL_ATOMIC_PUBLICATION");
+        // Isolated synthetic capacity stress: constrain every truck at the first
+        // national depot to 120 kg. Do not mutate ordinary fixture or owner data.
+        var splitPath=Path.Combine(dir,"split-capacity.db");
+        using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=splitPath,Pooling=false,ForeignKeys=true}.ToString())){
+            source.Open();dest.Open();source.BackupDatabase(dest);
+        }
+        using(var db=new SqliteConnection(Connection(splitPath))){
+            db.Open();using var cmd=db.CreateCommand();
+            cmd.CommandText="UPDATE p_vehicle SET payload_kg=120 WHERE workspace='W1' AND id IN (SELECT id FROM p_ops_vehicle WHERE workspace='W1' AND facility='NAT-FAC-001') AND category='Truck'";
+            Need(cmd.ExecuteNonQuery()>2,"L08_CAPACITY_FIXTURE");
+        }
+        var splitStore=new RecoveryStore(Connection(splitPath),fixture,hash);splitStore.Initialise(false);
+        var splitOrder=splitStore.ReadPlanning().orders.Single(o=>o.source=="NAT-LOC-001"&&o.lot=="LOT-001");
+        Need(splitOrder.cases==20,"L08_ORDER_FIXTURE");
+        var splitReq=new OptimiseRequest(start,end,32,2200,null,null);
+        var split=splitStore.Optimise(splitReq,false).result??throw new InvalidOperationException("L08_PREVIEW");
+        Need(split.baseline.trips.Where(x=>x.order==splitOrder.id).Sum(x=>x.cases)==10&&split.baseline.unserved.Single(x=>x.order==splitOrder.id).cases==10,"L08_BASELINE_REMAINDER");
+        var parts=split.optimised.trips.Where(x=>x.order==splitOrder.id).ToArray();
+        Need(parts.Length==2&&parts.All(x=>x.cases==10)&&!split.optimised.unserved.Any(x=>x.order==splitOrder.id),"L08_SPLIT_LOAD");
+        foreach(var alt in new[]{split.baseline,split.optimised}){
+            Need(alt.servedCases+alt.unservedCases==860&&!alt.bounded,"L08_TOTAL_DEMAND");
+            foreach(var order in splitStore.ReadPlanning().orders)
+                Need(alt.trips.Where(x=>x.order==order.id).Sum(x=>x.cases)+alt.unserved.Where(x=>x.order==order.id).Sum(x=>x.cases)==order.cases-order.allocated,"L08_ORDER_CONSERVATION");
+            foreach(var g in alt.trips.SelectMany(x=>new[]{(key:"V:"+x.vehicle,x.start,x.end),(key:"D:"+x.driver,x.start,x.end)}).GroupBy(x=>x.key)){
+                var intervals=g.OrderBy(x=>x.start,StringComparer.Ordinal).ToArray();
+                for(int i=1;i<intervals.Length;i++)Need(string.CompareOrdinal(intervals[i-1].end,intervals[i].start)<=0,"L08_NO_OVERLAP");
+            }
+        }
+        Need(splitStore.Optimise(splitReq,false).result?.fingerprint==split.fingerprint&&splitStore.ReadPlanning().plans.Length==0,"L08_DETERMINISTIC_READ");
+        var splitPublish=splitReq with{fingerprint=split.fingerprint,strategy="optimised"};
+        Need(splitStore.Optimise(splitPublish,true).status==200,"L08_ATOMIC_PUBLICATION");
+        var splitPlans=splitStore.ReadPlanning().plans;
+        Need(splitPlans.Length==split.optimised.trips.Length&&splitPlans.Where(x=>x.order==splitOrder.id).Sum(x=>x.cases)==20&&splitStore.Optimise(splitPublish,true).status==409,"L08_PUBLISHED_REPLAY");
+        Need(splitStore.ReadPlanning().orders.Single(x=>x.id==splitOrder.id).allocated==20&&splitStore.ReadAnalytics().stock.Sum(x=>x.cases)==2660,"L08_CUSTODY_UNCHANGED");
+        Console.WriteLine(FormattableString.Invariant($"P5_SCALE_METRIC split_order_cases=20 baseline_cases=10 optimised_cases=20 split_trips={parts.Length} total_published={splitPlans.Length}"));
+        Console.WriteLine("P5_SCALE_PASS L08_SPLIT_LOAD_OPTIMISATION");
         // Exceed the 150-order cap and ensure every omitted case remains visible.
         var limitPath=Path.Combine(dir,"limited.db");
         using(var source=new SqliteConnection(connection))using(var dest=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=limitPath,Pooling=false,ForeignKeys=true}.ToString())){
@@ -124,6 +160,6 @@ internal static partial class CiSynthetic
         var backup=reopened.CreateOperationalBackup(connection,fixture,hash);
         Need(backup.status=="verified"&&backup.rows>0,"L05_BACKUP");
         Console.WriteLine("P5_SCALE_PASS L05_CLOSURE_ANALYTICS_REOPEN_BACKUP");
-        Console.WriteLine("P5_SCALE_TOTAL groups=7 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
+        Console.WriteLine("P5_SCALE_TOTAL groups=8 physical=NOT_RUN browser_scale=NOT_RUN independent_process=NOT_RUN");
     }
 }
