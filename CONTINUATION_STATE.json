@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-DEVELOPMENT-FIRST-SLICE-37",
-    "parent_sha": "57faaa0cf426492c0a98eee5a63d33700c87e887",
+    "id": "D243-DEVELOPMENT-FIRST-SLICE-38",
+    "parent_sha": "ada45139aea9f8d5c71c3f3d9d365ea282b45dab",
     "date": "2026-12-07",
-    "scope": "Task-led planning and focused journey action desk; source verification only.",
+    "scope": "Resource and BI workbenches and bounded synthetic visual log relay; source checks only.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "P6-PRODUCT-QUALITY-AUTONOMOUS",
     "status": "READY",
     "scope": "D243 follow-up development first: multiple meaningful product quality improvements, then automated integrated browser navigation/layout/visual evidence on synthetic data; no repeated owner screenshots or rebuilds. Preserve private state, all original functions and R0.",
-    "next_action": "Continue product quality package: refine resources and analytics information architecture, accessible decision views and cross-workspace navigation. Then run one integrated R0 synthetic browser batch for slices 36–38, retrieve actual screenshot log chunks and inspect rendered evidence; correct defects autonomously. Owner R4 remains paused; no owner rebuild, screenshots or operation replay.",
+    "next_action": "Request one fresh R0 integrated Browser CI31 for slices 36–38 on exact current app subtree. Reconcile actual terminal results; extract bounded complete synthetic JPEG log chunks and inspect actual screenshots/viewport metrics, correct defects autonomously. No owner rebuild, private database access or operation replay.",
     "read": [
+      "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md",
       "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md",
       "docs/DECISIONS.md",
@@ -226,10 +227,11 @@
       "CI30 PASS consumed: 28 retained checks, 7 operational, 5 scale, 8 multi-stop groups, three verified server oracles, both application syntax gates, compile zero warnings/errors, dependency verification and cleanup, zero artifacts. Actual render review impossible from logs-only CI; handoff guide expressly requires owner-local renders. D240 consolidated visual-entry build now active; no mutation until review. No new earned macro points.",
       "Renewed owner-local control tower observed in two 1366×720 browser screenshots: authenticated W1, 16 open orders, 360 outstanding/0 overdue, 148/149 available trucks, 132 unbooked, zero paused/open breakdowns, one active/positioned journey, committed tick 15, 15 published assignments awaiting departure. Visible OpenFreeMap basemap and attribution in second screenshot, 20 of 22 filtered locations positioned. No current provider traffic logs, exact local HEAD or build/READY output; selected journey ID/custody and exact allocation rows not yet reconfirmed. Map starts below initial viewport because of stacked header/status/KPIs/controls. Clock says no authorised simulation while one active journey is visible; stale status suspected, actual source/runtime cause pending. Heading in first screenshot describes local coordinate view, second shows loaded basemap; different capture moments mean heading staleness after provider load not established. Review national framing and redundant controls. No write or new P-series acceptance.",
       "Owner explicitly directs multiple product improvements before review and automated test/navigation/screenshot evidence rather than routine owner participation. Slice 36 source moves map ahead of filters/clock, compacts tower header/KPIs, fixes initial stale clock message, separates network/provider labels and adds short viewport and bounded synthetic JPEG screenshot diagnostics. Source syntax and ID retention checked; no hosted execution, actual render or new acceptance.",
-      "Slice 37 source: planning order desk read-only filter and secondary disclosures; direct strategy card selection with approval invalidation; focused departure/single/multi journey action modes and exact started assignment selection; secondary history, telemetry, backup and multi-stop records remain accessible. Added automated focus, scope and screenshot assertions. Source syntax/ID checks only, no actual runtime or visual evidence."
+      "Slice 37 source: planning order desk read-only filter and secondary disclosures; direct strategy card selection with approval invalidation; focused departure/single/multi journey action modes and exact started assignment selection; secondary history, telemetry, backup and multi-stop records remain accessible. Added automated focus, scope and screenshot assertions. Source syntax/ID checks only, no actual runtime or visual evidence.",
+      "Slice 38 source: focused fleet/driver/maintenance records, direct exact-ID inspection from matching rows, service/cost/recovery analytics workbenches with shared KPIs/filters, retained exports and cost confirmation clearing on mode changes; synthetic resource/analytics captures and explicit bounded C# relay for six named screenshot tags. Source JS checks and ID retention pass. C# compile, runtime and screenshot retrieval pending."
     ],
     "history": {
-      "commit": "57faaa0cf426492c0a98eee5a63d33700c87e887",
+      "commit": "ada45139aea9f8d5c71c3f3d9d365ea282b45dab",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

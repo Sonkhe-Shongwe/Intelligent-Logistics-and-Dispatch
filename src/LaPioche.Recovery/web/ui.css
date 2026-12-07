@@ -272,3 +272,22 @@ body[data-inventory-enabled="true"] .tower-heading h2{font-size:.97rem;line-heig
 .journey-workspace .journey-actions-grid{display:block;margin:0}.journey-workspace .journey-desk{margin:0;background:#f7f9fc}
 .journey-workspace .journey-desk .inventory-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.journey-workspace .journey-desk .inventory-form label{min-width:0}.journey-workspace .journey-desk .inventory-form label:has(input[type=checkbox]){grid-column:1/-1}.journey-workspace .journey-desk .inventory-form label:has(input[type=checkbox]) input{width:auto;min-height:0}.journey-workspace .journey-desk .inventory-form button{justify-self:start}
 @media(max-width:600px){.journey-modes{grid-template-columns:1fr}.journey-workspace .journey-desk .inventory-form{grid-template-columns:1fr}}
+
+/* D243 slice 38: resource and analytical workbenches. */
+.workbench-modes{display:flex;flex-wrap:wrap;gap:.45rem;padding:.35rem;background:#edf2f7;border:1px solid var(--border);border-radius:8px;margin:.75rem 0}
+.workbench-modes button{display:flex;justify-content:space-between;gap:.65rem;align-items:center;flex:1 1 130px;background:transparent;border-color:transparent;font-weight:600}
+.workbench-modes button[aria-pressed=true]{background:#fff;border-color:#8ba8c2;color:#1d527f;box-shadow:0 1px 3px #172e4512}
+.workbench-modes button span{background:#e1e9f2;padding:.1rem .4rem;border-radius:5px;font-variant-numeric:tabular-nums}
+.workbench-pane{min-width:0}.workbench-pane>h3{font-size:1rem;margin:.65rem 0 .45rem}
+.resource-row-link{font:inherit!important;background:transparent!important;color:#18578c!important;border:0!important;text-decoration:underline;text-underline-offset:2px;padding:.15rem .2rem!important;min-height:28px!important;text-align:left}
+.resource-row-link:hover:not(:disabled){color:#103957!important;text-decoration-thickness:2px}
+.resource-inspection-facts{border-left:3px solid #447fae}
+#analytics .bi-metrics{gap:.55rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+#analytics .bi-metrics .metric{margin:0;padding:.65rem .75rem;gap:.2rem}
+#analytics .bi-metrics .metric strong{font-size:clamp(1.12rem,2vw,1.65rem)}
+#analytics .bi-view>.bi-columns{grid-template-columns:1fr;margin:.65rem 0}
+#analytics .bi-view>.bi-columns>div{background:#f8fafc;padding:.75rem}
+#analytics .bi-visual{margin:.65rem 0;padding:.8rem}
+#analytics .bi-detail{margin:.4rem 0 .7rem}
+@media(max-width:760px){#analytics .bi-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#analytics .bi-metrics{grid-template-columns:1fr}}

@@ -86,3 +86,5 @@ The original 20 rows are retained exactly for traceability and existing document
 [Slice 36](engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md): owner development-first direction recorded; map-led composition, clock/status correction and automated viewport synthetic screenshot/navigation evidence source. CI30 consumed for prior source; runtime, actual captured visual evidence and owner acceptance pending. No new macro credit.
 
 [Slice 37](engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md) focused planning and journey action desks; source-only, automated integrated evidence pending, no macro credit.
+
+[Slice 38](engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md) resource and analytics workbenches, exact-ID inspection and bounded synthetic screenshot relay source; integrated CI31 pending, no macro credit.

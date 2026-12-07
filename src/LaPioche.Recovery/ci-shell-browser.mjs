@@ -207,6 +207,7 @@ try {
         console.log("P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI");
         stage="M08_UNIFIED_COST_HISTORY";
         await choose("bi-cost-plan",route.id);
+        await click("bi-view-cost");await evaluate('document.getElementById("bi-cost-details").open=true');
         await waitExpr(idle+' && !document.getElementById("bi-cost-save").disabled',"MULTI_COST_READY");
         await evaluate('document.getElementById("bi-duty").value="60";document.getElementById("bi-hourly").value="120";document.getElementById("bi-toll").value="50";document.getElementById("bi-reserve").value="1";document.getElementById("bi-recovery-cost").value="";document.getElementById("bi-cost-confirm").checked=true');
         await click("bi-cost-save");
@@ -376,8 +377,12 @@ try {
         need(await evaluate('document.getElementById("resource-inspect").options.length===2 && document.getElementById("resource-focus-summary").textContent.includes("1 matching vehicles")'),"OP_RESOURCE_INSPECTION_SCOPE");
         await evaluate('(()=>{const e=document.getElementById("resource-inspect");e.value="vehicle:VEH-01";e.dispatchEvent(new Event("change"));})()');
         need(await evaluate('document.getElementById("resource-inspect-title").textContent.includes("VEH-01") && !document.getElementById("resource-manage").disabled'),"OP_RESOURCE_INSPECTION_CONTEXT");
+        await evaluate('document.querySelector("#resource-vehicles .resource-row-link").click()');
+        need(await evaluate('document.getElementById("resource-inspect").value==="vehicle:VEH-01" && document.activeElement.id==="resource-inspect"'),"OP_RESOURCE_ROW_EXACT_INSPECTION");
         await click("resource-manage");need(await evaluate('document.getElementById("resource-vehicle-admin").open && document.getElementById("resource-vehicle").value==="VEH-01" && document.activeElement.id==="resource-vehicle"'),"OP_RESOURCE_EXACT_ADMIN_TARGET");
-        await click("resource-reset");
+        await click("resource-mode-driver");need(await evaluate('!document.getElementById("resource-pane-driver").hidden && document.getElementById("resource-pane-vehicle").hidden && document.getElementById("resource-mode-driver-count").textContent==="0"'),"OP_RESOURCE_DRIVER_FOCUS");
+        await click("resource-mode-vehicle");await click("resource-reset");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("resources-1366x768");
         need(await evaluate('document.getElementById("resource-filter").value==="" && document.querySelectorAll("#resource-vehicles tr").length>1'),"OP_RESOURCE_FILTER_RESET");
         need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
         await screen("customers");
@@ -390,6 +395,9 @@ try {
         await screen("analytics");
         const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
         need(await evaluate(text("bi-demand","360")+' && '+text("bi-delivered","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-cost-km","N/A")),"OP_INITIAL_KPI");
+        need(await evaluate('!document.getElementById("bi-pane-service").hidden && document.getElementById("bi-pane-cost").hidden && document.getElementById("bi-pane-recovery").hidden'),"OP_BI_SERVICE_FOCUS");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("analytics-1366x768");
+        await click("bi-view-recovery");need(await evaluate('!document.getElementById("bi-pane-recovery").hidden && document.getElementById("bi-pane-service").hidden && document.getElementById("bi-demand").textContent==="360"'),"OP_BI_RECOVERY_SCOPE");await click("bi-view-service");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("360 outstanding") && !document.getElementById("bi-order-detail").open && !document.getElementById("bi-export-orders").disabled'),"OP_BI_DECISION_BRIEF");
         await choose("bi-facility","NAT-FAC-001");await choose("bi-lot","LOT-001");
         await waitExpr(text("bi-demand","20")+' && document.querySelectorAll("#bi-orders tr").length===1',"OP_FILTER");
@@ -542,6 +550,7 @@ try {
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("left simulation view")'),"OP_NAV_STOP");
         console.log("P5_BROWSER_PASS O04_PACING_1X_10X_60X");
         stage="O05_COST_LOGOUT";
+        await click("bi-view-cost");await evaluate('document.getElementById("bi-cost-details").open=true');
         await waitExpr(idle+' && !document.getElementById("bi-cost-save").disabled',"OP_COST_READY");
         await evaluate('document.getElementById("bi-duty").value="60";document.getElementById("bi-hourly").value="120";document.getElementById("bi-toll").value="50";document.getElementById("bi-reserve").value="1";document.getElementById("bi-recovery-cost").value="0";document.getElementById("bi-cost-confirm").checked=true');
         await click("bi-cost-save");await waitExpr(idle+' && document.getElementById("bi-cost-status").textContent.includes("recorded") && document.querySelectorAll("#bi-cost-versions tr").length===1',"OP_COST_SAVED");

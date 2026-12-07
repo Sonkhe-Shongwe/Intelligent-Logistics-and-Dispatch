@@ -51,3 +51,5 @@ The full previous index preserves every earlier detailed navigation entry, inclu
 [Slice 36 map-led composition and automated evidence](engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md) records the development-first direction and first corrective package.
 
 [Slice 37 focused planning and journey workspaces](engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md) continues development-first refinement.
+
+[Slice 38 resource and analytics workbenches](engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md) completes the first development-first batch source.
