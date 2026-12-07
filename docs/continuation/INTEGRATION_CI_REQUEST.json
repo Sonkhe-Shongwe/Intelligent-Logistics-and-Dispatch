@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-11",
-  "source_basis": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
-  "source_tree": "f38f55ed0b518c1bcf5bb4aafdcc38d996bc97ae",
-  "scope": "D218/D240 split-load optimisation capacity stress, 20-case order baseline 10 versus two 10-case improved trips, conservation, booking nonoverlap, deterministic preview, atomic publication, replay rejection and custody parity; retain all prior integration and independent-process tests. No actual road, live provider, browser or physical acceptance claim.",
+  "request_id": "INTEGRATION-CI-12",
+  "source_basis": "379c6a0d440f234498609aa04c1a1f907a3034e1",
+  "source_tree": "d2800a818b0767e4868a3dceef594535b7841729",
+  "scope": "D218/D240 shell availability regression correction with disabled map status/authenticated relay and anonymous denial checks, isolated capacity override after immutable fixture validation and restoration/reverification, split-load conservation/publication and retained integration/process regression. No live provider traffic or physical claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

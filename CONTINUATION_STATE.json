@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D240-P3-SHELL-AVAILABILITY-AND-STRESS-FIX",
-    "parent_sha": "7060f558c20121dab0d74aee6fd82e43409a01d7",
+    "id": "D240-P3-INTEGRATION-CI-12-REQUEST",
+    "parent_sha": "379c6a0d440f234498609aa04c1a1f907a3034e1",
     "date": "2026-12-07",
-    "scope": "Consume Integration CI11 SHELL_LABEL failure; correct runtime-sensitive provider availability and isolated capacity fixture setup without weakening integrity checks.",
-    "state": "RECONCILED"
+    "scope": "Verify runtime-accurate shell availability and split-load capacity-stress correction, all retained integration and process checks.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -537,12 +537,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-11",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-12",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
-    "source_tree": "f38f55ed0b518c1bcf5bb4aafdcc38d996bc97ae",
+    "source_basis": "379c6a0d440f234498609aa04c1a1f907a3034e1",
+    "source_tree": "d2800a818b0767e4868a3dceef594535b7841729",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -552,17 +552,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "d9037a48ac6058ecc51e9e91cabba76f7a5437ea",
+      "commit": "379c6a0d440f234498609aa04c1a1f907a3034e1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "7060f558c20121dab0d74aee6fd82e43409a01d7",
-    "run_id": 47808924260,
-    "job_id": 146593990258,
-    "receipt": "docs/continuation/INTEGRATION_CI_11_RESULT.json",
-    "artifacts": 0,
-    "disposition": "FAIL_CONSUMED"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
