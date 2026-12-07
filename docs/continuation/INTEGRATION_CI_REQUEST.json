@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-13",
-  "source_basis": "38fe238189e319af2f09c020776d8f6392315e1a",
-  "source_tree": "28234ea565504dce0071c8bc5d76e53913f8b371",
-  "scope": "D218/D240 two-stop read-only consolidation, exact fictional directed leg/stop constraints, 30-case equivalent-service distance/fuel oracle, tamper rejection, deterministic preview and no consolidated publication; retained integration/process checks. No live provider traffic, browser or physical claim.",
+  "request_id": "INTEGRATION-CI-14",
+  "source_basis": "fa8be69c0b6256ec205556d4d01e847e98930c49",
+  "source_tree": "d843952161d0a6634ded47f36167086e4e411586",
+  "scope": "D218/D240 persistent two-stop publication and custody execution, atomic stale/tamper/replay guards, shared stock/booking, ordered arrival and delivery, 26 accepted/4 returned of 30, closure, cumulative 310km/400 virtual minutes/fuel oracle, reopen and isolated backup; all retained integration and process regression. No live provider, browser or physical acceptance claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
