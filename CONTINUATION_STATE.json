@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DISPATCH-ORACLES-SOURCE",
-    "parent_sha": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
+    "id": "PACKAGE-02-CI82-CONSUMED-DISPATCH-READY",
+    "parent_sha": "4cf1559d2d0209c8a20f50771d4cea1ae477fd85",
     "date": "2026-12-08",
-    "scope": "Independent dispatch race, exact fuel and historical price regression prepared while CI82 runs on its immutable earlier revision.",
+    "scope": "CI82 PASS consumed, 4 actual tower captures reviewed; independent dispatch oracle source ready, execution pending.",
     "state": "HELD"
   },
   "phase": {
@@ -182,26 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-VERIFY",
+    "id": "PACKAGE-02-DISPATCH-ORACLES-VERIFY",
     "status": "READY",
-    "scope": "First-view planning action and context-led hierarchy, retained read-only location/analytics workflow. Package 02 remains active.",
-    "next_action": "Reconcile actual CI82 first-attempt result against its marker/head, inspect actual captures if passed and fix if failed. Independent Package02 dispatch oracles source ready; combine in next eligible existing integration or milestone lane after active CI82 terminal reconciliation. Do not award unverified credit.",
+    "scope": "Independent concurrent dispatch allocation, exact fuel/price history and reservation/cancellation parity synthetic regression; existing UI CI82 consumed.",
+    "next_action": "Request next eligible existing integration CI25, exact new test subtree. Require three PACKAGE02_DISPATCH_PASS markers, original retained gates, independent process and terminal first-attempt outcome; diagnose failure, update clause index only with actual evidence. Continue remaining developer-verifiable gaps; no owner testing.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
-      "docs/continuation/BROWSER_CI_81_RESULT.json",
+      "docs/continuation/BROWSER_CI_82_RESULT.json",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/MAP_FIRST_EXPERIENCE.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md"
+      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/continuation/INTEGRATION_CI_24_RESULT.json"
     ],
     "after": [
-      "CI81 exact PASS at 86c210392403b803dffe8e91644c92af29c31fad; 64 focused contracts, 48 groups, 21 captures/4 inspected; icons and trusted journey transition verified. No acceptance credit.",
-      "Moved planning action before exception inbox; contextual location becomes primary and general planning demoted when selection exists; retained route, permission and material command contracts. Added first-view, read-only planning and trusted location analytics tests. Adapted JS syntax PASS only; exact Node/C# runtime pending.",
-      "CI82 requested using existing standard public Windows runner, zero conflicting active runs. No paid fallback.",
-      "Independent isolated dispatch tests prepared for concurrent same-resource/same-order publication, 560 km/32 L per 100 km/R22 fuel, later R23 estimate history, BI planned/unknown actual and zero price rejection. Original six gate groups untouched; new three groups not run. No product/runtime change."
+      "CI82 exact first attempt PASS, 64 contracts / 48 groups / 21 captures / four actual tower views inspected; no acceptance movement.",
+      "Three new integration regression groups prepared in isolated fixture copy; original six groups retained. No product source change beyond tested CI82, no schema/authority change. C# compile/runtime pending."
     ],
     "history": {
-      "commit": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
+      "commit": "4cf1559d2d0209c8a20f50771d4cea1ae477fd85",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -586,7 +584,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-82",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -606,13 +604,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-81",
-      "receipt": "docs/continuation/BROWSER_CI_81_RESULT.json",
+      "request_id": "BROWSER-CI-82",
+      "receipt": "docs/continuation/BROWSER_CI_82_RESULT.json",
       "result": "PASS",
-      "tested_head": "86c210392403b803dffe8e91644c92af29c31fad",
-      "run_id": 48102832599
+      "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
+      "run_id": 48105875737
     },
-    "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance."
+    "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance.",
+    "result": "PASS",
+    "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
+    "run_id": 48105875737,
+    "job_id": 147617335755,
+    "receipt": "docs/continuation/BROWSER_CI_82_RESULT.json",
+    "disposition": "PASS_CONSUMED_DEMO_PRIMARY_ACTION"
   },
   "milestone_ci": {
     "authority": "D-220",

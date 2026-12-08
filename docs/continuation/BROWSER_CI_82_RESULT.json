@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-82",
+  "result": "PASS",
+  "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
+  "tested_tree": "b03c74e755c6cddfa5e63f7025323e8fdc83a462",
+  "source_basis": "ff4efbb24d0f48bec83130822430c029ef575a7e",
+  "source_tree": "3c7d82c6a5a7d9685df28c379aecffbc636873a0",
+  "run_id": 48105875737,
+  "job_id": 147617335755,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": [
+      "tower-1366x600",
+      "tower-1024x600",
+      "tower-active-1366x768",
+      "tower-location-1366x768"
+    ]
+  },
+  "accessibility": {
+    "coreContrast": 6.82,
+    "keyboard": true,
+    "reducedMotion": true,
+    "reflow320": 5,
+    "zoomEquivalent683": 5,
+    "checked": 5
+  },
+  "demo_nav_icon": "PASS",
+  "demo_context_keyboard": "PASS",
+  "demo_plan_first_view": "PASS",
+  "demo_location_keyboard": "PASS",
+  "ledger_fault_recovery": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Exact earlier source; subsequent changes are isolated integration-test additions only. Four actual captures reviewed; planning visible above inbox at both desktop resolutions, location emphasis observed, active journey action visible. No complete accessibility, actual UA zoom, human, physical, live routing or release evidence. New dispatch oracles not run.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_DEMO_PRIMARY_ACTION",
+  "artifacts": 0
+}
