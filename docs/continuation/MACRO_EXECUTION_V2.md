@@ -43,3 +43,5 @@ CI58 consumed: E2-03 restored and E5-04 PASS (+2.40 overall pp), overall 59.1791
 CI59 consumed: integrated assisted marker PASS, later O04 test lifecycle failure; corrected per-document identity baseline and CI60 requested. Overall 59.1791% unchanged; E5-05 remains held for complete regression and restart scope. [Receipt](BROWSER_CI_59_RESULT.json).
 
 CI60 consumed PASS, [receipt](BROWSER_CI_60_RESULT.json); E5-05 browser scope established, independent host restart pending. Integration CI21 requested on new isolated process test source. Overall 59.1791% unchanged. Complete E5-05 evidence then continue MX-04.
+
+Integration CI21 consumed PASS: E5-05 accepted with CI60 (+1.44 overall pp); E5 complete, overall 60.6191%. [Receipt](INTEGRATION_CI_21_RESULT.json). MX-04 active; [network and assets preparation](../engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md) adds exact bidirectional profiles, CI61 requested; E6-02–E6-05 remain open. E2-04 held.

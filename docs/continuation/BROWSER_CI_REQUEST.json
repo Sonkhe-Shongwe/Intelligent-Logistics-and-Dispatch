@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-60",
-  "source_basis": "1f7ee8878c837206e5f1b68cceb0e1b023294595",
-  "source_tree": "576421da09658c5435c51a253fe23732d12682eb",
-  "scope": "Correct CI59 browser test lifecycle across two deliberate reloads; validate original and new per-document shell identity baselines, no threshold relaxation, preserve integrated assisted publication/reload/duplicate checks and all retained regression. Fixed diagnostic stages and codes. No product source changes.",
+  "request_id": "BROWSER-CI-61",
+  "source_basis": "22476ff462967e5b4e47dc79c9554ff79fae2009",
+  "source_tree": "fb2825afa2705cf8783f348e8c814b91480a82bb",
+  "scope": "MX-04 connected vehicle and staff profiles: exact stable-key bidirectional reference links, round-trip focus and scope, unchanged authorised resource/inventory/fleet/directory facts, no automatic administration, retained browser regression and actual visual captures. E6-01 assessed independently; other E6 criteria remain held.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "authority": "D-218",
+  "request_id": "INTEGRATION-CI-21",
+  "result": "PASS",
+  "tested_head": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
+  "tested_tree": "22876f54d803f70653c954f4a7043d858155bd14",
+  "source_basis": "11800940727a4f228d6c52ec3e215f5879f93ee1",
+  "source_tree": "ac6520e4dac65784fce32d60850c8f6bc3209af8",
+  "run_id": 48050949205,
+  "job_id": 147424199550,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained": {
+    "schema": 6,
+    "national": 6,
+    "http": 7,
+    "gate": 6,
+    "scale": 12,
+    "process": 4,
+    "auth": 4,
+    "lifecycle": 6
+  },
+  "mx03_process": {
+    "A01_PREVIEW_PUBLICATION_ORACLE": "PASS",
+    "A02_NEW_PID_REAUTH_DUPLICATE_REJECTION": "PASS"
+  },
+  "cleanup": "PASS",
+  "independent_process": "PASS",
+  "browser": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "acceptance": {
+    "E5_05": "PASS_WITH_CI60",
+    "delta_overall_pp": 1.44,
+    "overall": 60.61913043478261
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_E5_05"
+}
