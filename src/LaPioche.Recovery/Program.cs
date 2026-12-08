@@ -275,6 +275,24 @@ static class Program
                     return Results.Json(store.ReadInventory());
                 }finally{gate.Release();}
             }).RequireAuthorization();
+            app.MapGet("/api/inventory/W1/summary",async (HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    return Results.Json(store.ReadInventoryLedgerSummary());
+                }finally{gate.Release();}
+            }).RequireAuthorization();
+            app.MapGet("/api/inventory/W1/movements",async (long watermark,long? before,string? lot,string? facility,HttpContext ctx)=>{
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    if(watermark<0||before.HasValue&&(before.Value<=0||before.Value>watermark)||lot?.Length>128||facility?.Length>128)return Results.BadRequest();
+                    var page=store.ReadInventoryMovementPage(watermark,before,string.IsNullOrEmpty(lot)?null:lot,string.IsNullOrEmpty(facility)?null:facility);
+                    return page is null?Results.Json(new{outcome="ledger_changed"},statusCode:409):Results.Json(page);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapPost("/api/inventory/W1/transfer",async (HttpContext ctx,IAntiforgery anti,InventoryTransfer body)=>{
                 if(!await Csrf(ctx,anti))return Results.StatusCode(403);
                 var actor=ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);

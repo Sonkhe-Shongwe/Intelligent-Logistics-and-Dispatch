@@ -5,6 +5,9 @@ internal sealed record InventoryLot(string id,string sku,string product,int gram
 internal sealed record InventoryBalance(string lot,string location,int cases,int reserved);
 internal sealed record InventoryMovement(long sequence,string id,string lot,string? source,string destination,int cases,string recordedUtc,string kind,string? consignment);
 internal sealed record InventoryData(InventoryLocation[] locations,InventoryLot[] lots,InventoryBalance[] balances,InventoryMovement[] movements,InventoryConsignment[] consignments);
+internal sealed record InventoryInbound(string lot,long cases);
+internal sealed record InventoryLedgerSummary(InventoryLocation[] locations,InventoryLot[] lots,InventoryBalance[] balances,InventoryConsignment[] consignments,long movementCount,long watermark,InventoryInbound[] inbound);
+internal sealed record InventoryMovementPage(long watermark,InventoryMovement[] movements,long? nextBefore);
 internal sealed record InventoryTransfer(string? id,string? lot,string? source,string? destination,int cases);
 
 internal sealed partial class RecoveryStore
@@ -58,6 +61,17 @@ INSERT INTO p_inv_version VALUES(1);");
     internal InventoryData ReadInventory()
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
+        var result=ReadInventorySnapshot(c,t,true);t.Commit();return result;
+    }
+
+    static InventoryMovement ReadMovement(SqliteDataReader reader)=>new(reader.GetInt64(0),reader.GetString(1),reader.GetString(2),reader.IsDBNull(3)?null:reader.GetString(3),reader.GetString(4),reader.GetInt32(5),reader.GetString(6),reader.GetString(7),reader.IsDBNull(8)?null:reader.GetString(8));
+
+    const string MovementSelect=@"SELECT m.seq,m.id,m.lot,m.source,m.destination,m.cases,m.recorded_utc,
+COALESCE('shipment_'||s.kind,a.kind,CASE WHEN m.source IS NULL THEN 'opening' ELSE 'transfer' END),COALESCE(s.plan,a.consignment)
+FROM p_inv_movement m LEFT JOIN p_inv_action a ON a.id=m.id LEFT JOIN p_ops_shipment_event s ON s.movement=m.id";
+
+    InventoryData ReadInventorySnapshot(SqliteConnection c,SqliteTransaction t,bool includeMovements)
+    {
         var locations=new List<InventoryLocation>();
         var lots=new List<InventoryLot>();
         var balances=new List<InventoryBalance>();
@@ -73,13 +87,52 @@ JOIN p_inv_product p ON p.sku=l.sku ORDER BY l.id"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())lots.Add(new(reader.GetString(0),reader.GetString(1),reader.GetString(2),reader.GetInt32(3),reader.GetInt32(4),reader.GetInt32(5),reader.GetInt32(6)));
         using(var cmd=Command(c,t,"SELECT b.lot,b.location,b.cases,COALESCE((SELECT SUM(o.reserved) FROM p_ops_order_progress o WHERE o.lot=b.lot AND o.source=b.location),0) FROM p_inv_balance b WHERE b.cases<>0 ORDER BY b.lot,b.location"))
         using(var reader=cmd.ExecuteReader())while(reader.Read())balances.Add(new(reader.GetString(0),reader.GetString(1),reader.GetInt32(2),reader.GetInt32(3)));
-        using(var cmd=Command(c,t,@"SELECT m.seq,m.id,m.lot,m.source,m.destination,m.cases,m.recorded_utc,
-COALESCE('shipment_'||s.kind,a.kind,CASE WHEN m.source IS NULL THEN 'opening' ELSE 'transfer' END),COALESCE(s.plan,a.consignment)
-FROM p_inv_movement m LEFT JOIN p_inv_action a ON a.id=m.id LEFT JOIN p_ops_shipment_event s ON s.movement=m.id ORDER BY m.seq DESC"))
-        using(var reader=cmd.ExecuteReader())while(reader.Read())movements.Add(new(reader.GetInt64(0),reader.GetString(1),reader.GetString(2),reader.IsDBNull(3)?null:reader.GetString(3),reader.GetString(4),reader.GetInt32(5),reader.GetString(6),reader.GetString(7),reader.IsDBNull(8)?null:reader.GetString(8)));
+        if(includeMovements){
+            using var cmd=Command(c,t,MovementSelect+" ORDER BY m.seq DESC");
+            using var reader=cmd.ExecuteReader();
+            while(reader.Read())movements.Add(ReadMovement(reader));
+        }
         var consignments=ReadConsignments(c,t);
-        t.Commit();
         return new(locations.ToArray(),lots.ToArray(),balances.ToArray(),movements.ToArray(),consignments);
+    }
+
+    internal InventoryLedgerSummary ReadInventoryLedgerSummary()
+    {
+        using var c=Open();using var t=c.BeginTransaction(deferred:true);
+        var snapshot=ReadInventorySnapshot(c,t,false);
+        long count,watermark;
+        using(var cmd=Command(c,t,"SELECT count(*),COALESCE(max(seq),0) FROM p_inv_movement"))
+        using(var row=cmd.ExecuteReader()){
+            if(!row.Read())throw new InvalidOperationException("Inventory ledger aggregate unavailable");
+            count=row.GetInt64(0);watermark=row.GetInt64(1);
+        }
+        var inbound=new List<InventoryInbound>();
+        using(var cmd=Command(c,t,@"SELECT l.id,COALESCE(SUM(m.cases),0) FROM p_inv_lot l
+LEFT JOIN p_inv_movement m ON m.lot=l.id AND m.source IS NULL GROUP BY l.id ORDER BY l.id"))
+        using(var row=cmd.ExecuteReader())while(row.Read())inbound.Add(new(row.GetString(0),row.GetInt64(1)));
+        t.Commit();
+        return new(snapshot.locations,snapshot.lots,snapshot.balances,snapshot.consignments,count,watermark,inbound.ToArray());
+    }
+
+    // Every page must belong to the exact movement watermark of the summary.
+    // Fail closed on an intervening append; never silently combine ledger versions.
+    internal InventoryMovementPage? ReadInventoryMovementPage(long watermark,long? before,string? lot,string? facility)
+    {
+        using var c=Open();using var t=c.BeginTransaction(deferred:true);
+        using(var cmd=Command(c,t,"SELECT COALESCE(max(seq),0) FROM p_inv_movement"))
+            if(Convert.ToInt64(cmd.ExecuteScalar())!=watermark)return null;
+        const int pageSize=100;
+        var upper=before.HasValue?Math.Min(watermark,before.Value-1):watermark;
+        var rows=new List<InventoryMovement>(pageSize+1);
+        using(var cmd=Command(c,t,MovementSelect+@" WHERE m.seq<=$p0
+AND ($p1 IS NULL OR m.lot=$p1)
+AND ($p2 IS NULL OR m.source IN (SELECT id FROM p_inv_location WHERE facility=$p2 AND id NOT IN ($p3,$p4))
+OR m.destination IN (SELECT id FROM p_inv_location WHERE facility=$p2 AND id NOT IN ($p3,$p4)))
+ORDER BY m.seq DESC LIMIT 101",upper,(object?)lot??DBNull.Value,(object?)facility??DBNull.Value,TransitLocation,DeliveredLocation))
+        using(var row=cmd.ExecuteReader())while(row.Read())rows.Add(ReadMovement(row));
+        var page=rows.Take(pageSize).ToArray();
+        t.Commit();
+        return new(watermark,page,rows.Count>pageSize?page[^1].sequence:null);
     }
 
     internal (string outcome,int status) TransferInventory(InventoryTransfer request,string actor)
