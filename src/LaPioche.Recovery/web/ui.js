@@ -764,8 +764,16 @@ function journeyMilestone(j,tick){
     if(Number.isInteger(j.dueTick)&&Number.isInteger(tick))return "Next scheduled milestone: virtual tick "+j.dueTick+" · "+Math.max(0,j.dueTick-tick)+" virtual min remaining";
     return "Next scheduled milestone unavailable";
 }
+function departureFacts(p,multi=false){
+    if(!p)return "";
+    const driver=(directoryData?.employees??[]).find(e=>e.id===p.driver)?.name;
+    const destinations=multi?p.stops.map(s=>customerDisplay(s.customer)).join(" → "):customerDisplay(p.customer);
+    const cases=multi?p.stops.reduce((n,s)=>n+s.cases,0):p.cases;
+    return [identityVehicleDisplay(p.vehicle)+" · "+p.vehicle,"Driver: "+(driver?driver+" · "+p.driver:p.driver),"Destination: "+destinations,cases+" planned cases · "+(multi?"two-stop route":p.minutes+" virtual min/leg")].join("\n");
+}
 function renderDepartureContext(){
     const p=simulation?.ready.find(x=>x.plan===$("sim-ready").value);
+    $("sim-depart-basis").textContent=p?departureFacts(p):"No authorised departure facts.";
     $("sim-depart-context").textContent=p?identityVehicleDisplay(p.vehicle)+" · "+p.plan.slice(0,8)+" · "+p.cases+" planned cases · "+p.minutes+" virtual min/leg · Awaiting confirmed inspection and loading.":"No committed assignment selected.";
 }
 function renderJourneyActionReview(prefix){
@@ -1000,6 +1008,7 @@ function renderTowerContext(chosen){
     select.disabled=!simulation||active.length===0;select.hidden=select.disabled;$("tower-journey-label").hidden=select.disabled;
     const j=active.find(x=>x.plan===select.value);
     $("tower-journey-action").dataset.allowed=String(!!j);$("tower-journey-action").disabled=busy||!j;
+    $("tower-journey-action").textContent=!j?"Manage selected journey":j.pausedTick!==null?"Review paused journey":["At customer","At stop"].includes(j.stage)?"Review service decision":j.stage==="At depot"?"Review return and closure":"Manage selected journey";
     $("tower-journey-status").textContent=!simulation?"Journey state unavailable":active.length+(active.length===1?" active journey":" active journeys")+" · committed tick "+simulation.tick;
     $("tower-positioned").textContent=geographicMap?"Updating positioned journeys…":"Coordinate view shows sites; use Journey details for movement.";
     $("tower-context-title").textContent=j?identityVehicleDisplay(j.vehicle):chosen?chosen.name:"National network";
@@ -1012,8 +1021,14 @@ function renderDepartureQueue(){
     const rows=[...(simulation?.ready??[]).map(p=>({id:"single:"+p.plan,label:identityVehicleDisplay(p.vehicle)+" · "+p.cases+" cases · "+p.plan.slice(0,8)})),...(simulation?.multiRoutes??[]).filter(r=>r.stage==="Published").map(r=>({id:"multi:"+r.id,label:identityVehicleDisplay(r.vehicle)+" · two stops · "+r.stops.reduce((n,s)=>n+s.cases,0)+" cases · "+r.id.slice(0,8)}))];
     inventoryOptions("opt-ready",[{id:"",label:"Select a committed assignment"},...rows],r=>r.label);
     $("opt-ready").disabled=!rows.length;
-    $("opt-open-ready").dataset.allowed=String(rows.some(r=>r.id===$("opt-ready").value));
+    renderDepartureQueueSelection();
     $("opt-ready-status").textContent=!simulation?"Journey state unavailable. Refresh before departure.":rows.length+" published assignments awaiting departure.";
+}
+function renderDepartureQueueSelection(){
+    const value=$("opt-ready").value,[kind,id]=value.split(":");
+    const p=kind==="single"?simulation?.ready.find(x=>x.plan===id):kind==="multi"?simulation?.multiRoutes.find(x=>x.id===id&&x.stage==="Published"):null;
+    $("opt-open-ready").dataset.allowed=String(!!p);
+    $("opt-ready-context").textContent=p?departureFacts(p,kind==="multi"):simulation?"Select an assignment to review.":"No authorised departure facts.";
 }
 let journeyMode=null;
 function setJourneyMode(mode,explicit=false){
@@ -1509,12 +1524,12 @@ if(inventoryEnabled){
     $("tower-journey-action").addEventListener("click",()=>selectJourneyControl(towerActiveJourneys().find(j=>j.plan===$("tower-journey").value)));
     $("opt-use-demand").addEventListener("click",()=>{const window=demandWindows();if(!window||!geography)return;clearOptimiser();$("opt-start").value=localDateTime(window.start);$("opt-end").value=localDateTime(window.end);});
     $("opt-prepare").addEventListener("click",()=>{if(busy||current!=="ready"||$("opt-prepare").dataset.allowed!=="true")return;const window=demandWindows();if(!window||!geography?.demand?.length||!operationalResources)return;clearOptimiser();$("opt-start").value=localDateTime(window.start);$("opt-end").value=localDateTime(window.end);$("optimise-form").requestSubmit($("opt-preview"));});
-    $("opt-ready").addEventListener("change",()=>{$("opt-open-ready").dataset.allowed=String(!!$("opt-ready").value);controls();});
+    $("opt-ready").addEventListener("change",()=>{renderDepartureQueueSelection();controls();});
     $("opt-open-ready").addEventListener("click",()=>{
-        if(!simulation)return;
+        if(!simulation||busy||current!=="ready")return;
         const [kind,id]=$("opt-ready").value.split(":");
         if(kind==="single"&&simulation.ready.some(p=>p.plan===id)){$("sim-ready").value=id;$("sim-inspection").checked=false;renderDepartureContext();focusJourneyControl("sim-ready");}
-        else if(kind==="multi"&&simulation.multiRoutes.some(r=>r.id===id&&r.stage==="Published")){$("multi-route").value=id;multiControls();focusJourneyControl("multi-route");}
+        else if(kind==="multi"&&simulation.multiRoutes.some(r=>r.id===id&&r.stage==="Published")){$("multi-route").value=id;multiControls();$("multi-kind").value="start";multiControls();focusJourneyControl("multi-route");}
     });
     $("tower-advanced").addEventListener("click",()=>{$("tower-network-details").open=true;$("tower-network-details").querySelector("summary").focus();});
     $("geo-refresh").addEventListener("click",()=>action(()=>loadGeography()));

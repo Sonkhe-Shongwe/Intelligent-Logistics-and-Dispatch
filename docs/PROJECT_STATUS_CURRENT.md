@@ -96,3 +96,5 @@ The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution
 [CI40 failure](continuation/BROWSER_CI_40_RESULT.json) rejected reduced initially visible map area; compact clock correction published source-only in [slice 51](engineering/PINNACLE_MAP_FIRST_SLICE_51.md). All original acceptance remains unchanged; no new metric credit pending hosted verification.
 
 [CI41](continuation/BROWSER_CI_41_RESULT.json) verified slice 51 after correction, 341 px visible at both 600 px viewport widths, all 48 groups/checks, seven metrics and three oracles. [Slice 52](engineering/PINNACLE_ASSISTED_DISPATCH_SLICE_52.md) adds assisted read-only preparation, source-only pending CI; original acceptance unchanged.
+
+[CI42](continuation/BROWSER_CI_42_RESULT.json) verifies assisted draft and unchanged map viewport, all 48 checks and three oracles. [Slice 53](engineering/PINNACLE_DEPARTURE_REVIEW_SLICE_53.md) adds exact committed departure review facts and contextual journey link; hosted verification pending. Original acceptance unchanged.
