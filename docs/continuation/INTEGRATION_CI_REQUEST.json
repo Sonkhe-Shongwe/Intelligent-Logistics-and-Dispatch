@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-27",
-  "source_basis": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+  "request_id": "INTEGRATION-CI-28",
+  "source_basis": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
   "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
-  "scope": "Existing disposable current core publish inventory: exact runtime dependency mapping to pinned package cache, byte parity, classified complete candidate file set, package licence declarations and notice-candidate counts. Retain locked restore, core publish, synthetic integration and independent recovery. No distribution or legal clearance.",
+  "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -160,3 +160,6 @@ Developer-side full current-variant scripted T1–T5 instrumentation is now sour
 
 
 [IC26](INTEGRATION_CI_26_RESULT.json) current hosted core publish/recovery PASS on CI93 tree. IC27 core candidate inventory requested. No owner activation or physical/human/rights/release credit.
+
+
+[IC27](INTEGRATION_CI_27_RESULT.json) exact core candidate inventory PASS. Corrected notice metadata audit IC28 requested; no owner activation or distribution permission. Remaining matched human, physical, routing and release gates unchanged.

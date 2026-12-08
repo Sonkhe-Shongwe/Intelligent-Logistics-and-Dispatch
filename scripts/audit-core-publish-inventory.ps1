@@ -86,9 +86,36 @@ foreach($key in @($locked.Keys|Sort-Object)){
         $kind=$node.GetAttribute('type');$value=$node.InnerText.Trim()
         if($kind -cnotmatch '^(expression|file)$' -or $value -cnotmatch '^[A-Za-z0-9_.+ /()-]{1,120}$'){throw 'BOM_LICENCE_METADATA_REVIEW'}
     }
-    $notices=@(Get-ChildItem -LiteralPath $pkg -Recurse -File|Where-Object{$_.Name -match '^(license|licence|notice|copying|copyright|thirdpartynotices)([._-].*)?$'})
+    # Read original pinned archive entries, not only the extracted-cache filename subset.
+    $archivePath=Join-Path $pkg "$($pin.id).$($pin.version).nupkg"
+    $archive=[IO.Compression.ZipFile]::OpenRead($archivePath)
+    $noticeCount=0
+    $declaredFound=$false
+    try{
+        $declaredPath=if($kind -ceq 'file'){SafeRelative ($value.Replace('\','/'))}else{''}
+        foreach($item in $archive.Entries){
+            if(-not $item.Name){continue}
+            $isDeclared=$declaredPath -and $item.FullName -ceq $declaredPath
+            if(-not $isDeclared -and $item.Name -notmatch '^(licen[cs]e|notice|copying|copyright|third[._ -]?party[._ -]?notices?|third[._ -]?party[._ -]?licen[cs]es?)([._ -].*)?$'){continue}
+            $rel=SafeRelative $item.FullName
+            if($item.Length -le 0 -or $item.Length -gt 2097152){throw 'BOM_NOTICE_SIZE_REVIEW'}
+            $stream=$item.Open()
+            try{$hash=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)).ToLowerInvariant()}finally{$stream.Dispose()}
+            $cachePath=Join-Path $pkg $rel
+            $cacheStatus='not-extracted'
+            if(Test-Path -LiteralPath $cachePath -PathType Leaf){
+                if((Digest $cachePath) -cne $hash){throw 'BOM_NOTICE_CACHE_MISMATCH'}
+                $cacheStatus='matched'
+            }
+            if($isDeclared){$declaredFound=$true}
+            $noticeCount++
+            if($noticeCount -gt 32){throw 'BOM_NOTICE_COUNT_REVIEW'}
+            Write-Output "P6_BOM_NOTICE $key path=$rel bytes=$($item.Length) sha256=$hash cache=$cacheStatus"
+        }
+        if($kind -ceq 'file' -and -not $declaredFound){throw 'BOM_DECLARED_NOTICE_MISSING'}
+    }finally{$archive.Dispose()}
     $count=if($packageCounts.ContainsKey($key)){$packageCounts[$key]}else{0}
-    Write-Output "P6_BOM_PACKAGE $key assets=$count licenceType=$kind licence=$value noticeCandidates=$($notices.Count)"
+    Write-Output "P6_BOM_PACKAGE $key assets=$count licenceType=$kind licence=$value noticeCandidates=$noticeCount"
 }
 foreach($name in @($expected.Keys|Sort-Object)){
     $item=$expected[$name]

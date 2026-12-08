@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "authority": "D-218",
+  "request_id": "INTEGRATION-CI-27",
+  "result": "PASS",
+  "tested_head": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
+  "tested_tree": "f5b46437f7084e1a1c78cb1de446b235cf3f477c",
+  "source_basis": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+  "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
+  "run_id": 48132469924,
+  "job_id": 147712021659,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "restore": "PASS",
+  "compile": "PASS",
+  "publish": "PASS",
+  "publish_layout": "PASS core=5 content=7",
+  "native_output": "verified",
+  "inventory": {
+    "files": 23,
+    "pinned_packages": 13,
+    "runtime_packages": 11,
+    "runtime_files": 11,
+    "application": 4,
+    "content": 7,
+    "development_symbols": 1,
+    "unclassified": 0,
+    "packages": [
+      {
+        "identity": "microsoft.aspnetcore.identity.entityframeworkcore/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.data.sqlite.core/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.entityframeworkcore.abstractions/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.entityframeworkcore.analyzers/10.0.15",
+        "assets": 0,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.entityframeworkcore.relational/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.entityframeworkcore.sqlite.core/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.entityframeworkcore/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "microsoft.extensions.dependencymodel/10.0.15",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "MIT",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "sqlite/3.54.1",
+        "assets": 1,
+        "licence_type": "file",
+        "licence": "LICENSE.txt",
+        "notice_candidates": 1
+      },
+      {
+        "identity": "sqlitepclraw.bundle_e_sqlite3/3.0.5",
+        "assets": 0,
+        "licence_type": "expression",
+        "licence": "Apache-2.0",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "sqlitepclraw.config.e_sqlite3/3.0.5",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "Apache-2.0",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "sqlitepclraw.core/3.0.5",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "Apache-2.0",
+        "notice_candidates": 0
+      },
+      {
+        "identity": "sqlitepclraw.provider.e_sqlite3/3.0.5",
+        "assets": 1,
+        "licence_type": "expression",
+        "licence": "Apache-2.0",
+        "notice_candidates": 0
+      }
+    ],
+    "file_manifest": [
+      {
+        "path": "e_sqlite3.dll",
+        "origin": "SQLite/3.54.1",
+        "sha256": "922ab7ff7e47ef2694ca5f62adbefcc44c637bf5d082488c286816ed5d06363f"
+      },
+      {
+        "path": "fixture.json",
+        "origin": "application-content",
+        "sha256": "01a9bc3e23616421fc096117948f389aa0afd22d6f0f67c3698ba85dbac0e131"
+      },
+      {
+        "path": "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll",
+        "origin": "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.15",
+        "sha256": "72730830b673282e5aa4ef6270b13d7a46e73a752eac4aaaf4d0192acd12dda3"
+      },
+      {
+        "path": "Microsoft.Data.Sqlite.dll",
+        "origin": "Microsoft.Data.Sqlite.Core/10.0.15",
+        "sha256": "6db4849bbdfd10a8f675cbd30f188903b9e1c193894c9d30f84bdbc41442e202"
+      },
+      {
+        "path": "Microsoft.EntityFrameworkCore.Abstractions.dll",
+        "origin": "Microsoft.EntityFrameworkCore.Abstractions/10.0.15",
+        "sha256": "f31bb4b2260ca542538c75c6998cf05445de0187f0df19a900c792ed7d7bfdff"
+      },
+      {
+        "path": "Microsoft.EntityFrameworkCore.dll",
+        "origin": "Microsoft.EntityFrameworkCore/10.0.15",
+        "sha256": "43d486891d48045957bcd538bc6ed9519510ba3ada75df8ad618c003ac2f15b3"
+      },
+      {
+        "path": "Microsoft.EntityFrameworkCore.Relational.dll",
+        "origin": "Microsoft.EntityFrameworkCore.Relational/10.0.15",
+        "sha256": "fcec4758f845b3cf38c5187694d8741d65417da0631a5aa0bc3888151694f869"
+      },
+      {
+        "path": "Microsoft.EntityFrameworkCore.Sqlite.dll",
+        "origin": "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.15",
+        "sha256": "10c5de64ec8e52abc0e5cd0057e5aeccfdb2aa4d29cdb7a15ed52eb2e3d200c8"
+      },
+      {
+        "path": "Microsoft.Extensions.DependencyModel.dll",
+        "origin": "Microsoft.Extensions.DependencyModel/10.0.15",
+        "sha256": "96253269a7f0114c62f5901f9a0909cb1978018ee387ec99370372c58b5cadc6"
+      },
+      {
+        "path": "RecoveryProof.deps.json",
+        "origin": "application",
+        "sha256": "403453c3637f6adea534bee2b2a0905b6ae6d784d4e27886f51374011d2ca282"
+      },
+      {
+        "path": "RecoveryProof.dll",
+        "origin": "application",
+        "sha256": "6b698dfc945357da4174b16a2e60685a5eb33e112036c8fe4e3ae65eb4dc670f"
+      },
+      {
+        "path": "RecoveryProof.exe",
+        "origin": "application",
+        "sha256": "51d28f727e0fc5d588fe0dd0ce057d36e58a9690756ca753c07764c504aa5e15"
+      },
+      {
+        "path": "RecoveryProof.pdb",
+        "origin": "development-symbols",
+        "sha256": "64352affa78bad0674d8b28ebf8f3c0a3fd727bed6ea05fd0f36416a0752b66f"
+      },
+      {
+        "path": "RecoveryProof.runtimeconfig.json",
+        "origin": "application",
+        "sha256": "8cfba0672dbfced94e75ab40bc1bcf26868dfce981aa96fc1739bdb81478e2ca"
+      },
+      {
+        "path": "SQLitePCLRaw.batteries_v2.dll",
+        "origin": "SQLitePCLRaw.config.e_sqlite3/3.0.5",
+        "sha256": "1ee3c6ff4d39171690d6ff6f84b4d876ed038ca28e39bb6e74995f52d2aacf8b"
+      },
+      {
+        "path": "SQLitePCLRaw.core.dll",
+        "origin": "SQLitePCLRaw.core/3.0.5",
+        "sha256": "b72c9dfe1479a568d6b84e249eaf949e76c757888f8056fb6ddb9c0480e0dd25"
+      },
+      {
+        "path": "SQLitePCLRaw.provider.e_sqlite3.dll",
+        "origin": "SQLitePCLRaw.provider.e_sqlite3/3.0.5",
+        "sha256": "1d4cb69b3aaf6a9cf40dfe179cc16dd678f12bc024b212d4297654e0a29e220d"
+      },
+      {
+        "path": "web/index.html",
+        "origin": "application-content",
+        "sha256": "9fc6117208655eab45dd12a703d361b75a3e96fb2ad6949332510245b8f92310"
+      },
+      {
+        "path": "web/operational-map.mjs",
+        "origin": "application-content",
+        "sha256": "e5f4b6cc10de7b7f059e2c27dc4fcd58681b1290651ee3cbbd6846ec82f8368a"
+      },
+      {
+        "path": "web/ui.css",
+        "origin": "application-content",
+        "sha256": "f02a72f80ddc6d769e678c44683af490df1b7fbe579c0ba044f1899627d9cc22"
+      },
+      {
+        "path": "web/ui.js",
+        "origin": "application-content",
+        "sha256": "1b40dbbf105ed81dce3e8602231a3b66e6b24eaad0e07f8210db7d5a3820a24f"
+      },
+      {
+        "path": "web/workspace-projections.js",
+        "origin": "application-content",
+        "sha256": "65cb2f23357a53518f15125d8e5df6e7269ad23975ffbc644eaf30d7dd6f382c"
+      },
+      {
+        "path": "web/workspace-requests.js",
+        "origin": "application-content",
+        "sha256": "3b6fa44798656b936d5c5acfd51f48b2eb13f10a8b030f1015b3939481d6427f"
+      }
+    ],
+    "notice_scan_limitation": "Extracted-cache name filter missed hyphenated THIRD-PARTY-NOTICES.TXT. Counts are historical bounded observations, not evidence of absence; correction required."
+  },
+  "metrics": {
+    "preview_ms": 193.59,
+    "baseline_trips": 116,
+    "optimised_trips": 116,
+    "demand": 860,
+    "national_plan_publish_ms": 226.54,
+    "active": 100,
+    "publish_start_ms": 779.84,
+    "advance_samples": 60,
+    "p95_service_ms": 5.9,
+    "max_service_ms": 9.46,
+    "total_service_ms": 336.85
+  },
+  "dispatch_oracles": 3,
+  "independent_recovery_groups": 4,
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "independent_process": "PASS",
+  "acceptance": {
+    "overall": 68.7791304347826,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Core candidate only. No complete notice inventory or content review, optional renderer or installed framework distribution, owner physical evidence or distribution approval. Licence expressions are metadata, SQLite declares LICENSE.txt rather than an expression; historical public-domain declaration remains bounded. Hosted timings not physical benchmarks.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_CORE_INVENTORY_NOTICE_GAP",
+  "artifacts": 0
+}

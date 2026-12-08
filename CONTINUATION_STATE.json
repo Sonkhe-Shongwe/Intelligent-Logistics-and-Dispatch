@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-IC26-CONSUMED-CORE-INVENTORY-IC27",
-    "parent_sha": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+    "id": "PACKAGE-02-IC27-CONSUMED-NOTICE-INVENTORY-IC28",
+    "parent_sha": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
     "date": "2026-12-08",
-    "scope": "IC26 terminal PASS consumed; current hosted core publish/recovery verified; new read-only inventory audit requested on same app tree.",
+    "scope": "IC27 core inventory passed; correct notice matching gap using same pinned package cache; request IC28.",
     "state": "HELD"
   },
   "phase": {
@@ -182,24 +182,25 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-CORE-PUBLISH-INVENTORY",
+    "id": "PACKAGE-02-EXACT-ARCHIVE-NOTICE-EVIDENCE",
     "status": "READY",
-    "scope": "Existing disposable current core publish inventory: exact runtime dependency mapping to pinned package cache, byte parity, classified complete candidate file set, package licence declarations and notice-candidate counts. Retain locked restore, core publish, synthetic integration and independent recovery. No distribution or legal clearance.",
-    "next_action": "Reconcile IC27 exact first attempt, P6_BOM_PACKAGE/FILE/PASS and retained package/recovery markers. Diagnose any unclassified output or mapping gap without silently permitting it. Match package licence declarations to historical rights review; actual notice content, optional renderer and owner distribution gates remain separate.",
+    "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance.",
+    "next_action": "Reconcile IC28 exact first attempt and notice records against historical P0.17-B and DependencyModel 78041-byte notice hash, exact SQLite declared LICENSE.txt and pinned archive identity. Preserve unknown notice-content/embedded rights as held; no repeated unchanged package runs. Consolidate remaining routing, human, physical and release decision boundaries after verification.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_26_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_27_RESULT.json",
+      "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
+      "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/continuation/MACRO_EXECUTION_V2.md",
-      "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md"
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
     ],
     "after": [
-      "IC26 exact first attempt PASS: locked 13 packages, five core/seven content, native parity, retained full integration, independent restart/restore and cleanup; no score change.",
-      "Add read-only hosted candidate inventory gate to existing IC27 publish lane; classify candidate files, compare resolved dependency bytes against pinned cache, count licence/notice metadata; no app tree change or distribution. PowerShell execution NOT_RUN."
+      "IC27 exact first attempt PASS: 23 candidate files, 13 pinned identities, 11 runtime assets and zero unclassified files; 13 licence declarations, retained dispatch and independent recovery, cleanup. Full file hashes recorded; no score change.",
+      "Historical DependencyModel THIRD-PARTY-NOTICES.TXT excluded by prior regex. Correct archive entry matching including exact declared file and hash/length evidence without publishing contents. PowerShell runtime NOT_RUN. No app tree change."
     ],
     "history": {
-      "commit": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+      "commit": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -548,10 +549,10 @@
   "integration_ci": {
     "authority": "D-218",
     "status": "REQUESTED",
-    "request_id": "INTEGRATION-CI-27",
+    "request_id": "INTEGRATION-CI-28",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+    "source_basis": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
     "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
     "additional_expenditure_zar": 0,
     "eligibility": {
@@ -562,18 +563,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+      "commit": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
     "last_consumed": {
-      "request_id": "INTEGRATION-CI-26",
-      "receipt": "docs/continuation/INTEGRATION_CI_26_RESULT.json",
+      "request_id": "INTEGRATION-CI-27",
+      "receipt": "docs/continuation/INTEGRATION_CI_27_RESULT.json",
       "result": "PASS",
-      "tested_head": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
-      "run_id": 48130916720
+      "tested_head": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
+      "run_id": 48132469924
     },
-    "scope": "Existing disposable current core publish inventory: exact runtime dependency mapping to pinned package cache, byte parity, classified complete candidate file set, package licence declarations and notice-candidate counts. Retain locked restore, core publish, synthetic integration and independent recovery. No distribution or legal clearance."
+    "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance."
   },
   "browser_ci": {
     "authority": "D-219",
