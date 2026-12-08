@@ -127,7 +127,8 @@ foreach($name in @('RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.
 }
 if((Get-FileHash -LiteralPath (Join-Path $out 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'NATIVE_OUTPUT'}
 if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $lock){throw 'LOCK_CHANGED'}
-if($Lane -ceq 'Integration' -and $request.request_id -ceq 'INTEGRATION-CI-20'){
+# Revalidate current core publication for the consolidated MX-07 handoff.
+if($Lane -ceq 'Integration' -and ($request.request_id -ceq 'INTEGRATION-CI-20' -or $request.request_id -ceq 'INTEGRATION-CI-23')){
     $candidate=Join-Path $scratch 'publish-candidate'
     Invoke-Checked $dotnet @('publish','RecoveryProof.csproj','--no-restore','--disable-build-servers','-c','Release','-r','win-x64','--self-contained','false','--output',$candidate,'-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false')
     $validator=Join-Path $root 'scripts/validate-development-publish.ps1'
