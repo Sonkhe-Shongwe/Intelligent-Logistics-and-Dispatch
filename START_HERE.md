@@ -4,7 +4,7 @@ Repository: `Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch`, branch `main`.
 
 1. Resolve live HEAD; read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json) and [protocol](docs/continuation/PROTOCOL.md).
 2. Reconcile authority, pending operations and evidence. Follow the live task's references and retrieve further context only as needed.
-3. Execute the highest-value authorised package; deliver product excellence under the current vision, approved specifications, decisions and acceptance framework.
+3. Execute the highest-value authorised integrated package in the [macro execution plan](docs/continuation/MACRO_EXECUTION_V2.md); use the scorecard's individual acceptance criteria, not a percentage quota.
 4. Verify and publish a meaningful non-force checkpoint against expected HEAD; synchronise affected authoritative documents and report earned acceptance, implementation, limitations, R0 and next action.
 
 [Document index](docs/INDEX.md) | [Product vision](docs/company/PRODUCT_VISION.md) | [Specifications](docs/specification/README.md) | [Decisions](docs/DECISIONS.md) | [Scorecard](docs/PROJECT_STATUS_CURRENT.md).

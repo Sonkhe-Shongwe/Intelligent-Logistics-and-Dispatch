@@ -83,19 +83,11 @@ The original 20 rows are retained exactly for traceability and existing document
 
 [Complete pre-D238 scorecard and engineering evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json).
 
-## Current evidence and pinnacle proposal | 8 December 2026
+## Current evidence and completion governance
 
-[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) exact application through slice 50, 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, ten actual images. [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md): preserved tick 15 and populated basemap at screenshot scope; exact build, repeated reliability, physical and aesthetic acceptance remain open. R4 paused for design discovery, not passed. [Prior slice chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/PROJECT_STATUS_CURRENT.md) retained. Original earned cells unchanged. P1–P6 16/23 = 69.6% derived aggregate; P0 separate. [Blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes 60/40 original/incremental excellence and 41.7% illustrative expanded acceptance at zero accepted E exits. Historical proposal before D244 adoption; current ledger below. No material P7 scope or release certified.
+D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) governs evidence and rebaselining. [Macro execution plan](continuation/MACRO_EXECUTION_V2.md) groups outstanding activities without changing their criteria or weights. No new material scope or release certification. Prior evidence and former intermediate scorecard text preserved at the [immutable pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md).
 
-## Completion governance
-
-The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) controls rebaselining. Maintain original accepted exit counts and archived score versions. For any proposed new scope, publish criteria, evidence mapping, weights and baseline bridge before adoption; record explicit owner decision before treating a weighted aggregate as official. Report original acceptance, approved excellence acceptance if adopted, weighted consolidated acceptance, source progress and verification separately; until adoption show proposed figures only. No double credit or invented partial points. Historical pre-D244 framework had zero whole E exits and illustrative 41.7%; D244 adopts the granular 60/40 measurement below. Original P1–P6 16/23 and P0 18/20 unchanged.
-
-## Current Pinnacle implementation checkpoint
-
-[Migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) consolidates slices 51–56, verified through CI46. CI38 benchmark relay gap and CI40 viewport failure consumed and corrected in CI39/CI41 respectively. CI46: 48 retained/operational groups, seven synthetic benchmark segments, three server oracles; 341 px visible map at both tested viewports; two actual analytics captures reviewed. Positive cost/recovery paths, human interaction, physical offline/integrated acceptance, live routing and release remain open. No new original or excellence credit. [Prior chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/0e05e1ff77a332d4c5f4b19dcea84dbccbdf3d1f/docs/PROJECT_STATUS_CURRENT.md) retained in Git.
-
-Slice 57 source consolidation: [analytics review](engineering/PINNACLE_ANALYTICS_REVIEW_SLICE_56.md#slice-57--positive-review-consolidation) adds targeted evidence navigation and positive-path assertions in the existing multi-stop fixture. Runtime pending; scores unchanged.
+[CI51](continuation/BROWSER_CI_51_RESULT.json) is latest consumed browser result: 48 groups, three independent server oracles, 11 captures, six actual images reviewed. E2-03 bounded runtime verified; narrower actual workbench capture requirement remains. CI50 E2-02 and CI48 E1-03 accepted; CI49 failure consumed. Prior [migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md), [CI47](continuation/BROWSER_CI_47_RESULT.json), [CI48](continuation/BROWSER_CI_48_RESULT.json), [CI49](continuation/BROWSER_CI_49_RESULT.json), [CI50](continuation/BROWSER_CI_50_RESULT.json) remain evidence. Owner observation, physical offline, target-device, live routing and release gates unchanged.
 
 ## D244 uniform accountability v1.0
 
@@ -127,7 +119,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
 | E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | PASS | 2.40 / 0.96 | [CI50](continuation/BROWSER_CI_50_RESULT.json) |
-| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | SOURCE_READY | 2.40 / 0.96 | [Slice 60](engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md); fresh browser/visual evidence pending |
+| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | ACTIVE | 2.40 / 0.96 | [CI51](continuation/BROWSER_CI_51_RESULT.json) bounded PASS; actual narrow workbench captures pending in MX-01 |
 | E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | OPEN | 2.40 / 0.96 | Evidence pending |
@@ -167,21 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | E2-02 design primitives; CI50 PASS |
-| Current | E2-03 workspace coherence source ready; E1-04 human evidence open |
-| Next | E2-03 verification, E2-04 accessible states; E1-05 decision-ready material boundaries; E6-01 broader connected profiles; E1-04 consolidated human measurements under D240 |
-| Movement | Original 69.5652% unchanged; Pinnacle 23.20% to 25.60%; E2 20% to 40%; overall 51.0191% to 51.9791% (+0.96 pp); no rebaseline |
-| Source and verification | Slice 59 CI50 verified, 48 groups, 3 server oracles, six actual renders reviewed; slice 60 source ready; human/physical and live routing open |
-| R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
+| Completed since prior checkpoint | CI51 bounded verification and documentation consolidation; no new scored exit |
+| Active package | [MX-01 unified operational experience](continuation/MACRO_EXECUTION_V2.md), E2-03/E2-04/E3-01/E3-03, potential +3.84 overall pp |
+| Current steps | E2-03 runtime PASS, wide captures reviewed; narrow actual workbench renders outstanding. E2-04 accessibility and E3-01/E3-03 shell/continuity work next |
+| Movement | Original 69.5652%, Pinnacle 25.60%, E1 60%, E2 40%, E3 0%, overall 51.9791% unchanged (+0.00 pp); no rebaseline |
+| Source and verification | CI51 PASS at exact application, 48 groups, three oracles, six actual images reviewed; no product source changes in cleanup |
+| R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
-Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.
-
-D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) now accepted through CI48. E1-03 before/current 40% / 60%, project 50.2191% / 51.0191%, +0.80 pp. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance. E6-01 not scored to avoid overlap.
-
-Slice 59 source: unified design primitives and bounded current-variant trusted pointer measurement preparation. E2-02 remains 1/5 (20%) phase, E1-04 remains open, project unchanged 51.0191%. [Package](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md). No new acceptance pending runtime/visual and full matched evidence.
-
-Slice 59 correction: static readback identified a later legacy palette override; source corrected after CI49 started. CI49 is tied to the earlier revision; corrected source requires distinct verification after result consumption. E2-02 remains SOURCE_READY, no additional acceptance.
-
-CI49 [failure receipt](continuation/BROWSER_CI_49_RESULT.json): exact previous source failed palette predicate on Overview; 28 retained checks passed, no operational/scale/multi group completion. Corrected source and bounded evidence relay ready, no E2-02 credit. Prior CI48 acceptance preserved.
-
-CI50 [receipt](continuation/BROWSER_CI_50_RESULT.json) accepted E2-02 (+0.96 overall pp). Six actual images reviewed, 11 captured. [Slice 60](engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md) source ready; E2-03 not yet credited. Trusted pointer entry was 1 action, 0 fields, 40 ms automated current variant, not matched human improvement.
+[Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

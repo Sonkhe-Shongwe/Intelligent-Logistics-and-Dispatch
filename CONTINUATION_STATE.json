@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-03-SLICE60-CI51",
-    "parent_sha": "043d09c029413889edb9da1a835dca058dcee1e9",
+    "id": "MACRO-V2-DOCUMENT-CLEANUP-CI51",
+    "parent_sha": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
     "date": "2026-12-08",
-    "scope": "CI50 accepted E2-02; slice 60 source ready, CI51 requested, no new E2-03 credit.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "Focused documentation consolidation; CI51 consumed; no new scored exit or application source changes. MX-01 routed.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,51 +182,27 @@
     ]
   },
   "task": {
-    "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
+    "id": "MX-01-UNIFIED-OPERATIONAL-EXPERIENCE",
     "status": "READY",
-    "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Consume CI51 terminal result, review fresh settings, resource, planning, journey, analytics actual captures and retained checks, award E2-03 only if demonstrated. E1-04 human evidence open. No CI50 replay.",
+    "scope": "Integrated E2-03/E2-04/E3-01/E3-03 work within D238–D244, existing stack/R0, no material scope or provider admission. Independent acceptance criteria retained.",
+    "next_action": "Execute MX-01 integrated package: capture remaining actual narrow workbench renders, verify accessibility states, shared clock/shell/selection and state continuity; combine compatible source work and tests into one existing R0 lane. Score four exits individually; potential +3.84 pp, current 51.9791%. Do not replay CI51 or owner-local holds. E1-04/E1-05 and physical/provider/release gates retained.",
     "read": [
+      "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
-      "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
-      "docs/engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md",
-      "docs/continuation/BROWSER_CI_48_RESULT.json",
-      "docs/engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md",
-      "docs/continuation/BROWSER_CI_49_RESULT.json",
-      "docs/continuation/BROWSER_CI_50_RESULT.json",
-      "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md"
+      "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md",
+      "docs/continuation/BROWSER_CI_51_RESULT.json"
     ],
     "after": [
-      "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
-      "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit.",
-      "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged.",
-      "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit.",
-      "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift.",
-      "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes.",
-      "Browser CI38 terminal PASS consumed; 28 retained checks, 7 operational, 5 scale, 8 multi groups, three oracles. Zero E1 measurements in published log due to C# output allowlist; fixed narrow typed relay and required exact expected records after passing groups. No E1 or phase credit.",
-      "CI39 PASS consumed: all seven bounded scripted task segments verified; slice 51 map/clock/inbox source prepared, no runtime or acceptance credit.",
-      "CI40 FAIL consumed at exact HEAD; 28 retained pass, two actual captures reviewed, initial visible map regression 16/27 px. Compact four-column clock feedback and controls, responsive fallback; assertions untouched, no acceptance credit.",
-      "CI41 PASS consumed, 341 px visible at both widths; three actual captures inspected. Slice 52 one-action read-only draft and stale comparison guard prepared; runtime pending; no acceptance credit.",
-      "CI42 PASS consumed; 48 checks, three oracles, seven metrics, assisted read-only path verified. Slice 53 exact departure facts and contextual review source prepared; no acceptance credit.",
-      "CI43 PASS consumed; 48 checks, seven metrics, three oracles, two actual captures. Slice 54 direct paused assignment review and stage-specific guidance source prepared; no acceptance credit.",
-      "CI44 PASS consumed; 48 checks, seven metrics, three oracles, two actual captures. Slice 55 explicit custody quantity helper and projected balance review source published; no acceptance credit.",
-      "CI45 PASS consumed; 48 checks, seven metrics, three oracles, two analytics captures. Slice 56 scoped evidence review actions prepared; no acceptance credit.",
-      "CI46 PASS consumed; 48 checks, seven metrics, three oracles, two analytics captures. Owner requested migration. Slices 51–56 consolidated; original scores unchanged. Positive cost/recovery and E1 human/material acceptance open.",
-      "Slice 57 source: cost review opens scoped trip evidence with focus and clears prior cost confirmation; existing multi-stop fixture asserts both positive paths, exact IDs, unchanged KPI cohort and server facts. Runtime pending; no credit.",
-      "D244 adopted uniform 60/40 granular scoring; CI47 PASS consumed, E7-02 verified. Original 16/23 unchanged; scorecard owns baseline and activities. Next E1-03; no material scope authority.",
-      "Document-health CI08 PASS consumed: 909 files, 2717 links, 106 requirements, P0 18/20, both negative checks. E1-03 source: one direct Resources entry with secondary reference/custody routes, exact existing vehicle/driver links with no automatic administration or mutations. Runtime pending.",
-      "CI48 first attempt PASS; 48 groups, 3 oracles, 7 scripted segments, 10 captures (resources and tower reviewed), cleanup. E1-03 accepted, E1 3/5=60%, E 23.20%, overall 51.0191% (+0.80 pp), original 16/23 unchanged. Human, physical and live provider open.",
-      "Slice 59 shared navy/teal design primitives, retained reflow checks with palette assertions, trusted pointer measurement for current resource entry. Source only; D244 unchanged 51.0191%.",
-      "Static readback exposed old later body palette declarations overriding shared design tokens. Removed legacy override without altering geometry; CI49 already running at earlier head, correction untested, no new lane until consumed.",
-      "CI49 actual FAIL at PINNACLE_SHARED_DESIGN_OVERVIEW, 28 retained, compile/restore/syntax pass, two captures, cleanup. Corrected prior palette; added fixed-schema trusted-input relay and Settings capture, preserve disabled link styling. No score change.",
-      "CI50 PASS consumed, E2-02 accepted, overall 51.9791%, E2 40%, Pinnacle 25.6%; slice 60 coherence source ready, no credit until verified."
+      "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
+      "CI51 PASS consumed: 48 groups, three oracles, 11 captures (six reviewed), bounded workbench and navigation verification. E2-03 actual narrow workbench captures open; no credit or rebaseline.",
+      "Macro execution v2.0 grouped 30 remaining activities (29.76 overall pp) under existing D238/D244. No additional authority, product source changes, owner local operation or new CI request. Next MX-01."
     ],
     "history": {
-      "commit": "cd9991fe735875283d1f18c6fef926f8edce6088",
+      "commit": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -593,7 +569,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-51",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -611,7 +587,13 @@
       "commit": "043d09c029413889edb9da1a835dca058dcee1e9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
+    "run_id": 48033060957,
+    "job_id": 147362738335,
+    "receipt": "docs/continuation/BROWSER_CI_51_RESULT.json",
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

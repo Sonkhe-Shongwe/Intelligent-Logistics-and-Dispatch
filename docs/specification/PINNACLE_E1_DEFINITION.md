@@ -168,16 +168,4 @@ The existing browser controller now emits seven bounded E1_BASELINE segments cov
 
 ## Current bounded refinement evidence
 
-[Migration checkpoint](../continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) and [CI46 receipt](../continuation/BROWSER_CI_46_RESULT.json) consolidate slices 51–56 and matched technical measurements. Earlier instrumentation status is historical; hosted segments verified, human interaction and material admissions open. E1 not accepted; original obligations and scores unchanged.
-
-Slice 57 source extends the bounded analytics review paths and exact-scope/no-mutation assertions; see [review evidence](../engineering/PINNACLE_ANALYTICS_REVIEW_SLICE_56.md#slice-57--positive-review-consolidation). Fresh runtime and human evidence pending; no admission or score change.
-
-D244 adopts granular measurement only; E1-01/02 passed, E1-03 active, E1-04/05 open at adoption. The [scorecard](../PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) owns current status and weights. A5 illustrative-only wording above is historical; A1–A4 material boundaries remain. CI47 verifies positive analytics review, not human task completion.
-
-E1-03 source ready: [slice 58](../engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) reduces top-level resource entry steps and links exact authorised reference records to existing operational inspector. No runtime or new acceptance until verified.
-
-E1-03 accepted under D244 on [CI48](../continuation/BROWSER_CI_48_RESULT.json): integrated resource navigation/read-only exact review and preserved functionality; E1 now 3/5, 60%. E1-04 matched full tasks and human evidence remain open; E1-05 material boundaries remain. E6-01 not double scored.
-
-E1-04 preparation in [slice 59](../engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md): current-variant trusted pointer resource entry instrumentation. Not a matched old/new benchmark or full human-task result. Consolidated human evidence remains open; independent E2-02 source may progress.
-
-CI50 bounded trusted pointer entry verified one action, zero fields, 40 ms automated current-variant only; E1-04 still requires matched full human evidence.
+D244 adopted granular measurement; E1-01/02/03 passed (E1-03 [CI48](../continuation/BROWSER_CI_48_RESULT.json)); full E1 phase remains open. E1-04 full matched human interaction and E1-05 material decisions remain outstanding. A5 earlier illustrative wording is historical; A1–A4 admission limits remain. [CI47](../continuation/BROWSER_CI_47_RESULT.json) verified positive analytics review; [CI51](../continuation/BROWSER_CI_51_RESULT.json) has seven scripted segments and one trusted pointer entry (1 action, 0 fields, 56 ms, current automated variant only). No human improvement or matched baseline inferred. [Scorecard](../PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) is authoritative; [macro plan](../continuation/MACRO_EXECUTION_V2.md) groups independent work and consolidates owner tests. E6-01 not double scored. [Earlier detailed chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/specification/PINNACLE_E1_DEFINITION.md) preserved.

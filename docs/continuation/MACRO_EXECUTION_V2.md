@@ -1,0 +1,35 @@
+# Macro execution v2.0 | Integrated delivery plan
+
+8 December 2026. Scheduling refinement under existing D238 and D244, following owner discussion of efficient macro movements and request for documentation cleanup. Not a new approval of material scope, dependency, provider, unattended writes, spending or release. The [scorecard](../PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) remains the sole live score/status/criteria authority; this document owns grouping and execution mechanics only. MX identifiers avoid collision with historical M-series functional phases.
+
+## Execution queue
+
+Group compatible activities into meaningful integrated packages. Prioritise dependencies, risk, user value and executable evidence over order or a percentage quota. Typically 3–5 related activities per batch where safe; smaller fixes or staged higher-risk packages permitted. Target roughly 2–5 overall pp only as a planning ambition; no credit for source, documentation, elapsed work or a failed gate. Original criteria and weights remain fixed. A package may earn independently supported partial results, never an automatic aggregate credit; no double counting, no weakened test, no repeated unchanged CI.
+
+| Package | Activities (fixed D244 IDs) | Potential overall pp | Projected total* | Delivery objective |
+| --- | --- | ---: | ---: | --- |
+| MX-01 Unified operational experience | E2-03, E2-04, E3-01, E3-03 | +3.84 | 55.82% | Complete narrow actual captures, accessibility primitives, shared shell/clock/selection and history/refresh continuity; separate per-exit evidence. |
+| MX-02 Frontend engineering foundation | E3-02, E3-04, E3-05 | +2.88 | 58.70% | Existing stack separation; request freshness and failure contracts, locked regression and non-destructive rollback. Material architecture change held. |
+| MX-03 Intelligent dispatch and automation | E5-04, E5-05 | +2.88 | 61.58% | Read-only preparation and freshness, full assisted workflow, explicit material commands; restart/idempotency independent oracle. |
+| MX-04 Integrated network and assets | E6-01, E6-02, E6-03, E6-04, E6-05 | +4.00 | 65.58% | Connected profiles, inventory/custody links, identity, scoped admin and integrated reconciliation; no overlap with E1-03. |
+| MX-05 Advanced operational intelligence | E7-03, E7-04, E7-05 | +2.40 | 67.98% | Grain, comparable cost/service/recovery, scope and exports, unknowns and independent reconciliation. |
+| MX-06 Road routing and movement | E4-01, E4-02, E4-03, E4-04, E4-05 | +7.20 | 75.18% | Decision-ready R0/licence/restriction evidence and fixture contracts first; specific routing admission and physical/live gates held. |
+| MX-07 Integrated excellence and closure | E1-04, E1-05, E2-05, E8-01, E8-02, E8-03, E8-04, E8-05 | +6.56 | 81.74% | Consolidated matched usability, material decisions, accessibility/physical/owner review and separate release decision. Prepare decisions earlier as needed; do not defer dependencies. |
+
+*Illustrative starting baseline 51.9791% at this cleanup (CI51 consumed, E2-03 still open for missing actual narrow workbench renders). 30 outstanding Pinnacle IDs, +29.76 overall pp, then seven remaining original exits +18.260869565 pp to 100%. These frozen projections assume all named exits eventually pass, no regressions, and no intervening original credit. They are not a live score, timeline or dependency order. Recompute live forecasts from the scorecard; preserve historical basis.
+
+## Original exit alignment
+
+P3 A/B (+5.217391 pp) map primarily to MX-06 with MX-01 shared map experience; approved basemap remains distinct from routing admission. P4 D (+2.608696 pp) maps to MX-07 physical offline/reconnect and applicable recovery work. P5 D (+2.608696 pp) maps to MX-04/MX-05 and MX-07 physical national workload. P6 A/B/C (+7.826087 pp) map to packaging/rights/rehearsals under MX-02/MX-07 and separately authorised release decision. These are coordination links only: original [phase pathway](../specification/PHASE_WORKFLOW.md) governs exact exits. No credit from related E criteria alone.
+
+## Work and verification loop
+
+1. Read live state and scorecard; consume terminal pending results. Define package outcome, independent acceptance matrix and dependencies. Carry current known gaps and historical limits forward.
+2. Implement related source changes in coherent, reversible commits; use targeted static checks and existing tools before hosted verification. Where execution allows, progress other authorised package work without replaying an active run or claiming evidence from the wrong revision.
+3. Use one appropriate existing R0 CI lane for compatible changes; consolidate functional, browser and process checks where the existing lane supports them. Verify public/free eligibility, exact source tree and zero conflicting active runs. Preserve pinned tooling, private data, immutable IDs and explicit authorisation. Record exact failure and isolate it; do not silently discard valid unrelated evidence or reuse evidence invalidated by subsequent changes.
+4. Assess each criterion against independent evidence; only demonstrated PASS earns fixed credit. Actual captures are inspected where required, source is not runtime, automated input is not human evidence, hosted scale is not physical performance. Human/owner and physical testing consolidated under D240; no routine owner rebuild per feature.
+5. Publish interruption-safe checkpoint and synchronise affected authoritative docs once per meaningful batch. Report prior/current/delta overall, original, Pinnacle and active phases; completed/current/next activity IDs with values, package potential vs earned, exact receipts and blockers, R0. If no credit, say why. Continue independent authorised work until genuine boundary; no waiting-only loops when useful independent work remains.
+
+## Immediate routing
+
+MX-01 is next. CI51 already passed bounded runtime; gather actual narrow planning/journey/resources/analytics/settings captures as part of its consolidated verification, not a standalone rerun. Implement E2-04 contrast/focus/keyboard/zoom/reduced-motion evidence and E3-01/E3-03 shared shell, state/clock/selection continuity with direct independent assertions. Evaluate all four exits separately. E1-04/E1-05 and routing/provider/physical/owner limits retained; prepare decisions when needed, not all at final closure. No provider activation or new dependency inferred. 
