@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-47",
-  "source_basis": "6a436b31dc94e28174059f88532a7d67eed99e09",
-  "source_tree": "7b31bbeecb0cbf4a3f265986c3c79c4737ca192d",
-  "scope": "Pinnacle slice 57 positive cost/recovery review, exact evidence rows and focus, unchanged cohort and server facts; existing retained viewport, baseline and synthetic regression groups. No live provider or owner data.",
+  "request_id": "BROWSER-CI-48",
+  "source_basis": "052b226fb2b28222004188df14c623868da92780",
+  "source_tree": "04e9a3cb3cd8fe3c89debe7fbc516dc9cf107c80",
+  "scope": "Slice 58 resource workflow: direct Resources entry, retained reference routes, exact vehicle/driver inspection, no material mutation, server facts, unchanged first-view, viewport, identity and prior regression checks. No live provider/owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
