@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-02-PREP-DURING-CI53",
-    "parent_sha": "7af2a1e3842625d12a6f65d66e768ca5501d44f4",
+    "id": "MX-01-CI53-CONSUMED-MX02-NAVIGATION",
+    "parent_sha": "0dfb2a3b9c53f5ba401e56c09667b49427225e65",
     "date": "2026-12-08",
-    "scope": "Independent navigation review boundary source; CI53 still targets earlier source; no new lane or acceptance.",
+    "scope": "CI53 consumed, E2-03 accepted; navigation event freshness corrected and bounded mock assertions passed; latest runtime verification pending.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX-01-UNIFIED-OPERATIONAL-EXPERIENCE",
+    "id": "MX-02-FRONTEND-ENGINEERING-FOUNDATION",
     "status": "READY",
-    "scope": "Integrated E2-03/E2-04/E3-01/E3-03 work within D238–D244, existing stack/R0, no material scope or provider admission. Independent acceptance criteria retained.",
-    "next_action": "Consume CI53 run 48035914499 at 7af2a1e3842625d12a6f65d66e768ca5501d44f4 and exact source tree, assess MX-01 exits independently. MX-02 navigation review boundary source is newer and untested; verify affected navigation evidence on a subsequent compatible tree. Continue MX-02 request contracts and component boundaries; no CI53 replay or new lane until consumed.",
+    "scope": "E3-02/E3-04/E3-05 within D238-D244; reverify E3-01/E3-03 and close E2-04 with actual zoom/control evidence when compatible.",
+    "next_action": "Continue MX-02 request ownership and component separation, synthetic delayed-response/access-loss tests and non-destructive rollback. Include prior E3-01/E3-03 assertions on compatible source and actual zoom/control contrast for E2-04 when feasible. CI53 consumed; do not replay. One existing R0 lane only after eligibility and active-run reconciliation.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -197,7 +197,8 @@
       "docs/continuation/BROWSER_CI_51_RESULT.json",
       "docs/engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md",
       "docs/continuation/BROWSER_CI_52_RESULT.json",
-      "docs/engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md"
+      "docs/engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md",
+      "docs/continuation/BROWSER_CI_53_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -205,10 +206,12 @@
       "Macro execution v2.0 grouped 30 remaining activities (29.76 overall pp) under existing D238/D244. No additional authority, product source changes, owner local operation or new CI request. Next MX-01.",
       "MX-01 source ready: narrow reflow and captures, bounded WCAG-target audit, exact shared active selection and shell/history continuity assertions. No new acceptance; +3.84 pp potential.",
       "CI52 failed at C# compilation (checked reserved keyword). No browser checks ran. Corrected @checked, added explicit reverse selection read-only assertions; JS source and controller parsed locally in tool runtime (controller import stripped/wrapped for syntax only). No acceptance movement.",
-      "MX-02 independent preparation: consolidate three contextual navigation callbacks into one authorised route-scoped boundary; JS parse passed. CI53 still exact earlier source, consume result first. No new credit or lane."
+      "MX-02 independent preparation: consolidate three contextual navigation callbacks into one authorised route-scoped boundary; JS parse passed. CI53 still exact earlier source, consume result first. No new credit or lane.",
+      "CI53 PASS exact earlier tested revision; 48 retained groups, three server oracles, 16 captures, ten actual workspace images reviewed. E2-03 accepted; E2-04 actual zoom/contrast still held; E3-01/E3-03 pass older tree only, reverify changed navigation. D244 11/40, original 16/23, overall 52.9391%.",
+      "MX-02 hashchange event freshness guard, full JS parse and 3/3 mock assertions; no runtime or new credit."
     ],
     "history": {
-      "commit": "7af2a1e3842625d12a6f65d66e768ca5501d44f4",
+      "commit": "0dfb2a3b9c53f5ba401e56c09667b49427225e65",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -575,7 +578,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-53",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -593,7 +596,15 @@
       "commit": "5956e87ce366bedf4da7f4ff3c0f36090ca292a5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "7af2a1e3842625d12a6f65d66e768ca5501d44f4",
+    "tested_tree": "e3080469d9bf724b481bc1b3f141f2714688a29d",
+    "run_id": 48035914499,
+    "job_id": 147372520375,
+    "receipt": "docs/continuation/BROWSER_CI_53_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED_ONE_EXIT"
   },
   "milestone_ci": {
     "authority": "D-220",

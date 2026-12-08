@@ -14,3 +14,7 @@ WCAG 2.2 target reference: https://www.w3.org/TR/WCAG22/ (1.4.3, 1.4.4, 1.4.10, 
 ## CI52 correction
 
 [CI52 receipt](../continuation/BROWSER_CI_52_RESULT.json): compilation failed at line 154 of CiShellBrowser.cs, CS1003/CS1525/CS1026, reserved keyword checked in anonymous object. Corrected to @checked, preserving fixed JSON field and validation. No runtime tests executed. Strengthened reverse board-to-tower selection test by clearing prior selection, inspecting exact journey in desk and verifying rendered tower identity and unchanged server facts. Both JS sources parsed (controller import removed and body wrapped for syntax check only); C# compilation and runtime still require hosted verification. No new credit, no changed acceptance criteria.
+
+## CI53 disposition
+
+[CI53 receipt](../continuation/BROWSER_CI_53_RESULT.json): PASS, 48 retained groups, three server oracles, 16 captures. Ten actual desktop/narrow workspace captures reviewed. E2-03 accepted; E2-04 held actual zoom and broader contrast. E3-01 and E3-03 direct assertions passed on the tested revision; newer route-scoped navigation change requires reconfirmation before awarding these exits. No new original exit or physical/provider proof.

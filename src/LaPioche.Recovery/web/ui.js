@@ -181,7 +181,10 @@ function navigateWorkspaceReview(route,review){
     pendingWorkspaceReview={route,review};
     location.hash="#"+route;
 }
-window.addEventListener("hashchange",()=>{
+window.addEventListener("hashchange",event=>{
+    // Several hash changes can queue before delivery. Never consume a newer
+    // review on an older event, or render/focus an intermediate route.
+    if(new URL(event.newURL).hash!==location.hash)return;
     const intent=pendingWorkspaceReview;pendingWorkspaceReview=null;
     renderScreen(true);
     if(intent&&current==="ready"&&location.hash==="#"+intent.route&&!$(intent.route).hidden)intent.review();
