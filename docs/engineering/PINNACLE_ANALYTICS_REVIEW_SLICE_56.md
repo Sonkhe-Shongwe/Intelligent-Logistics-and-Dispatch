@@ -9,3 +9,8 @@ Added browser assertions for exact filtered service review, empty/unavailable di
 ## CI46 verification
 
 [CI46 receipt](../continuation/BROWSER_CI_46_RESULT.json): scoped service review, empty/unavailable controls, first-view and viewport gates, 48 checks, seven E1 records and three oracles passed. Two actual analytics captures inspected. Positive-path cost/recovery review remains unverified. No new acceptance.
+
+
+## Slice 57 | Positive review consolidation
+
+Cost review now opens and focuses the filtered trip records, clears any prior cost confirmation and scrolls to evidence, rather than merely focusing the mode button. Recovery retains its exact evidence focus. Existing closed two-stop synthetic journey is reused to assert enabled controls, exclusive panes, selected route IDs, two recovery rows, unchanged facility/lot and KPI cohort, unchanged server snapshot facts (tick, orders, trips, multi-routes, recovery, cost versions, stock). Existing cost-save and recovery operations remain unchanged; no new material commands. Source review only; fresh browser execution required. FR-14-01–03 and FR-16-02 remain unchanged; no new original or E1 acceptance credit.

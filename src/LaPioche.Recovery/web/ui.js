@@ -1359,7 +1359,8 @@ function openAnalyticsReview(kind){
         renderBiOrderRecords();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;
         $("bi-order-scope").focus();$("bi-order-scope").scrollIntoView({block:"center"});
     }else if(kind==="cost"&&f?.hasCosts){
-        setWorkbenchMode("bi",biModes,"cost");$("bi-view-cost").focus();
+        $("bi-cost-confirm").checked=false;setWorkbenchMode("bi",biModes,"cost");$("bi-trip-detail").open=true;
+        $("bi-trip-detail").querySelector("summary").focus();$("bi-trip-detail").scrollIntoView({block:"start"});
     }else if(kind==="recovery"&&f?.hasRecovery){
         $("bi-cost-confirm").checked=false;setWorkbenchMode("bi",biModes,"recovery");$("bi-recovery-detail").open=true;
         $("bi-recovery-detail").querySelector("summary").focus();$("bi-recovery-detail").scrollIntoView({block:"start"});

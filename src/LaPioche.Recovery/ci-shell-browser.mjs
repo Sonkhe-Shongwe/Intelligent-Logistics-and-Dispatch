@@ -235,6 +235,19 @@ try {
         need(typeof tripCsv==="string"&&tripCsv.trim().split(/\r?\n/).length===2&&tripCsv.includes('"Two-stop"')&&tripCsv.includes('"2182.40"'),"MULTI_BI_TRIP_CSV");
         await choose("bi-facility",route.facility);
         await waitExpr(text("bi-closed","1 / 1"),"MULTI_BI_ORIGIN_FILTER");
+        // Review actions are read-only; exercise both enabled paths on the existing closed journey fixture.
+        const reviewSnapshot=()=>evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify({tick:d.tick,orders:d.orders,trips:d.trips,multiRoutes:d.multiRoutes,recovery:d.recovery,costVersions:d.costVersions,stock:d.stock}))');
+        const reviewBefore=await reviewSnapshot();
+        const reviewCohort=await evaluate('JSON.stringify(["bi-facility","bi-lot","bi-scope-count","bi-demand","bi-delivered","bi-closed","bi-cost-km"].map(id=>{const e=document.getElementById(id);return e.tagName==="SELECT"?e.value:e.textContent}))');
+        need(await evaluate('!document.getElementById("bi-cost-review").disabled&&!document.getElementById("bi-recovery-review").disabled'),"PINNACLE_POSITIVE_REVIEW_READY");
+        await evaluate('document.getElementById("bi-cost-confirm").checked=true');
+        await click("bi-cost-review");
+        need(await evaluate('!document.getElementById("bi-pane-cost").hidden&&document.getElementById("bi-pane-service").hidden&&document.getElementById("bi-pane-recovery").hidden&&document.getElementById("bi-view-cost").getAttribute("aria-pressed")==="true"&&document.getElementById("bi-trip-detail").open&&document.activeElement===document.querySelector("#bi-trip-detail summary")&&!document.getElementById("bi-cost-confirm").checked&&document.querySelectorAll("#bi-trips tr").length===1&&document.querySelector("#bi-trips tr").cells[0].textContent==='+JSON.stringify(route.id)),"PINNACLE_COST_REVIEW_EXACT");
+        await click("bi-recovery-review");
+        need(await evaluate('!document.getElementById("bi-pane-recovery").hidden&&document.getElementById("bi-pane-cost").hidden&&document.getElementById("bi-pane-service").hidden&&document.getElementById("bi-view-recovery").getAttribute("aria-pressed")==="true"&&document.getElementById("bi-recovery-detail").open&&document.activeElement===document.querySelector("#bi-recovery-detail summary")&&[...document.querySelectorAll("#bi-recovery-rows tr")].length===2&&[...document.querySelectorAll("#bi-recovery-rows tr")].every(r=>r.cells[0].textContent==='+JSON.stringify(route.id)+')'),"PINNACLE_RECOVERY_REVIEW_EXACT");
+        need(await evaluate('JSON.stringify(["bi-facility","bi-lot","bi-scope-count","bi-demand","bi-delivered","bi-closed","bi-cost-km"].map(id=>{const e=document.getElementById(id);return e.tagName==="SELECT"?e.value:e.textContent}))')===reviewCohort,"PINNACLE_REVIEW_COHORT_UNCHANGED");
+        need(await reviewSnapshot()===reviewBefore,"PINNACLE_REVIEW_NO_MUTATION");
+        await click("bi-view-service");
         console.log("P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI");
         stage="M08_UNIFIED_COST_HISTORY";
         await choose("bi-cost-plan",route.id);
