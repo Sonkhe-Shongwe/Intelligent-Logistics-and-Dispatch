@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX07-CONSOLIDATED-INTEGRATION-CI24",
-    "parent_sha": "b682926d43e310f3379a97e9880ce868c16466a4",
+    "id": "MX06-MX07-ROUTING-DECISION-READY-IC24-PENDING",
+    "parent_sha": "4db08df7285db6f541c457ad5495aab4cab04285",
     "date": "2026-12-08",
-    "scope": "Request current-source consolidated integration on CI79 app tree, with sampler verification; no owner or routing execution.",
+    "scope": "New upstream Windows wrapper evidence and decision-ready routing/physical sequencing; IC24 original request preserved, no app changes or additional lane.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact INTEGRATION-CI-24. Require compile, P6_PUBLISH_PASS, full integration and independent process markers, TARGET_SAMPLER_PASS; on failure isolate actual stage, on PASS consolidate physical readiness and obtain appropriate routing disposition before owner-local read-only entry. D245 production routing hold unchanged. No physical or release credit.",
+    "next_action": "Consume exact INTEGRATION-CI-24 at 4db08df7285db6f541c457ad5495aab4cab04285. Require compile, core publish, independent process and sampler marker. On PASS ask for explicit temporary routing deferral for existing-core physical entry (recommended), or separate bounded hosted feasibility scope after current entitlement/terms evidence. D245 production routing remains held. If failed diagnose actual stage. No new owner-local execution until routed.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -226,7 +226,8 @@
       "CI77 exact PASS consumed at b4c75c64, before bounded inventory API source. 64 cases, 48 groups, 21 captures generated, stable journey options marker. Login nodes 26,607 (−61.2% vs CI72), pace-60 24,136 (−52.8%); map 46,101, host allocation 35,875,184 bytes. No physical claim or score movement. Bounded inventory API source pending CI78; existing UI unchanged.",
       "CI78 exact PASS bounded API marker, 64 cases, 48 groups, 21 captures generated. Login 26,609 nodes; pace-60 30,078; extra oracle reads and GC confound host allocations 38,489,536 bytes. UI now uses compact summary, bounded general and lot history pages, latest/older, route/access release and stale summary clear; adapted syntax and compact projection check pass; CI79 runtime pending. No score change.",
       "CI79 still active when consolidated physical measurement prepared: read-only numeric Windows sampler, bounded durations and staged evidence, no new dependencies or material writes. Windows parser/runtime NOT_RUN; no physical/peak/whole-browser claim. Existing CI79 source and request preserved. No score change.",
-      "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree."
+      "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree.",
+      "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
