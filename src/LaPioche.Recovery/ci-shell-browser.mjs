@@ -395,6 +395,14 @@ try {
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
+        // Trusted pointer input through the existing CDP connection, not a human usability result.
+        const startedResource=performance.now();
+        const point=await evaluate('(()=>{const a=document.querySelector(\'#workspace-nav a[href="#resources"]\'),r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return r.width>0&&r.height>0&&a.contains(document.elementFromPoint(x,y))?{x,y}:null})()');
+        need(point!==null,"PINNACLE_RESOURCE_VISIBLE_TARGET");
+        await command("Input.dispatchMouseEvent",{type:"mousePressed",...point,button:"left",clickCount:1});
+        await command("Input.dispatchMouseEvent",{type:"mouseReleased",...point,button:"left",clickCount:1});
+        await waitExpr(screenIs("resources"),"PINNACLE_TRUSTED_RESOURCE_ENTRY");
+        console.log("E1_TRUSTED_INPUT "+JSON.stringify({task:"open_resources",variant:"slice_59",deliberatePointerActions:1,manualFields:0,elapsedMs:Math.round(performance.now()-startedResource),scope:"automated_current_variant_only"}));
         await evaluate('document.querySelector(\'#workspace-nav a[href="#analytics"]\').focus()');
         await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
         await command("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
@@ -404,6 +412,7 @@ try {
             for(const route of routes){
                 await screen(route);
                 need(await evaluate('document.documentElement.scrollWidth<=innerWidth+2 && document.querySelectorAll("#workspace-nav a[aria-current=page]").length===1'),"OP_REFLOW_"+route.toUpperCase());
+                need(await evaluate('(()=>{const b=getComputedStyle(document.body),nav=getComputedStyle(document.querySelector(".sidebar")),active=getComputedStyle(document.querySelector("#workspace-nav a[aria-current=page]"));return b.getPropertyValue("--accent").trim()==="#11665c"&&nav.backgroundColor==="rgb(16, 31, 50)"&&active.backgroundColor==="rgb(37, 71, 98)"&&active.borderLeftColor==="rgb(100, 197, 189)"})()'),"PINNACLE_SHARED_DESIGN_"+route.toUpperCase());
             }
         }
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});

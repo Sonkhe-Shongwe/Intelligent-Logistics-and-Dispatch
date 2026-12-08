@@ -126,7 +126,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E1-04 Matched interaction evidence | Compare representative full tasks, deliberate actions, manual entries, errors and elapsed time; distinguish human vs scripted; meet targets or approved exceptions. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
-| E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | SOURCE_READY | 2.40 / 0.96 | [Slice 59](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md); browser pending |
 | E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
@@ -168,7 +168,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed since prior checkpoint | E1-03 workflow rationalisation; CI48 PASS |
-| Current | E1-04 matched interaction evidence; existing segments not full human tasks |
+| Current | E1-04 measurement preparation (human evidence open); independent E2-02 shared design source ready |
 | Next | E1-05 material decisions; E2-02 design primitives; E6-01 distinct broader connected-profile scope; E1-04 human measurements consolidated under D240 |
 | Movement | Original unchanged 69.5652%; Pinnacle 21.20% to 23.20%; E1 40% to 60%; overall 50.2191% to 51.0191% (+0.80 pp); no new rebaseline |
 | Source and verification | Slice 58 hosted verified, 48 groups, 3 server oracles, 2 actual renders reviewed; human/physical and live routing not verified |
@@ -177,3 +177,5 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.
 
 D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) now accepted through CI48. E1-03 before/current 40% / 60%, project 50.2191% / 51.0191%, +0.80 pp. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance. E6-01 not scored to avoid overlap.
+
+Slice 59 source: unified design primitives and bounded current-variant trusted pointer measurement preparation. E2-02 remains 1/5 (20%) phase, E1-04 remains open, project unchanged 51.0191%. [Package](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md). No new acceptance pending runtime/visual and full matched evidence.

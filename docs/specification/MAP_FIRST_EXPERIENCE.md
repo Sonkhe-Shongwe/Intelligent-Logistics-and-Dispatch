@@ -69,3 +69,5 @@ CI47 subsequently verifies positive cost/recovery paths with unchanged cohort/se
 Slice 58 source rationalises Resources navigation and exact reference-to-screening links without changing route keys, permissions or data. [Engineering checkpoint](../engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md); runtime pending.
 
 CI48 verifies slice 58, including direct Resources navigation and exact existing operational inspection without mutation; actual resources/tower renders reviewed. [Receipt](../continuation/BROWSER_CI_48_RESULT.json). Human and final visual review remain held.
+
+Slice 59 source unifies shared visual primitives for the operational shell; [design package](../engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md). Runtime/visual review pending; no new aesthetic acceptance.
