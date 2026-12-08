@@ -59,6 +59,36 @@ internal static class CiShellBrowser
         }catch(JsonException){throw new InvalidOperationException("E1_TRUSTED_INPUT_JSON");}
     }
 
+    // Fixed numeric samples only. The host is in this process; GC allocation is cumulative,
+    // and neither working set nor private bytes is a whole-device or whole-browser measure.
+    private static long SampleHostMemory(string label)
+    {
+        using var process=Process.GetCurrentProcess();
+        process.Refresh();
+        var allocated=GC.GetTotalAllocatedBytes(false);
+        Console.WriteLine($"MX_MEMORY_HOST {label} {process.PrivateMemorySize64} {process.WorkingSet64} {GC.GetTotalMemory(false)} {allocated}");
+        return allocated;
+    }
+
+    private static void RelayScaleMemory(string[] lines)
+    {
+        const string prefix="MX_MEMORY_RENDERER ";
+        var labels=new[]{"anonymous","authenticated","directory","fleet","map","pace-1","pace-10","pace-60","analytics","logout"};
+        var records=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+        if(records.Length!=labels.Length)throw new InvalidOperationException("SCALE_MEMORY_COUNT");
+        for(var i=0;i<labels.Length;i++){
+            var parts=records[i][prefix.Length..].Split(' ');
+            if(parts.Length!=6||parts[0]!=labels[i])throw new InvalidOperationException("SCALE_MEMORY_LABEL");
+            var values=new long[5];
+            for(var k=0;k<values.Length;k++)
+                if(!long.TryParse(parts[k+1],System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out values[k])||values[k]<0)
+                    throw new InvalidOperationException("SCALE_MEMORY_VALUE");
+            if(values[0]>values[1])throw new InvalidOperationException("SCALE_MEMORY_HEAP");
+            Console.WriteLine(prefix+labels[i]+" "+string.Join(" ",values));
+        }
+        Console.WriteLine("MX_MEMORY_RENDERER_PASS count="+labels.Length);
+    }
+
     internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
@@ -85,6 +115,7 @@ internal static class CiShellBrowser
         start.ArgumentList.Add(chrome);
         start.ArgumentList.Add(Path.Combine(scratch,multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
         if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
+        var allocationStart=scale?SampleHostMemory("before-scale-browser"):0L;
         using var child=Process.Start(start)??throw new InvalidOperationException("BROWSER_CONTROLLER_START");
         var stdout=child.StandardOutput.ReadToEndAsync();
         var stderr=child.StandardError.ReadToEndAsync();
@@ -130,6 +161,10 @@ internal static class CiShellBrowser
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_SCALE_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("SCALE_BROWSER_ASSERTIONS");
                 if(lines.Count(x=>x=="MX05_SCALE_ORACLE_PASS")!=1)throw new InvalidOperationException("MX05_SCALE_ORACLE_COUNT");
                 Console.WriteLine("MX05_SCALE_ORACLE_PASS");
+                RelayScaleMemory(lines);
+                var allocationEnd=SampleHostMemory("after-scale-browser");
+                if(allocationEnd<allocationStart)throw new InvalidOperationException("SCALE_MEMORY_ALLOCATION");
+                Console.WriteLine("MX_MEMORY_HOST_ALLOCATION_DELTA "+(allocationEnd-allocationStart));
                 return;
             }
             if(operational){

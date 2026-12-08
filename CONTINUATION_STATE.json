@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-AUDIT-LOW-MEMORY-CONTINUITY",
-    "parent_sha": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
+    "id": "MX06-MX07-MEMORY-BASELINE-INSTRUMENTATION",
+    "parent_sha": "9a5a3997e3e0c4e3fe738675de0b067f22b3f169",
     "date": "2026-12-08",
-    "scope": "Small documentation audit: compact live task, replace stale macro chronology and index, refresh current capability evidence; preserve exact historical state, fixed requirements and score. Document health CI09 requested.",
+    "scope": "CI09 consumed; test-only hosted scale baseline instrumentation with fixed renderer and host counters; no production behaviour or acceptance change.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "On continuation, consume exact document-health CI09 result. Then baseline current app allocations and process/browser memory using existing approved CI and matched fixtures; prioritise lazy workspace details, bounded history and simulation/map updates with exact data/export/permission parity. Compare before/after, no invented owner RAM or new credit. In parallel assess cleared Valhalla distribution or separately approved hosted alternative; do not execute held 3.9.3 wheel, acquire unreviewed dependencies/data or replay operations. Material schema/architecture/admission and physical/release gates require their existing authority. Consolidate owner testing after meaningful work.",
+    "next_action": "Request/consume exact BROWSER-CI-72 memory baseline using the existing scale fixture. Compare matched measurements before production optimisation; prioritise lazy visible details, history and simulation/map updates; preserve data/export/permission parity. Whole-browser, device and physical RAM remain unmeasured. D245 distribution hold unchanged; no replay or new provider.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -197,12 +197,15 @@
       "docs/continuation/INTEGRATION_CI_23_RESULT.json",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md"
+      "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md",
+      "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
+      "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
       "D245 bounded Valhalla feasibility approved; native distribution 3.9.3 held on unresolved component/security/rights evidence, no acquisition/execution. Owner reports ~1.5 GB available with apps closed; actual joint memory workload not measured. Low-memory source audit identifies eager snapshots, hidden DOM/data, full history and repeated simulation/map allocations; baseline and measured optimisation proposed, not implemented.",
-      "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested."
+      "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested.",
+      "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -493,7 +496,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "DOCUMENT-HEALTH-CI-09",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -505,7 +508,14 @@
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "9a5a3997e3e0c4e3fe738675de0b067f22b3f169",
+    "run_id": 48075387268,
+    "job_id": 147508875758,
+    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED"
   },
   "fast_ci": {
     "authority": "D-217",

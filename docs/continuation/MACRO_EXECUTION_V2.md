@@ -46,7 +46,7 @@ Combined accepted 67.019130435%; remaining 32.980869565 pp. The memory-efficienc
 
 ## Next authorised work
 
-1. Consume document health CI09. Establish matched application memory/allocations baseline before modifying production behaviour. See [low-memory audit](../engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md).
+1. [Document health CI09](DOCUMENT_HEALTH_CI_09_RESULT.json) consumed PASS. [Matched scale memory baseline](../engineering/MX_06_MX_07_MEMORY_BASELINE.md) test-only instrumentation prepared; obtain CI72 counters before modifying production behaviour. See [low-memory audit](../engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md).
 2. Prioritise visible-scope data, bounded historical reads and versioned simulation/map updates; verify exact custody/permissions/exports and response freshness. No schema/material architecture change without specific authority.
 3. Continue [D245 feasibility](../engineering/MX_06_D245_VALHALLA_FEASIBILITY.md) only on new evidence that resolves distribution/rights/security; no held wheel execution, repeated archive inspection or synthetic test churn. Hosted alternative requires separate scope.
 4. Consolidate actual owner testing after meaningful implementation, maintaining original P3/physical/rights/release gates. See [owner protocol](INTEGRATED_OWNER_ACCEPTANCE.md).

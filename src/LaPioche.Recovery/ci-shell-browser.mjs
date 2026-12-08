@@ -321,15 +321,26 @@ try {
         need(external===0&&exceptions===0,"MULTI_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT");
     }else if(mode==="scale"){
+        // Matched CI fixture only: sampled renderer JS heap and DOM, not Chrome process RAM.
+        async function memoryProbe(label){
+            const h=await command("Runtime.getHeapUsage"),d=await command("Memory.getDOMCounters");
+            const values=[h.usedSize,h.totalSize,d.documents,d.nodes,d.jsEventListeners].map(Math.round);
+            need(values.every(x=>Number.isSafeInteger(x)&&x>=0)&&values[0]<=values[1],"SCALE_MEMORY_COUNTERS");
+            console.log("MX_MEMORY_RENDERER "+label+" "+values.join(" "));
+        }
         stage="S01_BOARD_FILTER_PAGE";
         await navigate();await waitExpr(visible("signin"),"SCALE_ANONYMOUS");
+        await memoryProbe("anonymous");
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
         const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
         await waitExpr(screenIs("intelligence")+' && '+idle,"SCALE_LOGIN");
+        await memoryProbe("authenticated");
         await screen("directory");
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#employees tr")];return rows.length===450&&new Set(rows.map(r=>r.cells[1].textContent)).size===450&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_EMPLOYEES");
+        await memoryProbe("directory");
         await screen("fleet");
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#vehicles tr")];return rows.length===151&&new Set(rows.map(r=>r.cells[1].textContent)).size===151&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_FLEET");
+        await memoryProbe("fleet");
         await evaluate('document.getElementById("fleet-category").value="Trailer";document.getElementById("fleet-category").dispatchEvent(new Event("change"))');
         need(await evaluate('document.querySelectorAll("#vehicles tr").length===1&&document.querySelector("#vehicles tr").cells[2].textContent==="Trailer"&&document.querySelector("#vehicles tr").cells[6].querySelector(".record-status").textContent==="Unavailable"'),"SCALE_FLEET_FACET");
         await click("fleet-reset-filters");
@@ -378,6 +389,7 @@ try {
         const selectedGeoKeys=await journeyKeys();
         await waitExpr(geoMatches(selectedGeoKeys),"SCALE_GEO_REFLOW_RESTORE");
         console.log("P5_BROWSER_SCALE_PASS S01_BOARD_FILTER_PAGE");
+        await memoryProbe("map");
         stage="S02_PACING_SELECTION_PARITY";
         const plan=await evaluate('document.getElementById("sim-journey").options[99].value');
         await change("sim-journey",plan);await change("sim-kind","breakdown");
@@ -401,6 +413,7 @@ try {
             need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>d.tick==='+tick+' && d.journeys.length===100 && d.journeys.every(j=>j.stage==="Outbound" && j.telemetry.movingMinutes===d.tick && j.telemetry.distanceMetres===d.tick*500 && j.telemetry.fuelMillilitres===d.tick*160))'),"SCALE_MOVEMENT");
             need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").value==='+JSON.stringify(mapPlan)+' && document.getElementById("sim-map").dataset.virtualTick==='+JSON.stringify(String(tick))+' && document.querySelector("#sim-map [data-plan]").dataset.plan==='+JSON.stringify(mapPlan)+' && Math.abs(Number(document.querySelector("#sim-map [data-progress]").dataset.progress)-'+(tick/160)+')<1e-9'),"SCALE_MAP_PROGRESS");
             await checkGeo(tick);
+        await memoryProbe(`pace-${speed}`);
             console.log("P5_BROWSER_SCALE_METRIC speed="+speed+" requested_steps="+steps+" committed_delta="+(tick-initial)+" observed_elapsed_ms="+elapsed);
         }
         console.log("P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY");
@@ -417,12 +430,14 @@ try {
         const scaleFacility=await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>d.trips[0].facility)');
         await change("bi-facility",scaleFacility);await checkIntelligenceOracle("MX05_SCALE_FACILITY",1);
         await click("bi-reset");await checkIntelligenceOracle("MX05_SCALE_RESET",100);
+        await memoryProbe("analytics");
         await screen("simulation");
         console.log("MX05_SCALE_ORACLE_PASS");
         await click("logout");
         await waitExpr(visible("signin")+' && document.getElementById("sim-journeys").children.length===0 && document.getElementById("sim-telemetry").children.length===0 && document.getElementById("sim-journey").options.length===0 && document.getElementById("sim-filter").value==="" && document.getElementById("sim-filter").disabled && !document.getElementById("sim-confirm").checked',"SCALE_LOGOUT");
         need(await evaluate('document.getElementById("sim-map").children.length===0 && document.getElementById("sim-map-select").options.length===0 && document.getElementById("sim-map-inspect").disabled'),"SCALE_MAP_LOGOUT");
         need(await evaluate('document.getElementById("sim-geo-panel").hidden && !document.querySelector("#sim-geo-map canvas") && !document.getElementById("sim-geo-map").dataset.renderedJourney && !document.getElementById("sim-geo-map").dataset.renderedKeys'),"SCALE_GEO_LOGOUT");
+        await memoryProbe("logout");
         need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.status)')===401,"SCALE_DENIED");
         need(external===0&&exceptions===0,"SCALE_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR");
