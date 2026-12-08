@@ -101,13 +101,13 @@ Slice 57 source consolidation: [analytics review](engineering/PINNACLE_ANALYTICS
 
 Adopted 8 December 2026. This section is the sole live Pinnacle acceptance ledger. D244 adopts measurement, not new material scope or changed original criteria. Original 23 P1–P6 exits equally weighted within original track; P0 historical 18/20 outside aggregate. Five activities per E phase, each worth 20% of phase. Only PASS earns fixed full credit; ACTIVE, OPEN, BLOCKED, FAIL, SOURCE_READY earn zero. Invalidated evidence removes affected credit with explicit negative delta. No points for effort, test count, overlapping outcomes or routine documentation. Substantive definition/audit exit requires evidence. Earlier tests only earn incremental credit for distinct D243 outcomes, not original functionality alone. Score is not effort/time estimate or release certification.
 
-**Official combined acceptance: 50.22%.** Original 16/23 = 69.5652%; Pinnacle 8/40 activities, weighted 21.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
+**Official combined acceptance: 51.02%.** Original 16/23 = 69.5652%; Pinnacle 9/40 activities, weighted 23.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
 
-Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earns +2.00 Pinnacle pp and +0.80 overall pp; current 50.2191%. No new original exit. Full E phases accepted 0/8. Granular progress is not whole-phase signoff.
+Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned another +2.00 Pinnacle pp and +0.80 overall pp; current 51.0191%. No new original exit. Full E phases accepted 0/8. Granular progress is not whole-phase signoff.
 
 | Phase | Pinnacle weight | Completed | Phase acceptance | Earned Pinnacle pp | Next step |
 | --- | ---: | ---: | ---: | ---: | --- |
-| E1 Product rationalisation | 10% | 2/5 | 40% | 4.0 | E1-03 |
+| E1 Product rationalisation | 10% | 3/5 | 60% | 6.0 | E1-04 |
 | E2 Visual system | 12% | 1/5 | 20% | 2.4 | E2-02 |
 | E3 Frontend foundation | 12% | 0/5 | 0% | 0.0 | E3-01 |
 | E4 Road routing and simulation | 18% | 0/5 | 0% | 0.0 | E4-01 |
@@ -122,7 +122,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | --- | --- | --- | ---: | --- |
 | E1-01 Requirements mapping | All 106 IDs and clauses mapped, allocation preserved, no unapproved retirement. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md) |
 | E1-02 Interface audit | Inventory controls and 12 routes in five areas, record viewport baseline and overlapping resource navigation. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md); source at CI47 |
-| E1-03 Workflow rationalisation | Verify integrated navigation/resource simplification retaining links, keys, permissions and custody. | SOURCE_READY | 2.00 / 0.80 | [Slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md); browser pending |
+| E1-03 Workflow rationalisation | Verify integrated navigation/resource simplification retaining links, keys, permissions and custody. | PASS | 2.00 / 0.80 | [CI48](continuation/BROWSER_CI_48_RESULT.json) |
 | E1-04 Matched interaction evidence | Compare representative full tasks, deliberate actions, manual entries, errors and elapsed time; distinguish human vs scripted; meet targets or approved exceptions. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
@@ -167,13 +167,13 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since retrospective baseline | E7-02 positive cost/recovery review, CI47 verified |
-| Current | E1-03 workflow rationalisation: source ready, browser verification pending |
-| Next | E1-04 interaction evidence; E1-05 decisions; E2-02 design primitives; coordinate distinct E6-01 profile outcomes without blocking independent work |
-| Movement | Original unchanged 69.5652%; Pinnacle 19.20% to 21.20%; overall 49.4191% to 50.2191% (+0.80 pp); separately +7.68 pp rebaseline |
-| Source and verification | Slice 57 hosted verified; CI08 structural PASS; slice 58 source ready, runtime pending; no physical test |
+| Completed since prior checkpoint | E1-03 workflow rationalisation; CI48 PASS |
+| Current | E1-04 matched interaction evidence; existing segments not full human tasks |
+| Next | E1-05 material decisions; E2-02 design primitives; E6-01 distinct broader connected-profile scope; E1-04 human measurements consolidated under D240 |
+| Movement | Original unchanged 69.5652%; Pinnacle 21.20% to 23.20%; E1 40% to 60%; overall 50.2191% to 51.0191% (+0.80 pp); no new rebaseline |
+| Source and verification | Slice 58 hosted verified, 48 groups, 3 server oracles, 2 actual renders reviewed; human/physical and live routing not verified |
 | R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
 
 Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.
 
-D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) source ready. E1-03 before/current 40% / 40%, project 50.2191% / 50.2191%, +0.00 pp pending browser evidence. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance.
+D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) now accepted through CI48. E1-03 before/current 40% / 60%, project 50.2191% / 51.0191%, +0.80 pp. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance. E6-01 not scored to avoid overlap.

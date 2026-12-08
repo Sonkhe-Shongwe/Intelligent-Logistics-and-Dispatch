@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-48",
+  "result": "PASS",
+  "tested_head": "581eb1b92b4b71c3193881a54d5aadbfa5afb600",
+  "source_basis": "052b226fb2b28222004188df14c623868da92780",
+  "source_tree": "04e9a3cb3cd8fe3c89debe7fbc516dc9cf107c80",
+  "run_id": 48026926542,
+  "job_id": 147341810563,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "reviewed": [
+      "resources-1366x768",
+      "tower-1366x600"
+    ],
+    "review": "Complete JPEGs inspected. Direct Resources link and secondary Reference & custody visible, initial resource rows and inspector retained; tower retains 341px visible map and local-overlay provenance. Resource view text-heavy, selected details extend below viewport; no claim of premium appearance. Eight other captures markers only."
+  },
+  "e1_baseline": {
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 3,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 74,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 134,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 347,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 106,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 19,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 931,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "scope": "Synthetic partial segments, not full human task times."
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0,
+  "resource_workflow": "PASS within O01: direct primary resource entry, 12 routes retained, exact matching vehicle and driver selection/focus, closed administration, unchanged resource/inventory/fleet/directory API facts; retained scope, reflow and first-view checks"
+}

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E1-03-SLICE-58-CI48",
-    "parent_sha": "052b226fb2b28222004188df14c623868da92780",
+    "id": "E1-03-CI48-ACCEPTED",
+    "parent_sha": "581eb1b92b4b71c3193881a54d5aadbfa5afb600",
     "date": "2026-12-08",
-    "scope": "Source ready; existing R0 browser CI48 requested for resource workflow acceptance.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "CI48 consumed, E1-03 accepted, D244 +0.80 pp, next E1-04 measurement and independent design work.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,16 +185,16 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Consume BROWSER-CI-48 terminal result; reconcile direct Resources entry, exact vehicle/driver inspection, no mutation, retained checks and visual evidence; only award E1-03 if exit met. Review separate E6-01 criteria without double credit. No CI47 or D237/R4 replay.",
+    "next_action": "E1-04 matched interaction evidence: prepare full matched task measurement with actual input and independent server outcome, retain human/physical gate under D240; progress independent E1-05 admission recommendations and E2-02 unified design primitives. D244 scorecard governs credit. E6-01 separate profile criteria not credited by E1-03. No CI48 replay.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/continuation/BROWSER_CI_47_RESULT.json",
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
-      "docs/engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md"
+      "docs/engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md",
+      "docs/continuation/BROWSER_CI_48_RESULT.json"
     ],
     "after": [
       "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
@@ -214,10 +214,11 @@
       "CI46 PASS consumed; 48 checks, seven metrics, three oracles, two analytics captures. Owner requested migration. Slices 51–56 consolidated; original scores unchanged. Positive cost/recovery and E1 human/material acceptance open.",
       "Slice 57 source: cost review opens scoped trip evidence with focus and clears prior cost confirmation; existing multi-stop fixture asserts both positive paths, exact IDs, unchanged KPI cohort and server facts. Runtime pending; no credit.",
       "D244 adopted uniform 60/40 granular scoring; CI47 PASS consumed, E7-02 verified. Original 16/23 unchanged; scorecard owns baseline and activities. Next E1-03; no material scope authority.",
-      "Document-health CI08 PASS consumed: 909 files, 2717 links, 106 requirements, P0 18/20, both negative checks. E1-03 source: one direct Resources entry with secondary reference/custody routes, exact existing vehicle/driver links with no automatic administration or mutations. Runtime pending."
+      "Document-health CI08 PASS consumed: 909 files, 2717 links, 106 requirements, P0 18/20, both negative checks. E1-03 source: one direct Resources entry with secondary reference/custody routes, exact existing vehicle/driver links with no automatic administration or mutations. Runtime pending.",
+      "CI48 first attempt PASS; 48 groups, 3 oracles, 7 scripted segments, 10 captures (resources and tower reviewed), cleanup. E1-03 accepted, E1 3/5=60%, E 23.20%, overall 51.0191% (+0.80 pp), original 16/23 unchanged. Human, physical and live provider open."
     ],
     "history": {
-      "commit": "728f70ac875672104c4425dc081ad107fc834f66",
+      "commit": "581eb1b92b4b71c3193881a54d5aadbfa5afb600",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -584,7 +585,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-48",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -602,7 +603,13 @@
       "commit": "052b226fb2b28222004188df14c623868da92780",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "581eb1b92b4b71c3193881a54d5aadbfa5afb600",
+    "run_id": 48026926542,
+    "job_id": 147341810563,
+    "receipt": "docs/continuation/BROWSER_CI_48_RESULT.json",
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",
