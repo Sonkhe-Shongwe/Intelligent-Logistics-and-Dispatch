@@ -35,3 +35,45 @@ Run two coherent demonstration rehearsals only after the appropriate local funct
 [Current scorecard](../PROJECT_STATUS_CURRENT.md) | [Phase workflow](../specification/PHASE_WORKFLOW.md) | [Local workflow](LOCAL_DEVELOPMENT.md)
 
 8 December 2026: checklist retained for future consolidated acceptance, not current execution instruction. [Blueprint](../specification/PINNACLE_PRODUCT_BLUEPRINT.md) takes discovery priority per live state; preserve prior operations, no test replay or rebuild for audit alone.
+
+## MX-07 consolidated measurement and decision checklist
+
+8 December 2026. This is preparation, not a live owner-operation instruction or acceptance receipt. Follow live state after Integration CI23. Latest exact hosted browser evidence [CI71](BROWSER_CI_71_RESULT.json) passes trusted five-area return, resource export focus, analytics reset/scope/oracle, core contrast 6.82, sampled border ratio >=3, reduced motion and five equivalent reflow views at 320/683 CSS pixels. Four updated actual synthetic chart captures reviewed; not physical zoom, full human tasks or owner design approval. Begin with read-only A, preserve existing private records and reconcile prior observed tick/queue/custody; do not replay historical publication, departure or clock advance.
+
+### Decision review (E1-05)
+
+| Decision | Existing authority and proposed disposition | Required owner decision |
+| --- | --- | --- |
+| A1 navigation | D243 five primary areas, contextual exception inbox, retained deep links. Keep existing. | Confirm polished layout; no sixth area unless justified and separately approved. |
+| A2 frontend | D238/D243 existing same-origin shell, split request/projection modules and rollback evidence CI54/55; retain current architecture. | No React/Vite acquisition or material change proposed now. |
+| A3 routing | D241 renderer/basemap only; CI68/69 synthetic contracts, MX-06 held. Conditional local Valhalla feasibility recommendation. | Explicit bounded admission/feasibility authority after rights, security, data, profile and target-resource review; no production adoption or download implied. |
+| A4 automation | Existing read-only assisted drafts and explicit publication/commands, foreground clock under D243; CI60/IC21 evidence. | Retain explicit approval. Any expanded unattended material-write policy separate; none proposed. |
+| A5 scoring | D244 adopted 60/40, fixed activity gates, original 23 exits and historical P0 preserved. | Already approved; no rebaseline. |
+
+E1-05 remains open: mapping existing decisions is not a new owner decision or resolution of A3. See [E1 definition](../specification/PINNACLE_E1_DEFINITION.md), [decisions](../DECISIONS.md), [MX-06 preparation](../engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md).
+
+### Matched operator tasks (E1-04 / E8-01)
+
+Record actual revision, fixture/state (safe IDs/counts only), viewport, input mode, task start/end, number of deliberate activations/keystrokes and manual fields entered, navigation/scroll operations, errors/retries, elapsed monotonic seconds, backend wait if distinguishable, result and approval retained. Count one deliberate button activation or keyboard command once, distinguish Tab traversal/scroll from activation; count edited fields independently. Setup and verification after the end recorded separately; no synthetic shortcut counted as human interaction. Same starting snapshot and task goal for variants. Do not create/reset a private database or replay writes merely to establish a baseline. Complete matched human baseline does not exist; CI39 seven scripted segments and CI51 trusted pointer segment are historical bounded measurements only. No claimed percentage improvement or waived target. If exact safe matched variant cannot be reproduced, mark comparison NOT_RUN and request owner decision on criterion/exception, not a silent pass.
+
+| Task | Exact start | End evidence | Prior matched human / current |
+| --- | --- | --- | --- |
+| T1 inspect journey | Authenticated tower, known active journey not selected | Exact journey and next event visible, no mutation | NOT_RUN / NOT_RUN |
+| T2 prepare/publish | Matched demand/resources snapshot, eligible new demand, no draft | One validated explicit publication receipt, no double allocation; no departure | NOT_RUN / NOT_RUN |
+| T3 resolve incident | Open eligible breakdown, known committed distance/cargo | Valid repair/rescreen/handover or clearance, independent custody/assignment parity | NOT_RUN / NOT_RUN |
+| T4 inspect demand | Tower with known facility/customer target | Exact scoped outstanding order IDs/totals | NOT_RUN / NOT_RUN |
+| T5 export | Known authorised analytics scope | CSV verified against displayed records and provenance | NOT_RUN / NOT_RUN |
+
+Targets from E1 definition: common actions <=3 deliberate interactions where safe; >=50% fewer routine entries only relative to measured matched baseline; no horizontal page overflow, map usable without obscured attribution/actions. Explicit confirmation not traded away. Measure read-only tasks first. Material tasks require suitable unconsumed eligible operations and explicit in-app confirmation; if not feasible record NOT_RUN. Historical matched test variants may only be used in disposable authorised fixtures, not owner database rollback.
+
+### Physical and closure evidence mapping
+
+| Gate | Required evidence | Current |
+| --- | --- | --- |
+| E2-04 / E8-02 | Actual browser zoom/text scaling (record browser zoom and CSS viewport separately), five-area representative keyboard tasks including focus and access loss, readable contrast/reduced motion; 320/683 CSS emulation is not browser zoom. | Partial hosted CI71; owner actual NOT_RUN |
+| E2-05 | Actual latest-owner tower, planning, resources, analytics and settings visual review; record material objections and explicit resolution. | NOT_RUN |
+| E8-03 / P5-D | Physical target device workload, counts, actual resource use and response timing, recovery; hosted 100-journey fixture not physical. Record sampled scope and no forced expansion. | NOT_RUN |
+| E8-04 / P4-D / P6-A | Exact build/publish/READY, authorised read-only reopen, actual normal offline/reconnect while core retained, backup with isolated restore and unchanged live data. | Hosted partial; actual NOT_RUN |
+| E8-05 / P6-B/C | Final package/rights/notice/security review and actual portfolio visuals, two coherent rehearsals with unconsumed eligible operations and safe evidence, separate explicit release decision. | NOT_RUN |
+
+Use existing A–C walkthrough, safe ordinary device controls and private data handling. Record each actual PASS/FAIL/NOT_RUN with exact source/build, scope, values, safe errors and evidence gaps. No duplicate test lane, forced traffic, dependency acquisition, second checkout, database reset, credential capture or release inferred. Use the scorecard for all earned acceptance, not this checklist.

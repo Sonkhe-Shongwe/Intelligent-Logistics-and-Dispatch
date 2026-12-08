@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-22",
-  "source_basis": "94239c90f430cf3af8be046817dd42de8c105e9a",
-  "source_tree": "73b53a953193ab72b08c85871d80040b91764ab8",
-  "scope": "MX-04 exact driver facility key additive DTO; independent resource writer role/CSRF/origin/validation, maintenance start/complete/explicit release; existing isolated process lane adds driver duty commit, distinct PID restart and legacy record parity after retained MX03 groups. Preserve all existing groups. No schema or permission expansion.",
+  "request_id": "INTEGRATION-CI-23",
+  "source_basis": "4b941ad641cbca3e9e75e30743d8cb6528bdce2a",
+  "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
+  "scope": "MX-07 current-source framework-dependent core publication and existing seven-content/five-core validator/native parity, existing locked compile, retained full integration and independent process checks. Application tree identical to CI71. No new dependencies, browser/provider traffic or owner/physical/release acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

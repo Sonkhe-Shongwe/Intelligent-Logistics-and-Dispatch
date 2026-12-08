@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX07-CI70-FAIL-NATIVE-ENTER-CI71",
-    "parent_sha": "22c8cdc70726fed002a7187a4a3dc0a476b9cb07",
+    "id": "MX07-CI71-CONSUMED-CONSOLIDATED-PUBLISH-IC23",
+    "parent_sha": "4b941ad641cbca3e9e75e30743d8cb6528bdce2a",
     "date": "2026-12-08",
-    "scope": "CI70 FAIL consumed; native Enter character activation omission reproduced in independent local Chromium. Targeted controller-only correction and strengthened reset assertions; CI71 requested.",
+    "scope": "CI71 exact PASS, four revised analytics renders reviewed. Consolidated owner decision/task/evidence checklist prepared; latest core publish and retained integration verification requested in Integration CI23; no owner-local execution yet.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-07-INTEGRATED-EXCELLENCE-AND-CLOSURE",
     "status": "READY",
     "scope": "Independent E1-04/E1-05, E2-04/E2-05, E8-01–E8-05 preparation and applicable evidence. MX-06 E4 material routing admission remains held. Preserve all original exits, existing five-area product, data/permissions and owner physical/release gates.",
-    "next_action": "Consume exact CI71 terminal evidence; if passing inspect actual revised outcome captures and assess bounded accessibility. If failing, diagnose exact individual assertion rather than blind retry. Full matched human tasks, actual zoom, owner/physical review, MX-06 admission and release gates remain held.",
+    "next_action": "Consume exact Integration CI23 result, including real framework-dependent publish, seven content files and five core files/native parity plus retained independent process and integration checks. If successful, reconcile latest-source owner readiness; route a single consolidated read-only owner entry only when appropriate, present A1–A5 material decisions and routing admission explicitly. Actual matched human metrics, actual zoom, physical workload/offline/reconnect, backup/restore, design acceptance, two rehearsals and separate release decision remain held. Do not replay consumed operations or award credit from a checklist or hosted publish alone.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -226,7 +226,10 @@
       "docs/continuation/BROWSER_CI_68_RESULT.json",
       "docs/continuation/BROWSER_CI_69_RESULT.json",
       "docs/engineering/MX_07_INTEGRATED_EXCELLENCE_PREPARATION.md",
-      "docs/continuation/BROWSER_CI_70_RESULT.json"
+      "docs/continuation/BROWSER_CI_70_RESULT.json",
+      "docs/continuation/BROWSER_CI_71_RESULT.json",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -261,7 +264,8 @@
       "CI67 exact PASS: 33 focused cases, 48 retained browser groups, 3 server oracles, normal/stale and scale markers, paired multi-stop marker, 21 captures generated. CI66 six actual analytics renders retained (test-only CI67). E7-05 accepted +0.80 overall pp; E7 5/5, Pinnacle 26/40 weighted 63.20%, overall 67.0191%. MX-05 complete. MX-06 routing audit D155/D169/D238/D241 and prior evidence: approved basemap is not routing admission, D169 historical default-profile feasibility only, local Valhalla conditional, hosted candidate restrictions/retention and no-billing unresolved; no new provider or acquisition. Added isolated synthetic fixture directed path/matrix identity, finite exact endpoints, cumulative metre monotonicity and restriction/provenance fail-closed, path split by committed metres without timers/writes. Fifteen new grouped and eighteen retained adapted projection cases passed. No production UI/transaction integration or road geometry claim. CI68 actual Node/compile/regression pending; all E4 exits held, no new credit.",
       "CI68 exact PASS, 15 directed fixture groups, 48 total focused cases, 3 server oracles, 21 captures generated, cleanup. No E4 credit. Added immutable multi-leg projection with exact ordered stop/direction/profile/snapshot/version joins, cumulative committed metres, boundary position, paused/closed handling and cargo-preserving recovery predicate with assignment version checks; 16 grouped new plus 33 retained projection groups pass in adapted JS. Reject mismatched version, not an implemented reroute. No production integration. Public ORS documentation confirms dynamic matrix cap 25 and upstream Valhalla docs truck dimensions/restrictions and matrix support; current HeiGIT account terms and exact retention/no billing not recovered; indexed forum references endpoint migration and conditional reuse, full forum fetch unavailable. Conditional local Valhalla first bounded feasibility recommendation remains, actual approval/rights/security/resource evidence held. CI69 runtime pending; no new score.",
       "CI69 exact PASS, 15 path +16 itinerary grouped cases, 64 total focused cases, three server oracles, 21 captures generated and cleanup. No E4 credit; MX-06 material admission held, synthetic preparation complete. Started independent MX-07: keyboard-only return link after heading focuses exact current navigation item without hash change, hidden when unauthorised; analytics reset restores facility focus; stronger shared control border token and full-width outcome progress bars. Five representative workspace heading/Tab/Enter paths, sequential Tab to resource export and analytics reset, sampled control-border contrast probe added to retained operational lane. UI/controller adapted syntax pass; CSS/C# source reviewed; CI70 actual runtime/visual review pending. No matched human timings, full accessibility, physical or release credit. Overall 67.0191% unchanged.",
-      "CI70 FAIL exact source: compile and 64 focused cases, basic browser PASS; operational stopped at MX07_KEYBOARD_WORKFLOW / MX07_ANALYTICS_RESET_KEYBOARD; 4/17 operational captures, scale/multi not reached, cleanup PASS. Earlier five heading-return and resource focus checks reached but no full new acceptance. Independent local Chromium minimal native controls reproduction: rawKeyDown+keyUp Enter emits trusted keydown/up only, no click, unchanged selection/focus; keyDown with text and unmodifiedText CR produces trusted keypress/click and resets nonempty selects/focus. This reproduces test-input defect, not full product execution; original combined log cannot establish individual failed clause. Controller only corrected Enter sequence, seeded nonempty fixture, separate enabled target/trusted click/all four scope values/focus and independent API/DOM oracle assertions. Adapted syntax PASS. No application handler or threshold change; CI71 requested; no score movement."
+      "CI70 FAIL exact source: compile and 64 focused cases, basic browser PASS; operational stopped at MX07_KEYBOARD_WORKFLOW / MX07_ANALYTICS_RESET_KEYBOARD; 4/17 operational captures, scale/multi not reached, cleanup PASS. Earlier five heading-return and resource focus checks reached but no full new acceptance. Independent local Chromium minimal native controls reproduction: rawKeyDown+keyUp Enter emits trusted keydown/up only, no click, unchanged selection/focus; keyDown with text and unmodifiedText CR produces trusted keypress/click and resets nonempty selects/focus. This reproduces test-input defect, not full product execution; original combined log cannot establish individual failed clause. Controller only corrected Enter sequence, seeded nonempty fixture, separate enabled target/trusted click/all four scope values/focus and independent API/DOM oracle assertions. Adapted syntax PASS. No application handler or threshold change; CI71 requested; no score movement.",
+      "CI71 exact PASS: 64 focused cases, native trusted keyboard reset with nonempty scope/independent oracle, five area keyboard return, sampled control-border contrast, core 6.82, reduced motion, 5/5 equivalent reflow 320/683, three server oracles, 21 captures; reviewed four actual revised cost/recovery/custody images. E2-04 actual zoom/broader audit and E8-02 complete representative workflows still held. Prepared consolidated owner decision/task/measurement/physical checklist and exact source handoff note. Historical complete matched human baseline missing; no invented timing or target exception. Latest core publication evidence predates request/projection module changes; re-enabled exact existing D218 publish branch only for Integration CI23, same application subtree as CI71, existing seven-file validator and pinned tools, no production change or new lane. No new acceptance; 67.0191% unchanged."
     ],
     "history": {
       "commit": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
@@ -601,12 +605,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-22",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-23",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "94239c90f430cf3af8be046817dd42de8c105e9a",
-    "source_tree": "73b53a953193ab72b08c85871d80040b91764ab8",
+    "source_basis": "4b941ad641cbca3e9e75e30743d8cb6528bdce2a",
+    "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -616,7 +620,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "657ee6662da5738df928acc99b828af83826ab00",
+      "commit": "bbee3121c0f81c74955f6900269693888fa2adc8",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
@@ -626,18 +630,12 @@
       "result": "PASS",
       "tested_head": "fbc37e227679e816b977af15675e92cfe15dcbcc",
       "run_id": 48056613768
-    },
-    "result": "PASS",
-    "tested_head": "fbc37e227679e816b977af15675e92cfe15dcbcc",
-    "run_id": 48056613768,
-    "job_id": 147443651759,
-    "receipt": "docs/continuation/INTEGRATION_CI_22_RESULT.json",
-    "disposition": "PASS_CONSUMED_E6_04"
+    }
   },
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-71",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -657,12 +655,18 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-70",
-      "receipt": "docs/continuation/BROWSER_CI_70_RESULT.json",
-      "result": "FAIL",
-      "tested_head": "797043c01ef038cfd5a3049f2f6414c69391360f",
-      "run_id": 48066207486
-    }
+      "request_id": "BROWSER-CI-71",
+      "receipt": "docs/continuation/BROWSER_CI_71_RESULT.json",
+      "result": "PASS",
+      "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
+      "run_id": 48066999094
+    },
+    "result": "PASS",
+    "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
+    "run_id": 48066999094,
+    "job_id": 147479519485,
+    "receipt": "docs/continuation/BROWSER_CI_71_RESULT.json",
+    "disposition": "PASS_CONSUMED_PARTIAL_MX07_ACCESSIBILITY"
   },
   "milestone_ci": {
     "authority": "D-220",

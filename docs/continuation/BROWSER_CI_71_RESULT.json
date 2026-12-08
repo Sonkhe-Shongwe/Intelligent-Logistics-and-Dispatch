@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-71",
+  "result": "PASS",
+  "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
+  "tested_tree": "0143721e2be234f4042948efc2dd4154076f13c9",
+  "source_basis": "22c8cdc70726fed002a7187a4a3dc0a476b9cb07",
+  "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
+  "run_id": 48066999094,
+  "job_id": 147479519485,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "server_oracles": 3,
+  "mx07_keyboard_workflow": "PASS",
+  "core_contrast": 6.82,
+  "sampled_control_border_contrast": "PASS >=3",
+  "reduced_motion": "PASS",
+  "reflow": {
+    "css320": "5/5",
+    "css683": "5/5",
+    "actual_zoom": "NOT_RUN"
+  },
+  "normal_stale_oracle": "PASS",
+  "scale_oracle": "PASS",
+  "multi_paired_workflow": "PASS",
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": [
+      "mx05-cost-1366x768",
+      "mx05-cost-760x768",
+      "mx05-recovery-1366x768",
+      "mx05-custody-1366x768"
+    ],
+    "note": "Actual revised outcome bars span panel, values/denominators remain legible; narrow trip table scroll contained. Cost paired R2182.40 each; recovery 2/0, custody 245+29+0+26=300."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E2_04": "HELD_ACTUAL_ZOOM_BROADER_AUDIT",
+    "E8_02": "PARTIAL_KEYBOARD_AND_VISUAL_EVIDENCE",
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_PARTIAL_MX07_ACCESSIBILITY"
+}
