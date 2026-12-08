@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-54",
-  "source_basis": "e4a64786bdfe9608e5cbcfd970a36ae1272e272b",
-  "source_tree": "1048675da6991c44f82914e4d68e05eec691b4cf",
-  "scope": "MX-02 access-generation transport separation and synthetic delayed snapshot/map denial with reauthorised server-fact parity; retain MX-01 shell, history, deep link, visual and accessibility assertions; 8 focused request contract cases. No physical, provider or owner acceptance.",
+  "request_id": "BROWSER-CI-55",
+  "source_basis": "a20e69f706d33ec3cfba96c4ede48701440719cd",
+  "source_tree": "fe8166846d938c4297a4009c9bdaaccc77f524db",
+  "scope": "MX-02 projection separation, seven contract cases, retained eight request cases and full browser regression, disposable UI-only rollback to pinned CI54 script with unchanged server records and return to current UI. No database downgrade, deployment, provider or physical proof.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

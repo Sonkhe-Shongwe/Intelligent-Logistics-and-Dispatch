@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-54",
+  "result": "PASS",
+  "tested_head": "81eeea8d97ea4f40d6923f49fcc61a7ae44468eb",
+  "tested_tree": "7e29c1109766cd096ebe825af567963dc92de59b",
+  "source_basis": "e4a64786bdfe9608e5cbcfd970a36ae1272e272b",
+  "source_tree": "1048675da6991c44f82914e4d68e05eec691b4cf",
+  "run_id": 48038873922,
+  "job_id": 147382629277,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "application_syntax": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "visual": {
+    "captured": 16,
+    "expected": 16,
+    "reviewed": [],
+    "note": "Not separately visually reviewed in this turn; CI53 visual evidence retained."
+  },
+  "mx01": {
+    "shared_shell": "PASS",
+    "context_continuity": "PASS",
+    "deep_link": "PASS",
+    "accessibility": {
+      "coreContrast": 6.82,
+      "keyboard": true,
+      "reducedMotion": true,
+      "reflow320": 5,
+      "zoomEquivalent683": 5,
+      "checked": 5
+    }
+  },
+  "mx02": {
+    "transport_contract_cases": 8,
+    "delayed_snapshot_permission_loss": "PASS",
+    "reauthorised_server_fact_parity": "PASS",
+    "logical_cancellation": "PASS_GENERATION_INVALIDATION",
+    "loading_unavailable_denied": "PASS_RETAINED_REGRESSIONS",
+    "uncertain_write_no_replay": "PASS_RETAINED_REGRESSION",
+    "accepted": [
+      "E3-01",
+      "E3-03",
+      "E3-04"
+    ],
+    "held": {
+      "E2-04": "Actual browser zoom and broader control contrast",
+      "E3-02": "Additional component separation awaiting runtime",
+      "E3-05": "Non-destructive rollback not yet run"
+    }
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "artifacts": 0,
+  "disposition": "PASS_CONSUMED_THREE_EXITS",
+  "additional_expenditure_zar": 0
+}
