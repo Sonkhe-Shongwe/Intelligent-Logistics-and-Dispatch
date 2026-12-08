@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-87",
-  "source_basis": "88d0ca9a332f434e7d1a37569ffe974733bcda83",
-  "source_tree": "49a6ffd4af9cd635765c29031d977a3d1ceb3b12",
-  "scope": "Retained 64 focused cases/48 browser groups and actual native zoom, compact navigation, plus continuous trusted keyboard-only read-only tour across five areas: Escape disclosure, dispatch preview without approval, exact driver inspection, analytics demand oracle and Settings diagnostics. No new provider, dependency, material command or owner data.",
+  "request_id": "BROWSER-CI-88",
+  "source_basis": "b707258a4ee35edbff76d9ecb4ec190df185eadb",
+  "source_tree": "9270ca07f2520b8d886d2727488adbab0b7bc931",
+  "scope": "CI87 shared-fixture failure correction: independent untouched synthetic zoom host, exact 16 orders/360 unallocated cases and zero published plans, enabled visible Prepare, preserved original operational server oracle, trusted five-area tour, all four markers and retained 64 focused/48 browser groups. No new dependency, provider, owner data or material action.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
