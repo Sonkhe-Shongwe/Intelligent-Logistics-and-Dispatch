@@ -139,6 +139,10 @@ internal static class CiShellBrowser
                 if(profileMarkers==1)Console.WriteLine("MX04_CONNECTED_PROFILES_PASS");
                 var inventoryMarkers=lines.Count(x=>x=="MX04_INVENTORY_CONTEXT_PASS");
                 if(inventoryMarkers==1)Console.WriteLine("MX04_INVENTORY_CONTEXT_PASS");
+                var identityMarkers=lines.Count(x=>x=="MX04_IDENTITY_PARITY_PASS");
+                var adminMarkers=lines.Count(x=>x=="MX04_ADMIN_CONTEXT_PASS");
+                if(identityMarkers==1)Console.WriteLine("MX04_IDENTITY_PARITY_PASS");
+                if(adminMarkers==1)Console.WriteLine("MX04_ADMIN_CONTEXT_PASS");
                 if(integratedMarkers==1)Console.WriteLine("MX03_INTEGRATED_ASSISTED_PASS");
                 if(assistedMarkers==1)Console.WriteLine("MX03_ASSISTED_PREPARATION_PASS");
                 const string comparisonPrefix="MX03_COMPARISON_LAYOUT ";
@@ -163,6 +167,7 @@ internal static class CiShellBrowser
                 if(assistedMarkers!=1||integratedMarkers!=1)throw new InvalidOperationException("MX03_ASSISTED_MARKER_COUNT");
                 if(profileMarkers!=1)throw new InvalidOperationException("MX04_PROFILE_MARKER_COUNT");
                 if(inventoryMarkers!=1)throw new InvalidOperationException("MX04_INVENTORY_MARKER_COUNT");
+                if(identityMarkers!=1||adminMarkers!=1)throw new InvalidOperationException("MX04_IDENTITY_ADMIN_MARKER_COUNT");
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");

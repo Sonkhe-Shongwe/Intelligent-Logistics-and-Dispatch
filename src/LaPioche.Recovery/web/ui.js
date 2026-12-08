@@ -82,11 +82,8 @@ function renderVisualPortraitCatalogue(){
     directoryRows("visual-portrait-rows",visualPortraitPlan.map(([role,n])=>[role,n,counts.get(role)??0,n-(counts.get(role)??0)]),4);
 }
 
-function identityFacilityName(name){
-    for(const id of ["FAC-01","FAC-02","FAC-03",...identitySites.map((_,i)=>"NAT-FAC-"+String(i+1).padStart(3,"0"))]){
-        const alias=identityLabel(id,name);if(alias!==name)return alias;
-    }return name;
-}
+// Preserve unknown and owner-edited names; a matching label alone is not an identity.
+function identityFacilityName(id,name){return identityLabel(id,name);}
 
 if(inventoryEnabled){
     screenNames.set("inventory","Inventory & custody");
@@ -366,7 +363,7 @@ function clearInventory(message="Awaiting authorised inventory"){
 }
 function renderInventory(data){
     if(!data||!["locations","lots","balances","movements","consignments"].every(k=>Array.isArray(data[k])))throw Error("Invalid inventory");
-    data={...data,locations:data.locations.map(l=>({...identityRow(l),facility:identityFacilityName(l.facility)})),lots:data.lots.map(l=>({...l,product:identityLabel(l.sku,l.product)}))};
+    data={...data,locations:data.locations.map(l=>({...identityRow(l),facility:identityFacilityName(l.facilityId,l.facility)})),lots:data.lots.map(l=>({...l,product:identityLabel(l.sku,l.product)}))};
     operationalInventory=data;
     const lots=new Map(data.lots.map(l=>[l.id,l])),locations=new Map(data.locations.map(l=>[l.id,l]));
     const name=id=>locations.get(id)?.name??id;
@@ -472,8 +469,16 @@ function openResourceReference(){
         }
     });
 }
+let resourceAdminContext="";
+function resetResourceAdmin(){
+    $("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
+    $("resource-description").value="";$("resource-vehicle-action").value="maintenance_start";
+    const driver=operationalResources?.drivers.find(x=>x.id===$("resource-driver").value);
+    $("resource-duty").value=String(!!driver?.onDuty);
+}
 function renderResourceInspector(){
-    const selection=selectedResource();
+    const selection=selectedResource(),key=selection?selection.kind+":"+selection.record.id:"";
+    if(key!==resourceAdminContext){resetResourceAdmin();resourceAdminContext=key;}
     $("resource-inspect-title").textContent=selection?selection.record.name+" · "+selection.record.id:"No resource selected";
     let detail="Search and select a vehicle or driver to inspect its current screening.";
     if(selection){
@@ -516,7 +521,7 @@ function clearResources(message="Awaiting authorised resources"){
     for(const id of ["resource-vehicles","resource-drivers","resource-maintenance","resource-vehicle","resource-driver"])$(id).replaceChildren();
     for(const id of ["resource-vehicles-count","resource-drivers-count","resource-maintenance-count"])$(id).textContent="—";
     for(const id of ["resource-vehicle-submit","resource-driver-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    operationalResources=null;filterFleet();filterDirectory();for(const kind of resourceModes)$("resource-mode-"+kind+"-count").textContent="—";setWorkbenchMode("resource",resourceModes,"vehicle");resetResourceFilters();$("resource-inspect").replaceChildren();$("resource-inspect").disabled=true;$("resource-focus-summary").textContent=message;renderResourceInspector();$("resource-inspect-detail").textContent=message;$("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
+    operationalResources=null;filterFleet();filterDirectory();for(const kind of resourceModes)$("resource-mode-"+kind+"-count").textContent="—";setWorkbenchMode("resource",resourceModes,"vehicle");resetResourceFilters();$("resource-inspect").replaceChildren();$("resource-inspect").disabled=true;$("resource-focus-summary").textContent=message;renderResourceInspector();$("resource-inspect-detail").textContent=message;resetResourceAdmin();resourceAdminContext="";
     $("resource-status").textContent=message;$("resource-feedback").textContent="";
 }
 async function loadResources(){
@@ -526,7 +531,7 @@ async function loadResources(){
     try{
         const r=await request("/api/resources/W1");if(denied(r))return;
         let d=r.data;if(r.status!==200||!d||!["vehicles","drivers","maintenance"].every(k=>Array.isArray(d[k])))throw Error("Resources unavailable");
-        d={...d,vehicles:d.vehicles.map(v=>({...identityRow(v),facility:identityFacilityName(v.facility)})),drivers:d.drivers.map(v=>({...identityRow(v),facility:identityFacilityName(v.facility),credential:v.credential==="Fictional heavy vehicle"?"Scenario heavy-vehicle credential":v.credential}))};
+        d={...d,vehicles:d.vehicles.map(v=>({...identityRow(v),facility:identityFacilityName(v.facilityId,v.facility)})),drivers:d.drivers.map(v=>({...identityRow(v),facility:identityFacilityName(v.facilityId,v.facility),credential:v.credential==="Fictional heavy vehicle"?"Scenario heavy-vehicle credential":v.credential}))};
         operationalResources=d;
         $("resource-vehicles-count").textContent=d.vehicles.filter(v=>v.eligible).length;
         $("resource-drivers-count").textContent=d.drivers.filter(v=>v.eligible).length;
@@ -1774,7 +1779,7 @@ if(inventoryEnabled){
     $("plan-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"publish",id:crypto.randomUUID(),order:$("plan-order").value,cases:Number($("plan-cases").value),vehicle:$("plan-vehicle").value,trailer:$("plan-trailer").value,driver:$("plan-driver").value,start:time("plan-start"),end:time("plan-end"),distanceKm:Number($("plan-km").value),litresPer100:Number($("plan-rate").value),priceCents:Math.round(Number($("plan-price").value)*100)});});
     $("order-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_order",id:$("order-cancel").value});});
     $("plan-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_plan",id:$("plan-cancel").value});});
-    for(const kind of resourceModes)$("resource-mode-"+kind).addEventListener("click",()=>setWorkbenchMode("resource",resourceModes,kind));
+    for(const kind of resourceModes)$("resource-mode-"+kind).addEventListener("click",()=>{resetResourceAdmin();setWorkbenchMode("resource",resourceModes,kind);});
     $("resource-inspect").addEventListener("change",renderResourceInspector);
     $("resource-reference").addEventListener("click",openResourceReference);
     $("resource-manage").addEventListener("click",()=>{
@@ -1787,7 +1792,7 @@ if(inventoryEnabled){
         else $("resource-duty").value=String(!!selected.record.onDuty);
         setWorkbenchMode("resource",resourceModes,selected.kind);$(id+"-admin").open=true;target.focus();
     });
-    $("resource-vehicle").addEventListener("change",()=>$("resource-description").value="");
+    $("resource-vehicle").addEventListener("change",()=>{$("resource-description").value="";$("resource-vehicle-action").value="maintenance_start";});
     $("resource-driver").addEventListener("change",()=>{const selected=operationalResources?.drivers.find(x=>x.id===$("resource-driver").value);if(selected)$("resource-duty").value=String(!!selected.onDuty);});
     $("resource-filter").addEventListener("input",renderResourceLists);
     for(const id of ["resource-facility","resource-screening"])$(id).addEventListener("change",renderResourceLists);
@@ -1807,10 +1812,10 @@ if(inventoryEnabled){
         });
     }
     $("resource-vehicle-form").addEventListener("submit",ev=>{
-        ev.preventDefault();submitResource({kind:$("resource-vehicle-action").value,target:$("resource-vehicle").value,description:$("resource-description").value});
+        ev.preventDefault();if(current!=="ready"||busy||!$("resource-vehicle-admin").open||$("resource-pane-vehicle").hidden||$("resource-vehicle-submit").disabled)return;submitResource({kind:$("resource-vehicle-action").value,target:$("resource-vehicle").value,description:$("resource-description").value});
     });
     $("resource-driver-form").addEventListener("submit",ev=>{
-        ev.preventDefault();submitResource({kind:"duty",target:$("resource-driver").value,onDuty:$("resource-duty").value==="true"});
+        ev.preventDefault();if(current!=="ready"||busy||!$("resource-driver-admin").open||$("resource-pane-driver").hidden||$("resource-driver-submit").disabled)return;submitResource({kind:"duty",target:$("resource-driver").value,onDuty:$("resource-duty").value==="true"});
     });
     $("inventory-refresh").addEventListener("click",()=>action(()=>loadInventory()));
     for(const id of ["transfer-source","dispatch-source"])$(id).addEventListener("change",updateDestinations);
