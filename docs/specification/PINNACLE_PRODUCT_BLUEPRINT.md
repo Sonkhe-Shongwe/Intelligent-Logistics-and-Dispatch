@@ -6,7 +6,9 @@
 Premium local-first national distribution command centre: what is happening, what needs attention, what action next. System prepares routine work, operator handles material decisions. One app, authentic invented company, private data, genuine login, stable records, custody conservation, eligibility, CSRF, idempotency, audit, truthful simulation and R0. Avoid full ERP. No GPS, legal road suitability, measured fuel or fabricated savings.
 
 ## Design
-As-built HTML has 36 tables, 22 forms and 33 disclosure elements (not simultaneously visible). CI37 verified bounded functionality; owner questions aesthetics and clock interaction. Precision Intelligence working concept: original dark navy/porcelain surfaces, signal blue/teal, restrained amber/red with labels/shapes, semantic tokens, consistent icons, refined typography, tabular numbers, subtle depth, keyboard/focus, reduced motion. Explore premium dark map-led and accessible light alternatives on identical data. No new font or asset rights inferred. Target full-height map rather than dashboard chrome; selected objects and actionable exceptions dominate.
+Historical discovery snapshot: HTML at the reviewed baseline had 36 tables, 22 forms and 33 disclosure elements (not simultaneously visible); these counts are not a current inventory. CI37 verified bounded functionality; owner questions aesthetics and clock interaction. Precision Intelligence working concept: original dark navy/porcelain surfaces, signal blue/teal, restrained amber/red with labels/shapes, semantic tokens, consistent icons, refined typography, tabular numbers, subtle depth, keyboard/focus, reduced motion. Explore premium dark map-led and accessible light alternatives on identical data. No new font or asset rights inferred. Target full-height map rather than dashboard chrome; selected objects and actionable exceptions dominate.
+
+The six-workspace layout below is a proposal, not the approved five-area D243 baseline or a claim of implemented navigation. The demonstration-first narrative can be delivered within the retained five areas and contextual inbox; preserve route keys and accessible alternatives.
 
 | Workspace | Purpose |
 | --- | --- |
@@ -45,7 +47,7 @@ Retain MapLibre and reviewed basemap. Proposed route adapter returns directed ge
 ## Architecture and migration
 Retain ASP.NET Core/.NET, SQLite operational SQL, EF Identity, validated domain commands and managed optimiser. Consider React/TypeScript/Vite or justified simpler component system after exact dependency/security/licence/R0 review. One canonical checkout and same-origin runtime, no separate delivery app. Design primitives and read-only prototypes first; integrate vertical workflows via existing APIs; parity gates for auth, commands, custody, legacy data, audit, offline and performance before retiring legacy surfaces. Non-destructive rollback, no database reset. No new runtime, graph, service or material schema without specific admission. Batch synthetic regression and real render review before owner acceptance.
 
-## Proposed incremental excellence exits
+## Excellence measurement reference (D244 adopted)
 | Package | Weight within excellence | Demonstrable exit |
 | --- | ---: | --- |
 | E1 Definition | 10% | 106-ID disposition map, task baseline, approved scope/architecture boundaries |

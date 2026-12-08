@@ -5,9 +5,9 @@ Owner approved the sequential two-package exercise on 8 December 2026. Documenta
 | Stage | Status | Exit |
 | --- | --- | --- |
 | D1 Inventory and baseline | Complete at baseline scope; CI10 consumed PASS | Exact path/size/blob inventory, initial content review and health receipt |
-| D2 Consolidation and pruning | Active; initial live routing corrected | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
-| D3 Narrative alignment | Pending | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
-| D4 Health verification and report | Pending | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
+| D2 Consolidation and pruning | Bounded grouped disposition complete; no deletions | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
+| D3 Narrative alignment | Prepared for verification in this package | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
+| D4 Health verification and report | Pending exact CI11 result and final inventory/report | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
 | Package 02 | NOT_STARTED | Code/architecture/P/E audit starts only after D4 closure |
 
 ## Baseline and initial findings
@@ -29,3 +29,22 @@ Group content inspection by role. Preserve original decisions, receipts and requ
 [CI10](DOCUMENT_HEALTH_CI_10_RESULT.json) verified exact audit-entry revision: 973 tracked files, 2826 internal links, 106 requirements, both negative fixtures, P0 18/20, state 30713 bytes and eight task references. Zero artifacts. This is the audit-entry structural baseline, distinct from the pre-audit inventory of 970 tracked files.
 
 D2 initial live-routing review: README, INDEX, macro execution and scorecard status language reconciled with D246 follow-up, CI80 and IC24. Latest receipt ownership stays with live state; historical evidence remains in place. Reviewed vision/specification entry and D238–D246 decision tail for authority; broader grouped review of historical/engineering/reference documents and inbound dependencies remains open. No documents deleted, no criteria modified, no new CI requested for this intermediate checkpoint. Retain previous text at the exact starting revision [16a8dbcc](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca).
+
+## D2 grouped disposition and preservation decision
+
+At 80cdf4b01885bee156df04a32da3b1374ba82297 the complete recursive Git tree was untruncated. All 696 pre-audit documentation/evidence paths still existed; 690 retained exact original blobs, six changed (five live documents and the D1 request marker). Four new paths comprise CI80 receipt, inventory, plan and CI10 receipt. 974 tracked files, 700 documentation files, 12,539,210 documentation bytes, 357 Markdown and 334 JSON before this second consolidation. No file deletion, movement or archive-only link replacement; therefore existing file-path inbound dependencies remain available. No exhaustive anchor or external URL check.
+
+| Inventory group | Files | Disposition and basis |
+| --- | ---: | --- |
+| Live governance | 19 | Update stale live instructions, consolidate receipt/task ownership; retain decision, source, risk and score rows. |
+| Historical evidence | 20 | Preserve dated audits and checkpoints; use current pointer rather than treating old statements as current. |
+| Structured evidence | 325 | Preserve exact evidence and machine-readable receipts, no deduplication by appearance. |
+| Request contracts | 5 | Preserve marker names and schema; only D216 fresh request may change for D4. |
+| Continuation reference | 9 | Retain local/Workspace historical interfaces, current guide/handoff clarified, no retired execution replay. |
+| Engineering reference | 127 | Retain exact slice and feasibility narratives; sampled P0 Macro III, Strategic Delivery Reset, D245 and memory baseline contain distinct execution history and constraints. |
+| Historical foundation | 146 | Retain P0 and proof dependencies; sampled remaining simulation scope, efficiency review and routing distribution show independently useful historical decisions/evidence. |
+| Research reference | 31 | Preserve catalogue, accepted discovery, source provenance and allocation. |
+| Specification | 12 | Align live narrative with D243/D246; preserve original 106 clauses/trace, D244 criteria and technology admission boundaries. |
+| Other reference | 2 | Preserve source/proof READMEs and their distinct context; not rewritten as part of a documentation audit. |
+
+This is a grouped, risk-based content review, not line-by-line semantic certification of 696 files. Zero identical-blob groups, numerous unique dated proof contracts and no evidence of safe destructive pruning justify retention. Historical text may contain superseded instructions; governing entry, index and document headers distinguish authority. Exact previous text remains recoverable in Git. The net file count may increase by necessary audit receipts; measure both bytes and live-routing simplification, not an arbitrary deletion target. No application audit or implementation performed.

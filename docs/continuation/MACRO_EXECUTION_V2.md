@@ -44,7 +44,9 @@ Use [live state](../../CONTINUATION_STATE.json) for the active task and [scoreca
 
 Combined accepted 67.019130435%; remaining 32.980869565 pp. The memory-efficiency work coordinates existing E8-03/P5-D and routing dependencies, not a new weighted package or changed criterion.
 
-## Historical optimisation and verification context
+## Next authorised work
+
+Historical optimisation and verification context follows; this is not the live queue.
 
 1. [Document health CI09](DOCUMENT_HEALTH_CI_09_RESULT.json) consumed PASS. [Matched scale memory baseline](../engineering/MX_06_MX_07_MEMORY_BASELINE.md) CI72 [baseline PASS](BROWSER_CI_72_RESULT.json) consumed; lazy reference lifecycle [CI73 PASS](BROWSER_CI_73_RESULT.json), login nodes −36.4%; map sample higher. Route-local planning/inventory/analytics [CI74 PASS](BROWSER_CI_74_RESULT.json), cumulative login nodes −61.2% vs CI72; host allocation higher. Independent map overlay [CI75 PASS](BROWSER_CI_75_RESULT.json) for no-op and stable-line writes; map memory sample higher. Deferred pacing replay and bounded cursor [CI76 PASS](BROWSER_CI_76_RESULT.json); cumulative login nodes −61.2%, map sample −57.7% vs CI72 with timing/GC caveat, host allocations higher. Independent stable journey option/snapshot projection [CI77 PASS](BROWSER_CI_77_RESULT.json); cumulative 60x nodes −52.8% vs CI72. Bounded inventory summary and movement-page [CI78 PASS](BROWSER_CI_78_RESULT.json); integrated compact summary/bounded history [CI79 PASS](BROWSER_CI_79_RESULT.json). Hosted optimisation complete at implemented scope; full legacy API preserved, login nodes −61.2% and 60x −52.8% vs CI72, higher cumulative host allocations. Read-only target-device sampler prepared; latest core publish, independent process and sampler smoke [IC24 PASS](INTEGRATION_CI_24_RESULT.json); existing-core developer readiness established; [D246](../DECISIONS.md#d-246--temporary-routing-deferral-and-consolidated-physical-testing-approved) activates consolidated physical entry A1. See [low-memory audit](../engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md).
 2. Prioritise visible-scope data, bounded historical reads and versioned simulation/map updates; verify exact custody/permissions/exports and response freshness. No schema/material architecture change without specific authority.
@@ -59,4 +61,4 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 
 ## Sequential consolidation exercise
 
-[Package 01 stage register](DOCUMENT_CONSOLIDATION_PLAN.md) governs current work. Package 02 code/architecture/P/E audit NOT_STARTED until D4 closure. D1 baseline CI10 consumed; D2 active. Earlier development queued, physical tests paused until end-stage. Use live state for latest receipts. All gates and score retained.
+[Package 01 stage register](DOCUMENT_CONSOLIDATION_PLAN.md) governs current work. Package 02 code/architecture/P/E audit NOT_STARTED until D4 closure. D1 baseline CI10 consumed; D2 grouped disposition and D3 alignment prepared; D4 exact validation and closure pending. Earlier development queued, physical tests paused until end-stage. Use live state for latest receipts. All gates and score retained.

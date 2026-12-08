@@ -2,6 +2,8 @@
 
 **Current sequencing (D238–D240):** P0 historical 18/20 closed for sequencing, P1 accepted at bounded scope, P2 accepted at bounded scope, P3–P5 partially accepted; subsequent hosted evidence and physical gaps are separated in the scorecard. D241/D242/D243 map, identity and experience boundaries apply. Earlier startup restriction was resolved under D239 and owner demonstrated local launch/reopen. Address critical product/data/privacy/rights risks as introduced; defer noncritical hardening and broad release assurance to P5/P6. Prior M0-only and launch-controller holds below are historical. All existing risk IDs and substantive dispositions retained. [Pathway](specification/PHASE_WORKFLOW.md).
 
+Navigation: use the [scorecard](PROJECT_STATUS_CURRENT.md) for acceptance and [live state](../CONTINUATION_STATE.json) for active work. D245 routing distribution remains held; D246 partial A1/A2 observations do not establish physical scale or final product acceptance. The D246 follow-up pauses owner testing until end-stage. No risk ID is closed by documentation alignment.
+
 These are prospective risks and dated observed feasibility indicators, not automatically observed product defects. Severity is provisional. Risk status remains OPEN until resolved with documented proof. The current disposition below supersedes stale historical readiness statements without erasing them.
 
 | ID | Risk | Potential severity | Investigation |

@@ -4,7 +4,7 @@ Use the existing owner-selected GitHub Desktop checkout. The local machine path 
 
 ## Consolidated owner workflow (D240)
 
-R1–R3 bounded hosted verification complete. D243 slices 33–50 polish complete for this batch; [CI37 bounded PASS](BROWSER_CI_37_RESULT.json) and all ten actual synthetic renders reconciled. D243 R4 read-only owner entry was exercised at last observed committed tick 15; further walkthrough paused for pinnacle discovery. Use build instructions only when live state routes local execution. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); use the single integrated handoff:
+Historical R1–R3 and CI37 owner-entry evidence retained. D246 A1/A2 partial physical observations are preserved in the integrated handoff; remaining owner tests are paused until end-stage under the D246 follow-up. Use build instructions only when live state routes local execution. Follow [live state](../../CONTINUATION_STATE.json) and [experience specification](../specification/MAP_FIRST_EXPERIENCE.md); use the single integrated handoff:
 
 1. Stop the running application normally (Ctrl+C in the console). Inspect GitHub Desktop local changes; preserve them and fetch/fast-forward main only if safe.
 2. In PowerShell in the existing checkout, run:
@@ -29,4 +29,4 @@ R1–R3 bounded hosted verification complete. D243 slices 33–50 polish complet
 [Live state](../../CONTINUATION_STATE.json) | [Delivery policy](DELIVERY_EXECUTION_POLICY.md) | [Previous workflow](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/docs/continuation/LOCAL_DEVELOPMENT.md)
 
 
-D246 activates the [existing-core physical entry A1](INTEGRATED_OWNER_ACCEPTANCE.md#d246-active-existing-core-physical-entry). Use only its current build/measurement sequence, preserving prior state. Earlier pause wording historical. No routing admission.
+D246 authorised the [existing-core physical entry A1](INTEGRATED_OWNER_ACCEPTANCE.md#d246-active-existing-core-physical-entry); its partial observations are retained. The subsequent [owner pause](INTEGRATED_OWNER_ACCEPTANCE.md#d246-follow-up--owner-testing-paused) controls. Use the canonical build/measurement sequence only when the live task explicitly routes end-stage or a genuine owner-only boundary. No routing admission or historical operation replay.

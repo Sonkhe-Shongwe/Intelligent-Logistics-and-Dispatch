@@ -35,7 +35,7 @@ Authenticate -> inspect map and exceptions -> review eligible demand/horizon -> 
 | R3 | Resources, custody, analytics and identity | Stable IDs, natural names, usable filters/details, consistent stock/KPIs; review role/model/product changes separately |
 | R4 | Consolidated acceptance | Latest-source database reopen, actual map/provider or degraded state, physical offline/reconnect, backup/isolated restore, workload, rights, actual visuals and two rehearsals |
 
-R1–R3 and slices 33–50 are as-built evidence. [CI37](../continuation/BROWSER_CI_37_RESULT.json) passed with ten actual synthetic renders. Historical source chronology and failed attempts preserved at [immutable pre-audit version](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/specification/MAP_FIRST_EXPERIENCE.md). R4 was renewed; further acceptance paused for pinnacle discovery. [Owner observations](../continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md).
+R1–R3 and slices 33–50 are as-built evidence. [CI37](../continuation/BROWSER_CI_37_RESULT.json) passed with ten actual synthetic renders. Historical source chronology and failed attempts preserved at [immutable pre-audit version](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/specification/MAP_FIRST_EXPERIENCE.md). R4 was renewed; D246 A1/A2 later produced partial observations. Remaining physical and human acceptance is paused until end-stage under the D246 follow-up. [Owner observations](../continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md).
 
 ## Invariants
 
@@ -58,7 +58,7 @@ Owner follow-up on 7 December 2026: the functioning application still feels over
 
 ## Current evolution
 
-[Pinnacle blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) proposes new information architecture, feature rationalisation, local automation and road-following geometry. This document is the implemented D243 regression baseline, not a restriction on proposed future UX. No specific material scope or dependency approval inferred. Live state and scorecard own current status.
+[Pinnacle blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) proposes new information architecture, feature rationalisation, local automation and road-following geometry. This document owns the approved five-area D243 presentation baseline and dated as-built evidence, not a restriction on proposed future UX. Road-following geometry remains a target, not an available engine. No specific material scope or dependency approval inferred. Live state and scorecard own current status.
 
 ## As-built refinement checkpoint
 

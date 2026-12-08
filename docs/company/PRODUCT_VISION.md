@@ -10,6 +10,8 @@ The graduate software engineering and analytics portfolio objective (D-084) is t
 
 ## Operator journey
 
+Demonstration-first D243 follow-up: show a coherent five-minute narrative from the national tower through a selected journey, dispatch comparison and explicit publication, committed movement, eligible incident recovery and outcome analytics. The intended experience is smooth and task-led; five minutes is a narrative design ambition, not measured human performance. Keep tables for real comparison, audit and drill-down, not as default navigation. The five-area D243 baseline remains until a specific material revision is approved.
+
 Authenticate locally -> inspect the national network and exceptions -> review reserved demand -> compare feasible dispatch strategies -> explicitly approve validated allocation -> monitor committed simulated movement -> recover disruption and reconcile custody -> review costs and KPIs. Manual controls, resources, audit, connectivity and backup remain accessible through secondary contextual views. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md).
 
 ## Company identity and scenario

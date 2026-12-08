@@ -1,5 +1,7 @@
 # Source register
 
+This is the historical and current source-provenance register, not a live execution plan. Use the [documentation index](INDEX.md) for discovery, [decision register](DECISIONS.md) for authority and [live state](../CONTINUATION_STATE.json) for current work. Source IDs, dated access and original limitations remain intact; later evidence does not retroactively change earlier claims.
+
 Register material inspected sources, not merely suggested links. Source IDs, URL, access date, version/date, claim scope, evidence type and limitations should be recorded in future research.
 
 | ID | Source | Access date | Scope / limitations |

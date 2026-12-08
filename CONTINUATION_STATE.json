@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-CONSOLIDATION-D2-LIVE-ROUTING",
-    "parent_sha": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
+    "id": "DOC-CONSOLIDATION-D4-VERIFY",
+    "parent_sha": "80cdf4b01885bee156df04a32da3b1374ba82297",
     "date": "2026-12-08",
-    "scope": "CI10 consumed; D2 first live navigation/status reconciliation; broader grouped review and D3/D4 pending; no application source or score changes.",
+    "scope": "D2 grouped retention and live routing, D3 narrative alignment; D4 exact validation requested, final inventory/report pending. Documentation only.",
     "state": "HELD"
   },
   "phase": {
@@ -182,26 +182,24 @@
     ]
   },
   "task": {
-    "id": "DOC-CONSOLIDATION-D2-REVIEW",
+    "id": "DOC-CONSOLIDATION-D4-VERIFY",
     "status": "READY",
     "scope": "Package 01 documentation-only consolidation; Package 02 NOT_STARTED.",
-    "next_action": "Continue D2 grouped content and inbound-dependency review, including engineering/reference and historical foundation categories. D3 align vision, map-first baseline and proposed Pinnacle design, then D4 verify and report before Package 02. No app source or owner testing.",
+    "next_action": "Reconcile exact DOCUMENT-HEALTH-CI-11 terminal run and logs; compare final recursive tree with pre-audit inventory, verify unchanged source/criteria/evidence and report D4 closure or correct actual failures. Package 02 NOT_STARTED until D4 closure.",
     "read": [
       "docs/continuation/DOCUMENT_CONSOLIDATION_PLAN.md",
       "docs/continuation/DOCUMENT_CONSOLIDATION_BASELINE_2026-12-08.json",
       "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
-      "docs/INDEX.md",
-      "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/company/PRODUCT_VISION.md",
-      "docs/specification/MAP_FIRST_EXPERIENCE.md"
+      "docs/INDEX.md",
+      "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json"
     ],
     "after": [
-      "CI10 PASS exact baseline; 973 tracked files, 2826 links, 106 requirements, both negative fixtures; consumed.",
-      "D2 first live routing corrections: README, index, macro plan, scorecard. No deletion or exhaustive dependency/semantic review. CI80 consumed; subsequent icon source unverified."
+      "D1 CI10 consumed PASS. D2 risk-based grouped retention; D3 five-area demonstration-first baseline vs proposed six-area and routing hold clarified. No document deletion or source change.",
+      "D4 fresh existing documentation lane CI11 requested; no credit or closure until terminal reconciliation. Owner tests paused, no icon runtime verification."
     ],
     "history": {
-      "commit": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
+      "commit": "80cdf4b01885bee156df04a32da3b1374ba82297",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -489,27 +487,27 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-10",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-11",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "dd3bdc960a4296292f626b2599db4736500c3a99",
-    "scope": "D1 audit entry baseline; existing structural and narrow semantic validator, unchanged 106 requirements and P0, compact task, no source change; logs only.",
+    "basis": "80cdf4b01885bee156df04a32da3b1374ba82297",
+    "scope": "D4 final substantive documentation changes; exact structural and narrow semantic validation, no product code, unchanged original 106 criteria and P0, logs only.",
     "previous": {
-      "commit": "dd3bdc960a4296292f626b2599db4736500c3a99",
+      "commit": "80cdf4b01885bee156df04a32da3b1374ba82297",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
     },
-    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
-    "result": "PASS",
-    "tested_head": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
-    "run_id": 48097784442,
-    "job_id": 147588515721,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED_D1_BASELINE"
+    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
+    "eligibility": {
+      "repository_visibility": "public",
+      "standard_runner": "ubuntu-24.04",
+      "active_runs_before_request": 0,
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "logs_only": true
+    }
   },
   "fast_ci": {
     "authority": "D-217",

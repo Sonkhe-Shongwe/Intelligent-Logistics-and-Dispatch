@@ -1,6 +1,6 @@
 # Cloud Engineering V3 | Current operating guide
 
-**D240:** developer-side checks may continue during sequential source delivery; owner tests are consolidated. The lane table is evidence at earlier exact revisions, not coverage of the new operational modules. D221–D225 narrative below records dated scope extensions, not pending requests.
+**D240:** developer-side checks may continue during sequential source delivery; owner tests are consolidated. The lane table is evidence at earlier exact revisions, not coverage of the new operational modules. Live state owns current request and latest receipt per lane. D221–D225 narrative below records dated scope extensions, not pending requests.
 
 **D238 current operating interpretation:** existing five lanes remain available as routine macro-package verification, no repeated owner approval for each compatible request or focused regression within the approved risk envelope. Keep marker transport/actual terminal reconciliation until a useful simplification is reviewed; verify public/free runner eligibility, one relevant run at a time, no new paid service or runner. Older scope/approval and P0 holds below superseded for D238 routine development; historical receipts retained. [Delivery policy](DELIVERY_EXECUTION_POLICY.md).
 
@@ -8,7 +8,7 @@
 
 ## Lane selection
 
-| Lane and exact decision | Scope | Workflow | Latest reconciled evidence at audit |
+| Lane and exact decision | Scope | Workflow | Historical verified examples (not live status) |
 | --- | --- | --- | --- |
 | [D216](../DECISIONS.md#d-216--standing-reusable-documentation-ci-approved) Documentation | Links, JSON, original requirements and narrow state/score checks; no product runtime | [Workflow](../../.github/workflows/document-health.yml) | [CI04 PASS](DOCUMENT_HEALTH_CI_04_RESULT.json), 739 files / 2346 links / 106 requirements |
 | [D217](../DECISIONS.md#d-217--standing-fast-ci-compile-only-lane-approved) Fast | Locked audited compile; unit tests NOT_RUN | [Workflow](../../.github/workflows/fast-ci.yml) | [CI04 PASS](FAST_CI_04_RESULT.json), compile only |

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-10",
+  "request_id": "DOCUMENT-HEALTH-CI-11",
   "authority": "D-216",
-  "basis": "dd3bdc960a4296292f626b2599db4736500c3a99",
-  "scope": "D1 audit entry baseline; existing structural and narrow semantic validator, unchanged 106 requirements and P0, compact task, no source change; logs only.",
+  "basis": "80cdf4b01885bee156df04a32da3b1374ba82297",
+  "scope": "D4 final substantive documentation changes; exact structural and narrow semantic validation, no product code, unchanged original 106 criteria and P0, logs only.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json"
 }
