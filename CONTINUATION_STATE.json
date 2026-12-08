@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-CONSOLIDATION-D1-BASELINE",
-    "parent_sha": "dd3bdc960a4296292f626b2599db4736500c3a99",
+    "id": "DOC-CONSOLIDATION-D2-LIVE-ROUTING",
+    "parent_sha": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
     "date": "2026-12-08",
-    "scope": "Documentation-only inventory, CI80 receipt and compact routing; technical audit not started.",
+    "scope": "CI10 consumed; D2 first live navigation/status reconciliation; broader grouped review and D3/D4 pending; no application source or score changes.",
     "state": "HELD"
   },
   "phase": {
@@ -182,26 +182,26 @@
     ]
   },
   "task": {
-    "id": "DOC-CONSOLIDATION-D1-INVENTORY",
+    "id": "DOC-CONSOLIDATION-D2-REVIEW",
     "status": "READY",
     "scope": "Package 01 documentation-only consolidation; Package 02 NOT_STARTED.",
-    "next_action": "Consume DOCUMENT-HEALTH-CI-10 baseline, then D2 grouped content review and consolidation/pruning with dependency checks; D3 narrative alignment; D4 verified report before Package 02. CI80 consumed, icon source unverified. No app source edits or owner testing.",
+    "next_action": "Continue D2 grouped content and inbound-dependency review, including engineering/reference and historical foundation categories. D3 align vision, map-first baseline and proposed Pinnacle design, then D4 verify and report before Package 02. No app source or owner testing.",
     "read": [
       "docs/continuation/DOCUMENT_CONSOLIDATION_PLAN.md",
       "docs/continuation/DOCUMENT_CONSOLIDATION_BASELINE_2026-12-08.json",
+      "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
       "docs/INDEX.md",
       "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/DOCUMENT_HEALTH_V3.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md",
-      "docs/continuation/BROWSER_CI_80_RESULT.json"
+      "docs/company/PRODUCT_VISION.md",
+      "docs/specification/MAP_FIRST_EXPERIENCE.md"
     ],
     "after": [
-      "CI80 exact PASS: 64 cases, 48 groups, 21 generated captures, fault recovery marker; subsequent icon source untested.",
-      "D1 metadata inventory complete, selected content inspected. Exact prior task archived in Git. No source or earned-score change."
+      "CI10 PASS exact baseline; 973 tracked files, 2826 links, 106 requirements, both negative fixtures; consumed.",
+      "D2 first live routing corrections: README, index, macro plan, scorecard. No deletion or exhaustive dependency/semantic review. CI80 consumed; subsequent icon source unverified."
     ],
     "history": {
-      "commit": "dd3bdc960a4296292f626b2599db4736500c3a99",
+      "commit": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -489,7 +489,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "DOCUMENT-HEALTH-CI-10",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -502,7 +502,14 @@
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
     },
-    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json"
+    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
+    "result": "PASS",
+    "tested_head": "16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca",
+    "run_id": 48097784442,
+    "job_id": 147588515721,
+    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED_D1_BASELINE"
   },
   "fast_ci": {
     "authority": "D-217",

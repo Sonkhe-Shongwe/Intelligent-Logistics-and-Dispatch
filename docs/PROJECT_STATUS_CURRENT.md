@@ -10,7 +10,7 @@ D238–D245, updated 8 December 2026. [Phase pathway](specification/PHASE_WORKFL
 | P3 / M3 | 2/4 (50%) | C/D bounded optimiser comparison and validated publication PASS; A coordinate network verified; D241 local renderer, filter/selection and rapid convergence verified; populated owner basemap observed at screenshot scope, repeated reliability/exact local revision pending; B routing held |
 | P4 / M4 | 3/4 (75%) | A/B/C bounded hosted macro PASS; D hosted independent recovery passed; physical offline pending |
 | P5 / M5 | 3/4 (75%) | A/B/C bounded browser macro PASS on CI05; D national hosted service and browser scale passed; physical integrated gaps remain |
-| P6 / M6 | 0/3 (0%) | [Integration CI23](continuation/INTEGRATION_CI_23_RESULT.json) current core publish and independent recovery PASS; [consolidated handoff](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) prepared, not active; physical, rights, rehearsals and release held |
+| P6 / M6 | 0/3 (0%) | [Integration CI24](continuation/INTEGRATION_CI_24_RESULT.json) bounded core publish and independent recovery PASS; [consolidated handoff](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) prepared, not active; physical, rights, rehearsals and release held |
 
 P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. D244 official weighted acceptance and activity ledger below; original derived milestone count preserved. R0 additional recorded expenditure, not a billing audit.
 
@@ -139,7 +139,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed since prior checkpoint | Whole-app memory research and documentation audit; historical evidence archived by immutable revision; no new acceptance |
-| Active package | Documentation consolidation D1 active; technical audit separate; MX-07 queued; physical entry paused (+6.56 package potential, E8-03 +0.80 and P5-D +2.608696 conditional); MX-06 +7.20 and original P3 A/B held, residual E2-04 +0.96 |
+| Active package | Documentation consolidation D2 active following CI10 baseline PASS; technical audit separate; MX-07 queued; physical entry paused (+6.56 package potential, E8-03 +0.80 and P5-D +2.608696 conditional); MX-06 +7.20 and original P3 A/B held, residual E2-04 +0.96 |
 | Current steps | CI72–79 and current-source IC24 consumed PASS; hosted optimisation and developer readiness complete at scope; D245 distribution hold retained; D246 approves temporary deferral and A1 observed at bounded read-only scope; A2 navigation observed at partial numeric scope; owner testing paused until end-stage; automated ledger fault/recovery [CI80 PASS](continuation/BROWSER_CI_80_RESULT.json); full physical acceptance outstanding |
 | Movement | Original 69.5652%, Pinnacle 63.20%, E4/E8 0%, overall 67.0191% unchanged; no rebaseline |
 | Source and verification | CI71/IC23 exact application evidence retained; current upstream metadata and historical actual archive receipts reconciled; no new source/CI, runtime, graph or physical proof |

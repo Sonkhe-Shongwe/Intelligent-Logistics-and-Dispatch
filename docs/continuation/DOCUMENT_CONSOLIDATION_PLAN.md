@@ -4,8 +4,8 @@ Owner approved the sequential two-package exercise on 8 December 2026. Documenta
 
 | Stage | Status | Exit |
 | --- | --- | --- |
-| D1 Inventory and baseline | Inventory complete; fresh structural baseline requested | Exact path/size/blob inventory, initial content review and health receipt |
-| D2 Consolidation and pruning | Pending | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
+| D1 Inventory and baseline | Complete at baseline scope; CI10 consumed PASS | Exact path/size/blob inventory, initial content review and health receipt |
+| D2 Consolidation and pruning | Active; initial live routing corrected | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
 | D3 Narrative alignment | Pending | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
 | D4 Health verification and report | Pending | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
 | Package 02 | NOT_STARTED | Code/architecture/P/E audit starts only after D4 closure |
@@ -23,3 +23,9 @@ Owner approved the sequential two-package exercise on 8 December 2026. Documenta
 ## Procedure
 
 Group content inspection by role. Preserve original decisions, receipts and requirements; dependency-check before deletion. Map live information ownership, correct stale instructions and consolidate duplicate prose before aligning narrative. Keep machine-readable contracts, evidence and exact immutable references; no arbitrary file-count target. Use existing D216 health lane and compare like-for-like inventory measures. Report structural versus semantic limitations and actual results separately. No source changes or owner work before D4 report.
+
+## D1 closure and D2 first checkpoint
+
+[CI10](DOCUMENT_HEALTH_CI_10_RESULT.json) verified exact audit-entry revision: 973 tracked files, 2826 internal links, 106 requirements, both negative fixtures, P0 18/20, state 30713 bytes and eight task references. Zero artifacts. This is the audit-entry structural baseline, distinct from the pre-audit inventory of 970 tracked files.
+
+D2 initial live-routing review: README, INDEX, macro execution and scorecard status language reconciled with D246 follow-up, CI80 and IC24. Latest receipt ownership stays with live state; historical evidence remains in place. Reviewed vision/specification entry and D238–D246 decision tail for authority; broader grouped review of historical/engineering/reference documents and inbound dependencies remains open. No documents deleted, no criteria modified, no new CI requested for this intermediate checkpoint. Retain previous text at the exact starting revision [16a8dbcc](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/commit/16a8dbccd0a0706e0db65c1c0c1f3c8cdc8667ca).
