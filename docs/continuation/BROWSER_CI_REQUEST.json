@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-80",
-  "source_basis": "42faacac3ce5951aa5050c433962a759d13a3e50",
-  "source_tree": "227b4a214d3c70e14ac17e216f0773515bb7251f",
-  "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance.",
+  "request_id": "BROWSER-CI-81",
+  "source_basis": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
+  "source_tree": "88d6a367ae441b912020c477a50d2714abe20bff",
+  "scope": "Retained synthetic browser suite plus exact 12-link/one-settings decorative icon contract and tower selection-before-context action, trusted Tab/Enter exact journey navigation and unchanged server snapshot. Actual synthetic captures reviewed separately. No new provider, dependency, owner or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

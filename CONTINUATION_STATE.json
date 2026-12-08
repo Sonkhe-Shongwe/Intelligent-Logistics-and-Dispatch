@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-MAPPING-DEMO-CONTEXT-SOURCE",
-    "parent_sha": "7c909bd9a5b473287fd860d4595ff28433e25761",
+    "id": "PACKAGE-02-DEMO-CONTEXT-CI81",
+    "parent_sha": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
     "date": "2026-12-08",
-    "scope": "106-ID navigation and gap mapping; demonstration-first tower selection/action order, semantic nav icon guard and trusted keyboard regression prepared; compile/runtime unverified.",
+    "scope": "CI81 exact source verification requested; Package 02 remains active; no earned acceptance.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DEMO-CONTEXT-VERIFY",
     "status": "READY",
     "scope": "First integrated audit-driven source/test correction; retain all requirement and acceptance obligations.",
-    "next_action": "Request next eligible existing R0 Browser CI81 against exact new application tree; require icon and trusted context markers plus retained suite, actual captures review. Reconcile result, diagnose actual failures; continue highest-value remaining demo/accessibility/domain gaps. No owner test or routing admission.",
+    "next_action": "Reconcile actual first-attempt BROWSER-CI-81 result and exact source tree; require both MX_DEMO_NAV_ICON_PASS and MX_DEMO_CONTEXT_KEYBOARD_PASS plus retained gates. Inspect actual captures before aesthetic claims. Diagnose failures without weakened assertions; then continue next integrated audit-driven gaps. No owner testing.",
     "read": [
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
@@ -196,7 +196,8 @@
     ],
     "after": [
       "Mapped all 106 IDs to source/oracle groups and explicit residual evidence; no individual AT or score award. Examined selected domain guards and six C01/C02/B01/D01/P3 gate assertions.",
-      "Moved native tower selection controls before contextual action in DOM/visual order; icon rendering avoids duplicate and positional settings assumptions; added trusted Tab/Enter context read-only oracle and decorative SVG checks. Adapted JS syntax passed, exact C#/browser NOT_RUN."
+      "Moved native tower selection controls before contextual action in DOM/visual order; icon rendering avoids duplicate and positional settings assumptions; added trusted Tab/Enter context read-only oracle and decorative SVG checks. Adapted JS syntax passed, exact C#/browser NOT_RUN.",
+      "CI81 requested on existing standard public Windows runner; current public entitlement verified, zero conflicting active runs. No duplicated request, no paid fallback."
     ],
     "history": {
       "commit": "7c909bd9a5b473287fd860d4595ff28433e25761",
@@ -584,12 +585,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-80",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-81",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "42faacac3ce5951aa5050c433962a759d13a3e50",
-    "source_tree": "227b4a214d3c70e14ac17e216f0773515bb7251f",
+    "source_basis": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
+    "source_tree": "88d6a367ae441b912020c477a50d2714abe20bff",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,7 +600,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "42faacac3ce5951aa5050c433962a759d13a3e50",
+      "commit": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -610,13 +611,7 @@
       "tested_head": "ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0",
       "run_id": 48094309866
     },
-    "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance.",
-    "result": "PASS",
-    "tested_head": "ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0",
-    "run_id": 48094309866,
-    "job_id": 147576153438,
-    "receipt": "docs/continuation/BROWSER_CI_80_RESULT.json",
-    "disposition": "PASS_CONSUMED_LEDGER_FAULT_RECOVERY"
+    "scope": "Retained synthetic browser suite plus exact 12-link/one-settings decorative icon contract and tower selection-before-context action, trusted Tab/Enter exact journey navigation and unchanged server snapshot. Actual synthetic captures reviewed separately. No new provider, dependency, owner or physical acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",
