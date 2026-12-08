@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D246-DEVELOPMENT-FIRST-AUTOMATED-CLOSURE-PREP",
-    "parent_sha": "84857a02f83f79c7a3d6b717f9e3e2ef87b288f0",
+    "id": "D246-DEVELOPMENT-FIRST-BROWSER-CI80",
+    "parent_sha": "42faacac3ce5951aa5050c433962a759d13a3e50",
     "date": "2026-12-08",
-    "scope": "Pause manual testing per owner direction; prepare automated inventory fault recovery regression on isolated synthetic fixture.",
+    "scope": "Request automated fault-recovery verification; manual owner testing paused until end-stage.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-07-INTEGRATED-EXCELLENCE-PHYSICAL-ENTRY",
     "status": "READY",
     "scope": "Development-first automated closure; owner-local A1/A2 observed, further manual testing paused until end-stage. Verify inventory fault and recovery behaviour and continue meaningful authorised product gaps, D245 held.",
-    "next_action": "Request one exact R0 browser verification of prepared synthetic inventory 503 retry and 409 stale-clear/refresh, no mutation, existing full regression. On PASS consume and prioritise remaining automated accessibility/visual/release readiness and material routing clearance only on new evidence. No owner screenshots/build/simulation until end-stage or genuine owner-only blocker. Preserve A1/A2 and routing obligations.",
+    "next_action": "Consume exact BROWSER-CI-80, require MX_LEDGER_FAULT_RECOVERY_PASS and retained regression. Diagnose actual failures; on PASS progress substantive automated accessibility/visual/release readiness and new material routing evidence. No owner rebuild, screenshots or simulation before end-stage except genuine owner-only blocker. Physical, routing and release requirements retained.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -615,12 +615,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-79",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-80",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "188e7375893e5f7f0ccd05b002bf19798feb647a",
-    "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
+    "source_basis": "42faacac3ce5951aa5050c433962a759d13a3e50",
+    "source_tree": "227b4a214d3c70e14ac17e216f0773515bb7251f",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -630,7 +630,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "188e7375893e5f7f0ccd05b002bf19798feb647a",
+      "commit": "42faacac3ce5951aa5050c433962a759d13a3e50",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -641,13 +641,7 @@
       "tested_head": "82848669fe0b5df43fc7d086f5fb1ede68cd850d",
       "run_id": 48087657594
     },
-    "scope": "Verify actual compact inventory UI integration: complete general movement history across 100-row pages and latest reset, full ledger API parity, scoped lot reconciliation and existing authorization/clear and functional regression. Extra page-navigation/oracle reads after analytics sample; no dependency, provider, schema or physical acceptance change.",
-    "result": "PASS",
-    "tested_head": "82848669fe0b5df43fc7d086f5fb1ede68cd850d",
-    "run_id": 48087657594,
-    "job_id": 147552436767,
-    "receipt": "docs/continuation/BROWSER_CI_79_RESULT.json",
-    "disposition": "PASS_CONSUMED_BOUNDED_LEDGER_UI_HOSTED_OPTIMISATION_COMPLETE"
+    "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",

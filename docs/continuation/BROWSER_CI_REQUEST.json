@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-79",
-  "source_basis": "188e7375893e5f7f0ccd05b002bf19798feb647a",
-  "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
-  "scope": "Verify actual compact inventory UI integration: complete general movement history across 100-row pages and latest reset, full ledger API parity, scoped lot reconciliation and existing authorization/clear and functional regression. Extra page-navigation/oracle reads after analytics sample; no dependency, provider, schema or physical acceptance change.",
+  "request_id": "BROWSER-CI-80",
+  "source_basis": "42faacac3ce5951aa5050c433962a759d13a3e50",
+  "source_tree": "227b4a214d3c70e14ac17e216f0773515bb7251f",
+  "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
