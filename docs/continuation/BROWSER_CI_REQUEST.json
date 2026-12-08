@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-74",
-  "source_basis": "39ac736da659a4d9d22fa57c9930903d176937d9",
-  "source_tree": "50eddf321119aba9959e7904180f79e2242184b9",
-  "scope": "Comparative national-scale lazy detail lifecycle for 19 planning, inventory and analytics table bodies; current authorised snapshots, counts, history, CSV exports, route filters, access clear and no mutation. Same ten memory probes and retained regression/captures. Added detail navigation after analytics sample; subsequent logout and host allocations not strictly matched. No new dependencies or physical acceptance.",
+  "request_id": "BROWSER-CI-75",
+  "source_basis": "84d915867d431b24f376fc350b0838954166e020",
+  "source_tree": "58b719b18660d2c0a530852721baa2dd07183f1d",
+  "scope": "Actual MapLibre synthetic local overlay verification of exact no-op suppression and independent point/line source writes, stable route geometry through committed 1x/10x/60x movement, unchanged snapshot rendered parity, existing rapid-update/style/cleanup regressions and matched ten memory samples. No provider activation, new dependency, data or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
