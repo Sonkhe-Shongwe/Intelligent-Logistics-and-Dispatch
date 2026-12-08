@@ -41,3 +41,5 @@ CI57 failed existing comparison first-view check; [receipt](BROWSER_CI_57_RESULT
 CI58 consumed: E2-03 restored and E5-04 PASS (+2.40 overall pp), overall 59.1791%. E5-05 integrated test-only verification requested CI59; distinguish browser reload from process restart. E2-04 remains held. [Receipt](BROWSER_CI_58_RESULT.json).
 
 CI59 consumed: integrated assisted marker PASS, later O04 test lifecycle failure; corrected per-document identity baseline and CI60 requested. Overall 59.1791% unchanged; E5-05 remains held for complete regression and restart scope. [Receipt](BROWSER_CI_59_RESULT.json).
+
+CI60 consumed PASS, [receipt](BROWSER_CI_60_RESULT.json); E5-05 browser scope established, independent host restart pending. Integration CI21 requested on new isolated process test source. Overall 59.1791% unchanged. Complete E5-05 evidence then continue MX-04.
