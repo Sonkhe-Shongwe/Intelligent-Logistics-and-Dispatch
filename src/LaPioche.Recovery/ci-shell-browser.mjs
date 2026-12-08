@@ -415,6 +415,7 @@ try {
             await waitExpr(geoMatches(selectedGeoKeys)+' && (()=>{const r=JSON.parse(document.getElementById("sim-geo-map").dataset.renderedJourney||"null"),e='+JSON.stringify(expected)+';return !!r && ["key","tick","movingMinutes","vehicle","assignment","paused"].every(k=>r[k]===e[k]) && Math.abs(r.lon-e.lon)<1e-9 && Math.abs(r.lat-e.lat)<1e-9 && Math.abs(r.geometry[0]-e.lon)<0.03 && Math.abs(r.geometry[1]-e.lat)<0.03})()',"SCALE_GEO_COMMITTED_POSITION");
         }
         await checkGeo(0);
+        await evaluate('window.__stableJourneyOptions=["sim-journey","sim-map-select","sim-kind"].map(id=>[id,...document.getElementById(id).options])');
         need(await evaluate('!document.getElementById("journey-history-details").open'),"MX_MEMORY_REPLAY_CLOSED");
         await evaluate('window.__replayFetch=window.fetch;window.__replayOmitted=0;window.fetch=(path,options)=>{if(path==="/api/simulation/W1?includeReplay=false")window.__replayOmitted++;return window.__replayFetch(path,options)}');
         const mapWrites=()=>evaluate('(()=>{const d=document.getElementById("sim-geo-map").dataset;return {points:Number(d.pointWrites),lines:Number(d.lineWrites)}})()');
@@ -432,6 +433,7 @@ try {
             need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>d.tick==='+tick+' && d.journeys.length===100 && d.journeys.every(j=>j.stage==="Outbound" && j.telemetry.movingMinutes===d.tick && j.telemetry.distanceMetres===d.tick*500 && j.telemetry.fuelMillilitres===d.tick*160))'),"SCALE_MOVEMENT");
             need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").value==='+JSON.stringify(mapPlan)+' && document.getElementById("sim-map").dataset.virtualTick==='+JSON.stringify(String(tick))+' && document.querySelector("#sim-map [data-plan]").dataset.plan==='+JSON.stringify(mapPlan)+' && Math.abs(Number(document.querySelector("#sim-map [data-progress]").dataset.progress)-'+(tick/160)+')<1e-9'),"SCALE_MAP_PROGRESS");
             await checkGeo(tick);
+            need(await evaluate('window.__stableJourneyOptions.every(([id,...prior])=>{const current=[...document.getElementById(id).options];return prior.length>0&&current.length===prior.length&&current.every((o,i)=>o===prior[i])})'),"MX_MEMORY_STABLE_JOURNEY_OPTIONS");
             need(await evaluate('document.getElementById("sim-events").children.length===0&&document.getElementById("sim-replay-status").textContent.includes("deferred")&&document.getElementById("sim-older").disabled'),"MX_MEMORY_REPLAY_DEFERRED");
             const writes=await mapWrites();
             need(writes.points>priorMapWrites.points&&writes.lines===priorMapWrites.lines,"MX_MEMORY_MAP_STABLE_LINE");
@@ -441,6 +443,8 @@ try {
         }
         need(await evaluate("window.__replayOmitted>=3"),"MX_MEMORY_REPLAY_OMITTED_REQUESTS");
         await evaluate("window.fetch=window.__replayFetch;delete window.__replayFetch;delete window.__replayOmitted");
+        await evaluate("delete window.__stableJourneyOptions");
+        console.log("MX_MEMORY_STABLE_JOURNEY_OPTIONS_PASS");
         console.log("MX_MEMORY_MAP_STABLE_LINE_PASS");
         console.log("P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY");
         console.log("P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC");

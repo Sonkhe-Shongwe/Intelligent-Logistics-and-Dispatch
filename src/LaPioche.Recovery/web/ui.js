@@ -345,6 +345,16 @@ function inventoryOptions(id,rows,label){
     for(const item of rows){const opt=document.createElement("option");opt.value=item.id;opt.textContent=label(item);select.append(opt);}
     if(rows.some(item=>item.id===prior))select.value=prior;
 }
+// Simulation selects use plain, ordered options. Preserve actual nodes when
+// the committed snapshot has not changed their IDs or visible labels.
+function stableJourneyOptions(id,rows,label){
+    const select=$(id),options=select.options;
+    if(options.length===rows.length&&rows.every((item,i)=>options[i].value===String(item.id)&&options[i].textContent===String(label(item)))){
+        if(rows.length&&select.selectedIndex<0)select.selectedIndex=0;
+        return;
+    }
+    inventoryOptions(id,rows,label);
+}
 function updateDestinations(){
     for(const [prefix,cross] of [["transfer",false],["dispatch",true]]){
         const source=inventoryLocations.find(l=>l.id===$(prefix+"-source").value);
@@ -1064,7 +1074,13 @@ async function openJourneyGeography(){
 // Multi-stop route progress comes from committed moving minutes, never wall time.
 // Shared view adapters pass current server snapshots, never duplicate state.
 const {journeyProgress,multiLegPosition,orderMatchesRecordScope,locationDemand,biJourneys}=workspaceProjections;
-const journeyBoardRows=()=>workspaceProjections.journeyBoardRows(simulation);
+let projectedBoard=[],projectedActive=[];
+function replaceSimulation(snapshot){
+    simulation=snapshot;
+    projectedBoard=snapshot?workspaceProjections.journeyBoardRows(snapshot):[];
+    projectedActive=projectedBoard.filter(j=>!["Closed","Cancelled","Published"].includes(j.stage));
+}
+const journeyBoardRows=()=>projectedBoard;
 const journeyGeographicFeatures=(rows,selected)=>workspaceProjections.journeyGeographicFeatures(simulation,geography,rows,selected);
 function journeyPosition(j){
     if(j.multiRoute)return multiLegPosition(j,(kind,id)=>{
@@ -1087,7 +1103,7 @@ function renderJourneyGeography(rows,selected){
 function renderJourneyMap(rows){
     const svg=$("sim-map"),ns="http://www.w3.org/2000/svg";
     svg.replaceChildren();svg.dataset.virtualTick=String(simulation.tick);
-    inventoryOptions("sim-map-select",rows.map(j=>({id:j.plan,name:j.vehicle+" · "+j.plan.slice(0,8)+" · "+j.stage})),x=>x.name);
+    stableJourneyOptions("sim-map-select",rows.map(j=>({id:j.plan,name:j.vehicle+" · "+j.plan.slice(0,8)+" · "+j.stage})),x=>x.name);
     const selected=rows.find(j=>j.plan===$("sim-map-select").value);
     $("sim-map-select").disabled=!rows.length;
     $("sim-map-inspect").dataset.allowed=String(!!selected&&selected.stage!=="Closed");
@@ -1132,7 +1148,7 @@ function renderJourneyBoard(){
     directoryRows("sim-journeys",visible.map(j=>[short(j.plan),j.vehicle+" · v"+j.assignmentVersion+(j.assignmentVersion>1?" (original "+j.originalVehicle+")":""),j.driver,j.customer,j.stage,j.pausedTick!==null?"Paused":j.dueTick??"Unknown",j.dispatched,j.delivered,j.returned,j.dispatched-j.delivered-j.returned,[j.incident,j.breakdownState].filter(Boolean).join(" · ")||"None"]),11);
     for(const [i,j] of visible.entries()){
         if(j.stage==="Closed"||j.stage==="Cancelled")continue;
-        const cell=$("sim-journeys").rows[i].cells[0],button=document.createElement("button");button.type="button";button.className="journey-row-link";button.textContent=short(j.plan);button.setAttribute("aria-label","Inspect journey "+j.plan+" "+j.vehicle);button.addEventListener("click",()=>{const current=simulation&&journeyBoardRows().find(x=>x.plan===j.plan&&x.stage!=="Closed"&&x.stage!=="Cancelled");if(current)selectJourneyControl(current);});cell.replaceChildren(button);
+        const cell=$("sim-journeys").rows[i].cells[0],button=document.createElement("button");button.type="button";button.className="journey-row-link";button.textContent=short(j.plan);button.setAttribute("aria-label","Inspect journey "+j.plan+" "+j.vehicle);const plan=j.plan;button.addEventListener("click",()=>{const current=simulation&&journeyBoardRows().find(x=>x.plan===plan&&x.stage!=="Closed"&&x.stage!=="Cancelled");if(current)selectJourneyControl(current);});cell.replaceChildren(button);
     }
     directoryRows("sim-telemetry",visible.map(j=>{const m=j.telemetry;return [short(j.plan),m?.movingMinutes??"Unknown",m?(m.distanceMetres/1000).toFixed(3):"Unknown",Number.isFinite(m?.fuelMillilitres)?(m.fuelMillilitres/1000).toFixed(3):"Unknown",m?(m.fuelCostCents/100).toFixed(2):"Unknown",m?.lastTick??"Unknown"];}),6);
     $("sim-board-status").textContent=(rows.length?(first+1)+"-"+(first+visible.length):"0")+" of "+rows.length+" matching journeys · "+all.length+" total";
@@ -1140,7 +1156,7 @@ function renderJourneyBoard(){
     $("sim-next-page").dataset.allowed=String(first+visible.length<rows.length);
     renderJourneyMap(visible);controls();
 }
-function towerActiveJourneys(){return simulation?journeyBoardRows().filter(j=>!["Closed","Cancelled","Published"].includes(j.stage)):[];}
+function towerActiveJourneys(){return projectedActive;}
 function identityVehicleDisplay(id){return (fleetData?.vehicles??[]).find(v=>v.id===id)?.name??id;}
 function renderTowerCustody(j){
     $("tower-custody").hidden=!j;
@@ -1177,7 +1193,7 @@ function openTowerLocationOrders(){
 }
 function renderTowerContext(chosen){
     const active=towerActiveJourneys(),select=$("tower-journey"),previous=select.value;
-    inventoryOptions("tower-journey",[{id:"",name:"Select an active journey"},...active.map(j=>({id:j.plan,name:identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)}))],x=>x.name);
+    stableJourneyOptions("tower-journey",[{id:"",name:"Select an active journey"},...active.map(j=>({id:j.plan,name:identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)}))],x=>x.name);
     select.value=active.some(j=>j.plan===previous)?previous:"";
     select.disabled=!simulation||active.length===0;select.hidden=select.disabled;$("tower-journey-label").hidden=select.disabled;
     const j=active.find(x=>x.plan===select.value);
@@ -1193,7 +1209,7 @@ function renderTowerContext(chosen){
 }
 function renderDepartureQueue(){
     const rows=[...(simulation?.ready??[]).map(p=>({id:"single:"+p.plan,label:identityVehicleDisplay(p.vehicle)+" · "+p.cases+" cases · "+p.plan.slice(0,8)})),...(simulation?.multiRoutes??[]).filter(r=>r.stage==="Published").map(r=>({id:"multi:"+r.id,label:identityVehicleDisplay(r.vehicle)+" · two stops · "+r.stops.reduce((n,s)=>n+s.cases,0)+" cases · "+r.id.slice(0,8)}))];
-    inventoryOptions("opt-ready",[{id:"",label:"Select a committed assignment"},...rows],r=>r.label);
+    stableJourneyOptions("opt-ready",[{id:"",label:"Select a committed assignment"},...rows],r=>r.label);
     $("opt-ready").disabled=!rows.length;
     renderDepartureQueueSelection();
     $("opt-ready-status").textContent=!simulation?"Journey state unavailable. Refresh before departure.":rows.length+" published assignments awaiting departure.";
@@ -1240,7 +1256,7 @@ function selectJourneyControl(j){
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;renderClockSnapshot();renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;replayDeferred=false;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
+    replaceSimulation(null);renderClockSnapshot();renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;replayDeferred=false;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
     $("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("tower-journey-status").textContent="Journey state unavailable";$("tower-positioned").textContent="";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised journey selected.";if(geography&&!$("intelligence").hidden)renderGeography();
     for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
@@ -1255,14 +1271,14 @@ function clearSimulation(message="Awaiting authorised simulation"){
 function multiControls(){
     const route=(simulation?.multiRoutes??[]).find(r=>r.id===$("multi-route").value);
     const allowed=route?.pausedTick!=null?(route.breakdownState==="Repair required"?["repair","handover"]:route.breakdownState?["resume","handover"]:["resume"]):route?.stage==="Published"?["start","cancel"]:route?.stage==="At stop"?["deliver","leave"]:route?.stage==="At depot"?["return","close"]:route?.dueTick!=null?["delay","breakdown"]:[];
-    inventoryOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report journey delay",breakdown:"Report vehicle breakdown",repair:"Record repair and inspection",resume:"Re-screen same resources and resume",handover:"Confirm replacement vehicle and cargo"}[x.id]));
+    stableJourneyOptions("multi-kind",allowed.map(id=>({id})),x=>({start:"Confirm departure / loaded cargo",cancel:"Cancel before departure",deliver:"Confirm accepted cases",leave:"Leave current stop",return:"Return outstanding cases at depot",close:"Close reconciled route",delay:"Report journey delay",breakdown:"Report vehicle breakdown",repair:"Record repair and inspection",resume:"Re-screen same resources and resume",handover:"Confirm replacement vehicle and cargo"}[x.id]));
     const kind=$("multi-kind").value,quantity=kind==="deliver"||kind==="return",handover=kind==="handover",reason=["delay","breakdown","repair","handover"].includes(kind);
     const stops=quantity?(route?.stops??[]).filter(s=>kind==="deliver"?s.sequence===route.currentStop&&s.dispatched>s.delivered+s.returned:s.dispatched>s.delivered+s.returned):[];
-    inventoryOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>customerDisplay(s.customer)+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
+    stableJourneyOptions("multi-stop",stops.map(s=>({...s,id:String(s.sequence)})),s=>customerDisplay(s.customer)+" · "+(s.dispatched-s.delivered-s.returned)+" remaining");
     const remaining=handover?route.stops.reduce((n,s)=>n+s.dispatched-s.delivered-s.returned,0):0;
     const selected=stops.find(s=>String(s.sequence)===$("multi-stop").value);
     const candidates=handover?(operationalResources?.vehicles??[]).filter(v=>v.id!==route.vehicle&&v.facilityId===route.facility&&v.category==="Truck"&&v.eligible):[];
-    inventoryOptions("multi-replacement",[{id:"",name:"Select replacement"},...candidates],v=>v.id?v.id+" · "+v.name:v.name);
+    stableJourneyOptions("multi-replacement",[{id:"",name:"Select replacement"},...candidates],v=>v.id?v.id+" · "+v.name:v.name);
     $("multi-replacement").disabled=!handover;$("multi-replacement").required=handover;$("multi-replacement").value="";
     $("multi-stop").disabled=!quantity;$("multi-cases").disabled=!quantity&&!handover;
     $("multi-reason").disabled=!reason;$("multi-reason").required=reason;$("multi-reason").value="";
@@ -1276,7 +1292,7 @@ function multiControls(){
 function renderMultiJourneys(){
     const routes=simulation?.multiRoutes??[];
     directoryRows("multi-journeys",routes.map(r=>[r.id.slice(0,8),r.vehicle+(r.assignmentVersion>1?" (v"+r.assignmentVersion+")":""),r.pausedTick!=null?(r.breakdownState??"Delayed")+": "+r.incident:r.stage,r.currentStop,r.pausedTick!=null?"Paused":r.dueTick??"—",r.stops.map(s=>s.customer+": "+s.delivered+"/"+s.dispatched+" accepted, "+s.returned+" returned").join(" · "),(r.distanceMetres/1000).toFixed(2),(r.accruedFuelCents/100).toFixed(2)]),8);
-    inventoryOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+vehicleDisplay(r.vehicle)+" · "+(r.pausedTick!=null?(r.breakdownState??"Delayed"):r.stage));
+    stableJourneyOptions("multi-route",routes.filter(r=>!["Closed","Cancelled"].includes(r.stage)),r=>r.id.slice(0,8)+" · "+vehicleDisplay(r.vehicle)+" · "+(r.pausedTick!=null?(r.breakdownState??"Delayed"):r.stage));
     multiControls();
 }
 function simActions(){
@@ -1291,10 +1307,10 @@ function simActions(){
         else if(j.stage==="At customer")actions=[["deliver","Confirm accepted delivery"],["leave","Leave customer for depot"]];
         else if(j.stage==="At depot")actions=[["return","Confirm stock returned"],["close","Close reconciled journey"]];
     }
-    inventoryOptions("sim-kind",actions.map(([id,name])=>({id,name})),a=>a.name);
+    stableJourneyOptions("sim-kind",actions.map(([id,name])=>({id,name})),a=>a.name);
     const currentTruck=operationalResources?.vehicles.find(v=>v.id===j?.vehicle);
     const candidates=currentTruck?(operationalResources?.vehicles??[]).filter(v=>v.id!==currentTruck.id&&v.category==="Truck"&&v.facilityId===currentTruck.facilityId&&v.eligible):[];
-    inventoryOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
+    stableJourneyOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
     $("sim-submit").dataset.allowed=String(actions.length>0);renderSingleActionContext();controls();
 }
 function replayVisible(){return inventoryEnabled&&current==="ready"&&!$("simulation").hidden&&$("journey-history-details").open;}
@@ -1329,15 +1345,15 @@ async function loadSimulation(includeReplay=true){
     try{
         const r=await request("/api/simulation/W1"+(includeReplay?"":"?includeReplay=false"));if(denied(r))return;
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events","multiRoutes"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
-        simulation=d;renderClockSnapshot();updateJourneyDesk();renderDepartureQueue();const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
+        replaceSimulation(d);renderClockSnapshot();updateJourneyDesk();renderDepartureQueue();const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         renderMultiJourneys();
         const multiOpen=(d.multiRoutes??[]).filter(r=>!["Published","Cancelled","Closed"].includes(r.stage));
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length+multiOpen.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length+multiOpen.filter(r=>r.pausedTick!=null).length;
         $("sim-filter").disabled=false;$("sim-stage").disabled=false;renderJourneyBoard();
         if(includeReplay)renderReplay(d);else deferReplay();$("sim-backup").dataset.allowed="true";
         if(geography&&!$("intelligence").hidden)renderGeography();
-        inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
-        inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+vehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage));
+        stableJourneyOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
+        stableJourneyOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+vehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage));
         $("sim-start").dataset.allowed=String(d.ready.length>0);$("sim-advance").dataset.allowed=String(!paceRate);$("sim-run").dataset.allowed=String(!paceRate);$("sim-pause").dataset.allowed=String(!!paceRate);simActions();
         // Never carry an incident/delivery confirmation to another assignment or changed custody state.
         const oldJourney=previous?.journeys.find(j=>j.plan===selected),newJourney=d.journeys.find(j=>j.plan===$("sim-journey").value);

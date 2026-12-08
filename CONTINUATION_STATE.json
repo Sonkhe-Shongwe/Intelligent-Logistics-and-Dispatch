@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-LAZY-REPLAY-CI76",
-    "parent_sha": "75ccb154e08d5949d5d6be62b2f9fbbcce0a1851",
+    "id": "MX06-MX07-STABLE-SIMULATION-PREP-CI76-PENDING",
+    "parent_sha": "6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3",
     "date": "2026-12-08",
-    "scope": "Request exact existing R0 browser verification of bounded replay source slice; CI75 consumed.",
+    "scope": "Independent snapshot projection and stable journey option optimisation prepared; exact CI76 pending, unchanged request and no new lane.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-76. Require lazy replay marker, committed movement, API/replay parity and access clear. Compare CI75/76 fixed-stage samples with added history navigation caveat. If failure isolate; if PASS inspect inventory history and repeated board projections. Physical E8-03/P5-D and D245 admission held. No owner build/new provider.",
+    "next_action": "Consume CI76 at exact 6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3, not newer source. On failure isolate replay predicates; on PASS verify prepared stable simulation options and snapshot projection in one R0 lane. Inventory ledger still full-read for reconciliation; plan bounded retrieval preserving inbound totals and snapshot consistency. Physical E8-03/P5-D and D245 admission held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -214,7 +214,8 @@
       "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged.",
       "While CI74 running, independent map overlay source prepared: exact structural no-op detection, independent point/line writes, style-reset/destroy release, counters, scale stable-line and normal unchanged-snapshot probes. Seven adapted mock lifecycle checks PASS and syntax PASS; actual browser and memory effects NOT_RUN. Existing CI74 request untouched; no score change or additional expense.",
       "CI74 exact PASS consumed at 73e26b26, not subsequent map commit. 64 contracts, 48 browser groups, 21 generated captures, lazy-reference/detail markers. Login nodes 26,620 (-61.2% vs CI72), map 45,793 (-18.6% vs CI72), backend cumulative allocation 34,150,912 bytes (+14.9% vs CI72; extra navigation). No total RAM or physical claim. Prepared map slice still needs browser verification. No score change.",
-      "CI75 exact PASS: 64 contracts, 48 groups, 21 generated captures, map no-op and stable-line markers. Login nodes 26,624, pace-60 25,326; map 59,490 vs CI74 45,793; allocation 34,124,952 bytes. No overall memory or physical claim. Added optional replay omission for closed-history pacing, default full contract unchanged, keyset query and deferred reload; JS syntax passes, actual CI76 pending. No new score."
+      "CI75 exact PASS: 64 contracts, 48 groups, 21 generated captures, map no-op and stable-line markers. Login nodes 26,624, pace-60 25,326; map 59,490 vs CI74 45,793; allocation 34,124,952 bytes. No overall memory or physical claim. Added optional replay omission for closed-history pacing, default full contract unchanged, keyset query and deferred reload; JS syntax passes, actual CI76 pending. No new score.",
+      "CI76 still active when independent simulation source prepared: derive board and active rows once per authorised committed snapshot, clear projections on access loss, preserve unchanged ordered plain journey select option nodes; changed IDs/order/labels use existing rebuild. Eight adapted mock checks and JS syntax PASS. Browser stable option identity across 1x/10x/60x prepared, runtime NOT_RUN. No API/DB/schema changes, score or spending."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",

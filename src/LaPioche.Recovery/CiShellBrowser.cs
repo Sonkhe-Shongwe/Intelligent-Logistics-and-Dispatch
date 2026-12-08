@@ -170,6 +170,8 @@ internal static class CiShellBrowser
                 Console.WriteLine("MX_MEMORY_MAP_STABLE_LINE_PASS");
                 if(lines.Count(x=>x=="MX_MEMORY_LAZY_REPLAY_PASS")!=1)throw new InvalidOperationException("SCALE_LAZY_REPLAY_MARKER");
                 Console.WriteLine("MX_MEMORY_LAZY_REPLAY_PASS");
+                if(lines.Count(x=>x=="MX_MEMORY_STABLE_JOURNEY_OPTIONS_PASS")!=1)throw new InvalidOperationException("SCALE_STABLE_JOURNEY_OPTIONS_MARKER");
+                Console.WriteLine("MX_MEMORY_STABLE_JOURNEY_OPTIONS_PASS");
                 var allocationEnd=SampleHostMemory("after-scale-browser");
                 if(allocationEnd<allocationStart)throw new InvalidOperationException("SCALE_MEMORY_ALLOCATION");
                 Console.WriteLine("MX_MEMORY_HOST_ALLOCATION_DELTA "+(allocationEnd-allocationStart));
