@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-46",
+  "result": "PASS",
+  "tested_head": "0e05e1ff77a332d4c5f4b19dcea84dbccbdf3d1f",
+  "source_basis": "54774ca871898d47753050a03d39dfadc7d4ca4f",
+  "source_tree": "b5047a7f0eddff157feb29331bec0c24d3cc463f",
+  "run_id": 48022560809,
+  "job_id": 147327033328,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "analytics_review": "PASS within O02: scoped service review, unchanged KPI cohort, empty/unavailable controls and first-view gates",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "reviewed": [
+      "analytics-1366x768",
+      "analytics-demand-1366x768"
+    ],
+    "review": "Two complete JPEGs inspected. Briefing actions fit existing cards; cost/recovery disabled in empty fixture. Positive cost/recovery paths unverified."
+  },
+  "e1_baseline": {
+    "result": "PASS",
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 2,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 75,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 124,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 578,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 113,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 19,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 1042,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "relay_counts": [
+      6,
+      1
+    ],
+    "limitations": "Single hosted scripted observations including assertions; not human task times or interaction counts."
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0
+}

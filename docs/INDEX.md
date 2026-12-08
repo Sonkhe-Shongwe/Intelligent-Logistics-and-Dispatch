@@ -9,6 +9,8 @@ Current entry points; historical reports/commands are evidence, not live authori
 | [Live state](../CONTINUATION_STATE.json) | Active task |
 | [Scorecard](PROJECT_STATUS_CURRENT.md) | Earned acceptance |
 | [Pathway](specification/PHASE_WORKFLOW.md) | Original exits |
+| [Current migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) | Verified implementation, limits and resumption |
+| [Pinnacle E1 definition](specification/PINNACLE_E1_DEFINITION.md) | Requirement dispositions and admission boundaries |
 | [Pinnacle blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) | Proposed transformation |
 | [Pinnacle research](research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) | External evidence and routing candidates |
 | [Vision](company/PRODUCT_VISION.md) | Product identity |
@@ -22,6 +24,6 @@ Current entry points; historical reports/commands are evidence, not live authori
 | [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md) | Actual historical state |
 | [Document audit](continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md) | Remediation/health |
 
-[CI37](continuation/BROWSER_CI_37_RESULT.json) | [Integration CI20](continuation/INTEGRATION_CI_20_RESULT.json) | [Original catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) | [Allocation](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Trace](specification/REQUIREMENTS_TRACEABILITY.md) | [Decisions](DECISIONS.md) | [Risks](RISK_REGISTER.md) | [Sources](SOURCE_REGISTER.md) | [Research plan](research/MASTER_RESEARCH_PLAN.md) | [Geospatial/R0](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md).
+[Latest CI46](continuation/BROWSER_CI_46_RESULT.json) | [Historical CI37](continuation/BROWSER_CI_37_RESULT.json) | [Integration CI20](continuation/INTEGRATION_CI_20_RESULT.json) | [Original catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) | [Allocation](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Trace](specification/REQUIREMENTS_TRACEABILITY.md) | [Decisions](DECISIONS.md) | [Risks](RISK_REGISTER.md) | [Sources](SOURCE_REGISTER.md) | [Research plan](research/MASTER_RESEARCH_PLAN.md) | [Geospatial/R0](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md).
 
 [Immutable pre-audit detailed index](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/INDEX.md) preserves all slice/receipt and research navigation; [earlier index](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/docs/INDEX.md) preserves earlier P0 and migration routes. [Previous audit](continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md), [health history](continuation/DOCUMENT_HEALTH_V3.md). No historical file deleted.

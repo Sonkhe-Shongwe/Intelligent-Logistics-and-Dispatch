@@ -59,3 +59,7 @@ Owner follow-up on 7 December 2026: the functioning application still feels over
 ## Current evolution
 
 [Pinnacle blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) proposes new information architecture, feature rationalisation, local automation and road-following geometry. This document is the implemented D243 regression baseline, not a restriction on proposed future UX. No specific material scope or dependency approval inferred. Live state and scorecard own current status.
+
+## As-built refinement checkpoint
+
+[Migration checkpoint](../continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) records the verified D243 vertical slice: map and clock, contextual inbox, assisted draft, departure/recovery review, explicit quantity assistance and scoped analytics. CI46 preserves prior thresholds; positive cost/recovery paths, human/physical and live-routing acceptance remain held. Five primary areas and original obligations retained.

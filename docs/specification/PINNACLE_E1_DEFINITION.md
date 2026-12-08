@@ -165,3 +165,7 @@ The existing browser controller now emits seven bounded E1_BASELINE segments cov
 ## CI39 verified synthetic baseline
 
 [CI39 receipt](../continuation/BROWSER_CI_39_RESULT.json): exact seven metrics and relay counts six/one; 28 retained checks, 7 operational, 5 scale, 8 multi groups and three server oracles. Scripted milliseconds: scoped_order_csv 4; navigate_select_drill 120; horizon_and_preview 138; approved_publish_to_oracle 710; select_to_rendered_position 120; context_to_exact_journey_desk 26; repair_rescreen_resume 1186. Single hosted observations, not complete task times or human entry counts. No E1 exit or P-series credit.
+
+## Current bounded refinement evidence
+
+[Migration checkpoint](../continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) and [CI46 receipt](../continuation/BROWSER_CI_46_RESULT.json) consolidate slices 51–56 and matched technical measurements. Earlier instrumentation status is historical; hosted segments verified, human interaction and material admissions open. E1 not accepted; original obligations and scores unchanged.
