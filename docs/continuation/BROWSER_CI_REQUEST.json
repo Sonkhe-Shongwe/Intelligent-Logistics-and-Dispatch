@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-78",
-  "source_basis": "627b876fc553fd44c9038409e98b6904979d81ae",
-  "source_tree": "c160b8090ab5a3cb26b3c25df99e5245a07c4df5",
-  "scope": "Verify bounded inventory summary and movement-page read API: exact full legacy/core and aggregate parity, reconstruct complete ledger across 100-row keyset pages, exact lot/physical facility scoped parity, stale watermark 409, invalid cursor 400, denied requests, no mutation, retained existing UI and complete browser regression. No dependency, provider, schema or physical acceptance change.",
+  "request_id": "BROWSER-CI-79",
+  "source_basis": "188e7375893e5f7f0ccd05b002bf19798feb647a",
+  "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
+  "scope": "Verify actual compact inventory UI integration: complete general movement history across 100-row pages and latest reset, full ledger API parity, scoped lot reconciliation and existing authorization/clear and functional regression. Extra page-navigation/oracle reads after analytics sample; no dependency, provider, schema or physical acceptance change.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

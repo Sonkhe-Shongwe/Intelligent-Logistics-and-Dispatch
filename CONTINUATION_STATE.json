@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-BOUNDED-LEDGER-UI-SOURCE",
-    "parent_sha": "f607b18b63bb2708e0d03c8cc41400d166351741",
+    "id": "MX06-MX07-BOUNDED-LEDGER-UI-CI79",
+    "parent_sha": "188e7375893e5f7f0ccd05b002bf19798feb647a",
     "date": "2026-12-08",
-    "scope": "CI78 consumed; compact inventory summary and bounded general/lot movement UI integrated, runtime pending.",
+    "scope": "Request exact R0 verification of integrated bounded inventory UI; CI78 API evidence consumed.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request CI79 for actual inventory UI integration; require page reconstruction, exact scope/inbound and existing regressions, then consolidate physical performance entry if pass. No routing admission.",
+    "next_action": "Consume exact BROWSER-CI-79. Require bounded inventory UI/API markers, full page reconstruction and scoped reconciliation with prior regressions. If failure diagnose actual stage before retry; if PASS consolidate low-memory optimisation evidence and physical performance entry (E8-03/P5-D), preserve D245 routing hold and avoid indefinite incremental optimisation. No provider or owner build until routed.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -601,12 +601,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-78",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-79",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "627b876fc553fd44c9038409e98b6904979d81ae",
-    "source_tree": "c160b8090ab5a3cb26b3c25df99e5245a07c4df5",
+    "source_basis": "188e7375893e5f7f0ccd05b002bf19798feb647a",
+    "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -616,7 +616,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "627b876fc553fd44c9038409e98b6904979d81ae",
+      "commit": "188e7375893e5f7f0ccd05b002bf19798feb647a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -627,13 +627,7 @@
       "tested_head": "f607b18b63bb2708e0d03c8cc41400d166351741",
       "run_id": 48086037279
     },
-    "scope": "Verify bounded inventory summary and movement-page read API: exact full legacy/core and aggregate parity, reconstruct complete ledger across 100-row keyset pages, exact lot/physical facility scoped parity, stale watermark 409, invalid cursor 400, denied requests, no mutation, retained existing UI and complete browser regression. No dependency, provider, schema or physical acceptance change.",
-    "result": "PASS",
-    "tested_head": "f607b18b63bb2708e0d03c8cc41400d166351741",
-    "run_id": 48086037279,
-    "job_id": 147546661938,
-    "receipt": "docs/continuation/BROWSER_CI_78_RESULT.json",
-    "disposition": "PASS_CONSUMED_BOUNDED_LEDGER_API"
+    "scope": "Verify actual compact inventory UI integration: complete general movement history across 100-row pages and latest reset, full ledger API parity, scoped lot reconciliation and existing authorization/clear and functional regression. Extra page-navigation/oracle reads after analytics sample; no dependency, provider, schema or physical acceptance change."
   },
   "milestone_ci": {
     "authority": "D-220",
