@@ -159,5 +159,47 @@ function fixturePathProgress(path,cell,committedMetres){
     const a=points[end-1],b=points[end],position=exact?b:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
     return {position,completed:[...points.slice(0,end),position],remaining:[position,...points.slice(exact?end+1:end)],metres:committedMetres,totalMetres:route.metres};
 }
-return Object.freeze({fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+
+// Synthetic immutable itinerary projection. Distance is committed per leg;
+// no time extrapolation, symmetry assumption or material simulation update.
+function fixtureItineraryProgress(itinerary,commit){
+    const integer=n=>Number.isSafeInteger(n)&&n>=0;
+    const token=s=>typeof s==="string"&&s.trim().length>0;
+    const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+    if(!itinerary||!commit||itinerary.provenance!=="Synthetic fixture"||
+        !["Moving","Paused","At stop","Closed"].includes(commit.stage)||
+        !token(itinerary.id)||!token(itinerary.version)||commit.id!==itinerary.id||commit.version!==itinerary.version||
+        !token(commit.vehicle)||!integer(commit.assignmentVersion)||!integer(commit.tick)||
+        !Array.isArray(itinerary.stops)||!Array.isArray(itinerary.legs)||itinerary.stops.length<2||
+        itinerary.legs.length!==itinerary.stops.length-1||!itinerary.stops.every(token))return null;
+    const legs=itinerary.legs.map(x=>fixtureDirectedPath(x?.path,x?.cell));
+    if(legs.some((x,i)=>!x||x.from!==itinerary.stops[i]||x.to!==itinerary.stops[i+1]||
+        x.profileKey!==itinerary.profileKey||x.snapshotKey!==itinerary.snapshotKey||x.version!==itinerary.version||
+        (i>0&&!same(legs[i-1].points.at(-1),x.points[0]))))return null;
+    if(!integer(commit.leg)||commit.leg>=legs.length||!integer(commit.legMetres)||commit.legMetres>legs[commit.leg].metres)return null;
+    if((commit.stage==="At stop"||commit.stage==="Closed")&&commit.legMetres!==legs[commit.leg].metres)return null;
+    if(commit.stage==="Closed"&&commit.leg!==legs.length-1)return null;
+    const prior=legs.slice(0,commit.leg).reduce((n,x)=>n+x.metres,0),total=legs.reduce((n,x)=>n+x.metres,0);
+    if(!integer(total)||!integer(commit.totalMetres)||commit.totalMetres!==prior+commit.legMetres)return null;
+    const split=fixturePathProgress(itinerary.legs[commit.leg].path,itinerary.legs[commit.leg].cell,commit.legMetres);
+    const completed=legs.slice(0,commit.leg).flatMap((x,i)=>i?x.points.slice(1):x.points);
+    const remaining=legs.slice(commit.leg+1).flatMap(x=>x.points.slice(1));
+    return {id:commit.id,version:commit.version,vehicle:commit.vehicle,assignmentVersion:commit.assignmentVersion,tick:commit.tick,stage:commit.stage,leg:commit.leg,
+        position:split.position,completed:[...completed,...split.completed.slice(completed.length?1:0)],remaining:[...split.remaining,...remaining],
+        metres:commit.totalMetres,totalMetres:total,provenance:"Synthetic fixture"};
+}
+// A handover preserves the committed route, location and cargo. This is a
+// read-only evidence predicate, not authority to replace a vehicle or reroute.
+function fixtureRecoveryContinuity(itinerary,before,after){
+    const a=fixtureItineraryProgress(itinerary,before),b=fixtureItineraryProgress(itinerary,after);
+    if(!a||!b||before.stage!=="Paused"||!["Paused","Moving"].includes(after.stage)||
+        a.leg!==b.leg||a.metres!==b.metres||b.tick<a.tick)return false;
+    const cargo=x=>Array.isArray(x.cargo)&&x.cargo.every(c=>typeof c.order==="string"&&c.order.length>0&&typeof c.lot==="string"&&c.lot.length>0&&
+        [c.dispatched,c.delivered,c.returned,c.onboard].every(n=>Number.isSafeInteger(n)&&n>=0)&&c.dispatched===c.delivered+c.returned+c.onboard)&&
+        new Set(x.cargo.map(c=>JSON.stringify([c.order,c.lot]))).size===x.cargo.length;
+    const facts=x=>x.cargo.map(c=>JSON.stringify([c.order,c.lot,c.dispatched,c.delivered,c.returned,c.onboard])).sort();
+    if(!cargo(before)||!cargo(after)||JSON.stringify(facts(before))!==JSON.stringify(facts(after)))return false;
+    return b.assignmentVersion===a.assignmentVersion+(b.vehicle===a.vehicle?0:1);
+}
+return Object.freeze({fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();
