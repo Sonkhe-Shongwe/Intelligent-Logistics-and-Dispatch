@@ -3,6 +3,40 @@ using System.Text.Json;
 
 internal static class CiShellBrowser
 {
+    // Only reconstruct known synthetic metrics. Never forward raw child JSON or arbitrary text.
+    private static void RelayE1Baseline(string[] lines,bool multi)
+    {
+        const string prefix="E1_BASELINE ";
+        var expected=multi
+            ? new (string Task,string Segment,int Controls,int Fields)[]{("resolve_incident","repair_rescreen_resume",6,1)}
+            : new (string Task,string Segment,int Controls,int Fields)[]{
+                ("export","scoped_order_csv",1,0),("inspect_demand","navigate_select_drill",3,0),
+                ("prepare_publish","horizon_and_preview",1,2),("prepare_publish","approved_publish_to_oracle",1,0),
+                ("inspect_journey","select_to_rendered_position",1,0),("inspect_journey","context_to_exact_journey_desk",1,0)};
+        var records=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+        if(records.Length!=expected.Length)throw new InvalidOperationException("E1_METRIC_COUNT");
+        var safe=new List<string>();
+        var names=new[]{"task","segment","elapsedMs","scriptedControls","scriptedFields","method","scope"};
+        for(var i=0;i<expected.Length;i++){
+            var e=expected[i];
+            try{
+                if(records[i].Length>400)throw new InvalidOperationException("E1_METRIC_SIZE");
+                using var json=JsonDocument.Parse(records[i][prefix.Length..]);
+                var v=json.RootElement;
+                if(v.ValueKind!=JsonValueKind.Object||!v.EnumerateObject().Select(x=>x.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(names.OrderBy(x=>x,StringComparer.Ordinal))||
+                   v.GetProperty("task").GetString()!=e.Task||v.GetProperty("segment").GetString()!=e.Segment||
+                   v.GetProperty("method").GetString()!="existing_dom_test_path"||v.GetProperty("scope").GetString()!="synthetic_segment_including_assertions"||
+                   !v.GetProperty("elapsedMs").TryGetInt32(out var elapsed)||elapsed<0||elapsed>180000||
+                   !v.GetProperty("scriptedControls").TryGetInt32(out var controls)||controls!=e.Controls||
+                   !v.GetProperty("scriptedFields").TryGetInt32(out var fields)||fields!=e.Fields)
+                    throw new InvalidOperationException("E1_METRIC_SCHEMA");
+                safe.Add(prefix+JsonSerializer.Serialize(new{task=e.Task,segment=e.Segment,elapsedMs=elapsed,scriptedControls=e.Controls,scriptedFields=e.Fields,method="existing_dom_test_path",scope="synthetic_segment_including_assertions"}));
+            }catch(JsonException){throw new InvalidOperationException("E1_METRIC_JSON");}
+        }
+        foreach(var record in safe)Console.WriteLine(record);
+        Console.WriteLine("E1_BASELINE_RELAY_PASS count="+safe.Count);
+    }
+
     internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
@@ -44,6 +78,7 @@ internal static class CiShellBrowser
                 _=await stderr;
                 var groups=new[]{"P5_BROWSER_MULTI_PASS M01_PUBLICATION","P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME","P5_BROWSER_MULTI_PASS M04_BREAKDOWN_REPAIR_RESUME","P5_BROWSER_MULTI_PASS M05_REPLACEMENT_RELOAD_CUSTODY","P5_BROWSER_MULTI_PASS M06_GEOGRAPHIC_MOVEMENT","P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI","P5_BROWSER_MULTI_PASS M08_UNIFIED_COST_HISTORY","P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("MULTI_BROWSER_ASSERTIONS");
+                RelayE1Baseline(lines,true);
                 return;
             }
             if(scale){
@@ -76,6 +111,7 @@ internal static class CiShellBrowser
                 _=await stderr;
                 var expectedGroups=new[]{"P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW","P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT","P5_BROWSER_PASS O06_COORDINATE_NETWORK","P5_BROWSER_PASS O07_MAP_RENDERER","P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT","P5_BROWSER_PASS O04_PACING_1X_10X_60X","P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
+                RelayE1Baseline(lines,false);
                 return;
             }
             foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)||x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)||x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)||x.StartsWith("D223_OVERVIEW_PASS ",StringComparison.Ordinal)||x.StartsWith("D224_NAVIGATION_PASS ",StringComparison.Ordinal)||x.StartsWith("D225_CUSTOMER_PASS ",StringComparison.Ordinal)))Console.WriteLine(line);

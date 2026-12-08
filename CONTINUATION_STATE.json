@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-E1-BASELINE-CI38-REQUEST",
-    "parent_sha": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
+    "id": "PINNACLE-E1-CI38-RECONCILED-RELAY-CORRECTION",
+    "parent_sha": "339c90bf538f38daffb989aa074a19749827a160",
     "date": "2026-12-08",
-    "scope": "One existing R0 browser lane requested for synthetic baseline, pending terminal reconciliation.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "Consume terminal browser PASS, diagnose missing E1 metrics and correct narrow synthetic output relay; source only, no new runtime acceptance.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Reconcile BROWSER-CI-38 terminal result and exact E1_BASELINE log markers; no retry or source change until reconciled. Then continue existing-shell map-first vertical slice under D243; human interaction metrics and material admissions remain held, no owner rebuild or replay.",
+    "next_action": "Verify corrected E1 metric relay in one existing R0 Browser CI run, reconcile exactly seven segment records and both relay markers. Then implement the existing-shell map-first slice. No owner rebuild or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -201,10 +201,11 @@
       "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged.",
       "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit.",
       "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift.",
-      "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes."
+      "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes.",
+      "Browser CI38 terminal PASS consumed; 28 retained checks, 7 operational, 5 scale, 8 multi groups, three oracles. Zero E1 measurements in published log due to C# output allowlist; fixed narrow typed relay and required exact expected records after passing groups. No E1 or phase credit."
     ],
     "history": {
-      "commit": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
+      "commit": "339c90bf538f38daffb989aa074a19749827a160",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -571,7 +572,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-38",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -589,7 +590,13 @@
       "commit": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "339c90bf538f38daffb989aa074a19749827a160",
+    "run_id": 47974614625,
+    "job_id": 147168830937,
+    "receipt": "docs/continuation/BROWSER_CI_38_RESULT.json",
+    "disposition": "PASS_CONSUMED_BASELINE_EVIDENCE_MISSING"
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-38",
+  "result": "PASS",
+  "tested_head": "339c90bf538f38daffb989aa074a19749827a160",
+  "source_basis": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
+  "source_tree": "5f651fa905d3882850b6b3fb19bb36b9a5de241a",
+  "run_id": 47974614625,
+  "job_id": 147168830937,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "packages": 13,
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 271,
+      "mapHeight": 340,
+      "visibleMap": 329,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 286,
+      "mapHeight": 340,
+      "visibleMap": 314,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "review": "Capture markers only; no fresh visual acceptance claimed."
+  },
+  "e1_baseline": {
+    "expected_segments": 7,
+    "relayed_segments": 0,
+    "result": "NOT_VERIFIED",
+    "cause": "CiShellBrowser.cs filters child stdout; E1_BASELINE absent from allowed operational/multi output.",
+    "correction": "Strict fixed-label/schema numeric relay; source-only until next run."
+  },
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED_BASELINE_EVIDENCE_MISSING",
+  "additional_expenditure_zar": 0
+}
