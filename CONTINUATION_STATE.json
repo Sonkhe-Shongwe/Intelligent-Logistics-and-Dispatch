@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-MEMORY-BASELINE-INSTRUMENTATION",
-    "parent_sha": "9a5a3997e3e0c4e3fe738675de0b067f22b3f169",
+    "id": "MX06-MX07-MEMORY-BASELINE-CI72",
+    "parent_sha": "72e6be8338d8480e2ab2875b15432f7780f06749",
     "date": "2026-12-08",
-    "scope": "CI09 consumed; test-only hosted scale baseline instrumentation with fixed renderer and host counters; no production behaviour or acceptance change.",
+    "scope": "Request one existing R0 browser CI lane for matched hosted scale baseline; CI09 consumed and source instrumentation preserved.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request/consume exact BROWSER-CI-72 memory baseline using the existing scale fixture. Compare matched measurements before production optimisation; prioritise lazy visible details, history and simulation/map updates; preserve data/export/permission parity. Whole-browser, device and physical RAM remain unmeasured. D245 distribution hold unchanged; no replay or new provider.",
+    "next_action": "Consume exact BROWSER-CI-72 outcome and fixed scale memory samples before production optimisation. Compare matched fixture and runtime; if failure isolate exact predicate, do not repeat unchanged. Whole-browser/device RAM and physical gate remain unmeasured; D245 distribution hold unchanged. No owner build, provider activation, or new credit.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -584,12 +584,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-71",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-72",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "22c8cdc70726fed002a7187a4a3dc0a476b9cb07",
-    "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
+    "source_basis": "72e6be8338d8480e2ab2875b15432f7780f06749",
+    "source_tree": "0e05483a915961075ebbed23ef7dd11e5176e94b",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,7 +599,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "797043c01ef038cfd5a3049f2f6414c69391360f",
+      "commit": "72e6be8338d8480e2ab2875b15432f7780f06749",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -610,12 +610,7 @@
       "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
       "run_id": 48066999094
     },
-    "result": "PASS",
-    "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
-    "run_id": 48066999094,
-    "job_id": 147479519485,
-    "receipt": "docs/continuation/BROWSER_CI_71_RESULT.json",
-    "disposition": "PASS_CONSUMED_PARTIAL_MX07_ACCESSIBILITY"
+    "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",

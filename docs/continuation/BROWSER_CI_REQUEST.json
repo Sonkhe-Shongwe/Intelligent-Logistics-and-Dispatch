@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-71",
-  "source_basis": "22c8cdc70726fed002a7187a4a3dc0a476b9cb07",
-  "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
-  "scope": "Targeted CI70 native Enter activation correction; require trusted keyboard-generated button click, nonempty-to-empty scope, focus and independent analytics reconciliation, retain all other keyboard, contrast, regression and 21 captures. No product change or relaxed acceptance.",
+  "request_id": "BROWSER-CI-72",
+  "source_basis": "72e6be8338d8480e2ab2875b15432f7780f06749",
+  "source_tree": "0e05483a915961075ebbed23ef7dd11e5176e94b",
+  "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
