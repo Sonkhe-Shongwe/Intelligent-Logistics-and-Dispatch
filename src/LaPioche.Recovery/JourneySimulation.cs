@@ -91,21 +91,23 @@ LEFT JOIN p_sim_telemetry m ON m.plan=j.plan ORDER BY j.plan");
         while(row.Read())list.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetString(4),row.GetInt32(5),row.IsDBNull(6)?null:row.GetInt32(6),row.IsDBNull(7)?null:row.GetInt32(7),row.IsDBNull(8)?null:row.GetString(8),row.GetInt32(9),row.GetInt32(10),row.GetInt32(11),row.IsDBNull(12)?null:row.GetString(12),row.IsDBNull(13)?null:new SimTelemetry(row.GetInt32(13),row.GetInt64(14),row.GetInt64(15),row.GetInt64(16),row.GetInt32(17)),row.GetString(18),row.GetInt32(19),row.IsDBNull(20)?null:row.GetString(20),row.IsDBNull(21)?null:row.GetString(21),row.IsDBNull(22)?null:row.GetString(22)));
         return list.ToArray();
     }
-    internal SimulationData ReadSimulation()
+    internal SimulationData ReadSimulation(bool includeReplay=true)
     {
         using var c=Open();using var t=c.BeginTransaction(deferred:true);
         var tick=SimTick(c,t);var journeys=SimJourneys(c,t);var ready=new List<SimReady>();
         using(var cmd=Command(c,t,@"SELECT p.id,p.vehicle,p.driver,o.customer,p.cases,p.start_utc,p.end_utc FROM p_ops_plan_progress p
 JOIN p_ops_order o ON o.id=p.order_id WHERE p.execution_status='Published' ORDER BY p.start_utc,p.id"))
         using(var row=cmd.ExecuteReader())while(row.Read())ready.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.GetInt32(4),LegMinutes(row.GetString(5),row.GetString(6))));
-        var replay=ReadReplay(c,t,null);
+        var replay=includeReplay?ReadReplay(c,t,null):new SimReplay(Array.Empty<SimEvent>(),null);
         var multi=ReadMultiRoutes(c,t);t.Commit();return new(tick,journeys,ready.ToArray(),replay.events,replay.nextBefore,multi);
     }
 
     static SimReplay ReadReplay(SqliteConnection c,SqliteTransaction t,long? before)
     {
         var events=new List<SimEvent>();
-        using(var cmd=Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event WHERE ($p0 IS NULL OR seq<$p0) ORDER BY seq DESC LIMIT 201",(object?)before??DBNull.Value))
+        using(var cmd=before.HasValue
+            ?Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event WHERE seq<$p0 ORDER BY seq DESC LIMIT 201",before.Value)
+            :Command(c,t,"SELECT seq,tick,plan,kind,detail FROM p_sim_event ORDER BY seq DESC LIMIT 201"))
         using(var row=cmd.ExecuteReader())while(row.Read())events.Add(new(row.GetInt64(0),row.GetInt32(1),row.IsDBNull(2)?null:row.GetString(2),row.GetString(3),row.GetString(4)));
         var page=events.Take(200).ToArray();
         return new(page,events.Count>200?page[^1].sequence:null);

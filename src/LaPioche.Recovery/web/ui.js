@@ -919,7 +919,7 @@ function renderOptimiser(){
     $("opt-visual").hidden=false;
     $("opt-export").dataset.allowed="true";reviewStrategy();
 }
-let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0,journeyPage=0;
+let simulation=null,replayBefore=null,replayDeferred=false,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0,journeyPage=0;
 const journeyPageSize=25;
 function renderClockSnapshot(){
     $("sim-clock-tick").textContent=simulation?String(simulation.tick):"—";
@@ -953,7 +953,7 @@ async function paceTick(){
         const r=await request("/api/simulation/W1","POST",{id:crypto.randomUUID(),kind:"advance",minutes,expectedTick});
         if(denied(r))return;
         if(r.status!==200||r.data?.outcome!=="committed"){paceStop("Clock stopped: advance not confirmed. Refresh to verify committed time.");return;}
-        await loadSimulation();
+        await loadSimulation(replayVisible());
         if(!simulation||simulation.tick!==expectedTick+minutes){paceStop("Clock stopped: refreshed tick differs. Review committed time.");return;}
         if(paceRate)$("sim-pace-status").textContent="Running "+paceRate+"× · committed tick "+simulation.tick;
     });
@@ -1240,7 +1240,7 @@ function selectJourneyControl(j){
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;renderClockSnapshot();renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
+    simulation=null;renderClockSnapshot();renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;replayDeferred=false;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
     $("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("tower-journey-status").textContent="Journey state unavailable";$("tower-positioned").textContent="";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised journey selected.";if(geography&&!$("intelligence").hidden)renderGeography();
     for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
@@ -1297,7 +1297,18 @@ function simActions(){
     inventoryOptions("sim-replacement",[{id:"",name:"Select truck"},...candidates],v=>v.name? v.id?v.id+" · "+v.name:v.name:v.id);
     $("sim-submit").dataset.allowed=String(actions.length>0);renderSingleActionContext();controls();
 }
+function replayVisible(){return inventoryEnabled&&current==="ready"&&!$("simulation").hidden&&$("journey-history-details").open;}
+function deferReplay(){
+    replayDeferred=true;replayBefore=null;$("sim-events").replaceChildren();
+    $("sim-older").dataset.allowed="false";$("sim-latest").dataset.allowed="true";
+    $("sim-replay-status").textContent="Event history deferred during playback. Open history to load the latest events.";
+}
+function refreshDeferredReplay(){
+    if(!replayDeferred||busy||!replayVisible())return;
+    replayDeferred=false;void action(()=>loadReplay(null));
+}
 function renderReplay(page){
+    replayDeferred=false;
     directoryRows("sim-events",page.events.map(e=>[e.sequence,e.tick,e.plan?.slice(0,8)??"—",e.kind,e.detail]),5);
     replayBefore=page.nextBefore??null;
     $("sim-older").dataset.allowed=String(replayBefore!==null);
@@ -1305,24 +1316,25 @@ function renderReplay(page){
     $("sim-replay-status").textContent=page.events.length?"Events "+page.events[page.events.length-1].sequence+" to "+page.events[0].sequence+" · read-only":"No events in this page.";
 }
 async function loadReplay(before){
+    replayDeferred=false;
     const r=await request("/api/simulation/W1/replay"+(before===null?"":"?before="+encodeURIComponent(before)));
     if(denied(r))return;
     if(r.status!==200||!Array.isArray(r.data?.events)){$("sim-replay-status").textContent="Event history unavailable; live state unchanged.";return;}
     renderReplay(r.data);
 }
-async function loadSimulation(){
+async function loadSimulation(includeReplay=true){
     if(!inventoryEnabled)return;
     const previous=simulation,selected=$("sim-journey").value,ready=$("sim-ready").value,kind=$("sim-kind").value;
     $("sim-status").textContent="Loading journeys…";
     try{
-        const r=await request("/api/simulation/W1");if(denied(r))return;
+        const r=await request("/api/simulation/W1"+(includeReplay?"":"?includeReplay=false"));if(denied(r))return;
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events","multiRoutes"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
         simulation=d;renderClockSnapshot();updateJourneyDesk();renderDepartureQueue();const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         renderMultiJourneys();
         const multiOpen=(d.multiRoutes??[]).filter(r=>!["Published","Cancelled","Closed"].includes(r.stage));
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length+multiOpen.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length+multiOpen.filter(r=>r.pausedTick!=null).length;
         $("sim-filter").disabled=false;$("sim-stage").disabled=false;renderJourneyBoard();
-        renderReplay(d);$("sim-backup").dataset.allowed="true";
+        if(includeReplay)renderReplay(d);else deferReplay();$("sim-backup").dataset.allowed="true";
         if(geography&&!$("intelligence").hidden)renderGeography();
         inventoryOptions("sim-ready",d.ready.map(p=>({...p,id:p.plan})),p=>short(p.plan)+" · "+p.vehicle+" · "+p.cases+" cases · "+p.minutes+" min/leg");
         inventoryOptions("sim-journey",open.map(j=>({...j,id:j.plan})),j=>short(j.plan)+" · "+vehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage));
@@ -1713,7 +1725,7 @@ async function action(fn){
     const owner=workspaceRequests.capture();actionOwner=owner;busy=true;controls();
     try{await fn();}
     catch{if(workspaceRequests.isCurrent(owner)){mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}}
-    finally{actionOwner=null;busy=false;controls();draftQueue.wake();}
+    finally{actionOwner=null;busy=false;controls();draftQueue.wake();refreshDeferredReplay();}
 }
 $("login").addEventListener("submit",ev=>{ev.preventDefault();action(async()=>{try{await refreshToken();const r=await request("/login","POST",{user:$("user").value,password:$("password").value});if(r.stale)return;if(r.status===204){await refreshToken();await show("Signed in to workspace W1.");}else if(r.status===401||r.status===403){mode("signin");status("Sign-in unsuccessful. Check credentials or try again after lockout.","warning");}else{mode("unavailable");status("Sign-in service unavailable: HTTP "+r.status,"error");}}finally{$("password").value="";}});});
 $("logout").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/logout","POST",{});if(r.stale)return;if(r.status===204||r.status===401){mode("signin");status("Signed out.");}else{mode("unavailable");status("Sign-out not confirmed. Check connection.","error");}}));
@@ -1788,6 +1800,8 @@ if(inventoryEnabled){
     window.addEventListener("hashchange",()=>{if(location.hash!=="#simulation"&&!$("sim-geo-panel").hidden)closeJourneyGeography();});
     window.addEventListener("offline",()=>{if(!$("sim-geo-panel").hidden){closeJourneyGeography();$("sim-geo-state").textContent="Connectivity lost. Local schematic available.";}});
     $("sim-map-inspect").addEventListener("click",()=>{const j=simulation&&journeyBoardRows().find(x=>x.plan===$("sim-map-select").value&&!["Closed","Cancelled"].includes(x.stage));if(j)selectJourneyControl(j);});
+    $("journey-history-details").addEventListener("toggle",refreshDeferredReplay);
+    window.addEventListener("hashchange",refreshDeferredReplay);
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
     $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;

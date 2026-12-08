@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-75",
+  "result": "PASS",
+  "tested_head": "103dcbe8df004cb6929328be754c592a9e57a5c4",
+  "tested_tree": "ff936ea223e0703556c62de72c5b3d0fd5987f5d",
+  "source_basis": "84d915867d431b24f376fc350b0838954166e020",
+  "source_tree": "58b719b18660d2c0a530852721baa2dd07183f1d",
+  "run_id": 48080865359,
+  "job_id": 147528227041,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": []
+  },
+  "lazy_reference": "PASS",
+  "lazy_detail": "PASS",
+  "map_noop": "PASS",
+  "map_stable_line": "PASS",
+  "renderer_columns": [
+    "stage",
+    "used_heap_bytes",
+    "total_heap_bytes",
+    "documents",
+    "nodes",
+    "listeners"
+  ],
+  "renderer_samples": [
+    [
+      "anonymous",
+      1279532,
+      2359296,
+      4,
+      4855,
+      180
+    ],
+    [
+      "authenticated",
+      6347636,
+      10747904,
+      8,
+      26624,
+      709
+    ],
+    [
+      "directory",
+      7310720,
+      11010048,
+      8,
+      32572,
+      889
+    ],
+    [
+      "fleet",
+      5449552,
+      11010048,
+      8,
+      35929,
+      858
+    ],
+    [
+      "map",
+      8073004,
+      15728640,
+      3,
+      59490,
+      2052
+    ],
+    [
+      "pace-1",
+      7072512,
+      9437184,
+      3,
+      26862,
+      628
+    ],
+    [
+      "pace-10",
+      7113660,
+      9699328,
+      3,
+      29823,
+      668
+    ],
+    [
+      "pace-60",
+      7366232,
+      11534336,
+      3,
+      25326,
+      590
+    ],
+    [
+      "analytics",
+      6808508,
+      12582912,
+      3,
+      31340,
+      557
+    ],
+    [
+      "logout",
+      7561448,
+      13107200,
+      4,
+      33695,
+      557
+    ]
+  ],
+  "host_columns": [
+    "stage",
+    "private_bytes",
+    "working_set_bytes",
+    "managed_live_bytes",
+    "cumulative_allocated_bytes"
+  ],
+  "host_samples": [
+    [
+      "before-scale-browser",
+      76271616,
+      182157312,
+      20921984,
+      216313976
+    ],
+    [
+      "after-scale-browser",
+      71352320,
+      157626368,
+      22638752,
+      250438928
+    ]
+  ],
+  "host_allocation_delta_bytes": 34124952,
+  "pace": [
+    {
+      "speed": 1,
+      "steps": 1,
+      "committed": 1,
+      "elapsed_ms": 60104
+    },
+    {
+      "speed": 10,
+      "steps": 2,
+      "committed": 2,
+      "elapsed_ms": 12117
+    },
+    {
+      "speed": 60,
+      "steps": 5,
+      "committed": 5,
+      "elapsed_ms": 5146
+    }
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Actual local fixture renderer no-op and stable-line predicates PASS; map DOM sample 45,793→59,490 versus CI74; host allocation delta 34,150,912→34,124,952 bytes. No overall memory improvement established; GC and sample timing vary. No provider, total Chrome, GPU, peak or physical evidence. Captures generated, not newly reviewed.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_MAP_OVERLAY_EFFICIENCY"
+}

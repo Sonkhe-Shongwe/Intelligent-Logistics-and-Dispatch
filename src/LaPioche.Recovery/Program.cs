@@ -307,12 +307,12 @@ static class Program
                     return Results.Json(store.ReadAnalytics());
                 }finally{gate.Release();}
             }).RequireAuthorization();
-            app.MapGet("/api/simulation/W1",async (HttpContext ctx)=>{
+            app.MapGet("/api/simulation/W1",async (bool? includeReplay,HttpContext ctx)=>{
                 await gate.WaitAsync();try{
                     if(stopping)return Results.StatusCode(503);
                     var access=await CurrentWriter(ctx);
                     if(access!=200)return Results.StatusCode(access);
-                    return Results.Json(store.ReadSimulation());
+                    return Results.Json(store.ReadSimulation(includeReplay??true));
                 }finally{gate.Release();}
             }).RequireAuthorization();
             app.MapGet("/api/simulation/W1/replay",async (long? before,HttpContext ctx)=>{

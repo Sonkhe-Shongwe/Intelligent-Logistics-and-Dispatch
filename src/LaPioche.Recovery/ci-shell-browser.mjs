@@ -415,6 +415,8 @@ try {
             await waitExpr(geoMatches(selectedGeoKeys)+' && (()=>{const r=JSON.parse(document.getElementById("sim-geo-map").dataset.renderedJourney||"null"),e='+JSON.stringify(expected)+';return !!r && ["key","tick","movingMinutes","vehicle","assignment","paused"].every(k=>r[k]===e[k]) && Math.abs(r.lon-e.lon)<1e-9 && Math.abs(r.lat-e.lat)<1e-9 && Math.abs(r.geometry[0]-e.lon)<0.03 && Math.abs(r.geometry[1]-e.lat)<0.03})()',"SCALE_GEO_COMMITTED_POSITION");
         }
         await checkGeo(0);
+        need(await evaluate('!document.getElementById("journey-history-details").open'),"MX_MEMORY_REPLAY_CLOSED");
+        await evaluate('window.__replayFetch=window.fetch;window.__replayOmitted=0;window.fetch=(path,options)=>{if(path==="/api/simulation/W1?includeReplay=false")window.__replayOmitted++;return window.__replayFetch(path,options)}');
         const mapWrites=()=>evaluate('(()=>{const d=document.getElementById("sim-geo-map").dataset;return {points:Number(d.pointWrites),lines:Number(d.lineWrites)}})()');
         let priorMapWrites=await mapWrites();
         need(Number.isSafeInteger(priorMapWrites.points)&&priorMapWrites.points>0&&Number.isSafeInteger(priorMapWrites.lines)&&priorMapWrites.lines>0,"MX_MEMORY_MAP_WRITE_COUNTERS");
@@ -430,12 +432,15 @@ try {
             need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>d.tick==='+tick+' && d.journeys.length===100 && d.journeys.every(j=>j.stage==="Outbound" && j.telemetry.movingMinutes===d.tick && j.telemetry.distanceMetres===d.tick*500 && j.telemetry.fuelMillilitres===d.tick*160))'),"SCALE_MOVEMENT");
             need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").value==='+JSON.stringify(mapPlan)+' && document.getElementById("sim-map").dataset.virtualTick==='+JSON.stringify(String(tick))+' && document.querySelector("#sim-map [data-plan]").dataset.plan==='+JSON.stringify(mapPlan)+' && Math.abs(Number(document.querySelector("#sim-map [data-progress]").dataset.progress)-'+(tick/160)+')<1e-9'),"SCALE_MAP_PROGRESS");
             await checkGeo(tick);
+            need(await evaluate('document.getElementById("sim-events").children.length===0&&document.getElementById("sim-replay-status").textContent.includes("deferred")&&document.getElementById("sim-older").disabled'),"MX_MEMORY_REPLAY_DEFERRED");
             const writes=await mapWrites();
             need(writes.points>priorMapWrites.points&&writes.lines===priorMapWrites.lines,"MX_MEMORY_MAP_STABLE_LINE");
             priorMapWrites=writes;
         await memoryProbe(`pace-${speed}`);
             console.log("P5_BROWSER_SCALE_METRIC speed="+speed+" requested_steps="+steps+" committed_delta="+(tick-initial)+" observed_elapsed_ms="+elapsed);
         }
+        need(await evaluate("window.__replayOmitted>=3"),"MX_MEMORY_REPLAY_OMITTED_REQUESTS");
+        await evaluate("window.fetch=window.__replayFetch;delete window.__replayFetch;delete window.__replayOmitted");
         console.log("MX_MEMORY_MAP_STABLE_LINE_PASS");
         console.log("P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY");
         console.log("P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC");
@@ -465,6 +470,21 @@ try {
         need(await detailFacts()===beforeDetails,"MX_MEMORY_DETAIL_NO_MUTATION");
         await screen("simulation");
         need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_RELEASE");
+        const replayFacts=await evaluate('Promise.all(["/api/simulation/W1","/api/simulation/W1?includeReplay=false","/api/simulation/W1/replay"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(([full,light,page])=>{const {events,nextBefore,...live}=full,{events:empty,nextBefore:cursor,...lightLive}=light;return {same:JSON.stringify(live)===JSON.stringify(lightLive),omitted:empty.length===0&&cursor===null,parity:JSON.stringify(events)===JSON.stringify(page.events)&&nextBefore===page.nextBefore,ids:events.map(e=>String(e.sequence)),cursor:nextBefore,tick:full.tick}})');
+        need(replayFacts.same&&replayFacts.omitted&&replayFacts.parity&&replayFacts.ids.length>0&&replayFacts.ids.length<=200,"MX_MEMORY_REPLAY_API_PARITY");
+        await evaluate('document.getElementById("journey-history-details").open=true');
+        await waitExpr(idle+' && document.getElementById("sim-replay-status").textContent.includes("read-only")',"MX_MEMORY_REPLAY_AUTO_LOAD");
+        const replayIds=()=>evaluate('[...document.getElementById("sim-events").rows].filter(r=>r.cells.length===5).map(r=>r.cells[0].textContent)');
+        need(JSON.stringify(await replayIds())===JSON.stringify(replayFacts.ids),"MX_MEMORY_REPLAY_RENDER_PARITY");
+        if(replayFacts.cursor!==null){
+            const older=await evaluate('fetch("/api/simulation/W1/replay?before='+replayFacts.cursor+'").then(r=>r.json()).then(d=>d.events.map(e=>String(e.sequence)))');
+            await click("sim-older");await waitExpr(idle,"MX_MEMORY_REPLAY_OLDER_IDLE");
+            need(JSON.stringify(await replayIds())===JSON.stringify(older)&&older.every(x=>Number(x)<replayFacts.cursor),"MX_MEMORY_REPLAY_OLDER_PARITY");
+            await click("sim-latest");await waitExpr(idle,"MX_MEMORY_REPLAY_LATEST_IDLE");
+            need(JSON.stringify(await replayIds())===JSON.stringify(replayFacts.ids),"MX_MEMORY_REPLAY_LATEST_PARITY");
+        }
+        need(await evaluate('fetch("/api/simulation/W1?includeReplay=false").then(r=>r.json()).then(d=>d.tick)')===replayFacts.tick,"MX_MEMORY_REPLAY_NO_MUTATION");
+        console.log("MX_MEMORY_LAZY_REPLAY_PASS");
         console.log("MX_MEMORY_LAZY_DETAIL_PASS");
         console.log("MX05_SCALE_ORACLE_PASS");
         await click("logout");
@@ -476,6 +496,8 @@ try {
         need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_LOGOUT");
         console.log("MX_MEMORY_LAZY_REFERENCE_PASS");
         need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.status)')===401,"SCALE_DENIED");
+        need(await evaluate('Promise.all(["/api/simulation/W1?includeReplay=false","/api/simulation/W1/replay"].map(p=>fetch(p).then(r=>r.status))).then(a=>a.every(x=>x===401))'),"MX_MEMORY_REPLAY_DENIED");
+        need(await evaluate('document.getElementById("sim-events").children.length===0&&document.getElementById("sim-latest").disabled&&document.getElementById("sim-older").disabled'),"MX_MEMORY_REPLAY_LOGOUT");
         need(external===0&&exceptions===0,"SCALE_NETWORK_OR_JS_EXCEPTION");
         console.log("P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR");
     }else if(mode==="operational"){
