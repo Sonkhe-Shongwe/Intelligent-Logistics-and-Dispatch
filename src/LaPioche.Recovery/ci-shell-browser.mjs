@@ -177,6 +177,7 @@ try {
         // One continuous read-only operator tour. Only the initial route is set up
         // programmatically. All subsequent focus changes and activations use trusted keys.
         const tourBefore=await facts();
+        need(await evaluate('Promise.all(["/api/planning/W1","/api/geography/W1"].map(async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("fixture");return r.json()})).then(([p,g])=>p.plans.length===0&&p.orders.length===16&&g.demand.length===16&&g.demand.reduce((n,o)=>n+o.cases,0)===360)'),"ZOOM_TOUR_FRESH_DEMAND");
         await screen("intelligence");
         const activeIs=selector=>evaluate('document.activeElement.matches('+JSON.stringify(selector)+')');
         async function walk(selector,label,reverse=false){
@@ -222,6 +223,7 @@ try {
         await walk("#tower-plan","TOWER_PLAN");
         await activate("#tower-plan","TOWER_PLAN");
         await waitExpr(screenIs("planning")+' && '+idle,"ZOOM_TOUR_PLANNING");
+        need(await evaluate('(()=>{const e=document.getElementById("opt-prepare");return e.dataset.allowed==="true"&&!e.disabled&&document.getElementById("tower-planning").open&&document.getElementById("opt-config").open&&e.getClientRects().length>0})()'),"ZOOM_TOUR_PREVIEW_READINESS");
         await walk("#opt-prepare","PREVIEW");
         await activate("#opt-prepare","PREVIEW");
         await waitExpr(idle+' && !document.getElementById("opt-results").hidden && document.getElementById("opt-strategy-cards").children.length>0',"ZOOM_TOUR_PREVIEW");

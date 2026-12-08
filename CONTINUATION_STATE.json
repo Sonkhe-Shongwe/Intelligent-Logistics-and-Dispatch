@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-INTEGRATED-KEYBOARD-CI87",
-    "parent_sha": "88d0ca9a332f434e7d1a37569ffe974733bcda83",
+    "id": "PACKAGE-02-CI87-ISOLATED-KEYBOARD-FIX",
+    "parent_sha": "9f7c168e8287d8ded8f24d59a49850263984ce07",
     "date": "2026-12-08",
-    "scope": "CI87 requested after terminal CI86 reconciliation; continuous keyboard tour and retained browser suite pending.",
+    "scope": "CI87 terminal failure consumed; isolated read-only native zoom fixture and readiness guards prepared, static JS parse passed; runtime pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "PACKAGE-02-INTEGRATED-KEYBOARD-TOUR",
     "status": "READY",
     "scope": "Continuous read-only keyboard operator workflow at actual native 200% zoom across five areas; Escape disclosure, planning preview, exact driver inspection, demand review, Settings diagnostics.",
-    "next_action": "Reconcile CI87 exact first-attempt outcome and four MX_ZOOM_TOUR_PASS markers, retained 48 groups/native zoom and screenshot scope. Diagnose failures; evaluate E8-02 representative workflow sufficiency separately from broad E2-04 and human/physical gates. No owner tests.",
+    "next_action": "Request one eligible changed-source browser CI88 only after checking live HEAD, public standard runner and no active runs; retain prior 48 groups, exact operational oracle, native zoom and all four trusted tour markers. On failure inspect fixed readiness code, no replay or weakened assertions. Broader E2-04 computed control-state audit remains distinct.",
     "read": [
+      "docs/continuation/BROWSER_CI_87_RESULT.json",
       "docs/continuation/BROWSER_CI_86_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
@@ -197,7 +198,8 @@
     "after": [
       "CI86 exact first-attempt PASS, 64 focused cases, 48 groups, 23 captures, both actual zoom images inspected; all 30 focus diagnostics passed, first-view content now visible.",
       "Added narrow menu Escape focus return and a continuous trusted Tab/Shift+Tab/Enter workflow from tower to planning preview, resource driver inspection, analytics service review, Settings diagnostics with exact snapshot parity and no publication. Adapted JS parse PASS; C#/browser not run.",
-      "CI87 requested on public standard runner, zero conflicting active runs, no paid fallback."
+      "CI87 requested on public standard runner, zero conflicting active runs, no paid fallback.",
+      "CI87 attempt 1 FAIL at ZOOM_TOUR_TAB_PREVIEW; 64 focused cases, compile, 30 native focus flags and 17 operational captures reached, cleanup PASS. Shared operational fixture already fully published; isolate zoom host, verify exact fresh demand and enabled/visible preview precondition. Adapted JS parse PASS, C#/runtime NOT_RUN."
     ],
     "history": {
       "commit": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
@@ -585,7 +587,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-87",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -611,7 +613,13 @@
       "tested_head": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
       "run_id": 48112946787
     },
-    "scope": "Retained 64 focused cases/48 browser groups and actual native zoom, compact navigation, plus continuous trusted keyboard-only read-only tour across five areas: Escape disclosure, dispatch preview without approval, exact driver inspection, analytics demand oracle and Settings diagnostics. No new provider, dependency, material command or owner data."
+    "scope": "Retained 64 focused cases/48 browser groups and actual native zoom, compact navigation, plus continuous trusted keyboard-only read-only tour across five areas: Escape disclosure, dispatch preview without approval, exact driver inspection, analytics demand oracle and Settings diagnostics. No new provider, dependency, material command or owner data.",
+    "result": "FAIL",
+    "tested_head": "9f7c168e8287d8ded8f24d59a49850263984ce07",
+    "run_id": 48117346699,
+    "job_id": 147658244845,
+    "receipt": "docs/continuation/BROWSER_CI_87_RESULT.json",
+    "disposition": "FAIL_CONSUMED_SHARED_FIXTURE_CONFLICT"
   },
   "milestone_ci": {
     "authority": "D-220",

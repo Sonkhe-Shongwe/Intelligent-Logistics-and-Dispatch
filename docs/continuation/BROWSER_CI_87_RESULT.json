@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-87",
+  "result": "FAIL",
+  "tested_head": "9f7c168e8287d8ded8f24d59a49850263984ce07",
+  "tested_tree": "0e6992241e7cd49f8dd3278c60be440ff51858d7",
+  "source_basis": "88d0ca9a332f434e7d1a37569ffe974733bcda83",
+  "source_tree": "49a6ffd4af9cd635765c29031d977a3d1ceb3b12",
+  "run_id": 48117346699,
+  "job_id": 147658244845,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "restore": "PASS",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "visual": {
+    "captured": 17,
+    "expected": 23,
+    "reviewed": []
+  },
+  "native_page_zoom": {
+    "ratio": 2,
+    "width": 675,
+    "outer": 1366,
+    "scale": 1,
+    "close_records": 5,
+    "flags_passed": 30,
+    "result": "FAIL"
+  },
+  "failure": {
+    "stage": "MX_PAGE_ZOOM",
+    "code": "ZOOM_TOUR_TAB_PREVIEW",
+    "wrapper": "NATIVE_ZOOM_ASSERTIONS",
+    "diagnosis": "Source establishes the operational lane publishes all 360 cases across 16 plans before the zoom lane reuses its database. Preparation requires unallocated demand, so disabled control is the leading cause; CI87 did not emit exact enabled/disclosure predicate. Isolate fixture and assert readiness before trusted Tab."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Basic and operational browser markers reached, full 48-group suite not completed; later scale/multi and zoom final result not reached. 17 operational captures relayed, no native captures inspected. No product regression conclusion or new acceptance.",
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_SHARED_FIXTURE_CONFLICT",
+  "artifacts": 0
+}
