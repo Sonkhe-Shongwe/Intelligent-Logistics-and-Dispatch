@@ -104,3 +104,8 @@ Example only for the future active handoff: `powershell -NoProfile -File .\\scri
 
 
 CI79 has now passed and been consumed in [receipt](BROWSER_CI_79_RESULT.json). Hosted implementation scope complete. Integration CI24 is the next exact-source gate, including a bounded sampler smoke on the existing Windows runner. This is not physical acceptance and does not activate the owner procedure. D245 remains held; consolidated read-only entry follows actual integration evidence and appropriate routing disposition.
+
+
+## IC24 verified | owner decision gate
+
+[IC24 exact receipt](INTEGRATION_CI_24_RESULT.json) verifies the same application tree as CI79, current core publish/native parity, full synthetic integration, independent process recovery, and Windows sampler parser/numeric smoke. Actual owner build, physical system headroom, national workload, actual offline/reconnect and real routing remain NOT_RUN. Earlier IC23 statements historical. Do not activate local commands without owner routing disposition: recommend temporarily defer engine admission and measure existing core only; D245 holds, all original weights and obligations retained. If owner elects this, route the read-only canonical entry with the prepared stage sampler; do not replay prior private mutations. If routing first, separately authorised hosted feasibility requires current terms and no-billing evidence. No further routine CI or owner execution while held.

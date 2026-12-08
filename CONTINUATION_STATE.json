@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-ROUTING-DECISION-READY-IC24-PENDING",
-    "parent_sha": "4db08df7285db6f541c457ad5495aab4cab04285",
+    "id": "MX07-CONSOLIDATED-READINESS-OWNER-ROUTING-DECISION",
+    "parent_sha": "2f2e597a748815a4b9bf3aa88023d0762140634c",
     "date": "2026-12-08",
-    "scope": "New upstream Windows wrapper evidence and decision-ready routing/physical sequencing; IC24 original request preserved, no app changes or additional lane.",
+    "scope": "Consume IC24 exact CI79 app tree; consolidated developer-side verification complete; owner decision on temporary routing deferral versus further separately authorised routing feasibility required.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact INTEGRATION-CI-24 at 4db08df7285db6f541c457ad5495aab4cab04285. Require compile, core publish, independent process and sampler marker. On PASS ask for explicit temporary routing deferral for existing-core physical entry (recommended), or separate bounded hosted feasibility scope after current entitlement/terms evidence. D245 production routing remains held. If failed diagnose actual stage. No new owner-local execution until routed.",
+    "next_action": "Genuine owner decision boundary. Recommend explicitly defer routing admission temporarily and activate consolidated existing-core read-only physical testing (no router, no scope retirement or acceptance waiver); alternatively keep owner entry inactive and consider separately authorised hosted feasibility after current account/terms evidence. D245 HOLD unchanged. Do not repeat CI or perform local execution absent owner decision. Physical, real road, release gates remain open.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -208,7 +208,8 @@
       "docs/continuation/BROWSER_CI_77_RESULT.json",
       "docs/continuation/BROWSER_CI_78_RESULT.json",
       "scripts/measure-target-workload.ps1",
-      "docs/continuation/BROWSER_CI_79_RESULT.json"
+      "docs/continuation/BROWSER_CI_79_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_24_RESULT.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
@@ -227,7 +228,8 @@
       "CI78 exact PASS bounded API marker, 64 cases, 48 groups, 21 captures generated. Login 26,609 nodes; pace-60 30,078; extra oracle reads and GC confound host allocations 38,489,536 bytes. UI now uses compact summary, bounded general and lot history pages, latest/older, route/access release and stale summary clear; adapted syntax and compact projection check pass; CI79 runtime pending. No score change.",
       "CI79 still active when consolidated physical measurement prepared: read-only numeric Windows sampler, bounded durations and staged evidence, no new dependencies or material writes. Windows parser/runtime NOT_RUN; no physical/peak/whole-browser claim. Existing CI79 source and request preserved. No score change.",
       "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree.",
-      "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost."
+      "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost.",
+      "IC24 exact PASS at 4db08df7, CI79 identical app tree bf071483; core publish/native parity, 100 active journeys/60 advances p95 8.12 ms, four independent recovery process checks, sampler Windows parser/numeric PASS. Preview 255.62 ms vs IC23 202.72; hosted latency variability, no physical claims. No score change. Owner decision required for temporary routing deferral and core physical entry; no more routine CI."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -570,7 +572,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-24",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -590,13 +592,19 @@
       "json_pointer": "/integration_ci"
     },
     "last_consumed": {
-      "request_id": "INTEGRATION-CI-23",
-      "receipt": "docs/continuation/INTEGRATION_CI_23_RESULT.json",
+      "request_id": "INTEGRATION-CI-24",
+      "receipt": "docs/continuation/INTEGRATION_CI_24_RESULT.json",
       "result": "PASS",
-      "tested_head": "7488f7afdfe8cbad73c41de519275ef8970ed858",
-      "run_id": 48068737751
+      "tested_head": "4db08df7285db6f541c457ad5495aab4cab04285",
+      "run_id": 48089228777
     },
-    "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance."
+    "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance.",
+    "result": "PASS",
+    "tested_head": "4db08df7285db6f541c457ad5495aab4cab04285",
+    "run_id": 48089228777,
+    "job_id": 147557971503,
+    "receipt": "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+    "disposition": "PASS_CONSUMED_CONSOLIDATED_OPTIMISED_DEVELOPER_READINESS"
   },
   "browser_ci": {
     "authority": "D-219",
