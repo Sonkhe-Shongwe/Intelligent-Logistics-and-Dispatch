@@ -554,6 +554,7 @@ try {
             await evaluate('window.scrollTo(0,0)');
             const layout=await evaluate('(()=>{const b=document.getElementById("geo-basemap").getBoundingClientRect();return {width:innerWidth,height:innerHeight,mapTop:Math.round(b.top),mapHeight:Math.round(b.height),visibleMap:Math.round(Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))),overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
             need(await evaluate('(()=>{const s=document.getElementById("geo-node").getBoundingClientRect();return s.top>=0&&s.bottom<=innerHeight&&document.getElementById("tower-journey").hidden})()'),"OP_LOCATION_SELECTOR_FIRST_VIEW_"+width);
+            need(await evaluate('(()=>{const p=document.getElementById("tower-plan"),b=p.getBoundingClientRect(),e=document.getElementById("tower-exceptions").getBoundingClientRect();return p.classList.contains("primary")&&!p.disabled&&b.width>0&&b.top>=0&&b.bottom<=innerHeight&&b.bottom<=e.top})()'),"MX_DEMO_PLAN_FIRST_VIEW_"+width);
             console.log("D243_VISUAL_LAYOUT "+JSON.stringify(layout));
             need(await evaluate('(()=>{const c=document.getElementById("clock-controls").getBoundingClientRect(),m=document.getElementById("geo-basemap").getBoundingClientRect(),s=document.getElementById("tower-metrics").getBoundingClientRect();return c.top>=0&&c.bottom<=m.top&&c.bottom<=innerHeight&&s.top>=m.bottom})()'),"PINNACLE_MAP_CLOCK_HIERARCHY_"+width);
             towerLayouts.push(layout);
@@ -561,6 +562,13 @@ try {
         }
         for(const layout of towerLayouts)need(!layout.overflow&&layout.mapTop<=(layout.width===1366?271:286)&&layout.visibleMap>=(layout.width===1366?329:314),"OP_MAP_FIRST_VIEWPORT_"+layout.width);
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
+        const towerPlanFacts=()=>evaluate('Promise.all(["/api/planning/W1","/api/simulation/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(d=>JSON.stringify(d))');
+        const towerPlanBefore=await towerPlanFacts();
+        await click("tower-plan");await waitExpr(screenIs("planning"),"MX_DEMO_PLAN_NAVIGATION");
+        need(await evaluate('document.getElementById("tower-planning").parentElement.id==="planning-intelligence-slot"&&document.getElementById("tower-planning").open&&!document.getElementById("opt-confirm").checked'),"MX_DEMO_PLAN_NO_IMPLICIT_APPROVAL");
+        need(await towerPlanFacts()===towerPlanBefore,"MX_DEMO_PLAN_READ_ONLY");
+        await screen("intelligence");await evaluate('document.getElementById("tower-planning").open=false;window.scrollTo(0,0)');
+        console.log("MX_DEMO_PLAN_FIRST_VIEW_PASS");
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
         // Verify decorative icons never replace the semantic link text or add focus stops.
@@ -875,7 +883,17 @@ try {
         const locationTick=await evaluate('document.getElementById("sim-tick").textContent');await click("tower-clear-selection");need(await evaluate('document.getElementById("geo-node").value===""&&document.getElementById("tower-journey").value===""&&document.getElementById("tower-location-demand").hidden&&document.getElementById("tower-clear-selection").hidden&&document.activeElement.id==="geo-node"&&document.getElementById("sim-tick").textContent==='+JSON.stringify(locationTick)),"OP_LOCATION_CLEAR_NO_MUTATION");await choose("geo-node","Facility:NAT-FAC-001");
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-location-1366x768");
         await click("geo-refresh");await waitExpr(idle+' && document.getElementById("geo-node").value==="Facility:NAT-FAC-001" && document.getElementById("tower-location-outstanding").textContent==="45" && !document.getElementById("tower-location-review").disabled',"OP_TOWER_LOCATION_REFRESH");
-        await click("tower-location-review");await waitExpr(screenIs("analytics"),"OP_TOWER_FACILITY_DRILL");
+        need(await evaluate('document.getElementById("tower-location-review").classList.contains("primary")&&!document.getElementById("tower-plan").classList.contains("primary")'),"MX_DEMO_LOCATION_PRIMARY");
+        const locationFactsBefore=await towerPlanFacts();
+        await evaluate('document.getElementById("geo-node").focus()');
+        const locationTabs=await tabTo("tower-location-review",4);
+        need(locationTabs>0&&locationTabs<=4,"MX_DEMO_LOCATION_TAB_BUDGET");
+        await evaluate('window.__demoLocationTrusted=false;document.getElementById("tower-location-review").addEventListener("click",e=>{window.__demoLocationTrusted=e.isTrusted},{once:true})');
+        await keyPress("Enter");await waitExpr(screenIs("analytics"),"OP_TOWER_FACILITY_DRILL");
+        need(await evaluate('window.__demoLocationTrusted===true&&document.activeElement.id==="bi-facility"'),"MX_DEMO_LOCATION_TRUSTED_FOCUS");
+        await evaluate('delete window.__demoLocationTrusted');
+        need(await towerPlanFacts()===locationFactsBefore,"MX_DEMO_LOCATION_READ_ONLY");
+        console.log("MX_DEMO_LOCATION_KEYBOARD_PASS");
         await evaluate('history.back()');await waitExpr(screenIs("intelligence")+' && document.getElementById("geo-node").value==="Facility:NAT-FAC-001"',"MX01_LOCATION_BACK");
         await evaluate('history.forward()');await waitExpr(screenIs("analytics")+' && document.getElementById("bi-facility").value==="NAT-FAC-001" && document.getElementById("bi-order-scope").value==="outstanding"',"MX01_SCOPE_FORWARD");
         need(await evaluate('document.getElementById("bi-facility").value==="NAT-FAC-001"&&document.getElementById("bi-order-scope").value==="outstanding"&&document.getElementById("bi-order-detail").open&&document.getElementById("bi-demand").textContent==="45"'),"OP_TOWER_FACILITY_EXACT_SCOPE");
@@ -1126,7 +1144,7 @@ try {
         need(await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan===document.getElementById("tower-journey").value);return j&&!document.getElementById("tower-custody").hidden&&document.getElementById("tower-custody-remaining").textContent===String(j.dispatched-j.delivered-j.returned)&&document.getElementById("tower-custody-accepted").textContent===String(j.delivered)&&document.getElementById("tower-custody-returned").textContent===String(j.returned)})'),"OP_TOWER_CUSTODY_PARITY");
         need(await evaluate('!document.getElementById("tower-movement").hidden && !document.getElementById("tower-movement-progress").hidden && document.getElementById("tower-movement-progress").value>0 && document.getElementById("tower-movement-detail").textContent.includes("committed tick")'),"OP_TOWER_MOVEMENT_EVIDENCE");
         need(await evaluate('document.getElementById("tower-location-demand").hidden'),"OP_TOWER_LOCATION_HIDDEN_FOR_JOURNEY");
-        need(await evaluate('document.getElementById("tower-focus-card").dataset.selection==="journey" && !document.getElementById("tower-journey-action").hidden && document.getElementById("tower-focus-card").getBoundingClientRect().top<document.getElementById("tower-exceptions").getBoundingClientRect().top'),"OP_TOWER_JOURNEY_PRIORITY");
+        need(await evaluate('document.getElementById("tower-focus-card").dataset.selection==="journey" && !document.getElementById("tower-journey-action").hidden && document.getElementById("tower-focus-card").getBoundingClientRect().top<document.getElementById("tower-exceptions").getBoundingClientRect().top&&!document.getElementById("tower-plan").classList.contains("primary")'),"OP_TOWER_JOURNEY_PRIORITY");
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-active-1366x768");
         const e1JourneyDeskStart=performance.now();
         // Setup focuses the already selected native control. All onward navigation

@@ -1262,6 +1262,9 @@ function renderTowerLocation(node){
     const select=node?.kind==="Facility"?$("bi-facility"):$("bi-order-customer");
     const allowed=!!counts&&[...select.options].some(o=>o.value===node.id);
     review.dataset.allowed=String(allowed);review.disabled=busy||!allowed;
+    review.classList.toggle("primary",allowed);
+    // One visually dominant contextual action; general planning remains available.
+    $("tower-plan").classList.toggle("primary",!node&&$("tower-journey-action").hidden);
 }
 function openTowerLocationOrders(){
     const node=towerSelectedLocation();
