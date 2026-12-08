@@ -14,7 +14,7 @@ internal static partial class CiSynthetic
     }
     static string OperationalProcessLane(string name)
     {
-        Need(name is "ops-original" or "ops-restored","OPERATIONAL_PROCESS_LANE");
+        Need(name is "ops-original" or "ops-restored" or "ops-assisted","OPERATIONAL_PROCESS_LANE");
         var root=Path.Combine(Env("RUNNER_TEMP")??throw new InvalidOperationException("RUNNER_TEMP"),"lap-d205-p1-integration-01");
         var path=Path.Combine(root,"operational-process",name);
         foreach(var dir in new[]{root,Path.Combine(root,"operational-process"),path})
@@ -156,5 +156,78 @@ internal static partial class CiSynthetic
         Need(FileDigest(Path.Combine(original,"proof.db"))==originalHash&&FileDigest(savedDb)==backupHash,"OP_PROCESS_ISOLATED_ORIGINAL_UNCHANGED");
         Console.WriteLine("P4_PROCESS_PASS R04_ISOLATED_RESTORE_REAUTH_CLOSURE");
         Console.WriteLine("P4_PROCESS_TOTAL groups=4 physical=NOT_RUN offline=NOT_RUN");
+
+        // MX03: isolated optimiser publication through a genuine host restart.
+        // Retain all four existing P4 process groups; never reuse their stores.
+        Directory.CreateDirectory(Path.Combine(folder,"ops-assisted"));
+        string AssistedFacts(PlanningData p,SimulationData s,BiData b)=>JsonSerializer.Serialize(new {
+            p.orders,p.plans,p.shifts,p.shipments,p.multiRoutes,s.tick,s.ready,s.journeys,simulationMultiRoutes=s.multiRoutes,b.stock
+        });
+        async Task<string> ReadAssistedFacts(HttpClient client)=>AssistedFacts(
+            await Read<PlanningData>(client,"/api/planning/W1"),
+            await Read<SimulationData>(client,"/api/simulation/W1"),
+            await Read<BiData>(client,"/api/analytics/W1"));
+        async Task<OptimiseResult> Preview(HttpClient client,string token,OptimiseRequest request){
+            using var response=await Send(client,HttpMethod.Post,"/api/optimise/W1/preview",200,request,token);
+            using var json=JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            Need(json.RootElement.GetProperty("outcome").GetString()=="preview","MX03_PROCESS_PREVIEW_OUTCOME");
+            return json.RootElement.GetProperty("result").Deserialize<OptimiseResult>()??throw new InvalidOperationException("MX03_PROCESS_PREVIEW_JSON");
+        }
+        OptimiseRequest approved;
+        string committedFacts,assistedTicket;
+        int assistedPid;
+        await using(var child=new OwnedChild("ops-assisted",packet)){
+            assistedPid=await Start(child,true);
+            var jar=new CookieContainer();using var client=Client(generated,jar);
+            var token=await Login(client,password);
+            var before=await Read<PlanningData>(client,"/api/planning/W1");
+            Need(before.plans.Length==0,"MX03_PROCESS_FRESH_PLANS");
+            var basis=before.orders.Single(x=>x.source=="NAT-LOC-001"&&x.lot=="LOT-001");
+            var input=new OptimiseRequest(basis.windowStart,basis.windowEnd,32,2200,null,null);
+            var initialFacts=await ReadAssistedFacts(client);
+            var result=await Preview(client,token,input);
+            Need(result.optimised.trips.Length>0&&result.optimised.trips.Any(x=>x.order==basis.id),"MX03_PROCESS_FEASIBLE");
+            var demand=before.orders.Where(x=>x.status=="Reserved"&&x.cases>x.allocated).ToArray();
+            Need(result.optimised.servedCases+result.optimised.unservedCases==demand.Sum(x=>x.cases-x.allocated),"MX03_PROCESS_DEMAND_TOTAL");
+            foreach(var order in demand)
+                Need(result.optimised.trips.Where(x=>x.order==order.id).Sum(x=>x.cases)+result.optimised.unserved.Where(x=>x.order==order.id).Sum(x=>x.cases)==order.cases-order.allocated,"MX03_PROCESS_DEMAND_BY_ORDER");
+            Need(await ReadAssistedFacts(client)==initialFacts,"MX03_PROCESS_PREVIEW_NO_MUTATION");
+            approved=input with{fingerprint=result.fingerprint,strategy="optimised"};
+            using(var response=await Send(client,HttpMethod.Post,"/api/optimise/W1/publish",200,approved,token)){
+                using var json=JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                Need(json.RootElement.GetProperty("outcome").GetString()=="committed","MX03_PROCESS_PUBLISH_OUTCOME");
+            }
+            var after=await Read<PlanningData>(client,"/api/planning/W1");
+            string TripKey(OptimisedTrip t)=>JsonSerializer.Serialize(new{t.order,t.vehicle,t.driver,t.cases,t.start,t.end,t.distanceKm,t.fuelMillilitres,t.fuelCostCents});
+            string PlanKey(PlanRow t)=>JsonSerializer.Serialize(new{t.order,t.vehicle,t.driver,t.cases,t.start,t.end,t.distanceKm,t.fuelMillilitres,t.fuelCostCents});
+            Need(after.plans.Length==result.optimised.trips.Length&&after.plans.All(x=>x.status=="Published")&&
+                 after.plans.Select(PlanKey).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(result.optimised.trips.Select(TripKey).OrderBy(x=>x,StringComparer.Ordinal)),"MX03_PROCESS_PUBLISHED_PLAN_PARITY");
+            foreach(var order in before.orders){
+                var actual=after.orders.Single(x=>x.id==order.id);
+                Need(actual.cases==order.cases&&actual.delivered==order.delivered&&actual.allocated==order.allocated+result.optimised.trips.Where(x=>x.order==order.id).Sum(x=>x.cases),"MX03_PROCESS_ALLOCATION_PARITY");
+            }
+            var sim=await Read<SimulationData>(client,"/api/simulation/W1");
+            var bi=await Read<BiData>(client,"/api/analytics/W1");
+            Need(sim.tick==0&&sim.journeys.Length==0&&sim.ready.Length==after.plans.Length&&bi.stock.Sum(x=>x.cases)==2660&&bi.stock.Where(x=>x.custody=="Transit").Sum(x=>x.cases)==0,"MX03_PROCESS_NO_AUTO_DEPARTURE");
+            committedFacts=await ReadAssistedFacts(client);
+            assistedTicket=(jar.GetCookies(new Uri(Origin))["__Host-LapP019"]??throw new InvalidOperationException("MX03_PROCESS_TICKET")).Value;
+            await child.Stop();
+        }
+        Console.WriteLine("MX03_PROCESS_PASS A01_PREVIEW_PUBLICATION_ORACLE");
+        await using(var child=new OwnedChild("ops-assisted",packet)){
+            var pid=await Start(child,false);Need(pid!=assistedPid,"MX03_PROCESS_NEW_PID");
+            var staleJar=new CookieContainer();staleJar.Add(new Uri(Origin),new Cookie("__Host-LapP019",assistedTicket,"/"){Secure=true,HttpOnly=true});
+            using(var stale=Client(generated,staleJar))await Status(stale,HttpMethod.Get,"/api/planning/W1",401);
+            using var client=Client(generated);var token=await Login(client,password);
+            Need(await ReadAssistedFacts(client)==committedFacts,"MX03_PROCESS_RESTART_PARITY");
+            using(var response=await Send(client,HttpMethod.Post,"/api/optimise/W1/publish",409,approved,token)){
+                using var json=JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                Need(json.RootElement.GetProperty("outcome").GetString()=="candidate_changed","MX03_PROCESS_STALE_PUBLICATION");
+            }
+            Need(await ReadAssistedFacts(client)==committedFacts,"MX03_PROCESS_DUPLICATE_NO_MUTATION");
+            await child.Stop();
+        }
+        Console.WriteLine("MX03_PROCESS_PASS A02_NEW_PID_REAUTH_DUPLICATE_REJECTION");
+        Console.WriteLine("MX03_PROCESS_TOTAL groups=2 physical=NOT_RUN");
     }
 }

@@ -36,7 +36,7 @@ internal static partial class CiSynthetic
     {
         try {
             Need(args.Length==2,"PROCESS_ARGUMENTS");
-            var operational=args[1] is "ops-original" or "ops-restored";
+            var operational=args[1] is "ops-original" or "ops-restored" or "ops-assisted";
             if(operational)OperationalProcessScope();else ProcessScope();
             var root=operational?OperationalProcessLane(args[1]):Lane(args[1]);
             // Fixed anonymous inherited pipe; no certificate/password on argv, disk or logs.
