@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-66",
+  "result": "PASS",
+  "tested_head": "7e08909fb6e4bfff6d34d4a28a455b2f032d5c68",
+  "tested_tree": "1ad0a309ff350be3d8a7c4b8f13a3ba312ea9137",
+  "source_basis": "74c38b2abb52b9bda7a8bb05d61355d14c999518",
+  "source_tree": "2079ee6812bc15819ea9524b247aaf03f645a77a",
+  "run_id": 48060519610,
+  "job_id": 147457081614,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "focused_contract_cases": 33,
+  "paired_workflow": "PASS",
+  "empty_unavailable": "PASS",
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": [
+      "mx05-cost-1366x768",
+      "mx05-cost-760x768",
+      "mx05-recovery-1366x768",
+      "mx05-custody-1366x768",
+      "analytics-demand-1366x768",
+      "analytics-760x768"
+    ],
+    "note": "Positive paired R2182.40 each, 2 resolved events, 245 unreserved + 29 reserved + 0 pooled transit + 26 pooled customer = 300. Native progress bars are compact, with numeric text separated but legible, narrow table scroll contained. No physical zoom or broad accessibility claim."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E7_03": "PASS_WITH_CI65",
+    "E7_04": "PASS",
+    "E7_05": "HELD_INTEGRATED_RECONCILIATION",
+    "overall": 66.21913043478261,
+    "delta_overall_pp": 1.6
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_E7_03_E7_04"
+}

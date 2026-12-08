@@ -59,3 +59,5 @@ Integration CI22 consumed PASS: E6-04 accepted with CI63 (+0.80 overall pp); dis
 CI64 consumed PASS: E6-03/E6-05 accepted with CI63/Integration CI22 (+1.60 overall pp), MX-04 complete, overall 64.6191%. [Receipt](BROWSER_CI_64_RESULT.json). MX-05 active (+2.40 remaining potential): [outcome projections](../engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md) source ready, CI65 requested. E7-03–E7-05 not accepted. E2-04 and physical/release boundaries unchanged.
 
 CI65 consumed PASS, [receipt](BROWSER_CI_65_RESULT.json). MX-05 outcome runtime evidence established; no new credit pending actual charts and aligned drill/export. CI66 requested on paired workflow source; E7-05 broader reconciliation remains outstanding. Overall 64.6191% unchanged.
+
+CI66 consumed PASS: E7-03/E7-04 accepted (+1.60 overall pp), E7 4/5, overall 66.2191%. [Receipt](BROWSER_CI_66_RESULT.json). Independent normal/empty/stale/multi/scale oracle source ready; CI67 requested for E7-05. No new original exit, no physical or routing admission.
