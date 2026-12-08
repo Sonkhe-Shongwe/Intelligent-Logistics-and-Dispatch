@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-49",
-  "source_basis": "4beb6eaa7bbff8d174d9f983125523789703468e",
-  "source_tree": "3373be6c5f912a34217efce6f234479e3e46e677",
-  "scope": "Slice 59 shared operational design primitives, 12-route palette/reflow assertions at both widths, current-variant trusted pointer resource entry measurement, retained visual captures and regression. No provider or owner data.",
+  "request_id": "BROWSER-CI-50",
+  "source_basis": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
+  "source_tree": "b07c34f54bd19576477d6ddba9e117dca9efd314",
+  "scope": "Corrected slice 59 shared palette; all retained route checks, bounded fixed-schema trusted pointer metric relay, 11 representative screenshot targets including Settings, retained operational/scale/multi regressions. No provider or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

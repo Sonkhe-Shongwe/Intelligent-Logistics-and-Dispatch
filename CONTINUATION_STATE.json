@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-02-CI49-CONSUMED-EVIDENCE-CORRECTION",
-    "parent_sha": "50ef52d92794d30f12038597d8e66addc240d6ab",
+    "id": "E2-02-CORRECTED-SLICE59-CI50",
+    "parent_sha": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
     "date": "2026-12-08",
-    "scope": "CI49 failed as observed; correction retained, trusted metric allowlist and Settings capture added; fresh verification pending.",
-    "state": "COMPLETE"
+    "scope": "Corrected palette and evidence relay source verified by readback; CI50 requested, no new acceptance.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Request one distinct browser CI50 for corrected shared palette and bounded trusted input relay, 11 actual capture targets including Settings; verify full E2-02 criteria before credit; E1-04 matched human evidence open.",
+    "next_action": "Consume CI50 actual terminal result, verify corrected exact source, 24 route palette checks, 11 representative captures, fixed-schema pointer metric and retained groups/oracles. E2-02 credit only when criterion demonstrated; E1-04 full matched human evidence open. No replay of CI49.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -590,12 +590,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-49",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-50",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "4beb6eaa7bbff8d174d9f983125523789703468e",
-    "source_tree": "3373be6c5f912a34217efce6f234479e3e46e677",
+    "source_basis": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
+    "source_tree": "b07c34f54bd19576477d6ddba9e117dca9efd314",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -605,16 +605,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "4beb6eaa7bbff8d174d9f983125523789703468e",
+      "commit": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "57e8bca3dc6d6eeeaa3fb722097192c54ba8c04a",
-    "run_id": 48031211726,
-    "job_id": 147356396477,
-    "receipt": "docs/continuation/BROWSER_CI_49_RESULT.json",
-    "disposition": "FAIL_CONSUMED_PALETTE_ASSERTION"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
