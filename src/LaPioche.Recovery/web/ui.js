@@ -102,7 +102,7 @@ function addWorkspaceIcon(element,kind){
         dispatch:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
         recovery:"M4 11a8 8 0 1 1 3 7 M4 4v7h7"
     };
-    if(!element||!paths[kind])return;
+    if(!element||!Object.hasOwn(paths,kind)||element.querySelector(":scope > .workspace-icon"))return;
     const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
     svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.classList.add("workspace-icon");
     path.setAttribute("d",paths[kind]);svg.append(path);element.prepend(svg);
@@ -133,7 +133,8 @@ if(inventoryEnabled){
             const detail=document.createElement("details");detail.className="nav-subgroup";const heading=document.createElement("summary");
             const primary=routes[0]==="intelligence"||routes[0]==="resources";
             if(primary){links.get(routes[0]).textContent=name;group.append(links.get(routes[0]));}
-            heading.textContent=routes[0]==="intelligence"?"Tower details":routes[0]==="resources"?"Reference & custody":name;detail.append(heading);
+            heading.textContent=routes[0]==="intelligence"?"Tower details":routes[0]==="resources"?"Reference & custody":name;
+            if(name==="Settings")addWorkspaceIcon(heading,"settings");detail.append(heading);
             for(const route of primary?routes.slice(1):routes)detail.append(links.get(route));group.append(detail);
         }
         fragment.append(group);
@@ -143,7 +144,6 @@ if(inventoryEnabled){
     links.get("overview").textContent="Network overview";links.get("simulation").textContent="Journey details";
     links.get("directory").textContent="Facilities & staff";links.get("fleet").textContent="Fleet reference";links.get("customers").textContent="Customer accounts";
     for(const [route,link] of links)addWorkspaceIcon(link,route);
-    addWorkspaceIcon(nav.querySelectorAll(".nav-subgroup summary")[2],"settings");
     $("workspace-name").textContent="W1 · National operations";
     $("workspace-note").textContent="Local control tower · W1";$("demo-disclosure").hidden=false;
     $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";

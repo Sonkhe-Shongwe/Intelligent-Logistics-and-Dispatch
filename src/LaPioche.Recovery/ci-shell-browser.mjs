@@ -563,6 +563,9 @@ try {
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
+        // Verify decorative icons never replace the semantic link text or add focus stops.
+        need(await evaluate('(()=>{const links=[...document.querySelectorAll("#workspace-nav a")],summary=[...document.querySelectorAll("#workspace-nav summary")].find(e=>e.textContent.trim()==="Settings"),valid=e=>{const icons=e.querySelectorAll(":scope > svg.workspace-icon");return e.textContent.trim().length>0&&icons.length===1&&icons[0].getAttribute("aria-hidden")==="true"&&icons[0].getAttribute("focusable")==="false"&&!icons[0].hasAttribute("tabindex")&&icons[0].querySelector("path")?.getAttribute("d")?.length>0};return links.length===12&&links.every(valid)&&!!summary&&valid(summary)&&document.querySelectorAll("#workspace-nav .workspace-icon").length===13})()'),"MX_DEMO_NAV_ICON_CONTRACT");
+        console.log("MX_DEMO_NAV_ICON_PASS");
         // Trusted pointer input through the existing CDP connection, not a human usability result.
         const startedResource=performance.now();
         const point=await evaluate('(()=>{const a=document.querySelector(\'#workspace-nav a[href="#resources"]\'),r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return r.width>0&&r.height>0&&a.contains(document.elementFromPoint(x,y))?{x,y}:null})()');
@@ -1126,7 +1129,19 @@ try {
         need(await evaluate('document.getElementById("tower-focus-card").dataset.selection==="journey" && !document.getElementById("tower-journey-action").hidden && document.getElementById("tower-focus-card").getBoundingClientRect().top<document.getElementById("tower-exceptions").getBoundingClientRect().top'),"OP_TOWER_JOURNEY_PRIORITY");
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-active-1366x768");
         const e1JourneyDeskStart=performance.now();
-        await click("tower-journey-action");await waitExpr(screenIs("simulation"),"OP_TOWER_CONTEXT_NAV");
+        // Setup focuses the already selected native control. All onward navigation
+        // uses trusted Tab/Enter, with no committed command or confirmation.
+        const journeyFactsBefore=await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))');
+        await evaluate('document.getElementById("tower-journey").focus()');
+        need(await evaluate('document.activeElement.id==="tower-journey" && !!(document.getElementById("tower-journey").compareDocumentPosition(document.getElementById("tower-journey-action"))&Node.DOCUMENT_POSITION_FOLLOWING)'),"MX_DEMO_CONTEXT_DOM_ORDER");
+        const contextTabs=await tabTo("tower-journey-action",4);
+        need(contextTabs>0&&contextTabs<=4,"MX_DEMO_CONTEXT_TAB_BUDGET");
+        await evaluate('window.__demoTrusted=false;document.getElementById("tower-journey-action").addEventListener("click",e=>{window.__demoTrusted=e.isTrusted},{once:true})');
+        await keyPress("Enter");await waitExpr(screenIs("simulation"),"OP_TOWER_CONTEXT_NAV");
+        need(await evaluate('window.__demoTrusted===true'),"MX_DEMO_CONTEXT_TRUSTED_ACTIVATION");
+        await evaluate('delete window.__demoTrusted');
+        need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))')===journeyFactsBefore,"MX_DEMO_CONTEXT_READ_ONLY");
+        console.log("MX_DEMO_CONTEXT_KEYBOARD_PASS");
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");
         need(await evaluate('document.getElementById("board-moving").textContent==="1" && document.getElementById("board-paused").textContent==="0"'),"OP_BOARD_COMMITTED_COUNTS");
         e1Metric("inspect_journey","context_to_exact_journey_desk",e1JourneyDeskStart,1,0);

@@ -250,6 +250,10 @@ internal static class CiShellBrowser
                 Console.WriteLine("MX_MEMORY_MAP_NOOP_PASS");
                 if(lines.Count(x=>x=="MX07_KEYBOARD_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX07_KEYBOARD_WORKFLOW_COUNT");
                 Console.WriteLine("MX07_KEYBOARD_WORKFLOW_PASS");
+                foreach(var marker in new[]{"MX_DEMO_NAV_ICON_PASS","MX_DEMO_CONTEXT_KEYBOARD_PASS"}){
+                    if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("DEMO_MARKER_MISSING "+marker);
+                    Console.WriteLine(marker);
+                }
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");

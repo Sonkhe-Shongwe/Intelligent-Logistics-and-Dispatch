@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-TECHNICAL-AUDIT-ENTRY",
-    "parent_sha": "d8ce81a3f0afa2845f81b7ace3372c2c3b7ed97c",
+    "id": "PACKAGE-02-MAPPING-DEMO-CONTEXT-SOURCE",
+    "parent_sha": "7c909bd9a5b473287fd860d4595ff28433e25761",
     "date": "2026-12-08",
-    "scope": "Initial technical inventory, architecture inspection and exact CI80/IC24 delta; deeper requirement and domain mapping pending. No source change.",
+    "scope": "106-ID navigation and gap mapping; demonstration-first tower selection/action order, semantic nav icon guard and trusted keyboard regression prepared; compile/runtime unverified.",
     "state": "HELD"
   },
   "phase": {
@@ -182,24 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-TECHNICAL-AUDIT-MAPPING",
+    "id": "PACKAGE-02-DEMO-CONTEXT-VERIFY",
     "status": "READY",
-    "scope": "Technical audit active; source inventory and evidence reconciliation complete at bounded entry scope; detailed requirement/domain/test mapping pending.",
-    "next_action": "Read audit entry, map 106 original requirement clauses and outstanding Pinnacle criteria to actual source and independent test oracles; inspect domain permission/custody/transaction paths and prioritise one integrated demonstration-first accessibility/context package. Verify current icon source with that package; do not repeat unchanged CI or request owner tests.",
+    "scope": "First integrated audit-driven source/test correction; retain all requirement and acceptance obligations.",
+    "next_action": "Request next eligible existing R0 Browser CI81 against exact new application tree; require icon and trusted context markers plus retained suite, actual captures review. Reconcile result, diagnose actual failures; continue highest-value remaining demo/accessibility/domain gaps. No owner test or routing admission.",
     "read": [
+      "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/specification/PHASE_WORKFLOW.md",
-      "docs/specification/SOFTWARE_REQUIREMENTS.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md"
+      "docs/specification/MAP_FIRST_EXPERIENCE.md",
+      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/continuation/BROWSER_CI_80_RESULT.json"
     ],
     "after": [
-      "Package 01 closed CI11 PASS. Package 02 initial audit confirms 58 source files and actual current icon-only delta versus CI80; IC24 differs additionally by browser fault test files. Inspected main/project/request/projection and test harness boundaries.",
-      "All original and Pinnacle scores unchanged. Further clause-level/domain verification and integrated accessibility/demo evidence pending; D245 hold and end-stage owner pause retained."
+      "Mapped all 106 IDs to source/oracle groups and explicit residual evidence; no individual AT or score award. Examined selected domain guards and six C01/C02/B01/D01/P3 gate assertions.",
+      "Moved native tower selection controls before contextual action in DOM/visual order; icon rendering avoids duplicate and positional settings assumptions; added trusted Tab/Enter context read-only oracle and decorative SVG checks. Adapted JS syntax passed, exact C#/browser NOT_RUN."
     ],
     "history": {
-      "commit": "d8ce81a3f0afa2845f81b7ace3372c2c3b7ed97c",
+      "commit": "7c909bd9a5b473287fd860d4595ff28433e25761",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
