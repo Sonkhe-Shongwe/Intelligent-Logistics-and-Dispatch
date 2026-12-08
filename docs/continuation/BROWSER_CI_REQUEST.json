@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-86",
-  "source_basis": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
-  "source_tree": "f203e0b90d0dd261d4f3307ab4cf43d3759062fc",
-  "scope": "CI85 same-route compact navigation focus correction; retain all browser contracts/native 200% zoom geometry and first-view checks, require five trusted current-route close records including default prevention, unchanged route, settled heading, collapsed and hidden menu. No weakened assertions, new dependency, owner data or physical execution.",
+  "request_id": "BROWSER-CI-87",
+  "source_basis": "88d0ca9a332f434e7d1a37569ffe974733bcda83",
+  "source_tree": "49a6ffd4af9cd635765c29031d977a3d1ceb3b12",
+  "scope": "Retained 64 focused cases/48 browser groups and actual native zoom, compact navigation, plus continuous trusted keyboard-only read-only tour across five areas: Escape disclosure, dispatch preview without approval, exact driver inspection, analytics demand oracle and Settings diagnostics. No new provider, dependency, material command or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
