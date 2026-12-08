@@ -1,0 +1,49 @@
+{
+  "request_id": "DOCUMENT-HEALTH-CI-11",
+  "authority": "D-216/D238/D240",
+  "head": "a60e21e9cf1c9cf4e3e72920220f7598ed692512",
+  "workflow": ".github/workflows/document-health.yml",
+  "workflow_blob": "1b62936719229567878656d5897745e401d49b35",
+  "validator_blob": "cc3bebf0862dc212310351aa696432111c99b48f",
+  "request_blob": "e26802437d724f29d3b1b7b4743a1aeec38facfc",
+  "run_id": 48100277475,
+  "job_id": 147597432939,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "success",
+  "runner": "ubuntu-24.04",
+  "checkout": "PASS",
+  "negative_fixtures": {
+    "duplicate_reference": "PASS",
+    "invalid_p0_points": "PASS"
+  },
+  "semantic": {
+    "result": "PASS",
+    "p0_pass": 18,
+    "p0_points": 90,
+    "task_references": 6,
+    "state_bytes": 31070
+  },
+  "structural": {
+    "result": "PASS",
+    "tracked_files": 974,
+    "relative_links": 2834,
+    "requirements": 106,
+    "failures": 0
+  },
+  "log_marker": "DOCUMENT_HEALTH_PASS a60e21e9cf1c9cf4e3e72920220f7598ed692512",
+  "artifacts": 0,
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
+  "independent_comparison": {
+    "baseline_paths_retained": 696,
+    "baseline_blobs_unchanged": 678,
+    "baseline_blobs_changed": 18,
+    "p0_rows_unchanged": 20,
+    "pinnacle_rows_unchanged": 40,
+    "original_phase_counts_unchanged": true,
+    "requirements_catalogue_allocation_trace_phase_workflow_decisions_unchanged": true,
+    "application_source_changes": 0
+  },
+  "limitations": "Structural and narrow semantic validation; independent Git row and path comparisons are not exhaustive semantic, anchor, external URL, security or product certification.",
+  "additional_expenditure_zar": 0
+}

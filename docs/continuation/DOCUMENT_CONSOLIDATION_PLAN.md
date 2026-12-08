@@ -6,9 +6,9 @@ Owner approved the sequential two-package exercise on 8 December 2026. Documenta
 | --- | --- | --- |
 | D1 Inventory and baseline | Complete at baseline scope; CI10 consumed PASS | Exact path/size/blob inventory, initial content review and health receipt |
 | D2 Consolidation and pruning | Bounded grouped disposition complete; no deletions | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
-| D3 Narrative alignment | Prepared for verification in this package | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
-| D4 Health verification and report | Pending exact CI11 result and final inventory/report | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
-| Package 02 | NOT_STARTED | Code/architecture/P/E audit starts only after D4 closure |
+| D3 Narrative alignment | Complete at bounded narrative scope | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
+| D4 Health verification and report | Closed; exact CI11 PASS, independent preservation check | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
+| Package 02 | READY after D4 closure | Code/architecture/P/E audit starts only after D4 closure |
 
 ## Baseline and initial findings
 
@@ -48,3 +48,19 @@ At 80cdf4b01885bee156df04a32da3b1374ba82297 the complete recursive Git tree was 
 | Other reference | 2 | Preserve source/proof READMEs and their distinct context; not rewritten as part of a documentation audit. |
 
 This is a grouped, risk-based content review, not line-by-line semantic certification of 696 files. Zero identical-blob groups, numerous unique dated proof contracts and no evidence of safe destructive pruning justify retention. Historical text may contain superseded instructions; governing entry, index and document headers distinguish authority. Exact previous text remains recoverable in Git. The net file count may increase by necessary audit receipts; measure both bytes and live-routing simplification, not an arbitrary deletion target. No application audit or implementation performed.
+
+## D4 closure | exact evidence and comparison
+
+[CI11 receipt](DOCUMENT_HEALTH_CI_11_RESULT.json), run 48100277475, job 147597432939, first attempt PASS at a60e21e9cf1c9cf4e3e72920220f7598ed692512. 974 tracked files, 2834 relative links, 106 requirements, both negative fixtures and historical P0 18/20. Zero artifacts. Independent complete recursive tree comparison with pre-audit basis confirms all 696 baseline document paths retained; 678 exact original blobs, 18 intentionally updated (including request marker); no non-document source changes. Original catalogue, allocation, trace, requirements, phase workflow and decision register blob-identical. All 20 P0 and 40 Pinnacle acceptance rows and original phase earned counts unchanged. No changed score or rebaseline.
+
+| Measure | Pre-audit basis | CI11 tested revision |
+| --- | ---: | ---: |
+| Tracked files | 970 | 974 |
+| Documentation/evidence files | 696 | 700 |
+| Documentation bytes | 12364447 | 12545664 |
+| Markdown | 356 | 357 |
+| JSON | 331 | 334 |
+| Live state bytes | 41254 | 31070 |
+| Immediate task references | 25 | 6 |
+
+Net documentation bytes increased by 181217 (inventory and receipt overhead included); live state shrank 10184 bytes (24.7%) and references by 19 (76%). D4 closes this bounded consolidation, not exhaustive per-file semantic or security review. Retain unique evidence rather than arbitrary pruning; no external URL/anchor certification. Final closure-only receipt and routing update add one further file; CI11 covers the substantive changes at its exact tested revision, not the later evidence-only commit. No new CI solely for receipt. No owner-local commands, dependency or provider work, no application/runtime acceptance; R0 additional expenditure, no account billing audit. Package 02 technical audit may now begin, subject to all existing authority and evidence gates.

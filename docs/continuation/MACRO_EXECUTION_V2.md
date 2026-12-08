@@ -61,4 +61,4 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 
 ## Sequential consolidation exercise
 
-[Package 01 stage register](DOCUMENT_CONSOLIDATION_PLAN.md) governs current work. Package 02 code/architecture/P/E audit NOT_STARTED until D4 closure. D1 baseline CI10 consumed; D2 grouped disposition and D3 alignment prepared; D4 exact validation and closure pending. Earlier development queued, physical tests paused until end-stage. Use live state for latest receipts. All gates and score retained.
+[Package 01 stage register](DOCUMENT_CONSOLIDATION_PLAN.md) governs current work. Package 01 D1–D4 closed at bounded scope; CI10 and CI11 consumed PASS. Package 02 code/architecture/P/E audit now ready, with no source or acceptance change from Package 01. Earlier development queued, physical tests paused until end-stage. Use live state for latest receipts. All gates and score retained.
