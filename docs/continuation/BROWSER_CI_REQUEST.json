@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-67",
-  "source_basis": "e7381c470d1fbb67afeb109653a80d0f7a0a1696",
-  "source_tree": "8d8893fb95545de9f01f9cccecd34d77a517e67e",
-  "scope": "MX-05 final E7-05 independent API-to-DOM normal/empty/stale/reauth/multi-stop and national 100-journey all/facility/reset reconciliation, accessible progress labels, exact paired IDs, no production application changes. Retained 21 captures and all browser groups; R0.",
+  "request_id": "BROWSER-CI-68",
+  "source_basis": "840ece26cd81e32265cdb1ffe1424fb3098eddcd",
+  "source_tree": "fc28a4d5932c71e3d8b0ac26ee9e09a4508a1686",
+  "scope": "MX-06 isolated synthetic directed path/matrix and cumulative committed-metre split contract, 15 grouped cases; retain existing projection/browser checks and 21 captures. No real road route, provider acquisition/traffic, production UI/transaction changes or E4 acceptance claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

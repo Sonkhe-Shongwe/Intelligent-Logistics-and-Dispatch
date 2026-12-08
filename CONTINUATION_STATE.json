@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX05-CI66-CONSUMED-INTEGRATED-ORACLE-CI67",
-    "parent_sha": "e7381c470d1fbb67afeb109653a80d0f7a0a1696",
+    "id": "MX06-DIRECTED-FIXTURE-CONTRACT-CI68",
+    "parent_sha": "840ece26cd81e32265cdb1ffe1424fb3098eddcd",
     "date": "2026-12-08",
-    "scope": "CI66 PASS consumed; E7-03/E7-04 accepted. Test-only independent normal/empty/stale/multi/scale analytics oracles source ready; CI67 requested.",
+    "scope": "CI67 PASS consumed; E7-05 accepted and MX-05 complete. MX-06 documentary routing boundary and synthetic directed path/committed distance contract source ready; CI68 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX-05-ADVANCED-OPERATIONAL-INTELLIGENCE",
+    "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
-    "scope": "E7-03 outcome-oriented visuals, E7-04 comparable analysis, E7-05 integrated intelligence acceptance; preserve E7-01/E7-02, all routes and original grain, unknowns, provenance, existing authorised data. E2-04 remains held.",
-    "next_action": "Consume exact CI67 terminal evidence; assess E7-05 independent API/DOM reconciliation and retained visual evidence. If accepted, close MX-05 and advance authorised MX-06 road routing and movement evidence/fixture contracts first. E2-04 actual zoom, physical, material routing admission and release remain held.",
+    "scope": "E4-01 through E4-05; routing admission, geometry/matrix parity, committed path following, multi-stop/reroute and degraded/physical proof. D155/D169/D238/D241 provider/acquisition holds preserved. Existing scenario routes and committed facts unchanged.",
+    "next_action": "Consume exact CI68 terminal evidence. Assess synthetic directed geometry contract only; no E4 credit without actual admitted routing evidence. Continue provider-independent multi-leg/route-version/recovery fixture contracts and review exact decision-ready R0 candidate rights/restriction/retention/target headroom; no new provider traffic, acquisition or material routing adoption before specific approval. E2-04 and physical/release held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -216,7 +216,13 @@
       "docs/continuation/BROWSER_CI_64_RESULT.json",
       "docs/engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md",
       "docs/continuation/BROWSER_CI_65_RESULT.json",
-      "docs/continuation/BROWSER_CI_66_RESULT.json"
+      "docs/continuation/BROWSER_CI_66_RESULT.json",
+      "docs/continuation/BROWSER_CI_67_RESULT.json",
+      "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
+      "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
+      "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
+      "docs/engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md",
+      "docs/engineering/P3_P5_ROUTING_COVERAGE_SLICE_25.md"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -247,7 +253,8 @@
       "Integration CI22 exact source PASS: retained groups, direct writer role revocation/CSRF/origin/resource validation/maintenance lifecycle, actual distinct-PID resource restart and unchanged legacy facts. E6-04 accepted with CI63 +0.80 overall pp; E6 3/5, Pinnacle 21/40 weighted 53.20%, overall 63.0191%. Added CSV export for current filtered fleet/driver/maintenance list reusing displayed cohort, stable IDs and existing escaped CSV utility, no new write/API/schema. Two adapted cohort checks and UI/browser syntax PASS. CI64 probes corrected facility label and exact IDs against server, counts, each CSV, selected driver refresh continuity, empty selection/export, logout and unchanged facts; one added bounded driver capture. Actual runtime/visual evidence pending; no E6-03/E6-05 credit yet.",
       "CI64 exact PASS: 27 focused cases, 48 retained browser groups, three server oracles, all MX04 markers, 17/17 visual captures; reviewed actual resource desktop/narrow and filtered driver images. E6-03/E6-05 accepted with CI63/Integration CI22; +1.60 overall pp; E6 5/5, Pinnacle 23/40 weighted 57.20%, overall 64.6191%. MX-04 complete. MX-05 outcome projections: comparable closed-journey planned/accrued fuel paired on same IDs, no actual/savings claim; resolved/open breakdown counts at incident grain; non-overlapping site unreserved/reserved and lot-filtered pooled custody; labelled denominator/unknown and clear access state. Six added adapted projection cases + 12 retained passed; UI/controller syntax passed. CI65 adds multi-stop paired/recovery and empty/unavailable assertions; actual new cost/recovery captures, aligned export/drill and remaining scale/stale reconciliation held. No E7 credit.",
       "CI65 exact PASS: 33 focused checks including six outcome cases, 48 retained browser groups, three server oracles, multi-stop paired and recovery grain plus empty/unavailable checks, 17 retained captures. No new acceptance without actual new charts and exact paired drill/export. Added read-only exact paired row disclosure, same-ID CSV including snapshot UTC, virtual tick and filter/provenance fields, disabled review for empty, header-only empty CSV and access/loading clear. Browser tests compare positive route row/amounts, exact focus/confirmation reset, no mutation, empty/unavailable. Four bounded multi-lane visual captures requested via fixed allowlist (cost desktop/narrow, recovery and custody desktop). UI and adapted browser syntax pass; C# compile/runtime pending CI66. E7-05 scale/stale remains held. Overall 64.6191% unchanged.",
-      "CI66 exact PASS: 33 focused cases, 48 retained browser groups, three server oracles, paired workflow marker, 21/21 captures. Six actual images reviewed: cost desktop/narrow, recovery, custody, service demand and narrow analytics. R2182.40 paired estimates, two resolved incidents, 300 custody cases disjoint; no actual expense claim. E7-03/E7-04 accepted +1.60 overall pp; E7 4/5, Pinnacle 25/40 weighted 61.20%, overall 66.2191%. Added test-only API/DOM oracle independently computes order counts, closed paired fuel, recovery and custody values, exact paired IDs and aria labels without importing UI projection; normal/empty/re-authorised, stale response controls and 100-journey all/facility/reset scope plus multi-stop. Controller adapted syntax and C# marker source review passed; runtime pending CI67. Existing production UI unchanged. No E7-05 credit yet."
+      "CI66 exact PASS: 33 focused cases, 48 retained browser groups, three server oracles, paired workflow marker, 21/21 captures. Six actual images reviewed: cost desktop/narrow, recovery, custody, service demand and narrow analytics. R2182.40 paired estimates, two resolved incidents, 300 custody cases disjoint; no actual expense claim. E7-03/E7-04 accepted +1.60 overall pp; E7 4/5, Pinnacle 25/40 weighted 61.20%, overall 66.2191%. Added test-only API/DOM oracle independently computes order counts, closed paired fuel, recovery and custody values, exact paired IDs and aria labels without importing UI projection; normal/empty/re-authorised, stale response controls and 100-journey all/facility/reset scope plus multi-stop. Controller adapted syntax and C# marker source review passed; runtime pending CI67. Existing production UI unchanged. No E7-05 credit yet.",
+      "CI67 exact PASS: 33 focused cases, 48 retained browser groups, 3 server oracles, normal/stale and scale markers, paired multi-stop marker, 21 captures generated. CI66 six actual analytics renders retained (test-only CI67). E7-05 accepted +0.80 overall pp; E7 5/5, Pinnacle 26/40 weighted 63.20%, overall 67.0191%. MX-05 complete. MX-06 routing audit D155/D169/D238/D241 and prior evidence: approved basemap is not routing admission, D169 historical default-profile feasibility only, local Valhalla conditional, hosted candidate restrictions/retention and no-billing unresolved; no new provider or acquisition. Added isolated synthetic fixture directed path/matrix identity, finite exact endpoints, cumulative metre monotonicity and restriction/provenance fail-closed, path split by committed metres without timers/writes. Fifteen new grouped and eighteen retained adapted projection cases passed. No production UI/transaction integration or road geometry claim. CI68 actual Node/compile/regression pending; all E4 exits held, no new credit."
     ],
     "history": {
       "commit": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
@@ -624,11 +631,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-67",
+    "request_id": "BROWSER-CI-68",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "e7381c470d1fbb67afeb109653a80d0f7a0a1696",
-    "source_tree": "8d8893fb95545de9f01f9cccecd34d77a517e67e",
+    "source_basis": "840ece26cd81e32265cdb1ffe1424fb3098eddcd",
+    "source_tree": "fc28a4d5932c71e3d8b0ac26ee9e09a4508a1686",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -638,16 +645,16 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7e08909fb6e4bfff6d34d4a28a455b2f032d5c68",
+      "commit": "a119ad8e491c05238899ecc5d7b41e83da7e45a7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-66",
-      "receipt": "docs/continuation/BROWSER_CI_66_RESULT.json",
+      "request_id": "BROWSER-CI-67",
+      "receipt": "docs/continuation/BROWSER_CI_67_RESULT.json",
       "result": "PASS",
-      "tested_head": "7e08909fb6e4bfff6d34d4a28a455b2f032d5c68",
-      "run_id": 48060519610
+      "tested_head": "a119ad8e491c05238899ecc5d7b41e83da7e45a7",
+      "run_id": 48062067710
     }
   },
   "milestone_ci": {

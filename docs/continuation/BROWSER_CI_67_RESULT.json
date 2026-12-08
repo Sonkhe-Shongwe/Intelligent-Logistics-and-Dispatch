@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-67",
+  "result": "PASS",
+  "tested_head": "a119ad8e491c05238899ecc5d7b41e83da7e45a7",
+  "tested_tree": "fd61d5e914be855cd65354832af789721d21b907",
+  "source_basis": "e7381c470d1fbb67afeb109653a80d0f7a0a1696",
+  "source_tree": "8d8893fb95545de9f01f9cccecd34d77a517e67e",
+  "run_id": 48062067710,
+  "job_id": 147462427786,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "focused_contract_cases": 33,
+  "normal_stale_oracle": "PASS",
+  "scale_oracle": "PASS",
+  "multi_paired_workflow": "PASS",
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": [],
+    "prior_review": "CI66 six actual renders; CI67 test-only changes."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E7_05": "PASS_WITH_CI66",
+    "E7": "5/5",
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0.8
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_MX05_COMPLETE"
+}

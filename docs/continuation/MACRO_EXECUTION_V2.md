@@ -61,3 +61,5 @@ CI64 consumed PASS: E6-03/E6-05 accepted with CI63/Integration CI22 (+1.60 overa
 CI65 consumed PASS, [receipt](BROWSER_CI_65_RESULT.json). MX-05 outcome runtime evidence established; no new credit pending actual charts and aligned drill/export. CI66 requested on paired workflow source; E7-05 broader reconciliation remains outstanding. Overall 64.6191% unchanged.
 
 CI66 consumed PASS: E7-03/E7-04 accepted (+1.60 overall pp), E7 4/5, overall 66.2191%. [Receipt](BROWSER_CI_66_RESULT.json). Independent normal/empty/stale/multi/scale oracle source ready; CI67 requested for E7-05. No new original exit, no physical or routing admission.
+
+CI67 consumed PASS: E7-05 accepted (+0.80 overall pp); MX-05 complete, overall 67.0191%. [Receipt](BROWSER_CI_67_RESULT.json). MX-06 active, [directed fixture preparation](../engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md), CI68 requested. Actual routing admission/rights/provider/physical gates held; no E4 credit.
