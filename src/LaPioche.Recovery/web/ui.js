@@ -404,7 +404,7 @@ async function loadInventory(){
 let operationalResources=null,operationalInventory=null;
 function resetResourceFilters(enabled=false){
     for(const id of ["resource-filter","resource-facility","resource-screening"]){$(id).value="";$(id).disabled=!enabled;}
-    $("resource-reset").dataset.allowed=String(enabled);
+    $("resource-reset").dataset.allowed=String(enabled);$("resource-export").dataset.allowed=String(enabled);$("resource-export").disabled=!enabled||busy;
     if(!enabled){$("resource-facility").replaceChildren();$("resource-filter-status").textContent="Awaiting authorised resources.";}
 }
 function setWorkbenchMode(prefix,kinds,selected){
@@ -494,14 +494,27 @@ function renderResourceInspector(){
     reference.textContent=selection?.kind==="driver"?"View staff reference":"View fleet reference";
     controls();
 }
-function renderResourceLists(){
-    if(!operationalResources)return;
+function scopedResources(){
+    if(!operationalResources)return null;
     const d=operationalResources,q=$("resource-filter").value.trim().toLowerCase(),facility=$("resource-facility").value,screening=$("resource-screening").value;
     const match=x=>(!facility||x.facilityId===facility)&&(!screening||Boolean(x.eligible)===(screening==="eligible"))&&(!q||[x.id,x.name,x.facility,x.reason,x.availability,x.credential].some(v=>String(v??"").toLowerCase().includes(q)));
-    const vehicles=d.vehicles.filter(match),drivers=d.drivers.filter(match);
+    const vehicles=d.vehicles.filter(match),drivers=d.drivers.filter(match),ids=new Set(vehicles.map(v=>v.id));
+    return {vehicles,drivers,maintenance:d.maintenance.filter(m=>ids.has(m.vehicle))};
+}
+function exportResources(){
+    if(current!=="ready"||busy)return;
+    const scope=scopedResources();if(!scope)return;
+    const mode=resourceModes.find(kind=>$("resource-mode-"+kind).getAttribute("aria-pressed")==="true");
+    if(mode==="vehicle")downloadCsv(["Vehicle ID","Vehicle","Facility ID","Facility","Payload kg","Odometer km","Availability","Pass screening","Screening reason"],scope.vehicles.map(v=>[v.id,v.name,v.facilityId,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.eligible,v.reason]),"resource-fleet");
+    else if(mode==="driver")downloadCsv(["Driver ID","Driver","Facility ID","Facility","Credential","Expiry","On duty","Pass screening","Screening reason"],scope.drivers.map(v=>[v.id,v.name,v.facilityId,v.facility,v.credential,v.expiry,v.onDuty,v.eligible,v.reason]),"resource-drivers");
+    else if(mode==="maintenance")downloadCsv(["Maintenance ID","Vehicle ID","Description","Opened UTC","Completed UTC"],scope.maintenance.map(m=>[m.id,m.vehicle,m.description,m.openedUtc,m.closedUtc??"Open"]),"resource-maintenance");
+}
+function renderResourceLists(){
+    const scope=scopedResources();if(!scope)return;
+    const d=operationalResources,{vehicles,drivers,maintenance}=scope;
     directoryRows("resource-vehicles",vehicles.map(v=>[v.id,v.name,v.facility,v.payloadKg,v.odometerKm??"Unknown",v.availability,v.reason]),7);
     directoryRows("resource-drivers",drivers.map(v=>[v.id,v.name,v.facility,v.credential,v.expiry,v.onDuty?"On duty":"Off duty",v.reason]),7);
-    const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open",ids=new Set(vehicles.map(v=>v.id)),maintenance=d.maintenance.filter(m=>ids.has(m.vehicle));
+    const date=v=>v?new Date(v).toLocaleString("en-ZA"):"Open";
     directoryRows("resource-maintenance",maintenance.map(m=>[m.vehicle,m.description,date(m.openedUtc),date(m.closedUtc)]),4);
     for(const [kind,rows] of [["vehicle",vehicles],["driver",drivers]]){
         const target=$("resource-"+(kind==="vehicle"?"vehicles":"drivers"));
@@ -1800,6 +1813,7 @@ if(inventoryEnabled){
     for(const id of ["stock-filter-lot","stock-filter-facility","stock-filter-custody"])$(id).addEventListener("change",renderStockBalances);
     $("stock-filter-reset").addEventListener("click",()=>{resetStockFilters(true);renderStockBalances();$("stock-filter-lot").focus();});
     $("resource-refresh").addEventListener("click",()=>action(()=>show()));
+    $("resource-export").addEventListener("click",exportResources);
     function submitResource(body){
         action(async()=>{
             await refreshToken();
