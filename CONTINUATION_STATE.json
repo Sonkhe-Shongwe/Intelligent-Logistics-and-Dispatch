@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI89-E2-04-ACCEPTED",
-    "parent_sha": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
+    "id": "PACKAGE-02-FULL-OPERATOR-TASK-SOURCE",
+    "parent_sha": "0561950e2af04ab3c02dec51740ea2a8a85c5d0e",
     "date": "2026-12-08",
-    "scope": "CI89 terminal PASS and 14-state visual audit consumed; E2-04 accepted at bounded scope with documented exclusions; route next current-variant full operator-task measurement.",
+    "scope": "Five complete current-variant scripted operator task observations and independent outcome oracles added to existing disposable browser fixtures; adapted JS parse PASS, runtime pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-FULL-OPERATOR-TASK-EVIDENCE",
     "status": "READY",
     "scope": "E1-04/E8-01 current-variant full synthetic operator tasks with explicit actions, entries, errors, timing, start/end and server oracles; preserve historical unmatched baseline and owner/physical boundaries.",
-    "next_action": "Inspect existing operational/multi browser action helpers and implement cohesive current-variant full-task measurements without replay of prior owner operations or weakening prior tests. Reuse disposable fixtures; no fabricated matched human baseline or acceptance. Group compatible outstanding original risk-based checks where practical.",
+    "next_action": "Request one eligible Browser CI90 against exact changed source. Reconcile five E1_FULL_TASK records, retained 64/48 checks, outcome oracles and approval boundaries. Compare current path costs against design targets only at scripted scope; matched human baseline absent, no new credit.",
     "read": [
       "docs/continuation/BROWSER_CI_89_RESULT.json",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -197,7 +197,8 @@
     ],
     "after": [
       "CI89 first attempt PASS: 64 focused/48 retained groups, 23 captures, 14 visual audit records, 418 measured observations with zero below target, two native captures reviewed; E2-04 +0.96 overall pp at documented target-verification scope.",
-      "No production CSS change justified by these measured states; native/unlabelled and unvisited state limitations explicitly retained. E2-05, E1-04/E8-01 matched human and remaining physical/routing/release boundaries held."
+      "No production CSS change justified by these measured states; native/unlabelled and unvisited state limitations explicitly retained. E2-05, E1-04/E8-01 matched human and remaining physical/routing/release boundaries held.",
+      "Added T1 exact journey/milestone and snapshot parity, T2 full assisted draft plus explicit publication and per-order allocation/no departure, T3 repair/resume custody/distance/fuel parity, T4 exact scoped demand and read-only parity, T5 full CSV row/header scope oracle. Fixed numeric relay records actions, fields, assignments, tabs, focus setup, approvals, elapsed and final-oracle elapsed. Existing seven segment and 14 visual audit contracts retained. Adapted JS syntax PASS; C#/runtime NOT_RUN."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",

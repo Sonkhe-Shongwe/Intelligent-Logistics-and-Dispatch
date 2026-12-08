@@ -37,6 +37,34 @@ internal static class CiShellBrowser
         Console.WriteLine("E1_BASELINE_RELAY_PASS count="+safe.Count);
     }
 
+    // Fixed full-task evidence only. No identifiers, text fields, CSV or credentials.
+    private static void RelayFullTasks(string[] lines,bool multi)
+    {
+        const string prefix="E1_FULL_TASK ";
+        var expected=multi?new[]{"T3_INCIDENT"}:new[]{"T5_EXPORT","T4_DEMAND","T2_PREPARE_PUBLISH","T1_JOURNEY"};
+        var records=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+        if(records.Length!=expected.Length)throw new InvalidOperationException("FULL_TASK_COUNT");
+        for(var i=0;i<records.Length;i++){
+            var p=records[i][prefix.Length..].Split(' ');
+            if(p.Length!=10||p[0]!=expected[i]||p[9]!="PASS")throw new InvalidOperationException("FULL_TASK_SCHEMA");
+            var n=new int[8];
+            for(var k=0;k<n.Length;k++)
+                if(!int.TryParse(p[k+1],System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out n[k])||n[k]<0||n[k]>(k<6?32:180000))
+                    throw new InvalidOperationException("FULL_TASK_VALUE");
+            var fixedCounts=p[0] switch {
+                "T5_EXPORT"=>new[]{1,0,0,0,0,0},
+                "T4_DEMAND"=>new[]{2,0,0,0,0,0},
+                "T2_PREPARE_PUBLISH"=>new[]{3,4,4,0,0,1},
+                "T1_JOURNEY"=>new[]{2,0,0,n[3],1,0},
+                "T3_INCIDENT"=>new[]{6,1,4,0,0,2},
+                _=>throw new InvalidOperationException("FULL_TASK_ID")
+            };
+            if(!n.Take(6).SequenceEqual(fixedCounts)||(p[0]=="T1_JOURNEY"&&(n[3]<1||n[3]>4)))throw new InvalidOperationException("FULL_TASK_COUNTS");
+            Console.WriteLine(prefix+string.Join(" ",p));
+        }
+        Console.WriteLine("E1_FULL_TASK_RELAY_PASS count="+records.Length);
+    }
+
     // Reconstruct one fixed synthetic pointer metric; never relay arbitrary child text.
     private static void RelayTrustedResourceInput(string[] lines)
     {
@@ -229,6 +257,7 @@ internal static class CiShellBrowser
                 if(lines.Count(x=>x=="MX05_PAIRED_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX05_PAIRED_MARKER_COUNT");
                 Console.WriteLine("MX05_PAIRED_WORKFLOW_PASS");
                 RelayE1Baseline(lines,true);
+                RelayFullTasks(lines,true);
                 return;
             }
             if(scale){
@@ -311,6 +340,7 @@ internal static class CiShellBrowser
                 }
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
                 RelayE1Baseline(lines,false);
+                RelayFullTasks(lines,false);
                 RelayTrustedResourceInput(lines);
                 foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS","MX02_REQUEST_ISOLATION_PASS","MX02_UI_ROLLBACK_PASS"}){
                     if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("MX01_FIXED_MARKER");

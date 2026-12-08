@@ -145,3 +145,6 @@ Owner requests manual testing only at application end-stage. Preserve A1/A2 nume
 ## CI89 accessibility evidence update
 
 The earlier CI71 partial hosted accessibility row is superseded at its bounded hosted scope by [CI88](BROWSER_CI_88_RESULT.json) and [CI89](BROWSER_CI_89_RESULT.json). E8-02/E2-04 accepted on continuous representative keyboard workflow, true 200% browser zoom, five-area reflow/reduced motion and broader rendered visual-state target verification with explicit exclusions. This does not activate owner execution, change the physical/human task criteria or waive full conformance, owner visual review and release gates. Full matched human task baseline still absent; no percentage improvement claimed. Next developer-side full current-variant task measurements on disposable fixtures, not another owner operation.
+
+
+Developer-side full current-variant scripted T1–T5 instrumentation is now source ready in the existing browser fixtures; see [technical audit](../engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md). No new matched human baseline or owner task execution, no acceptance change. Existing explicit approvals preserved; CI90 runtime pending.
