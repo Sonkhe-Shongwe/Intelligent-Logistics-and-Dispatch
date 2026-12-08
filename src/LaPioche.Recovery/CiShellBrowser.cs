@@ -89,7 +89,7 @@ internal static class CiShellBrowser
         Console.WriteLine("MX_MEMORY_RENDERER_PASS count="+labels.Length);
     }
 
-    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false,bool zoom=false)
+    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false,bool nativePageZoom=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
         var chrome=Environment.GetEnvironmentVariable("LAP_D203_CHROME")??throw new InvalidOperationException("CHROME_MISSING");
@@ -113,8 +113,8 @@ internal static class CiShellBrowser
         var start=new ProcessStartInfo(node){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
         start.ArgumentList.Add(Path.Combine(source,"ci-shell-browser.mjs"));
         start.ArgumentList.Add(chrome);
-        start.ArgumentList.Add(Path.Combine(scratch,zoom?"chrome-zoom-profile":multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
-        if(zoom)start.ArgumentList.Add("zoom");else if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
+        start.ArgumentList.Add(Path.Combine(scratch,nativePageZoom?"chrome-zoom-profile":multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
+        if(nativePageZoom)start.ArgumentList.Add("zoom");else if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
         var allocationStart=scale?SampleHostMemory("before-scale-browser"):0L;
         using var child=Process.Start(start)??throw new InvalidOperationException("BROWSER_CONTROLLER_START");
         var stdout=child.StandardOutput.ReadToEndAsync();
@@ -126,7 +126,7 @@ internal static class CiShellBrowser
             await child.WaitForExitAsync(deadline.Token);
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
             foreach(var line in lines.Where(x=>x.StartsWith("D203_CHROME_START_DIAGNOSTIC ",StringComparison.Ordinal)))Console.WriteLine(line);
-            if(zoom){
+            if(nativePageZoom){
                 foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_HELD MX_PAGE_ZOOM ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;
                 // Relay only bounded, schema-checked numeric evidence and explicit visual tags.
@@ -306,9 +306,9 @@ internal static class CiShellBrowser
                        !v.GetProperty("coreContrast").TryGetDouble(out var contrast)||!double.IsFinite(contrast)||contrast<4.5||contrast>21||
                        v.GetProperty("keyboard").ValueKind!=JsonValueKind.True||v.GetProperty("reducedMotion").ValueKind!=JsonValueKind.True||
                        !v.GetProperty("reflow320").TryGetInt32(out var reflow)||reflow<0||reflow>5||
-                       !v.GetProperty("zoomEquivalent683").TryGetInt32(out var zoom)||zoom<0||zoom>5||v.GetProperty("checked").GetInt32()!=5)
+                       !v.GetProperty("zoomEquivalent683").TryGetInt32(out var equivalentViewportCount)||equivalentViewportCount<0||equivalentViewportCount>5||v.GetProperty("checked").GetInt32()!=5)
                        throw new InvalidOperationException("MX01_ACCESSIBILITY_SCHEMA");
-                    Console.WriteLine(mxPrefix+JsonSerializer.Serialize(new{coreContrast=contrast,keyboard=true,reducedMotion=true,reflow320=reflow,zoomEquivalent683=zoom,@checked=5}));
+                    Console.WriteLine(mxPrefix+JsonSerializer.Serialize(new{coreContrast=contrast,keyboard=true,reducedMotion=true,reflow320=reflow,zoomEquivalent683=equivalentViewportCount,@checked=5}));
                 }
                 return;
             }

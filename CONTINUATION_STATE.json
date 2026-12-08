@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-NATIVE-ZOOM-CI83",
-    "parent_sha": "242a91eab9e544e3f8244e3c745623f865adc27b",
+    "id": "PACKAGE-02-CI83-COMPILE-CORRECTION",
+    "parent_sha": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
     "date": "2026-12-08",
-    "scope": "CI83 requested after IC25 terminal reconciliation; actual browser zoom probe and retained suite pending.",
+    "scope": "CI83 compile failure consumed; harness-only identifier collision corrected; exact compile/runtime pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,8 +185,9 @@
     "id": "PACKAGE-02-NATIVE-ZOOM-VERIFY",
     "status": "READY",
     "scope": "Five-area actual browser page zoom, sampled control contrast, trusted return focus, reduced motion and read-only parity in isolated Chrome profile.",
-    "next_action": "Reconcile first-attempt CI83 exact source and retained markers; check native geometry/result and actual captures. Diagnose failures without relabelling CSS/pinch approximation. Assess exact E2-04 and E8-02 outstanding evidence; continue highest-value integrated closure gaps. No owner test.",
+    "next_action": "Request one eligible CI84 for corrected source; verify compile and actual native zoom geometry, five-area assertions and retained regression groups. Diagnose further failures at actual stage. No owner testing.",
     "read": [
+      "docs/continuation/BROWSER_CI_83_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/continuation/INTEGRATION_CI_25_RESULT.json",
@@ -197,10 +198,11 @@
     "after": [
       "IC25 verified three new and retained six gate groups; exact fuel, price history, same-resource/order races and independent process PASS; no new earned acceptance.",
       "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run.",
-      "CI83 requested on existing public standard Windows runner; no conflicting active runs; no paid fallback."
+      "CI83 requested on existing public standard Windows runner; no conflicting active runs; no paid fallback.",
+      "CI83 first-attempt FAIL CS0136 at CiShellBrowser.cs:309:80; locked restore PASS, browser NOT_RUN. Renamed mode parameter nativePageZoom and legacy counter equivalentViewportCount, updated sole named call. All assertion conditions and payload keys unchanged. No score movement."
     ],
     "history": {
-      "commit": "05125342c963f64be70808fe459ce67e389dbc3e",
+      "commit": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -585,7 +587,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "FAILED",
     "request_id": "BROWSER-CI-83",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -605,13 +607,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-82",
-      "receipt": "docs/continuation/BROWSER_CI_82_RESULT.json",
-      "result": "PASS",
-      "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
-      "run_id": 48105875737
+      "request_id": "BROWSER-CI-83",
+      "receipt": "docs/continuation/BROWSER_CI_83_RESULT.json",
+      "result": "FAIL",
+      "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
+      "run_id": 48108756950
     },
-    "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance."
+    "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance.",
+    "result": "FAIL",
+    "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
+    "run_id": 48108756950,
+    "job_id": 147627649612,
+    "receipt": "docs/continuation/BROWSER_CI_83_RESULT.json",
+    "disposition": "FAIL_CONSUMED_COMPILE_IDENTIFIER_COLLISION"
   },
   "milestone_ci": {
     "authority": "D-220",

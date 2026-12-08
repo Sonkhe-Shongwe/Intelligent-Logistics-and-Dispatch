@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-83",
+  "result": "FAIL",
+  "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
+  "tested_tree": "acc0c906066ff9f7a4c6e06b44a1b15377e34248",
+  "source_basis": "242a91eab9e544e3f8244e3c745623f865adc27b",
+  "source_tree": "e5752f7583e1ea0603fddc1715a8fc0ad8d25056",
+  "run_id": 48108756950,
+  "job_id": 147627649612,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "restore": "PASS",
+  "compile": "FAIL",
+  "failure": {
+    "stage": "COMPILE",
+    "code": "CS0136",
+    "file": "src/LaPioche.Recovery/CiShellBrowser.cs",
+    "line": 309,
+    "column": 80,
+    "cause": "New zoom boolean parameter shadows existing zoomEquivalent683 local variable named zoom."
+  },
+  "focused_contract_cases": 0,
+  "browser_groups": 0,
+  "visual": {
+    "captured": 0,
+    "expected": 23,
+    "reviewed": []
+  },
+  "native_page_zoom": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Failure before browser execution; no runtime zoom evidence or newly invalidated earlier application acceptance. Existing CI82 browser and IC25 integration evidence retained at exact earlier revisions. Correction renames harness identifiers only, no assertion or product change.",
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_COMPILE_IDENTIFIER_COLLISION",
+  "artifacts": 0
+}
