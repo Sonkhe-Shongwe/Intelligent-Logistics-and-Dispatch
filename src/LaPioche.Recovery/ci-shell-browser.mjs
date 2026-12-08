@@ -142,6 +142,9 @@ try {
         let reflow=0,keyboard=0,controls=0,minText=21;
         for(const [route,ids] of checks){
             await screen(route);
+            await evaluate('window.scrollTo(0,0)');
+            need(await evaluate('(()=>{const h=document.getElementById("screen-title").getBoundingClientRect(),m=document.getElementById("workspace-menu"),n=document.getElementById("workspace-menu-content"),s=document.getElementById("access-state");return h.top>=0&&h.bottom<=innerHeight&&m.getAttribute("aria-expanded")==="false"&&m.getClientRects().length===1&&n.getClientRects().length===0&&s.getClientRects().length===1})()'),"ZOOM_FIRST_VIEW_"+route.toUpperCase());
+            if(route==="intelligence"||route==="analytics")await visualEvidence("zoom200-"+route+"-1366");
             const sample=await evaluate(`(()=>{
                 const rgb=v=>{const m=v.match(/^rgba?\\(([^)]+)\\)$/);return m?m[1].split(",").map(Number):null};
                 const lum=v=>v.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
@@ -158,9 +161,14 @@ try {
             await key("Tab");
             need(await evaluate('document.activeElement.id==="workspace-nav-return"&&document.activeElement.getBoundingClientRect().width>0&&getComputedStyle(document.activeElement).outlineStyle==="solid"'),"ZOOM_VISIBLE_RETURN_"+route.toUpperCase());
             await key("Enter");
-            need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")'),"ZOOM_KEYBOARD_RETURN_"+route.toUpperCase());keyboard++;
-            if(route==="intelligence"||route==="analytics"){await evaluate('window.scrollTo(0,0)');await visualEvidence("zoom200-"+route+"-1366");}
+            need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"'),"ZOOM_KEYBOARD_RETURN_"+route.toUpperCase());keyboard++;
+            await key("Enter");
+            need(await evaluate('document.activeElement.id==="screen-title"&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false"&&document.getElementById("workspace-menu-content").getClientRects().length===0'),"ZOOM_CURRENT_ROUTE_CLOSE_"+route.toUpperCase());
         }
+        await evaluate('document.getElementById("workspace-menu").focus()');await key("Enter");
+        need(await evaluate('document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"&&document.querySelectorAll("#workspace-nav a").length===12'),"ZOOM_MENU_OPEN");
+        await key("Enter");need(await evaluate('document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false"&&document.getElementById("workspace-menu-content").getClientRects().length===0'),"ZOOM_MENU_CLOSE");
+        console.log("MX_ZOOM_COMPACT_NAV_PASS");
         await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
         need(await evaluate('(()=>{const s=getComputedStyle(document.getElementById("screen-title"));return matchMedia("(prefers-reduced-motion: reduce)").matches&&s.animationName==="none"&&s.transitionProperty==="none"&&s.scrollBehavior==="auto"})()'),"ZOOM_REDUCED_MOTION");
         await command("Emulation.setEmulatedMedia",{features:[]});

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-NATIVE-ZOOM-CI84",
-    "parent_sha": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
+    "id": "PACKAGE-02-CI84-COMPACT-NAV-SOURCE",
+    "parent_sha": "f21c244c181e053be2e234399ea80db441870f96",
     "date": "2026-12-08",
-    "scope": "CI83 compile failure reconciled; changed-source CI84 requested. Compile and runtime remain pending.",
+    "scope": "Actual native zoom CI84 PASS consumed, two images inspected; compact narrow navigation correction and retained keyboard oracle ready.",
     "state": "HELD"
   },
   "phase": {
@@ -182,28 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-NATIVE-ZOOM-VERIFY",
+    "id": "PACKAGE-02-COMPACT-NAV-VERIFY",
     "status": "READY",
-    "scope": "Five-area actual browser page zoom, sampled control contrast, trusted return focus, reduced motion and read-only parity in isolated Chrome profile.",
-    "next_action": "Reconcile actual CI84 first attempt and exact source, verify compile/native geometry/result and retained suite; inspect actual captures if emitted, diagnose exact failure otherwise. No automatic owner test or acceptance gain.",
+    "scope": "Responsive workspace disclosure at narrow/zoom layout; preserve all 12 routes, access information, native keyboard return and read-only state.",
+    "next_action": "Request next eligible Browser CI85 on new application tree, require MX_ZOOM_COMPACT_NAV_PASS and all retained markers; inspect actual first-view zoom captures and evaluate E2-04/E8-02 remaining criteria. No owner test.",
     "read": [
-      "docs/continuation/BROWSER_CI_83_RESULT.json",
+      "docs/continuation/BROWSER_CI_84_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
-      "docs/continuation/INTEGRATION_CI_25_RESULT.json",
-      "docs/continuation/BROWSER_CI_82_RESULT.json",
       "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/continuation/MACRO_EXECUTION_V2.md"
     ],
     "after": [
-      "IC25 verified three new and retained six gate groups; exact fuel, price history, same-resource/order races and independent process PASS; no new earned acceptance.",
-      "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run.",
-      "CI83 requested on existing public standard Windows runner; no conflicting active runs; no paid fallback.",
-      "CI83 first-attempt FAIL CS0136 at CiShellBrowser.cs:309:80; locked restore PASS, browser NOT_RUN. Renamed mode parameter nativePageZoom and legacy counter equivalentViewportCount, updated sole named call. All assertion conditions and payload keys unchanged. No score movement.",
-      "CI84 requested after terminal failure reconciliation; public standard runner, zero conflicting active runs."
+      "CI84 exact first-attempt PASS, actual DPR=2, layout=675, outer=1366, scale=1; 5/5 native reflow and keyboard return, 8 sampled controls min 6.82, 23 captures, two native zoom screenshots inspected.",
+      "Observed initial viewport dominated by sidebar. Added narrow-only keyboard-operable menu disclosure, preserve desktop routes and access state, collapse on navigation, expand on return, restore heading on active route, verify first-view heading and menu toggle. Adapted JS parse PASS; runtime pending. No acceptance award."
     ],
     "history": {
-      "commit": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
+      "commit": "f21c244c181e053be2e234399ea80db441870f96",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -588,7 +584,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-84",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -608,13 +604,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-83",
-      "receipt": "docs/continuation/BROWSER_CI_83_RESULT.json",
-      "result": "FAIL",
-      "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
-      "run_id": 48108756950
+      "request_id": "BROWSER-CI-84",
+      "receipt": "docs/continuation/BROWSER_CI_84_RESULT.json",
+      "result": "PASS",
+      "tested_head": "f21c244c181e053be2e234399ea80db441870f96",
+      "run_id": 48109311606
     },
-    "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency."
+    "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency.",
+    "result": "PASS",
+    "tested_head": "f21c244c181e053be2e234399ea80db441870f96",
+    "run_id": 48109311606,
+    "job_id": 147629645615,
+    "receipt": "docs/continuation/BROWSER_CI_84_RESULT.json",
+    "disposition": "PASS_CONSUMED_NATIVE_ZOOM_VISUAL_REFINEMENT_REQUIRED"
   },
   "milestone_ci": {
     "authority": "D-220",

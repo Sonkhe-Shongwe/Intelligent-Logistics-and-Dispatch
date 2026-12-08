@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-84",
+  "result": "PASS",
+  "tested_head": "f21c244c181e053be2e234399ea80db441870f96",
+  "tested_tree": "d743fffba18f8bd203c6d32a6d09dfe1936e9b9d",
+  "source_basis": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
+  "source_tree": "028627335790b6ecac210d7d278d253e629cf312",
+  "run_id": 48109311606,
+  "job_id": 147629645615,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 23,
+    "expected": 23,
+    "reviewed": [
+      "zoom200-intelligence-1366",
+      "zoom200-analytics-1366"
+    ]
+  },
+  "accessibility": {
+    "coreContrast": 6.82,
+    "keyboard": true,
+    "reducedMotion": true,
+    "reflow320": 5,
+    "zoomEquivalent683": 5,
+    "checked": 5
+  },
+  "native_page_zoom": {
+    "ratio": 2,
+    "width": 675,
+    "outer": 1366,
+    "scale": 1,
+    "reflow": 5,
+    "keyboard": 5,
+    "controls": 8,
+    "minText": 6.82,
+    "reducedMotion": true,
+    "readOnly": true,
+    "result": "PASS"
+  },
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Actual two native zoom images reviewed; navigation consumes initial viewport, pushes workspace below. Runtime geometry, sampled controls and return focus verified, not full WCAG or representative full keyboard workflows. No human/physical/road/release evidence. New compact navigation not covered.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_NATIVE_ZOOM_VISUAL_REFINEMENT_REQUIRED",
+  "artifacts": 0
+}

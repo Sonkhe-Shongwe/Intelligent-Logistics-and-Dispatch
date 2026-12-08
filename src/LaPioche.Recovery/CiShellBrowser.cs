@@ -165,6 +165,8 @@ internal static class CiShellBrowser
                     else Console.WriteLine("D243_VISUAL_HELD "+tag+" NO_VALID_COMPLETE_CAPTURE");
                 }
                 Console.WriteLine("MX_PAGE_ZOOM_VISUAL_SUMMARY captured="+count+" expected=2");
+                if(lines.Count(x=>x=="MX_ZOOM_COMPACT_NAV_PASS")!=1)throw new InvalidOperationException("ZOOM_COMPACT_NAV_MARKER");
+                Console.WriteLine("MX_ZOOM_COMPACT_NAV_PASS");
                 Console.WriteLine("MX_PAGE_ZOOM_PASS");
                 return;
             }

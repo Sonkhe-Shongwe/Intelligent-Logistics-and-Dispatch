@@ -604,3 +604,26 @@ body[data-inventory-enabled="true"] .bi-outcome-row progress{display:block;width
 body[data-inventory-enabled="true"] .sidebar nav a{display:flex;align-items:center;gap:.5rem;min-width:0}
 body[data-inventory-enabled="true"] .sidebar .workspace-icon{width:1.05rem;height:1.05rem;flex:0 0 1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;margin-right:0}
 body[data-inventory-enabled="true"] .sidebar summary .workspace-icon{margin:0 .4rem 0 .12rem}
+
+/* Narrow/zoomed operational shell: keep access visible; disclose navigation on demand. */
+.workspace-menu{display:none}
+@media(max-width:850px){
+  body[data-inventory-enabled="true"] .layout{align-content:start}
+  body[data-inventory-enabled="true"] .sidebar{align-self:start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .65rem;padding:.5rem .65rem}
+  body[data-inventory-enabled="true"] .sidebar>.eyebrow{display:none}
+  body[data-inventory-enabled="true"] .sidebar .workspace{align-self:center;margin:0;min-width:0;overflow-wrap:anywhere}
+  body[data-inventory-enabled="true"] .workspace-menu:not([hidden]){display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.4rem .6rem;color:var(--nav-text);background:transparent;border-color:#9fb5c9;font-size:.8rem;text-align:left}
+  body[data-inventory-enabled="true"] .workspace-menu::after{content:"▾"}
+  body[data-inventory-enabled="true"] .workspace-menu[aria-expanded="true"]::after{content:"▴"}
+  body[data-inventory-enabled="true"] .workspace-menu:focus-visible{outline:3px solid #bddbff;outline-offset:2px}
+  body[data-inventory-enabled="true"] #workspace-menu-content{grid-column:1/-1;min-width:0}
+  body[data-inventory-enabled="true"] .sidebar[data-menu-open="false"] #workspace-menu-content{display:none}
+  body[data-inventory-enabled="true"] .sidebar nav{align-items:start;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  body[data-inventory-enabled="true"] .sidebar .workspace-state{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .6rem;margin:0;padding:.25rem 0 0}
+  body[data-inventory-enabled="true"] .sidebar .workspace-state strong{font-size:.82rem}
+}
+@media(max-width:480px){
+  body[data-inventory-enabled="true"] .sidebar{grid-template-columns:minmax(0,1fr)}
+  body[data-inventory-enabled="true"] .workspace-menu:not([hidden]){justify-self:start;max-width:100%}
+  body[data-inventory-enabled="true"] .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

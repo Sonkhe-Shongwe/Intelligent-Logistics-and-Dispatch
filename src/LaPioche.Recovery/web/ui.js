@@ -194,6 +194,30 @@ function mountDetail(route){
     else if(next==="inventory"&&operationalInventory){renderStockBalances();renderInventoryHistory();queueLedger("all");if($("stock-filter-lot").value)queueLedger("lot");}
     else if(next==="analytics"&&bi){renderBiOrderTable();renderBiPairedTable();renderBiDetailTables();}
 }
+const narrowWorkspace=matchMedia("(max-width:850px)");
+const workspaceMenu=$("workspace-menu"),workspaceSidebar=workspaceMenu.closest(".sidebar");
+function setWorkspaceMenu(open){
+    if(!inventoryEnabled)return;
+    workspaceSidebar.dataset.menuOpen=String(open);
+    workspaceMenu.setAttribute("aria-expanded",String(open));
+}
+function revealWorkspaceNavigation(){
+    if(inventoryEnabled&&narrowWorkspace.matches)setWorkspaceMenu(true);
+}
+if(inventoryEnabled){
+    setWorkspaceMenu(false);
+    workspaceMenu.addEventListener("click",()=>{if(current==="ready")setWorkspaceMenu(workspaceMenu.getAttribute("aria-expanded")!=="true");});
+    narrowWorkspace.addEventListener("change",e=>{
+        if(e.matches)setWorkspaceMenu(current==="ready"&&$("workspace-menu-content").contains(document.activeElement));
+        else if(document.activeElement===workspaceMenu&&current==="ready")$("screen-title").focus();
+    });
+    $("workspace-nav").addEventListener("click",e=>{
+        const link=e.target.closest("a");
+        if(narrowWorkspace.matches&&current==="ready"&&link?.hash===location.hash){
+            setWorkspaceMenu(false);$("screen-title").focus();window.scrollTo(0,0);
+        }
+    });
+}
 function renderScreen(focus=false){
     const requested=location.hash.slice(1);
     const authorised=current==="ready";
@@ -208,6 +232,7 @@ function renderScreen(focus=false){
         else link.removeAttribute("aria-current");
     });
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";$("workspace-nav-return").hidden=!authorised;
+    if(inventoryEnabled){workspaceMenu.hidden=!authorised;if(!authorised||focus)setWorkspaceMenu(false);}
     if(inventoryEnabled){
         document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
         const workbench=authorised&&["planning","simulation","resources","analytics","recovery","dispatch"].includes(route);
@@ -247,7 +272,8 @@ document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault(
 $("workspace-nav-return").addEventListener("click",ev=>{
     ev.preventDefault();if(current!=="ready"||$("workspace-nav").hidden)return;
     const target=$("workspace-nav").querySelector('a[aria-current="page"]')||$("workspace-nav").querySelector("a");
-    if(target){target.focus();target.scrollIntoView({block:"nearest"});}
+    revealWorkspaceNavigation();
+    if(target){const group=target.closest("details");if(group)group.open=true;target.focus();target.scrollIntoView({block:"nearest"});}
 });
 let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
