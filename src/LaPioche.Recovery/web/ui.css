@@ -178,7 +178,8 @@ body[data-inventory-enabled="true"] .sidebar{background:var(--nav-surface);color
 body[data-inventory-enabled="true"] .sidebar :is(.eyebrow,.side-note,.workspace-state small,.muted){color:var(--nav-muted)}
 body[data-inventory-enabled="true"] .sidebar .workspace{margin:.35rem .4rem 1rem;font-size:.78rem}
 body[data-inventory-enabled="true"] .sidebar nav a,body[data-inventory-enabled="true"] .sidebar summary{color:var(--nav-text);padding:.48rem .58rem;line-height:1.4}
-body[data-inventory-enabled="true"] .sidebar nav a:hover,body[data-inventory-enabled="true"] .sidebar .nav-subgroup[open] summary{background:var(--nav-hover)}
+body[data-inventory-enabled="true"] .sidebar nav a:not([aria-current="page"]):hover{background:transparent;text-decoration:underline;text-underline-offset:.2em;border-left-color:transparent}
+body[data-inventory-enabled="true"] .sidebar .nav-subgroup[open] summary{background:transparent;font-weight:650}
 body[data-inventory-enabled="true"] .sidebar nav a[aria-current="page"]{background:var(--nav-current);color:#fff;border-left-color:var(--nav-indicator)}
 body[data-inventory-enabled="true"] .sidebar :is(.workspace-state,#demo-disclosure){border-color:#466078;margin-top:1rem;padding-top:.7rem}
 body[data-inventory-enabled="true"] .sidebar .side-note{margin-top:1.6rem}
@@ -558,3 +559,11 @@ body[data-inventory-enabled="true"] #tower-clock-slot :is(button,select,summary)
 body[data-inventory-enabled="true"] :is(.directory-facets,.workbench-modes,.resource-inspection,.bi-briefing article){background:var(--soft-surface);border-radius:var(--radius-panel)}
 body[data-inventory-enabled="true"] .metric strong{font-variant-numeric:tabular-nums}
 body[data-inventory-enabled="true"] :is(.resource-row-link,.bi-brief-link):not(:disabled){color:var(--link)!important}
+
+/* Slice 60: compact Settings and ledger hierarchy; keep focus distinct from hover/current. */
+body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch){padding:.8rem 1rem}
+body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch)>.eyebrow,body[data-inventory-enabled="true"].workbench-active #dispatch>.section-head .eyebrow{display:none}
+body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch)>.section-head{margin-bottom:.4rem}
+body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch)>.section-head h2{font-size:1.05rem;margin:0}
+body[data-inventory-enabled="true"] #resources .resource-records td{overflow-wrap:break-word}
+body[data-inventory-enabled="true"] #resources .resource-records th:first-child,body[data-inventory-enabled="true"] #resources .resource-records td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}

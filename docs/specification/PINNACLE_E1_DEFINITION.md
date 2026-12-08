@@ -179,3 +179,5 @@ E1-03 source ready: [slice 58](../engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_5
 E1-03 accepted under D244 on [CI48](../continuation/BROWSER_CI_48_RESULT.json): integrated resource navigation/read-only exact review and preserved functionality; E1 now 3/5, 60%. E1-04 matched full tasks and human evidence remain open; E1-05 material boundaries remain. E6-01 not double scored.
 
 E1-04 preparation in [slice 59](../engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md): current-variant trusted pointer resource entry instrumentation. Not a matched old/new benchmark or full human-task result. Consolidated human evidence remains open; independent E2-02 source may progress.
+
+CI50 bounded trusted pointer entry verified one action, zero fields, 40 ms automated current-variant only; E1-04 still requires matched full human evidence.

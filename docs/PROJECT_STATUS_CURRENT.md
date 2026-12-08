@@ -101,14 +101,14 @@ Slice 57 source consolidation: [analytics review](engineering/PINNACLE_ANALYTICS
 
 Adopted 8 December 2026. This section is the sole live Pinnacle acceptance ledger. D244 adopts measurement, not new material scope or changed original criteria. Original 23 P1–P6 exits equally weighted within original track; P0 historical 18/20 outside aggregate. Five activities per E phase, each worth 20% of phase. Only PASS earns fixed full credit; ACTIVE, OPEN, BLOCKED, FAIL, SOURCE_READY earn zero. Invalidated evidence removes affected credit with explicit negative delta. No points for effort, test count, overlapping outcomes or routine documentation. Substantive definition/audit exit requires evidence. Earlier tests only earn incremental credit for distinct D243 outcomes, not original functionality alone. Score is not effort/time estimate or release certification.
 
-**Official combined acceptance: 51.02%.** Original 16/23 = 69.5652%; Pinnacle 9/40 activities, weighted 23.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
+**Official combined acceptance: 51.98%.** Original 16/23 = 69.5652%; Pinnacle 10/40 activities, weighted 25.60%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
 
-Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned another +2.00 Pinnacle pp and +0.80 overall pp; current 51.0191%. No new original exit. Full E phases accepted 0/8. Granular progress is not whole-phase signoff.
+Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned +2.00 Pinnacle pp and +0.80 overall pp (51.0191%); CI50 E2-02 earned +2.40 Pinnacle pp and +0.96 overall pp; current 51.9791%. No new original exit. Full E phases accepted 0/8. Granular progress is not whole-phase signoff.
 
 | Phase | Pinnacle weight | Completed | Phase acceptance | Earned Pinnacle pp | Next step |
 | --- | ---: | ---: | ---: | ---: | --- |
 | E1 Product rationalisation | 10% | 3/5 | 60% | 6.0 | E1-04 |
-| E2 Visual system | 12% | 1/5 | 20% | 2.4 | E2-02 |
+| E2 Visual system | 12% | 2/5 | 40% | 4.8 | E2-03 |
 | E3 Frontend foundation | 12% | 0/5 | 0% | 0.0 | E3-01 |
 | E4 Road routing and simulation | 18% | 0/5 | 0% | 0.0 | E4-01 |
 | E5 Dispatch and automation | 18% | 3/5 | 60% | 10.8 | E5-04 |
@@ -126,8 +126,8 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E1-04 Matched interaction evidence | Compare representative full tasks, deliberate actions, manual entries, errors and elapsed time; distinguish human vs scripted; meet targets or approved exceptions. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
-| E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | SOURCE_READY | 2.40 / 0.96 | [Slice 59](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md); browser pending |
-| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | PASS | 2.40 / 0.96 | [CI50](continuation/BROWSER_CI_50_RESULT.json) |
+| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | SOURCE_READY | 2.40 / 0.96 | [Slice 60](engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md); fresh browser/visual evidence pending |
 | E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | OPEN | 2.40 / 0.96 | Evidence pending |
@@ -167,11 +167,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | E1-03 workflow rationalisation; CI48 PASS |
-| Current | E2-02 corrected source ready; CI49 FAIL consumed; E1-04 human evidence open |
-| Next | E1-05 material decisions; E2-02 design primitives; E6-01 distinct broader connected-profile scope; E1-04 human measurements consolidated under D240 |
-| Movement | Original 69.5652%, Pinnacle 23.20%, E1 60%, E2 20%, overall 51.0191% unchanged (+0.00 pp); no rebaseline |
-| Source and verification | Slice 58 hosted verified, 48 groups, 3 server oracles, 2 actual renders reviewed; human/physical and live routing not verified |
+| Completed since prior checkpoint | E2-02 design primitives; CI50 PASS |
+| Current | E2-03 workspace coherence source ready; E1-04 human evidence open |
+| Next | E2-03 verification, E2-04 accessible states; E1-05 decision-ready material boundaries; E6-01 broader connected profiles; E1-04 consolidated human measurements under D240 |
+| Movement | Original 69.5652% unchanged; Pinnacle 23.20% to 25.60%; E2 20% to 40%; overall 51.0191% to 51.9791% (+0.96 pp); no rebaseline |
+| Source and verification | Slice 59 CI50 verified, 48 groups, 3 server oracles, six actual renders reviewed; slice 60 source ready; human/physical and live routing open |
 | R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
 
 Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.
@@ -183,3 +183,5 @@ Slice 59 source: unified design primitives and bounded current-variant trusted p
 Slice 59 correction: static readback identified a later legacy palette override; source corrected after CI49 started. CI49 is tied to the earlier revision; corrected source requires distinct verification after result consumption. E2-02 remains SOURCE_READY, no additional acceptance.
 
 CI49 [failure receipt](continuation/BROWSER_CI_49_RESULT.json): exact previous source failed palette predicate on Overview; 28 retained checks passed, no operational/scale/multi group completion. Corrected source and bounded evidence relay ready, no E2-02 credit. Prior CI48 acceptance preserved.
+
+CI50 [receipt](continuation/BROWSER_CI_50_RESULT.json) accepted E2-02 (+0.96 overall pp). Six actual images reviewed, 11 captured. [Slice 60](engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md) source ready; E2-03 not yet credited. Trusted pointer entry was 1 action, 0 fields, 40 ms automated current variant, not matched human improvement.

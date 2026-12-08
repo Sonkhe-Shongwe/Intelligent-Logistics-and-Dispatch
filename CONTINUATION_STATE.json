@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-02-CORRECTED-SLICE59-CI50",
-    "parent_sha": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
+    "id": "E2-02-ACCEPTED-E2-03-SOURCE",
+    "parent_sha": "cd9991fe735875283d1f18c6fef926f8edce6088",
     "date": "2026-12-08",
-    "scope": "Corrected palette and evidence relay source verified by readback; CI50 requested, no new acceptance.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "CI50 accepted +0.96 pp; workspace coherence slice 60 source ready.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Consume CI50 actual terminal result, verify corrected exact source, 24 route palette checks, 11 representative captures, fixed-schema pointer metric and retained groups/oracles. E2-02 credit only when criterion demonstrated; E1-04 full matched human evidence open. No replay of CI49.",
+    "next_action": "Verify slice 60 compact Settings/ledger, hover/current distinction, resource readability and retained reflow; review fresh actual renders before E2-03 acceptance. E1-04 human evidence and material E1-05 held; no replay of CI50.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -196,7 +196,9 @@
       "docs/engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md",
       "docs/continuation/BROWSER_CI_48_RESULT.json",
       "docs/engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md",
-      "docs/continuation/BROWSER_CI_49_RESULT.json"
+      "docs/continuation/BROWSER_CI_49_RESULT.json",
+      "docs/continuation/BROWSER_CI_50_RESULT.json",
+      "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md"
     ],
     "after": [
       "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
@@ -220,10 +222,11 @@
       "CI48 first attempt PASS; 48 groups, 3 oracles, 7 scripted segments, 10 captures (resources and tower reviewed), cleanup. E1-03 accepted, E1 3/5=60%, E 23.20%, overall 51.0191% (+0.80 pp), original 16/23 unchanged. Human, physical and live provider open.",
       "Slice 59 shared navy/teal design primitives, retained reflow checks with palette assertions, trusted pointer measurement for current resource entry. Source only; D244 unchanged 51.0191%.",
       "Static readback exposed old later body palette declarations overriding shared design tokens. Removed legacy override without altering geometry; CI49 already running at earlier head, correction untested, no new lane until consumed.",
-      "CI49 actual FAIL at PINNACLE_SHARED_DESIGN_OVERVIEW, 28 retained, compile/restore/syntax pass, two captures, cleanup. Corrected prior palette; added fixed-schema trusted-input relay and Settings capture, preserve disabled link styling. No score change."
+      "CI49 actual FAIL at PINNACLE_SHARED_DESIGN_OVERVIEW, 28 retained, compile/restore/syntax pass, two captures, cleanup. Corrected prior palette; added fixed-schema trusted-input relay and Settings capture, preserve disabled link styling. No score change.",
+      "CI50 PASS consumed, E2-02 accepted, overall 51.9791%, E2 40%, Pinnacle 25.6%; slice 60 coherence source ready, no credit until verified."
     ],
     "history": {
-      "commit": "50ef52d92794d30f12038597d8e66addc240d6ab",
+      "commit": "cd9991fe735875283d1f18c6fef926f8edce6088",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -590,7 +593,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-50",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -608,7 +611,13 @@
       "commit": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "cd9991fe735875283d1f18c6fef926f8edce6088",
+    "run_id": 48031964433,
+    "job_id": 147358969401,
+    "receipt": "docs/continuation/BROWSER_CI_50_RESULT.json",
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

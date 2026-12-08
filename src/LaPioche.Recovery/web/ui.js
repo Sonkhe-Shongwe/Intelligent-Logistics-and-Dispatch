@@ -156,7 +156,7 @@ function renderScreen(focus=false){
     $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
     if(inventoryEnabled){
         document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
-        const workbench=authorised&&["planning","simulation","resources","analytics"].includes(route);
+        const workbench=authorised&&["planning","simulation","resources","analytics","recovery","dispatch"].includes(route);
         document.body.classList.toggle("workbench-active",workbench);
         const toolbar=$("workspace-toolbar"),toolbarTarget=authorised&&route==="intelligence"?$("tower-toolbar-slot"):workbench?$(route+"-toolbar-slot"):$("protected");
         if(toolbar.parentElement!==toolbarTarget)toolbarTarget.prepend(toolbar);

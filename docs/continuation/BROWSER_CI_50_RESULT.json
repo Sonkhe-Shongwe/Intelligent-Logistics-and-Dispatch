@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-50",
+  "result": "PASS",
+  "tested_head": "cd9991fe735875283d1f18c6fef926f8edce6088",
+  "source_basis": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
+  "source_tree": "b07c34f54bd19576477d6ddba9e117dca9efd314",
+  "run_id": 48031964433,
+  "job_id": 147358969401,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 11,
+    "expected": 11,
+    "reviewed": [
+      "tower-1366x600",
+      "resources-1366x768",
+      "planning-comparison-1366x768",
+      "analytics-1366x768",
+      "settings-1366x768",
+      "journey-single-1366x768"
+    ],
+    "review": "Six complete JPEGs inspected. Shared navy/teal and surface/focus vocabulary consistent across five primary areas. Settings retains oversized heading and duplicate title; hovered Resources looks selected alongside active page; resource table text dense. E2-03 coherence and E2-04 accessibility remain separate. Five other capture markers only."
+  },
+  "e1_baseline": {
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 2,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 82,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 127,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 543,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 107,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 15,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 828,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "scope": "Partial synthetic segments, not full human tasks"
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0,
+  "design_primitives": "PASS within O01: 12 routes at each of two widths assert shared accent, sidebar, active background and indicator; existing reflow checks retained.",
+  "trusted_input": {
+    "task": "open_resources",
+    "variant": "slice_59",
+    "deliberatePointerActions": 1,
+    "manualFields": 0,
+    "elapsedMs": 40,
+    "scope": "automated_current_variant_only"
+  }
+}

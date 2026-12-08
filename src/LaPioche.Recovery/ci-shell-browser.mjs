@@ -413,6 +413,7 @@ try {
                 await screen(route);
                 need(await evaluate('document.documentElement.scrollWidth<=innerWidth+2 && document.querySelectorAll("#workspace-nav a[aria-current=page]").length===1'),"OP_REFLOW_"+route.toUpperCase());
                 need(await evaluate('(()=>{const b=getComputedStyle(document.body),nav=getComputedStyle(document.querySelector(".sidebar")),active=getComputedStyle(document.querySelector("#workspace-nav a[aria-current=page]"));return b.getPropertyValue("--accent").trim()==="#11665c"&&nav.backgroundColor==="rgb(16, 31, 50)"&&active.backgroundColor==="rgb(37, 71, 98)"&&active.borderLeftColor==="rgb(100, 197, 189)"})()'),"PINNACLE_SHARED_DESIGN_"+route.toUpperCase());
+                if(["recovery","dispatch"].includes(route))need(await evaluate('(()=>{const a=document.getElementById("workspace-toolbar"),b=document.getElementById("screen-title"),c=document.querySelector("#"+location.hash.slice(1)+" .section-head");return a.parentElement.id===location.hash.slice(1)+"-toolbar-slot"&&document.body.classList.contains("workbench-active")&&b.getBoundingClientRect().top>=0&&c.getBoundingClientRect().top<innerHeight-100})()'),"PINNACLE_SETTINGS_COMPACT_"+route.toUpperCase());
                 if(width===1366&&route==="recovery")await visualEvidence("settings-1366x768");
             }
         }
