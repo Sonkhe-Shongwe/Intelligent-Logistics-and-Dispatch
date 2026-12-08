@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI91-CONSUMED-DISPATCH-BASIS",
-    "parent_sha": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
+    "id": "PACKAGE-02-DIRECT-DISPATCH-PREVIEW-CI92",
+    "parent_sha": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
     "date": "2026-12-08",
-    "scope": "CI91 one-action tower inspection accepted at scripted task scope; direct preview assumptions disclosure and independent zero-entry read-only path measurement source ready.",
+    "scope": "Request hosted verification of transparent preview basis and zero-entry read-only preparation after CI91 consumption.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DIRECT-DISPATCH-PREVIEW-BASIS",
     "status": "READY",
     "scope": "Show exact comparison horizon and cost assumptions after advanced settings collapse; measure direct read-only Prepare path and preserve full assisted publication and explicit approval tests.",
-    "next_action": "Request eligible Browser CI92 against changed source. Reconcile seven scripted records, exact direct request/visible assumptions and read-only parity, clear-on-edit, retained assisted publication and browser suite. Inspect both comparison captures; retain first-view thresholds. No human acceptance.",
+    "next_action": "Reconcile CI92 first-attempt result, seven scripted receipts, direct request and visible assumption parity, read-only snapshot, invalidation and retained full assisted publication. Inspect both comparison captures; preserve layout thresholds. No matched human credit.",
     "read": [
       "docs/continuation/BROWSER_CI_91_RESULT.json",
       "docs/continuation/BROWSER_CI_90_RESULT.json",
@@ -206,7 +206,8 @@
       "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending.",
       "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification.",
       "CI91 exact first attempt PASS, T1_TOWER 1 action/126ms/46ms subsequent oracle, T1_JOURNEY 2 actions/235ms; 64/48 retained, 14 visual states, actual active tower image inspected. No score change.",
-      "Added exact accepted preview basis to existing comparison decision paragraph; direct one-action zero-field read-only Prepare observation with independent window/rate/price request parity, visible collapsed settings basis, planning/simulation parity and cleared stale basis. Retained full assisted publish path. UI JS and adapted browser JS syntax PASS; runtime pending."
+      "Added exact accepted preview basis to existing comparison decision paragraph; direct one-action zero-field read-only Prepare observation with independent window/rate/price request parity, visible collapsed settings basis, planning/simulation parity and cleared stale basis. Retained full assisted publish path. UI JS and adapted browser JS syntax PASS; runtime pending.",
+      "CI92 requested after CI91 consumption and fresh public standard runner/no competing run verification."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
@@ -594,12 +595,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-91",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-92",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
-    "source_tree": "ff0760def8f194ef455b17397a62fa737b531b30",
+    "source_basis": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
+    "source_tree": "cfa40be6e3432d4a4fee04d61ce93d6e101f7b62",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -609,24 +610,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
+      "commit": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-90",
-      "receipt": "docs/continuation/BROWSER_CI_90_RESULT.json",
+      "request_id": "BROWSER-CI-91",
+      "receipt": "docs/continuation/BROWSER_CI_91_RESULT.json",
       "result": "PASS",
-      "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
-      "run_id": 48123946115
+      "tested_head": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
+      "run_id": 48125558284
     },
-    "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved.",
-    "result": "PASS",
-    "tested_head": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
-    "run_id": 48125558284,
-    "job_id": 147687468272,
-    "receipt": "docs/continuation/BROWSER_CI_91_RESULT.json",
-    "disposition": "PASS_CONSUMED_TOWER_INSPECTION"
+    "scope": "Transparent accepted dispatch preview assumptions, independent one-action zero-entry read-only Prepare path, exact request basis and invalidation, retained full assisted publication and existing regression and accessibility tests."
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-91",
-  "source_basis": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
-  "source_tree": "ff0760def8f194ef455b17397a62fa737b531b30",
-  "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved.",
+  "request_id": "BROWSER-CI-92",
+  "source_basis": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
+  "source_tree": "cfa40be6e3432d4a4fee04d61ce93d6e101f7b62",
+  "scope": "Transparent accepted dispatch preview assumptions, independent one-action zero-entry read-only Prepare path, exact request basis and invalidation, retained full assisted publication and existing regression and accessibility tests.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
