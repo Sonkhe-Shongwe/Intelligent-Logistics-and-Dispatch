@@ -27,3 +27,6 @@ R1–R3 bounded hosted verification complete. D243 slices 33–50 polish complet
 - Local launch, reopen and inventory/custody walkthrough already demonstrated. Subsequent hosted integration/browser results are recorded in the [scorecard](../PROJECT_STATUS_CURRENT.md); they do not establish owner-local execution. Later owner screenshots show authenticated national overview, directory, fleet catalogue, custody and planning parity at bounded read-only scope; exact local SHA and new build console not supplied. See [walkthrough observations](P6_OWNER_WALKTHROUGH_OBSERVATIONS.md). No rebuild solely for docs or historical checks.
 
 [Live state](../../CONTINUATION_STATE.json) | [Delivery policy](DELIVERY_EXECUTION_POLICY.md) | [Previous workflow](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/docs/continuation/LOCAL_DEVELOPMENT.md)
+
+
+D246 activates the [existing-core physical entry A1](INTEGRATED_OWNER_ACCEPTANCE.md#d246-active-existing-core-physical-entry). Use only its current build/measurement sequence, preserving prior state. Earlier pause wording historical. No routing admission.

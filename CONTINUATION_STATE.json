@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX07-CONSOLIDATED-READINESS-OWNER-ROUTING-DECISION",
-    "parent_sha": "2f2e597a748815a4b9bf3aa88023d0762140634c",
+    "id": "D246-MX07-OWNER-PHYSICAL-ENTRY-A1",
+    "parent_sha": "b072848e0494fe2a8adfc851027be8251bbdfd8e",
     "date": "2026-12-08",
-    "scope": "Consume IC24 exact CI79 app tree; consolidated developer-side verification complete; owner decision on temporary routing deferral versus further separately authorised routing feasibility required.",
+    "scope": "Activate consolidated existing-core read-only physical entry under owner-approved temporary routing deferral, preserve all gates.",
     "state": "HELD"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
+    "id": "MX-07-INTEGRATED-EXCELLENCE-PHYSICAL-ENTRY",
     "status": "READY",
-    "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Genuine owner decision boundary. Recommend explicitly defer routing admission temporarily and activate consolidated existing-core read-only physical testing (no router, no scope retirement or acceptance waiver); alternatively keep owner entry inactive and consider separately authorised hosted feasibility after current account/terms evidence. D245 HOLD unchanged. Do not repeat CI or perform local execution absent owner decision. Physical, real road, release gates remain open.",
+    "scope": "D246 existing-core physical testing; first canonical build and read-only baseline/host/authenticated measurement, no router. Preserve all routing and release obligations.",
+    "next_action": "Owner-local execution required: follow INTEGRATED_OWNER_ACCEPTANCE.md D246 active entry A1. Safe canonical pull/build on CI79/IC24 app tree; baseline before host, READY, HostIdle and Authenticated samples, reconcile actual safe tick/active/queue/map and observations. Stop on failure or pressure. Await actual evidence before broader workloads or acceptance. D245 production routing HOLD preserved; no replay or additional CI.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -229,7 +229,8 @@
       "CI79 still active when consolidated physical measurement prepared: read-only numeric Windows sampler, bounded durations and staged evidence, no new dependencies or material writes. Windows parser/runtime NOT_RUN; no physical/peak/whole-browser claim. Existing CI79 source and request preserved. No score change.",
       "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree.",
       "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost.",
-      "IC24 exact PASS at 4db08df7, CI79 identical app tree bf071483; core publish/native parity, 100 active journeys/60 advances p95 8.12 ms, four independent recovery process checks, sampler Windows parser/numeric PASS. Preview 255.62 ms vs IC23 202.72; hosted latency variability, no physical claims. No score change. Owner decision required for temporary routing deferral and core physical entry; no more routine CI."
+      "IC24 exact PASS at 4db08df7, CI79 identical app tree bf071483; core publish/native parity, 100 active journeys/60 advances p95 8.12 ms, four independent recovery process checks, sampler Windows parser/numeric PASS. Preview 255.62 ms vs IC23 202.72; hosted latency variability, no physical claims. No score change. Owner decision required for temporary routing deferral and core physical entry; no more routine CI.",
+      "D246 owner approval quoted in decision register. Temporary routing sequencing deferral only; existing-core physical entry A1 active. CI79/IC24 exact app tree unchanged. No physical execution or earned acceptance yet, owner must run canonical build and sampler."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -254,7 +255,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {
