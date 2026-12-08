@@ -138,7 +138,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | PASS | 3.60 / 1.44 | [CI58](continuation/BROWSER_CI_58_RESULT.json): seven queue cases and independent integrated browser coalescing, stale response, refresh, permission/unknown stop, unchanged planning records. |
 | E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | PASS | 3.60 / 1.44 | [CI60](continuation/BROWSER_CI_60_RESULT.json) full integrated browser and regression PASS; [Integration CI21](continuation/INTEGRATION_CI_21_RESULT.json) actual independent host restart, publication oracle and stale duplicate rejection PASS. |
 | E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | PASS | 2.00 / 0.80 | [CI61](continuation/BROWSER_CI_61_RESULT.json): exact bidirectional vehicle/staff links, focus, unchanged authorised records, closed admin and retained regression. Resource desktop/narrow actual captures reviewed. |
-| E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | SOURCE_READY | 2.00 / 0.80 | [MX-04](engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md): exact-key read-only lot context, separate snapshots, five adapted projection cases; CI62 pending. |
 | E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-04 Scoped administration | Progressively disclose permitted administration/history; verify role isolation and retained validation. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-05 Integrated resource acceptance | Verify filtered counts, selection, export, restart and unchanged legacy data/keys. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -161,9 +161,9 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI61 consumed PASS; E6-01 accepted +0.80 overall pp; E6 1/5 |
 | Active package | MX-04 integrated network and assets E6-01–E6-05 +4.00 potential; residual E2-04 +0.96 |
-| Current steps | E6-02 inventory context source audit; exact lot/site/order/custody linkage next; E6-03–E6-05 open |
+| Current steps | E6-02 exact lot/site/order/custody context source ready; CI62 requested; E6-03–E6-05 open |
 | Movement | Original 69.5652% unchanged; Pinnacle 47.20→49.20% (+2.00 pp); E6 0→20%; overall 60.6191→61.4191% (+0.80 pp); no rebaseline |
-| Source and verification | CI61 exact hosted browser PASS; actual resource captures reviewed; E6-02 audit only, no implementation or acceptance yet |
+| Source and verification | CI61 exact hosted browser PASS; E6-02 five new and seven retained adapted projection checks + JS syntax passed; actual compile/browser pending CI62, no new score |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

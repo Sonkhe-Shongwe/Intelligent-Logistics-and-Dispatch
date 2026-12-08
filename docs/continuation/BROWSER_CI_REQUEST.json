@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-61",
-  "source_basis": "22476ff462967e5b4e47dc79c9554ff79fae2009",
-  "source_tree": "fb2825afa2705cf8783f348e8c814b91480a82bb",
-  "scope": "MX-04 connected vehicle and staff profiles: exact stable-key bidirectional reference links, round-trip focus and scope, unchanged authorised resource/inventory/fleet/directory facts, no automatic administration, retained browser regression and actual visual captures. E6-01 assessed independently; other E6 criteria remain held.",
+  "request_id": "BROWSER-CI-62",
+  "source_basis": "a4b136d01d10f90854e4d92e2b57f1e08b991eec",
+  "source_tree": "5ffd7dc2a9f5e3c0dfd2a64ad79668f7eebc4a3c",
+  "scope": "MX-04 E6-02 exact selected-lot read-only inventory context: physical endpoint cohort, separate planning reservation parity, pooled custody, exact order/consignment/movement references, five projection groups, independent synthetic browser conservation and unchanged facts; retain CI61 profile and full browser regression. No new material writes.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

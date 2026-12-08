@@ -47,3 +47,5 @@ CI60 consumed PASS, [receipt](BROWSER_CI_60_RESULT.json); E5-05 browser scope es
 Integration CI21 consumed PASS: E5-05 accepted with CI60 (+1.44 overall pp); E5 complete, overall 60.6191%. [Receipt](INTEGRATION_CI_21_RESULT.json). MX-04 active; [network and assets preparation](../engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md) adds exact bidirectional profiles, CI61 requested; E6-02–E6-05 remain open. E2-04 held.
 
 CI61 consumed PASS: E6-01 accepted (+0.80 overall pp), E6 1/5, overall 61.4191%. [Receipt](BROWSER_CI_61_RESULT.json). MX-04 continues with E6-02–E6-05 (+3.20 remaining potential); E2-04 and physical/release boundaries unchanged.
+
+E6-02 source ready: selected-lot read-only context for exact order/source/reservation, consignment and movement references with explicit physical endpoint scope, pooled custody and separate-snapshot disclosure. Adapted projection and syntax checks pass; CI62 requested on exact source. Overall 61.4191% unchanged; remaining E6 activities still unaccepted.
