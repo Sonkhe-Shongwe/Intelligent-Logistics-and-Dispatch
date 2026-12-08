@@ -148,3 +148,6 @@ The earlier CI71 partial hosted accessibility row is superseded at its bounded h
 
 
 Developer-side full current-variant scripted T1–T5 instrumentation is now source ready in the existing browser fixtures; see [technical audit](../engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md). No new matched human baseline or owner task execution, no acceptance change. Existing explicit approvals preserved; CI90 runtime pending.
+
+
+[CI90](BROWSER_CI_90_RESULT.json) verifies all five current scripted tasks, not matched human tasks. Direct tower next-milestone refinement source ready, no change to owner acceptance criteria or activation. Full matched baseline and physical/owner gates remain held.

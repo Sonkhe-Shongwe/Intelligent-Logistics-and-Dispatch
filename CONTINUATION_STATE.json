@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-FULL-OPERATOR-TASK-CI90",
-    "parent_sha": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
+    "id": "PACKAGE-02-CI90-CONSUMED-TOWER-MILESTONE",
+    "parent_sha": "c3880d7407338baf05e5b9fef396ef3ade295f92",
     "date": "2026-12-08",
-    "scope": "Full current-variant scripted task evidence source ready; request existing hosted browser verification.",
+    "scope": "CI90 five task measurements consumed; direct committed milestone in existing tower context and one-action inspection evidence source ready; prior detailed path retained.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-FULL-OPERATOR-TASK-EVIDENCE",
+    "id": "PACKAGE-02-DIRECT-TOWER-INSPECTION",
     "status": "READY",
-    "scope": "E1-04/E8-01 current-variant full synthetic operator tasks with explicit actions, entries, errors, timing, start/end and server oracles; preserve historical unmatched baseline and owner/physical boundaries.",
-    "next_action": "Reconcile exact CI90 first-attempt outcome and five E1_FULL_TASK records plus retained tests; compare scripted path observations to design targets without human inference. Diagnose actual failures and simplify where supported.",
+    "scope": "Expose committed next milestone in existing selected-journey tower context, reuse shared milestone projection and preserve explicit action desk. Verify one-action read-only inspection against server due tick and retain prior detailed navigation.",
+    "next_action": "Request one eligible Browser CI91 against changed source after fresh public runner/no conflict checks; verify T1_TOWER one-action receipt, retained T1_JOURNEY detailed route, all original tasks, visual evidence and access-loss/clear selection; inspect actual active tower capture. No matched human acceptance.",
     "read": [
+      "docs/continuation/BROWSER_CI_90_RESULT.json",
       "docs/continuation/BROWSER_CI_89_RESULT.json",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
@@ -199,7 +200,9 @@
       "CI89 first attempt PASS: 64 focused/48 retained groups, 23 captures, 14 visual audit records, 418 measured observations with zero below target, two native captures reviewed; E2-04 +0.96 overall pp at documented target-verification scope.",
       "No production CSS change justified by these measured states; native/unlabelled and unvisited state limitations explicitly retained. E2-05, E1-04/E8-01 matched human and remaining physical/routing/release boundaries held.",
       "Added T1 exact journey/milestone and snapshot parity, T2 full assisted draft plus explicit publication and per-order allocation/no departure, T3 repair/resume custody/distance/fuel parity, T4 exact scoped demand and read-only parity, T5 full CSV row/header scope oracle. Fixed numeric relay records actions, fields, assignments, tabs, focus setup, approvals, elapsed and final-oracle elapsed. Existing seven segment and 14 visual audit contracts retained. Adapted JS syntax PASS; C#/runtime NOT_RUN.",
-      "CI90 requested after CI89 terminal consumption and public standard runner/no conflicting run verification."
+      "CI90 requested after CI89 terminal consumption and public standard runner/no conflicting run verification.",
+      "CI90 first attempt PASS all five full scripted tasks (T1 2 actions/197ms, T2 3/867ms and four assignments, T3 6/1131ms, T4 2/45ms, T5 1/2ms), 64/48 retained, 14 visual states. No score change.",
+      "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
@@ -587,7 +590,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-90",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -613,7 +616,13 @@
       "tested_head": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
       "run_id": 48120850507
     },
-    "scope": "T1–T5 complete current-variant scripted task observations and independent outcome assertions, retained seven segment measures, 14 accessibility states, 64 focused and 48 browser groups; no matched human acceptance."
+    "scope": "T1–T5 complete current-variant scripted task observations and independent outcome assertions, retained seven segment measures, 14 accessibility states, 64 focused and 48 browser groups; no matched human acceptance.",
+    "result": "PASS",
+    "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
+    "run_id": 48123946115,
+    "job_id": 147681764174,
+    "receipt": "docs/continuation/BROWSER_CI_90_RESULT.json",
+    "disposition": "PASS_CONSUMED_FULL_SCRIPTED_TASKS"
   },
   "milestone_ci": {
     "authority": "D-220",

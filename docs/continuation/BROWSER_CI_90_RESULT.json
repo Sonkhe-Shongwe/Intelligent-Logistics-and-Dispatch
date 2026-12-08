@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-90",
+  "result": "PASS",
+  "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
+  "tested_tree": "9738748ec5ff0ed317381686da92645024c3ca02",
+  "source_basis": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
+  "source_tree": "f320a78fff0f2ebae1d67b10185bf2b119197af4",
+  "run_id": 48123946115,
+  "job_id": 147681764174,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "restore": "PASS",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "full_tasks": [
+    {
+      "task": "T1_JOURNEY",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 2,
+      "focusSetup": 1,
+      "approvals": 0,
+      "elapsedMs": 197,
+      "oracleMs": 98,
+      "result": "PASS"
+    },
+    {
+      "task": "T2_PREPARE_PUBLISH",
+      "actions": 3,
+      "fields": 4,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 1,
+      "elapsedMs": 867,
+      "oracleMs": 211,
+      "result": "PASS"
+    },
+    {
+      "task": "T3_INCIDENT",
+      "actions": 6,
+      "fields": 1,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 2,
+      "elapsedMs": 1131,
+      "oracleMs": 79,
+      "result": "PASS"
+    },
+    {
+      "task": "T4_DEMAND",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 45,
+      "oracleMs": 216,
+      "result": "PASS"
+    },
+    {
+      "task": "T5_EXPORT",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 2,
+      "oracleMs": 37,
+      "result": "PASS"
+    }
+  ],
+  "segment_records": 7,
+  "visual": {
+    "captured": 23,
+    "expected": 23,
+    "reviewed": []
+  },
+  "visual_audit": {
+    "states": 14,
+    "observations": 418,
+    "below_target": 0,
+    "unknown": 0,
+    "disabled": 27,
+    "native": 4,
+    "no_sampled_text": 4
+  },
+  "native_page_zoom": {
+    "reflow": 5,
+    "keyboard": 5,
+    "controls": 9,
+    "minText": 6.82,
+    "reducedMotion": true,
+    "readOnly": true,
+    "result": "PASS"
+  },
+  "server_oracles": [
+    "operational",
+    "scale",
+    "multi",
+    "isolated zoom"
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 68.7791304347826,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Current scripted variant only. Field assignments are not measured human entries; timing includes CDP and interim assertions. T1 uses programmatic focus setup plus trusted Tab/Enter, no complete human input path. T2 assisted-input variant already has a zero-entry read-only Prepare alternative, full publication via that alternative not measured. T3 two explicit approvals retained. No matched human baseline, approved exception, 50% improvement or new E1-04/E8-01 acceptance. Captures generated, not independently inspected on CI90.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_FULL_SCRIPTED_TASKS",
+  "artifacts": 0
+}

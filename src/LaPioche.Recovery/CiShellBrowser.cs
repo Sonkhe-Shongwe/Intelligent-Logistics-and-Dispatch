@@ -41,7 +41,7 @@ internal static class CiShellBrowser
     private static void RelayFullTasks(string[] lines,bool multi)
     {
         const string prefix="E1_FULL_TASK ";
-        var expected=multi?new[]{"T3_INCIDENT"}:new[]{"T5_EXPORT","T4_DEMAND","T2_PREPARE_PUBLISH","T1_JOURNEY"};
+        var expected=multi?new[]{"T3_INCIDENT"}:new[]{"T5_EXPORT","T4_DEMAND","T2_PREPARE_PUBLISH","T1_TOWER","T1_JOURNEY"};
         var records=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
         if(records.Length!=expected.Length)throw new InvalidOperationException("FULL_TASK_COUNT");
         for(var i=0;i<records.Length;i++){
@@ -55,6 +55,7 @@ internal static class CiShellBrowser
                 "T5_EXPORT"=>new[]{1,0,0,0,0,0},
                 "T4_DEMAND"=>new[]{2,0,0,0,0,0},
                 "T2_PREPARE_PUBLISH"=>new[]{3,4,4,0,0,1},
+                "T1_TOWER"=>new[]{1,0,0,0,0,0},
                 "T1_JOURNEY"=>new[]{2,0,0,n[3],1,0},
                 "T3_INCIDENT"=>new[]{6,1,4,0,0,2},
                 _=>throw new InvalidOperationException("FULL_TASK_ID")

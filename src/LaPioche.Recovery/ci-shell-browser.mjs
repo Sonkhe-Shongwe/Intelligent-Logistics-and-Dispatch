@@ -1401,11 +1401,16 @@ try {
         need(await evaluate('document.getElementById("tower-focus-card").dataset.selection==="journey" && !document.getElementById("tower-journey-action").hidden && document.getElementById("tower-focus-card").getBoundingClientRect().top<document.getElementById("tower-exceptions").getBoundingClientRect().top&&!document.getElementById("tower-plan").classList.contains("primary")'),"OP_TOWER_JOURNEY_PRIORITY");
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-active-1366x768");
         await click("tower-clear-selection");
-        need(await evaluate('document.getElementById("tower-journey").value===""'),"FULL_TASK_JOURNEY_START");
+        need(await evaluate('document.getElementById("tower-journey").value===""&&!document.getElementById("tower-context-detail").textContent.includes("Next scheduled milestone")'),"FULL_TASK_JOURNEY_START");
         const inspectionBefore=await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))');
         const inspectTask=fullTask("T1_JOURNEY");
-        await choose("tower-journey",pacedPlan);inspectTask.actions++;
-        await waitExpr(towerJourney,"FULL_TASK_JOURNEY_POSITION");
+        const towerTask=fullTask("T1_TOWER");
+        await choose("tower-journey",pacedPlan);inspectTask.actions++;towerTask.actions++;
+        await waitExpr(towerJourney+' && document.getElementById("tower-context-detail").textContent.includes("Next scheduled milestone")',"FULL_TASK_JOURNEY_POSITION");
+        taskEnd(towerTask);
+        need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan==='+JSON.stringify(pacedPlan)+');const el=document.getElementById("tower-context-detail");return !!j&&document.getElementById("tower-journey").value===j.plan&&el.textContent.includes("Next scheduled milestone: virtual tick "+j.dueTick+" · "+Math.max(0,j.dueTick-d.tick)+" virtual min remaining")&&el.getClientRects().length>0&&!document.getElementById("tower-journey-action").disabled})'),"TOWER_MILESTONE_ORACLE");
+        need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))')===inspectionBefore,"TOWER_MILESTONE_READ_ONLY");
+        taskReceipt(towerTask);
         const e1JourneyDeskStart=performance.now();
         // Setup focuses the already selected native control. All onward navigation
         // uses trusted Tab/Enter, with no committed command or confirmation.
