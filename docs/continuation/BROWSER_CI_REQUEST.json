@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-75",
-  "source_basis": "84d915867d431b24f376fc350b0838954166e020",
-  "source_tree": "58b719b18660d2c0a530852721baa2dd07183f1d",
-  "scope": "Actual MapLibre synthetic local overlay verification of exact no-op suppression and independent point/line source writes, stable route geometry through committed 1x/10x/60x movement, unchanged snapshot rendered parity, existing rapid-update/style/cleanup regressions and matched ten memory samples. No provider activation, new dependency, data or physical acceptance.",
+  "request_id": "BROWSER-CI-76",
+  "source_basis": "75ccb154e08d5949d5d6be62b2f9fbbcce0a1851",
+  "source_tree": "239be5068edc53ee563a6dc06c569fddcde68d20",
+  "scope": "Verify closed-history pacing skips replay query and row construction, default and optional live API parity, exact existing replay page and automatic visible refresh, older/latest cursor where present, no clock mutation, 401 and logout, full regression and memory samples. Added history navigation after analytics sample; no provider, new dependency or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
