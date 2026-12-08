@@ -10,7 +10,7 @@ Current entry points; historical reports/commands are evidence, not live authori
 | [Scorecard](PROJECT_STATUS_CURRENT.md) | D244 weighted acceptance, 40-step ledger, movement and next steps |
 | [Macro execution v2.0](continuation/MACRO_EXECUTION_V2.md) | Seven integrated packages, dependencies, conditional gains and delivery loop |
 | [Pathway](specification/PHASE_WORKFLOW.md) | Original exits |
-| [Current migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) | Verified implementation, limits and resumption |
+| [Historical migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) | Pre-D244 evidence only; live state supersedes |
 | [Pinnacle E1 definition](specification/PINNACLE_E1_DEFINITION.md) | Requirement dispositions and admission boundaries |
 | [Pinnacle blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) | Proposed transformation |
 | [Pinnacle research](research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) | External evidence and routing candidates |
@@ -23,8 +23,10 @@ Current entry points; historical reports/commands are evidence, not live authori
 | [R4 handoff](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md) | Paused acceptance |
 | [Acceptance checklist](continuation/INTEGRATED_OWNER_ACCEPTANCE.md) | Physical/demo obligations |
 | [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md) | Actual historical state |
-| [Document audit](continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md) | Remediation/health |
+| [Low-memory review](engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md) | Current memory audit and proposed measured optimisation |
+| [D245 routing feasibility](engineering/MX_06_D245_VALHALLA_FEASIBILITY.md) | Approved research scope and native distribution hold |
+| [Current document audit](continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md) | Remediation and evidence boundaries |
 
-[Latest CI51](continuation/BROWSER_CI_51_RESULT.json) | [CI50 accepted](continuation/BROWSER_CI_50_RESULT.json) | [CI49 failed](continuation/BROWSER_CI_49_RESULT.json) | [CI48 accepted](continuation/BROWSER_CI_48_RESULT.json) | [Historical CI37](continuation/BROWSER_CI_37_RESULT.json) | [Integration CI20](continuation/INTEGRATION_CI_20_RESULT.json) | [Original catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) | [Allocation](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Trace](specification/REQUIREMENTS_TRACEABILITY.md) | [Decisions](DECISIONS.md) | [Risks](RISK_REGISTER.md) | [Sources](SOURCE_REGISTER.md) | [Research plan](research/MASTER_RESEARCH_PLAN.md) | [Geospatial/R0](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md).
+[Latest browser CI71](continuation/BROWSER_CI_71_RESULT.json) | [Latest Integration CI23](continuation/INTEGRATION_CI_23_RESULT.json) | [Original catalogue](research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md) | [Allocation](research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md) | [Trace](specification/REQUIREMENTS_TRACEABILITY.md) | [Decisions](DECISIONS.md) | [Risks](RISK_REGISTER.md) | [Sources](SOURCE_REGISTER.md) | [Research plan](research/MASTER_RESEARCH_PLAN.md) | [Geospatial/R0](specification/GEOSPATIAL_AND_R0_DIRECTIVE.md).
 
 [Immutable pre-audit detailed index](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/INDEX.md) preserves all slice/receipt and research navigation; [earlier index](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/docs/INDEX.md) preserves earlier P0 and migration routes. [Previous audit](continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md), [health history](continuation/DOCUMENT_HEALTH_V3.md). No historical file deleted.

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-08",
+  "request_id": "DOCUMENT-HEALTH-CI-09",
   "authority": "D-216",
-  "basis": "2397987e8e31dd47c222be87351ad7961c380b07",
-  "scope": "D244 uniform accountability governance, synchronised documents, original P0 and original requirements preserved. No application source or runtime changes; granular score independently checked separately.",
+  "basis": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
+  "scope": "Small documentation audit: live routing, duplicate references, current evidence and historic archive, unchanged P0 and 106 requirements; separate D244 ledger arithmetic comparison.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_08_RESULT.json"
 }
