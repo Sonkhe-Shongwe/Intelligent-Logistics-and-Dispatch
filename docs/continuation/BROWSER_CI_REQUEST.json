@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-62",
-  "source_basis": "a4b136d01d10f90854e4d92e2b57f1e08b991eec",
-  "source_tree": "5ffd7dc2a9f5e3c0dfd2a64ad79668f7eebc4a3c",
-  "scope": "MX-04 E6-02 exact selected-lot read-only inventory context: physical endpoint cohort, separate planning reservation parity, pooled custody, exact order/consignment/movement references, five projection groups, independent synthetic browser conservation and unchanged facts; retain CI61 profile and full browser regression. No new material writes.",
+  "request_id": "BROWSER-CI-63",
+  "source_basis": "0bde5d1393445f1585edcface9f2ea21246caf8b",
+  "source_tree": "97a7b3d56a8da7c6ea2489e084bd4a70b3661fe2",
+  "scope": "MX-04 E6-03 exact facility key aliases and cross-workspace identity parity; E6-04 stale administration draft clearing and closed/hidden form guard; unchanged facts and retained browser regression. Actual role isolation/validation remains held. No material API/schema changes.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

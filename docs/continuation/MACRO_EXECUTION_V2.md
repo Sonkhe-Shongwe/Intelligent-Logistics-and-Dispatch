@@ -49,3 +49,5 @@ Integration CI21 consumed PASS: E5-05 accepted with CI60 (+1.44 overall pp); E5 
 CI61 consumed PASS: E6-01 accepted (+0.80 overall pp), E6 1/5, overall 61.4191%. [Receipt](BROWSER_CI_61_RESULT.json). MX-04 continues with E6-02–E6-05 (+3.20 remaining potential); E2-04 and physical/release boundaries unchanged.
 
 E6-02 source ready: selected-lot read-only context for exact order/source/reservation, consignment and movement references with explicit physical endpoint scope, pooled custody and separate-snapshot disclosure. Adapted projection and syntax checks pass; CI62 requested on exact source. Overall 61.4191% unchanged; remaining E6 activities still unaccepted.
+
+CI62 consumed PASS: E6-02 accepted (+0.80 overall pp), E6 2/5, overall 62.2191%. [Receipt](BROWSER_CI_62_RESULT.json). E6-03 and E6-04 source refinement and probes prepared for CI63; E6-04 actual role/validation proof still held; E6-05 remains open. No new original acceptance.

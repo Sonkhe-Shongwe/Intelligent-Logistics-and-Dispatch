@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-62",
+  "result": "PASS",
+  "tested_head": "93d8cde75bb02f7c0f039629e822b4612efbce78",
+  "tested_tree": "3fd7066b19c715e92e73efe76e3aa1be4df2acd0",
+  "source_basis": "a4b136d01d10f90854e4d92e2b57f1e08b991eec",
+  "source_tree": "5ffd7dc2a9f5e3c0dfd2a64ad79668f7eebc4a3c",
+  "run_id": 48053826854,
+  "job_id": 147434067838,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "draft_queue_contract_cases": 7,
+  "inventory_context_contract_cases": 5,
+  "connected_profiles": "PASS",
+  "inventory_context": "PASS",
+  "assisted_preparation": "PASS",
+  "integrated_assisted": "PASS",
+  "visual": {
+    "captured": 16,
+    "expected": 16,
+    "reviewed": [],
+    "note": "No dedicated inventory context capture; acceptance is functional, with facility scope and reservation parity at projection level."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E6_02": "PASS",
+    "overall": 62.21913043478261,
+    "delta_overall_pp": 0.8
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_E6_02"
+}
