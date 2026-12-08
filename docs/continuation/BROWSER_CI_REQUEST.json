@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-70",
-  "source_basis": "74d85ec1eabc9a5007528abc00b367e2d4a17926",
-  "source_tree": "98d76af8141e117ae8938876d71f5b24d4ceb7a9",
-  "scope": "MX-07 five-area trusted keyboard return, sequential resource/analytics control traversal and reset focus, representative control-border contrast and improved outcome bars; retained 64 focused contract cases, browser groups and 21 captures. No material write, provider traffic, actual zoom or full accessibility acceptance.",
+  "request_id": "BROWSER-CI-71",
+  "source_basis": "22c8cdc70726fed002a7187a4a3dc0a476b9cb07",
+  "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
+  "scope": "Targeted CI70 native Enter activation correction; require trusted keyboard-generated button click, nonempty-to-empty scope, focus and independent analytics reconciliation, retain all other keyboard, contrast, regression and 21 captures. No product change or relaxed acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

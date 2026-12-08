@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-70",
+  "result": "FAIL",
+  "tested_head": "797043c01ef038cfd5a3049f2f6414c69391360f",
+  "tested_tree": "15205e02385ed9919f1dc1a46d226b6424914d1f",
+  "source_basis": "74d85ec1eabc9a5007528abc00b367e2d4a17926",
+  "source_tree": "98d76af8141e117ae8938876d71f5b24d4ceb7a9",
+  "run_id": 48066207486,
+  "job_id": 147476786093,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "basic_browser": "PASS",
+  "operational_browser": "FAIL",
+  "failure": {
+    "stage": "MX07_KEYBOARD_WORKFLOW",
+    "assertion": "MX07_ANALYTICS_RESET_KEYBOARD",
+    "detail": "Combined focus and filter assertion failed; no clause detail in original log. Native Enter activation defect reproduced independently in local Chromium with equivalent native controls, not full application."
+  },
+  "diagnosis": {
+    "rawKeyDown": "trusted keydown/keyup, no button click; filters and focus unchanged",
+    "keyDown_with_enter_text": "trusted keydown/keypress/click/keyup; both filters cleared and facility focused",
+    "disposition": "test-input correction; production reset handler unchanged"
+  },
+  "scale": "NOT_RUN",
+  "multi": "NOT_RUN",
+  "visual": {
+    "captured": 4,
+    "expected_operational": 17,
+    "reviewed": []
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0,
+    "E2_04": "HELD",
+    "E8_02": "HELD"
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_TARGETED_TEST_CORRECTION"
+}
