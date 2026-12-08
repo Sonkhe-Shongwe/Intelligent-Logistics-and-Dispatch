@@ -493,6 +493,15 @@ try {
         const stockTotal=await evaluate('document.getElementById("inventory-total").textContent');
         await evaluate('(()=>{const e=document.getElementById("stock-filter-lot");e.value="LOT-001";e.dispatchEvent(new Event("change"));})()');
         need(await evaluate('[...document.querySelectorAll("#inventory-balances tr")].every(r=>r.cells[0].textContent==="LOT-001") && document.getElementById("stock-filter-status").textContent.includes("pooled transit") && document.getElementById("inventory-total").textContent==='+JSON.stringify(stockTotal)),"OP_STOCK_FILTER_SCOPE");
+        stage="MX04_INVENTORY_CONTEXT";
+        need(await evaluate('!document.getElementById("stock-context").hidden'),"MX04_LOT_CONTEXT_VISIBLE");
+        await evaluate('document.getElementById("stock-context").open=true');
+        const custodyFacts=()=>evaluate('Promise.all(["/api/inventory/W1","/api/planning/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(d=>JSON.stringify(d))');
+        const custodyBefore=await custodyFacts();
+        need(await evaluate('(()=>{const [i,p]='+custodyBefore+';const lot="LOT-001",rows=i.balances.filter(x=>x.lot===lot),total=rows.reduce((n,x)=>n+x.cases,0),inbound=i.movements.filter(x=>x.lot===lot&&x.source==null).reduce((n,x)=>n+x.cases,0),orders=p.orders.filter(x=>x.lot===lot).map(x=>x.id),rendered=[...document.querySelectorAll("#stock-context-orders tr")].filter(r=>r.cells.length===5).map(r=>r.cells[0].textContent),movements=i.movements.filter(x=>x.lot===lot).map(x=>String(x.sequence)),shown=[...document.querySelectorAll("#stock-context-movements tr")].filter(r=>r.cells.length===6).map(r=>r.cells[0].textContent);return total===inbound&&document.getElementById("stock-context-summary").textContent.includes(total+" cases held or delivered")&&JSON.stringify(orders)===JSON.stringify(rendered)&&JSON.stringify(movements)===JSON.stringify(shown)})()'),"MX04_LOT_ORACLE");
+        need(await custodyFacts()===custodyBefore,"MX04_CUSTODY_NO_MUTATION");
+        console.log("MX04_INVENTORY_CONTEXT_PASS");
+        stage="O01_OPERATIONAL_NAVIGATION_REFLOW";
         await click("stock-filter-reset");
         await screen("resources");
         const resourceChoices=await evaluate('document.getElementById("resource-vehicle").options.length');

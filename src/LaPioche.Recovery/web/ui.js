@@ -336,10 +336,27 @@ function renderStockBalances(){
     const sum=(a,k)=>a.reduce((n,x)=>n+x[k],0);
     const site=rows.filter(b=>kind(locations.get(b.location))==="site"),transit=rows.filter(b=>kind(locations.get(b.location))==="transit"),customer=rows.filter(b=>kind(locations.get(b.location))==="customer");
     $("stock-filter-status").textContent=rows.length+" balance records · "+sum(site,"cases")+" site cases ("+sum(site,"reserved")+" reserved) · "+sum(transit,"cases")+" pooled transit · "+sum(customer,"cases")+" pooled customer custody.";
+    renderStockContext();
+}
+
+function renderStockContext(){
+    const section=$("stock-context"),lot=$("stock-filter-lot").value,facility=$("stock-filter-facility").value;
+    const d=operationalInventory,c=workspaceProjections.inventoryLotContext(d,planningData,lot,facility);
+    section.hidden=!c;
+    for(const id of ["stock-context-orders","stock-context-consignments","stock-context-movements"])$(id).replaceChildren();
+    $("stock-context-summary").textContent="";
+    if(!c)return;
+    const loc=id=>d.locations.find(x=>x.id===id)?.name??id;
+    const scope=facility?$("stock-filter-facility").selectedOptions[0]?.textContent:"All physical sites";
+    $("stock-context-summary").textContent=lot+" · "+scope+": "+c.siteCases+" site cases ("+c.reserved+" reserved). Across all sites and pools for this lot: "+c.total+" cases held or delivered; "+c.inbound+" opening/received cases; "+c.transit+" in transit and "+c.delivered+" in customer custody (pooled). "+(c.total===c.inbound?"Inventory ledger totals reconcile.":"Inventory ledger mismatch; refresh before relying on totals.")+" "+(c.orders===null?"Order snapshot unavailable.":c.reservationParity?"Separate order and inventory snapshots agree on "+c.reserved+" reserved cases by location.":"Separate order and inventory snapshots disagree; refresh workspace before relying on reservations.");
+    directoryRows("stock-context-orders",(c.orders??[]).map(o=>[o.id,loc(o.source),o.cases,o.reserved,o.status]),5);
+    directoryRows("stock-context-consignments",c.consignments.map(x=>[x.id,loc(x.source),loc(x.destination),x.dispatched,x.received,x.returned,x.dispatched-x.received-x.returned]),7);
+    directoryRows("stock-context-movements",c.movements.map(x=>[x.sequence,x.kind,x.source?loc(x.source):"External / opening",loc(x.destination),x.cases,x.consignment??"Not linked"]),6);
+    $("stock-context-order-state").textContent=c.orders===null?"Order snapshot unavailable. Refresh workspace.":c.orders.length+" related orders";
 }
 function clearInventory(message="Awaiting authorised inventory"){
     if(!inventoryEnabled)return;
-    operationalInventory=null;resetStockFilters();
+    operationalInventory=null;resetStockFilters();renderStockContext();
     inventoryLocations=[];
     for(const id of ["inventory-balances","inventory-locations","inventory-movements","inventory-consignments","transfer-lot","transfer-source","transfer-destination","receipt-lot","receipt-destination","dispatch-lot","dispatch-source","dispatch-destination","settle-consignment"])$(id).replaceChildren();
     for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit","inventory-delivered"])$(id).textContent="—";
@@ -580,7 +597,7 @@ function clearPlanning(message="Awaiting authorised planning"){
     for(const id of ["planning-orders","planning-shifts","planning-plans","planning-multi","order-customer","order-lot","order-source","order-cancel","shift-driver","plan-order","plan-vehicle","plan-trailer","plan-driver","plan-cancel","shipment-plan","planning-shipments"])$(id).replaceChildren();
     for(const id of ["planning-reserved","planning-published","planning-cost"])$(id).textContent="—";
     for(const id of planButtons){$(id).dataset.allowed="false";$(id).disabled=true;}
-    planningData=null;$("planning-order-search").value="";$("planning-order-scope").value="";$("planning-order-scope-status").textContent=message;$("planning-records-count").textContent="";$("planning-order-search").disabled=true;$("planning-order-scope").disabled=true;$("opt-use-demand").dataset.allowed="false";$("opt-prepare").dataset.allowed="false";$("opt-prepare-status").textContent="Awaiting current demand and resource facts.";$("opt-demand-context").textContent="Awaiting current demand and resource facts.";$("planning-status").textContent=message;$("planning-feedback").textContent="";$("shipment-feedback").textContent="";
+    planningData=null;renderStockContext();$("planning-order-search").value="";$("planning-order-scope").value="";$("planning-order-scope-status").textContent=message;$("planning-records-count").textContent="";$("planning-order-search").disabled=true;$("planning-order-scope").disabled=true;$("opt-use-demand").dataset.allowed="false";$("opt-prepare").dataset.allowed="false";$("opt-prepare-status").textContent="Awaiting current demand and resource facts.";$("opt-demand-context").textContent="Awaiting current demand and resource facts.";$("planning-status").textContent=message;$("planning-feedback").textContent="";$("shipment-feedback").textContent="";
 }
 async function loadPlanning(){
     if(!inventoryEnabled)return;
@@ -589,7 +606,7 @@ async function loadPlanning(){
     try{
         const r=await request("/api/planning/W1");if(denied(r))return;
         const d=r.data;if(r.status!==200||!d||!["orders","plans","shifts","shipments"].every(k=>Array.isArray(d[k])))throw Error("Planning unavailable");
-        planningData=d;
+        planningData=d;renderStockContext();
         const orders=d.orders.filter(o=>o.status==="Reserved"),plans=d.plans.filter(p=>p.status==="Published");
         const short=id=>id.slice(0,8),date=v=>new Date(v).toLocaleString("en-ZA"),money=c=>(c/100).toFixed(2);
         $("planning-reserved").textContent=orders.reduce((sum,o)=>sum+o.reserved,0);

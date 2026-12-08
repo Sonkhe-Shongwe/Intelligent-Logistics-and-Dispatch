@@ -16,3 +16,14 @@ assert.deepEqual(p.locationDemand(snapshot,geography.nodes[0]),{open:1,outstandi
 const journeys=p.biJourneys(snapshot);assert.equal(journeys.length,2);assert.equal(journeys[1].journeyType,"Two-stop");assert.equal(journeys[1].delivered,4);
 assert.equal(JSON.stringify([simulation,geography,snapshot]),before);
 console.log("MX02_PROJECTION_CONTRACT_PASS cases=7");
+const inventory={lots:[{id:"L"},{id:"L2"}],locations:[{id:"A",facilityId:"F"},{id:"B",facilityId:"G"},{id:"T",facilityId:"F",transit:true},{id:"D",facilityId:"F",delivered:true}],balances:[{lot:"L",location:"A",cases:4,reserved:2},{lot:"L",location:"B",cases:1,reserved:1},{lot:"L",location:"T",cases:3,reserved:0},{lot:"L",location:"D",cases:2,reserved:0},{lot:"L2",location:"A",cases:99,reserved:0}],movements:[{lot:"L",source:null,destination:"A",cases:10},{lot:"L",source:"A",destination:"T",cases:6},{lot:"L",source:"T",destination:"D",cases:2},{lot:"L",source:"T",destination:"B",cases:1}],consignments:[{id:"C",lot:"L",source:"A",destination:"B"}]};
+const planning={orders:[{id:"O",lot:"L",source:"A",reserved:2},{id:"O2",lot:"L",source:"B",reserved:1},{id:"O3",lot:"L2",source:"A",reserved:7}]};
+const originalInventory=JSON.stringify([inventory,planning]);
+const all=p.inventoryLotContext(inventory,planning,"L","");
+assert.equal(all.total,10);assert.equal(all.inbound,10);assert.equal(all.siteCases,5);assert.equal(all.reserved,3);assert.equal(all.reservationParity,true);
+const scoped=p.inventoryLotContext(inventory,planning,"L","F");
+assert.deepEqual([scoped.siteCases,scoped.reserved,scoped.transit,scoped.delivered,scoped.orderReserved],[4,2,3,2,2]);assert.deepEqual(scoped.orders.map(x=>x.id),["O"]);assert.equal(scoped.movements.length,2);assert.equal(scoped.consignments.length,1);
+assert.equal(p.inventoryLotContext(inventory,null,"L","F").reservationParity,null);
+assert.equal(p.inventoryLotContext(inventory,{orders:[{lot:"L",source:"A",reserved:1},{lot:"L",source:"B",reserved:2}]},"L","").reservationParity,false);
+assert.equal(p.inventoryLotContext(inventory,planning,"L-partial",""),null);assert.equal(JSON.stringify([inventory,planning]),originalInventory);
+console.log("MX04_INVENTORY_CONTEXT_CONTRACT_PASS cases=5");
