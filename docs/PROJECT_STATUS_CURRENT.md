@@ -87,7 +87,7 @@ The original 20 rows are retained exactly for traceability and existing document
 
 D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) governs evidence and rebaselining. [Macro execution plan](continuation/MACRO_EXECUTION_V2.md) groups outstanding activities without changing their criteria or weights. No new material scope or release certification. Prior evidence and former intermediate scorecard text preserved at the [immutable pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md).
 
-[CI62](continuation/BROWSER_CI_62_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 27 focused cases, MX04 profiles and inventory context, retained MX03 markers and 16 captures generated; CI61 desktop/narrow resource review retained. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed the independent host restart evidence and E5-05 is accepted; E2-04 actual zoom/control contrast held.
+[CI63](continuation/BROWSER_CI_63_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 27 focused cases, MX04 profiles, inventory, identity and admin context, retained MX03 markers and 16 captures generated; CI61 desktop/narrow review retained. Driver facility ID gap discovered after CI63; full identity acceptance held. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed the independent host restart evidence and E5-05 is accepted; E2-04 actual zoom/control contrast held.
 
 ## D244 uniform accountability v1.0
 
@@ -139,9 +139,9 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | PASS | 3.60 / 1.44 | [CI60](continuation/BROWSER_CI_60_RESULT.json) full integrated browser and regression PASS; [Integration CI21](continuation/INTEGRATION_CI_21_RESULT.json) actual independent host restart, publication oracle and stale duplicate rejection PASS. |
 | E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | PASS | 2.00 / 0.80 | [CI61](continuation/BROWSER_CI_61_RESULT.json): exact bidirectional vehicle/staff links, focus, unchanged authorised records, closed admin and retained regression. Resource desktop/narrow actual captures reviewed. |
 | E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | PASS | 2.00 / 0.80 | [CI62](continuation/BROWSER_CI_62_RESULT.json): exact order/movement keys, independent ledger conservation and unchanged facts; five facility/reservation projection checks. |
-| E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | SOURCE_READY | 2.00 / 0.80 | Exact-key alias and cross-workspace parity probes; CI63 pending. |
-| E6-04 Scoped administration | Progressively disclose permitted administration/history; verify role isolation and retained validation. | SOURCE_READY | 2.00 / 0.80 | Draft context guards source ready; CI63 browser pending; actual role denial and validation evidence remain required. |
-| E6-05 Integrated resource acceptance | Verify filtered counts, selection, export, restart and unchanged legacy data/keys. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | SOURCE_READY | 2.00 / 0.80 | [CI63](continuation/BROWSER_CI_63_RESULT.json) entity parity PASS, driver facility ID/label/filter gap found in audit; additive source correction ready, actual corrected browser proof pending. |
+| E6-04 Scoped administration | Progressively disclose permitted administration/history; verify role isolation and retained validation. | SOURCE_READY | 2.00 / 0.80 | CI63 admin context PASS; independent role denial, resource validation and maintenance transition probes source ready, Integration CI22 pending. |
+| E6-05 Integrated resource acceptance | Verify filtered counts, selection, export, restart and unchanged legacy data/keys. | SOURCE_READY | 2.00 / 0.80 | Partial source: independent resource restart/legacy parity probe ready, Integration CI22 pending; filtered scope/selection/export still outstanding. |
 | E7-01 Service review | Correct outstanding/overdue records, unchanged KPI cohort, empty/unavailable controls fail closed. | PASS | 2.00 / 0.80 | [CI46](continuation/BROWSER_CI_46_RESULT.json) |
 | E7-02 Cost and recovery review | Enabled positive paths open exact evidence and focus, clear confirmation, preserve scope/server facts. | PASS | 2.00 / 0.80 | [CI47](continuation/BROWSER_CI_47_RESULT.json) |
 | E7-03 Outcome-oriented visuals | Verify service/cost/custody/recovery charts, visible grain, denominator, provenance and unknown states. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI62 consumed PASS; E6-02 accepted +0.80 overall pp; E6 2/5 |
+| Completed since prior checkpoint | CI63 consumed PASS; identity/admin browser evidence established; driver facility gap holds full E6-03; E6 2/5 |
 | Active package | MX-04 integrated network and assets E6-01–E6-05 +4.00 potential; residual E2-04 +0.96 |
-| Current steps | E6-03 identity and E6-04 scoped administration source ready; CI63 requested; E6-05 open |
-| Movement | Original 69.5652% unchanged; Pinnacle 49.20→51.20% (+2.00 pp); E6 20→40%; overall 61.4191→62.2191% (+0.80 pp); no rebaseline |
-| Source and verification | CI62 exact hosted browser PASS; E6-03/E6-04 source syntax and four adapted identity checks pass, CI63 runtime pending; no extra credit |
+| Current steps | Driver facility DTO correction; E6-04 role/validation and partial E6-05 restart probes ready; Integration CI22 requested |
+| Movement | Original 69.5652%, Pinnacle 51.20%, E6 40%, overall 62.2191% unchanged; no new acceptance or rebaseline |
+| Source and verification | CI63 exact hosted browser PASS; C# source correction and probes reviewed against existing contracts; Integration CI22 compile/runtime pending; no extra credit |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

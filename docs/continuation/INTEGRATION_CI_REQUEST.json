@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-21",
-  "source_basis": "11800940727a4f228d6c52ec3e215f5879f93ee1",
-  "source_tree": "ac6520e4dac65784fce32d60850c8f6bc3209af8",
-  "scope": "E5-05 independent optimiser publication and host restart within existing isolated integration process lane. Preserve four existing P4 process groups, add two MX03 groups: fresh read-only preview and per-order demand/plan/stock oracle, explicit publication, owned process exit/new PID, reauthentication, exact committed facts and stale fingerprint repeat rejection. No production transaction change, physical or release claim.",
+  "request_id": "INTEGRATION-CI-22",
+  "source_basis": "94239c90f430cf3af8be046817dd42de8c105e9a",
+  "source_tree": "73b53a953193ab72b08c85871d80040b91764ab8",
+  "scope": "MX-04 exact driver facility key additive DTO; independent resource writer role/CSRF/origin/validation, maintenance start/complete/explicit release; existing isolated process lane adds driver duty commit, distinct PID restart and legacy record parity after retained MX03 groups. Preserve all existing groups. No schema or permission expansion.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
