@@ -777,6 +777,27 @@ try {
         await waitExpr(visible("protected")+' && '+idle,"MX02_REAUTHORISE");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))')===requestFacts,"MX02_SERVER_FACTS_UNCHANGED");
         console.log("MX02_REQUEST_ISOLATION_PASS");
+        // Non-destructive UI-only rollback rehearsal on the existing disposable server.
+        // The older proven script is read from the immutable CI54 Git object, not a remote download.
+        stage="MX02_UI_ROLLBACK";
+        const rollbackRef="81eeea8d97ea4f40d6923f49fcc61a7ae44468eb:src/LaPioche.Recovery/web/ui.js";
+        need(execFileSync("git",["rev-parse",rollbackRef],{encoding:"utf8"}).trim()==="c15182291f0b433ef4ed4377ebe77203662b0217","MX02_ROLLBACK_PIN");
+        const oldUi=execFileSync("git",["show",rollbackRef],{encoding:"utf8",maxBuffer:1024*1024});
+        await screen("analytics");
+        const rollbackFacts=await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))');
+        await command("Network.setBlockedURLs",{urls:[origin+"/ui.js"]});
+        try{
+            const before=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>before,"MX02_ROLLBACK_RELOAD");
+            need(await evaluate('typeof createWorkspaceRequests==="function" && typeof workspaceProjections==="object" && typeof show==="undefined"'),"MX02_ROLLBACK_OLD_SCRIPT_ONLY");
+            await evaluate(oldUi);
+            await waitExpr(screenIs("analytics")+' && '+idle+' && document.getElementById("bi-demand").textContent!=="—"',"MX02_ROLLBACK_OLD_UI_READY");
+            await screen("resources");await screen("analytics");
+            need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))')===rollbackFacts,"MX02_ROLLBACK_OLD_FACTS");
+        }finally{await command("Network.setBlockedURLs",{urls:[]});}
+        const restored=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>restored,"MX02_ROLLBACK_RESTORE");
+        await waitExpr(screenIs("analytics")+' && '+idle+' && document.getElementById("bi-demand").textContent!=="—"',"MX02_ROLLBACK_NEW_UI_READY");
+        need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))')===rollbackFacts,"MX02_ROLLBACK_NEW_FACTS");
+        console.log("MX02_UI_ROLLBACK_PASS");
         await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0 && document.getElementById("tower-journey").options.length===0 && document.getElementById("resource-facility").options.length===0 && document.getElementById("stock-filter-lot").options.length===0 && document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas")',"OP_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.status)')===401,"OP_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"OP_NETWORK_OR_JS_EXCEPTION");
