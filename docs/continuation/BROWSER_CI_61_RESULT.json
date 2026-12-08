@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-61",
+  "result": "PASS",
+  "tested_head": "d39e1ddf097a5300d728e9ee21d0281b4b95ffc4",
+  "tested_tree": "4dd84db0bc66641c868f1a4cbe5b82ff873dcdec",
+  "source_basis": "22476ff462967e5b4e47dc79c9554ff79fae2009",
+  "source_tree": "fb2825afa2705cf8783f348e8c814b91480a82bb",
+  "run_id": 48051812378,
+  "job_id": 147427168593,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "draft_queue_contract_cases": 7,
+  "queue_extraction": "PASS",
+  "connected_profiles": "PASS",
+  "assisted_preparation": "PASS",
+  "integrated_assisted": "PASS",
+  "retained_mx01_mx02": "PASS",
+  "visual": {
+    "captured": 16,
+    "expected": 16,
+    "reviewed": [
+      "resources-1366x768",
+      "resources-760x768"
+    ],
+    "note": "First-view actual resource captures reviewed; exact reverse action verified by browser interaction, not visible in first view."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E6_01": "PASS",
+    "overall": 61.41913043478261,
+    "delta_overall_pp": 0.8
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_E6_01"
+}

@@ -87,15 +87,15 @@ The original 20 rows are retained exactly for traceability and existing document
 
 D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) governs evidence and rebaselining. [Macro execution plan](continuation/MACRO_EXECUTION_V2.md) groups outstanding activities without changing their criteria or weights. No new material scope or release certification. Prior evidence and former intermediate scorecard text preserved at the [immutable pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md).
 
-[CI60](continuation/BROWSER_CI_60_RESULT.json) is latest consumed browser result: 48 groups, three server oracles, 22 focused cases, both MX03 markers and 16 captures. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed the independent host restart evidence and E5-05 is accepted; E2-04 actual zoom/control contrast held.
+[CI61](continuation/BROWSER_CI_61_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 22 focused cases, MX04 exact connected profiles, retained MX03 markers and 16 captures; desktop and narrow resource captures reviewed. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed the independent host restart evidence and E5-05 is accepted; E2-04 actual zoom/control contrast held.
 
 ## D244 uniform accountability v1.0
 
 Adopted 8 December 2026. This section is the sole live Pinnacle acceptance ledger. D244 adopts measurement, not new material scope or changed original criteria. Original 23 P1–P6 exits equally weighted within original track; P0 historical 18/20 outside aggregate. Five activities per E phase, each worth 20% of phase. Only PASS earns fixed full credit; ACTIVE, OPEN, BLOCKED, FAIL, SOURCE_READY earn zero. Invalidated evidence removes affected credit with explicit negative delta. No points for effort, test count, overlapping outcomes or routine documentation. Substantive definition/audit exit requires evidence. Earlier tests only earn incremental credit for distinct D243 outcomes, not original functionality alone. Score is not effort/time estimate or release certification.
 
-**Official combined acceptance: 60.62%.** Original 16/23 = 69.5652%; Pinnacle 18/40 activities, weighted 47.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
+**Official combined acceptance: 61.42%.** Original 16/23 = 69.5652%; Pinnacle 19/40 activities, weighted 49.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
 
-Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned +2.00 Pinnacle pp and +0.80 overall pp (51.0191%); CI50 E2-02 earned +2.40 Pinnacle pp and +0.96 overall pp; 51.9791%; CI53 E2-03 earned +2.40 Pinnacle pp and +0.96 overall pp; 52.9391%; CI54 E3-01/E3-03/E3-04 earned +7.20 Pinnacle pp and +2.88 overall pp; 55.8191%; CI55 E3-02/E3-05 earned +4.80 Pinnacle pp and +1.92 overall pp; 57.7391%; CI57 comparison layout regression suspends E2-03 (-2.40 Pinnacle pp, -0.96 overall pp); 56.7791%; CI58 restores E2-03 (+2.40 Pinnacle pp, +0.96 overall pp) and accepts E5-04 (+3.60 Pinnacle pp, +1.44 overall pp); 59.1791%; Integration CI21 and CI60 together accept E5-05 (+3.60 Pinnacle pp, +1.44 overall pp); current 60.6191%. No new original exit. Full E phases accepted 2/8 (E3, E5). Granular progress is not whole-phase signoff.
+Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned +2.00 Pinnacle pp and +0.80 overall pp (51.0191%); CI50 E2-02 earned +2.40 Pinnacle pp and +0.96 overall pp; 51.9791%; CI53 E2-03 earned +2.40 Pinnacle pp and +0.96 overall pp; 52.9391%; CI54 E3-01/E3-03/E3-04 earned +7.20 Pinnacle pp and +2.88 overall pp; 55.8191%; CI55 E3-02/E3-05 earned +4.80 Pinnacle pp and +1.92 overall pp; 57.7391%; CI57 comparison layout regression suspends E2-03 (-2.40 Pinnacle pp, -0.96 overall pp); 56.7791%; CI58 restores E2-03 (+2.40 Pinnacle pp, +0.96 overall pp) and accepts E5-04 (+3.60 Pinnacle pp, +1.44 overall pp); 59.1791%; Integration CI21 and CI60 together accept E5-05 (+3.60 Pinnacle pp, +1.44 overall pp); 60.6191%; CI61 accepts E6-01 (+2.00 Pinnacle pp, +0.80 overall pp); current 61.4191%. No new original exit. Full E phases accepted 2/8 (E3, E5). Granular progress is not whole-phase signoff.
 
 | Phase | Pinnacle weight | Completed | Phase acceptance | Earned Pinnacle pp | Next step |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -104,7 +104,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E3 Frontend foundation | 12% | 5/5 | 100% | 12.0 | Complete |
 | E4 Road routing and simulation | 18% | 0/5 | 0% | 0.0 | E4-01 |
 | E5 Dispatch and automation | 18% | 5/5 | 100% | 18.0 | Complete |
-| E6 Network and assets | 10% | 0/5 | 0% | 0.0 | E6-01 |
+| E6 Network and assets | 10% | 1/5 | 20% | 2.0 | E6-02 |
 | E7 Business intelligence | 10% | 2/5 | 40% | 4.0 | E7-03 |
 | E8 Integrated excellence | 10% | 0/5 | 0% | 0.0 | E8-01 |
 
@@ -137,7 +137,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E5-03 Contextual exception recovery | Exact paused assignment, stage-specific repair/delay guidance and no review mutation. | PASS | 3.60 / 1.44 | [CI44](continuation/BROWSER_CI_44_RESULT.json) |
 | E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | PASS | 3.60 / 1.44 | [CI58](continuation/BROWSER_CI_58_RESULT.json): seven queue cases and independent integrated browser coalescing, stale response, refresh, permission/unknown stop, unchanged planning records. |
 | E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | PASS | 3.60 / 1.44 | [CI60](continuation/BROWSER_CI_60_RESULT.json) full integrated browser and regression PASS; [Integration CI21](continuation/INTEGRATION_CI_21_RESULT.json) actual independent host restart, publication oracle and stale duplicate rejection PASS. |
-| E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | SOURCE_READY | 2.00 / 0.80 | [MX-04 preparation](engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md): exact bidirectional vehicle/staff reference links, four adapted lookup checks; browser CI61 pending. |
+| E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | PASS | 2.00 / 0.80 | [CI61](continuation/BROWSER_CI_61_RESULT.json): exact bidirectional vehicle/staff links, focus, unchanged authorised records, closed admin and retained regression. Resource desktop/narrow actual captures reviewed. |
 | E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-04 Scoped administration | Progressively disclose permitted administration/history; verify role isolation and retained validation. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | Integration CI21 consumed PASS; E5-05 accepted +1.44 overall pp; E5 complete |
+| Completed since prior checkpoint | CI61 consumed PASS; E6-01 accepted +0.80 overall pp; E6 1/5 |
 | Active package | MX-04 integrated network and assets E6-01–E6-05 +4.00 potential; residual E2-04 +0.96 |
-| Current steps | Connected resource inspector and exact reference profiles in both directions; CI61 requested |
-| Movement | Original 69.5652% unchanged; Pinnacle 43.60→47.20% (+3.60 pp); E5 80→100%; overall 59.1791→60.6191% (+1.44 pp); no rebaseline |
-| Source and verification | CI60 browser PASS and Integration CI21 process PASS consumed; MX-04 adapted lookup/syntax checks passed, CI61 runtime pending |
+| Current steps | E6-02 inventory context source audit; exact lot/site/order/custody linkage next; E6-03–E6-05 open |
+| Movement | Original 69.5652% unchanged; Pinnacle 47.20→49.20% (+2.00 pp); E6 0→20%; overall 60.6191→61.4191% (+0.80 pp); no rebaseline |
+| Source and verification | CI61 exact hosted browser PASS; actual resource captures reviewed; E6-02 audit only, no implementation or acceptance yet |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 
