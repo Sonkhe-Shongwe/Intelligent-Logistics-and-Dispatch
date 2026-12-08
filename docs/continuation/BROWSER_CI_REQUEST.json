@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-82",
-  "source_basis": "ff4efbb24d0f48bec83130822430c029ef575a7e",
-  "source_tree": "3c7d82c6a5a7d9685df28c379aecffbc636873a0",
-  "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance.",
+  "request_id": "BROWSER-CI-83",
+  "source_basis": "242a91eab9e544e3f8244e3c745623f865adc27b",
+  "source_tree": "e5752f7583e1ea0603fddc1715a8fc0ad8d25056",
+  "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

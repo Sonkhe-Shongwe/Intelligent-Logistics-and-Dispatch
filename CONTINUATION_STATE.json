@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-IC25-ZOOM-SOURCE",
-    "parent_sha": "05125342c963f64be70808fe459ce67e389dbc3e",
+    "id": "PACKAGE-02-NATIVE-ZOOM-CI83",
+    "parent_sha": "242a91eab9e544e3f8244e3c745623f865adc27b",
     "date": "2026-12-08",
-    "scope": "IC25 consumed PASS; independent browser-native 200% zoom profile probe prepared, runtime unverified.",
+    "scope": "CI83 requested after IC25 terminal reconciliation; actual browser zoom probe and retained suite pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-NATIVE-ZOOM-VERIFY",
     "status": "READY",
     "scope": "Five-area actual browser page zoom, sampled control contrast, trusted return focus, reduced motion and read-only parity in isolated Chrome profile.",
-    "next_action": "Request next eligible Browser CI83 on exact new source, retain all 48 groups and existing markers; require MX_PAGE_ZOOM_PASS and geometry/result markers, inspect actual captures. If preference not applied, diagnose actual geometry rather than substitute CSS width/pinch. No owner testing; no acceptance credit before full criteria.",
+    "next_action": "Reconcile first-attempt CI83 exact source and retained markers; check native geometry/result and actual captures. Diagnose failures without relabelling CSS/pinch approximation. Assess exact E2-04 and E8-02 outstanding evidence; continue highest-value integrated closure gaps. No owner test.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
@@ -196,7 +196,8 @@
     ],
     "after": [
       "IC25 verified three new and retained six gate groups; exact fuel, price history, same-resource/order races and independent process PASS; no new earned acceptance.",
-      "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run."
+      "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run.",
+      "CI83 requested on existing public standard Windows runner; no conflicting active runs; no paid fallback."
     ],
     "history": {
       "commit": "05125342c963f64be70808fe459ce67e389dbc3e",
@@ -584,12 +585,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-82",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-83",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "ff4efbb24d0f48bec83130822430c029ef575a7e",
-    "source_tree": "3c7d82c6a5a7d9685df28c379aecffbc636873a0",
+    "source_basis": "242a91eab9e544e3f8244e3c745623f865adc27b",
+    "source_tree": "e5752f7583e1ea0603fddc1715a8fc0ad8d25056",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,7 +600,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "ff4efbb24d0f48bec83130822430c029ef575a7e",
+      "commit": "242a91eab9e544e3f8244e3c745623f865adc27b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -610,13 +611,7 @@
       "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
       "run_id": 48105875737
     },
-    "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance.",
-    "result": "PASS",
-    "tested_head": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
-    "run_id": 48105875737,
-    "job_id": 147617335755,
-    "receipt": "docs/continuation/BROWSER_CI_82_RESULT.json",
-    "disposition": "PASS_CONSUMED_DEMO_PRIMARY_ACTION"
+    "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",
