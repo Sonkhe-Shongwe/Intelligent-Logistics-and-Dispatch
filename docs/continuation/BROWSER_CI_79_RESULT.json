@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-79",
+  "result": "PASS",
+  "tested_head": "82848669fe0b5df43fc7d086f5fb1ede68cd850d",
+  "tested_tree": "20047a11c59560e41a8e4319846b11b57fa89943",
+  "source_basis": "188e7375893e5f7f0ccd05b002bf19798feb647a",
+  "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
+  "run_id": 48087657594,
+  "job_id": 147552436767,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": []
+  },
+  "lazy_reference": "PASS",
+  "lazy_detail": "PASS",
+  "map_noop": "PASS",
+  "map_stable_line": "PASS",
+  "lazy_replay": "PASS",
+  "stable_journey_options": "PASS",
+  "bounded_ledger_api": "PASS",
+  "bounded_ledger_ui": "PASS",
+  "renderer_columns": [
+    "stage",
+    "used_heap_bytes",
+    "total_heap_bytes",
+    "documents",
+    "nodes",
+    "listeners"
+  ],
+  "renderer_samples": [
+    [
+      "anonymous",
+      1292580,
+      2621440,
+      4,
+      4873,
+      186
+    ],
+    [
+      "authenticated",
+      7346072,
+      11534336,
+      8,
+      26631,
+      724
+    ],
+    [
+      "directory",
+      8142536,
+      11534336,
+      8,
+      32579,
+      899
+    ],
+    [
+      "fleet",
+      5675444,
+      12320768,
+      3,
+      32863,
+      864
+    ],
+    [
+      "map",
+      8029472,
+      15990784,
+      3,
+      46131,
+      1408
+    ],
+    [
+      "pace-1",
+      7039088,
+      9175040,
+      3,
+      24871,
+      634
+    ],
+    [
+      "pace-10",
+      7485132,
+      10223616,
+      3,
+      26086,
+      678
+    ],
+    [
+      "pace-60",
+      7023084,
+      12582912,
+      3,
+      24148,
+      594
+    ],
+    [
+      "analytics",
+      6778620,
+      12320768,
+      3,
+      30162,
+      563
+    ],
+    [
+      "logout",
+      6711308,
+      12320768,
+      4,
+      26352,
+      562
+    ]
+  ],
+  "host_columns": [
+    "stage",
+    "private_bytes",
+    "working_set_bytes",
+    "managed_live_bytes",
+    "cumulative_allocated_bytes"
+  ],
+  "host_samples": [
+    [
+      "before-scale-browser",
+      78278656,
+      184303616,
+      22369992,
+      217620960
+    ],
+    [
+      "after-scale-browser",
+      69828608,
+      152092672,
+      8615544,
+      256923016
+    ]
+  ],
+  "host_allocation_delta_bytes": 39302056,
+  "pace": [
+    {
+      "speed": 1,
+      "steps": 1,
+      "committed": 1,
+      "elapsed_ms": 60156
+    },
+    {
+      "speed": 10,
+      "steps": 2,
+      "committed": 2,
+      "elapsed_ms": 12139
+    },
+    {
+      "speed": 60,
+      "steps": 5,
+      "committed": 5,
+      "elapsed_ms": 5166
+    }
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "General UI full page reconstruction/latest reset and scoped lot reconciliation passed. Stale/invalid/access API tests passed; no separate injected UI 409 test. 21 captures generated, not newly inspected. Login nodes 26,631 vs 68,657; 60x 24,148 vs 51,148. Host cumulative allocation 39,302,056 vs 29,713,320 bytes baseline; additional navigation/oracle and unforced GC confound comparisons. No peak/total/physical RAM claim. No owner/road admission.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_BOUNDED_LEDGER_UI_HOSTED_OPTIMISATION_COMPLETE"
+}
