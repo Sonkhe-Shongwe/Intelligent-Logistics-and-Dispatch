@@ -1,7 +1,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const ids=["E01","E02","E03"];
-let token=null,busy=false,current="checking";
+let token=null,busy=false,current="checking",actionOwner=null;
+const workspaceRequests=createWorkspaceRequests({readToken:()=>token});
 const screenNames=new Map([["overview","Operations overview"],["directory","Operations directory"],["fleet","Fleet directory"],["customers","Customer directory"],["dispatch","Event ledger"],["recovery","Recovery & connectivity"]]);
 const inventoryEnabled=document.body.dataset.inventoryEnabled==="true";
 // D242 presentation aliases for exact known seed names and stable IDs only.
@@ -602,7 +603,7 @@ async function openGeographicMap(){
     const epoch=++mapEpoch;const valid=()=>epoch===mapEpoch&&current==="ready"&&!!geography&&!$("intelligence").hidden;
     $("geo-online-panel").hidden=false;$("geo-map-state").textContent="Loading local renderer…";$("geo-open-map").dataset.allowed="false";controls();
     try{
-        const response=await request("/api/map/status");if(!valid())return;if(response.status!==200||!response.data?.renderer)throw Error("Renderer unavailable");
+        const response=await request("/api/map/status");if(!valid()||denied(response))return;if(response.status!==200||!response.data?.renderer)throw Error("Renderer unavailable");
         mapProvider=response.data.provider===true;
         if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
         const module=await import("/operational-map.mjs");if(!valid())return;
@@ -892,7 +893,7 @@ async function openJourneyGeography(){
     const valid=()=>epoch===journeyGeoEpoch&&current==="ready"&&!!simulation&&!!geography&&!$("simulation").hidden;
     $("sim-geo-panel").hidden=false;$("sim-geo-state").textContent="Loading local renderer…";$("sim-geo-open").dataset.allowed="false";controls();
     try{
-        const r=await request("/api/map/status");if(!valid())return;
+        const r=await request("/api/map/status");if(!valid()||denied(r))return;
         if(r.status!==200||!r.data?.renderer)throw Error("Renderer unavailable");
         journeyGeoProvider=r.data.provider===true;
         if(!document.getElementById("map-renderer-css")){const link=document.createElement("link");link.id="map-renderer-css";link.rel="stylesheet";link.href="/map-vendor/maplibre-gl.css";document.head.append(link);}
@@ -1529,16 +1530,17 @@ function mode(next){
     $("signin").hidden=next!=="signin";$("protected").hidden=next!=="ready";$("workspace-nav").hidden=next!=="ready";
     $("logout").hidden=next!=="ready"&&next!=="forbidden";$("unavailable").hidden=next!=="unavailable";$("forbidden").hidden=next!=="forbidden";
     $("access-state").textContent=({checking:"Checking session",signin:"Sign-in required",ready:"Authorised · W1",forbidden:"Permission denied",unavailable:"Service unavailable"})[next];
-    if(next!=="ready"){pendingWorkspaceReview=null;token=null;clear();if(inventoryEnabled){$("opt-start").value="";$("opt-end").value="";paceStop("Clock stopped: no authorised simulation.");}}
+    if(next!=="ready"){workspaceRequests.invalidate();pendingWorkspaceReview=null;token=null;clear();if(inventoryEnabled){$("opt-start").value="";$("opt-end").value="";paceStop("Clock stopped: no authorised simulation.");}}
     renderScreen();
 }
-async function request(path,method="GET",body,csrf=true){
-    const headers={};if(method==="POST"){headers["Content-Type"]="application/json";if(csrf&&token)headers["X-Lap-CSRF"]=token;}
-    const res=await fetch(path,{method,credentials:"same-origin",cache:"no-store",headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(5000)});
-    const data=res.headers.get("content-type")?.includes("application/json")?await res.json():null;
-    return {status:res.status,data};
+function request(path,method="GET",body,csrf=true){
+    return workspaceRequests.request(actionOwner??workspaceRequests.capture(),path,method,body,csrf);
 }
-async function refreshToken(){const r=await request("/csrf");if(r.status!==200||typeof r.data?.token!=="string"||!r.data.token)throw Error("CSRF unavailable");token=r.data.token;}
+async function refreshToken(){
+    const r=await request("/csrf");
+    if(r.stale||r.status!==200||typeof r.data?.token!=="string"||!r.data.token)throw Error("CSRF unavailable");
+    token=r.data.token;
+}
 function render(s){
     if(!s||!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>3||!Number.isInteger(s.stock)||s.stock<0||!Number.isInteger(s.tick)||!Number.isInteger(s.ledger)||s.ledger!==s.cursor||s.audit!==s.cursor||s.receipts!==s.cursor||s.outbox!==s.cursor||typeof s.digest!=="string"||!/^[0-9a-f]{64}$/i.test(s.digest))throw Error("Invalid server state");
     $("stock").textContent=s.stock;$("cursor").textContent=s.cursor;$("tick").textContent=s.tick;
@@ -1550,6 +1552,7 @@ function render(s){
     $("state").textContent=JSON.stringify(s,null,2);mode("ready");
 }
 function denied(r){
+    if(r.stale)return true;
     if(r.status===401){const hadSession=current==="ready"||current==="forbidden";mode("signin");status(hadSession?"Session ended. Sign in again.":"Sign in to access local operations.","warning");return true;}
     if(r.status===403){mode("forbidden");status("Workspace permission denied. No operational data displayed.","warning");return true;}
     return false;
@@ -1579,17 +1582,23 @@ async function show(message="Workspace state refreshed.",tone="success"){
     if(inventoryEnabled&&current==="ready"&&simulation&&geography&&towerActiveJourneys().some(j=>j.plan===selectedJourney)){ $("tower-journey").value=selectedJourney; if(!$("intelligence").hidden)renderGeography(); }
 }
 function controls(){document.querySelectorAll("button").forEach(el=>{el.disabled=busy||el.dataset.allowed==="false";});$("user").disabled=busy;$("password").disabled=busy;if(inventoryEnabled)$("protected").setAttribute("aria-busy",String(busy));}
-async function action(fn){if(busy)return;busy=true;controls();try{await fn();}catch{mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}finally{busy=false;controls();}}
-$("login").addEventListener("submit",ev=>{ev.preventDefault();action(async()=>{try{await refreshToken();const r=await request("/login","POST",{user:$("user").value,password:$("password").value});if(r.status===204){await refreshToken();await show("Signed in to workspace W1.");}else if(r.status===401||r.status===403){mode("signin");status("Sign-in unsuccessful. Check credentials or try again after lockout.","warning");}else{mode("unavailable");status("Sign-in service unavailable: HTTP "+r.status,"error");}}finally{$("password").value="";}});});
-$("logout").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/logout","POST",{});if(r.status===204||r.status===401){mode("signin");status("Signed out.");}else{mode("unavailable");status("Sign-out not confirmed. Check connection.","error");}}));
+async function action(fn){
+    if(busy)return;
+    const owner=workspaceRequests.capture();actionOwner=owner;busy=true;controls();
+    try{await fn();}
+    catch{if(workspaceRequests.isCurrent(owner)){mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}}
+    finally{actionOwner=null;busy=false;controls();}
+}
+$("login").addEventListener("submit",ev=>{ev.preventDefault();action(async()=>{try{await refreshToken();const r=await request("/login","POST",{user:$("user").value,password:$("password").value});if(r.stale)return;if(r.status===204){await refreshToken();await show("Signed in to workspace W1.");}else if(r.status===401||r.status===403){mode("signin");status("Sign-in unsuccessful. Check credentials or try again after lockout.","warning");}else{mode("unavailable");status("Sign-in service unavailable: HTTP "+r.status,"error");}}finally{$("password").value="";}});});
+$("logout").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/logout","POST",{});if(r.stale)return;if(r.status===204||r.status===401){mode("signin");status("Signed out.");}else{mode("unavailable");status("Sign-out not confirmed. Check connection.","error");}}));
 $("retry").addEventListener("click",()=>action(()=>show()));
 $("check-access").addEventListener("click",()=>action(()=>show()));
 $("read").addEventListener("click",()=>action(()=>show()));
 $("directory-refresh").addEventListener("click",()=>action(async()=>{clearDirectory("Loading directory…");await show();}));
 $("fleet-refresh").addEventListener("click",()=>action(async()=>{clearFleet("Loading fleet…");await show();}));
 $("customer-refresh").addEventListener("click",()=>action(async()=>{clearCustomers("Loading customers…");await show();}));
-$("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
-$("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
+$("denial").addEventListener("click",()=>action(async()=>{const r=await request("/api/state/W2");if(r.stale)return;if(r.status===401){denied(r);return;}await show("Denied workspace response: HTTP "+r.status,r.status===403?"warning":"error");}));
+$("no-csrf").addEventListener("click",()=>action(async()=>{const r=await request("/api/step/W1","POST",{eventId:"E01",quantity:3},false);if(r.stale)return;if(r.status===401){denied(r);return;}await show("Missing CSRF response: HTTP "+r.status,r.status===403?"warning":"error");}));
 document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.id,quantity:Number(el.dataset.quantity)});if(denied(r))return;await show("Event response: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200?"success":r.status===409?"warning":"error");})));
 document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
@@ -1602,7 +1611,7 @@ if(inventoryEnabled){
         const plan=$("bi-cost-plan").value,body={id:crypto.randomUUID(),plan,expectedVersion:latestCost(plan)?.version??0,confirmed:true};
         for(const [id,key,factor] of biCostFields){const value=$(id).value;body[key]=value===""?null:Math.round(Number(value)*factor);}
         action(async()=>{await refreshToken();const r=await request("/api/analytics/W1/cost","POST",body);if(denied(r))return;
-            await loadAnalytics();$("bi-cost-status").textContent=r.status===200?"Cost scenario version recorded.":"Cost scenario not saved: "+(r.data?.outcome??"unavailable")+". Review refreshed version.";});
+            await loadAnalytics();if(current!=="ready")return;$("bi-cost-status").textContent=r.status===200?"Cost scenario version recorded.":"Cost scenario not saved: "+(r.data?.outcome??"unavailable")+". Review refreshed version.";});
     });
     $("bi-export-costs").addEventListener("click",()=>exportAnalytics(biCostHeaders,biCostRows,"cost-scenario-versions"));
     $("bi-export-recovery").addEventListener("click",()=>exportAnalytics(biRecoveryHeaders,biRecoveryRows,"breakdown-recovery"));

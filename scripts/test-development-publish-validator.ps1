@@ -20,10 +20,10 @@ try{
     foreach($name in @('RecoveryProof.exe','RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.runtimeconfig.json','e_sqlite3.dll')){
         [IO.File]::WriteAllBytes((Join-Path $root $name),[byte[]]@(1))
     }
-    foreach($name in @('fixture.json','web/index.html','web/ui.css','web/ui.js','web/operational-map.mjs')){
+    foreach($name in @('fixture.json','web/index.html','web/ui.css','web/ui.js','web/workspace-requests.js','web/operational-map.mjs')){
         Copy-Item -LiteralPath (Join-Path $source $name) -Destination (Join-Path $root $name)
     }
-    Assert-Case 'complete' 0 'PUBLISH_LAYOUT_PASS core=5 content=5'
+    Assert-Case 'complete' 0 'PUBLISH_LAYOUT_PASS core=5 content=6'
     $map=Join-Path $root 'web/operational-map.mjs'
     Move-Item -LiteralPath $map -Destination ($map+'.held')
     Assert-Case 'missing' 1 'PUBLISH_HELD missing web/operational-map.mjs'
@@ -35,7 +35,7 @@ try{
     [IO.File]::AppendAllText($map,' ')
     Assert-Case 'modified' 1 'PUBLISH_HELD content mismatch web/operational-map.mjs'
     Copy-Item -LiteralPath (Join-Path $source 'web/operational-map.mjs') -Destination $map -Force
-    Assert-Case 'restored' 0 'PUBLISH_LAYOUT_PASS core=5 content=5'
+    Assert-Case 'restored' 0 'PUBLISH_LAYOUT_PASS core=5 content=6'
     Write-Output 'P6_VALIDATOR_ISOLATED_PASS cases=5 restore=NOT_RUN compile=NOT_RUN application=NOT_RUN'
 }finally{
     Remove-Item -LiteralPath $root -Recurse -Force

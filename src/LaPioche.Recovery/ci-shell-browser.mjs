@@ -761,6 +761,22 @@ try {
         const mxReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>mxReload,"MX01_DEEP_LINK_RELOAD");
         await waitExpr(screenIs("analytics")+' && '+idle+' && !document.getElementById("bi-cost-confirm").checked && document.getElementById("bi-demand").textContent!=="—"',"MX01_DEEP_LINK_AUTHORISED");
         console.log("MX01_DEEP_LINK_PASS");
+        // Delayed real snapshot + synthetic map denial while action is in flight.
+        // No material command, no provider traffic; reauthorise and compare server facts.
+        stage="MX02_REQUEST_ISOLATION";
+        const requestFacts=await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))');
+        await evaluate('window.__mxOriginalFetch=window.fetch;window.__mxRelease=null;window.fetch=(path,options)=>path==="/api/analytics/W1"?window.__mxOriginalFetch(path,options).then(r=>new Promise(resolve=>{window.__mxRelease=()=>resolve(r)})):path==="/api/map/status"?Promise.resolve(new Response(null,{status:403})):window.__mxOriginalFetch(path,options)');
+        try{
+            await click("bi-refresh");await waitExpr('typeof window.__mxRelease==="function" && !('+idle+')',"MX02_DELAYED_SNAPSHOT");
+            await evaluate('document.querySelector(\\\'#workspace-nav a[href="#intelligence"]\\\').click()');
+            await waitExpr(visible("forbidden")+' && document.getElementById("protected").hidden',"MX02_MAP_DENIAL");
+            await evaluate('window.__mxRelease()');
+            await waitExpr(idle+' && '+visible("forbidden")+' && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("status").textContent.includes("permission denied")',"MX02_STALE_SNAPSHOT_DISCARDED");
+        }finally{await evaluate('window.fetch=window.__mxOriginalFetch;delete window.__mxOriginalFetch;delete window.__mxRelease')}
+        await click("check-access");
+        await waitExpr(visible("protected")+' && '+idle,"MX02_REAUTHORISE");
+        need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))')===requestFacts,"MX02_SERVER_FACTS_UNCHANGED");
+        console.log("MX02_REQUEST_ISOLATION_PASS");
         await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0 && document.getElementById("tower-journey").options.length===0 && document.getElementById("resource-facility").options.length===0 && document.getElementById("stock-filter-lot").options.length===0 && document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas")',"OP_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.status)')===401,"OP_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"OP_NETWORK_OR_JS_EXCEPTION");

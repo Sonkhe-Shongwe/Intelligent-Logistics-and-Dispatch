@@ -188,6 +188,7 @@ static class Program
                 html=html.Replace("<strong>Basemap: unavailable</strong><p>Online map display is not enabled in this runtime. Local views remain available where supported.</p>","<strong>Basemap: on demand</strong><p>Operational geography may load the approved online basemap when requested. Local coordinate view remains available.</p>");
             return Results.Content(html,"text/html; charset=utf-8");
         });
+        app.MapGet("/workspace-requests.js",()=>Results.File(Path.Combine(webRoot,"workspace-requests.js"),"application/javascript"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
         app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
         if(operational){
