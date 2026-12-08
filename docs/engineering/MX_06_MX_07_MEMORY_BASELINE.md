@@ -71,3 +71,6 @@ Prepared numeric-only Windows sampler and consolidated stage/evidence matrix in 
 
 
 D246 [A1 observed](../continuation/D246_PHYSICAL_A1_OBSERVATION.json): first real baseline/host/authenticated samples; no peak, physical scale or router acceptance. A2 navigation active.
+
+
+D246 [A2 navigation observed](../continuation/D246_PHYSICAL_A2_OBSERVATION.json): seven of twelve samples fully visible, 1.420–1.557 GB available, one transient paging input spike; physical scale and responsiveness still unverified. No new source or score.
