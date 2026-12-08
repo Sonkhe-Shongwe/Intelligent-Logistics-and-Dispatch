@@ -446,6 +446,11 @@ body[data-inventory-enabled="true"] .intro h1{width:fit-content;max-width:100%;o
 #opt-results .dispatch-decision{margin:.35rem 0 .5rem;padding:.45rem .65rem}
 #opt-results .dispatch-decision h4{margin:0 0 .15rem}
 #opt-results .strategy-cards{margin:.5rem 0}
+/* Decision-first preview: preserve status, provenance, headings and readable controls. */
+#tower-planning:has(#opt-results:not([hidden])) #opt-feedback{margin:.25rem 0 .35rem;font-size:.85rem;line-height:1.45;overflow-wrap:anywhere}
+#tower-planning #opt-results{margin:.35rem 0 .9rem}
+#tower-planning #opt-results>h3{margin:.35rem 0 .2rem}
+#tower-planning #opt-results .dispatch-decision{margin:.2rem 0 .4rem}
 #opt-trips td:nth-child(-n+3),#opt-unserved td:first-child{overflow-wrap:anywhere;min-width:115px}
 .strategy-card h4:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 

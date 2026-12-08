@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DIRECT-DISPATCH-PREVIEW-CI92",
-    "parent_sha": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
+    "id": "PACKAGE-02-CI92-CONSUMED-DECISION-HEADROOM",
+    "parent_sha": "2006f1ccd05f7e9e694094ff2038eb07e5354e16",
     "date": "2026-12-08",
-    "scope": "Request hosted verification of transparent preview basis and zero-entry read-only preparation after CI91 consumption.",
+    "scope": "CI92 direct zero-entry preview verified and two comparison images inspected; scoped decision-first layout refinement and stronger headroom check source ready.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-DIRECT-DISPATCH-PREVIEW-BASIS",
+    "id": "PACKAGE-02-DISPATCH-DECISION-HEADROOM",
     "status": "READY",
-    "scope": "Show exact comparison horizon and cost assumptions after advanced settings collapse; measure direct read-only Prepare path and preserve full assisted publication and explicit approval tests.",
-    "next_action": "Reconcile CI92 first-attempt result, seven scripted receipts, direct request and visible assumption parity, read-only snapshot, invalidation and retained full assisted publication. Inspect both comparison captures; preserve layout thresholds. No matched human credit.",
+    "scope": "Reduce excessive vertical spacing in active comparison status/results without hiding provenance or reducing control sizes. Preserve first-view baseline, target cardsTop <=640 and all seven task, keyboard, accessibility and material guards.",
+    "next_action": "Request eligible Browser CI93 against changed source; reconcile exact first attempt and layout metric, inspect both actual comparison images, preserve existing thresholds and compare against CI92 cardsTop 663.984375. No matched human acceptance.",
     "read": [
+      "docs/continuation/BROWSER_CI_92_RESULT.json",
       "docs/continuation/BROWSER_CI_91_RESULT.json",
       "docs/continuation/BROWSER_CI_90_RESULT.json",
       "docs/continuation/BROWSER_CI_89_RESULT.json",
@@ -207,7 +208,9 @@
       "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification.",
       "CI91 exact first attempt PASS, T1_TOWER 1 action/126ms/46ms subsequent oracle, T1_JOURNEY 2 actions/235ms; 64/48 retained, 14 visual states, actual active tower image inspected. No score change.",
       "Added exact accepted preview basis to existing comparison decision paragraph; direct one-action zero-field read-only Prepare observation with independent window/rate/price request parity, visible collapsed settings basis, planning/simulation parity and cleared stale basis. Retained full assisted publish path. UI JS and adapted browser JS syntax PASS; runtime pending.",
-      "CI92 requested after CI91 consumption and fresh public standard runner/no competing run verification."
+      "CI92 requested after CI91 consumption and fresh public standard runner/no competing run verification.",
+      "CI92 exact first attempt PASS, direct preview one action/zero assignments/107ms and 203ms oracle; seven full-task records, 64/48 retained, 14 visual states; two actual comparison images inspected; desktop cardsTop 663.984375 at 768 viewport, 4.015625px headroom. No acceptance movement.",
+      "Scoped preview spacing and stronger <=640 desktop cardsTop target prepared; exact visible provenance and basis and page overflow guard retained. Adapted browser JS syntax and CSS brace balance PASS; new runtime/layout NOT_RUN."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
@@ -595,7 +598,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-92",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -621,7 +624,13 @@
       "tested_head": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
       "run_id": 48125558284
     },
-    "scope": "Transparent accepted dispatch preview assumptions, independent one-action zero-entry read-only Prepare path, exact request basis and invalidation, retained full assisted publication and existing regression and accessibility tests."
+    "scope": "Transparent accepted dispatch preview assumptions, independent one-action zero-entry read-only Prepare path, exact request basis and invalidation, retained full assisted publication and existing regression and accessibility tests.",
+    "result": "PASS",
+    "tested_head": "2006f1ccd05f7e9e694094ff2038eb07e5354e16",
+    "run_id": 48127502747,
+    "job_id": 147694401019,
+    "receipt": "docs/continuation/BROWSER_CI_92_RESULT.json",
+    "disposition": "PASS_CONSUMED_DIRECT_PREVIEW"
   },
   "milestone_ci": {
     "authority": "D-220",
