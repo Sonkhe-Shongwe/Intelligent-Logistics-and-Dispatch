@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-51-CI40-REQUEST",
-    "parent_sha": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+    "id": "PINNACLE-SLICE-51-CI40-DIAGNOSED",
+    "parent_sha": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
     "date": "2026-12-08",
-    "scope": "One existing R0 browser lane requested for slice 51; terminal runtime/visual verification pending.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "Consume CI40 failed viewport evidence; compact clock presentation only; unchanged acceptance assertions; runtime pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,12 +185,12 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Reconcile BROWSER-CI-40 terminal result, seven E1 metrics, layout/clock parity and actual synthetic render captures before another source change or retry; compare CI39, continue integrated refinement under D243. No owner rebuild or material admission.",
+    "next_action": "Request single existing R0 Browser CI41 for compact clock correction, reconcile exact viewport baselines, seven E1 segments, all regression groups and actual captures; no owner build or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/continuation/BROWSER_CI_39_RESULT.json",
+      "docs/continuation/BROWSER_CI_40_RESULT.json",
       "docs/engineering/PINNACLE_MAP_FIRST_SLICE_51.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/PROJECT_STATUS_CURRENT.md"
@@ -203,10 +203,11 @@
       "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift.",
       "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes.",
       "Browser CI38 terminal PASS consumed; 28 retained checks, 7 operational, 5 scale, 8 multi groups, three oracles. Zero E1 measurements in published log due to C# output allowlist; fixed narrow typed relay and required exact expected records after passing groups. No E1 or phase credit.",
-      "CI39 PASS consumed: all seven bounded scripted task segments verified; slice 51 map/clock/inbox source prepared, no runtime or acceptance credit."
+      "CI39 PASS consumed: all seven bounded scripted task segments verified; slice 51 map/clock/inbox source prepared, no runtime or acceptance credit.",
+      "CI40 FAIL consumed at exact HEAD; 28 retained pass, two actual captures reviewed, initial visible map regression 16/27 px. Compact four-column clock feedback and controls, responsive fallback; assertions untouched, no acceptance credit."
     ],
     "history": {
-      "commit": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+      "commit": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -573,7 +574,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-40",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -591,7 +592,13 @@
       "commit": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
+    "run_id": 47990479088,
+    "job_id": 147221258157,
+    "receipt": "docs/continuation/BROWSER_CI_40_RESULT.json",
+    "disposition": "FAIL_CONSUMED_VIEWPORT_REGRESSION"
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -480,7 +480,7 @@ body[data-inventory-enabled="true"].tower-active .sidebar{background:#101f32;col
 body[data-inventory-enabled="true"].tower-active .sidebar nav a[aria-current="page"]{background:#254762;border-left-color:#64c5bd}
 body[data-inventory-enabled="true"].tower-active main{max-width:1500px}
 .tower-heading{padding:0 .1rem}.tower-heading p{color:#455a6d}
-#tower-clock-slot{margin:0 0 .6rem;background:#152b40;border:1px solid #152b40;color:#f2f7fb;border-radius:10px;padding:.42rem .65rem;box-shadow:0 3px 10px #152b4012}
+#tower-clock-slot{margin:0 0 .4rem;background:#152b40;border:1px solid #152b40;color:#f2f7fb;border-radius:10px;padding:.32rem .55rem;box-shadow:0 3px 10px #152b4012}
 .clock-readout{display:grid;gap:.05rem;flex:none;min-width:142px}
 .clock-readout>span{font-size:.67rem;letter-spacing:.025em;color:var(--muted)}
 .clock-readout>div{display:flex;gap:.45rem;align-items:baseline}
@@ -488,16 +488,23 @@ body[data-inventory-enabled="true"].tower-active main{max-width:1500px}
 #sim-clock-mode{font-size:.72rem;font-weight:650}
 #tower-clock-slot .clock-readout>span,#tower-clock-slot .clock-help summary{color:#cbdce9}
 #tower-clock-slot #sim-clock-mode{color:#8fe1cf}
-#tower-clock-slot #clock-controls{display:grid;grid-template-columns:minmax(142px,auto) minmax(0,1fr) minmax(0,1.25fr);gap:.3rem .55rem;align-items:center}
-#tower-clock-slot #clock-controls form{margin:0!important;gap:.25rem;flex-wrap:wrap;align-items:center;min-width:0}
+#tower-clock-slot #clock-controls{display:flex;flex-wrap:wrap;gap:.3rem .55rem;align-items:center}
+#clock-controls .clock-feedback{flex:1 1 190px;min-width:0;display:grid;gap:.08rem;align-content:center}
+#tower-clock-slot .clock-readout{min-width:100px}
+@media(min-width:980px){
+  #tower-clock-slot #clock-controls{display:grid;grid-template-columns:minmax(100px,.65fr) minmax(150px,.9fr) minmax(180px,1fr) minmax(0,1.25fr);gap:.25rem .45rem}
+  #tower-clock-slot #clock-controls form{flex-wrap:nowrap}
+  #tower-clock-slot #clock-controls .clock-feedback:has(.clock-help[open]){grid-column:1/-1}
+}
+#tower-clock-slot #clock-controls form{margin:0!important;gap:.25rem;align-items:center;min-width:0}
 #tower-clock-slot #clock-controls form label{font-size:.7rem;color:#e8f1f8;flex:0 1 auto;gap:.3rem}
 #tower-clock-slot #clock-controls form select{min-height:32px;min-width:52px;padding:.2rem .35rem;font-size:.78rem}
 #tower-clock-slot #clock-controls button{font-size:.76rem;min-height:32px;padding:.25rem .5rem;border-radius:5px}
 #tower-clock-slot #sim-run{background:#11665c;color:white;border-color:#5ca99d}
 #tower-clock-slot #sim-run:hover:not(:disabled){background:#0a4f47}
-#tower-clock-slot #sim-pace-status{grid-column:1/3;line-height:1.3;color:#e5eef5;font-size:.72rem;overflow-wrap:anywhere}
-#tower-clock-slot .clock-help{grid-column:3;justify-self:end;margin:0}
-#tower-clock-slot .clock-help[open]{grid-column:1/-1;justify-self:stretch}
+#tower-clock-slot #sim-pace-status{line-height:1.25;color:#e5eef5;font-size:.72rem;overflow-wrap:anywhere}
+#tower-clock-slot .clock-help{justify-self:start;margin:0;line-height:1.1}
+#tower-clock-slot .clock-help[open]{justify-self:stretch}
 #tower-clock-slot .clock-help p{color:#e5eef5}
 #tower-clock-slot :is(button,select,summary):focus-visible{outline:3px solid #7fe1cf;outline-offset:2px}
 .tower-grid{gap:.65rem;grid-template-columns:minmax(0,1fr) minmax(210px,262px);align-items:start}
@@ -516,5 +523,5 @@ body[data-inventory-enabled="true"].tower-active main{max-width:1500px}
 .tower-exceptions[open] .tower-exception-row a{color:#18578c}
 .tower-network-summary{margin:.7rem 0 .5rem}.tower-network-summary h3{font-size:.86rem;color:#42596d;margin:0 0 .35rem}
 #tower-metrics .metric{box-shadow:none;background:#f8fafc;border-color:#d2dee8}
-@media(min-width:851px) and (max-width:1150px){.tower-grid{grid-template-columns:minmax(0,1fr) minmax(190px,215px)}#tower-clock-slot #clock-controls{grid-template-columns:minmax(110px,auto) minmax(0,1fr) minmax(0,1.2fr)}.clock-readout{min-width:110px}#tower-clock-slot #clock-controls form label{flex:1 1 100%}}
+@media(min-width:851px) and (max-width:1150px){.tower-grid{grid-template-columns:minmax(0,1fr) minmax(190px,215px)}}
 @media(max-width:850px){.tower-grid{grid-template-columns:1fr}#tower-clock-slot #clock-controls{display:flex;flex-wrap:wrap;gap:.45rem}#tower-clock-slot #clock-controls form{flex:1 1 180px}#tower-clock-slot #sim-pace-status{flex:1 1 160px}#tower-clock-slot .clock-help{flex:0 1 auto}.tower-map-surface #geo-basemap{height:clamp(300px,55vh,550px)}.tower-local #geo-map{min-height:250px}}

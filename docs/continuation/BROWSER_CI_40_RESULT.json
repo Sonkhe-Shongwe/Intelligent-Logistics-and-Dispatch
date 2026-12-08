@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-40",
+  "result": "FAIL",
+  "tested_head": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
+  "source_basis": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+  "source_tree": "75882dc62b12f395ec6250d761c9edd334d142ab",
+  "run_id": 47990479088,
+  "job_id": 147221258157,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "restore": "PASS",
+  "compile": "PASS",
+  "application_syntax": {
+    "web/ui.js": "PASS",
+    "web/operational-map.mjs": "PASS"
+  },
+  "retained_checks": 28,
+  "operational_groups_completed": 0,
+  "scale_groups_completed": 0,
+  "multi_groups_completed": 0,
+  "first_failure": "D203_SHELL_HELD O01_NAVIGATION_REFLOW OP_MAP_FIRST_VIEWPORT_1366",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 287,
+      "mapHeight": 420,
+      "visibleMap": 313,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 313,
+      "mapHeight": 420,
+      "visibleMap": 287,
+      "overflow": false
+    }
+  ],
+  "baseline_visible_delta_px": [
+    -16,
+    -27
+  ],
+  "visual": {
+    "captured": 2,
+    "expected": 10,
+    "review": "Both complete JPEGs reconstructed in ordered chunks and actually inspected. Wide clock status row adds height; narrow form labels forced full rows, wrapping actions; map and selectors visible but reduced map viewport. Local coordinate overlay only, not live basemap."
+  },
+  "e1_baseline": {
+    "result": "NOT_RUN",
+    "segments": 0
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "FAIL_CONSUMED_VIEWPORT_REGRESSION",
+  "additional_expenditure_zar": 0
+}
