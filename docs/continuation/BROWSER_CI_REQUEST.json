@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-68",
-  "source_basis": "840ece26cd81e32265cdb1ffe1424fb3098eddcd",
-  "source_tree": "fc28a4d5932c71e3d8b0ac26ee9e09a4508a1686",
-  "scope": "MX-06 isolated synthetic directed path/matrix and cumulative committed-metre split contract, 15 grouped cases; retain existing projection/browser checks and 21 captures. No real road route, provider acquisition/traffic, production UI/transaction changes or E4 acceptance claim.",
+  "request_id": "BROWSER-CI-69",
+  "source_basis": "edac1bbe8e58b24b551aa3a1a22bd0770755f1cd",
+  "source_tree": "4e6c87bdb1fe5e5a0ab2cbf0d209bbc4e640a95b",
+  "scope": "MX-06 isolated synthetic ordered itinerary, committed multi-leg progress and cargo-preserving recovery predicates, 16 grouped checks; retain prior contract/browser regression and 21 captures. No provider traffic, acquisition, actual road route, production integration or E4 acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

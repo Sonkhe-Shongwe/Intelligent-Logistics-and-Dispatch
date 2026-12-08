@@ -63,3 +63,5 @@ CI65 consumed PASS, [receipt](BROWSER_CI_65_RESULT.json). MX-05 outcome runtime 
 CI66 consumed PASS: E7-03/E7-04 accepted (+1.60 overall pp), E7 4/5, overall 66.2191%. [Receipt](BROWSER_CI_66_RESULT.json). Independent normal/empty/stale/multi/scale oracle source ready; CI67 requested for E7-05. No new original exit, no physical or routing admission.
 
 CI67 consumed PASS: E7-05 accepted (+0.80 overall pp); MX-05 complete, overall 67.0191%. [Receipt](BROWSER_CI_67_RESULT.json). MX-06 active, [directed fixture preparation](../engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md), CI68 requested. Actual routing admission/rights/provider/physical gates held; no E4 credit.
+
+CI68 consumed PASS, [receipt](BROWSER_CI_68_RESULT.json), synthetic directed geometry only. Ordered itinerary/version and cargo-preserving recovery fixture preparation complete at source scope; CI69 requested. Current public documentation refreshed; specific routing engine acquisition/admission and actual road/physical evidence held. Avoid isolated fixture churn after CI69; progress independent authorised MX-07 work if admission remains held. Overall 67.0191% unchanged.

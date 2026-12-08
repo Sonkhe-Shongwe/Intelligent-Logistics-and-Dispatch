@@ -87,7 +87,7 @@ The original 20 rows are retained exactly for traceability and existing document
 
 D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) governs evidence and rebaselining. [Macro execution plan](continuation/MACRO_EXECUTION_V2.md) groups outstanding activities without changing their criteria or weights. No new material scope or release certification. Prior evidence and former intermediate scorecard text preserved at the [immutable pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md).
 
-[CI67](continuation/BROWSER_CI_67_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 33 focused cases, normal/stale/scale independent analytics reconciliation and paired multi-stop PASS; 21 captures, CI66 six actual analytics renders retained. MX-05 complete; CI64 resource review retained. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed E5-05 independent restart evidence; [Integration CI22](continuation/INTEGRATION_CI_22_RESULT.json) verifies E6-04 role/validation and E6-05 partial restart/legacy parity. E2-04 actual zoom/control contrast held.
+[CI68](continuation/BROWSER_CI_68_RESULT.json) is latest consumed browser result: 48 focused cases including 15 synthetic directed path groups, retained browser regression and three server oracles, 21 captures generated. CI67 MX-05 completion and CI66 six actual analytics renders retained. CI64 resource visual review retained. Integration CI22 role/restart evidence retained. E2-04 actual zoom/control contrast held.
 
 ## D244 uniform accountability v1.0
 
@@ -128,9 +128,9 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E3-04 Failure contracts | Verify stale, cancelled, loading, denied and unavailable responses cannot overwrite or leak current authorised state. | PASS | 2.40 / 0.96 | [CI54](continuation/BROWSER_CI_54_RESULT.json): Eight transport cases, logical generation cancellation, delayed snapshot after permission loss, reauthorised parity, retained loading/unavailable/denied/no-replay checks. |
 | E3-05 Migration and regression | Locked build, changed-workflow regression and non-destructive rollback preserving existing records. | PASS | 2.40 / 0.96 | [CI55](continuation/BROWSER_CI_55_RESULT.json): Locked compile, retained browser regression and pinned prior UI script rollback/restoration with unchanged synthetic server records; no schema migration, binary/database downgrade or deployment. |
 | E4-01 Routing admission | Exact approved R0 engine/provider, rights, restrictions, retention and typed directed geometry contract. | OPEN | 3.60 / 1.44 | [MX-06](engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md) synthetic contract preparation; actual engine/provider rights, approval and restriction evidence held. |
-| E4-02 Geometry and matrix parity | Verify direction, distance, duration, endpoints, profile/version and matrix parity on SA fixture. | OPEN | 3.60 / 1.44 | Invented geometry and matrix contract source ready; no actual road fixture or admitted provider evidence. CI68 pending. |
-| E4-03 Path-following movement | Verify cumulative-distance position and completed/remaining path against committed progress; no animation writes. | OPEN | 3.60 / 1.44 | Isolated synthetic path split by supplied committed metres, no application integration; CI68 pending. |
-| E4-04 Multi-stop and reroute | Verify versioned road paths through pauses, handover and reroute, conserving leg order and cargo. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E4-02 Geometry and matrix parity | Verify direction, distance, duration, endpoints, profile/version and matrix parity on SA fixture. | OPEN | 3.60 / 1.44 | CI68 synthetic geometry/matrix contract PASS; no actual road fixture or admitted provider evidence. |
+| E4-03 Path-following movement | Verify cumulative-distance position and completed/remaining path against committed progress; no animation writes. | OPEN | 3.60 / 1.44 | CI68 isolated committed-distance split PASS; multi-leg committed progress source ready, CI69 pending; no application integration. |
+| E4-04 Multi-stop and reroute | Verify versioned road paths through pauses, handover and reroute, conserving leg order and cargo. | OPEN | 3.60 / 1.44 | Synthetic ordered legs/version and cargo-preserving handover predicate source ready; CI69 pending; actual reroute and road evidence held. |
 | E4-05 Degraded and physical routing | Actual bounded provider/device evidence, unknown restrictions fail closed, attribution, no paid fallback. | OPEN | 3.60 / 1.44 | Evidence pending |
 | E5-01 Assisted draft | Read-only draft, input invalidation, explicit publication and unchanged preapproval facts. | PASS | 3.60 / 1.44 | [CI42](continuation/BROWSER_CI_42_RESULT.json) |
 | E5-02 Departure and custody assistance | Exact departure facts, explicit quantity helper, projected custody, stale confirmation clearing, no preapproval mutation. | PASS | 3.60 / 1.44 | [CI43](continuation/BROWSER_CI_43_RESULT.json), [CI45](continuation/BROWSER_CI_45_RESULT.json) |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI67 consumed PASS; E7-05 accepted +0.80 overall pp; E7 complete |
+| Completed since prior checkpoint | CI68 consumed PASS; synthetic directed path contract verified; no new acceptance |
 | Active package | MX-06 road routing and movement E4-01–E4-05 +7.20 potential; residual E2-04 +0.96 |
-| Current steps | MX-06 synthetic directed path/committed distance fixture contract source ready; CI68 requested; routing admission held |
-| Movement | Original 69.5652% unchanged; Pinnacle 61.20→63.20% (+2.00 pp); E7 80→100%; overall 66.2191→67.0191% (+0.80 pp); no rebaseline |
-| Source and verification | CI67 exact runtime PASS, CI66 visual review retained; MX-06 fifteen grouped new and eighteen retained adapted projection cases PASS; CI68 actual Node/compile/regression pending |
+| Current steps | MX-06 synthetic ordered itinerary and recovery contracts source ready; CI69 requested; actual routing admission decision held |
+| Movement | Original 69.5652%, Pinnacle 63.20%, E4 0%, overall 67.0191% unchanged; no rebaseline |
+| Source and verification | CI68 actual runtime PASS; sixteen grouped new and 33 retained adapted projection cases PASS; CI69 pending; no actual road route |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 
