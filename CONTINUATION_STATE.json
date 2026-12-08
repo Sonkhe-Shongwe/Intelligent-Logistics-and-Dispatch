@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DISPATCH-IC25",
-    "parent_sha": "fe28535f1a42d063115ba0fe153a442777a0db3a",
+    "id": "PACKAGE-02-IC25-ZOOM-SOURCE",
+    "parent_sha": "05125342c963f64be70808fe459ce67e389dbc3e",
     "date": "2026-12-08",
-    "scope": "IC25 requested after CI82 terminal reconciliation; three new independent dispatch groups and retained suite pending.",
+    "scope": "IC25 consumed PASS; independent browser-native 200% zoom profile probe prepared, runtime unverified.",
     "state": "HELD"
   },
   "phase": {
@@ -182,25 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-DISPATCH-ORACLES-VERIFY",
+    "id": "PACKAGE-02-NATIVE-ZOOM-VERIFY",
     "status": "READY",
-    "scope": "Independent concurrent dispatch allocation, exact fuel/price history and reservation/cancellation parity synthetic regression; existing UI CI82 consumed.",
-    "next_action": "Reconcile first-attempt IC25 exact source, require all three PACKAGE02_DISPATCH_PASS markers and retained integration/process checks. Diagnose failures; update original clause index with verified evidence only. Continue remaining developer-verifiable accessibility/domain gaps without routine owner tests.",
+    "scope": "Five-area actual browser page zoom, sampled control contrast, trusted return focus, reduced motion and read-only parity in isolated Chrome profile.",
+    "next_action": "Request next eligible Browser CI83 on exact new source, retain all 48 groups and existing markers; require MX_PAGE_ZOOM_PASS and geometry/result markers, inspect actual captures. If preference not applied, diagnose actual geometry rather than substitute CSS width/pinch. No owner testing; no acceptance credit before full criteria.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
+      "docs/continuation/INTEGRATION_CI_25_RESULT.json",
       "docs/continuation/BROWSER_CI_82_RESULT.json",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md",
-      "docs/continuation/INTEGRATION_CI_24_RESULT.json"
+      "docs/continuation/MACRO_EXECUTION_V2.md"
     ],
     "after": [
-      "CI82 exact first attempt PASS, 64 contracts / 48 groups / 21 captures / four actual tower views inspected; no acceptance movement.",
-      "Three new integration regression groups prepared in isolated fixture copy; original six groups retained. No product source change beyond tested CI82, no schema/authority change. C# compile/runtime pending.",
-      "IC25 requested on existing public standard runner, zero conflicting active runs; no paid fallback."
+      "IC25 verified three new and retained six gate groups; exact fuel, price history, same-resource/order races and independent process PASS; no new earned acceptance.",
+      "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run."
     ],
     "history": {
-      "commit": "4cf1559d2d0209c8a20f50771d4cea1ae477fd85",
+      "commit": "05125342c963f64be70808fe459ce67e389dbc3e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -548,7 +547,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-25",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -568,13 +567,19 @@
       "json_pointer": "/integration_ci"
     },
     "last_consumed": {
-      "request_id": "INTEGRATION-CI-24",
-      "receipt": "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+      "request_id": "INTEGRATION-CI-25",
+      "receipt": "docs/continuation/INTEGRATION_CI_25_RESULT.json",
       "result": "PASS",
-      "tested_head": "4db08df7285db6f541c457ad5495aab4cab04285",
-      "run_id": 48089228777
+      "tested_head": "05125342c963f64be70808fe459ce67e389dbc3e",
+      "run_id": 48107332186
     },
-    "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance."
+    "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance.",
+    "result": "PASS",
+    "tested_head": "05125342c963f64be70808fe459ce67e389dbc3e",
+    "run_id": 48107332186,
+    "job_id": 147622532363,
+    "receipt": "docs/continuation/INTEGRATION_CI_25_RESULT.json",
+    "disposition": "PASS_CONSUMED_PACKAGE02_DISPATCH_ORACLES"
   },
   "browser_ci": {
     "authority": "D-219",

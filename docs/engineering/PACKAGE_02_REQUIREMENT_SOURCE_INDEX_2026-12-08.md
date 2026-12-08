@@ -69,14 +69,14 @@ All source links refer to the audited application tree; oracle IDs refer to exis
 | FR-08-01 | C / BASE | B01 overnight interval crosses date and unavailable driver rejected; bounded evidence. |
 | FR-08-02 | C / BASE | B01 rejects shift overlap; D01 blocks overlapping bookings and booked resource changes. Concurrency variants still need clause mapping. |
 | FR-08-03 | C / BASE | ValidateAndInsertPlan checks shift coverage; no statutory claim. Exact out-of-shift scenario evidence needs final review. |
-| FR-08-04 | C / BASE | Cancel plan changes only published state before departure; historical references retained. Independent cancellation history and reservation parity oracle prepared, runtime pending. |
+| FR-08-04 | C / BASE | Cancel plan changes only published state before departure; historical references retained. Independent cancellation history and reservation parity PASS in IC25. |
 | FR-08-05 | A / DEFER | Original deferred criterion retained; no first-release AT pass or scope retirement. Related module index is navigation only. |
 | FR-08-06 | P / DEFER | Original deferred criterion retained; no first-release AT pass or scope retirement. Related module index is navigation only. |
 | FR-09-01 | C / BASE | Insufficient stock rejected and explicit unserved; full user-facing shortage reasons require mapping. |
 | FR-09-02 | C / BASE | P3 C01 repeats same fingerprint and checks explicit unserved/no-lane quantity; broader seed coverage pending. |
 | FR-09-03 | C / BASE | Same candidate inputs, costs and explicit bounded search L07; no full performance guarantee. |
 | FR-09-04 | C / BASE | P3 D01 rejects stale replay, H03 stale preview; actual road suitability and operational admission held. Fictional publication is not real-road approval. |
-| FR-09-05 | C / BASE | Immediate transaction and resource overlap guard, C01 concurrent reservation; independent competing same-resource and same-order publication oracles prepared, runtime pending. |
+| FR-09-05 | C / BASE | Immediate transaction and resource overlap guard, C01 concurrent reservation; independent competing same-resource and same-order publication PASS in IC25. |
 | FR-09-06 | C / BASE | Manual and optimiser share transaction-scoped validator; soft exception reason/permission workflow not fully established. |
 | FR-09-07 | A / BOUNDED | L12/M05 handover preserves cargo and prior route context; actual future-stop road replan held. |
 | FR-09-08 | P / DEFER | Original deferred criterion retained; no first-release AT pass or scope retirement. Related module index is navigation only. |
@@ -87,8 +87,8 @@ All source links refer to the audited application tree; oracle IDs refer to exis
 | FR-10-05 | C / BASE | Multi-route version/recovery source and L12/M05; actual road revision and original geometry history held. |
 | FR-10-06 | A / DEFER | Original deferred criterion retained; no first-release AT pass or scope retirement. Related module index is navigation only. |
 | FR-10-07 | P / DEFER | Original deferred criterion retained; no first-release AT pass or scope retirement. Related module index is navigation only. |
-| FR-11-01 | C / BASE | Per-plan persisted price/rate and cost versions; new independent price-history and zero-price rejection oracle prepared, runtime pending. Missing price labelled unknown remains separate. |
-| FR-11-02 | C / BASE | D01 checks 80 km fuel 25.6 L and R563.20. Exact 560 km reference oracle prepared in AuditDispatchChecks, runtime pending. |
+| FR-11-01 | C / BASE | Per-plan persisted price/rate and cost versions; independent price-history and zero-price rejection PASS in IC25. Missing price labelled unknown remains separate. |
+| FR-11-02 | C / BASE | D01 checks 80 km fuel 25.6 L and R563.20. Exact 560 km reference oracle PASS in IC25: 179.2 L, R3942.40 at R22/L. |
 | FR-11-03 | C / BASE | Committed simulation accrual and replay guards; actual stale source freeze and all duplicate telemetry variants held. |
 | FR-11-04 | C / BASE | C02 asserts unknown actual; full refuel receipt vs measured consumption workflow not demonstrated. |
 | FR-11-05 | C / BOUNDED | Versioned cost inputs and BI unknown ratio presentation; zero-distance and full cost oracle applicability pending. |
@@ -126,7 +126,7 @@ All source links refer to the audited application tree; oracle IDs refer to exis
 | NFR-02 | NFR / BASE candidate | Hosted 150 powered/100 journeys and A1/A2 partial physical observations; target p95/scale and browser memory evidence held. |
 | NFR-03 | NFR / BASE candidate | Versioned committed snapshot and hosted pacing; actual event-to-visible latency under burst/outage held. |
 | NFR-04 | NFR / BASE candidate | Managed comparison and explicit search limit; historical small fixture evidence and national hosted checks; target budget/quality not fully signed off. |
-| NFR-05 | NFR / BASE candidate | Immediate transactions and IC24 distinct process/restore, C01 race; physical outage and all fault boundaries held. |
+| NFR-05 | NFR / BASE candidate | Immediate transactions and IC24 distinct process/restore, C01 race, IC25 competing publication and process recovery; physical outage and all fault boundaries held. |
 | NFR-06 | NFR / BASE candidate | Loopback HTTPS, framework Identity, CSRF/role checks and private path controls; final scope/security/hosted review held. |
 | NFR-07 | NFR / BASE candidate | CI53/71 core contrast/reflow/keyboard and reduced motion; actual zoom, full keyboard tasks, monochrome and conformance held. |
 | NFR-08 | NFR / BASE candidate | Fixture hash, persisted inputs and versions; full seed/config/external-data snapshot parity not demonstrated. |

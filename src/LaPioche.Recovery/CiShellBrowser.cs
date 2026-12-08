@@ -89,7 +89,7 @@ internal static class CiShellBrowser
         Console.WriteLine("MX_MEMORY_RENDERER_PASS count="+labels.Length);
     }
 
-    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false)
+    internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false,bool zoom=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
         var chrome=Environment.GetEnvironmentVariable("LAP_D203_CHROME")??throw new InvalidOperationException("CHROME_MISSING");
@@ -113,8 +113,8 @@ internal static class CiShellBrowser
         var start=new ProcessStartInfo(node){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
         start.ArgumentList.Add(Path.Combine(source,"ci-shell-browser.mjs"));
         start.ArgumentList.Add(chrome);
-        start.ArgumentList.Add(Path.Combine(scratch,multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
-        if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
+        start.ArgumentList.Add(Path.Combine(scratch,zoom?"chrome-zoom-profile":multi?"chrome-multi-profile":scale?"chrome-scale-profile":operational?"chrome-operational-profile":"chrome-profile"));
+        if(zoom)start.ArgumentList.Add("zoom");else if(multi)start.ArgumentList.Add("multi");else if(operational)start.ArgumentList.Add(scale?"scale":"operational");
         var allocationStart=scale?SampleHostMemory("before-scale-browser"):0L;
         using var child=Process.Start(start)??throw new InvalidOperationException("BROWSER_CONTROLLER_START");
         var stdout=child.StandardOutput.ReadToEndAsync();
@@ -126,6 +126,48 @@ internal static class CiShellBrowser
             await child.WaitForExitAsync(deadline.Token);
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
             foreach(var line in lines.Where(x=>x.StartsWith("D203_CHROME_START_DIAGNOSTIC ",StringComparison.Ordinal)))Console.WriteLine(line);
+            if(zoom){
+                foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_HELD MX_PAGE_ZOOM ",StringComparison.Ordinal)))Console.WriteLine(line);
+                _=await stderr;
+                // Relay only bounded, schema-checked numeric evidence and explicit visual tags.
+                const string geometryPrefix="MX_PAGE_ZOOM_GEOMETRY ",resultPrefix="MX_PAGE_ZOOM_RESULT ";
+                var geometry=lines.Where(x=>x.StartsWith(geometryPrefix,StringComparison.Ordinal)).ToArray();
+                if(geometry.Length==1&&geometry[0].Length<=180){
+                    using var doc=JsonDocument.Parse(geometry[0][geometryPrefix.Length..]);
+                    var v=doc.RootElement;
+                    if(v.ValueKind==JsonValueKind.Object&&v.EnumerateObject().Count()==4&&v.GetProperty("ratio").TryGetDouble(out var ratio)&&double.IsFinite(ratio)&&ratio>0&&ratio<=10&&
+                       v.GetProperty("width").TryGetInt32(out var width)&&width>0&&width<=4096&&v.GetProperty("outer").TryGetInt32(out var outer)&&outer>0&&outer<=4096&&
+                       v.GetProperty("scale").TryGetDouble(out var pageScale)&&double.IsFinite(pageScale)&&pageScale>0&&pageScale<=10)
+                        Console.WriteLine(geometryPrefix+JsonSerializer.Serialize(new{ratio,width,outer,scale=pageScale}));
+                }
+                if(child.ExitCode!=0||lines.Count(x=>x=="MX_PAGE_ZOOM_PASS")!=1)throw new InvalidOperationException("NATIVE_ZOOM_ASSERTIONS");
+                var result=lines.Single(x=>x.StartsWith(resultPrefix,StringComparison.Ordinal));
+                if(result.Length>220)throw new InvalidOperationException("ZOOM_RESULT_SIZE");
+                using(var doc=JsonDocument.Parse(result[resultPrefix.Length..])){
+                    var v=doc.RootElement;
+                    if(v.ValueKind!=JsonValueKind.Object||v.EnumerateObject().Count()!=6||v.GetProperty("reflow").GetInt32()!=5||v.GetProperty("keyboard").GetInt32()!=5||
+                       !v.GetProperty("controls").TryGetInt32(out var controls)||controls<5||controls>10||!v.GetProperty("minText").TryGetDouble(out var minText)||!double.IsFinite(minText)||minText<4.5||minText>21||
+                       v.GetProperty("reducedMotion").ValueKind!=JsonValueKind.True||v.GetProperty("readOnly").ValueKind!=JsonValueKind.True)
+                        throw new InvalidOperationException("ZOOM_RESULT_SCHEMA");
+                    Console.WriteLine(resultPrefix+JsonSerializer.Serialize(new{reflow=5,keyboard=5,controls,minText,reducedMotion=true,readOnly=true}));
+                }
+                var tags=new[]{"zoom200-intelligence-1366","zoom200-analytics-1366"};var count=0;
+                foreach(var tag in tags){
+                    var prefix="D243_VISUAL_CHUNK "+tag+" ";
+                    var chunks=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Take(33).ToArray();
+                    var complete=lines.SingleOrDefault(x=>x.StartsWith("D243_VISUAL_CAPTURE "+tag+" ",StringComparison.Ordinal));
+                    var valid=complete!=null&&chunks.Length is >0 and <=32&&complete=="D243_VISUAL_CAPTURE "+tag+" jpeg_base64_chars="+chunks.Sum(x=>x.Length-x.LastIndexOf(' ')-1)+" chunks="+chunks.Length;
+                    for(var i=0;i<chunks.Length&&valid;i++){
+                        var header=prefix+(i+1)+"/"+chunks.Length+" ";
+                        valid=chunks[i].StartsWith(header,StringComparison.Ordinal)&&chunks[i].Length<=header.Length+6000&&chunks[i].Skip(header.Length).All(c=>char.IsAsciiLetterOrDigit(c)||c=='+'||c=='/'||c=='=');
+                    }
+                    if(valid){foreach(var chunk in chunks)Console.WriteLine(chunk);Console.WriteLine(complete);count++;}
+                    else Console.WriteLine("D243_VISUAL_HELD "+tag+" NO_VALID_COMPLETE_CAPTURE");
+                }
+                Console.WriteLine("MX_PAGE_ZOOM_VISUAL_SUMMARY captured="+count+" expected=2");
+                Console.WriteLine("MX_PAGE_ZOOM_PASS");
+                return;
+            }
             if(multi){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)||x.StartsWith("MULTI_GEO_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;

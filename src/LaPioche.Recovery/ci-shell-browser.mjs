@@ -1,6 +1,6 @@
 // Existing runner Chrome and Node only. No npm, driver acquisition or global trust changes.
 import {spawn,execFileSync} from "node:child_process";
-import {readFile,stat} from "node:fs/promises";
+import {readFile,stat,mkdir,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 const [chrome,profile,mode]=process.argv.slice(2);
 const origin="https://localhost:55019";
@@ -93,7 +93,12 @@ try {
     const {password,spki}=JSON.parse(input);need(typeof password==="string"&&password.length>=24&&/^[A-Za-z0-9+/]{43}=$/.test(spki),"INPUT");
     stage="CHROME_START";
     try{await stat(profile);throw Error("PROFILE_EXISTS")}catch(e){if(e.code!=="ENOENT")throw e}
-    child=spawn(chrome,["--headless","--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--user-data-dir="+profile,"--ignore-certificate-errors-spki-list="+spki,"--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-sync","--disable-default-apps","--disable-extensions","--proxy-server=http://127.0.0.1:1","about:blank"],{stdio:"ignore",windowsHide:true});
+    // Browser-native default page zoom in a fresh, test-only profile. No extension, CSS zoom or pinch emulation.
+    if(mode==="zoom"){
+        await mkdir(join(profile,"Default"),{recursive:true});
+        await writeFile(join(profile,"Default","Preferences"),JSON.stringify({partition:{default_zoom_level:{x:Math.log(2)/Math.log(1.2)}}}),{flag:"wx"});
+    }
+    child=spawn(chrome,["--headless","--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--user-data-dir="+profile,"--ignore-certificate-errors-spki-list="+spki,"--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-sync","--disable-default-apps","--disable-extensions","--proxy-server=http://127.0.0.1:1",...(mode==="zoom"?["--window-size=1366,768","--force-device-scale-factor=1"]:[]),"about:blank"],{stdio:"ignore",windowsHide:true});
     const startup=Date.now();let spawnFailed=false,exitCode=null,portFile="pending";
     child.on("error",()=>{spawnFailed=true});child.on("exit",code=>{closed=true;exitCode=code});
     let port;
@@ -111,10 +116,61 @@ try {
     const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
     ws=new WebSocket(endpoint);
     await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
-    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!((mode==="operational"||mode==="multi")&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
+    ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!((mode==="operational"||mode==="multi"||mode==="zoom")&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
-    await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
-    if(mode==="multi"){
+    if(mode!=="zoom")await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
+    if(mode==="zoom"){
+        stage="MX_PAGE_ZOOM";
+        await navigate();await waitExpr(visible("signin"),"ZOOM_SIGNIN");
+        const metrics=await evaluate('(()=>({ratio:devicePixelRatio,width:innerWidth,outer:outerWidth,scale:visualViewport.scale,css:getComputedStyle(document.documentElement).zoom,body:getComputedStyle(document.body).zoom}))()');
+        const nativeZoom=m=>Math.abs(m.ratio-2)<.02&&m.width>=600&&m.width<=750&&m.outer>=1300&&m.outer<=1400&&Math.abs(m.scale-1)<.01&&m.css==="1"&&m.body==="1";
+        // Establish actual browser zoom, not only a CSS viewport of 683 px.
+        console.log("MX_PAGE_ZOOM_GEOMETRY "+JSON.stringify({ratio:metrics.ratio,width:metrics.width,outer:metrics.outer,scale:metrics.scale}));
+        need(nativeZoom(metrics),"ZOOM_NATIVE_GEOMETRY");
+        await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
+        const idle='document.getElementById("protected").getAttribute("aria-busy")==="false"';
+        await waitExpr(screenIs("intelligence")+' && '+idle+' && document.getElementById("ops-orders").textContent!=="—"',"ZOOM_LOGIN");
+        const facts=()=>evaluate('Promise.all(["/api/planning/W1","/api/simulation/W1","/api/inventory/W1"].map(async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("fact");return r.json()})).then(d=>JSON.stringify(d))');
+        const before=await facts();
+        async function key(key){
+            const vk=key==="Tab"?9:13,e={key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk};
+            await command("Input.dispatchKeyEvent",key==="Enter"?{...e,type:"keyDown",text:"\r",unmodifiedText:"\r"}:{...e,type:"rawKeyDown"});
+            await command("Input.dispatchKeyEvent",{...e,type:"keyUp"});
+        }
+        const checks=[["intelligence",["geo-node","tower-plan"]],["planning",["planning-refresh","opt-prepare"]],["resources",["resource-refresh","resource-filter"]],["analytics",["bi-refresh","bi-reset"]],["recovery",["observe"]]];
+        await screen("recovery");
+        let reflow=0,keyboard=0,controls=0,minText=21;
+        for(const [route,ids] of checks){
+            await screen(route);
+            const sample=await evaluate(`(()=>{
+                const rgb=v=>{const m=v.match(/^rgba?\\(([^)]+)\\)$/);return m?m[1].split(",").map(Number):null};
+                const lum=v=>v.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
+                const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+                function bg(e){for(let p=e;p;p=p.parentElement){const c=rgb(getComputedStyle(p).backgroundColor);if(c&&(c.length===3||c[3]===1))return c;if(c&&c[3]!==0)return null;}return [255,255,255]}
+                const out=[];
+                for(const id of ${JSON.stringify(ids)}){const e=document.getElementById(id);if(!e||!e.getClientRects().length||e.disabled)continue;const s=getComputedStyle(e),a=rgb(s.color),b=bg(e);if(a&&b&&(a.length===3||a[3]===1))out.push(contrast(a,b));}
+                return {reflow:document.documentElement.scrollWidth<=innerWidth+2,zoom:devicePixelRatio,focus:document.activeElement.id==="screen-title",ratios:out};
+            })()`);
+            need(Math.abs(sample.zoom-2)<.02&&sample.focus,"ZOOM_ROUTE_STATE_"+route.toUpperCase());
+            need(sample.reflow,"ZOOM_REFLOW_"+route.toUpperCase());reflow++;
+            need(sample.ratios.length>=1&&sample.ratios.every(n=>Number.isFinite(n)&&n>=4.5&&n<=21),"ZOOM_CONTROL_TEXT_"+route.toUpperCase());
+            controls+=sample.ratios.length;minText=Math.min(minText,...sample.ratios);
+            await key("Tab");
+            need(await evaluate('document.activeElement.id==="workspace-nav-return"&&document.activeElement.getBoundingClientRect().width>0&&getComputedStyle(document.activeElement).outlineStyle==="solid"'),"ZOOM_VISIBLE_RETURN_"+route.toUpperCase());
+            await key("Enter");
+            need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")'),"ZOOM_KEYBOARD_RETURN_"+route.toUpperCase());keyboard++;
+            if(route==="intelligence"||route==="analytics"){await evaluate('window.scrollTo(0,0)');await visualEvidence("zoom200-"+route+"-1366");}
+        }
+        await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+        need(await evaluate('(()=>{const s=getComputedStyle(document.getElementById("screen-title"));return matchMedia("(prefers-reduced-motion: reduce)").matches&&s.animationName==="none"&&s.transitionProperty==="none"&&s.scrollBehavior==="auto"})()'),"ZOOM_REDUCED_MOTION");
+        await command("Emulation.setEmulatedMedia",{features:[]});
+        need(await facts()===before,"ZOOM_READ_ONLY");
+        await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden',"ZOOM_LOGOUT");
+        need(await evaluate('fetch("/api/planning/W1",{cache:"no-store"}).then(r=>r.status)')===401,"ZOOM_LOGOUT_DENIAL");
+        need(external===0&&exceptions===0,"ZOOM_NETWORK_OR_JS_EXCEPTION");
+        console.log("MX_PAGE_ZOOM_RESULT "+JSON.stringify({reflow,keyboard,controls,minText:Math.floor(minText*100)/100,reducedMotion:true,readOnly:true}));
+        console.log("MX_PAGE_ZOOM_PASS");
+    }else if(mode==="multi"){
         stage="M01_PUBLICATION";
         await navigate();await waitExpr(visible("signin"),"MULTI_ANONYMOUS");
         await evaluate('document.getElementById("password").value='+JSON.stringify(password)+';document.getElementById("login").requestSubmit()');
