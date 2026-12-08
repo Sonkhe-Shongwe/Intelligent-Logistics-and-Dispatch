@@ -108,5 +108,23 @@ function inventoryLotContext(inventory,planning,lot,facility){
     return {siteCases,reserved,transit,delivered,total,inbound,orderReserved,reservationParity,orders,consignments,
         movements:movements.filter(x=>!facility||match(x.source)||match(x.destination))};
 }
-return Object.freeze({inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+
+// Comparable outcomes from one authorised analytics snapshot. No order/stop fan-out.
+// Fuel comparison is a paired closed-journey estimate, not actual expense or savings.
+function intelligenceOutcomes(snapshot,facility="",lot=""){
+    const match=x=>(!facility||x.facility===facility)&&(!lot||x.lot===lot);
+    const plans=biJourneys(snapshot).filter(x=>match(x)&&x.status!=="Cancelled");
+    const closed=plans.filter(x=>x.closed);
+    const paired=closed.filter(x=>[x.plannedFuelCents,x.fuelCents,x.distanceMetres].every(v=>Number.isFinite(v)&&v>=0));
+    const sum=(rows,key)=>rows.reduce((n,x)=>n+x[key],0);
+    const orders=snapshot.orders.filter(x=>match(x)&&x.status!=="Cancelled"),due=orders.filter(x=>x.due);
+    const stock=snapshot.stock.filter(x=>(!lot||x.lot===lot)&&(!facility||x.facility===facility||x.custody!=="Site"));
+    const site=stock.filter(x=>x.custody==="Site"),siteCases=sum(site,"cases"),reserved=sum(site,"reserved");
+    const recovery=snapshot.recovery.filter(match),resolved=recovery.filter(x=>x.resolvedTick!==null),open=recovery.filter(x=>x.resolvedTick===null);
+    return {fuel:{closed:closed.length,paired:paired.length,planned:paired.length?sum(paired,"plannedFuelCents"):null,accrued:paired.length?sum(paired,"fuelCents"):null,ids:paired.map(x=>x.id)},
+        service:{requested:sum(orders,"requested"),accepted:sum(orders,"delivered"),due:due.length,full:due.filter(x=>x.delivered===x.requested).length},
+        custody:{site:siteCases,reserved,unreserved:siteCases-reserved,transit:sum(stock.filter(x=>x.custody==="Transit"),"cases"),customer:sum(stock.filter(x=>x.custody==="Customer"),"cases")},
+        recovery:{open:open.length,resolved:resolved.length,total:recovery.length}};
+}
+return Object.freeze({intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();

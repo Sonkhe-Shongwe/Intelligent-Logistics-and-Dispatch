@@ -232,6 +232,8 @@ try {
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#bi-trips tr")];return rows.length===1&&rows[0].cells.length===13&&rows[0].cells[0].textContent==='+JSON.stringify(route.id)+'&&rows[0].cells[8].textContent==="2182.40"&&rows[0].cells[9].textContent==="310.000"&&rows[0].cells[10].textContent==="2182.40"&&rows[0].cells[11].textContent==="26"&&rows[0].cells[12].textContent==="Two-stop"})()'),"MULTI_BI_TRIP_ROW");
         need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>d.recovery.length===2&&d.recovery.every(x=>x.minutes===60&&x.plan==='+JSON.stringify(route.id)+')&&d.recovery.some(x=>x.status==="Resumed")&&d.recovery.some(x=>x.status==="Replaced"))'),"MULTI_BI_RECOVERY_ORACLE");
         need(await evaluate('document.getElementById("bi-recovery-summary").textContent.includes("2 resolved · 0 open · p50 60 min · p95 60 min")'),"MULTI_BI_RECOVERY_RENDER");
+        need(await evaluate('document.getElementById("bi-paired-basis").textContent.includes("1 / 1 closed journeys")&&[...document.querySelectorAll("#bi-paired-fuel progress")].every(p=>p.value===218240&&p.max===218240)&&document.querySelectorAll("#bi-paired-fuel progress").length===2'),"MX05_MULTI_PAIRED_GRAIN");
+        need(await evaluate('document.getElementById("bi-recovery-basis").textContent.includes("2 breakdown records")&&JSON.stringify([...document.querySelectorAll("#bi-recovery-outcome progress")].map(p=>p.value))==="[2,0]"'),"MX05_MULTI_RECOVERY_GRAIN");
         const tripCsv=await evaluate('(async()=>{const original=URL.createObjectURL;let blob;URL.createObjectURL=b=>{blob=b;return original.call(URL,b)};try{document.getElementById("bi-export-trips").click();return blob?await blob.text():null}finally{URL.createObjectURL=original}})()');
         need(typeof tripCsv==="string"&&tripCsv.trim().split(/\r?\n/).length===2&&tripCsv.includes('"Two-stop"')&&tripCsv.includes('"2182.40"'),"MULTI_BI_TRIP_CSV");
         await choose("bi-facility",route.facility);
@@ -620,6 +622,7 @@ try {
         await waitExpr(text("bi-demand","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-scope-count","0 order records · 0 trip records")+' && document.querySelectorAll("#bi-orders tr").length===1 && document.querySelector("#bi-orders tr").cells.length===1 && document.querySelector("#bi-orders td").colSpan===10 && document.querySelector("#bi-orders td").textContent==="No matching records"',"OP_EMPTY");
         need(await evaluate('document.getElementById("bi-facility-bars").textContent==="No matching demand" && document.querySelectorAll("#bi-facility-bars .bi-drill").length===0'),"OP_BI_DRILL_EMPTY");
         need(await evaluate('document.getElementById("bi-service-brief").textContent.includes("No non-cancelled orders") && document.getElementById("bi-cost-brief").textContent.includes("No non-cancelled trips")'),"OP_BI_EMPTY_BRIEF");
+        need(await evaluate('document.getElementById("bi-paired-fuel").textContent.includes("No comparable records")&&document.getElementById("bi-recovery-outcome").textContent.includes("No comparable records")&&document.querySelectorAll("#bi-paired-fuel progress").length===0'),"MX05_EMPTY_OUTCOMES");
         need(await evaluate('["service","cost","recovery"].every(k=>document.getElementById("bi-"+k+"-review").disabled)'),"PINNACLE_ANALYTICS_EMPTY_REVIEW");
         const emptyOrders=await csv("bi-export-orders");
         need(typeof emptyOrders==="string"&&emptyOrders.trim()===orders.trim().split(/\r?\n/)[0],"OP_EMPTY_CSV_HEADER_ONLY");
@@ -630,7 +633,7 @@ try {
         await command("Network.setBlockedURLs",{urls:[origin+"/api/analytics/W1"]});
         await click("bi-refresh");
         await waitExpr(idle+' && '+text("bi-demand","—")+' && document.getElementById("bi-status").textContent.includes("unavailable") && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-export-orders").disabled',"OP_UNAVAILABLE_CLEAR");
-        need(await evaluate('["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"].every(id=>document.getElementById(id).children.length===0)'),"OP_BI_EVIDENCE_CLEAR");
+        need(await evaluate('["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual","bi-paired-fuel","bi-recovery-outcome","bi-custody-outcome"].every(id=>document.getElementById(id).children.length===0)'),"OP_BI_EVIDENCE_CLEAR");
         need(await evaluate('document.getElementById("tower-exceptions-list").children.length===0 && document.getElementById("tower-exceptions-summary").textContent==="Exceptions unavailable"'),"OP_TOWER_EXCEPTION_CLEAR");
         need(await evaluate('document.getElementById("bi-order-scope").disabled && document.getElementById("bi-order-scope").value==="" && !document.getElementById("bi-order-detail").open'),"OP_ORDER_SCOPE_CLEAR");
         need(await evaluate('document.getElementById("bi-order-customer").disabled&&document.getElementById("bi-order-customer").options.length===0&&document.getElementById("tower-location-review").disabled'),"OP_CUSTOMER_SCOPE_CLEAR");

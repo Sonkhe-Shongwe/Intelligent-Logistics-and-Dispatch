@@ -27,3 +27,14 @@ assert.equal(p.inventoryLotContext(inventory,null,"L","F").reservationParity,nul
 assert.equal(p.inventoryLotContext(inventory,{orders:[{lot:"L",source:"A",reserved:1},{lot:"L",source:"B",reserved:2}]},"L","").reservationParity,false);
 assert.equal(p.inventoryLotContext(inventory,planning,"L-partial",""),null);assert.equal(JSON.stringify([inventory,planning]),originalInventory);
 console.log("MX04_INVENTORY_CONTEXT_CONTRACT_PASS cases=5");
+
+const intelligence={orders:[{facility:"F",lot:"L",status:"Open",requested:12,delivered:4,due:true},{facility:"F",lot:"L",status:"Cancelled",requested:100,delivered:0,due:true}],trips:[{id:"S",facility:"F",lot:"L",status:"Closed",closed:true,plannedFuelCents:100,fuelCents:120,distanceMetres:1000},{id:"U",facility:"F",lot:"L",status:"Closed",closed:true,plannedFuelCents:50,fuelCents:null,distanceMetres:null},{id:"P",facility:"F",lot:"L",status:"Published",closed:false,plannedFuelCents:500,fuelCents:null}],multiRoutes:[{...route,stage:"Closed"}],stock:[{facility:"F",lot:"L",custody:"Site",cases:10,reserved:3},{facility:"G",lot:"L",custody:"Site",cases:20,reserved:4},{facility:"",lot:"L",custody:"Transit",cases:2,reserved:0}],recovery:[{facility:"F",lot:"L",resolvedTick:null},{facility:"F",lot:"L",resolvedTick:10}]};
+const intelligenceBefore=JSON.stringify(intelligence);
+const o=p.intelligenceOutcomes(intelligence,"F","L");
+assert.deepEqual(o.fuel,{closed:3,paired:2,planned:5100,accrued:1120,ids:["S","R"]});
+assert.deepEqual(o.service,{requested:12,accepted:4,due:1,full:0});
+assert.deepEqual(o.custody,{site:10,reserved:3,unreserved:7,transit:2,customer:0});
+assert.deepEqual(o.recovery,{open:1,resolved:1,total:2});
+assert.deepEqual(p.intelligenceOutcomes(intelligence,"G","L").fuel,{closed:0,paired:0,planned:null,accrued:null,ids:[]});
+assert.equal(JSON.stringify(intelligence),intelligenceBefore);
+console.log("MX05_OUTCOME_CONTRACT_PASS cases=6");
