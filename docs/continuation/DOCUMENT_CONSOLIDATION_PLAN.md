@@ -8,7 +8,7 @@ Owner approved the sequential two-package exercise on 8 December 2026. Documenta
 | D2 Consolidation and pruning | Bounded grouped disposition complete; no deletions | Review content and inbound dependencies, retain/update/condense/archive/remove with provenance |
 | D3 Narrative alignment | Complete at bounded narrative scope | Vision, index, governance, specifications, source/risk navigation aligned, no new criteria |
 | D4 Health verification and report | Closed; exact CI11 PASS, independent preservation check | Before/after measures, structural and semantic results, preserved criteria/evidence, limitations, closure |
-| Package 02 | READY after D4 closure | Code/architecture/P/E audit starts only after D4 closure |
+| Package 02 | Active; [initial technical audit](../engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md) | Code/architecture/P/E audit starts only after D4 closure |
 
 ## Baseline and initial findings
 
