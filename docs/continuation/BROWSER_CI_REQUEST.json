@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-90",
-  "source_basis": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
-  "source_tree": "f320a78fff0f2ebae1d67b10185bf2b119197af4",
-  "scope": "T1–T5 complete current-variant scripted task observations and independent outcome assertions, retained seven segment measures, 14 accessibility states, 64 focused and 48 browser groups; no matched human acceptance.",
+  "request_id": "BROWSER-CI-91",
+  "source_basis": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
+  "source_tree": "ff0760def8f194ef455b17397a62fa737b531b30",
+  "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI90-CONSUMED-TOWER-MILESTONE",
-    "parent_sha": "c3880d7407338baf05e5b9fef396ef3ade295f92",
+    "id": "PACKAGE-02-DIRECT-TOWER-INSPECTION-CI91",
+    "parent_sha": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
     "date": "2026-12-08",
-    "scope": "CI90 five task measurements consumed; direct committed milestone in existing tower context and one-action inspection evidence source ready; prior detailed path retained.",
+    "scope": "Request hosted verification of direct tower inspection refinement after CI90 consumption.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DIRECT-TOWER-INSPECTION",
     "status": "READY",
     "scope": "Expose committed next milestone in existing selected-journey tower context, reuse shared milestone projection and preserve explicit action desk. Verify one-action read-only inspection against server due tick and retain prior detailed navigation.",
-    "next_action": "Request one eligible Browser CI91 against changed source after fresh public runner/no conflict checks; verify T1_TOWER one-action receipt, retained T1_JOURNEY detailed route, all original tasks, visual evidence and access-loss/clear selection; inspect actual active tower capture. No matched human acceptance.",
+    "next_action": "Reconcile CI91 first-attempt outcome, six full-task receipts and retained checks; inspect active tower capture and exact committed milestone/clear-selection behaviour. No matched human credit.",
     "read": [
       "docs/continuation/BROWSER_CI_90_RESULT.json",
       "docs/continuation/BROWSER_CI_89_RESULT.json",
@@ -202,7 +202,8 @@
       "Added T1 exact journey/milestone and snapshot parity, T2 full assisted draft plus explicit publication and per-order allocation/no departure, T3 repair/resume custody/distance/fuel parity, T4 exact scoped demand and read-only parity, T5 full CSV row/header scope oracle. Fixed numeric relay records actions, fields, assignments, tabs, focus setup, approvals, elapsed and final-oracle elapsed. Existing seven segment and 14 visual audit contracts retained. Adapted JS syntax PASS; C#/runtime NOT_RUN.",
       "CI90 requested after CI89 terminal consumption and public standard runner/no conflicting run verification.",
       "CI90 first attempt PASS all five full scripted tasks (T1 2 actions/197ms, T2 3/867ms and four assignments, T3 6/1131ms, T4 2/45ms, T5 1/2ms), 64/48 retained, 14 visual states. No score change.",
-      "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending."
+      "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending.",
+      "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
@@ -590,12 +591,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-90",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-91",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
-    "source_tree": "f320a78fff0f2ebae1d67b10185bf2b119197af4",
+    "source_basis": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
+    "source_tree": "ff0760def8f194ef455b17397a62fa737b531b30",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -605,24 +606,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
+      "commit": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-89",
-      "receipt": "docs/continuation/BROWSER_CI_89_RESULT.json",
+      "request_id": "BROWSER-CI-90",
+      "receipt": "docs/continuation/BROWSER_CI_90_RESULT.json",
       "result": "PASS",
-      "tested_head": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
-      "run_id": 48120850507
+      "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
+      "run_id": 48123946115
     },
-    "scope": "T1–T5 complete current-variant scripted task observations and independent outcome assertions, retained seven segment measures, 14 accessibility states, 64 focused and 48 browser groups; no matched human acceptance.",
-    "result": "PASS",
-    "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
-    "run_id": 48123946115,
-    "job_id": 147681764174,
-    "receipt": "docs/continuation/BROWSER_CI_90_RESULT.json",
-    "disposition": "PASS_CONSUMED_FULL_SCRIPTED_TASKS"
+    "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved."
   },
   "milestone_ci": {
     "authority": "D-220",
