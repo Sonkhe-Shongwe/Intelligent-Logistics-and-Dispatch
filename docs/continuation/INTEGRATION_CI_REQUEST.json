@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-24",
-  "source_basis": "b682926d43e310f3379a97e9880ce868c16466a4",
-  "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
-  "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance.",
+  "request_id": "INTEGRATION-CI-25",
+  "source_basis": "fe28535f1a42d063115ba0fe153a442777a0db3a",
+  "source_tree": "2b02e5bc12209530ef9f9ae0edba12867b2ce7f0",
+  "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI82-CONSUMED-DISPATCH-READY",
-    "parent_sha": "4cf1559d2d0209c8a20f50771d4cea1ae477fd85",
+    "id": "PACKAGE-02-DISPATCH-IC25",
+    "parent_sha": "fe28535f1a42d063115ba0fe153a442777a0db3a",
     "date": "2026-12-08",
-    "scope": "CI82 PASS consumed, 4 actual tower captures reviewed; independent dispatch oracle source ready, execution pending.",
+    "scope": "IC25 requested after CI82 terminal reconciliation; three new independent dispatch groups and retained suite pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DISPATCH-ORACLES-VERIFY",
     "status": "READY",
     "scope": "Independent concurrent dispatch allocation, exact fuel/price history and reservation/cancellation parity synthetic regression; existing UI CI82 consumed.",
-    "next_action": "Request next eligible existing integration CI25, exact new test subtree. Require three PACKAGE02_DISPATCH_PASS markers, original retained gates, independent process and terminal first-attempt outcome; diagnose failure, update clause index only with actual evidence. Continue remaining developer-verifiable gaps; no owner testing.",
+    "next_action": "Reconcile first-attempt IC25 exact source, require all three PACKAGE02_DISPATCH_PASS markers and retained integration/process checks. Diagnose failures; update original clause index with verified evidence only. Continue remaining developer-verifiable accessibility/domain gaps without routine owner tests.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
@@ -196,7 +196,8 @@
     ],
     "after": [
       "CI82 exact first attempt PASS, 64 contracts / 48 groups / 21 captures / four actual tower views inspected; no acceptance movement.",
-      "Three new integration regression groups prepared in isolated fixture copy; original six groups retained. No product source change beyond tested CI82, no schema/authority change. C# compile/runtime pending."
+      "Three new integration regression groups prepared in isolated fixture copy; original six groups retained. No product source change beyond tested CI82, no schema/authority change. C# compile/runtime pending.",
+      "IC25 requested on existing public standard runner, zero conflicting active runs; no paid fallback."
     ],
     "history": {
       "commit": "4cf1559d2d0209c8a20f50771d4cea1ae477fd85",
@@ -547,12 +548,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-24",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-25",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "b682926d43e310f3379a97e9880ce868c16466a4",
-    "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
+    "source_basis": "fe28535f1a42d063115ba0fe153a442777a0db3a",
+    "source_tree": "2b02e5bc12209530ef9f9ae0edba12867b2ce7f0",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -562,7 +563,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "b682926d43e310f3379a97e9880ce868c16466a4",
+      "commit": "fe28535f1a42d063115ba0fe153a442777a0db3a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
@@ -573,13 +574,7 @@
       "tested_head": "4db08df7285db6f541c457ad5495aab4cab04285",
       "run_id": 48089228777
     },
-    "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance.",
-    "result": "PASS",
-    "tested_head": "4db08df7285db6f541c457ad5495aab4cab04285",
-    "run_id": 48089228777,
-    "job_id": 147557971503,
-    "receipt": "docs/continuation/INTEGRATION_CI_24_RESULT.json",
-    "disposition": "PASS_CONSUMED_CONSOLIDATED_OPTIMISED_DEVELOPER_READINESS"
+    "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance."
   },
   "browser_ci": {
     "authority": "D-219",
