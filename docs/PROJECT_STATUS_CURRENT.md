@@ -135,7 +135,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E5-01 Assisted draft | Read-only draft, input invalidation, explicit publication and unchanged preapproval facts. | PASS | 3.60 / 1.44 | [CI42](continuation/BROWSER_CI_42_RESULT.json) |
 | E5-02 Departure and custody assistance | Exact departure facts, explicit quantity helper, projected custody, stale confirmation clearing, no preapproval mutation. | PASS | 3.60 / 1.44 | [CI43](continuation/BROWSER_CI_43_RESULT.json), [CI45](continuation/BROWSER_CI_45_RESULT.json) |
 | E5-03 Contextual exception recovery | Exact paused assignment, stage-specific repair/delay guidance and no review mutation. | PASS | 3.60 / 1.44 | [CI44](continuation/BROWSER_CI_44_RESULT.json) |
-| E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | SOURCE_READY | 3.60 / 1.44 | [MX-03 preparation](engineering/MX_03_ASSISTED_PREPARATION.md): optional read-only draft queue, seven adapted contract cases; integrated runtime pending. |
 | E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | OPEN | 3.60 / 1.44 | Evidence pending |
 | E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -161,7 +161,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI54 consumed; E3-01/E3-03/E3-04 PASS +2.88 overall pp |
 | Active package | [MX-02 frontend engineering foundation](continuation/MACRO_EXECUTION_V2.md), remaining E3-02/E3-05 +1.92 potential; residual MX-01 E2-04 +0.96 |
-| Current steps | Stateless workspace projections separated; CI55 requested for runtime regression and disposable prior-UI rollback rehearsal |
+| Current steps | CI55 remains pinned to MX-02; independent MX-03 assisted draft queue source prepared, no additional lane or acceptance |
 | Movement | Original 69.5652% unchanged; Pinnacle 28.00→35.20% (+7.20 pp); E1/E2 60% unchanged, E3 0→60% (+60 pp); overall 52.9391→55.8191% (+2.88 pp); no rebaseline |
 | Source and verification | [CI54](continuation/BROWSER_CI_54_RESULT.json) locked compile/browser PASS; seven new adapted projection contract cases and six parity/geometry checks pass; CI55 runtime pending |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |

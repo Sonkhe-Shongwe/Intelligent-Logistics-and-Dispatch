@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-02-CI54-CONSUMED-PROJECTIONS-CI55",
-    "parent_sha": "a20e69f706d33ec3cfba96c4ede48701440719cd",
+    "id": "MX-03-ASSISTED-PREP-DURING-CI55",
+    "parent_sha": "266901626af75786c691cbc880c330bf80240fa1",
     "date": "2026-12-08",
-    "scope": "CI54 consumed, three E3 exits accepted; stateless projections separated, parity checks pass, CI55 requested for new source and UI rollback rehearsal.",
+    "scope": "Optional read-only draft queue source and seven adapted contract cases; CI55 continues on exact prior MX-02 revision.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-02-FRONTEND-ENGINEERING-FOUNDATION",
     "status": "READY",
     "scope": "E3-02/E3-04/E3-05 within D238-D244; reverify E3-01/E3-03 and close E2-04 with actual zoom/control evidence when compatible.",
-    "next_action": "Consume exact CI55 terminal result before another lane; assess E3-02 component boundaries and E3-05 locked regression and bounded UI rollback independently. Actual browser zoom/control contrast E2-04 remains held. Then progress MX-03 automation within existing authority; no material unattended writes.",
+    "next_action": "Consume CI55 terminal result (run 48040991069, tested bf6ce54547077ce36f30f520b30dbfd81a0845c0) before another lane. Assess E3-02/E3-05 independently; newer assisted draft integration is outside CI55 scope. Continue MX-03 with synthetic browser tests for coalescing, input/view/access invalidation, manual fallback, explicit approval and unchanged server facts, including affected prior regression. E2-04 actual zoom/control contrast remains held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -199,7 +199,8 @@
       "docs/continuation/BROWSER_CI_52_RESULT.json",
       "docs/engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md",
       "docs/continuation/BROWSER_CI_53_RESULT.json",
-      "docs/continuation/BROWSER_CI_54_RESULT.json"
+      "docs/continuation/BROWSER_CI_54_RESULT.json",
+      "docs/engineering/MX_03_ASSISTED_PREPARATION.md"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -212,10 +213,11 @@
       "MX-02 hashchange event freshness guard, full JS parse and 3/3 mock assertions; no runtime or new credit.",
       "MX-02 separate request transport with access generations, fail-closed map denial, stale response and command prevention, exact static route and package validators; full UI/controller syntax parsed in tool isolate. Eight persisted contract cases passed in adapted JS isolate; Node loader/Windows compile/browser pending. CI54 exact source requested; score unchanged 52.9391%.",
       "CI54 PASS on exact application subtree, 48 groups, three server oracles, eight transport cases, delayed response after map denial and reauthorised parity, shared shell/history/deep links. Accepted E3-01/E3-03/E3-04 (+2.88 overall pp), original 16/23, Pinnacle 14/40 weighted 35.20%, overall 55.8191%.",
-      "Extracted seven stateless journey/analytics projection functions, six parity/geometry cases and seven persisted adapted contract cases passed; added exact pinned CI54 script rollback rehearsal on disposable browser/server without database changes. CI55 requested; no new source-only acceptance."
+      "Extracted seven stateless journey/analytics projection functions, six parity/geometry cases and seven persisted adapted contract cases passed; added exact pinned CI54 script rollback rehearsal on disposable browser/server without database changes. CI55 requested; no new source-only acceptance.",
+      "Independent MX-03 preparation while CI55 in progress: opt-in read-only automatic comparison on input change, dispatch entry and explicit workspace refresh; default off, debounce/coalesce latest inputs, no queued work across access loss, view cancellation or unrelated action; stop on failed/unknown comparison. Existing explicit publish preserved. Seven persisted adapted queue contract cases passed; UI parsed. Node/browser integration and E5-04/E5-05 acceptance remain pending. No new lane or score movement."
     ],
     "history": {
-      "commit": "81eeea8d97ea4f40d6923f49fcc61a7ae44468eb",
+      "commit": "bf6ce54547077ce36f30f520b30dbfd81a0845c0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
