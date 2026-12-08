@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PERMANENT-CONTINUATION-DOCUMENT-HEALTH-CI-07",
-    "parent_sha": "d953fa8163acf4370debee9e52e7462490787d97",
+    "id": "PERMANENT-CONTINUATION-GOVERNANCE-CI07-RECONCILED",
+    "parent_sha": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
     "date": "2026-12-08",
-    "scope": "Final structural and narrow semantic validation of permanent continuation governance, unchanged original requirements and acceptance, valid links and compact live routing. No application runtime or workflow changes.",
-    "state": "PENDING"
+    "scope": "Consume terminal CI07 PASS; permanent governance refinement complete, resume unchanged E1.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Reconcile exact document-health CI07 terminal outcome without replay; then complete E1 106-ID disposition map, measured task baseline and coherent target design, staged frontend/routing/automation admission proposal. Present concrete material scope/technology decisions where needed. Preserve private tick 15 and consumed operations, R0, no intermediate owner build. Document-health CI06 consumed; no replay.",
+    "next_action": "Complete E1 106-ID disposition map, measured task baseline and coherent target design, staged frontend/routing/automation admission proposal. Present concrete material scope/technology decisions where needed. Preserve private tick 15 and consumed operations, R0, no intermediate owner build. Document-health CI06 consumed; no replay.",
     "read": [
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
@@ -198,10 +198,11 @@
     "after": [
       "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
       "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit.",
-      "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged."
+      "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged.",
+      "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit."
     ],
     "history": {
-      "commit": "d953fa8163acf4370debee9e52e7462490787d97",
+      "commit": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -489,7 +490,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "PASS_CONSUMED",
     "request_id": "DOCUMENT-HEALTH-CI-07",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -501,7 +502,11 @@
       "commit": "d953fa8163acf4370debee9e52e7462490787d97",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    }
+    },
+    "result": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json",
+    "tested_head": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
+    "run_id": 47965982614,
+    "job_id": 147139809212
   },
   "fast_ci": {
     "authority": "D-217",
