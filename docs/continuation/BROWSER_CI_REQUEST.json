@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-39",
-  "source_basis": "2d16c78700e1be97e9570dde426720effd1f753f",
-  "source_tree": "fc55519392a99b6bfbd26a03195b8ddf2ac392c9",
-  "scope": "Verify corrected bounded synthetic metric relay; existing seven task segments, retained checks, no production change, provider traffic, human or physical acceptance.",
+  "request_id": "BROWSER-CI-40",
+  "source_basis": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+  "source_tree": "75882dc62b12f395ec6250d761c9edd334d142ab",
+  "scope": "D243 Pinnacle slice 51 map-first layout, shared clock and contextual inbox; exact prior synthetic benchmark, viewport/clock parity and retained tests; logs only, no live provider or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-MAP-FIRST-SLICE-51-SOURCE",
-    "parent_sha": "3bcf80206613d248e723b449b98cb46f79286150",
+    "id": "PINNACLE-SLICE-51-CI40-REQUEST",
+    "parent_sha": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
     "date": "2026-12-08",
-    "scope": "Consume CI39 seven segment baseline; implement map-first viewport, shared clock and contextual inbox source; runtime pending.",
-    "state": "COMPLETE"
+    "scope": "One existing R0 browser lane requested for slice 51; terminal runtime/visual verification pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Verify slice 51 in existing R0 Browser CI, reconcile runtime and actual render captures; compare matched synthetic measurements with CI39. Continue coherent existing-shell refinements under D243 without owner rebuild; material admissions and human interaction measures remain held.",
+    "next_action": "Reconcile BROWSER-CI-40 terminal result, seven E1 metrics, layout/clock parity and actual synthetic render captures before another source change or retry; compare CI39, continue integrated refinement under D243. No owner rebuild or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -206,7 +206,7 @@
       "CI39 PASS consumed: all seven bounded scripted task segments verified; slice 51 map/clock/inbox source prepared, no runtime or acceptance credit."
     ],
     "history": {
-      "commit": "3bcf80206613d248e723b449b98cb46f79286150",
+      "commit": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -573,12 +573,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-39",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-40",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "2d16c78700e1be97e9570dde426720effd1f753f",
-    "source_tree": "fc55519392a99b6bfbd26a03195b8ddf2ac392c9",
+    "source_basis": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+    "source_tree": "75882dc62b12f395ec6250d761c9edd334d142ab",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -588,16 +588,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "2d16c78700e1be97e9570dde426720effd1f753f",
+      "commit": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "3bcf80206613d248e723b449b98cb46f79286150",
-    "run_id": 47975839117,
-    "job_id": 147172872584,
-    "receipt": "docs/continuation/BROWSER_CI_39_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
