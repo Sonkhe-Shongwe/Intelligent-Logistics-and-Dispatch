@@ -740,8 +740,14 @@ try {
         await click("sim-refresh");await waitExpr(idle+' && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.getElementById("tower-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_REFRESH");
         need(await mxFacts()===mxBefore&&await evaluate(mxShell),"MX01_SHELL_READ_ONLY_PARITY");
         console.log("MX01_CONTEXT_CONTINUITY_PASS");
+        // Clear the map's prior selection before explicit reverse-direction inspection.
+        await screen("intelligence");await click("tower-clear-selection");
+        need(await evaluate('document.getElementById("tower-journey").value===""'),"MX01_REVERSE_PRECONDITION");
+        await screen("simulation");
         await evaluate('document.querySelector("#sim-journeys .journey-row-link").click()');
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.activeElement.id==="sim-journey" && !document.getElementById("sim-confirm").checked'),"OP_BOARD_EXACT_INSPECT");
+        await screen("intelligence");await waitExpr(towerJourney,"MX01_BOARD_TO_TOWER_EXACT");
+        need(await mxFacts()===mxBefore,"MX01_REVERSE_READ_ONLY");
         await screen("intelligence");await choose("sim-speed","60");await click("sim-run");await screen("analytics");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("left simulation view")'),"OP_NAV_STOP");
         console.log("P5_BROWSER_PASS O04_PACING_1X_10X_60X");

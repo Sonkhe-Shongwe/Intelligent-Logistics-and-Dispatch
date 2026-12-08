@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-01-CI52",
-    "parent_sha": "5b4273987930942a208b91fc67aaa7505b46f9e2",
+    "id": "MX-01-CI52-COMPILE-CORRECTED",
+    "parent_sha": "4198005917002d7888417580e585715184e4525d",
     "date": "2026-12-08",
-    "scope": "Integrated MX-01 source published; CI52 requested; individual acceptance pending.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "CI52 compile failure consumed; C# relay identifier corrected; reverse selection verification strengthened; JS source parse checks passed; runtime pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "MX-01-UNIFIED-OPERATIONAL-EXPERIENCE",
     "status": "READY",
     "scope": "Integrated E2-03/E2-04/E3-01/E3-03 work within D238–D244, existing stack/R0, no material scope or provider admission. Independent acceptance criteria retained.",
-    "next_action": "Consume CI52 terminal outcome. Review actual 760 and desktop workbench captures; assess E2-03, E2-04 (bounded audit, actual zoom and other gaps not automatically passed), E3-01, E3-03 independently. Retain proven unrelated evidence, no blanket credit. Continue independent MX-02 authorised work where feasible.",
+    "next_action": "Request consolidated CI53 on corrected MX-01 source; verify actual result independently for four exits, no replay of CI52. Actual zoom and accessibility limitations remain.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -195,16 +195,18 @@
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md",
       "docs/continuation/BROWSER_CI_51_RESULT.json",
-      "docs/engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md"
+      "docs/engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md",
+      "docs/continuation/BROWSER_CI_52_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
       "CI51 PASS consumed: 48 groups, three oracles, 11 captures (six reviewed), bounded workbench and navigation verification. E2-03 actual narrow workbench captures open; no credit or rebaseline.",
       "Macro execution v2.0 grouped 30 remaining activities (29.76 overall pp) under existing D238/D244. No additional authority, product source changes, owner local operation or new CI request. Next MX-01.",
-      "MX-01 source ready: narrow reflow and captures, bounded WCAG-target audit, exact shared active selection and shell/history continuity assertions. No new acceptance; +3.84 pp potential."
+      "MX-01 source ready: narrow reflow and captures, bounded WCAG-target audit, exact shared active selection and shell/history continuity assertions. No new acceptance; +3.84 pp potential.",
+      "CI52 failed at C# compilation (checked reserved keyword). No browser checks ran. Corrected @checked, added explicit reverse selection read-only assertions; JS source and controller parsed locally in tool runtime (controller import stripped/wrapped for syntax only). No acceptance movement."
     ],
     "history": {
-      "commit": "4fae6aff34f67c3a9d36540d544ffe423a59e729",
+      "commit": "4198005917002d7888417580e585715184e4525d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -571,7 +573,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-52",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -589,7 +591,13 @@
       "commit": "5b4273987930942a208b91fc67aaa7505b46f9e2",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "FAIL",
+    "tested_head": "4198005917002d7888417580e585715184e4525d",
+    "run_id": 48035410097,
+    "job_id": 147370781267,
+    "receipt": "docs/continuation/BROWSER_CI_52_RESULT.json",
+    "disposition": "FAIL_CONSUMED_COMPILE"
   },
   "milestone_ci": {
     "authority": "D-220",

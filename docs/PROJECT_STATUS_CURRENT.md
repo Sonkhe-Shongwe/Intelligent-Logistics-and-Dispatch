@@ -161,9 +161,9 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI51 bounded verification and documentation consolidation; no new scored exit |
 | Active package | [MX-01 unified operational experience](continuation/MACRO_EXECUTION_V2.md), E2-03/E2-04/E3-01/E3-03, potential +3.84 overall pp |
-| Current steps | Four integrated source/verification changes ready; actual narrow renders, accessibility audit and shell/history runtime pending |
+| Current steps | CI52 compile FAIL consumed; corrected MX-01 source ready, reverse selection assertions strengthened; all four runtime/visual exits pending |
 | Movement | Original 69.5652%, Pinnacle 25.60%, E1 60%, E2 40%, E3 0%, overall 51.9791% unchanged (+0.00 pp); no rebaseline |
-| Source and verification | CI51 consumed; MX-01 source ready, fresh verification required; 16 intended capture targets |
+| Source and verification | [CI52](continuation/BROWSER_CI_52_RESULT.json) failed before browser execution; correction and bounded JS parse checks complete; 16 intended capture targets |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

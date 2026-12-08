@@ -151,7 +151,7 @@ internal static class CiShellBrowser
                        !v.GetProperty("reflow320").TryGetInt32(out var reflow)||reflow<0||reflow>5||
                        !v.GetProperty("zoomEquivalent683").TryGetInt32(out var zoom)||zoom<0||zoom>5||v.GetProperty("checked").GetInt32()!=5)
                        throw new InvalidOperationException("MX01_ACCESSIBILITY_SCHEMA");
-                    Console.WriteLine(mxPrefix+JsonSerializer.Serialize(new{coreContrast=contrast,keyboard=true,reducedMotion=true,reflow320=reflow,zoomEquivalent683=zoom,checked=5}));
+                    Console.WriteLine(mxPrefix+JsonSerializer.Serialize(new{coreContrast=contrast,keyboard=true,reducedMotion=true,reflow320=reflow,zoomEquivalent683=zoom,@checked=5}));
                 }
                 return;
             }

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-52",
+  "result": "FAIL",
+  "tested_head": "4198005917002d7888417580e585715184e4525d",
+  "source_basis": "5b4273987930942a208b91fc67aaa7505b46f9e2",
+  "source_tree": "5a0c3d4625865b06105fbd7bde06fce7796fb4aa",
+  "run_id": 48035410097,
+  "job_id": 147370781267,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "restore": "PASS",
+  "compile": "FAIL",
+  "application_syntax": "NOT_RUN",
+  "retained_checks": 0,
+  "operational_groups_completed": 0,
+  "scale_groups_completed": 0,
+  "multi_groups_completed": 0,
+  "first_failure": "CiShellBrowser.cs(154,179): CS1003, CS1525, CS1026",
+  "diagnosis": "Reserved C# keyword checked used unescaped as an anonymous-object member; escape identifier as @checked to preserve JSON key. No browser execution reached.",
+  "visual": {
+    "captured": 0,
+    "expected": 16,
+    "reviewed": []
+  },
+  "e1_baseline": {
+    "result": "NOT_RUN",
+    "segments": 0
+  },
+  "cleanup": "FAST_CI_BUILD_CLEANUP verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "FAIL_CONSUMED_COMPILE",
+  "additional_expenditure_zar": 0
+}
