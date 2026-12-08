@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-DOCUMENT-AUDIT-2026-12-08",
-    "parent_sha": "4ebb3ddda91e4149a2354a8a25aa96ef357aa127",
+    "id": "PINNACLE-AUDIT-DOCUMENT-HEALTH-CI-06",
+    "parent_sha": "7baebe2b525a5483c602c24262faebfd7f5a5350",
     "date": "2026-12-08",
-    "scope": "Consolidated pinnacle design/routing research and active documentation audit; original acceptance preserved.",
-    "state": "COMPLETE"
+    "scope": "Repository-wide structural and narrow semantic health check after pinnacle documentation audit: preserve original 106 requirements, frozen P0 and historical acceptance, valid continuation references and all relative file links. No product runtime or source change.",
+    "state": "PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Complete 106-ID disposition map and measured task baseline; develop coherent target architecture/design, staged frontend, routing and automation admission proposal. Present material scope/technology decisions for approval where required. Preserve tick 15 and consumed operations, no intermediate owner build. Reconcile document-health outcome before continuing.",
+    "next_action": "Reconcile actual terminal DOCUMENT-HEALTH-CI-06 for exact audit marker; fix demonstrated documentation errors without replay. Then complete E1 106-ID disposition map, measured task baseline, coherent design and staged frontend/routing/automation admission proposal. Present material scope/technology decisions where needed. Preserve private tick 15, consumed operations and R0; no routine owner build.",
     "read": [
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
@@ -487,23 +487,19 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "PASS_CONSUMED",
-    "request_id": "DOCUMENT-HEALTH-CI-05",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-06",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "12e51ab78d187c3dfa961098f1f8e081690598f0",
-    "scope": "Repository-wide D216 structural and narrow semantic validation of D241/D242 documentation audit, original 106 requirements, phase/state consistency and preserved history; no product runtime.",
+    "basis": "7baebe2b525a5483c602c24262faebfd7f5a5350",
+    "scope": "Repository-wide structural and narrow semantic health check after pinnacle documentation audit: preserve original 106 requirements, frozen P0 and historical acceptance, valid continuation references and all relative file links. No product runtime or source change.",
     "previous": {
-      "commit": "12e51ab78d187c3dfa961098f1f8e081690598f0",
+      "commit": "7baebe2b525a5483c602c24262faebfd7f5a5350",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    },
-    "result": "docs/continuation/DOCUMENT_HEALTH_CI_05_RESULT.json",
-    "tested_head": "1214bc683d83181befe858efc09b524c6e0380f9",
-    "run_id": 47826385314,
-    "job_id": 146653696885
+    }
   },
   "fast_ci": {
     "authority": "D-217",

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-05",
+  "request_id": "DOCUMENT-HEALTH-CI-06",
   "authority": "D-216",
-  "basis": "12e51ab78d187c3dfa961098f1f8e081690598f0",
-  "scope": "Repository-wide D216 structural and narrow semantic validation of D241/D242 documentation audit, original 106 requirements, phase/state consistency and preserved history; no product runtime.",
+  "basis": "7baebe2b525a5483c602c24262faebfd7f5a5350",
+  "scope": "Repository-wide structural and narrow semantic health check after pinnacle documentation audit: preserve original 106 requirements, frozen P0 and historical acceptance, valid continuation references and all relative file links. No product runtime or source change.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_04_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_05_RESULT.json"
 }
