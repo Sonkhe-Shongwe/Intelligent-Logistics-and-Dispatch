@@ -557,4 +557,4 @@ body[data-inventory-enabled="true"] .sidebar :is(a,summary):focus-visible{outlin
 body[data-inventory-enabled="true"] #tower-clock-slot :is(button,select,summary):focus-visible{outline-color:#7fe1cf}
 body[data-inventory-enabled="true"] :is(.directory-facets,.workbench-modes,.resource-inspection,.bi-briefing article){background:var(--soft-surface);border-radius:var(--radius-panel)}
 body[data-inventory-enabled="true"] .metric strong{font-variant-numeric:tabular-nums}
-body[data-inventory-enabled="true"] :is(.resource-row-link,.bi-brief-link){color:var(--link)!important}
+body[data-inventory-enabled="true"] :is(.resource-row-link,.bi-brief-link):not(:disabled){color:var(--link)!important}

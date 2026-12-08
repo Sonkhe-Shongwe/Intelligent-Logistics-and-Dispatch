@@ -37,6 +37,28 @@ internal static class CiShellBrowser
         Console.WriteLine("E1_BASELINE_RELAY_PASS count="+safe.Count);
     }
 
+    // Reconstruct one fixed synthetic pointer metric; never relay arbitrary child text.
+    private static void RelayTrustedResourceInput(string[] lines)
+    {
+        const string prefix="E1_TRUSTED_INPUT ";
+        var records=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).ToArray();
+        if(records.Length!=1||records[0].Length>400)throw new InvalidOperationException("E1_TRUSTED_INPUT_COUNT_OR_SIZE");
+        try{
+            using var json=JsonDocument.Parse(records[0][prefix.Length..]);
+            var v=json.RootElement;
+            var names=new[]{"task","variant","deliberatePointerActions","manualFields","elapsedMs","scope"};
+            if(v.ValueKind!=JsonValueKind.Object||!v.EnumerateObject().Select(x=>x.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(names.OrderBy(x=>x,StringComparer.Ordinal))||
+               v.GetProperty("task").GetString()!="open_resources"||v.GetProperty("variant").GetString()!="slice_59"||
+               v.GetProperty("scope").GetString()!="automated_current_variant_only"||
+               !v.GetProperty("deliberatePointerActions").TryGetInt32(out var actions)||actions!=1||
+               !v.GetProperty("manualFields").TryGetInt32(out var fields)||fields!=0||
+               !v.GetProperty("elapsedMs").TryGetInt32(out var elapsed)||elapsed<0||elapsed>180000)
+                throw new InvalidOperationException("E1_TRUSTED_INPUT_SCHEMA");
+            Console.WriteLine(prefix+JsonSerializer.Serialize(new{task="open_resources",variant="slice_59",deliberatePointerActions=1,manualFields=0,elapsedMs=elapsed,scope="automated_current_variant_only"}));
+            Console.WriteLine("E1_TRUSTED_INPUT_RELAY_PASS count=1");
+        }catch(JsonException){throw new InvalidOperationException("E1_TRUSTED_INPUT_JSON");}
+    }
+
     internal static async Task Run(string source,string scratch,string password,string spki,bool operational=false,bool scale=false,bool multi=false)
     {
         var node=Environment.GetEnvironmentVariable("LAP_D203_NODE")??throw new InvalidOperationException("NODE_MISSING");
@@ -91,7 +113,7 @@ internal static class CiShellBrowser
             if(operational){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_MAP_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 // Bounded, explicit synthetic-only visual evidence; never relay arbitrary browser output.
-                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768","tower-location-1366x768"};
+                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768","tower-location-1366x768","settings-1366x768"};
                 foreach(var line in lines.Where(x=>x.StartsWith("D243_VISUAL_LAYOUT ",StringComparison.Ordinal)).Take(2))
                     if(line.Length<=400&&line.All(c=>c>=32&&c<=126))Console.WriteLine(line);
                 var visualCount=0;
@@ -112,6 +134,7 @@ internal static class CiShellBrowser
                 var expectedGroups=new[]{"P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW","P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT","P5_BROWSER_PASS O06_COORDINATE_NETWORK","P5_BROWSER_PASS O07_MAP_RENDERER","P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT","P5_BROWSER_PASS O04_PACING_1X_10X_60X","P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
                 RelayE1Baseline(lines,false);
+                RelayTrustedResourceInput(lines);
                 return;
             }
             foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)||x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)||x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)||x.StartsWith("D223_OVERVIEW_PASS ",StringComparison.Ordinal)||x.StartsWith("D224_NAVIGATION_PASS ",StringComparison.Ordinal)||x.StartsWith("D225_CUSTOMER_PASS ",StringComparison.Ordinal)))Console.WriteLine(line);

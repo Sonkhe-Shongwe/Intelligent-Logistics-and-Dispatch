@@ -168,9 +168,9 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed since prior checkpoint | E1-03 workflow rationalisation; CI48 PASS |
-| Current | E1-04 measurement preparation (human evidence open); independent E2-02 shared design source ready |
+| Current | E2-02 corrected source ready; CI49 FAIL consumed; E1-04 human evidence open |
 | Next | E1-05 material decisions; E2-02 design primitives; E6-01 distinct broader connected-profile scope; E1-04 human measurements consolidated under D240 |
-| Movement | Original unchanged 69.5652%; Pinnacle 21.20% to 23.20%; E1 40% to 60%; overall 50.2191% to 51.0191% (+0.80 pp); no new rebaseline |
+| Movement | Original 69.5652%, Pinnacle 23.20%, E1 60%, E2 20%, overall 51.0191% unchanged (+0.00 pp); no rebaseline |
 | Source and verification | Slice 58 hosted verified, 48 groups, 3 server oracles, 2 actual renders reviewed; human/physical and live routing not verified |
 | R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
 
@@ -181,3 +181,5 @@ D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLIC
 Slice 59 source: unified design primitives and bounded current-variant trusted pointer measurement preparation. E2-02 remains 1/5 (20%) phase, E1-04 remains open, project unchanged 51.0191%. [Package](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md). No new acceptance pending runtime/visual and full matched evidence.
 
 Slice 59 correction: static readback identified a later legacy palette override; source corrected after CI49 started. CI49 is tied to the earlier revision; corrected source requires distinct verification after result consumption. E2-02 remains SOURCE_READY, no additional acceptance.
+
+CI49 [failure receipt](continuation/BROWSER_CI_49_RESULT.json): exact previous source failed palette predicate on Overview; 28 retained checks passed, no operational/scale/multi group completion. Corrected source and bounded evidence relay ready, no E2-02 credit. Prior CI48 acceptance preserved.

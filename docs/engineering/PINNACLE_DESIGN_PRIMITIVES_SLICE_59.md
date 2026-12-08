@@ -7,3 +7,7 @@ E1-04 preparation: use actual CDP mouse press/release to open Resources from the
 ## Cascade correction
 
 Post-request static inspection identified a later legacy body declaration resetting --accent to #205da8 and other palette tokens. Removed that redundant override while retaining canvas application. CI49 was already started against the earlier revision, so its actual terminal outcome must be consumed and cannot establish the corrected source. No claim of failure before actual result; no new lane yet, no acceptance credit.
+
+## CI49 terminal result and evidence correction
+
+[CI49 receipt](../continuation/BROWSER_CI_49_RESULT.json): exact prior revision failed shared-design Overview assertion, 28 retained checks, compile/restore/syntax and cleanup passed, two tower captures (markers only), no operational completion. Prior correction retained. CI controller's trusted pointer metric was not relayed by the C# wrapper. Add exact schema/allowlist for one fixed synthetic metric, only on operational success; no arbitrary log forwarding. Add bounded Settings screenshot to representative capture list (11 expected), and preserve disabled-link visual semantics. No new user data, dependency or runner. E2-02 remains unaccepted; no human-task credit.
