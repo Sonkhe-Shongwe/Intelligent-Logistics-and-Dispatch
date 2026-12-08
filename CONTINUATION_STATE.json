@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-E1-SYNTHETIC-BASELINE-INSTRUMENTATION",
-    "parent_sha": "661209d3d8896b82f2cae82edf374d515e4b34f3",
+    "id": "PINNACLE-E1-BASELINE-CI38-REQUEST",
+    "parent_sha": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
     "date": "2026-12-08",
-    "scope": "Existing synthetic browser controller emits seven task segments; no product source change or runtime claim.",
-    "state": "COMPLETE"
+    "scope": "One existing R0 browser lane requested for synthetic baseline, pending terminal reconciliation.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Run one existing R0 Browser CI for E1 synthetic task-segment baseline, reconcile terminal logs and scope, then implement existing-shell map-first vertical slice. Actual human interaction metrics and material admissions remain held; no owner rebuild or replay.",
+    "next_action": "Reconcile BROWSER-CI-38 terminal result and exact E1_BASELINE log markers; no retry or source change until reconciled. Then continue existing-shell map-first vertical slice under D243; human interaction metrics and material admissions remain held, no owner rebuild or replay.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -204,7 +204,7 @@
       "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes."
     ],
     "history": {
-      "commit": "661209d3d8896b82f2cae82edf374d515e4b34f3",
+      "commit": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -571,32 +571,25 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-37",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-38",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "3d170377d572c5d131cd989f24b5e2196a5be8f9",
-    "source_tree": "88469d0a6d1bcd2c9e98a34504bf9ed7db47b994",
+    "source_basis": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
+    "source_tree": "5f651fa905d3882850b6b3fb19bb36b9a5de241a",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
       "standard_runner": "windows-2025",
       "active_runs_before_request": 0,
-      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
       "logs_only": true
     },
     "prior": {
-      "commit": "3d170377d572c5d131cd989f24b5e2196a5be8f9",
+      "commit": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "011d3f5b03777d94c30ecfd9d997ed5f396deef9",
-    "run_id": 47918257903,
-    "job_id": 146973974401,
-    "receipt": "docs/continuation/BROWSER_CI_37_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
