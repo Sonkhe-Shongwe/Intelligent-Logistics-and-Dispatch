@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-LAZY-REFERENCE-CI73",
-    "parent_sha": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
+    "id": "MX06-MX07-LAZY-DETAIL-SOURCE",
+    "parent_sha": "628d93f26b059b43b0d15912123482a2c92bd2c7",
     "date": "2026-12-08",
-    "scope": "Request comparative existing R0 browser verification, exact production source and CI72 baseline preserved.",
+    "scope": "CI73 consumed; route-local planning, inventory and analytics table lifecycle from existing authorised snapshots; comparative tests prepared.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-73, compare fixed-stage DOM/heap samples with CI72 (extra filter roundtrip after fleet, later allocations not strictly matched). If failure diagnose before retry; if pass pursue larger hidden analytics/planning/history and map churn with preserved data/export/permission parity. Physical E8-03/P5-D and D245 route admission held. No owner build or new provider.",
+    "next_action": "Request/consume CI74 on exact lazy detail source. Compare fixed-stage renderer samples (extra roundtrip after analytics), retain full data/export/permission parity. Then investigate map/source churn and bounded history reads; physical and D245 admission remain held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -200,14 +200,16 @@
       "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md",
       "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
       "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md",
-      "docs/continuation/BROWSER_CI_72_RESULT.json"
+      "docs/continuation/BROWSER_CI_72_RESULT.json",
+      "docs/continuation/BROWSER_CI_73_RESULT.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
       "D245 bounded Valhalla feasibility approved; native distribution 3.9.3 held on unresolved component/security/rights evidence, no acquisition/execution. Owner reports ~1.5 GB available with apps closed; actual joint memory workload not measured. Low-memory source audit identifies eager snapshots, hidden DOM/data, full history and repeated simulation/map allocations; baseline and measured optimisation proposed, not implemented.",
       "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested.",
       "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission.",
-      "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement."
+      "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement.",
+      "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -586,7 +588,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-73",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -606,13 +608,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-72",
-      "receipt": "docs/continuation/BROWSER_CI_72_RESULT.json",
+      "request_id": "BROWSER-CI-73",
+      "receipt": "docs/continuation/BROWSER_CI_73_RESULT.json",
       "result": "PASS",
-      "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
-      "run_id": 48076394779
+      "tested_head": "628d93f26b059b43b0d15912123482a2c92bd2c7",
+      "run_id": 48077978432
     },
-    "scope": "Comparative national-scale lazy reference mount/unmount: retain exact existing full row counts, filters, cross-links, authorisation and exports; verify inactive DOM empty and filter restoration, same ten memory samples, retained full regression and captures. Extra filter roundtrip after fleet sample; later timing/allocations not identical. No new dependencies or physical acceptance."
+    "scope": "Comparative national-scale lazy reference mount/unmount: retain exact existing full row counts, filters, cross-links, authorisation and exports; verify inactive DOM empty and filter restoration, same ten memory samples, retained full regression and captures. Extra filter roundtrip after fleet sample; later timing/allocations not identical. No new dependencies or physical acceptance.",
+    "result": "PASS",
+    "tested_head": "628d93f26b059b43b0d15912123482a2c92bd2c7",
+    "run_id": 48077978432,
+    "job_id": 147517965978,
+    "receipt": "docs/continuation/BROWSER_CI_73_RESULT.json",
+    "disposition": "PASS_CONSUMED_LAZY_REFERENCE"
   },
   "milestone_ci": {
     "authority": "D-220",

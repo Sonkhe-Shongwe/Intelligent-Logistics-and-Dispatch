@@ -338,7 +338,10 @@ try {
         const referenceEmpty=ids=>ids.every(id=>document.getElementById(id).children.length===0);
         const hiddenReference=ids=>evaluate("("+referenceEmpty.toString()+")("+JSON.stringify(ids)+")");
         const directoryTables=["facilities","employees","visual-portrait-rows"],fleetTables=["vehicles","visual-model-rows"],customerTables=["customer-rows"];
+        const detailTables={"planning":["planning-orders","planning-shifts","planning-plans","planning-multi","planning-shipments"],"inventory":["inventory-balances","inventory-locations","inventory-consignments","inventory-movements","stock-context-orders","stock-context-consignments","stock-context-movements"],"analytics":["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-paired-rows"]};
+        const detailIds=Object.values(detailTables).flat();
         need(await hiddenReference([...directoryTables,...fleetTables,...customerTables]),"MX_MEMORY_LAZY_LOGIN");
+        need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_LOGIN");
         await screen("directory");
         need(await evaluate('(()=>{const rows=[...document.querySelectorAll("#employees tr")];return rows.length===450&&new Set(rows.map(r=>r.cells[1].textContent)).size===450&&rows.every(r=>!r.cells[1].textContent.includes("Fictional"))})()'),"SCALE_IDENTITY_EMPLOYEES");
         await memoryProbe("directory");
@@ -369,6 +372,7 @@ try {
         await click("directory-reset-filters");
         await screen("simulation");
         need(await hiddenReference([...directoryTables,...fleetTables,...customerTables]),"MX_MEMORY_LAZY_SIMULATION");
+        need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_SIMULATION");
         const rows='document.querySelectorAll("#sim-journeys tr").length===25 && document.querySelectorAll("#sim-telemetry tr").length===25';
         await waitExpr(text("sim-open","100")+' && '+text("sim-board-status","1-25 of 100 matching journeys · 100 total")+' && '+rows,"SCALE_INITIAL_BOARD");
         const mapCount=n=>'[...document.querySelectorAll("#sim-map [data-member-count]")].reduce((s,e)=>s+Number(e.dataset.memberCount),0)==='+n;
@@ -441,7 +445,20 @@ try {
         await change("bi-facility",scaleFacility);await checkIntelligenceOracle("MX05_SCALE_FACILITY",1);
         await click("bi-reset");await checkIntelligenceOracle("MX05_SCALE_RESET",100);
         await memoryProbe("analytics");
+        need(await hiddenReference([...detailTables.planning,...detailTables.inventory]),"MX_MEMORY_DETAIL_ANALYTICS_SCOPE");
+        const detailFacts=()=>evaluate('Promise.all(["/api/planning/W1","/api/inventory/W1","/api/analytics/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(([p,i,a])=>JSON.stringify({p:p.orders.map(x=>x.id),plans:p.plans.map(x=>x.id),movements:i.movements.map(x=>x.sequence),orders:a.orders.map(x=>x.id),trips:a.trips.map(x=>x.id),tick:a.tick}))');
+        const beforeDetails=await detailFacts();
+        await screen("planning");
+        need(await hiddenReference([...detailTables.analytics,...detailTables.inventory]),"MX_MEMORY_DETAIL_PLANNING_SCOPE");
+        need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>{const count=(id,n)=>document.getElementById(id).rows.length===Math.max(1,n);return count("planning-orders",d.orders.length)&&count("planning-plans",d.plans.length)&&count("planning-shifts",d.shifts.length)&&count("planning-shipments",d.shipments.length)&&count("planning-multi",(d.multiRoutes||[]).length)})'),"MX_MEMORY_DETAIL_PLANNING_PARITY");
+        await screen("inventory");
+        need(await hiddenReference([...detailTables.analytics,...detailTables.planning]),"MX_MEMORY_DETAIL_INVENTORY_SCOPE");
+        need(await evaluate('fetch("/api/inventory/W1").then(r=>r.json()).then(d=>{const rows=[...document.getElementById("inventory-movements").rows].filter(r=>r.cells.length===8).map(r=>r.cells[0].textContent);return JSON.stringify(rows)===JSON.stringify(d.movements.map(x=>String(x.sequence)))})'),"MX_MEMORY_DETAIL_HISTORY_PARITY");
+        await screen("analytics");await checkIntelligenceOracle("MX_MEMORY_DETAIL_RETURN",100);
+        need(await detailFacts()===beforeDetails,"MX_MEMORY_DETAIL_NO_MUTATION");
         await screen("simulation");
+        need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_RELEASE");
+        console.log("MX_MEMORY_LAZY_DETAIL_PASS");
         console.log("MX05_SCALE_ORACLE_PASS");
         await click("logout");
         await waitExpr(visible("signin")+' && document.getElementById("sim-journeys").children.length===0 && document.getElementById("sim-telemetry").children.length===0 && document.getElementById("sim-journey").options.length===0 && document.getElementById("sim-filter").value==="" && document.getElementById("sim-filter").disabled && !document.getElementById("sim-confirm").checked',"SCALE_LOGOUT");
@@ -449,6 +466,7 @@ try {
         need(await evaluate('document.getElementById("sim-geo-panel").hidden && !document.querySelector("#sim-geo-map canvas") && !document.getElementById("sim-geo-map").dataset.renderedJourney && !document.getElementById("sim-geo-map").dataset.renderedKeys'),"SCALE_GEO_LOGOUT");
         await memoryProbe("logout");
         need(await hiddenReference([...directoryTables,...fleetTables,...customerTables]),"MX_MEMORY_LAZY_LOGOUT");
+        need(await hiddenReference(detailIds),"MX_MEMORY_DETAIL_LOGOUT");
         console.log("MX_MEMORY_LAZY_REFERENCE_PASS");
         need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.status)')===401,"SCALE_DENIED");
         need(external===0&&exceptions===0,"SCALE_NETWORK_OR_JS_EXCEPTION");
