@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-88",
-  "source_basis": "b707258a4ee35edbff76d9ecb4ec190df185eadb",
-  "source_tree": "9270ca07f2520b8d886d2727488adbab0b7bc931",
-  "scope": "CI87 shared-fixture failure correction: independent untouched synthetic zoom host, exact 16 orders/360 unallocated cases and zero published plans, enabled visible Prepare, preserved original operational server oracle, trusted five-area tour, all four markers and retained 64 focused/48 browser groups. No new dependency, provider, owner data or material action.",
+  "request_id": "BROWSER-CI-89",
+  "source_basis": "24b4cafdace4d7d0794ae78e4b0a31fcaac816fb",
+  "source_tree": "e7d5b879ece42e21735ab49ff0e152b7a83abbe3",
+  "scope": "E2-04: fourteen-state rendered accessibility diagnostic census with retained CI88 keyboard and regression contracts; diagnostic evidence, not automatic acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
