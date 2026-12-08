@@ -30,3 +30,6 @@ D238/D244: follow [macro execution v2.0](docs/continuation/MACRO_EXECUTION_V2.md
 
 
 Owner development-first direction (D246 follow-up): consolidate remaining manual and physical verification at end-stage product readiness. Do not ask the owner for intermediate builds, screenshots or simulation runs unless a genuine owner-only blocker cannot be resolved by approved automated evidence. Preserve observed partial physical evidence, criteria and explicit material approval boundaries.
+
+
+D243 demonstration-first direction: prioritise smooth, efficient, dynamic recruiter/audience workflows with context-driven actions and purposeful table drill-down; retain all functional and accessible obligations. No cosmetic churn or unverified visual claims.

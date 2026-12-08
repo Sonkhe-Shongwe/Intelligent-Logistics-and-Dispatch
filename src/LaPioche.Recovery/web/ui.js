@@ -85,6 +85,28 @@ function renderVisualPortraitCatalogue(){
 // Preserve unknown and owner-edited names; a matching label alone is not an identity.
 function identityFacilityName(id,name){return identityLabel(id,name);}
 
+// Original lightweight line symbols, decorative alongside existing accessible labels.
+function addWorkspaceIcon(element,kind){
+    const paths={
+        intelligence:"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16",
+        planning:"M5 6h14 M5 12h14 M5 18h14 M3 6h.1 M3 12h.1 M3 18h.1 M8 3v6 M16 9v6 M10 15v6",
+        resources:"M3 5h12v12H3z M15 10h4l3 4v3h-7 M6 17a2 2 0 1 0 4 0 M17 17a2 2 0 1 0 4 0",
+        analytics:"M4 3v17h17 M8 16v-4 M13 16V7 M18 16V4",
+        settings:"M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1 M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8",
+        overview:"M3 3h8v8H3z M13 3h8v5h-8z M13 10h8v11h-8z M3 13h8v8H3z",
+        simulation:"M5 3l14 9-14 9z",
+        inventory:"M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10",
+        directory:"M3 21h18 M5 21V7l7-4 7 4v14 M9 10h1 M14 10h1 M9 14h1 M14 14h1",
+        fleet:"M3 6h12v11H3z M15 10h4l3 4v3h-7 M6 17a2 2 0 1 0 4 0 M17 17a2 2 0 1 0 4 0",
+        customers:"M3 21v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3 M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M17 4a4 4 0 0 1 0 8 M18 14a5 5 0 0 1 3 4v3",
+        dispatch:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
+        recovery:"M4 11a8 8 0 1 1 3 7 M4 4v7h7"
+    };
+    if(!element||!paths[kind])return;
+    const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.classList.add("workspace-icon");
+    path.setAttribute("d",paths[kind]);svg.append(path);element.prepend(svg);
+}
 if(inventoryEnabled){
     screenNames.set("inventory","Inventory & custody");
     $("inventory").setAttribute("data-workspace-screen","");
@@ -120,6 +142,8 @@ if(inventoryEnabled){
     screenNames.set("intelligence","Control tower");screenNames.set("planning","Planning");screenNames.set("analytics","Analytics");
     links.get("overview").textContent="Network overview";links.get("simulation").textContent="Journey details";
     links.get("directory").textContent="Facilities & staff";links.get("fleet").textContent="Fleet reference";links.get("customers").textContent="Customer accounts";
+    for(const [route,link] of links)addWorkspaceIcon(link,route);
+    addWorkspaceIcon(nav.querySelectorAll(".nav-subgroup summary")[2],"settings");
     $("workspace-name").textContent="W1 · National operations";
     $("workspace-note").textContent="Local control tower · W1";$("demo-disclosure").hidden=false;
     $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";
