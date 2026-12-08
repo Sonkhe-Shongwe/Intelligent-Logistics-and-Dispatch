@@ -54,6 +54,43 @@ internal static partial class CiSynthetic
             await Post("/api/simulation/W1",new SimAction(Guid.NewGuid().ToString("D"),"advance",null,10,0,0,true,null),403,null);
             Need((await Read<SimulationData>("/api/simulation/W1")).tick==0&&(await Read<PlanningData>("/api/planning/W1")).plans.Length==0,"H02_NO_MUTATION");
             Console.WriteLine("P5_HTTP_PASS H02_CSRF_AND_ORIGIN_DENIAL");
+            // MX04: real role revocation and resource-specific denial/validation, no synthetic UI response.
+            var resourceBefore=await Read<ResourceData>("/api/resources/W1");
+            var directoryBefore=await Read<DirectoryData>("/api/directory/W1");
+            Need(resourceBefore.drivers.All(x=>directoryBefore.facilities.Any(f=>f.id==x.facilityId&&f.name==x.facility))&&
+                 resourceBefore.drivers.Single(x=>x.id=="EMP-04").facilityId=="FAC-01","MX04_DRIVER_FACILITY_KEYS");
+            var resourceFacts=JsonSerializer.Serialize(resourceBefore);
+            var edit=new ResourceAction("maintenance_start","VEH-01","Synthetic inspection",null);
+            await Post("/api/resources/W1",edit,403,null);
+            await Post("/api/resources/W1",edit,403,token,false);
+            WriterGrant(root,false);
+            try{
+                await Status(client,HttpMethod.Get,"/api/resources/W1",403);
+                await Post("/api/resources/W1",edit,403,token);
+            }finally{WriterGrant(root,true);}
+            token=await Login(client,password);
+            Need(JsonSerializer.Serialize(await Read<ResourceData>("/api/resources/W1"))==resourceFacts,"MX04_ROLE_DENIAL_NO_MUTATION");
+            async Task ResourceEvent(ResourceAction body,int status,string outcome){
+                using var response=await Send(client,HttpMethod.Post,"/api/resources/W1",status,body,token);
+                using var json=JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                Need(json.RootElement.GetProperty("outcome").GetString()==outcome,"MX04_RESOURCE_VALIDATION");
+            }
+            await ResourceEvent(edit with{description=""},400,"invalid_input");
+            await ResourceEvent(edit with{target="VEH-03"},409,"inactive_or_unknown");
+            await ResourceEvent(new ResourceAction("duty","EMP-04",null,null),400,"invalid_input");
+            await ResourceEvent(new ResourceAction("available","VEH-04",null,null),409,"maintenance_open");
+            Need(JsonSerializer.Serialize(await Read<ResourceData>("/api/resources/W1"))==resourceFacts,"MX04_INVALID_RESOURCE_NO_MUTATION");
+            await ResourceEvent(edit,200,"committed");
+            var inMaintenance=await Read<ResourceData>("/api/resources/W1");
+            Need(inMaintenance.vehicles.Single(x=>x.id=="VEH-01").availability=="Maintenance"&&inMaintenance.maintenance.Count(x=>x.vehicle=="VEH-01"&&x.closedUtc is null)==1,"MX04_MAINTENANCE_OPEN");
+            await ResourceEvent(edit,409,"maintenance_open");
+            await ResourceEvent(new ResourceAction("maintenance_complete","VEH-01",null,null),200,"committed");
+            var completed=await Read<ResourceData>("/api/resources/W1");
+            Need(completed.vehicles.Single(x=>x.id=="VEH-01").availability=="Unavailable"&&completed.maintenance.Single(x=>x.vehicle=="VEH-01").closedUtc is not null,"MX04_EXPLICIT_RELEASE_REQUIRED");
+            await ResourceEvent(new ResourceAction("available","VEH-01",null,null),200,"committed");
+            Need((await Read<ResourceData>("/api/resources/W1")).vehicles.Single(x=>x.id=="VEH-01").availability=="Available","MX04_EXPLICIT_RELEASE");
+            Console.WriteLine("MX04_HTTP_PASS R01_ROLE_VALIDATION_AND_MAINTENANCE");
+
             using var preview=await Send(client,HttpMethod.Post,"/api/optimise/W1/preview",200,request,token);
             using var parsed=JsonDocument.Parse(await preview.Content.ReadAsStringAsync());
             var alternative=parsed.RootElement.GetProperty("result").Deserialize<OptimiseResult>()??throw new InvalidOperationException("H03_PREVIEW_JSON");

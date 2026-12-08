@@ -229,5 +229,37 @@ internal static partial class CiSynthetic
         }
         Console.WriteLine("MX03_PROCESS_PASS A02_NEW_PID_REAUTH_DUPLICATE_REJECTION");
         Console.WriteLine("MX03_PROCESS_TOTAL groups=2 physical=NOT_RUN");
+        // MX04: after the retained assisted proof, use its isolated store for a distinct resource restart.
+        // No new child lane or product transaction changes; all evidence is synthetic.
+        string resourceCommitted,legacyCommitted;int resourcePid;
+        async Task<string> ResourceFacts(HttpClient client)=>JsonSerializer.Serialize(await Read<ResourceData>(client,"/api/resources/W1"));
+        async Task<string> LegacyFacts(HttpClient client)=>JsonSerializer.Serialize(new {
+            directory=await Read<DirectoryData>(client,"/api/directory/W1"),
+            fleet=await Read<FleetData>(client,"/api/fleet/W1"),
+            inventory=await Read<InventoryData>(client,"/api/inventory/W1"),
+            planning=await Read<PlanningData>(client,"/api/planning/W1")
+        });
+        await using(var child=new OwnedChild("ops-assisted",packet)){
+            resourcePid=await Start(child,false);
+            using var client=Client(generated);var token=await Login(client,password);
+            var before=await Read<ResourceData>(client,"/api/resources/W1");
+            legacyCommitted=await LegacyFacts(client);
+            var driver=before.drivers.Single(x=>x.id=="EMP-06");
+            Need(!driver.onDuty&&driver.facilityId=="FAC-03","MX04_PROCESS_DRIVER_BASELINE");
+            await Status(client,HttpMethod.Post,"/api/resources/W1",200,new ResourceAction("duty",driver.id,null,true),token);
+            var after=await Read<ResourceData>(client,"/api/resources/W1");
+            Need(after.drivers.Single(x=>x.id==driver.id).onDuty&&after.drivers.Select(x=>x.id).SequenceEqual(before.drivers.Select(x=>x.id))&&after.vehicles.SequenceEqual(before.vehicles)&&after.maintenance.SequenceEqual(before.maintenance),"MX04_PROCESS_EXACT_RESOURCE_CHANGE");
+            Need(after.drivers.Where(x=>x.id!=driver.id).SequenceEqual(before.drivers.Where(x=>x.id!=driver.id))&&await LegacyFacts(client)==legacyCommitted,"MX04_PROCESS_LEGACY_PARITY");
+            resourceCommitted=await ResourceFacts(client);
+            await child.Stop();
+        }
+        await using(var child=new OwnedChild("ops-assisted",packet)){
+            var pid=await Start(child,false);Need(pid!=resourcePid,"MX04_PROCESS_NEW_PID");
+            using var client=Client(generated);await Login(client,password);
+            Need(await ResourceFacts(client)==resourceCommitted&&await LegacyFacts(client)==legacyCommitted,"MX04_PROCESS_RESTART_PARITY");
+            await child.Stop();
+        }
+        Console.WriteLine("MX04_PROCESS_PASS R02_RESOURCE_RESTART_LEGACY_PARITY");
+
     }
 }

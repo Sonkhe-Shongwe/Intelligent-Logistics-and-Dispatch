@@ -1,7 +1,7 @@
 using Microsoft.Data.Sqlite;
 
 internal sealed record OperationalVehicle(string id,string name,string category,int payloadKg,string facility,string availability,int? odometerKm,bool eligible,string reason,string facilityId);
-internal sealed record OperationalDriver(string id,string name,string facility,string credential,string expiry,bool onDuty,bool eligible,string reason);
+internal sealed record OperationalDriver(string id,string name,string facility,string credential,string expiry,bool onDuty,bool eligible,string reason,string facilityId);
 internal sealed record MaintenanceEntry(string id,string vehicle,string description,string openedUtc,string? closedUtc);
 internal sealed record ResourceData(OperationalVehicle[] vehicles,OperationalDriver[] drivers,MaintenanceEntry[] maintenance);
 internal sealed record ResourceAction(string? kind,string? target,string? description,bool? onDuty);
@@ -77,7 +77,7 @@ JOIN p_facility f ON f.workspace=o.workspace AND f.id=o.facility ORDER BY v.id")
             vehicles.Add(new(row.GetString(0),row.GetString(1),category,row.GetInt32(3),row.GetString(4),availability,
                 row.IsDBNull(6)?null:row.GetInt32(6),row.GetInt64(7)==1&&row.GetInt64(8)==1&&availability=="Available"&&category!="Trailer",reason,row.GetString(9)));
         }
-        using(var cmd=Command(c,t,@"SELECT e.id,e.name,f.name,d.credential,d.expiry,d.on_duty,e.active,f.active
+        using(var cmd=Command(c,t,@"SELECT e.id,e.name,f.name,d.credential,d.expiry,d.on_duty,e.active,f.active,d.facility
 FROM p_ops_driver d JOIN p_employee e ON e.workspace=d.workspace AND e.id=d.id
 JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility ORDER BY e.id"))
         using(var row=cmd.ExecuteReader())while(row.Read()){
@@ -86,7 +86,7 @@ JOIN p_facility f ON f.workspace=d.workspace AND f.id=d.facility ORDER BY e.id")
                 &&date>=DateOnly.FromDateTime(DateTime.UtcNow);
             var reason=row.GetInt64(6)==0?"Inactive employee":row.GetInt64(7)==0?"Inactive facility":!valid?"Credential expired or unknown":!onDuty?"Off duty":"Available for resource screening";
             drivers.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),expiry,onDuty,
-                row.GetInt64(6)==1&&row.GetInt64(7)==1&&valid&&onDuty,reason));
+                row.GetInt64(6)==1&&row.GetInt64(7)==1&&valid&&onDuty,reason,row.GetString(8)));
         }
         using(var cmd=Command(c,t,"SELECT id,vehicle,description,opened_utc,closed_utc FROM p_ops_maintenance ORDER BY opened_utc DESC,id"))
         using(var row=cmd.ExecuteReader())while(row.Read())maintenance.Add(new(row.GetString(0),row.GetString(1),row.GetString(2),row.GetString(3),row.IsDBNull(4)?null:row.GetString(4)));
