@@ -509,8 +509,11 @@ try {
         // after heading focus are trusted CDP keyboard operations.
         async function keyPress(key){
             const vk=key==="Tab"?9:13;
-            await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
-            await command("Input.dispatchKeyEvent",{type:"keyUp",key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
+            const event={key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk};
+            // Native buttons activate on the Enter character event in Chromium.
+            // rawKeyDown alone can activate links but omit the button click.
+            await command("Input.dispatchKeyEvent",key==="Enter"?{...event,type:"keyDown",text:"\r",unmodifiedText:"\r"}:{...event,type:"rawKeyDown"});
+            await command("Input.dispatchKeyEvent",{...event,type:"keyUp"});
         }
         const keyboardStart=performance.now();
         for(const route of ["intelligence","planning","resources","analytics","recovery"]){
@@ -530,9 +533,17 @@ try {
         const resourceTabs=await tabTo("resource-export");
         need(await evaluate('!document.activeElement.disabled'),"MX07_RESOURCE_EXPORT_KEYBOARD");
         await screen("analytics");
+        // Fixture setup only: prove that a genuine nonempty scope is cleared.
+        need(await evaluate('(()=>{for(const id of ["bi-facility","bi-lot"]){const e=document.getElementById(id),option=[...e.options].find(o=>o.value!=="");if(!option)return false;e.value=option.value;e.dispatchEvent(new Event("change"));}return ["bi-facility","bi-lot"].every(id=>document.getElementById(id).value!=="")})()'),"MX07_ANALYTICS_RESET_FIXTURE");
         const analyticsTabs=await tabTo("bi-reset");
+        need(await evaluate('document.activeElement.id==="bi-reset"&&!document.activeElement.disabled'),"MX07_ANALYTICS_RESET_TARGET");
+        await evaluate('(()=>{window.__mx07ResetTrusted=false;document.getElementById("bi-reset").addEventListener("click",e=>{window.__mx07ResetTrusted=e.isTrusted},{once:true});})()');
         await keyPress("Enter");
-        need(await evaluate('document.activeElement.id==="bi-facility"&&document.getElementById("bi-facility").value===""&&document.getElementById("bi-lot").value===""'),"MX07_ANALYTICS_RESET_KEYBOARD");
+        need(await evaluate('window.__mx07ResetTrusted===true'),"MX07_ANALYTICS_RESET_TRUSTED_CLICK");
+        need(await evaluate('document.getElementById("bi-facility").value===""&&document.getElementById("bi-lot").value===""&&document.getElementById("bi-order-scope").value===""&&document.getElementById("bi-order-customer").value===""'),"MX07_ANALYTICS_RESET_SCOPE");
+        need(await evaluate('document.activeElement.id==="bi-facility"'),"MX07_ANALYTICS_RESET_FOCUS");
+        await checkIntelligenceOracle("MX07_ANALYTICS_RESET_ORACLE");
+        await evaluate('delete window.__mx07ResetTrusted');
         const elapsed=Math.round(performance.now()-keyboardStart);
         need(Number.isFinite(elapsed)&&elapsed>=0,"MX07_KEYBOARD_TIME");
         const controlContrast=await evaluate('(()=>{const rgb=v=>v.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);const ids=["bi-reset","bi-facility","bi-lot","bi-view-service"];return Math.min(...ids.map(id=>{const e=document.getElementById(id),s=getComputedStyle(e);return ratio(s.borderTopColor,"rgb(255,255,255)") }));})()');
