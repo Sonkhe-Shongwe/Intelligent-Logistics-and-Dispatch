@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "authority": "D-218",
+  "request_id": "INTEGRATION-CI-22",
+  "result": "PASS",
+  "tested_head": "fbc37e227679e816b977af15675e92cfe15dcbcc",
+  "tested_tree": "f1222fce294aacdadc9b771383b4574306a6813a",
+  "source_basis": "94239c90f430cf3af8be046817dd42de8c105e9a",
+  "source_tree": "73b53a953193ab72b08c85871d80040b91764ab8",
+  "run_id": 48056613768,
+  "job_id": 147443651759,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained": {
+    "schema": 6,
+    "national": 6,
+    "http": 7,
+    "gate": 6,
+    "scale": 12,
+    "process": 4,
+    "auth": 4,
+    "lifecycle": 6,
+    "mx03_process": 2
+  },
+  "mx04_http": {
+    "R01_ROLE_VALIDATION_AND_MAINTENANCE": "PASS"
+  },
+  "mx04_process": {
+    "R02_RESOURCE_RESTART_LEGACY_PARITY": "PASS"
+  },
+  "cleanup": "PASS",
+  "independent_process": "PASS",
+  "browser": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "acceptance": {
+    "E6_04": "PASS_WITH_CI63",
+    "E6_03": "HELD_CORRECTED_BROWSER_LABEL_SCOPE",
+    "E6_05": "PARTIAL_RESTART_AND_LEGACY_PARITY",
+    "delta_overall_pp": 0.8,
+    "overall": 63.01913043478261
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_E6_04"
+}

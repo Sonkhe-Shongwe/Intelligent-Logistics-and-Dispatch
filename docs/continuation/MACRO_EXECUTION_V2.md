@@ -53,3 +53,5 @@ E6-02 source ready: selected-lot read-only context for exact order/source/reserv
 CI62 consumed PASS: E6-02 accepted (+0.80 overall pp), E6 2/5, overall 62.2191%. [Receipt](BROWSER_CI_62_RESULT.json). E6-03 and E6-04 source refinement and probes prepared for CI63; E6-04 actual role/validation proof still held; E6-05 remains open. No new original acceptance.
 
 CI63 consumed PASS: entity identity and admin-context markers verified; subsequent source audit found missing driver facility key in API, so E6-03 full credit held. E6-04 role/validation and partial E6-05 restart probes plus additive DTO correction ready; Integration CI22 requested. Overall 62.2191% unchanged. Corrected facility filtering/identity and export browser acceptance remain outstanding.
+
+Integration CI22 consumed PASS: E6-04 accepted with CI63 (+0.80 overall pp); distinct PID resource restart/legacy parity passed for E6-05. E6 3/5, overall 63.0191%. [Receipt](INTEGRATION_CI_22_RESULT.json). E6-03/E6-05 corrected facility and resource scope/export verification prepared in CI64. No other exit credited.

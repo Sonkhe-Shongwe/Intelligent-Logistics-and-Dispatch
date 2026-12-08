@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-63",
-  "source_basis": "0bde5d1393445f1585edcface9f2ea21246caf8b",
-  "source_tree": "97a7b3d56a8da7c6ea2489e084bd4a70b3661fe2",
-  "scope": "MX-04 E6-03 exact facility key aliases and cross-workspace identity parity; E6-04 stale administration draft clearing and closed/hidden form guard; unchanged facts and retained browser regression. Actual role isolation/validation remains held. No material API/schema changes.",
+  "request_id": "BROWSER-CI-64",
+  "source_basis": "5d064393da7b31dbad9fd2e7424cc7fdd2ce2efb",
+  "source_tree": "0aad125ef6274fbdd4c884d9283b802988643cba",
+  "scope": "MX-04 final resource acceptance: corrected driver facility label and scope parity, current-list CSV fleet/driver/maintenance exact IDs, filtered counts, selection continuity, empty and logout states, unchanged facts, added bounded filtered driver capture and retained full browser regression. Integration CI22 role and process evidence retained. No new API/schema/material write.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

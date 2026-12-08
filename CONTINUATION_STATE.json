@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX04-CI63-CONSUMED-RESOURCE-CONTRACT-IC22",
-    "parent_sha": "94239c90f430cf3af8be046817dd42de8c105e9a",
+    "id": "MX04-IC22-CONSUMED-SCOPE-EXPORT-CI64",
+    "parent_sha": "5d064393da7b31dbad9fd2e7424cc7fdd2ce2efb",
     "date": "2026-12-08",
-    "scope": "CI63 PASS consumed, identity and admin browser evidence retained with facility-key gap. Additive driver facility ID and server permission/validation/restart probes ready; Integration CI22 requested.",
+    "scope": "Integration CI22 PASS consumed; E6-04 accepted. E6-03/E6-05 corrected facility label, filtered list export, selection and browser probes source ready; CI64 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-04-INTEGRATED-NETWORK-AND-ASSETS",
     "status": "READY",
     "scope": "E6-01 through E6-05, connected profiles, custody context, identity quality, scoped administration and integrated resource acceptance, preserving original routes, stable keys, roles and data. E2-04 remains held.",
-    "next_action": "Consume Integration CI22 exact terminal result; assess E6-04 against CI63 browser safeguards plus server role/validation. E6-03 remains held until actual driver facility label/filter parity on corrected source; E6-05 requires scoped counts, selection and export plus restart proof. Batch those browser checks and actual captures in next lane. E2-04 held.",
+    "next_action": "Consume exact Browser CI64 result; review actual resource desktop/narrow and filtered driver screenshots. Assess E6-03 and E6-05 against CI63, Integration CI22, and CI64 scope/export evidence. If all criteria pass, close MX-04 and advance next authorised MX-05 package; E2-04 physical/actual zoom remains held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -211,7 +211,8 @@
       "docs/engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md",
       "docs/continuation/BROWSER_CI_61_RESULT.json",
       "docs/continuation/BROWSER_CI_62_RESULT.json",
-      "docs/continuation/BROWSER_CI_63_RESULT.json"
+      "docs/continuation/BROWSER_CI_63_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_22_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -238,7 +239,8 @@
       "CI61 PASS exact source tree; 22 focused cases, 48 retained browser groups, three server oracles, MX04 connected profiles and retained MX01–MX03 markers, 16/16 actual captures. Resource desktop and narrow captures reviewed; no physical or independent host process run. E6-01 accepted +0.80 overall pp; E6 1/5, Pinnacle 19/40 weighted 49.20%, overall 61.4191%. Inventory audit: stock filters deliberately affect balance list only; orders, consignments and movement history remain disconnected, references shortened. Next: read-only exact-key linkage without reassigning pooled custody or changing transaction routes.",
       "E6-02 source: exact selected lot context for order/source/reservation, consignments and movement references; physical endpoint facility filtering distinct from pooled stock, same-lot opening/received versus custody totals and per-location reservation parity with separately read snapshots. No API/schema/material command change. Seven retained + five new adapted projection checks and UI/import-adapted browser controller syntax passed; actual compile/browser/visual evidence pending CI62. E6-02 source ready only; score unchanged 61.4191%.",
       "CI62 exact source PASS: 27 focused contract groups, 48 retained browser groups, three server oracles, MX04 inventory and connected profile markers, 16 captures generated; E6-02 accepted +0.80 overall pp, E6 2/5, Pinnacle 20/40 weighted 51.20%, overall 62.2191%. Identity alias now requires facility ID plus original seed label; owner-edited and unknown names preserved. Four adapted identity checks including 450 unique invented staff combinations passed. Admin closes and clears drafts on selection/mode/refresh; closed/hidden form submissions fail closed. UI and adapted browser syntax PASS. CI63 probes cross-workspace key/label parity and no mutation, closed administration context; actual role denial and server validation remain separate E6-04 evidence. E6-03/E6-04 not accepted yet.",
-      "CI63 exact PASS with both identity and admin browser markers, 27 focused cases, 48 retained groups, 3 server oracles, 16 captures. Source audit exposes OperationalDriver facilityId missing despite UI filtering/alias contract; CI63 did not verify facility labels. Do not award E6-03 full credit; 62.2191% unchanged. Add existing d.facility key to DTO/read query without DB migration, preserving prior fields. Added integration HTTP checks for exact driver facility keys, actual writer revocation/restoration, CSRF/origin, invalid input/inactive/maintenance conflict and explicit release; added owned process restart driver-duty and legacy resource/reference/inventory/planning parity using existing isolated assisted store after retained MX03 proof. C# source reviewed only, compile/runtime pending Integration CI22. E6-05 export and corrected browser scope held."
+      "CI63 exact PASS with both identity and admin browser markers, 27 focused cases, 48 retained groups, 3 server oracles, 16 captures. Source audit exposes OperationalDriver facilityId missing despite UI filtering/alias contract; CI63 did not verify facility labels. Do not award E6-03 full credit; 62.2191% unchanged. Add existing d.facility key to DTO/read query without DB migration, preserving prior fields. Added integration HTTP checks for exact driver facility keys, actual writer revocation/restoration, CSRF/origin, invalid input/inactive/maintenance conflict and explicit release; added owned process restart driver-duty and legacy resource/reference/inventory/planning parity using existing isolated assisted store after retained MX03 proof. C# source reviewed only, compile/runtime pending Integration CI22. E6-05 export and corrected browser scope held.",
+      "Integration CI22 exact source PASS: retained groups, direct writer role revocation/CSRF/origin/resource validation/maintenance lifecycle, actual distinct-PID resource restart and unchanged legacy facts. E6-04 accepted with CI63 +0.80 overall pp; E6 3/5, Pinnacle 21/40 weighted 53.20%, overall 63.0191%. Added CSV export for current filtered fleet/driver/maintenance list reusing displayed cohort, stable IDs and existing escaped CSV utility, no new write/API/schema. Two adapted cohort checks and UI/browser syntax PASS. CI64 probes corrected facility label and exact IDs against server, counts, each CSV, selected driver refresh continuity, empty selection/export, logout and unchanged facts; one added bounded driver capture. Actual runtime/visual evidence pending; no E6-03/E6-05 credit yet."
     ],
     "history": {
       "commit": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
@@ -578,7 +580,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-22",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -598,22 +600,28 @@
       "json_pointer": "/integration_ci"
     },
     "last_consumed": {
-      "request_id": "INTEGRATION-CI-21",
-      "receipt": "docs/continuation/INTEGRATION_CI_21_RESULT.json",
+      "request_id": "INTEGRATION-CI-22",
+      "receipt": "docs/continuation/INTEGRATION_CI_22_RESULT.json",
       "result": "PASS",
-      "tested_head": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
-      "run_id": 48050949205
-    }
+      "tested_head": "fbc37e227679e816b977af15675e92cfe15dcbcc",
+      "run_id": 48056613768
+    },
+    "result": "PASS",
+    "tested_head": "fbc37e227679e816b977af15675e92cfe15dcbcc",
+    "run_id": 48056613768,
+    "job_id": 147443651759,
+    "receipt": "docs/continuation/INTEGRATION_CI_22_RESULT.json",
+    "disposition": "PASS_CONSUMED_E6_04"
   },
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-63",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-64",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "0bde5d1393445f1585edcface9f2ea21246caf8b",
-    "source_tree": "97a7b3d56a8da7c6ea2489e084bd4a70b3661fe2",
+    "source_basis": "5d064393da7b31dbad9fd2e7424cc7fdd2ce2efb",
+    "source_tree": "0aad125ef6274fbdd4c884d9283b802988643cba",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -623,7 +631,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "93d8cde75bb02f7c0f039629e822b4612efbce78",
+      "commit": "fbc37e227679e816b977af15675e92cfe15dcbcc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -633,14 +641,7 @@
       "result": "PASS",
       "tested_head": "657ee6662da5738df928acc99b828af83826ab00",
       "run_id": 48055110910
-    },
-    "result": "PASS",
-    "tested_head": "657ee6662da5738df928acc99b828af83826ab00",
-    "run_id": 48055110910,
-    "job_id": 147438528361,
-    "receipt": "docs/continuation/BROWSER_CI_63_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED_PARTIAL_ACTIVITY_EVIDENCE"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
