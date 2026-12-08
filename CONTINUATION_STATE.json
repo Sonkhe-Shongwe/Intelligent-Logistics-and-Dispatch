@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-VISUAL-STATE-CI89",
-    "parent_sha": "24b4cafdace4d7d0794ae78e4b0a31fcaac816fb",
+    "id": "PACKAGE-02-CI89-E2-04-ACCEPTED",
+    "parent_sha": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
     "date": "2026-12-08",
-    "scope": "CI88 accepted E8-02; request broader rendered accessibility evidence.",
+    "scope": "CI89 terminal PASS and 14-state visual audit consumed; E2-04 accepted at bounded scope with documented exclusions; route next current-variant full operator-task measurement.",
     "state": "HELD"
   },
   "phase": {
@@ -182,31 +182,25 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-BROAD-VISUAL-STATE-AUDIT",
+    "id": "PACKAGE-02-FULL-OPERATOR-TASK-EVIDENCE",
     "status": "READY",
-    "scope": "E2-04 computed contrast across enabled controls, field boundaries, selected controls and real keyboard focus in five areas plus preview, driver and demand states; preserve all earlier tests and explicitly report unresolved native/complex paint.",
-    "next_action": "Reconcile CI89 first-attempt outcome and fourteen visual audit records; examine contrast failures and unresolved samples before E2-04 acceptance.",
+    "scope": "E1-04/E8-01 current-variant full synthetic operator tasks with explicit actions, entries, errors, timing, start/end and server oracles; preserve historical unmatched baseline and owner/physical boundaries.",
+    "next_action": "Inspect existing operational/multi browser action helpers and implement cohesive current-variant full-task measurements without replay of prior owner operations or weakening prior tests. Reuse disposable fixtures; no fabricated matched human baseline or acceptance. Group compatible outstanding original risk-based checks where practical.",
     "read": [
-      "docs/continuation/BROWSER_CI_88_RESULT.json",
-      "docs/continuation/BROWSER_CI_87_RESULT.json",
-      "docs/continuation/BROWSER_CI_86_RESULT.json",
+      "docs/continuation/BROWSER_CI_89_RESULT.json",
+      "docs/specification/PINNACLE_E1_DEFINITION.md",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md",
-      "docs/specification/MAP_FIRST_EXPERIENCE.md"
+      "docs/continuation/MACRO_EXECUTION_V2.md"
     ],
     "after": [
-      "CI86 exact first-attempt PASS, 64 focused cases, 48 groups, 23 captures, both actual zoom images inspected; all 30 focus diagnostics passed, first-view content now visible.",
-      "Added narrow menu Escape focus return and a continuous trusted Tab/Shift+Tab/Enter workflow from tower to planning preview, resource driver inspection, analytics service review, Settings diagnostics with exact snapshot parity and no publication. Adapted JS parse PASS; C#/browser not run.",
-      "CI87 requested on public standard runner, zero conflicting active runs, no paid fallback.",
-      "CI87 attempt 1 FAIL at ZOOM_TOUR_TAB_PREVIEW; 64 focused cases, compile, 30 native focus flags and 17 operational captures reached, cleanup PASS. Shared operational fixture already fully published; isolate zoom host, verify exact fresh demand and enabled/visible preview precondition. Adapted JS parse PASS, C#/runtime NOT_RUN.",
-      "CI88 requested against isolated fixture correction on public standard Windows runner after CI87 terminal consumption; active and queued runs zero.",
-      "CI88 first attempt PASS 64 focused/48 groups, 23 captures, two native images inspected, four trusted tour markers, 30 focus flags and read-only parity. E8-02 earns +0.80 overall pp; E2-04 wider computed contrast census prepared, adapted JS parse PASS; C#/runtime NOT_RUN.",
-      "CI89 requested after CI88 consumption and fresh public repository/no conflicting run verification."
+      "CI89 first attempt PASS: 64 focused/48 retained groups, 23 captures, 14 visual audit records, 418 measured observations with zero below target, two native captures reviewed; E2-04 +0.96 overall pp at documented target-verification scope.",
+      "No production CSS change justified by these measured states; native/unlabelled and unvisited state limitations explicitly retained. E2-05, E1-04/E8-01 matched human and remaining physical/routing/release boundaries held."
     ],
     "history": {
-      "commit": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
+      "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -591,7 +585,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-89",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -617,7 +611,13 @@
       "tested_head": "6e0f8ea5ee9383d59c9b535ede8dbbd1082ca9a5",
       "run_id": 48118552470
     },
-    "scope": "E2-04: fourteen-state rendered accessibility diagnostic census with retained CI88 keyboard and regression contracts; diagnostic evidence, not automatic acceptance."
+    "scope": "E2-04: fourteen-state rendered accessibility diagnostic census with retained CI88 keyboard and regression contracts; diagnostic evidence, not automatic acceptance.",
+    "result": "PASS",
+    "tested_head": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
+    "run_id": 48120850507,
+    "job_id": 147670697873,
+    "receipt": "docs/continuation/BROWSER_CI_89_RESULT.json",
+    "disposition": "PASS_CONSUMED_E2_04"
   },
   "milestone_ci": {
     "authority": "D-220",

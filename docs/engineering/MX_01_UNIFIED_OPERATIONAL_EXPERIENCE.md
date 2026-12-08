@@ -18,3 +18,8 @@ WCAG 2.2 target reference: https://www.w3.org/TR/WCAG22/ (1.4.3, 1.4.4, 1.4.10, 
 ## CI53 disposition
 
 [CI53 receipt](../continuation/BROWSER_CI_53_RESULT.json): PASS, 48 retained groups, three server oracles, 16 captures. Ten actual desktop/narrow workspace captures reviewed. E2-03 accepted; E2-04 held actual zoom and broader contrast. E3-01 and E3-03 direct assertions passed on the tested revision; newer route-scoped navigation change requires reconfirmation before awarding these exits. No new original exit or physical/provider proof.
+
+
+## CI89 visual-state acceptance
+
+[CI89 receipt](../continuation/BROWSER_CI_89_RESULT.json) and [technical audit](PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md) document exact fourteen-state audit, 418 measured observations, all thresholds passed, 200% native zoom and retained keyboard/reduced-motion/reflow and actual capture review. E2-04 accepted against bounded representative WCAG AA target verification; native controls, no sampled text, disabled states, unvisited/complex/icon and user/platform variants remain documented coverage limitations, not a blanket conformance claim. No CSS churn. MX-01 all four fixed activities accepted, no owner design or physical acceptance.

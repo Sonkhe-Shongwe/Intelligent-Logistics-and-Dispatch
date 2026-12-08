@@ -140,3 +140,8 @@ After actual A1 evidence is reconciled, consolidate map/navigation/inventory/pla
 ## D246 follow-up | owner testing paused
 
 Owner requests manual testing only at application end-stage. Preserve A1/A2 numeric observations and last observed paused tick 15 (post-navigation facts not yet reconfirmed). Do not continue physical commands, request screenshots, advance clock or rebuild until consolidated end-stage handoff. Remaining simulation, sustained workload, offline/reconnect, actual zoom/human tasks and release remain NOT_RUN. Automated synthetic regression is not a substitute for physical/human acceptance. No changed criteria or scope.
+
+
+## CI89 accessibility evidence update
+
+The earlier CI71 partial hosted accessibility row is superseded at its bounded hosted scope by [CI88](BROWSER_CI_88_RESULT.json) and [CI89](BROWSER_CI_89_RESULT.json). E8-02/E2-04 accepted on continuous representative keyboard workflow, true 200% browser zoom, five-area reflow/reduced motion and broader rendered visual-state target verification with explicit exclusions. This does not activate owner execution, change the physical/human task criteria or waive full conformance, owner visual review and release gates. Full matched human task baseline still absent; no percentage improvement claimed. Next developer-side full current-variant task measurements on disposable fixtures, not another owner operation.
