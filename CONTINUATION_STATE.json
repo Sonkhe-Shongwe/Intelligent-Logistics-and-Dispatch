@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-BOUNDED-LEDGER-API-PREP-CI77-PENDING",
-    "parent_sha": "b4c75c640dc703698129bac5b65f12512ab5fd76",
+    "id": "MX06-MX07-CI77-CONSUMED-LEDGER-API-READY",
+    "parent_sha": "c74b3bd71cd4578a35399b08009b31c3d4e292bd",
     "date": "2026-12-08",
-    "scope": "Independent bounded inventory summary and keyset movement read API source prepared; existing full API and UI unchanged, exact CI77 pending.",
+    "scope": "Consume exact stable simulation evidence; independently prepared bounded inventory API awaiting compile/runtime.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume CI77 at exact b4c75c640dc703698129bac5b65f12512ab5fd76, not newer source. On failure isolate stable options; on PASS verify prepared compact inventory summary and bounded movement API, full aggregate/page/scoped/stale/access parity; then switch UI to verified compact summary with bounded page navigation and fail-closed snapshot refresh. Existing full API and UI remain until that integration. Physical E8-03/P5-D and D245 held.",
+    "next_action": "Request CI78 for prepared inventory summary and keyset pages. Require full legacy/core aggregate parity, reconstruct complete multi-page ledger, scoped parity, cursor/stale/invalid/denied checks and retained regression. UI remains full endpoint until verification. Then integrate bounded inventory UI. Physical E8-03/P5-D and D245 held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -204,7 +204,8 @@
       "docs/continuation/BROWSER_CI_73_RESULT.json",
       "docs/continuation/BROWSER_CI_74_RESULT.json",
       "docs/continuation/BROWSER_CI_75_RESULT.json",
-      "docs/continuation/BROWSER_CI_76_RESULT.json"
+      "docs/continuation/BROWSER_CI_76_RESULT.json",
+      "docs/continuation/BROWSER_CI_77_RESULT.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
@@ -218,7 +219,8 @@
       "CI75 exact PASS: 64 contracts, 48 groups, 21 generated captures, map no-op and stable-line markers. Login nodes 26,624, pace-60 25,326; map 59,490 vs CI74 45,793; allocation 34,124,952 bytes. No overall memory or physical claim. Added optional replay omission for closed-history pacing, default full contract unchanged, keyset query and deferred reload; JS syntax passes, actual CI76 pending. No new score.",
       "CI76 still active when independent simulation source prepared: derive board and active rows once per authorised committed snapshot, clear projections on access loss, preserve unchanged ordered plain journey select option nodes; changed IDs/order/labels use existing rebuild. Eight adapted mock checks and JS syntax PASS. Browser stable option identity across 1x/10x/60x prepared, runtime NOT_RUN. No API/DB/schema changes, score or spending.",
       "CI76 exact PASS consumed at 6be6ef58, before stable simulation source. 64 focused cases, 48 groups, 21 generated captures and lazy replay marker. Login 26,622 nodes (−61.2% vs CI72), map 23,803 (−57.7%, variable samples), 60x 25,012 (−51.1%); host cumulative 35,897,904 bytes with extra history navigation. No total RAM/physical claim. Stable simulation slice awaits CI77; no score change.",
-      "CI77 active when independent bounded inventory API prepared: preserve full ReadInventory contract; summary reads core balances/consignments and full per-lot inbound/count/watermark in one transaction without movement DTO allocation, pages at most 100 rows by descending seq, optional lot/facility scope excludes pooled endpoints, changed watermark returns 409, existing authorisation. Scale test reconstructs entire ledger and scoped records, aggregate parity, cursor, stale/invalid and access. Adapted JS syntax PASS, C# compile/runtime NOT_RUN; UI still full-read, no savings claim or score change."
+      "CI77 active when independent bounded inventory API prepared: preserve full ReadInventory contract; summary reads core balances/consignments and full per-lot inbound/count/watermark in one transaction without movement DTO allocation, pages at most 100 rows by descending seq, optional lot/facility scope excludes pooled endpoints, changed watermark returns 409, existing authorisation. Scale test reconstructs entire ledger and scoped records, aggregate parity, cursor, stale/invalid and access. Adapted JS syntax PASS, C# compile/runtime NOT_RUN; UI still full-read, no savings claim or score change.",
+      "CI77 exact PASS consumed at b4c75c64, before bounded inventory API source. 64 cases, 48 groups, 21 captures generated, stable journey options marker. Login nodes 26,607 (−61.2% vs CI72), pace-60 24,136 (−52.8%); map 46,101, host allocation 35,875,184 bytes. No physical claim or score movement. Bounded inventory API source pending CI78; existing UI unchanged."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -597,7 +599,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-77",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -617,13 +619,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-76",
-      "receipt": "docs/continuation/BROWSER_CI_76_RESULT.json",
+      "request_id": "BROWSER-CI-77",
+      "receipt": "docs/continuation/BROWSER_CI_77_RESULT.json",
       "result": "PASS",
-      "tested_head": "6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3",
-      "run_id": 48083249353
+      "tested_head": "b4c75c640dc703698129bac5b65f12512ab5fd76",
+      "run_id": 48084791217
     },
-    "scope": "Verify stable journey option node identity across 1x/10x/60x committed pacing, cached per-snapshot journey projection, exact movement/selection/filter and access clearing, retained lazy replay, map parity, all existing browser regression and matched ten memory samples. No dependency, provider, data/schema or physical acceptance change."
+    "scope": "Verify stable journey option node identity across 1x/10x/60x committed pacing, cached per-snapshot journey projection, exact movement/selection/filter and access clearing, retained lazy replay, map parity, all existing browser regression and matched ten memory samples. No dependency, provider, data/schema or physical acceptance change.",
+    "result": "PASS",
+    "tested_head": "b4c75c640dc703698129bac5b65f12512ab5fd76",
+    "run_id": 48084791217,
+    "job_id": 147542250931,
+    "receipt": "docs/continuation/BROWSER_CI_77_RESULT.json",
+    "disposition": "PASS_CONSUMED_STABLE_SIMULATION"
   },
   "milestone_ci": {
     "authority": "D-220",
