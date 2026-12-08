@@ -87,7 +87,7 @@ The original 20 rows are retained exactly for traceability and existing document
 
 D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) governs evidence and rebaselining. [Macro execution plan](continuation/MACRO_EXECUTION_V2.md) groups outstanding activities without changing their criteria or weights. No new material scope or release certification. Prior evidence and former intermediate scorecard text preserved at the [immutable pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md).
 
-[CI64](continuation/BROWSER_CI_64_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 27 focused cases, all MX04 markers and 17 captures; resource desktop/narrow and filtered driver actual captures reviewed. Driver facility gap corrected and verified, MX-04 complete. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed E5-05 independent restart evidence; [Integration CI22](continuation/INTEGRATION_CI_22_RESULT.json) verifies E6-04 role/validation and E6-05 partial restart/legacy parity. E2-04 actual zoom/control contrast held.
+[CI65](continuation/BROWSER_CI_65_RESULT.json) is latest consumed browser result: 48 retained groups, three server oracles, 33 focused cases including MX05 outcomes, multi-stop and empty/unavailable checks, 17 retained captures. CI64 resource visual review and MX-04 completion retained. CI58 retains reviewed visual evidence and E5-04 acceptance; CI55 retains E3 acceptance. Integration CI21 completed E5-05 independent restart evidence; [Integration CI22](continuation/INTEGRATION_CI_22_RESULT.json) verifies E6-04 role/validation and E6-05 partial restart/legacy parity. E2-04 actual zoom/control contrast held.
 
 ## D244 uniform accountability v1.0
 
@@ -144,8 +144,8 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E6-05 Integrated resource acceptance | Verify filtered counts, selection, export, restart and unchanged legacy data/keys. | PASS | 2.00 / 0.80 | CI64 filtered count/selection/CSV/empty/logout/no-mutation parity and actual resource captures; Integration CI22 distinct PID restart and unchanged legacy facts. |
 | E7-01 Service review | Correct outstanding/overdue records, unchanged KPI cohort, empty/unavailable controls fail closed. | PASS | 2.00 / 0.80 | [CI46](continuation/BROWSER_CI_46_RESULT.json) |
 | E7-02 Cost and recovery review | Enabled positive paths open exact evidence and focus, clear confirmation, preserve scope/server facts. | PASS | 2.00 / 0.80 | [CI47](continuation/BROWSER_CI_47_RESULT.json) |
-| E7-03 Outcome-oriented visuals | Verify service/cost/custody/recovery charts, visible grain, denominator, provenance and unknown states. | SOURCE_READY | 2.00 / 0.80 | [MX-05](engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md) paired fuel, recovery and custody outcome projections; CI65 runtime and actual new visual review pending. |
-| E7-04 Comparable analysis | Verify aligned scope/time/units, comparison, drill-through and exports; no invented actuals or savings. | OPEN | 2.00 / 0.80 | Same closed journey cohort comparison source ready; exact paired drill/export evidence still outstanding. |
+| E7-03 Outcome-oriented visuals | Verify service/cost/custody/recovery charts, visible grain, denominator, provenance and unknown states. | SOURCE_READY | 2.00 / 0.80 | [MX-05](engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md) paired fuel/recovery/custody projections and CI65 runtime PASS; positive actual chart captures pending CI66. |
+| E7-04 Comparable analysis | Verify aligned scope/time/units, comparison, drill-through and exports; no invented actuals or savings. | SOURCE_READY | 2.00 / 0.80 | Exact paired disclosure and same-row CSV with snapshot UTC, virtual tick, scope and provenance source ready; CI66 runtime pending. |
 | E7-05 Integrated intelligence acceptance | Independent reconciliation normal, empty, stale, multi-stop and scale fixtures; accessible actual renders. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E8-01 Simplicity and usability | Full matched operator tasks demonstrate agreed interaction and entry targets, errors, approvals retained. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E8-02 Integrated accessibility | Representative keyboard-only workflow, contrast/reflow and reduced motion across five areas. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI64 consumed PASS; E6-03/E6-05 accepted +1.60 overall pp; E6 complete |
+| Completed since prior checkpoint | CI65 consumed PASS; MX05 outcome runtime evidence established, no new acceptance |
 | Active package | MX-05 advanced operational intelligence E7-03–E7-05 +2.40 potential; residual E2-04 +0.96 |
-| Current steps | Comparable fuel/recovery/custody outcome projection and browser probes source ready; CI65 requested; E7-03–E7-05 acceptance held |
-| Movement | Original 69.5652% unchanged; Pinnacle 53.20→57.20% (+4.00 pp); E6 60→100%; overall 63.0191→64.6191% (+1.60 pp); no rebaseline |
-| Source and verification | CI64 exact compile/runtime PASS and three resource captures reviewed; MX-05 six new and 12 retained adapted projection checks and UI/controller syntax pass; CI65 runtime pending |
+| Current steps | E7-03 actual chart captures and E7-04 paired drill/export source ready; CI66 requested; E7-05 broader reconciliation held |
+| Movement | Original 69.5652%, Pinnacle 57.20%, E7 40%, overall 64.6191% unchanged; no rebaseline |
+| Source and verification | CI65 exact compile/runtime PASS; paired drill/export UI and adapted browser syntax PASS; CI66 actual compile/browser/positive captures pending |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

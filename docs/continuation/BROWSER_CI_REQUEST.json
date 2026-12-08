@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-65",
-  "source_basis": "6104bc5fd8a6809c4c58d47c2efae5b7ea56f590",
-  "source_tree": "c2498c53d057c13ad4e960df4a818053162d5b43",
-  "scope": "MX-05 initial outcome-oriented visuals: same closed-journey paired fuel estimates, recovery incident grain, disjoint custody composition, six outcome projection cases; multi-stop paired and recovery checks, empty/unavailable clearing and retained full browser regression/17 captures. No actual cost or savings claim. No material API/schema changes.",
+  "request_id": "BROWSER-CI-66",
+  "source_basis": "74c38b2abb52b9bda7a8bb05d61355d14c999518",
+  "source_tree": "2079ee6812bc15819ea9524b247aaf03f645a77a",
+  "scope": "MX-05 exact paired closed-journey drill/CSV including scope/snapshot/tick/provenance; positive multi-stop amounts, empty/unavailable controls, unchanged facts, four allowlisted positive chart captures and retained regression. No new API/schema/write or actual savings claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

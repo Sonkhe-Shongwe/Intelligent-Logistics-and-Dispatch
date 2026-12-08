@@ -57,3 +57,5 @@ CI63 consumed PASS: entity identity and admin-context markers verified; subseque
 Integration CI22 consumed PASS: E6-04 accepted with CI63 (+0.80 overall pp); distinct PID resource restart/legacy parity passed for E6-05. E6 3/5, overall 63.0191%. [Receipt](INTEGRATION_CI_22_RESULT.json). E6-03/E6-05 corrected facility and resource scope/export verification prepared in CI64. No other exit credited.
 
 CI64 consumed PASS: E6-03/E6-05 accepted with CI63/Integration CI22 (+1.60 overall pp), MX-04 complete, overall 64.6191%. [Receipt](BROWSER_CI_64_RESULT.json). MX-05 active (+2.40 remaining potential): [outcome projections](../engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md) source ready, CI65 requested. E7-03–E7-05 not accepted. E2-04 and physical/release boundaries unchanged.
+
+CI65 consumed PASS, [receipt](BROWSER_CI_65_RESULT.json). MX-05 outcome runtime evidence established; no new credit pending actual charts and aligned drill/export. CI66 requested on paired workflow source; E7-05 broader reconciliation remains outstanding. Overall 64.6191% unchanged.
