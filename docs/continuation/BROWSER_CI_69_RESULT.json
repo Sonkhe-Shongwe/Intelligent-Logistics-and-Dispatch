@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-69",
+  "result": "PASS",
+  "tested_head": "440052c6a3b8b5332f13bf24a3e4da6f7cdc7896",
+  "tested_tree": "2843b372cfef1ca8357d5235d92437430ec856f5",
+  "source_basis": "edac1bbe8e58b24b551aa3a1a22bd0770755f1cd",
+  "source_tree": "4e6c87bdb1fe5e5a0ab2cbf0d209bbc4e640a95b",
+  "run_id": 48064694570,
+  "job_id": 147471538541,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "mx06_path_groups": 15,
+  "mx06_itinerary_groups": 16,
+  "server_oracles": 3,
+  "normal_stale_oracle": "PASS",
+  "scale_oracle": "PASS",
+  "multi_paired_workflow": "PASS",
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": []
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "E4": "0/5",
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_SYNTHETIC_ROUTING_PREPARATION_ONLY"
+}
