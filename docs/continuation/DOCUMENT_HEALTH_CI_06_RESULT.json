@@ -1,0 +1,39 @@
+{
+  "request_id": "DOCUMENT-HEALTH-CI-06",
+  "authority": "D-216/D238/D240",
+  "head": "be62b1ffa06fba23f6974aa1e9ead336e0428b70",
+  "workflow": ".github/workflows/document-health.yml",
+  "workflow_blob": "1b62936719229567878656d5897745e401d49b35",
+  "validator_blob": "cc3bebf0862dc212310351aa696432111c99b48f",
+  "request_blob": "4b82dfd87b7da95e5281bb379c7d203c2c2a7552",
+  "run_id": 47962465374,
+  "job_id": 147128038828,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "success",
+  "runner": "ubuntu-24.04",
+  "checkout": "PASS",
+  "negative_fixtures": {
+    "duplicate_reference": "PASS",
+    "invalid_p0_points": "PASS"
+  },
+  "semantic": {
+    "result": "PASS",
+    "p0_pass": 18,
+    "p0_points": 90,
+    "task_references": 7,
+    "state_bytes": 29448
+  },
+  "structural": {
+    "result": "PASS",
+    "tracked_files": 889,
+    "relative_links": 2630,
+    "requirements": 106,
+    "failures": 0
+  },
+  "log_marker": "DOCUMENT_HEALTH_PASS be62b1ffa06fba23f6974aa1e9ead336e0428b70",
+  "artifacts": 0,
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_05_RESULT.json",
+  "limitations": "Exact tested revision only. Receipt reconciliation is documentation-only; no product runtime, external URL/anchor, exhaustive historical semantic, security/privacy or licence certification. No new acceptance credit.",
+  "additional_expenditure_zar": 0
+}

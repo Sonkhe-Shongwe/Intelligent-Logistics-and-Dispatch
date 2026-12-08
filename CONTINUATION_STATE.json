@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-AUDIT-DOCUMENT-HEALTH-CI-06",
-    "parent_sha": "7baebe2b525a5483c602c24262faebfd7f5a5350",
+    "id": "PINNACLE-AUDIT-DOCUMENT-HEALTH-CI-06-RECONCILED",
+    "parent_sha": "be62b1ffa06fba23f6974aa1e9ead336e0428b70",
     "date": "2026-12-08",
-    "scope": "Repository-wide structural and narrow semantic health check after pinnacle documentation audit: preserve original 106 requirements, frozen P0 and historical acceptance, valid continuation references and all relative file links. No product runtime or source change.",
-    "state": "PENDING"
+    "scope": "Consume terminal document-health CI06 PASS; audit complete, preserve original acceptance, proceed to E1.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Reconcile actual terminal DOCUMENT-HEALTH-CI-06 for exact audit marker; fix demonstrated documentation errors without replay. Then complete E1 106-ID disposition map, measured task baseline, coherent design and staged frontend/routing/automation admission proposal. Present material scope/technology decisions where needed. Preserve private tick 15, consumed operations and R0; no routine owner build.",
+    "next_action": "Complete E1 106-ID disposition map, measured task baseline and coherent target design, staged frontend/routing/automation admission proposal. Present concrete material scope/technology decisions where needed. Preserve private tick 15 and consumed operations, R0, no intermediate owner build. Document-health CI06 consumed; no replay.",
     "read": [
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
@@ -196,7 +196,8 @@
       "docs/continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md"
     ],
     "after": [
-      "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed."
+      "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
+      "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit."
     ],
     "history": {
       "commit": "4ebb3ddda91e4149a2354a8a25aa96ef357aa127",
@@ -487,7 +488,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "PASS_CONSUMED",
     "request_id": "DOCUMENT-HEALTH-CI-06",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -499,7 +500,11 @@
       "commit": "7baebe2b525a5483c602c24262faebfd7f5a5350",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    }
+    },
+    "result": "docs/continuation/DOCUMENT_HEALTH_CI_06_RESULT.json",
+    "tested_head": "be62b1ffa06fba23f6974aa1e9ead336e0428b70",
+    "run_id": 47962465374,
+    "job_id": 147128038828
   },
   "fast_ci": {
     "authority": "D-217",
