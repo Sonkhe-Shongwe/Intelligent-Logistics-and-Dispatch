@@ -162,8 +162,13 @@ try {
             need(await evaluate('document.activeElement.id==="workspace-nav-return"&&document.activeElement.getBoundingClientRect().width>0&&getComputedStyle(document.activeElement).outlineStyle==="solid"'),"ZOOM_VISIBLE_RETURN_"+route.toUpperCase());
             await key("Enter");
             need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"'),"ZOOM_KEYBOARD_RETURN_"+route.toUpperCase());keyboard++;
+            // Observe the actual trusted link activation after the delegated handler.
+            await evaluate('(()=>{window.__zoomActivation={trusted:false,prevented:false};document.addEventListener("click",e=>{window.__zoomActivation={trusted:e.isTrusted,prevented:e.defaultPrevented}},{once:true});})()');
             await key("Enter");
-            need(await evaluate('document.activeElement.id==="screen-title"&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false"&&document.getElementById("workspace-menu-content").getClientRects().length===0'),"ZOOM_CURRENT_ROUTE_CLOSE_"+route.toUpperCase());
+            const closed=await evaluate(`new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=window.__zoomActivation;delete window.__zoomActivation;resolve({heading:document.activeElement.id==="screen-title",collapsed:document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false",hidden:document.getElementById("workspace-menu-content").getClientRects().length===0,route:location.hash===${JSON.stringify("#"+route)},trusted:e?.trusted===true,prevented:e?.prevented===true})})))`);
+            // Fixed route enum and six booleans only; no user identifiers or page text.
+            console.log("MX_ZOOM_ROUTE_CLOSE "+route+" "+["heading","collapsed","hidden","route","trusted","prevented"].map(k=>closed[k]?1:0).join(" "));
+            need(Object.values(closed).every(x=>x===true),"ZOOM_CURRENT_ROUTE_CLOSE_"+route.toUpperCase());
         }
         await evaluate('document.getElementById("workspace-menu").focus()');await key("Enter");
         need(await evaluate('document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"&&document.querySelectorAll("#workspace-nav a").length===12'),"ZOOM_MENU_OPEN");

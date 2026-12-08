@@ -214,7 +214,11 @@ if(inventoryEnabled){
     $("workspace-nav").addEventListener("click",e=>{
         const link=e.target.closest("a");
         if(narrowWorkspace.matches&&current==="ready"&&link?.hash===location.hash){
-            setWorkspaceMenu(false);$("screen-title").focus();window.scrollTo(0,0);
+            // Same-route activation is a disclosure action, not fragment navigation.
+            // Cancel the native fragment scroll/focus before restoring the heading.
+            e.preventDefault();
+            $("screen-title").focus({preventScroll:true});
+            setWorkspaceMenu(false);window.scrollTo(0,0);
         }
     });
 }

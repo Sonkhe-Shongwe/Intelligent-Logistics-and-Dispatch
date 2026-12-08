@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-85",
+  "result": "FAIL",
+  "tested_head": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
+  "tested_tree": "dbeee460574d4347932abfe1ad756c933c2b7f32",
+  "source_basis": "871c9b25d155bda8e31ea211c3b60d28643efe49",
+  "source_tree": "b8f558ed4bca964199a715d45babb429f259d0f2",
+  "run_id": 48111579022,
+  "job_id": 147637740585,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "restore": "PASS",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 35,
+  "visual": {
+    "captured": 17,
+    "expected": 23,
+    "reviewed": []
+  },
+  "native_page_zoom": {
+    "ratio": 2,
+    "width": 675,
+    "outer": 1366,
+    "scale": 1,
+    "result": "FAIL"
+  },
+  "failure": {
+    "stage": "MX_PAGE_ZOOM",
+    "code": "ZOOM_CURRENT_ROUTE_CLOSE_INTELLIGENCE",
+    "preceding_checks": "First-view heading, reflow, sampled contrast and trusted keyboard return to current link passed for intelligence; same-route close composite failed.",
+    "diagnosis": "Source inspection shows unprevented default fragment action after menu-close/heading-focus handler. Likely competing native focus/scroll; individual failed predicate not emitted by CI85. Correct explicit default prevention and add per-predicate diagnostics."
+  },
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "No full native zoom or compact navigation pass at CI85; later scale and multi browser groups not reached, no new native captures relayed. Earlier CI84 remains exact historical evidence, not current-source conformance. No acceptance change.",
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_SAME_ROUTE_FOCUS",
+  "artifacts": 0
+}

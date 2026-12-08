@@ -140,7 +140,17 @@ internal static class CiShellBrowser
                        v.GetProperty("scale").TryGetDouble(out var pageScale)&&double.IsFinite(pageScale)&&pageScale>0&&pageScale<=10)
                         Console.WriteLine(geometryPrefix+JsonSerializer.Serialize(new{ratio,width,outer,scale=pageScale}));
                 }
+                const string closePrefix="MX_ZOOM_ROUTE_CLOSE ";
+                var closeRoutes=new[]{"intelligence","planning","resources","analytics","recovery"};
+                var closeRecords=lines.Where(x=>x.StartsWith(closePrefix,StringComparison.Ordinal)).ToArray();
+                if(closeRecords.Length>closeRoutes.Length)throw new InvalidOperationException("ZOOM_CLOSE_DIAGNOSTIC_COUNT");
+                for(var i=0;i<closeRecords.Length;i++){
+                    var parts=closeRecords[i][closePrefix.Length..].Split(' ');
+                    if(parts.Length!=7||parts[0]!=closeRoutes[i]||parts.Skip(1).Any(x=>x is not ("0" or "1")))throw new InvalidOperationException("ZOOM_CLOSE_DIAGNOSTIC_SCHEMA");
+                    Console.WriteLine(closePrefix+string.Join(" ",parts));
+                }
                 if(child.ExitCode!=0||lines.Count(x=>x=="MX_PAGE_ZOOM_PASS")!=1)throw new InvalidOperationException("NATIVE_ZOOM_ASSERTIONS");
+                if(closeRecords.Length!=5||closeRecords.Any(x=>!x.EndsWith(" 1 1 1 1 1 1",StringComparison.Ordinal)))throw new InvalidOperationException("ZOOM_CLOSE_EVIDENCE");
                 var result=lines.Single(x=>x.StartsWith(resultPrefix,StringComparison.Ordinal));
                 if(result.Length>220)throw new InvalidOperationException("ZOOM_RESULT_SIZE");
                 using(var doc=JsonDocument.Parse(result[resultPrefix.Length..])){
