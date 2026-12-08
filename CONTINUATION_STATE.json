@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-E1-DEFINITION-MAP",
-    "parent_sha": "a71e6299026291ac1b233b70024c97c0de0a71a7",
+    "id": "PINNACLE-E1-SYNTHETIC-BASELINE-INSTRUMENTATION",
+    "parent_sha": "661209d3d8896b82f2cae82edf374d515e4b34f3",
     "date": "2026-12-08",
-    "scope": "106-ID proposal, exact static layout baseline and CI37 geometry, staged admission and task-measurement protocol; runtime baseline and material approvals pending.",
+    "scope": "Existing synthetic browser controller emits seven task segments; no product source change or runtime claim.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Complete matched synthetic interaction baseline and existing-shell map-first vertical slice under D243 (five areas, contextual inbox, one committed clock); use existing CI only after R0/scope/active-run checks. Material routing/provider/graph acquisition, framework admission, unattended writes and official score remain held; no owner rebuild or replay. E1 definition map published, E1 exit not accepted.",
+    "next_action": "Run one existing R0 Browser CI for E1 synthetic task-segment baseline, reconcile terminal logs and scope, then implement existing-shell map-first vertical slice. Actual human interaction metrics and material admissions remain held; no owner rebuild or replay.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -200,10 +200,11 @@
       "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit.",
       "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged.",
       "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit.",
-      "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift."
+      "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift.",
+      "Seven E1_BASELINE segments instrumented in existing browser controller; source only, runtime unverified. No extra material commands or app changes."
     ],
     "history": {
-      "commit": "a71e6299026291ac1b233b70024c97c0de0a71a7",
+      "commit": "661209d3d8896b82f2cae82edf374d515e4b34f3",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
