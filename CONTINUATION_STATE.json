@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-03-ASSISTED-PREP-DURING-CI55",
-    "parent_sha": "266901626af75786c691cbc880c330bf80240fa1",
+    "id": "MX-02-CI55-CONSUMED-MX03-CI56",
+    "parent_sha": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
     "date": "2026-12-08",
-    "scope": "Optional read-only draft queue source and seven adapted contract cases; CI55 continues on exact prior MX-02 revision.",
+    "scope": "CI55 consumed; E3-02/E3-05 accepted at tested revision. MX-03 assisted preparation source and browser probes ready; CI56 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX-02-FRONTEND-ENGINEERING-FOUNDATION",
+    "id": "MX-03-INTELLIGENT-DISPATCH-AND-AUTOMATION",
     "status": "READY",
-    "scope": "E3-02/E3-04/E3-05 within D238-D244; reverify E3-01/E3-03 and close E2-04 with actual zoom/control evidence when compatible.",
-    "next_action": "Consume CI55 terminal result (run 48040991069, tested bf6ce54547077ce36f30f520b30dbfd81a0845c0) before another lane. Assess E3-02/E3-05 independently; newer assisted draft integration is outside CI55 scope. Continue MX-03 with synthetic browser tests for coalescing, input/view/access invalidation, manual fallback, explicit approval and unchanged server facts, including affected prior regression. E2-04 actual zoom/control contrast remains held.",
+    "scope": "E5-04/E5-05 existing D238-D244; opt-in read-only automation, explicit material approvals, unchanged facts, restart/idempotency and unserved evidence. E2-04 remains held.",
+    "next_action": "Consume CI56 terminal result at exact source tree before new lane; assess E5-04 independently, retain explicit material approval, continue E5-05 integrated restart/idempotency/unserved independent oracle. Reconcile affected E3 regression; actual browser zoom/broader contrast E2-04 remains held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -200,7 +200,8 @@
       "docs/engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md",
       "docs/continuation/BROWSER_CI_53_RESULT.json",
       "docs/continuation/BROWSER_CI_54_RESULT.json",
-      "docs/engineering/MX_03_ASSISTED_PREPARATION.md"
+      "docs/engineering/MX_03_ASSISTED_PREPARATION.md",
+      "docs/continuation/BROWSER_CI_55_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -214,10 +215,12 @@
       "MX-02 separate request transport with access generations, fail-closed map denial, stale response and command prevention, exact static route and package validators; full UI/controller syntax parsed in tool isolate. Eight persisted contract cases passed in adapted JS isolate; Node loader/Windows compile/browser pending. CI54 exact source requested; score unchanged 52.9391%.",
       "CI54 PASS on exact application subtree, 48 groups, three server oracles, eight transport cases, delayed response after map denial and reauthorised parity, shared shell/history/deep links. Accepted E3-01/E3-03/E3-04 (+2.88 overall pp), original 16/23, Pinnacle 14/40 weighted 35.20%, overall 55.8191%.",
       "Extracted seven stateless journey/analytics projection functions, six parity/geometry cases and seven persisted adapted contract cases passed; added exact pinned CI54 script rollback rehearsal on disposable browser/server without database changes. CI55 requested; no new source-only acceptance.",
-      "Independent MX-03 preparation while CI55 in progress: opt-in read-only automatic comparison on input change, dispatch entry and explicit workspace refresh; default off, debounce/coalesce latest inputs, no queued work across access loss, view cancellation or unrelated action; stop on failed/unknown comparison. Existing explicit publish preserved. Seven persisted adapted queue contract cases passed; UI parsed. Node/browser integration and E5-04/E5-05 acceptance remain pending. No new lane or score movement."
+      "Independent MX-03 preparation while CI55 in progress: opt-in read-only automatic comparison on input change, dispatch entry and explicit workspace refresh; default off, debounce/coalesce latest inputs, no queued work across access loss, view cancellation or unrelated action; stop on failed/unknown comparison. Existing explicit publish preserved. Seven persisted adapted queue contract cases passed; UI parsed. Node/browser integration and E5-04/E5-05 acceptance remain pending. No new lane or score movement.",
+      "CI55 PASS, exact prior source, 48 groups, three server oracles, eight transport and seven projection actual Node cases, pinned CI54 UI rollback and restored current UI on same disposable server with unchanged records. E3-02/E3-05 accepted +1.92 overall pp; E3 5/5, Pinnacle 16/40 weighted 40.00%, overall 57.7391%.",
+      "MX-03 integrated synthetic browser test added for coalesced latest input, stale response, refresh, view departure, unknown and denied responses, unchanged planning facts and manual fallback. Controller syntax parsed with imports stripped/wrapped; CI56 requested, newer automation source has no runtime credit."
     ],
     "history": {
-      "commit": "bf6ce54547077ce36f30f520b30dbfd81a0845c0",
+      "commit": "a884c2af9bb50404177ba2fa1e8fb982b75d4d6b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -585,11 +588,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-55",
+    "request_id": "BROWSER-CI-56",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "a20e69f706d33ec3cfba96c4ede48701440719cd",
-    "source_tree": "fe8166846d938c4297a4009c9bdaaccc77f524db",
+    "source_basis": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
+    "source_tree": "cbf6d72f6bacee9eb1936d400151c9faae2936c3",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,16 +602,16 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "81eeea8d97ea4f40d6923f49fcc61a7ae44468eb",
+      "commit": "a884c2af9bb50404177ba2fa1e8fb982b75d4d6b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-54",
-      "receipt": "docs/continuation/BROWSER_CI_54_RESULT.json",
+      "request_id": "BROWSER-CI-55",
+      "receipt": "docs/continuation/BROWSER_CI_55_RESULT.json",
       "result": "PASS",
-      "tested_head": "81eeea8d97ea4f40d6923f49fcc61a7ae44468eb",
-      "run_id": 48038873922
+      "tested_head": "bf6ce54547077ce36f30f520b30dbfd81a0845c0",
+      "run_id": 48040991069
     }
   },
   "milestone_ci": {

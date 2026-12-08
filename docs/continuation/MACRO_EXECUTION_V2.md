@@ -32,6 +32,4 @@ P3 A/B (+5.217391 pp) map primarily to MX-06 with MX-01 shared map experience; a
 
 ## Immediate routing
 
-CI54 consumed; E3-01/E3-03/E3-04 accepted (+2.88 overall pp), [receipt](BROWSER_CI_54_RESULT.json). MX-02 remains active for E3-02/E3-05 (+1.92 potential). CI55 requested for stateless projection separation, regression and bounded UI rollback. E2-04 actual browser zoom and wider contrast still held (+0.96 potential). After consuming CI55, progress MX-03 under D238/D244 within existing authority; no unattended material writes. [MX-02 preparation](../engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md).
-
-Independent [MX-03 preparation](../engineering/MX_03_ASSISTED_PREPARATION.md) added during CI55. Opt-in read-only queue source and adapted tests, no runtime credit. Consume CI55 first; later compatible regression must cover new source and distinct E5-04/E5-05 criteria. No new CI request.
+CI55 consumed; E3-02/E3-05 accepted (+1.92 overall pp), E3 5/5 at tested revision. [Receipt](BROWSER_CI_55_RESULT.json). MX-03 is active for E5-04/E5-05 (+2.88 potential). [Assisted preparation](../engineering/MX_03_ASSISTED_PREPARATION.md) source and integrated probes ready; CI56 requested. Recheck affected E3 regression, consume exact result before next lane. E2-04 actual zoom and wider contrast remains held (+0.96 potential); no unattended material writes or release claim.

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-55",
+  "result": "PASS",
+  "tested_head": "bf6ce54547077ce36f30f520b30dbfd81a0845c0",
+  "tested_tree": "7ebf6d500ac31b88ecb6258132676c4915fe5f93",
+  "source_basis": "a20e69f706d33ec3cfba96c4ede48701440719cd",
+  "source_tree": "fe8166846d938c4297a4009c9bdaaccc77f524db",
+  "run_id": 48040991069,
+  "job_id": 147389942796,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "application_syntax": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "visual": {
+    "captured": 16,
+    "expected": 16,
+    "reviewed": [],
+    "note": "No separate visual review this turn."
+  },
+  "mx01": {
+    "shared_shell": "PASS",
+    "context_continuity": "PASS",
+    "deep_link": "PASS",
+    "accessibility": {
+      "coreContrast": 6.82,
+      "keyboard": true,
+      "reducedMotion": true,
+      "reflow320": 5,
+      "zoomEquivalent683": 5,
+      "checked": 5
+    }
+  },
+  "mx02": {
+    "transport_contract_cases": 8,
+    "projection_contract_cases": 7,
+    "request_isolation": "PASS",
+    "ui_rollback": "PASS_PINNED_CI54_SCRIPT_SAME_DISPOSABLE_SERVER",
+    "accepted": [
+      "E3-02",
+      "E3-05"
+    ],
+    "rollback_scope": "Older UI script and return to current UI with unchanged server facts; not binary/database rollback, deployment or physical proof."
+  },
+  "held": {
+    "E2-04": "Actual browser zoom and broader control contrast",
+    "MX03": "Newer assisted preparation not included; compatible regression pending."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "artifacts": 0,
+  "disposition": "PASS_CONSUMED_TWO_EXITS",
+  "additional_expenditure_zar": 0
+}
