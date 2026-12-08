@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-57",
+  "result": "FAIL",
+  "tested_head": "d853bec77f7152ae4566e1fd4c238ee8b91116ad",
+  "tested_tree": "5620b0f54eef6f5ba20e9f39814b6eb2fdcd7476",
+  "source_basis": "fb434ed1d75d67a7d2e5cb6d28dab5cd12ac0a75",
+  "source_tree": "bdd6160f0641fc9677984197f569624d5db23886",
+  "run_id": 48046226605,
+  "job_id": 147407985133,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "application_syntax": "PASS",
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "queue_extraction": "PASS_VARIANTS_2_INVALID_3",
+  "draft_queue_contract_cases": 7,
+  "browser": {
+    "basic": "PASS",
+    "operational_groups_passed": [
+      "O01_OPERATIONAL_NAVIGATION_REFLOW",
+      "O02_FILTERED_KPI_EXPORT",
+      "O06_COORDINATE_NETWORK",
+      "O07_MAP_RENDERER"
+    ],
+    "failure_stage": "O03_OPTIMISATION_COMPARISON_EXPORT",
+    "failure_assertion": "OP_COMPARISON_FIRST_VIEW",
+    "remaining": "NOT_RUN",
+    "visual_captures": 10,
+    "visual_expected": 16,
+    "planning_failure_capture": "NOT_CAPTURED_BEFORE_ASSERTION",
+    "assisted_preparation": "Controller advanced beyond its scenario; marker not relayed because overall operational assertion gate failed. No new acceptance."
+  },
+  "diagnosis": {
+    "confirmed": "First-view conjunction failed; individual clause values not logged. Exact comparison against CI55 HTML finds only new checkbox label outside collapsible settings.",
+    "likely": "Additional vertical layout cost displaces strategy cards beyond existing viewport requirement; not proven by failed-run geometry.",
+    "correction": "Move checkbox into existing settings disclosure; retain exact first-view threshold; report bounded condition values and capture before assertion; relay fixed assisted marker before aggregate failure gate."
+  },
+  "acceptance": {
+    "suspended": [
+      "E2-03"
+    ],
+    "delta_overall_pp": -0.96,
+    "overall": 56.77913043478261,
+    "reason": "Previously accepted comparison hierarchy no longer verified on changed UI; fresh actual captures and layout check required."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "disposition": "FAIL_CONSUMED_LAYOUT_REGRESSION",
+  "additional_expenditure_zar": 0
+}

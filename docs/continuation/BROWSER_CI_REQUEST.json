@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-57",
-  "source_basis": "fb434ed1d75d67a7d2e5cb6d28dab5cd12ac0a75",
-  "source_tree": "bdd6160f0641fc9677984197f569624d5db23886",
-  "scope": "Correct CI56 test-only newline portability failure; LF/CRLF marker validation, seven queue cases and original full MX-03 assisted preparation browser/regression scope. No application changes.",
+  "request_id": "BROWSER-CI-58",
+  "source_basis": "ddeca088ad1cb26c6af7493b8cc996fdd7297471",
+  "source_tree": "aaf13a352f99977ab18bc38ba646f3a8720d44aa",
+  "scope": "Restore compact comparison layout following CI57 regression; retain original threshold and full regression; capture comparison before assertion, relay bounded per-condition geometry and assisted marker even if later regression fails. Verify E2-03 reacceptance with actual captures and E5-04 independently.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

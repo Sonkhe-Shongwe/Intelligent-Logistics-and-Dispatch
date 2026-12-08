@@ -93,14 +93,14 @@ D244 adopted the granular 60/40 framework; [protocol](continuation/PROTOCOL.md#a
 
 Adopted 8 December 2026. This section is the sole live Pinnacle acceptance ledger. D244 adopts measurement, not new material scope or changed original criteria. Original 23 P1–P6 exits equally weighted within original track; P0 historical 18/20 outside aggregate. Five activities per E phase, each worth 20% of phase. Only PASS earns fixed full credit; ACTIVE, OPEN, BLOCKED, FAIL, SOURCE_READY earn zero. Invalidated evidence removes affected credit with explicit negative delta. No points for effort, test count, overlapping outcomes or routine documentation. Substantive definition/audit exit requires evidence. Earlier tests only earn incremental credit for distinct D243 outcomes, not original functionality alone. Score is not effort/time estimate or release certification.
 
-**Official combined acceptance: 57.74%.** Original 16/23 = 69.5652%; Pinnacle 16/40 activities, weighted 40.00%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
+**Official combined acceptance: 56.78%.** Original 16/23 = 69.5652%; Pinnacle 15/40 activities, weighted 37.60%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
 
-Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned +2.00 Pinnacle pp and +0.80 overall pp (51.0191%); CI50 E2-02 earned +2.40 Pinnacle pp and +0.96 overall pp; 51.9791%; CI53 E2-03 earned +2.40 Pinnacle pp and +0.96 overall pp; 52.9391%; CI54 E3-01/E3-03/E3-04 earned +7.20 Pinnacle pp and +2.88 overall pp; 55.8191%; CI55 E3-02/E3-05 earned +4.80 Pinnacle pp and +1.92 overall pp; current 57.7391%. No new original exit. Full E phases accepted 1/8 (E3). Granular progress is not whole-phase signoff.
+Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earned +2.00 Pinnacle pp and +0.80 overall pp (50.2191% at adoption). CI48 E1-03 earned +2.00 Pinnacle pp and +0.80 overall pp (51.0191%); CI50 E2-02 earned +2.40 Pinnacle pp and +0.96 overall pp; 51.9791%; CI53 E2-03 earned +2.40 Pinnacle pp and +0.96 overall pp; 52.9391%; CI54 E3-01/E3-03/E3-04 earned +7.20 Pinnacle pp and +2.88 overall pp; 55.8191%; CI55 E3-02/E3-05 earned +4.80 Pinnacle pp and +1.92 overall pp; 57.7391%; CI57 comparison layout regression suspends E2-03 (-2.40 Pinnacle pp, -0.96 overall pp); current 56.7791%. No new original exit. Full E phases accepted 1/8 (E3). Granular progress is not whole-phase signoff.
 
 | Phase | Pinnacle weight | Completed | Phase acceptance | Earned Pinnacle pp | Next step |
 | --- | ---: | ---: | ---: | ---: | --- |
 | E1 Product rationalisation | 10% | 3/5 | 60% | 6.0 | E1-04 |
-| E2 Visual system | 12% | 3/5 | 60% | 7.2 | E2-04 |
+| E2 Visual system | 12% | 2/5 | 40% | 4.8 | E2-03 |
 | E3 Frontend foundation | 12% | 5/5 | 100% | 12.0 | Complete |
 | E4 Road routing and simulation | 18% | 0/5 | 0% | 0.0 | E4-01 |
 | E5 Dispatch and automation | 18% | 3/5 | 60% | 10.8 | E5-04 |
@@ -119,7 +119,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
 | E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | PASS | 2.40 / 0.96 | [CI50](continuation/BROWSER_CI_50_RESULT.json) |
-| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | PASS | 2.40 / 0.96 | [CI53](continuation/BROWSER_CI_53_RESULT.json); five pairs of actual viewport renders, narrow 760 and desktop 1366, no material visible page overflow; contained table scrolling. |
+| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | FAIL | 2.40 / 0.96 | Prior [CI53](continuation/BROWSER_CI_53_RESULT.json) visual evidence retained historically; [CI57](continuation/BROWSER_CI_57_RESULT.json) comparison first-view regression suspends credit; corrected source and actual capture review pending. |
 | E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); [CI53](continuation/BROWSER_CI_53_RESULT.json): Core contrast min 6.82, keyboard, reduced motion and 5/5 reflow at 320/683 CSS px; actual zoom/text scaling and broader control contrast held. |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | PASS | 2.40 / 0.96 | [CI54](continuation/BROWSER_CI_54_RESULT.json): Shared DOM shell/clock/selection, bidirectional journey and server parity reconfirmed. |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI55 consumed; E3-02/E3-05 PASS +1.92 overall pp |
-| Active package | [MX-03 intelligent dispatch and automation](continuation/MACRO_EXECUTION_V2.md), E5-04/E5-05 +2.88 potential; residual MX-01 E2-04 +0.96 |
-| Current steps | CI56 failed before browser at LF-only test marker extraction; corrected test-only harness, CI57 requested |
-| Movement | Original 69.5652% unchanged; Pinnacle 35.20→40.00% (+4.80 pp); E3 60→100% (+40 pp); E5 60% unchanged; overall 55.8191→57.7391% (+1.92 pp); no rebaseline |
-| Source and verification | [CI55](continuation/BROWSER_CI_55_RESULT.json) accepted evidence retained; [CI56](continuation/BROWSER_CI_56_RESULT.json) compile and 15 existing focused cases pass, new test extraction fails before browser; LF/CRLF reproduction and correction pass adapted harness; CI57 pending |
+| Completed since prior checkpoint | CI57 consumed; no new acceptance; E2-03 suspended -0.96 overall pp |
+| Active package | MX-03 E5-04/E5-05 +2.88 potential; residual E2-03 restoration and E2-04 +1.92 potential |
+| Current steps | CI57 layout regression diagnosed to exact conjunction; source correction and bounded per-clause diagnostics; CI58 requested |
+| Movement | Original 69.5652% unchanged; Pinnacle 40.00→37.60% (-2.40 pp); E2 60→40% (-20 pp); E3 100% unchanged; overall 57.7391→56.7791% (-0.96 pp); no rebaseline |
+| Source and verification | CI57 compile and 22 focused contract cases pass; browser layout regression at OP_COMPARISON_FIRST_VIEW; no failing geometry logged. Checkbox moved inside disclosure; CI58 pending |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 
