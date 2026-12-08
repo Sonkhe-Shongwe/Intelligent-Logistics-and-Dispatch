@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-72",
-  "source_basis": "72e6be8338d8480e2ab2875b15432f7780f06749",
-  "source_tree": "0e05483a915961075ebbed23ef7dd11e5176e94b",
-  "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance.",
+  "request_id": "BROWSER-CI-73",
+  "source_basis": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
+  "source_tree": "a3a31f43fac1d35bf463bde8013e75b551c704a8",
+  "scope": "Comparative national-scale lazy reference mount/unmount: retain exact existing full row counts, filters, cross-links, authorisation and exports; verify inactive DOM empty and filter restoration, same ten memory samples, retained full regression and captures. Extra filter roundtrip after fleet sample; later timing/allocations not identical. No new dependencies or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

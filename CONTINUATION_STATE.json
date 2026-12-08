@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-LAZY-REFERENCE-SOURCE",
-    "parent_sha": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
+    "id": "MX06-MX07-LAZY-REFERENCE-CI73",
+    "parent_sha": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
     "date": "2026-12-08",
-    "scope": "Consume exact hosted CI72 baseline, lazy mount/unmount national reference details with full snapshot and links preserved; matched comparative tests prepared.",
+    "scope": "Request comparative existing R0 browser verification, exact production source and CI72 baseline preserved.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request/consume matched BROWSER-CI-73 for lazy reference DOM lifecycle and memory comparison. Preserve existing reference counts, exact keys, filtering, navigation and authorisation. If successful assess further hidden table/history and simulation/map churn; no physical memory or road admission credit.",
+    "next_action": "Consume exact BROWSER-CI-73, compare fixed-stage DOM/heap samples with CI72 (extra filter roundtrip after fleet, later allocations not strictly matched). If failure diagnose before retry; if pass pursue larger hidden analytics/planning/history and map churn with preserved data/export/permission parity. Physical E8-03/P5-D and D245 route admission held. No owner build or new provider.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -586,12 +586,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-72",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-73",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "72e6be8338d8480e2ab2875b15432f7780f06749",
-    "source_tree": "0e05483a915961075ebbed23ef7dd11e5176e94b",
+    "source_basis": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
+    "source_tree": "a3a31f43fac1d35bf463bde8013e75b551c704a8",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -601,7 +601,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "72e6be8338d8480e2ab2875b15432f7780f06749",
+      "commit": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -612,13 +612,7 @@
       "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
       "run_id": 48076394779
     },
-    "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance.",
-    "result": "PASS",
-    "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
-    "run_id": 48076394779,
-    "job_id": 147512431161,
-    "receipt": "docs/continuation/BROWSER_CI_72_RESULT.json",
-    "disposition": "PASS_CONSUMED_HOSTED_MEMORY_BASELINE"
+    "scope": "Comparative national-scale lazy reference mount/unmount: retain exact existing full row counts, filters, cross-links, authorisation and exports; verify inactive DOM empty and filter restoration, same ten memory samples, retained full regression and captures. Extra filter roundtrip after fleet sample; later timing/allocations not identical. No new dependencies or physical acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",
