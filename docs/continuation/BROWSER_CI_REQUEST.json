@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-92",
-  "source_basis": "87db6cd68ad6aa30b8e25c0159a37690e6abe136",
-  "source_tree": "cfa40be6e3432d4a4fee04d61ce93d6e101f7b62",
-  "scope": "Transparent accepted dispatch preview assumptions, independent one-action zero-entry read-only Prepare path, exact request basis and invalidation, retained full assisted publication and existing regression and accessibility tests.",
+  "request_id": "BROWSER-CI-93",
+  "source_basis": "67e589289279ba009d14f1db4a1964aaccacebda",
+  "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
+  "scope": "Decision-first dispatch preview spacing, retained exact provenance and accepted basis, stronger desktop first-view headroom target, seven scripted task records and retained regression/accessibility checks.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
