@@ -29,6 +29,8 @@ foreach($webSource in @('web/ui.js','web/workspace-requests.js','web/operational
     if($LASTEXITCODE -ne 0){throw "APPLICATION_JS_SYNTAX $webSource"}
     Write-Output "APPLICATION_JS_SYNTAX_PASS $webSource"
 }
+& $nodeExe (Join-Path $root 'workspace-requests.test.mjs')
+if($LASTEXITCODE -ne 0){throw 'MX02_TRANSPORT_CONTRACT'}
 Write-Output "D203_BROWSER_TOOLS chrome=$((Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion) node=$nodeVersion"
 $dotnet=Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
 $env:LAP_D203_SYNTHETIC=if($Lane -ceq 'Milestone'){'LAP-D220-MILESTONE'}else{'LAP-D219-BROWSER'}

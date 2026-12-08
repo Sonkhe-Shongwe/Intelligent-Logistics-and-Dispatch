@@ -768,7 +768,7 @@ try {
         await evaluate('window.__mxOriginalFetch=window.fetch;window.__mxRelease=null;window.fetch=(path,options)=>path==="/api/analytics/W1"?window.__mxOriginalFetch(path,options).then(r=>new Promise(resolve=>{window.__mxRelease=()=>resolve(r)})):path==="/api/map/status"?Promise.resolve(new Response(null,{status:403})):window.__mxOriginalFetch(path,options)');
         try{
             await click("bi-refresh");await waitExpr('typeof window.__mxRelease==="function" && !('+idle+')',"MX02_DELAYED_SNAPSHOT");
-            await evaluate('document.querySelector(\\\'#workspace-nav a[href="#intelligence"]\\\').click()');
+            await evaluate('location.hash="#intelligence"');
             await waitExpr(visible("forbidden")+' && document.getElementById("protected").hidden',"MX02_MAP_DENIAL");
             await evaluate('window.__mxRelease()');
             await waitExpr(idle+' && '+visible("forbidden")+' && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("status").textContent.includes("permission denied")',"MX02_STALE_SNAPSHOT_DISCARDED");
