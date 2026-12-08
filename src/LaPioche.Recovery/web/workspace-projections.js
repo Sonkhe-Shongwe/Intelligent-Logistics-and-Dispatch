@@ -94,7 +94,7 @@ function inventoryLotContext(inventory,planning,lot,facility){
     const site=id=>{const x=locations.get(id);return !!x&&!x.transit&&!x.delivered;};
     const match=id=>site(id)&&(!facility||locations.get(id).facilityId===facility);
     const balances=inventory.balances.filter(x=>x.lot===lot);
-    const movements=inventory.movements.filter(x=>x.lot===lot);
+    const movements=(inventory.movements??[]).filter(x=>x.lot===lot);
     const consignments=inventory.consignments.filter(x=>x.lot===lot&&(!facility||match(x.source)||match(x.destination)));
     const orders=planning?.orders?.filter(x=>x.lot===lot&&match(x.source))??null;
     const sum=(rows,key)=>rows.reduce((n,x)=>n+x[key],0);
@@ -102,7 +102,7 @@ function inventoryLotContext(inventory,planning,lot,facility){
     const siteCases=sum(scopedBalances,"cases"),reserved=sum(scopedBalances,"reserved");
     const transit=sum(balances.filter(x=>locations.get(x.location)?.transit),"cases");
     const delivered=sum(balances.filter(x=>locations.get(x.location)?.delivered),"cases");
-    const total=sum(balances,"cases"),inbound=sum(movements.filter(x=>x.source==null),"cases");
+    const total=sum(balances,"cases"),inbound=Array.isArray(inventory.inbound)?inventory.inbound.find(x=>x.lot===lot)?.cases??null:sum(movements.filter(x=>x.source==null),"cases");
     const orderReserved=orders===null?null:sum(orders,"reserved");
     const reservationParity=orders===null?null:[...new Set([...scopedBalances.map(x=>x.location),...orders.map(x=>x.source)])].every(id=>sum(scopedBalances.filter(x=>x.location===id),"reserved")===sum(orders.filter(x=>x.source===id),"reserved"));
     return {siteCases,reserved,transit,delivered,total,inbound,orderReserved,reservationParity,orders,consignments,

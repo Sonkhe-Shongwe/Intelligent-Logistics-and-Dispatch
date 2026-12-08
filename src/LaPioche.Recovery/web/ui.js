@@ -163,10 +163,11 @@ function mountDetail(route){
     if(!inventoryEnabled)return;
     const next=current==="ready"&&Object.hasOwn(detailTables,route)?route:null;
     if(next===mountedDetail)return;
+    if(mountedDetail==="inventory")releaseLedger();
     if(mountedDetail)for(const id of detailTables[mountedDetail])$(id).replaceChildren();
     mountedDetail=next;
     if(next==="planning"&&planningData){renderPlanningOrders();renderPlanningTables();}
-    else if(next==="inventory"&&operationalInventory){renderStockBalances();renderInventoryHistory();}
+    else if(next==="inventory"&&operationalInventory){renderStockBalances();renderInventoryHistory();queueLedger("all");if($("stock-filter-lot").value)queueLedger("lot");}
     else if(next==="analytics"&&bi){renderBiOrderTable();renderBiPairedTable();renderBiDetailTables();}
 }
 function renderScreen(focus=false){
@@ -382,24 +383,80 @@ function renderStockBalances(){
     renderStockContext();
 }
 
+let ledgerPages={all:null,lot:null},ledgerNeeds=new Set(),ledgerGeneration=0;
+const ledgerConfig={all:{table:"inventory-movements",prefix:"inventory-history"},lot:{table:"stock-context-movements",prefix:"stock-history"}};
+function clearLedgerPage(kind,message="Awaiting authorised history",pending=false){
+    ledgerPages[kind]=null;
+    const {table,prefix}=ledgerConfig[kind];
+    $(table).replaceChildren();$(prefix+"-status").textContent=message;
+    $(prefix+"-latest").dataset.allowed=String(!!operationalInventory);
+    $(prefix+"-older").dataset.allowed="false";
+    if(pending)ledgerNeeds.add(kind);else ledgerNeeds.delete(kind);
+}
+function releaseLedger(){
+    ledgerGeneration++;
+    for(const kind of ["all","lot"])clearLedgerPage(kind);
+}
+function ledgerScope(kind){
+    return kind==="lot"?[$("stock-filter-lot").value,$("stock-filter-facility").value]:["",""];
+}
+function ledgerVisible(kind){
+    return detailVisible("inventory")&&!!operationalInventory&&(kind==="all"||!!$("stock-filter-lot").value);
+}
+function renderLedgerPage(kind){
+    if(!ledgerVisible(kind))return;
+    const page=ledgerPages[kind],{table,prefix}=ledgerConfig[kind];
+    if(!page)return;
+    const name=id=>operationalInventory.locations.find(l=>l.id===id)?.name??id,short=id=>id?id.slice(0,8):"—";
+    const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned",shipment_depart:"Shipment departure",shipment_deliver:"Customer delivery",shipment_return:"Shipment return"};
+    const rows=page.movements;
+    directoryRows(table,kind==="all"?rows.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString("en-ZA")]):rows.map(m=>[m.sequence,m.kind,m.source?name(m.source):"External / opening",name(m.destination),m.cases,m.consignment??"Not linked"]),kind==="all"?8:6);
+    $(prefix+"-status").textContent=rows.length?rows.length+" records · sequences "+rows[0].sequence+" to "+rows.at(-1).sequence+(page.nextBefore===null?" · oldest page":" · older records available"):"No matching movements.";
+    $(prefix+"-latest").dataset.allowed="true";$(prefix+"-older").dataset.allowed=String(page.nextBefore!==null);
+}
+async function loadLedgerPage(kind,before=null){
+    if(!ledgerVisible(kind))return;
+    const snapshot=operationalInventory,generation=ledgerGeneration,scope=ledgerScope(kind),{prefix}=ledgerConfig[kind];
+    clearLedgerPage(kind,"Loading history…");
+    const query=new URLSearchParams({watermark:String(snapshot.watermark)});
+    if(before!==null)query.set("before",String(before));
+    if(scope[0])query.set("lot",scope[0]);if(scope[1])query.set("facility",scope[1]);
+    try{
+        const r=await request("/api/inventory/W1/movements?"+query);
+        if(denied(r))return;
+        if(snapshot!==operationalInventory||generation!==ledgerGeneration||!ledgerVisible(kind)||JSON.stringify(scope)!==JSON.stringify(ledgerScope(kind)))return;
+        if(r.status===409){clearInventory("Inventory ledger changed. Refresh inventory before relying on balances or history.");controls();return;}
+        const p=r.data;
+        if(r.status!==200||p?.watermark!==snapshot.watermark||!Array.isArray(p.movements)||p.movements.length>100||!p.movements.every((m,i)=>Number.isSafeInteger(m.sequence)&&m.sequence>0&&m.sequence<=snapshot.watermark&&(before===null||m.sequence<before)&&(i===0||m.sequence<p.movements[i-1].sequence))||(p.nextBefore!==null&&p.nextBefore!==p.movements.at(-1)?.sequence))throw Error("Invalid ledger page");
+        ledgerPages[kind]=p;renderLedgerPage(kind);
+    }catch{if(snapshot===operationalInventory&&generation===ledgerGeneration&&ledgerVisible(kind)&&JSON.stringify(scope)===JSON.stringify(ledgerScope(kind)))clearLedgerPage(kind,"History unavailable. Select Latest to retry.");}
+}
+function requestLedgerRefresh(){
+    if(!inventoryEnabled||busy||!detailVisible("inventory")||!operationalInventory)return;
+    if([...ledgerNeeds].some(ledgerVisible))void action(async()=>{for(const kind of ["all","lot"])if(ledgerNeeds.has(kind)&&ledgerVisible(kind))await loadLedgerPage(kind);});
+}
+function queueLedger(kind){
+    clearLedgerPage(kind,"History awaiting retrieval",true);
+    requestLedgerRefresh();
+}
 function renderStockContext(){
     const section=$("stock-context"),lot=$("stock-filter-lot").value,facility=$("stock-filter-facility").value;
     const d=operationalInventory,c=workspaceProjections.inventoryLotContext(d,planningData,lot,facility);
     section.hidden=!c;
-    for(const id of ["stock-context-orders","stock-context-consignments","stock-context-movements"])$(id).replaceChildren();
+    for(const id of ["stock-context-orders","stock-context-consignments"])$(id).replaceChildren();
     $("stock-context-summary").textContent="";
-    if(!c)return;
+    if(!c){clearLedgerPage("lot");return;}
     const loc=id=>d.locations.find(x=>x.id===id)?.name??id;
     const scope=facility?$("stock-filter-facility").selectedOptions[0]?.textContent:"All physical sites";
     $("stock-context-summary").textContent=lot+" · "+scope+": "+c.siteCases+" site cases ("+c.reserved+" reserved). Across all sites and pools for this lot: "+c.total+" cases held or delivered; "+c.inbound+" opening/received cases; "+c.transit+" in transit and "+c.delivered+" in customer custody (pooled). "+(c.total===c.inbound?"Inventory ledger totals reconcile.":"Inventory ledger mismatch; refresh before relying on totals.")+" "+(c.orders===null?"Order snapshot unavailable.":c.reservationParity?"Separate order and inventory snapshots agree on "+c.reserved+" reserved cases by location.":"Separate order and inventory snapshots disagree; refresh workspace before relying on reservations.");
     if(detailVisible("inventory"))directoryRows("stock-context-orders",(c.orders??[]).map(o=>[o.id,loc(o.source),o.cases,o.reserved,o.status]),5);
     if(detailVisible("inventory"))directoryRows("stock-context-consignments",c.consignments.map(x=>[x.id,loc(x.source),loc(x.destination),x.dispatched,x.received,x.returned,x.dispatched-x.received-x.returned]),7);
-    if(detailVisible("inventory"))directoryRows("stock-context-movements",c.movements.map(x=>[x.sequence,x.kind,x.source?loc(x.source):"External / opening",loc(x.destination),x.cases,x.consignment??"Not linked"]),6);
+    if(detailVisible("inventory"))renderLedgerPage("lot");
     $("stock-context-order-state").textContent=c.orders===null?"Order snapshot unavailable. Refresh workspace.":c.orders.length+" related orders";
 }
 function clearInventory(message="Awaiting authorised inventory"){
     if(!inventoryEnabled)return;
-    operationalInventory=null;resetStockFilters();renderStockContext();
+    operationalInventory=null;releaseLedger();resetStockFilters();renderStockContext();
     inventoryLocations=[];
     for(const id of ["inventory-balances","inventory-locations","inventory-movements","inventory-consignments","transfer-lot","transfer-source","transfer-destination","receipt-lot","receipt-destination","dispatch-lot","dispatch-source","dispatch-destination","settle-consignment"])$(id).replaceChildren();
     for(const id of ["inventory-total","inventory-lots","inventory-active","inventory-transit","inventory-delivered"])$(id).textContent="—";
@@ -411,13 +468,12 @@ function renderInventoryHistory(){
     if(!detailVisible("inventory")||!operationalInventory)return;
     const data=operationalInventory,locations=new Map(data.locations.map(l=>[l.id,l]));
     const name=id=>locations.get(id)?.name??id,remaining=c=>c.dispatched-c.received-c.returned,short=id=>id?id.slice(0,8):"—";
-    const labels={opening:"Opening balance",transfer:"Local transfer",receipt:"External receipt",dispatch:"Dispatch",receive:"Received",return:"Returned",shipment_depart:"Shipment departure",shipment_deliver:"Customer delivery",shipment_return:"Shipment return"};
     directoryRows("inventory-locations",data.locations.map(l=>[l.name,l.facility,l.transit?"Transit only":l.delivered?"Delivered custody":l.active?"Active":"Inactive"]),3);
     directoryRows("inventory-consignments",data.consignments.map(c=>[short(c.id),c.lot,name(c.source),name(c.destination),c.dispatched,c.received,c.returned,remaining(c),remaining(c)===0?"Reconciled":c.received||c.returned?"Partially reconciled":"In transit"]),9);
-    directoryRows("inventory-movements",data.movements.map(m=>[m.sequence,labels[m.kind]??m.kind,m.lot,m.source?name(m.source):m.kind==="receipt"?"External receipt":"Opening balance",name(m.destination),m.cases,short(m.consignment),new Date(m.recordedUtc).toLocaleString("en-ZA")]),8);
+    renderLedgerPage("all");
 }
 function renderInventory(data){
-    if(!data||!["locations","lots","balances","movements","consignments"].every(k=>Array.isArray(data[k])))throw Error("Invalid inventory");
+    if(!data||!["locations","lots","balances","inbound","consignments"].every(k=>Array.isArray(data[k]))||!Number.isSafeInteger(data.watermark)||data.watermark<0||!Number.isSafeInteger(data.movementCount)||data.movementCount<0||data.inbound.length!==data.lots.length||data.lots.some(l=>data.inbound.filter(x=>x.lot===l.id&&Number.isSafeInteger(x.cases)&&x.cases>=0).length!==1))throw Error("Invalid inventory");
     data={...data,locations:data.locations.map(l=>({...identityRow(l),facility:identityFacilityName(l.facilityId,l.facility)})),lots:data.lots.map(l=>({...l,product:identityLabel(l.sku,l.product)}))};
     operationalInventory=data;
     const lots=new Map(data.lots.map(l=>[l.id,l])),locations=new Map(data.locations.map(l=>[l.id,l]));
@@ -441,13 +497,14 @@ function renderInventory(data){
     inventoryOptions("settle-consignment",open,c=>short(c.id)+" · "+c.lot+" · "+remaining(c)+" cases remaining");
     $("settle-submit").dataset.allowed=String(open.length>0);
     updateDestinations();
-    $("inventory-status").textContent="Current authorised inventory · "+data.movements.length+" recorded movements";
+    $("inventory-status").textContent="Current authorised inventory · "+data.movementCount+" recorded movements";
+    if(detailVisible("inventory"))queueLedger("all");
 }
 async function loadInventory(){
     if(!inventoryEnabled)return;
     clearInventory("Loading inventory…");
     let response;
-    try{response=await request("/api/inventory/W1");}catch{clearInventory("Inventory unavailable. Refresh to try again.");return;}
+    try{response=await request("/api/inventory/W1/summary");}catch{clearInventory("Inventory unavailable. Refresh to try again.");return;}
     if(denied(response))return;
     try{if(response.status!==200)throw Error("Unavailable");renderInventory(response.data);}
     catch{clearInventory("Inventory unavailable. Refresh to try again.");}
@@ -1741,7 +1798,7 @@ async function action(fn){
     const owner=workspaceRequests.capture();actionOwner=owner;busy=true;controls();
     try{await fn();}
     catch{if(workspaceRequests.isCurrent(owner)){mode("unavailable");status("Local request unavailable. Refresh to verify state; no automatic retry.","error");}}
-    finally{actionOwner=null;busy=false;controls();draftQueue.wake();refreshDeferredReplay();}
+    finally{actionOwner=null;busy=false;controls();draftQueue.wake();refreshDeferredReplay();requestLedgerRefresh();}
 }
 $("login").addEventListener("submit",ev=>{ev.preventDefault();action(async()=>{try{await refreshToken();const r=await request("/login","POST",{user:$("user").value,password:$("password").value});if(r.stale)return;if(r.status===204){await refreshToken();await show("Signed in to workspace W1.");}else if(r.status===401||r.status===403){mode("signin");status("Sign-in unsuccessful. Check credentials or try again after lockout.","warning");}else{mode("unavailable");status("Sign-in service unavailable: HTTP "+r.status,"error");}}finally{$("password").value="";}});});
 $("logout").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/logout","POST",{});if(r.stale)return;if(r.status===204||r.status===401){mode("signin");status("Signed out.");}else{mode("unavailable");status("Sign-out not confirmed. Check connection.","error");}}));
@@ -1929,8 +1986,10 @@ if(inventoryEnabled){
     $("resource-filter").addEventListener("input",renderResourceLists);
     for(const id of ["resource-facility","resource-screening"])$(id).addEventListener("change",renderResourceLists);
     $("resource-reset").addEventListener("click",()=>{resetResourceFilters(true);renderResourceLists();$("resource-filter").focus();});
-    for(const id of ["stock-filter-lot","stock-filter-facility","stock-filter-custody"])$(id).addEventListener("change",renderStockBalances);
-    $("stock-filter-reset").addEventListener("click",()=>{resetStockFilters(true);renderStockBalances();$("stock-filter-lot").focus();});
+    for(const id of ["stock-filter-lot","stock-filter-facility"])$(id).addEventListener("change",()=>{clearLedgerPage("lot");renderStockBalances();if($("stock-filter-lot").value)queueLedger("lot");});
+    $("stock-filter-custody").addEventListener("change",renderStockBalances);
+    $("stock-filter-reset").addEventListener("click",()=>{clearLedgerPage("lot");resetStockFilters(true);renderStockBalances();$("stock-filter-lot").focus();});
+    for(const kind of ["all","lot"]){const {prefix}=ledgerConfig[kind];$(prefix+"-latest").addEventListener("click",()=>action(()=>loadLedgerPage(kind)));$(prefix+"-older").addEventListener("click",()=>{const before=ledgerPages[kind]?.nextBefore;if(before!=null)action(()=>loadLedgerPage(kind,before));});}
     $("resource-refresh").addEventListener("click",()=>action(()=>show()));
     $("resource-export").addEventListener("click",exportResources);
     function submitResource(body){
