@@ -135,7 +135,7 @@ internal static class CiShellBrowser
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
                 RelayE1Baseline(lines,false);
                 RelayTrustedResourceInput(lines);
-                foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS","MX02_REQUEST_ISOLATION_PASS","MX02_UI_ROLLBACK_PASS"}){
+                foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS","MX02_REQUEST_ISOLATION_PASS","MX02_UI_ROLLBACK_PASS","MX03_ASSISTED_PREPARATION_PASS"}){
                     if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("MX01_FIXED_MARKER");
                     Console.WriteLine(marker);
                 }

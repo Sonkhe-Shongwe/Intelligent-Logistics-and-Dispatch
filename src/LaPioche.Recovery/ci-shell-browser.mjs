@@ -635,6 +635,38 @@ try {
         // Assisted path is an additional read-only check; keep the original E1 segment unchanged.
         need(await evaluate('!document.getElementById("opt-prepare").disabled && document.getElementById("opt-results").hidden'),"PINNACLE_PREPARE_READY");
         const draftBefore=await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))');
+        // New automation contract: use real read-only responses except explicit failure injection.
+        stage="MX03_ASSISTED_PREPARATION";
+        const originalRate=await evaluate('document.getElementById("opt-rate").value');
+        need(await evaluate('!document.getElementById("opt-assisted").checked'),"MX03_DEFAULT_MANUAL");
+        await evaluate('window.__draftFetch=window.fetch;window.__draftCalls=[];window.__draftMode="hold";window.__draftRelease=null;window.__draftHiddenAtSecond=false;window.fetch=(path,options)=>{if(path!=="/api/optimise/W1/preview")return window.__draftFetch(path,options);window.__draftCalls.push(JSON.parse(options.body));if(window.__draftCalls.length===2)window.__draftHiddenAtSecond=document.getElementById("opt-results").hidden;if(window.__draftMode==="fail")return Promise.resolve(new Response(null,{status:503}));if(window.__draftMode==="deny")return Promise.resolve(new Response(null,{status:403}));const hold=window.__draftMode==="hold";return window.__draftFetch(path,options).then(r=>hold?new Promise(resolve=>{window.__draftRelease=()=>resolve(r)}):r)}');
+        try{
+            await evaluate('(()=>{const e=document.getElementById("opt-assisted"),rate=document.getElementById("opt-rate");e.checked=true;e.dispatchEvent(new Event("change"));for(const v of ["33","34","35"]){rate.value=v;rate.dispatchEvent(new Event("input"));}})()');
+            await waitExpr('window.__draftCalls.length===1 && typeof window.__draftRelease==="function"',"MX03_COALESCED");
+            need(await evaluate('window.__draftCalls[0].litresPer100===35 && document.getElementById("opt-results").hidden'),"MX03_LATEST_INPUT");
+            await evaluate('window.__draftMode="normal";const rate=document.getElementById("opt-rate");rate.value="36";rate.dispatchEvent(new Event("input"));window.__draftRelease()');
+            await waitExpr(idle+' && window.__draftCalls.length===2 && !document.getElementById("opt-results").hidden',"MX03_REPLACED_STALE");
+            need(await evaluate('window.__draftHiddenAtSecond && window.__draftCalls[1].litresPer100===36 && !document.getElementById("opt-confirm").checked && document.getElementById("opt-publish").disabled'),"MX03_STALE_NOT_RENDERED");
+            await click("read");
+            await waitExpr(idle+' && window.__draftCalls.length===3 && !document.getElementById("opt-results").hidden',"MX03_REFRESH_PREPARED");
+            await evaluate('window.__draftMode="hold";window.__draftRelease=null;const rate=document.getElementById("opt-rate");rate.value="37";rate.dispatchEvent(new Event("input"))');
+            await waitExpr('window.__draftCalls.length===4 && typeof window.__draftRelease==="function"',"MX03_VIEW_PENDING");
+            await screen("analytics");await evaluate('window.__draftMode="normal";window.__draftRelease()');
+            await waitExpr(idle+' && document.getElementById("opt-results").hidden',"MX03_VIEW_DISCARDED");
+            need(await evaluate('window.__draftCalls.length===4 && document.getElementById("opt-publish").disabled'),"MX03_VIEW_NO_REPLAY");
+            await evaluate('window.__draftMode="fail"');await screen("intelligence");
+            await waitExpr(idle+' && window.__draftCalls.length===5 && !document.getElementById("opt-assisted").checked && document.getElementById("opt-feedback").textContent.includes("Assisted preparation paused")',"MX03_UNKNOWN_STOPS");
+            await sleep(350);need(await evaluate('window.__draftCalls.length===5 && document.getElementById("opt-results").hidden'),"MX03_UNKNOWN_NO_RETRY");
+            await evaluate('window.__draftMode="deny";const e=document.getElementById("opt-assisted");e.checked=true;e.dispatchEvent(new Event("change"))');
+            await waitExpr(idle+' && window.__draftCalls.length===6 && '+visible("forbidden")+' && !document.getElementById("opt-assisted").checked && document.getElementById("opt-results").hidden',"MX03_ACCESS_LOSS");
+            await click("check-access");await waitExpr(idle+' && '+screenIs("intelligence"),"MX03_ACCESS_RECOVERED");
+            need(await evaluate('window.__draftCalls.length===6 && !document.getElementById("opt-assisted").checked && document.getElementById("opt-publish").disabled'),"MX03_ACCESS_NO_REPLAY");
+        }finally{
+            await evaluate('window.fetch=window.__draftFetch;delete window.__draftFetch;delete window.__draftCalls;delete window.__draftMode;delete window.__draftRelease;delete window.__draftHiddenAtSecond;const e=document.getElementById("opt-assisted");e.checked=false;e.dispatchEvent(new Event("change"));const rate=document.getElementById("opt-rate");rate.value='+JSON.stringify(originalRate)+';rate.dispatchEvent(new Event("input"))');
+        }
+        need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===draftBefore,"MX03_NO_MATERIAL_WRITE");
+        console.log("MX03_ASSISTED_PREPARATION_PASS");
+        stage="O03_OPTIMISATION_COMPARISON_EXPORT";
         await click("opt-prepare");await waitExpr(idle+' && !document.getElementById("opt-results").hidden && !document.getElementById("opt-export").disabled',"PINNACLE_PREPARE_READ_ONLY");
         need(await evaluate('!document.getElementById("opt-confirm").checked && document.getElementById("opt-publish").disabled'),"PINNACLE_PREPARE_EXPLICIT_APPROVAL");
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===draftBefore,"PINNACLE_PREPARE_NO_MUTATION");
