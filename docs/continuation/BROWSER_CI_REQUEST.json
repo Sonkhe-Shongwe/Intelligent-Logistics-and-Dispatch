@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-42",
-  "source_basis": "8fb09cb6a064732b55197fef68bd319f894ea2c5",
-  "source_tree": "b66710deef02c17a50e4ed6c42f15686768293cd",
-  "scope": "Pinnacle slice 52 assisted read-only draft, no-mutation snapshot parity, explicit approval and input invalidation; unchanged viewport thresholds, seven E1 segments and retained regression suite; synthetic logs only, no live provider or owner data.",
+  "request_id": "BROWSER-CI-43",
+  "source_basis": "f4b8d9616dfdf6e9eec4c6cc1c291f4252adac9d",
+  "source_tree": "dd69d8bc5895fe294db3ddaded5cd117e88ae2a6",
+  "scope": "Pinnacle slice 53 exact committed departure preview, stable-key context, read-only review snapshot parity and explicit confirmation; prior viewport thresholds, seven E1 segments, regression checks and synthetic captures; no live provider or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
