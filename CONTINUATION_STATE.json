@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PERMANENT-CONTINUATION-GOVERNANCE-CI07-RECONCILED",
-    "parent_sha": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
+    "id": "PINNACLE-E1-DEFINITION-MAP",
+    "parent_sha": "a71e6299026291ac1b233b70024c97c0de0a71a7",
     "date": "2026-12-08",
-    "scope": "Consume terminal CI07 PASS; permanent governance refinement complete, resume unchanged E1.",
+    "scope": "106-ID proposal, exact static layout baseline and CI37 geometry, staged admission and task-measurement protocol; runtime baseline and material approvals pending.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,24 +185,25 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Complete E1 106-ID disposition map, measured task baseline and coherent target design, staged frontend/routing/automation admission proposal. Present concrete material scope/technology decisions where needed. Preserve private tick 15 and consumed operations, R0, no intermediate owner build. Document-health CI06 consumed; no replay.",
+    "next_action": "Complete matched synthetic interaction baseline and existing-shell map-first vertical slice under D243 (five areas, contextual inbox, one committed clock); use existing CI only after R0/scope/active-run checks. Material routing/provider/graph acquisition, framework admission, unattended writes and official score remain held; no owner rebuild or replay. E1 definition map published, E1 exit not accepted.",
     "read": [
+      "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
-      "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
-      "docs/specification/SOFTWARE_REQUIREMENTS.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
+      "docs/continuation/BROWSER_CI_37_RESULT.json",
       "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md"
+      "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
       "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
       "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit.",
       "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged.",
-      "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit."
+      "Document-health CI07 terminal PASS consumed at exact marker: 890 tracked files, 2644 internal links, 106 original requirements, P0 18/20=90%, seven task references and both negative fixtures passed. No new acceptance credit.",
+      "E1 106-ID disposition map, exact source counts and prior measured CI37 layout recorded; task timings/entries not measured, material admissions held; no acceptance uplift."
     ],
     "history": {
-      "commit": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
+      "commit": "a71e6299026291ac1b233b70024c97c0de0a71a7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
