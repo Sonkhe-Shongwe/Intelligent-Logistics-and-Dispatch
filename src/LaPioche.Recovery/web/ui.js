@@ -1286,7 +1286,7 @@ function renderOpsOverview(){
 }
 function clearAnalytics(message="Awaiting authorised snapshot"){
     if(!inventoryEnabled)return;
-    setWorkbenchMode("bi",biModes,"service");bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];for(const id of ["bi-service-brief","bi-cost-brief","bi-recovery-brief"])$(id).textContent="Unavailable until an authorised snapshot is loaded.";$("bi-multi-summary").textContent="";renderOpsOverview();for(const id of ["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"])$(id).replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
+    setWorkbenchMode("bi",biModes,"service");bi=null;biOrderRows=[];biTripRows=[];biCostRows=[];biRecoveryRows=[];renderAnalyticsReview();for(const id of ["bi-service-brief","bi-cost-brief","bi-recovery-brief"])$(id).textContent="Unavailable until an authorised snapshot is loaded.";$("bi-multi-summary").textContent="";renderOpsOverview();for(const id of ["bi-facility-bars","bi-fuel-evidence","bi-custody-visual","bi-fleet-visual"])$(id).replaceChildren();$("bi-scope-label").textContent="No authorised data";$("bi-scope-count").textContent="";
     for(const id of ["bi-orders","bi-trips","bi-stock","bi-fleet","bi-cost-versions","bi-recovery-rows","bi-cost-plan","bi-facility","bi-lot"])$(id).replaceChildren();
     for(const id of ["bi-demand","bi-delivered","bi-outstanding","bi-infull","bi-planned","bi-accrued","bi-closed","bi-cost-km","bi-efficiency","bi-cost-case","bi-fill","bi-overdue","bi-due-basis","bi-coverage","bi-stock-summary","bi-fleet-summary"])$(id).textContent="—";
     $("bi-order-scope").value="";$("bi-order-scope").disabled=true;$("bi-order-customer").replaceChildren();$("bi-order-customer").disabled=true;$("bi-order-scope-status").textContent="Awaiting authorised order records";$("bi-export-orders").textContent="Export cohort orders (CSV)";$("bi-order-detail").open=false;
@@ -1336,6 +1336,34 @@ function renderBiOrderRecords(){
     directoryRows("bi-orders",biOrderRows.map(([id,f,c,l,...rest])=>[id,facilityDisplay(f),customerDisplay(c),lotDisplay(l),...rest]),biOrderHeaders.length);
     $("bi-order-scope").disabled=false;$("bi-order-customer").disabled=false;$("bi-order-scope-status").textContent=biNumber(rows.length)+" of "+biNumber(cohort.length)+" cohort records"+(customer?" · "+customerDisplay(customer):"")+" · table and order export only; KPI cohort unchanged.";
     $("bi-export-orders").textContent="Export "+(customer?"customer ":"")+(scope==="overdue"?"overdue ":scope==="outstanding"?"outstanding ":customer?"":"cohort ")+"orders (CSV)";
+}
+function analyticsReviewFacts(){
+    if(!bi)return null;
+    const facility=$("bi-facility").value,lot=$("bi-lot").value;
+    const match=x=>(!facility||x.facility===facility)&&(!lot||x.lot===lot);
+    const outstanding=bi.orders.filter(x=>match(x)&&x.status!=="Cancelled"&&x.delivered<x.requested);
+    return {scope:outstanding.some(x=>x.due)?"overdue":outstanding.length?"outstanding":"",hasDemand:outstanding.length>0,hasCosts:biJourneys(bi).some(x=>match(x)&&x.status!=="Cancelled"),hasRecovery:bi.recovery.some(match)};
+}
+function renderAnalyticsReview(){
+    const f=analyticsReviewFacts();
+    for(const [id,allowed] of [["service",f?.hasDemand],["cost",f?.hasCosts],["recovery",f?.hasRecovery]]){
+        const b=$("bi-"+id+"-review");b.dataset.allowed=String(!!allowed);b.disabled=busy||!allowed;
+    }
+    $("bi-service-review").textContent=f?.scope==="overdue"?"Review overdue":"Review demand";
+}
+function openAnalyticsReview(kind){
+    if(current!=="ready"||busy||!bi)return;
+    const f=analyticsReviewFacts();
+    if(kind==="service"&&f?.hasDemand){
+        $("bi-order-customer").value="";$("bi-order-scope").value=f.scope;
+        renderBiOrderRecords();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;
+        $("bi-order-scope").focus();$("bi-order-scope").scrollIntoView({block:"center"});
+    }else if(kind==="cost"&&f?.hasCosts){
+        setWorkbenchMode("bi",biModes,"cost");$("bi-view-cost").focus();
+    }else if(kind==="recovery"&&f?.hasRecovery){
+        $("bi-cost-confirm").checked=false;setWorkbenchMode("bi",biModes,"recovery");$("bi-recovery-detail").open=true;
+        $("bi-recovery-detail").querySelector("summary").focus();$("bi-recovery-detail").scrollIntoView({block:"start"});
+    }
 }
 function renderAnalytics(){
     if(!bi)return;
@@ -1398,6 +1426,7 @@ function renderAnalytics(){
     $("bi-fleet-summary").textContent=serviceable.length+" / "+eligible.length+" active trucks available at snapshot · "+serviceable.filter(x=>!x.booked).length+" available and unbooked · "+bi.openIncidents+" paused journeys · "+bi.openBreakdowns+" open breakdowns (workspace).";
     renderEvidenceTiles("bi-fleet-visual",[["Active trucks",eligible.length],["Available",serviceable.length],["Available & unbooked",serviceable.filter(x=>!x.booked).length],["Workspace breakdowns",bi.openBreakdowns]]);
     directoryRows("bi-fleet",fleet.map(x=>[vehicleDisplay(x.id),facilityDisplay(x.facility),x.status,x.booked?"Booked":"Unbooked"]),4);
+    renderAnalyticsReview();
     $("bi-status").textContent="Authorised snapshot "+new Date(bi.cutoff).toLocaleString("en-ZA")+" · virtual tick "+bi.tick+" · simulated operations";
     for(const id of ["bi-export-orders","bi-export-trips","bi-export-costs","bi-export-recovery"])$(id).dataset.allowed="true";
     controls();
@@ -1509,6 +1538,7 @@ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",(
 document.querySelectorAll("[data-proof-id]").forEach(el=>el.addEventListener("click",()=>action(async()=>{if(el.dataset.allowed!=="true")return;await refreshToken();const r=await request("/api/step/W1","POST",{eventId:el.dataset.proofId,quantity:Number(el.dataset.proofQuantity)});if(denied(r))return;await show("Recovery probe: HTTP "+r.status+" "+(r.data?.outcome||""),r.status===200||r.status===409?"success":"error");})));
 $("observe").addEventListener("click",()=>action(async()=>{await refreshToken();const r=await request("/api/observe","POST",{online:navigator.onLine});if(denied(r))return;await show("Browser observation response: HTTP "+r.status,r.status===204?"success":"error");}));
 if(inventoryEnabled){
+    for(const kind of biModes)$("bi-"+kind+"-review").addEventListener("click",()=>openAnalyticsReview(kind));
     for(const kind of biModes)$("bi-view-"+kind).addEventListener("click",()=>{if(kind!=="cost")$("bi-cost-confirm").checked=false;setWorkbenchMode("bi",biModes,kind);});
     $("bi-refresh").addEventListener("click",()=>action(()=>loadAnalytics()));
     $("bi-cost-plan").addEventListener("change",fillCostForm);

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-45",
+  "result": "PASS",
+  "tested_head": "7463640d24bec759895f7832ed418115ebee2758",
+  "source_basis": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
+  "source_tree": "074d031deed3fe172b87cf6e6d6f2d3a146ab7e6",
+  "run_id": 48021261288,
+  "job_id": 147322644970,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "custody_review": "PASS within M03: exact quantity fill, confirmation clearing, unchanged route, projected outstanding and closure warnings",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "reviewed": [
+      "analytics-1366x768",
+      "analytics-demand-1366x768"
+    ],
+    "review": "Two complete actual JPEGs inspected for next package; custody-specific view not independently captured."
+  },
+  "e1_baseline": {
+    "result": "PASS",
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 3,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 117,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 151,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 774,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 115,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 27,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 1175,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "relay_counts": [
+      6,
+      1
+    ],
+    "limitations": "Single scripted observations including assertions; not human timings or counts."
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0
+}
