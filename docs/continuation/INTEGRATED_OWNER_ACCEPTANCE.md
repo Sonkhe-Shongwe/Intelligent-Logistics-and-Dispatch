@@ -77,3 +77,7 @@ Targets from E1 definition: common actions <=3 deliberate interactions where saf
 | E8-05 / P6-B/C | Final package/rights/notice/security review and actual portfolio visuals, two coherent rehearsals with unconsumed eligible operations and safe evidence, separate explicit release decision. | NOT_RUN |
 
 Use existing A–C walkthrough, safe ordinary device controls and private data handling. Record each actual PASS/FAIL/NOT_RUN with exact source/build, scope, values, safe errors and evidence gaps. No duplicate test lane, forced traffic, dependency acquisition, second checkout, database reset, credential capture or release inferred. Use the scorecard for all earned acceptance, not this checklist.
+
+### Current entry disposition
+
+[Integration CI23](INTEGRATION_CI_23_RESULT.json) PASS on exact CI71 application subtree, current core publish and independent process recovery. Owner execution is not yet active: live state holds at explicit routing feasibility decision. Recommendation is resolve routing before final consolidated build rather than repeat a major walkthrough. If routing is deferred and owner elects read-only entry, use A and existing local workflow, reconcile prior committed facts, then assess whether unconsumed B/C tasks are eligible. No local operation or release inferred from hosted tests. No matched baseline exception approved.

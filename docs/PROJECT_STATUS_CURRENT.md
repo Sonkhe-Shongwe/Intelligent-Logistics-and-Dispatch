@@ -150,7 +150,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E8-01 Simplicity and usability | Full matched operator tasks demonstrate agreed interaction and entry targets, errors, approvals retained. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E8-02 Integrated accessibility | Representative keyboard-only workflow, contrast/reflow and reduced motion across five areas. | SOURCE_READY | 2.00 / 0.80 | [MX-07](engineering/MX_07_INTEGRATED_EXCELLENCE_PREPARATION.md) keyboard return and filter focus, sampled control-border contrast and trusted sequential keyboard probes source ready; CI71 bounded five-area keyboard return, resource export focus and analytics reset/reconciliation PASS; representative full keyboard workflows and integrated owner evidence held. |
 | E8-03 Target-device performance | Physical scale, resource use, responsiveness and recovery measured on target environment. | OPEN | 2.00 / 0.80 | Evidence pending |
-| E8-04 Integrated owner review | Latest-source actual walkthrough, preserved data, offline/reconnect, backup/restore and material visual acceptance. | OPEN | 2.00 / 0.80 | Consolidated handoff prepared; current-source core publish Integration CI23 pending; owner/physical evidence not run. |
+| E8-04 Integrated owner review | Latest-source actual walkthrough, preserved data, offline/reconnect, backup/restore and material visual acceptance. | OPEN | 2.00 / 0.80 | Consolidated handoff prepared; [Integration CI23](continuation/INTEGRATION_CI_23_RESULT.json) current core publish and independent restart/restore PASS; owner/physical evidence not run. |
 | E8-05 Final rehearsals and closure | Two rehearsals, rights/security/packaging checks and separate explicit release decision; no certification by score alone. | OPEN | 2.00 / 0.80 | Evidence pending |
 
 E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 buttons, 68 selects, 47 inputs vs original 36/22/33/88/68/47; 12 retained routes, five areas. Counts are tags, not visible controls or human clicks. Existing E1 viewport evidence and source review identify overlapping fleet/workforce/reference navigation. E1-03 is workflow-wide rationalisation; E6-01 is distinct exact entity-profile acceptance, not double credit. E8 verifies integrated outcomes, not a second award for component tests.
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI71 consumed PASS; keyboard defect resolved and four updated visual captures reviewed; no new acceptance |
+| Completed since prior checkpoint | Integration CI23 consumed PASS; current core package and retained integration/process recovery verified; no new acceptance |
 | Active package | Independent MX-07 integrated excellence +6.56 potential; residual E2-04 +0.96; MX-06 +7.20 material routing admission held |
-| Current steps | Consolidated owner measurement/decision protocol and exact current-source core publish verification; Integration CI23 requested |
+| Current steps | Genuine routing feasibility approval boundary; consolidated owner read-only entry prepared; recommend routing decision before final owner build |
 | Movement | Original 69.5652%, Pinnacle 63.20%, E4/E8 0%, overall 67.0191% unchanged; no rebaseline |
-| Source and verification | CI71 exact full hosted browser PASS, four updated images reviewed; unchanged application subtree, current core publish/retained integration proof pending IC23 |
+| Source and verification | CI71 full hosted browser PASS and actual render review; Integration CI23 same application subtree actual publish/5 core/7 content/native/independent process PASS; no new CI or physical proof |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 
