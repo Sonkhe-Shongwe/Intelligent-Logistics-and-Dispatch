@@ -35,3 +35,5 @@ P3 A/B (+5.217391 pp) map primarily to MX-06 with MX-01 shared map experience; a
 MX-01 is next. CI51 already passed bounded runtime; gather actual narrow planning/journey/resources/analytics/settings captures as part of its consolidated verification, not a standalone rerun. Implement E2-04 contrast/focus/keyboard/zoom/reduced-motion evidence and E3-01/E3-03 shared shell, state/clock/selection continuity with direct independent assertions. Evaluate all four exits separately. E1-04/E1-05 and routing/provider/physical/owner limits retained; prepare decisions when needed, not all at final closure. No provider activation or new dependency inferred. 
 
 MX-01 [integrated source checkpoint](../engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md) published; individual evidence pending. Live status remains in scorecard/state.
+
+[MX-02 preparation](../engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md) progressed independently during CI53; live state retains exact earlier tested revision and newer unverified source. No additional credit.

@@ -172,7 +172,20 @@ function renderScreen(focus=false){
     if(focus&&authorised){$("screen-title").focus();window.scrollTo(0,0);}
     if(inventoryEnabled&&authorised)document.title=screenNames.get(route)+" | LaPioché Logistique";
 }
-window.addEventListener("hashchange",()=>renderScreen(true));
+// One pending, route-scoped focus intent. No callback survives a route mismatch or access loss.
+let pendingWorkspaceReview=null;
+function navigateWorkspaceReview(route,review){
+    if(current!=="ready"||!screenNames.has(route))return;
+    pendingWorkspaceReview=null;
+    if(location.hash==="#"+route){if(!$(route).hidden)review();return;}
+    pendingWorkspaceReview={route,review};
+    location.hash="#"+route;
+}
+window.addEventListener("hashchange",()=>{
+    const intent=pendingWorkspaceReview;pendingWorkspaceReview=null;
+    renderScreen(true);
+    if(intent&&current==="ready"&&location.hash==="#"+intent.route&&!$(intent.route).hidden)intent.review();
+});
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
 let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
@@ -409,7 +422,7 @@ function openReferenceResource(kind,id){
         $("resource-inspect").value=value;setWorkbenchMode("resource",resourceModes,kind);renderResourceInspector();
         $("resource-inspect").focus();$("resource-inspect").scrollIntoView({block:"center"});
     };
-    if(location.hash==="#resources")focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#resources";}
+    navigateWorkspaceReview("resources",focus);
 }
 function selectedResource(){
     if(!operationalResources)return null;
@@ -1110,9 +1123,7 @@ function updateJourneyDesk(){
 }
 function focusJourneyControl(id){
     setJourneyMode(id==="sim-ready"?"depart":id==="multi-route"?"multi":"single");
-    const focus=()=>$(id).focus();
-    if(location.hash==="#simulation")focus();
-    else {window.addEventListener("hashchange",focus,{once:true});location.hash="#simulation";}
+    navigateWorkspaceReview("simulation",()=>{if(!$(id).disabled)$(id).focus();});
 }
 // Explicit inspection shares the authorised active journey across the tower and desk.
 // Do not promote published, closed or unavailable assignments into a live map selection.
@@ -1260,8 +1271,7 @@ function renderBars(id,rows){
     }
 }
 function openExceptionReview(route,target){
-    const focus=()=>{$(target).focus();$(target).scrollIntoView({block:"center"});};
-    if(location.hash==="#"+route)focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#"+route;}
+    navigateWorkspaceReview(route,()=>{if(!$(target).disabled){$(target).focus();$(target).scrollIntoView({block:"center"});}});
 }
 function pausedExceptionJourneys(snapshot){
     if(!simulation||!snapshot||simulation.tick!==snapshot.tick)return [];
@@ -1516,7 +1526,7 @@ function mode(next){
     $("signin").hidden=next!=="signin";$("protected").hidden=next!=="ready";$("workspace-nav").hidden=next!=="ready";
     $("logout").hidden=next!=="ready"&&next!=="forbidden";$("unavailable").hidden=next!=="unavailable";$("forbidden").hidden=next!=="forbidden";
     $("access-state").textContent=({checking:"Checking session",signin:"Sign-in required",ready:"Authorised · W1",forbidden:"Permission denied",unavailable:"Service unavailable"})[next];
-    if(next!=="ready"){token=null;clear();if(inventoryEnabled){$("opt-start").value="";$("opt-end").value="";paceStop("Clock stopped: no authorised simulation.");}}
+    if(next!=="ready"){pendingWorkspaceReview=null;token=null;clear();if(inventoryEnabled){$("opt-start").value="";$("opt-end").value="";paceStop("Clock stopped: no authorised simulation.");}}
     renderScreen();
 }
 async function request(path,method="GET",body,csrf=true){

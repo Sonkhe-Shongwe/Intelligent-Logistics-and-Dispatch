@@ -123,7 +123,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
-| E3-02 Component boundaries | Separate workspace responsibilities in reviewed stack or approved alternative; no duplicate runtime, route parity. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-02 Component boundaries | Separate workspace responsibilities in reviewed stack or approved alternative; no duplicate runtime, route parity. | ACTIVE | 2.40 / 0.96 | [MX-02 preparation](engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md); navigation boundary only, runtime pending |
 | E3-03 State continuity | Verify cross-workspace selection, back/forward, deep links, refresh and scoped context. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
 | E3-04 Failure contracts | Verify stale, cancelled, loading, denied and unavailable responses cannot overwrite or leak current authorised state. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-05 Migration and regression | Locked build, changed-workflow regression and non-destructive rollback preserving existing records. | OPEN | 2.40 / 0.96 | Evidence pending |
@@ -161,7 +161,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI51 bounded verification and documentation consolidation; no new scored exit |
 | Active package | [MX-01 unified operational experience](continuation/MACRO_EXECUTION_V2.md), E2-03/E2-04/E3-01/E3-03, potential +3.84 overall pp |
-| Current steps | CI52 compile FAIL consumed; corrected MX-01 source ready, reverse selection assertions strengthened; all four runtime/visual exits pending |
+| Current steps | CI53 running on corrected MX-01 revision; independent [MX-02 preparation](engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md) source ready, not included in CI53 |
 | Movement | Original 69.5652%, Pinnacle 25.60%, E1 60%, E2 40%, E3 0%, overall 51.9791% unchanged (+0.00 pp); no rebaseline |
 | Source and verification | [CI52](continuation/BROWSER_CI_52_RESULT.json) failed before browser execution; correction and bounded JS parse checks complete; 16 intended capture targets |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
