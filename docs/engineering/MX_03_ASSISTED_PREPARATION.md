@@ -13,3 +13,7 @@ Full ui.js parsed in tool runtime; seven deterministic queue tests passed using 
 ## Integrated verification prepared
 
 CI55 consumed; E3 complete at tested revision. CI56 exact newer source fef7479f5b9aae7cda43e3df4cd905f769958e5a / application subtree cbf6d72f6bacee9eb1936d400151c9faae2936c3 tests real read-only preview coalescing across rapid input changes, delayed stale response suppression, explicit refresh, view departure, synthetic 503 and 403 stop/no replay, reauthorised recovery, planning record parity and retained manual explicit approval. Controller parsed in adapted JS isolate with imports stripped/wrapped; browser execution remains pending. E5-05 full assisted restart/idempotency/unserved independent oracle remains separate. No new source-only credit.
+
+## CI56 portability failure and correction
+
+[CI56 failure receipt](../continuation/BROWSER_CI_56_RESULT.json): compile, application syntax and 15 existing contract cases passed; new queue test failed extracting LF-only source marker before browser execution. Exact exception reproduced with CRLF conversion of committed UI source; actual runner file bytes not independently logged. Correction is test-only: match complete marker lines across LF/CRLF, reject missing, duplicate and reversed markers. Both newline variants run all seven queue cases and marker checks successfully in adapted JS runtime. CI57 requests unchanged product source and original integrated regression scope. No new acceptance; E5-04/E5-05 remain held.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-02-CI55-CONSUMED-MX03-CI56",
-    "parent_sha": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
+    "id": "MX03-CI56-FAILED-TEST-PORTABILITY-CI57",
+    "parent_sha": "fb434ed1d75d67a7d2e5cb6d28dab5cd12ac0a75",
     "date": "2026-12-08",
-    "scope": "CI55 consumed; E3-02/E3-05 accepted at tested revision. MX-03 assisted preparation source and browser probes ready; CI56 requested.",
+    "scope": "CI56 consumed; test-only LF/CRLF correction reproduced and verified in adapted JS harness; CI57 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-03-INTELLIGENT-DISPATCH-AND-AUTOMATION",
     "status": "READY",
     "scope": "E5-04/E5-05 existing D238-D244; opt-in read-only automation, explicit material approvals, unchanged facts, restart/idempotency and unserved evidence. E2-04 remains held.",
-    "next_action": "Consume CI56 terminal result at exact source tree before new lane; assess E5-04 independently, retain explicit material approval, continue E5-05 integrated restart/idempotency/unserved independent oracle. Reconcile affected E3 regression; actual browser zoom/broader contrast E2-04 remains held.",
+    "next_action": "Consume CI57 exact terminal result. If failure, diagnose exact stage without weakening tests. Assess E5-04 integrated browser proof; E5-05 remains independently held. E3 prior accepted evidence retained; no new credit from CI56.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -201,7 +201,8 @@
       "docs/continuation/BROWSER_CI_53_RESULT.json",
       "docs/continuation/BROWSER_CI_54_RESULT.json",
       "docs/engineering/MX_03_ASSISTED_PREPARATION.md",
-      "docs/continuation/BROWSER_CI_55_RESULT.json"
+      "docs/continuation/BROWSER_CI_55_RESULT.json",
+      "docs/continuation/BROWSER_CI_56_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -217,10 +218,11 @@
       "Extracted seven stateless journey/analytics projection functions, six parity/geometry cases and seven persisted adapted contract cases passed; added exact pinned CI54 script rollback rehearsal on disposable browser/server without database changes. CI55 requested; no new source-only acceptance.",
       "Independent MX-03 preparation while CI55 in progress: opt-in read-only automatic comparison on input change, dispatch entry and explicit workspace refresh; default off, debounce/coalesce latest inputs, no queued work across access loss, view cancellation or unrelated action; stop on failed/unknown comparison. Existing explicit publish preserved. Seven persisted adapted queue contract cases passed; UI parsed. Node/browser integration and E5-04/E5-05 acceptance remain pending. No new lane or score movement.",
       "CI55 PASS, exact prior source, 48 groups, three server oracles, eight transport and seven projection actual Node cases, pinned CI54 UI rollback and restored current UI on same disposable server with unchanged records. E3-02/E3-05 accepted +1.92 overall pp; E3 5/5, Pinnacle 16/40 weighted 40.00%, overall 57.7391%.",
-      "MX-03 integrated synthetic browser test added for coalesced latest input, stale response, refresh, view departure, unknown and denied responses, unchanged planning facts and manual fallback. Controller syntax parsed with imports stripped/wrapped; CI56 requested, newer automation source has no runtime credit."
+      "MX-03 integrated synthetic browser test added for coalesced latest input, stale response, refresh, view departure, unknown and denied responses, unchanged planning facts and manual fallback. Controller syntax parsed with imports stripped/wrapped; CI56 requested, newer automation source has no runtime credit.",
+      "CI56 FAIL before browser: locked compile, JS syntax, 8 transport and 7 projection cases passed; LF-only marker extraction throws TypeError on CRLF, reproduced against exact source transformed to CRLF. Corrected complete-line extraction and marker validation; seven queue cases plus two newline variants and three malformed-marker cases pass in adapted JS harness for both LF and CRLF. No product changes or new credit; CI57 requested."
     ],
     "history": {
-      "commit": "a884c2af9bb50404177ba2fa1e8fb982b75d4d6b",
+      "commit": "90b8aee858570a237446ef814254cf1612dd2a13",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -588,11 +590,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-56",
+    "request_id": "BROWSER-CI-57",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
-    "source_tree": "cbf6d72f6bacee9eb1936d400151c9faae2936c3",
+    "source_basis": "fb434ed1d75d67a7d2e5cb6d28dab5cd12ac0a75",
+    "source_tree": "bdd6160f0641fc9677984197f569624d5db23886",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -602,16 +604,16 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a884c2af9bb50404177ba2fa1e8fb982b75d4d6b",
+      "commit": "90b8aee858570a237446ef814254cf1612dd2a13",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-55",
-      "receipt": "docs/continuation/BROWSER_CI_55_RESULT.json",
-      "result": "PASS",
-      "tested_head": "bf6ce54547077ce36f30f520b30dbfd81a0845c0",
-      "run_id": 48040991069
+      "request_id": "BROWSER-CI-56",
+      "receipt": "docs/continuation/BROWSER_CI_56_RESULT.json",
+      "result": "FAIL",
+      "tested_head": "90b8aee858570a237446ef814254cf1612dd2a13",
+      "run_id": 48042185330
     }
   },
   "milestone_ci": {

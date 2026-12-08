@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-56",
-  "source_basis": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
-  "source_tree": "cbf6d72f6bacee9eb1936d400151c9faae2936c3",
-  "scope": "MX-03 opt-in read-only preparation: seven queue cases, real preview request coalescing, latest input, explicit refresh, stale view cancellation, unknown/denied stop and no replay, unchanged planning records, manual fallback and retained MX-02 regression and rollback. E5-05 separate full acceptance not inferred.",
+  "request_id": "BROWSER-CI-57",
+  "source_basis": "fb434ed1d75d67a7d2e5cb6d28dab5cd12ac0a75",
+  "source_tree": "bdd6160f0641fc9677984197f569624d5db23886",
+  "scope": "Correct CI56 test-only newline portability failure; LF/CRLF marker validation, seven queue cases and original full MX-03 assisted preparation browser/regression scope. No application changes.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

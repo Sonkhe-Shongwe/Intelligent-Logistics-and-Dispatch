@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-56",
+  "result": "FAIL",
+  "tested_head": "90b8aee858570a237446ef814254cf1612dd2a13",
+  "tested_tree": "95db9fa8c5a2251ea972b9001d0a99193c1c7c37",
+  "source_basis": "fef7479f5b9aae7cda43e3df4cd905f769958e5a",
+  "source_tree": "cbf6d72f6bacee9eb1936d400151c9faae2936c3",
+  "run_id": 48042185330,
+  "job_id": 147394065935,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "application_syntax": "PASS",
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "draft_queue": "FAIL_BEFORE_CASES",
+  "failure": {
+    "stage": "MX03_DRAFT_QUEUE_CONTRACT",
+    "file": "src/LaPioche.Recovery/draft-queue.test.mjs",
+    "message": "TypeError: Cannot read properties of undefined (reading 'split')",
+    "diagnosis": "LF-only marker extraction; exact exception reproduced on CRLF-converted committed UI source. Runner file bytes not separately logged."
+  },
+  "retained_browser_checks": "NOT_RUN",
+  "browser_oracles": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "disposition": "FAIL_CONSUMED_TEST_PORTABILITY",
+  "additional_expenditure_zar": 0
+}

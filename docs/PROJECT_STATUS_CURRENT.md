@@ -161,9 +161,9 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI55 consumed; E3-02/E3-05 PASS +1.92 overall pp |
 | Active package | [MX-03 intelligent dispatch and automation](continuation/MACRO_EXECUTION_V2.md), E5-04/E5-05 +2.88 potential; residual MX-01 E2-04 +0.96 |
-| Current steps | Assisted draft queue and integrated probes prepared; CI56 requested on newer source |
+| Current steps | CI56 failed before browser at LF-only test marker extraction; corrected test-only harness, CI57 requested |
 | Movement | Original 69.5652% unchanged; Pinnacle 35.20→40.00% (+4.80 pp); E3 60→100% (+40 pp); E5 60% unchanged; overall 55.8191→57.7391% (+1.92 pp); no rebaseline |
-| Source and verification | [CI55](continuation/BROWSER_CI_55_RESULT.json) locked compile/browser/rollback PASS; seven adapted queue tests passed; CI56 runtime pending |
+| Source and verification | [CI55](continuation/BROWSER_CI_55_RESULT.json) accepted evidence retained; [CI56](continuation/BROWSER_CI_56_RESULT.json) compile and 15 existing focused cases pass, new test extraction fails before browser; LF/CRLF reproduction and correction pass adapted harness; CI57 pending |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 
