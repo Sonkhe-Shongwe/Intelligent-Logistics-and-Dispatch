@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-72",
+  "result": "PASS",
+  "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
+  "tested_tree": "719ee40069455d7dd0d6f55b9b150f7580ccff37",
+  "source_basis": "72e6be8338d8480e2ab2875b15432f7780f06749",
+  "source_tree": "0e05483a915961075ebbed23ef7dd11e5176e94b",
+  "run_id": 48076394779,
+  "job_id": 147512431161,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "scale_oracle": "PASS",
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": [],
+    "note": "Retained capture counts, not new visual review."
+  },
+  "renderer_columns": [
+    "stage",
+    "used_heap_bytes",
+    "total_heap_bytes",
+    "documents",
+    "nodes",
+    "listeners"
+  ],
+  "renderer_samples": [
+    [
+      "anonymous",
+      1272340,
+      2621440,
+      4,
+      4855,
+      180
+    ],
+    [
+      "authenticated",
+      7153024,
+      11010048,
+      8,
+      68657,
+      1013
+    ],
+    [
+      "directory",
+      7508628,
+      11010048,
+      8,
+      69115,
+      1048
+    ],
+    [
+      "fleet",
+      7528744,
+      11534336,
+      8,
+      69121,
+      1048
+    ],
+    [
+      "map",
+      7211384,
+      16252928,
+      3,
+      56236,
+      1232
+    ],
+    [
+      "pace-1",
+      7041540,
+      9437184,
+      3,
+      51794,
+      942
+    ],
+    [
+      "pace-10",
+      7378012,
+      10223616,
+      3,
+      54749,
+      980
+    ],
+    [
+      "pace-60",
+      7175144,
+      12845056,
+      3,
+      51148,
+      888
+    ],
+    [
+      "analytics",
+      6947548,
+      12058624,
+      3,
+      49444,
+      859
+    ],
+    [
+      "logout",
+      7033252,
+      12058624,
+      3,
+      49633,
+      859
+    ]
+  ],
+  "host_columns": [
+    "stage",
+    "private_bytes",
+    "working_set_bytes",
+    "managed_live_bytes",
+    "cumulative_allocated_bytes"
+  ],
+  "host_samples": [
+    [
+      "before-scale-browser",
+      74313728,
+      180002816,
+      20789640,
+      216147568
+    ],
+    [
+      "after-scale-browser",
+      70377472,
+      156356608,
+      14402328,
+      245860888
+    ]
+  ],
+  "host_allocation_delta_bytes": 29713320,
+  "pace": [
+    {
+      "speed": 1,
+      "steps": 1,
+      "committed": 1,
+      "elapsed_ms": 60093
+    },
+    {
+      "speed": 10,
+      "steps": 2,
+      "committed": 2,
+      "elapsed_ms": 12106
+    },
+    {
+      "speed": 60,
+      "steps": 5,
+      "committed": 5,
+      "elapsed_ms": 5100
+    }
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Sampled hosted renderer and test-host process only; not peak, Chrome native/GPU, system or physical memory. Logout retained DOM counters may include uncollected detached nodes; not proof of leak or access failure.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_HOSTED_MEMORY_BASELINE"
+}

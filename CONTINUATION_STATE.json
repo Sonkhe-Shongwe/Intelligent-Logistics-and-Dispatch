@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-MEMORY-BASELINE-CI72",
-    "parent_sha": "72e6be8338d8480e2ab2875b15432f7780f06749",
+    "id": "MX06-MX07-LAZY-REFERENCE-SOURCE",
+    "parent_sha": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
     "date": "2026-12-08",
-    "scope": "Request one existing R0 browser CI lane for matched hosted scale baseline; CI09 consumed and source instrumentation preserved.",
+    "scope": "Consume exact hosted CI72 baseline, lazy mount/unmount national reference details with full snapshot and links preserved; matched comparative tests prepared.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-72 outcome and fixed scale memory samples before production optimisation. Compare matched fixture and runtime; if failure isolate exact predicate, do not repeat unchanged. Whole-browser/device RAM and physical gate remain unmeasured; D245 distribution hold unchanged. No owner build, provider activation, or new credit.",
+    "next_action": "Request/consume matched BROWSER-CI-73 for lazy reference DOM lifecycle and memory comparison. Preserve existing reference counts, exact keys, filtering, navigation and authorisation. If successful assess further hidden table/history and simulation/map churn; no physical memory or road admission credit.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -199,13 +199,15 @@
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md",
       "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
-      "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md"
+      "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md",
+      "docs/continuation/BROWSER_CI_72_RESULT.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
       "D245 bounded Valhalla feasibility approved; native distribution 3.9.3 held on unresolved component/security/rights evidence, no acquisition/execution. Owner reports ~1.5 GB available with apps closed; actual joint memory workload not measured. Low-memory source audit identifies eager snapshots, hidden DOM/data, full history and repeated simulation/map allocations; baseline and measured optimisation proposed, not implemented.",
       "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested.",
-      "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission."
+      "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission.",
+      "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -584,7 +586,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-72",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -604,13 +606,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-71",
-      "receipt": "docs/continuation/BROWSER_CI_71_RESULT.json",
+      "request_id": "BROWSER-CI-72",
+      "receipt": "docs/continuation/BROWSER_CI_72_RESULT.json",
       "result": "PASS",
-      "tested_head": "bbee3121c0f81c74955f6900269693888fa2adc8",
-      "run_id": 48066999094
+      "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
+      "run_id": 48076394779
     },
-    "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance."
+    "scope": "Matched hosted national-scale memory baseline: ten renderer JS heap/DOM counter samples and host private bytes, working set, managed live and cumulative allocations before/after existing scale browser interval. Retain full regression and 21 visual captures; no forced GC, provider traffic, production changes, or physical acceptance.",
+    "result": "PASS",
+    "tested_head": "d803185c2218b8cf94f9bbd9497f681e50d649b2",
+    "run_id": 48076394779,
+    "job_id": 147512431161,
+    "receipt": "docs/continuation/BROWSER_CI_72_RESULT.json",
+    "disposition": "PASS_CONSUMED_HOSTED_MEMORY_BASELINE"
   },
   "milestone_ci": {
     "authority": "D-220",

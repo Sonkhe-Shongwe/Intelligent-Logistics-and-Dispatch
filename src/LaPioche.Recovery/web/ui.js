@@ -68,14 +68,14 @@ function visualEmployee(e){
     return {...e,name,portraitGroup:slot&&name!==e.name&&e.role===slot[0]?slot[1]:null};
 }
 function renderVisualModelCatalogue(){
-    if(!inventoryEnabled||!fleetData)return;
+    if(!inventoryEnabled||!fleetData||!referenceVisible("fleet"))return;
     const counts=new Map();for(const v of fleetData.vehicles)counts.set(v.visualModel,(counts.get(v.visualModel)??0)+1);
     const linked=fleetData.vehicles.length-(counts.get("unassigned")??0);
     $("visual-model-summary").textContent=linked+" / "+fleetData.vehicles.length+" records linked to "+visualModelSlots.filter(x=>counts.has(x[0])).length+" reusable model labels. 16 planned slots; 0 approved images installed.";
     directoryRows("visual-model-rows",visualModelSlots.map(x=>[x[0],x[1],x[2]??"Unassigned",counts.get(x[0])??0,"Fallback"]),5);
 }
 function renderVisualPortraitCatalogue(){
-    if(!inventoryEnabled||!directoryData)return;
+    if(!inventoryEnabled||!directoryData||!referenceVisible("directory"))return;
     const counts=new Map();for(const e of directoryData.employees)if(e.portraitGroup)counts.set(e.portraitGroup,(counts.get(e.portraitGroup)??0)+1);
     const linked=[...counts.values()].reduce((a,b)=>a+b,0);
     $("visual-portrait-summary").textContent=linked+" / 80 portrait slots have matching staff candidates; "+(80-linked)+" unassigned. 0 approved portraits installed; all staff retain initials.";
@@ -140,6 +140,21 @@ if(inventoryEnabled){
 }
 const screens=[...document.querySelectorAll("[data-workspace-screen]")];
 const navLinks=[...$("workspace-nav").querySelectorAll("a")];
+// Reference snapshots remain available for shared summaries and exact-key links.
+// Only the active reference workspace owns materialised detail rows.
+const referenceTables={directory:["facilities","employees","visual-portrait-rows"],fleet:["vehicles","visual-model-rows"],customers:["customer-rows"]};
+let mountedReference=null;
+function referenceVisible(route){return !inventoryEnabled||(current==="ready"&&mountedReference===route);}
+function mountReference(route){
+    if(!inventoryEnabled)return;
+    const next=current==="ready"&&Object.hasOwn(referenceTables,route)?route:null;
+    if(next===mountedReference)return;
+    if(mountedReference)for(const id of referenceTables[mountedReference])$(id).replaceChildren();
+    mountedReference=next;
+    if(next==="directory"){renderVisualPortraitCatalogue();filterDirectory();}
+    else if(next==="fleet"){renderVisualModelCatalogue();filterFleet();}
+    else if(next==="customers")filterCustomers();
+}
 function renderScreen(focus=false){
     const requested=location.hash.slice(1);
     const authorised=current==="ready";
@@ -147,6 +162,7 @@ function renderScreen(focus=false){
     const route=screenNames.has(requested)?requested:home;
     if((authorised&&requested!==route)||((current==="signin"||current==="forbidden")&&requested!==home))history.replaceState(null,"", "#"+home);
     screens.forEach(el=>{el.hidden=!authorised||el.id!==route;});
+    mountReference(route);
     navLinks.forEach(link=>{
         if(authorised&&link.getAttribute("href")==="#"+route){link.setAttribute("aria-current","page");const group=link.closest("details");if(group)group.open=true;}
         else link.removeAttribute("aria-current");
@@ -221,7 +237,7 @@ function clearFleet(message="Awaiting authorised fleet"){
     fleetOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Fleet unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
 function filterFleet(){
-    if(!fleetData)return;
+    if(!fleetData||!referenceVisible("fleet"))return;
     const query=$("fleet-filter").value.trim().toLowerCase();
     const rows=fleetData.vehicles.filter(v=>facet("fleet-category",v.category)&&facet("fleet-availability",v.availability)&&facet("fleet-model",v.visualModel)).map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
@@ -241,7 +257,7 @@ function clearCustomers(message="Awaiting authorised customers"){
     $("customer-filter").disabled=true;$("customer-status").textContent=message;
 }
 function filterCustomers(){
-    if(!customerData)return;
+    if(!customerData||!referenceVisible("customers"))return;
     const query=$("customer-filter").value.trim().toLowerCase();
     const rows=customerData.customers.filter(v=>facet("customer-active",v.active)).map(v=>[v.id,v.name,v.province,v.region,v.active?"Active":"Inactive"])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
@@ -284,7 +300,7 @@ function directoryRows(id,rows,columns){
     if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=columns;td.textContent="No matching records";tr.append(td);target.append(tr);}
 }
 function filterDirectory(){
-    if(!directoryData)return;
+    if(!directoryData||!referenceVisible("directory"))return;
     const query=$("directory-filter").value.trim().toLowerCase();
     const matches=values=>values.some(v=>String(v).toLowerCase().includes(query));
     const facilities=directoryData.facilities.filter(f=>facet("directory-active",f.active)).map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
