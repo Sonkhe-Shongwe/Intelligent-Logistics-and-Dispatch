@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-43",
+  "result": "PASS",
+  "tested_head": "a890e5eb859c222779fe849a338b4291a7624571",
+  "source_basis": "f4b8d9616dfdf6e9eec4c6cc1c291f4252adac9d",
+  "source_tree": "dd69d8bc5895fe294db3ddaded5cd117e88ae2a6",
+  "run_id": 48018310962,
+  "job_id": 147312752441,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "departure_review": "PASS within O04: selected committed facts, exact review facts and unchanged simulation snapshot, explicit inspection",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "reviewed": [
+      "tower-active-1366x768",
+      "journey-single-1366x768"
+    ],
+    "review": "Two complete JPEGs actually reviewed; retained active journey and action desk. Departure-specific presentation not independently captured; verified by assertions."
+  },
+  "e1_baseline": {
+    "result": "PASS",
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 3,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 74,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 126,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 540,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 112,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 15,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 1045,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "relay_counts": [
+      6,
+      1
+    ],
+    "limitations": "Single hosted scripted observations, not human task times or action counts."
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0
+}

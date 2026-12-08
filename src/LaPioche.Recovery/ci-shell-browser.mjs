@@ -142,6 +142,14 @@ try {
         await waitExpr(screenIs("simulation")+' && '+idle+' && '+text("sim-tick","75")+' && '+text("sim-paused","1"),"MULTI_RELOAD_PARITY");
         const reopened=await getRoute();
         need(reopened.distanceMetres===held.distanceMetres&&reopened.accruedFuelCents===held.accruedFuelCents&&reopened.stops.every(s=>s.delivered===0)&&reopened.pausedTick===15,"MULTI_FREEZE");
+        // Review the exact paused assignment from the tower, before opening the journey map.
+        await screen("intelligence");await waitExpr(idle,"PINNACLE_INCIDENT_TOWER_IDLE");
+        need(await evaluate('document.querySelectorAll("#tower-exceptions-list [data-incident-plan]").length===1&&document.querySelector("#tower-exceptions-list [data-incident-plan]").dataset.incidentPlan==='+JSON.stringify(reopened.id)),"PINNACLE_INCIDENT_EXACT_LINK");
+        const incidentBefore=JSON.stringify(await getRoute());
+        await evaluate('document.querySelector("#tower-exceptions-list [data-incident-plan]").click()');
+        await waitExpr(screenIs("simulation")+' && '+idle,"PINNACLE_INCIDENT_REVIEW");
+        need(await evaluate('document.getElementById("multi-route").value==='+JSON.stringify(reopened.id)+'&&!document.getElementById("multi-confirm").checked&&document.getElementById("multi-action-review").textContent.includes("Delay remains active")'),"PINNACLE_INCIDENT_REVIEW_CONTEXT");
+        need(JSON.stringify(await getRoute())===incidentBefore,"PINNACLE_INCIDENT_REVIEW_NO_MUTATION");
         await openGeo();await geoAt(75,0,15/80,true);
         await act("resume");need((await getRoute()).dueTick===140,"MULTI_RESUME_DUE");await geoAt(75,0,15/80,false);
         await advance(240,315);let route=await getRoute();
@@ -159,6 +167,7 @@ try {
         let broken=await getRoute();let fleet=await resources();
         need(broken.pausedTick===330&&broken.breakdownState==="Repair required"&&broken.distanceMetres===beforeBreak.distanceMetres&&fleet.vehicles.find(v=>v.id===original).availability==="Maintenance"&&fleet.maintenance.filter(m=>m.vehicle===original&&!m.closedUtc).length===1,"MULTI_BREAKDOWN_PARITY");
         need(await evaluate('[...document.getElementById("multi-kind").options].map(o=>o.value).sort().join(",")==="handover,repair"'),"MULTI_BREAKDOWN_GUARD");
+        need(await evaluate('document.getElementById("multi-action-review").textContent.includes("Repair evidence or a screened replacement")&&!document.getElementById("multi-confirm").checked'),"PINNACLE_RECOVERY_GUIDANCE");
         await advance(60,390);await geoAt(390,1,15/140,true);broken=await getRoute();
         need(broken.distanceMetres===beforeBreak.distanceMetres&&broken.accruedFuelCents===beforeBreak.accruedFuelCents&&broken.movingMinutes===beforeBreak.movingMinutes&&broken.stops[0].delivered===16,"MULTI_BREAKDOWN_FREEZE");
         const e1IncidentStart=performance.now();

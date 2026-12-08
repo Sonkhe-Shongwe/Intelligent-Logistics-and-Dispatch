@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-53-CI43-REQUEST",
-    "parent_sha": "f4b8d9616dfdf6e9eec4c6cc1c291f4252adac9d",
+    "id": "PINNACLE-SLICE-54-SOURCE",
+    "parent_sha": "a890e5eb859c222779fe849a338b4291a7624571",
     "date": "2026-12-08",
-    "scope": "One existing R0 browser lane requested for contextual departure review; terminal evidence pending.",
-    "state": "PENDING_VERIFICATION"
+    "scope": "Consume CI43 PASS; implement exact paused assignment review and recovery guidance, runtime pending.",
+    "state": "COMPLETE"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,13 +185,13 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Reconcile BROWSER-CI-43 terminal result, exact departure context, read-only parity and confirmation assertions, prior viewport thresholds, seven E1 metrics, regression groups, server oracles and actual captures before further source changes or retry. Continue integrated existing-shell refinement under D243. No owner rebuild or material admission.",
+    "next_action": "Request one existing R0 Browser CI44 for slice 54; reconcile direct incident link, unchanged snapshot, recovery guidance, retained tests and captures.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
-      "docs/continuation/BROWSER_CI_42_RESULT.json",
-      "docs/engineering/PINNACLE_DEPARTURE_REVIEW_SLICE_53.md",
+      "docs/continuation/BROWSER_CI_43_RESULT.json",
+      "docs/engineering/PINNACLE_INCIDENT_REVIEW_SLICE_54.md",
       "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
@@ -206,10 +206,11 @@
       "CI39 PASS consumed: all seven bounded scripted task segments verified; slice 51 map/clock/inbox source prepared, no runtime or acceptance credit.",
       "CI40 FAIL consumed at exact HEAD; 28 retained pass, two actual captures reviewed, initial visible map regression 16/27 px. Compact four-column clock feedback and controls, responsive fallback; assertions untouched, no acceptance credit.",
       "CI41 PASS consumed, 341 px visible at both widths; three actual captures inspected. Slice 52 one-action read-only draft and stale comparison guard prepared; runtime pending; no acceptance credit.",
-      "CI42 PASS consumed; 48 checks, three oracles, seven metrics, assisted read-only path verified. Slice 53 exact departure facts and contextual review source prepared; no acceptance credit."
+      "CI42 PASS consumed; 48 checks, three oracles, seven metrics, assisted read-only path verified. Slice 53 exact departure facts and contextual review source prepared; no acceptance credit.",
+      "CI43 PASS consumed; 48 checks, seven metrics, three oracles, two actual captures. Slice 54 direct paused assignment review and stage-specific guidance source prepared; no acceptance credit."
     ],
     "history": {
-      "commit": "f4b8d9616dfdf6e9eec4c6cc1c291f4252adac9d",
+      "commit": "a890e5eb859c222779fe849a338b4291a7624571",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -576,7 +577,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-43",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -594,7 +595,13 @@
       "commit": "f4b8d9616dfdf6e9eec4c6cc1c291f4252adac9d",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    }
+    },
+    "result": "PASS",
+    "tested_head": "a890e5eb859c222779fe849a338b4291a7624571",
+    "run_id": 48018310962,
+    "job_id": 147312752441,
+    "receipt": "docs/continuation/BROWSER_CI_43_RESULT.json",
+    "disposition": "PASS_CONSUMED"
   },
   "milestone_ci": {
     "authority": "D-220",

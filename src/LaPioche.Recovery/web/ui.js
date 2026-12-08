@@ -776,6 +776,13 @@ function renderDepartureContext(){
     $("sim-depart-basis").textContent=p?departureFacts(p):"No authorised departure facts.";
     $("sim-depart-context").textContent=p?identityVehicleDisplay(p.vehicle)+" · "+p.plan.slice(0,8)+" · "+p.cases+" planned cases · "+p.minutes+" virtual min/leg · Awaiting confirmed inspection and loading.":"No committed assignment selected.";
 }
+function journeyRecoveryHint(j){
+    if(!j||j.pausedTick==null)return "";
+    if(j.breakdownState==="Repair required")return "Repair evidence or a screened replacement is required before movement can resume.";
+    if(j.breakdownState==="Cleared for rescreening")return "Repair recorded; resource re-screening and explicit resume confirmation are still required.";
+    if(j.breakdownState)return "Review the current recovery state and permitted actions before resuming.";
+    return "Delay remains active until explicitly cleared and resumed.";
+}
 function renderJourneyActionReview(prefix){
     const multi=prefix==="multi",select=$(multi?"multi-route":"sim-journey"),kind=$(prefix+"-kind"),key=select.value;
     const j=multi?simulation?.multiRoutes.find(x=>x.id===key):simulation?.journeys.find(x=>x.plan===key);
@@ -786,7 +793,7 @@ function renderJourneyActionReview(prefix){
     if(!$(prefix+"-cases").disabled)fields.push("Cases: "+($(prefix+"-cases").value===""?"not entered":$(prefix+"-cases").value));
     if(!$(prefix+"-replacement").disabled)fields.push("Replacement: "+($(prefix+"-replacement").selectedOptions[0]?.textContent??"not selected"));
     if(!$(prefix+"-reason").disabled)fields.push($(prefix+"-reason").value.trim()?"Evidence entered":"Evidence not entered");
-    target.textContent=fields.join(" · ")+". Pending confirmation; not committed.";
+    target.textContent=fields.join(" · ")+". Pending confirmation; not committed."+(journeyRecoveryHint(j)?" "+journeyRecoveryHint(j):"");
 }
 function renderSingleActionContext(){
     const j=simulation?.journeys.find(x=>x.plan===$("sim-journey").value),kind=$("sim-kind").value;
@@ -1066,6 +1073,7 @@ function clearSimulation(message="Awaiting authorised simulation"){
     for(const id of ["sim-ready","sim-journey","sim-kind","sim-journeys","sim-events","sim-telemetry","sim-replacement"])$(id).replaceChildren();
     for(const id of ["sim-tick","sim-open","sim-paused"])$(id).textContent="—";
     for(const id of ["sim-advance","sim-start","sim-submit","sim-latest","sim-older","sim-backup","sim-run","sim-pause","sim-prev-page","sim-next-page","sim-map-inspect"]){$(id).dataset.allowed="false";$(id).disabled=true;}
+    renderTowerExceptions(bi);
     $("sim-status").textContent=message;$("sim-feedback").textContent="";renderSingleActionContext();$("multi-action-context").textContent="Journey state unavailable.";for(const id of ["multi-stop","multi-cases","multi-reason","multi-replacement"])setJourneyField(id,false);renderDepartureContext();renderJourneyActionReview("multi");
 }
 function multiControls(){
@@ -1148,6 +1156,7 @@ async function loadSimulation(){
         if(journeyState(oldJourney)!==journeyState(newJourney)||kind!==$("sim-kind").value)clearJourneyDraft();
         if(ready!==$("sim-ready").value||JSON.stringify(previous?.ready.find(p=>p.plan===ready))!==JSON.stringify(d.ready.find(p=>p.plan===$("sim-ready").value)))$("sim-inspection").checked=false;
         renderDepartureContext();
+        renderTowerExceptions(bi);
         $("sim-backup-confirm").checked=false;
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
         if(!paceRate&&(!previous||/^(Clock idle|Clock paused|Clock stopped\. Manual steps)/.test($("sim-pace-status").textContent)))$("sim-pace-status").textContent="Clock paused · committed tick "+d.tick+" · manual steps available";
@@ -1186,6 +1195,34 @@ function openExceptionReview(route,target){
     const focus=()=>{$(target).focus();$(target).scrollIntoView({block:"center"});};
     if(location.hash==="#"+route)focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#"+route;}
 }
+function pausedExceptionJourneys(snapshot){
+    if(!simulation||!snapshot||simulation.tick!==snapshot.tick)return [];
+    const rows=towerActiveJourneys().filter(j=>j.pausedTick!=null);
+    return rows.length===snapshot.openIncidents?rows.sort((a,b)=>a.pausedTick-b.pausedTick||a.plan.localeCompare(b.plan)):[];
+}
+function appendPausedExceptionLinks(row,snapshot){
+    const paused=pausedExceptionJourneys(snapshot);
+    if(!paused.length)return;
+    const list=document.createElement("div");list.className="incident-assignments";
+    for(const j of paused.slice(0,3)){
+        const a=document.createElement("a"),state=document.createElement("small");
+        a.href="#simulation";a.dataset.incidentPlan=j.plan;
+        a.textContent=identityVehicleDisplay(j.vehicle)+" · "+j.plan.slice(0,8);
+        state.textContent=(j.breakdownState??"Delay")+" · paused at tick "+j.pausedTick;
+        a.addEventListener("click",ev=>{
+            ev.preventDefault();
+            if(current!=="ready"||busy)return;
+            const latest=pausedExceptionJourneys(bi).find(x=>x.plan===j.plan);
+            if(latest){selectJourneyControl(latest);return;}
+            $("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;
+            if(simulation)renderJourneyBoard();
+            openExceptionReview("simulation","sim-stage");
+        });
+        list.append(a,state);
+    }
+    if(paused.length>3){const more=document.createElement("small");more.textContent=(paused.length-3)+" more paused assignments in the category review.";list.append(more);}
+    row.append(list);
+}
 function renderTowerExceptions(snapshot){
     const target=$("tower-exceptions-list"),first=$("tower-exceptions-summary").textContent==="Exceptions unavailable";target.replaceChildren();
     if(!snapshot){$("tower-exceptions").open=false;$("tower-exceptions-summary").textContent="Exceptions unavailable";$("tower-exceptions-basis").textContent="Awaiting authorised operational snapshot";return;}
@@ -1195,7 +1232,7 @@ function renderTowerExceptions(snapshot){
     if(first)$("tower-exceptions").open=flagged.length>0;
     $("tower-exceptions-summary").textContent=flagged.length?flagged.length+" flagged exception "+(flagged.length===1?"category":"categories"):"No flagged exceptions";
     $("tower-exceptions-basis").textContent="Workspace snapshot · virtual tick "+snapshot.tick+" · not filtered by map";
-    for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",ev=>{if(key==="paused"&&simulation){ev.preventDefault();$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();openExceptionReview("simulation","sim-stage");}else if(key==="overdue"&&bi){ev.preventDefault();$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="overdue";$("bi-order-customer").value="";renderAnalytics();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;openExceptionReview("analytics","bi-order-scope");}else if(key==="fleet"&&operationalResources){ev.preventDefault();resetResourceFilters(true);renderResourceLists();setWorkbenchMode("resource",resourceModes,"vehicle");openExceptionReview("resources","resource-filter");}});row.append(link,note);target.append(row);}
+    for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",ev=>{if(key==="paused"&&simulation){ev.preventDefault();$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();openExceptionReview("simulation","sim-stage");}else if(key==="overdue"&&bi){ev.preventDefault();$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="overdue";$("bi-order-customer").value="";renderAnalytics();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;openExceptionReview("analytics","bi-order-scope");}else if(key==="fleet"&&operationalResources){ev.preventDefault();resetResourceFilters(true);renderResourceLists();setWorkbenchMode("resource",resourceModes,"vehicle");openExceptionReview("resources","resource-filter");}});row.append(link,note);if(key==="paused")appendPausedExceptionLinks(row,snapshot);target.append(row);}
 }
 function renderOpsOverview(){
     renderTowerExceptions(bi);renderTowerLocation(towerSelectedLocation());
