@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI85-SAME-ROUTE-FOCUS-CORRECTION",
-    "parent_sha": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
+    "id": "PACKAGE-02-COMPACT-NAV-CI86",
+    "parent_sha": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
     "date": "2026-12-08",
-    "scope": "CI85 failure consumed; same-route anchor cancellation and explicit focus restored, diagnostic predicates added; runtime unverified.",
+    "scope": "CI85 terminal failure consumed; changed-source CI86 requested, runtime and visual verification pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-COMPACT-NAV-VERIFY",
     "status": "READY",
     "scope": "Responsive workspace disclosure at narrow/zoom layout; preserve all 12 routes, access information, native keyboard return and read-only state.",
-    "next_action": "Request eligible CI86 on corrected source; verify exact retained groups/native geometry, five per-route trusted close diagnostics and MX_ZOOM_COMPACT_NAV_PASS; inspect actual zoom captures. Diagnose exact failure if any. No owner tests.",
+    "next_action": "Reconcile CI86 exact first-attempt outcome; require five MX_ZOOM_ROUTE_CLOSE records all flags 1, MX_ZOOM_COMPACT_NAV_PASS, native geometry and retained suite; inspect actual zoom images if emitted. Diagnose any failed predicate directly. No owner tests.",
     "read": [
       "docs/continuation/BROWSER_CI_85_RESULT.json",
       "docs/continuation/BROWSER_CI_84_RESULT.json",
@@ -199,7 +199,8 @@
       "CI84 exact first-attempt PASS, actual DPR=2, layout=675, outer=1366, scale=1; 5/5 native reflow and keyboard return, 8 sampled controls min 6.82, 23 captures, two native zoom screenshots inspected.",
       "Observed initial viewport dominated by sidebar. Added narrow-only keyboard-operable menu disclosure, preserve desktop routes and access state, collapse on navigation, expand on return, restore heading on active route, verify first-view heading and menu toggle. Adapted JS parse PASS; runtime pending. No acceptance award.",
       "CI85 requested on existing public standard runner, zero conflicting active runs; no paid fallback.",
-      "CI85 compile and 64 contracts/35 reached browser groups PASS, native DPR2/675px verified, fails ZOOM_CURRENT_ROUTE_CLOSE_INTELLIGENCE. Same-route anchor default action not cancelled; likely native focus competition. Cancel only same-route narrow authorised navigation and focus before hiding. Strengthen oracle with trusted/default-prevented/hash and six fixed boolean diagnostics. Adapted JS parse and extracted handler mock order/other-route test PASS, exact C#/browser pending."
+      "CI85 compile and 64 contracts/35 reached browser groups PASS, native DPR2/675px verified, fails ZOOM_CURRENT_ROUTE_CLOSE_INTELLIGENCE. Same-route anchor default action not cancelled; likely native focus competition. Cancel only same-route narrow authorised navigation and focus before hiding. Strengthen oracle with trusted/default-prevented/hash and six fixed boolean diagnostics. Adapted JS parse and extracted handler mock order/other-route test PASS, exact C#/browser pending.",
+      "CI86 requested on public standard Windows runner after terminal CI85 reconciliation, no conflicting active runs, no paid fallback."
     ],
     "history": {
       "commit": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
@@ -587,12 +588,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "FAILED",
-    "request_id": "BROWSER-CI-85",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-86",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "871c9b25d155bda8e31ea211c3b60d28643efe49",
-    "source_tree": "b8f558ed4bca964199a715d45babb429f259d0f2",
+    "source_basis": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
+    "source_tree": "f203e0b90d0dd261d4f3307ab4cf43d3759062fc",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -602,7 +603,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "871c9b25d155bda8e31ea211c3b60d28643efe49",
+      "commit": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -613,13 +614,7 @@
       "tested_head": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
       "run_id": 48111579022
     },
-    "scope": "Retained browser regression and actual native 200% zoom plus compact narrow navigation first-view heading, trusted return disclosure, current-route close/focus, menu toggle and 12 retained links; two actual zoom captures. No dependency, provider, schema, permission, owner or physical change.",
-    "result": "FAIL",
-    "tested_head": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
-    "run_id": 48111579022,
-    "job_id": 147637740585,
-    "receipt": "docs/continuation/BROWSER_CI_85_RESULT.json",
-    "disposition": "FAIL_CONSUMED_SAME_ROUTE_FOCUS"
+    "scope": "CI85 same-route compact navigation focus correction; retain all browser contracts/native 200% zoom geometry and first-view checks, require five trusted current-route close records including default prevention, unchanged route, settled heading, collapsed and hidden menu. No weakened assertions, new dependency, owner data or physical execution."
   },
   "milestone_ci": {
     "authority": "D-220",

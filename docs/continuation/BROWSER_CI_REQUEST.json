@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-85",
-  "source_basis": "871c9b25d155bda8e31ea211c3b60d28643efe49",
-  "source_tree": "b8f558ed4bca964199a715d45babb429f259d0f2",
-  "scope": "Retained browser regression and actual native 200% zoom plus compact narrow navigation first-view heading, trusted return disclosure, current-route close/focus, menu toggle and 12 retained links; two actual zoom captures. No dependency, provider, schema, permission, owner or physical change.",
+  "request_id": "BROWSER-CI-86",
+  "source_basis": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
+  "source_tree": "f203e0b90d0dd261d4f3307ab4cf43d3759062fc",
+  "scope": "CI85 same-route compact navigation focus correction; retain all browser contracts/native 200% zoom geometry and first-view checks, require five trusted current-route close records including default prevention, unchanged route, settled heading, collapsed and hidden menu. No weakened assertions, new dependency, owner data or physical execution.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
