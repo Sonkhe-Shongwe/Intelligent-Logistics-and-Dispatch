@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-R4-CONSOLIDATED-OWNER-ENTRY-CI37-RECONCILED",
-    "parent_sha": "011d3f5b03777d94c30ecfd9d997ed5f396deef9",
-    "date": "2026-12-07",
-    "scope": "CI37 terminal PASS consumed; all ten actual synthetic renders reviewed. Consolidated owner-local R4 read-only entry active at existing canonical workspace; no source change, replay or acceptance credit.",
+    "id": "PINNACLE-DOCUMENT-AUDIT-2026-12-08",
+    "parent_sha": "4ebb3ddda91e4149a2354a8a25aa96ef357aa127",
+    "date": "2026-12-08",
+    "scope": "Consolidated pinnacle design/routing research and active documentation audit; original acceptance preserved.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -182,25 +182,24 @@
     ]
   },
   "task": {
-    "id": "P6-R4-CONSOLIDATED-OWNER-ACCEPTANCE",
+    "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
-    "scope": "D240/D243 single consolidated owner-local acceptance after slices 33–50 and CI37 actual visual review. Preserve private data, consumed commands, strict R0 and all original requirements. Developer-side maturity sufficient for owner entry; release not certified.",
-    "next_action": "Owner: stop previous host normally; preserve local changes, safely fast-forward existing canonical checkout to current main; run .\\Build.bat once, require BUILD SUCCEEDED, then separately launch .\\.runtime\\development\\publish\\RecoveryProof.exe and require READY. Open https://localhost:53130/ using existing credentials. First reconcile actual read-only control tower, inventory and active journey against historical owner evidence: plan 0e15085c, NAT-TRK-006, tick 15, 20 dispatched/0 accepted/0 returned, last observed 15 queued departures. If changed, reconcile, never force or replay. Report build/READY and actual observed state or safe error; assess owner visual/provider state before new writes. Then continue integrated A/B/C acceptance only at unconsumed steps. No routine intermediate rebuild or new CI solely for docs.",
+    "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
+    "next_action": "Complete 106-ID disposition map and measured task baseline; develop coherent target architecture/design, staged frontend, routing and automation admission proposal. Present material scope/technology decisions for approval where required. Preserve tick 15 and consumed operations, no intermediate owner build. Reconcile document-health outcome before continuing.",
     "read": [
-      "docs/continuation/BROWSER_CI_37_RESULT.json",
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/LOCAL_DEVELOPMENT.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
+      "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
+      "docs/specification/SOFTWARE_REQUIREMENTS.md",
+      "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md",
-      "docs/specification/MAP_FIRST_EXPERIENCE.md",
-      "docs/specification/PHASE_WORKFLOW.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md"
     ],
     "after": [
-      "CI37 exact source/marker terminal PASS; 28 retained checks, 7 operational, 5 scale, 8 multi groups, three server oracles, 10/10 actual synthetic screenshots recovered and inspected, cleanup verified. All current source through slice 50 hosted verified. No owner acceptance or new macro credit. CI37 consumed; no replay. Developer-side review authorises routing to consolidated owner-local entry within D240/D243, not new owner approval."
+      "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed."
     ],
     "history": {
-      "commit": "011d3f5b03777d94c30ecfd9d997ed5f396deef9",
+      "commit": "4ebb3ddda91e4149a2354a8a25aa96ef357aa127",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

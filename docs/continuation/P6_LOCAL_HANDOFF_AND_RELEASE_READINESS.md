@@ -1,6 +1,6 @@
 # P6 | Consolidated local handoff and release readiness
 
-**D243 R4 consolidated owner-local read-only entry active following CI37 terminal PASS and actual ten-image developer review. Preserve committed state.** The pre-D243 handoff remains in immutable [history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ace25c2809c694a1da9897c6939cb93c06c7c296/docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md). Follow live task only; no previous operation replay. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) | [Live state](../../CONTINUATION_STATE.json).
+**D243 R4 renewed read-only entry was exercised after CI37; further acceptance paused for pinnacle discovery. Preserve committed state.** The pre-D243 handoff remains in immutable [history](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/ace25c2809c694a1da9897c6939cb93c06c7c296/docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md). Follow live task only; no previous operation replay. [Experience specification](../specification/MAP_FIRST_EXPERIENCE.md) | [Live state](../../CONTINUATION_STATE.json).
 
 7 December 2026. Hosted build/package/service evidence reconciled; local acceptance and final release not certified. D238/D239/D240/D241/D242, strict R0. The tested application subtree is 3297d5429ba78059ec302dcdf5f55ad8263a8da8, tested HEAD a7645fdfe8f1a499e80f4153bbb75bbc2ae4b363. The pre-refinement checkpoint changed documentation/state only. [Browser CI23](BROWSER_CI_23_RESULT.json) PASS; [Fast CI05](FAST_CI_05_RESULT.json) PASS five cases; [Integration CI20](INTEGRATION_CI_20_RESULT.json) PASS actual publish, 40 retained checks, 6 national, 7 HTTP, 6 closure, 12 scale and 4 process groups. No further CI solely to repeat those results.
 
@@ -53,3 +53,7 @@ No additional expenditure recorded, no billing audit, deployment, publication or
 ## Latest developer-side checkpoint
 
 [CI36 terminal PASS](BROWSER_CI_36_RESULT.json) covers slices 47–49, nine actual synthetic captures reviewed; selected-location image unavailable due to relay allowlist omission. [Slice 50](../engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) corrects that relay and map selection/outstanding review. [CI37 PASS](BROWSER_CI_37_RESULT.json) now consumes that verification and establishes all ten actual synthetic captures, including selected facility. Exact current application tree `88469d0a6d1bcd2c9e98a34504bf9ed7db47b994` is unchanged by this documentation-only checkpoint. Owner R4 entry is active, not passed. All earlier physical, private-state, rights and release holds remain.
+
+## Current routing | 8 December 2026
+
+[Owner observations](P6_R4_OWNER_OBSERVATIONS_2026-12-07.md) establish authenticated control tower, tick 15 and populated basemap; exact build/READY and private journey detail not established. Owner requests higher aesthetic/automation ambition and road paths. Further routine local testing paused; [blueprint](../specification/PINNACLE_PRODUCT_BLUEPRINT.md) and live state route discovery. Earlier active-entry wording is historical, no commands reactivated. All physical, rights and release obligations preserved.

@@ -29,3 +29,7 @@ P identifiers remain aliases of M0–M6. P0 closes for sequencing with historica
 Reuse current ASP.NET Core/.NET 10, EF Core/SQLite, framework Identity, existing web shell and reviewed React/TypeScript/Vite direction, single deployable, managed C# optimisation. MapLibre/OpenFreeMap integration approved under D241; HeiGIT remains a conditional routing candidate subject to existing provider terms and limits; no mandatory offline geography or host. Fictional 450 employees/150 powered assets and nationwide objective retained; scale testing progressively. Existing 143 optional visual asset planning target is not a startup dependency; use fallbacks and approved samples, review actual presentation needs in P5. D242 requires coherent company identity, stable keys, professional language and accurate simulation/estimate disclosure before consolidated owner testing. No mass generation/publication implied.
 
 [Historical pathway](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/specification/PHASE_WORKFLOW.md) | [Current scorecard](../PROJECT_STATUS_CURRENT.md) | [Requirements](REQUIREMENTS_TRACEABILITY.md).
+
+## Pinnacle planning overlay
+
+E1–E8 in [blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) are proposed incremental excellence packages, not official P7 or altered original exits. 60/40 weighting proposed only. R4 paused for discovery; live state routes E1. No earned macro/historical P0 change.

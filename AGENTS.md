@@ -26,3 +26,7 @@ D238 governs macro-first development, amended by D239 for ordinary local Windows
 [Decision register](docs/DECISIONS.md) | [Delivery policy](docs/continuation/DELIVERY_EXECUTION_POLICY.md) | [Historical pre-D238 instructions](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/AGENTS.md).
 
 - D243 follow-up (7 December 2026): product quality first. Continue several coherent substantive product improvements without requiring owner navigation, screenshots, pulls or rebuilds. Use existing R0 synthetic automation for batch functional, viewport and rendered visual evidence. Do not expose private data or credentials. Only genuinely owner-specific verification or approval may interrupt the development-first pathway after developer-side maturity review.
+
+## Pinnacle follow-up | 8 December 2026
+
+Owner prioritises high aesthetics, automation, simplicity and road geometry; additions/merges/removal candidates normal. [Blueprint](docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md) and [research](docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) route discovery. D243 preservation remains until mapped material scope revisions approved. No inferred new package, graph download, provider, schema, deletion, unattended material command or official scoring authority. R4 paused; preserve tick 15 and no routine owner builds or command replay.

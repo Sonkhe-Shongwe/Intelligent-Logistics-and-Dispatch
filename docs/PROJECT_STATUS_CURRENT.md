@@ -83,38 +83,6 @@ The original 20 rows are retained exactly for traceability and existing document
 
 [Complete pre-D238 scorecard and engineering evidence](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/PROJECT_STATUS_CURRENT.md) | [Live state](../CONTINUATION_STATE.json).
 
-[Slice 36](engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md): owner development-first direction recorded; map-led composition, clock/status correction and automated viewport synthetic screenshot/navigation evidence source. CI30 consumed for prior source; runtime, actual captured visual evidence and owner acceptance pending. No new macro credit.
+## Current evidence and pinnacle proposal | 8 December 2026
 
-[Slice 37](engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md) focused planning and journey action desks; source-only, automated integrated evidence pending, no macro credit.
-
-[Slice 38](engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md) resource and analytics workbenches, exact-ID inspection and bounded synthetic screenshot relay source; integrated CI31 pending, no macro credit.
-
-[CI31 FAIL](continuation/BROWSER_CI_31_RESULT.json) consumed: retained 28 checks and compile passed; actual short desktop viewport gate failed by 5px at 1024×600. First actual synthetic JPEG recovered and inspected. Compact spacing corrected, screenshot ordering improved, gate unchanged. No new macro credit; CI32 pending.
-
-[CI32 PASS](continuation/BROWSER_CI_32_RESULT.json) consumed; six actual synthetic screenshots retrieved and reviewed, both map viewport gates pass. [Slice 39](engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md) corrects shared workspace vertical hierarchy and comparison-first visibility at source; runtime and acceptance pending. No macro credit.
-
-[Slice 40](engineering/P6_PRODUCT_EXPERIENCE_SLICE_40.md) truthful map context, custody and journey board inspection source; runtime and visual evidence pending, no macro credit.
-
-[Slice 41](engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md) ranked facility demand, exact read-only drill-through and scoped fuel/custody/fleet evidence source; integrated CI33 pending, no macro credit.
-
-[CI33 PASS](continuation/BROWSER_CI_33_RESULT.json) consumed; six real synthetic captures reviewed. [Slice 42](engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md) improves evidence-first resource and analytics composition at source; new first-record/chart gates pending. No macro credit.
-
-[Slice 43](engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md) exception desk, comparable dispatch evidence, movement and expanded visual capture source; integrated CI34 pending, no macro credit.
-
-[Slice 44](engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md) exact exception review and separate order record scope source. CI34 marker verified but no run/check observed; unresolved, no replay or new request. Slice 44 outside CI34, runtime pending; no macro credit.
-
-[CI34 PASS](continuation/BROWSER_CI_34_RESULT.json) consumed: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles and nine actual synthetic images reviewed. [Slice 45](engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md) decision-first comparison, exact allocation identity, persistent navigation and fulfilment width source; slices 44–45 runtime pending, no macro credit.
-
-[Slice 46](engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md) committed journey milestones, exact action review and confirmation invalidation at source; slices 44–46 await integrated browser verification. No macro credit.
-
-[Slice 47](engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md) exact location demand and read-only origin/customer order drill source, runtime pending outside CI35. CI35 observed in progress; no new macro credit.
-
-[CI35 PASS](continuation/BROWSER_CI_35_RESULT.json) consumed: 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, nine actual images reviewed. [Slice 48](engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md) prioritises selected map context and focused allocation review; slices 47–48 runtime pending, no macro credit.
-
-[Slice 49](engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md) compact journey confirmation, readable selections and valid location refresh source; integrated slices 47–49 runtime pending, no macro credit.
-
-[CI36 PASS](continuation/BROWSER_CI_36_RESULT.json) consumed; 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles and nine actual images reviewed. Missing selected-location relay corrected in [slice 50](engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md) together with precise outstanding drill and selectors. Slice 50 source only; no macro credit.
-
-## Consolidated R4 entry after slice 50
-
-[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) verifies exact current application subtree `88469d0a6d1bcd2c9e98a34504bf9ed7db47b994` at `011d3f5b03777d94c30ecfd9d997ed5f396deef9`: compilation, retained browser regression, 7 operational, 5 scale, 8 multi groups, three server oracles and 10/10 actual synthetic renders. Developer-side maturity sufficient for consolidated owner-local entry; no new earned macro credit. P3-A/B, P4-D, P5-D and P6 physical, rights and release obligations remain. Follow [live state](../CONTINUATION_STATE.json), not older suspended task instructions.
+[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) exact application through slice 50, 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, ten actual images. [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md): preserved tick 15 and populated basemap at screenshot scope; exact build, repeated reliability, physical and aesthetic acceptance remain open. R4 paused for design discovery, not passed. [Prior slice chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/PROJECT_STATUS_CURRENT.md) retained. Original earned cells unchanged. P1–P6 16/23 = 69.6% derived aggregate; P0 separate. [Blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes 60/40 original/incremental excellence and 41.7% illustrative expanded acceptance at zero accepted E exits. Not official or an effort estimate. No new P7 approved or release certified.

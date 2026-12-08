@@ -60,3 +60,7 @@ Current next dependency and decisions: [live state](../../CONTINUATION_STATE.jso
 ## 8. D-178 approved bounded joint feasibility amendment (3 December 2026)
 
 [Reconciliation](../engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md): D-177 actual local physical proof and paging review plus existing P0.10 real routing correctness satisfy bounded P0.14. Original local thresholds retained; actual hosted-provider latency and broader integrated workload deferred to later authorised integration, not proven. Full G17-09 and all106 operational requirements retained; no new traffic, native acceptance, production, M1 or relaxed security/R0.
+
+## Pinnacle road geometry investigation | 8 December 2026
+
+Owner requests road-following paths. [Research](../research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) identifies Valhalla local truck routing as leading evaluation candidate; GraphHopper/OSRM/HeiGIT historical alternatives. D155 graph-build deferral remains until separate review. No graph download, installation, provider request or account authorised. MapLibre renders geometry; OpenFreeMap is not a router. Owner observed populated basemap/attribution; exact source/repeated reliability unverified. ODbL, profile completeness, physical resource and route legality holds retained. [Blueprint](PINNACLE_PRODUCT_BLUEPRINT.md).

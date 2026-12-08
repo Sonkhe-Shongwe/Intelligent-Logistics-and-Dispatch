@@ -19,3 +19,5 @@ P0 historical score remains immutable, closure is a sequencing decision. P1–P6
 [Pre-D238 full protocol](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/continuation/PROTOCOL.md) | [Current delivery policy](DELIVERY_EXECUTION_POLICY.md).
 
 D243 follow-up: owner visual entry is paused while the developer delivers multiple coherent product improvements. Prefer existing automated synthetic navigation, screenshot and layout evidence when a meaningful batch is ready; never require manual owner screenshots for routine development. Read and assess actual captured evidence before claiming visual review. Owner-local physical acceptance, private state and final release remain separate. No expanded spending, dependency, provider or distribution authority.
+
+Pinnacle follow-up (8 December 2026): [blueprint](../specification/PINNACLE_PRODUCT_BLUEPRINT.md) routes design discovery; historical owner R4 entry paused. No inferred specific material scope, dependency or automatic material command approval. Preserve private state and original evidence. Distinguish proposals, as-built and official scores.

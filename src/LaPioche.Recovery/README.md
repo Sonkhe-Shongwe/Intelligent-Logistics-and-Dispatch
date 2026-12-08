@@ -26,3 +26,7 @@ Ordinary operational API groups use W1: /api/inventory, /api/resources, /api/pla
 Use the [canonical local workflow](../../docs/continuation/LOCAL_DEVELOPMENT.md) and root [Build.bat](../../Build.bat). Keep the same ignored publish path and private credentials. Local launch and P2-A inventory/custody were demonstrated. Subsequent hosted Integration CI17 and Browser CI14 passed national scale, multi-stop custody/recovery, maintenance and backup/process regressions at bounded scope. Browser CI15 compiled, but its new multi-stop geographic assertion failed. [Scorecard](../../docs/PROJECT_STATUS_CURRENT.md) owns current results. No real GPS, road routing, latest-source physical execution, live-provider display or release claim. D242 preserves IDs independent of realistic names.
 
 [Historical source guide](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/815f0a1814f21656a62f085c2ac11ed8f8a1f200/src/LaPioche.Recovery/README.md) | [Architecture](../../docs/specification/SYSTEM_DESIGN.md).
+
+## Current context | 8 December 2026
+
+Original module guide above is dated. Current source through slice 50 verified by [CI37](../../docs/continuation/BROWSER_CI_37_RESULT.json). [Blueprint](../../docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes frontend/automation and road geometry evolution; no runtime change in this audit. Root live state owns next task.

@@ -14,3 +14,7 @@ D238 supersedes conflicting pre-development phase holds and routine assurance ru
 | [Geospatial and R0 directive](GEOSPATIAL_AND_R0_DIRECTIVE.md) | Online geography, actual limits and no billing |
 
 Use selected development stack and existing evidence; no more speculative feasibility absent a genuine blocker. Earlier detailed research and candidate holds remain historical/reference evidence; D238 changes sequencing and routine execution only, not provider rights, data integrity, truthfulness or critical product outcomes. [Pre-D238 specification index](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/specification/README.md).
+
+## Proposed pinnacle direction
+
+[Blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) and [research](../research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) are the design/discovery entry points. Existing requirements, architecture, trace and geospatial rights remain authoritative until specific revisions approved. No official P7, framework or router adopted.

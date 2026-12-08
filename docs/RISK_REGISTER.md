@@ -263,3 +263,7 @@ No risk closed by this update. Earlier overlay retained at [audit basis](https:/
 | R-29/R-132 | Keep current state and scorecard concise, exact receipts preserved, no credit for source-only work. Consolidated owner testing under D240. |
 
 [Current scorecard](PROJECT_STATUS_CURRENT.md) | [audit](continuation/DOCUMENT_AUDIT_2026-12-07.md). R0 additional recorded expenditure, not billing audit.
+
+## Pinnacle risk overlay | 8 December 2026
+
+No risk closed. R-01/R-06/R-07/R-11: road geometry adds graph resource/rights, truck profile completeness and route-version continuity risks; no acquisition. R-02/R-03/R-09/R-14/R-17: automation requires freshness, independent validation, approval, audit and no replay. R-10/R-12/R-25/R-133: owner still finds aesthetic ceiling inadequate after CI37; avoid cosmetic churn and uncontrolled scope. R-04/R-15: path animation must not imply GPS; accessible contrast, labels and reduced motion. [Research](research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) and [blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md). No risk ID or release status changed.

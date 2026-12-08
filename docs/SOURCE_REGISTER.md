@@ -667,3 +667,24 @@ Owner UX amendment evidence: [B14 amendment](research/14_UI_UX_AND_DESIGN_SYSTEM
 ## Engineering evidence routing (30 November 2026)
 
 D-141/D-142 exact dependency provenance, official advisory/rights review, Windows native APIs and browser/runner technical references are indexed in the [engineering efficiency review](engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md), [static browser receipt](engineering/m0/P0_D142_BROWSER_STATIC_RECEIPT.json) and [failure-chain review](engineering/m0/P0_D142_BROWSER_FAILURE_ROOT_CAUSE_REVIEW.md). The [sustained 1x receipt](engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json) preserves actual fresh per-run advisory and archive evidence. No independent new external research or universal rights/security clearance claimed; repeat fresh exact security gates per lane. Existing source IDs retained.
+
+## Pinnacle product and routing | 8 December 2026
+
+| ID | Source | Access date | Evidence and limitation |
+| --- | --- | --- | --- |
+| S-600 | [Linear design reset](https://linear.app/now/a-design-reset) | 2026-12-08 | Foundational design-system redesign rather than decorating legacy components. |
+| S-601 | [Linear design refresh](https://linear.app/now/behind-the-latest-design-refresh) | 2026-12-08 | Consistent action placement and visual hierarchy. |
+| S-602 | [Onfleet auto-assignment](https://support.onfleet.com/hc/en-us/articles/360023669852-Auto-Assignment) | 2026-12-08 | Automatic matching of tasks to drivers. |
+| S-603 | [Onfleet route optimisation](https://support.onfleet.com/hc/en-us/articles/360023910371-Route-Optimization-Setup) | 2026-12-08 | Time windows, schedules, capacity and service constraints. |
+| S-604 | [Samsara fleet tracking](https://www.samsara.com/products/telematics/gps-fleet-tracking) | 2026-12-08 | Unified map/fleet context; real GPS is out of scope. |
+| S-605 | [project44 exception management](https://support.project44.com/hc/en-us/articles/4879124179997-Proactive-Exception-Management-With-Shipment-Rules) | 2026-12-08 | Rule-driven exception workflows. |
+| S-606 | [Microsoft HAX](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/) | 2026-12-08 | Explain, correct and recover automated decisions. |
+| S-607 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | 2026-12-08 | AA target, not conformance claim. |
+| S-608 | [MapLibre route animation](https://maplibre.org/maplibre-gl-js/docs/examples/animate-a-point-along-a-route/) | 2026-12-08 | Rendering motion along supplied geometry, not routing. |
+| S-609 | [Valhalla API](https://valhalla.github.io/valhalla/api/route/api-reference/) | 2026-12-08 | Truck costing and dimensional restrictions; road data incompleteness remains. |
+| S-610 | [Valhalla upstream](https://github.com/valhalla/valhalla) | 2026-12-08 | MIT engine; exact local runtime and dependencies unreviewed. |
+| S-611 | [GraphHopper custom model](https://docs.graphhopper.com/guides/custom-model) | 2026-12-08 | Alternative profile customisation, edition/terms review pending. |
+| S-612 | [Geofabrik SA](https://download.geofabrik.de/africa/south-africa/index.html) | 2026-12-08 | Approximately 406 MB rolling PBF at access, not downloaded. |
+| S-613 | [Geofabrik data](https://www.geofabrik.de/en/data/download.html) | 2026-12-08 | OSM-derived data ODbL 1.0. |
+| S-614 | [OSM licence](https://www.openstreetmap.org/copyright) | 2026-12-08 | Attribution and data rights distinct from engine licence. |
+| S-615 | [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage) | 2026-12-08 | Standard public hosted runner free; no expanded CI authority. |
