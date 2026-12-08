@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-52",
-  "source_basis": "5b4273987930942a208b91fc67aaa7505b46f9e2",
-  "source_tree": "5a0c3d4625865b06105fbd7bde06fce7796fb4aa",
-  "scope": "MX-01 four distinct exits: narrow five-workbench actual captures (16 total), bounded accessibility contrast/focus/reduced motion/reflow audit, shared shell DOM identity and committed clock, exact context history/refresh/deep link and retained 48 groups. Synthetic only; no provider/owner data.",
+  "request_id": "BROWSER-CI-53",
+  "source_basis": "5956e87ce366bedf4da7f4ff3c0f36090ca292a5",
+  "source_tree": "fc9c89f8e196ccffb3f6a3505f0ba925ad7a3758",
+  "scope": "Corrected MX-01 integrated source: compile relay correction, 16 capture targets, accessibility audit, shared shell and bidirectional active selection, exact context history/refresh/reload, retained 48 groups. Synthetic only.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
