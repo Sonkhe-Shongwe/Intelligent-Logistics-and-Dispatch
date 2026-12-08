@@ -783,23 +783,49 @@ function journeyRecoveryHint(j){
     if(j.breakdownState)return "Review the current recovery state and permitted actions before resuming.";
     return "Delay remains active until explicitly cleared and resumed.";
 }
+function custodyReviewFacts(prefix){
+    const multi=prefix==="multi",kind=$(prefix+"-kind").value;
+    const j=multi?simulation?.multiRoutes.find(x=>x.id===$("multi-route").value):simulation?.journeys.find(x=>x.plan===$("sim-journey").value);
+    if(!j)return null;
+    const outstanding=x=>x.dispatched-x.delivered-x.returned;
+    const total=multi?j.stops.reduce((n,s)=>n+outstanding(s),0):outstanding(j);
+    const stop=multi?j.stops.find(s=>String(s.sequence)===$("multi-stop").value):null;
+    const quantity=["deliver","return"].includes(kind);
+    const available=quantity?(multi?(stop?outstanding(stop):0):total):kind==="handover"?total:0;
+    return {kind,total,quantity,available};
+}
 function renderJourneyActionReview(prefix){
     const multi=prefix==="multi",select=$(multi?"multi-route":"sim-journey"),kind=$(prefix+"-kind"),key=select.value;
     const j=multi?simulation?.multiRoutes.find(x=>x.id===key):simulation?.journeys.find(x=>x.plan===key);
-    const target=$(prefix+"-action-review");
+    const target=$(prefix+"-action-review"),facts=custodyReviewFacts(prefix),fill=$(prefix+"-use-outstanding");
+    const offer=!!facts?.quantity&&Number.isInteger(facts.available)&&facts.available>0&&!$(prefix+"-cases").disabled;
+    fill.hidden=!offer;fill.dataset.allowed=String(offer);fill.disabled=busy||!offer;
+    if(offer)fill.textContent="Use outstanding "+facts.available;
+    delete target.dataset.custody;
     if(!j||!kind.value){target.textContent="No authorised action selected.";return;}
     const fields=[kind.selectedOptions[0]?.textContent??kind.value,"Assignment "+key.slice(0,8)];
     if(multi&&!$("multi-stop").disabled)fields.push($("multi-stop").selectedOptions[0]?.textContent??"No stop selected");
     if(!$(prefix+"-cases").disabled)fields.push("Cases: "+($(prefix+"-cases").value===""?"not entered":$(prefix+"-cases").value));
     if(!$(prefix+"-replacement").disabled)fields.push("Replacement: "+($(prefix+"-replacement").selectedOptions[0]?.textContent??"not selected"));
     if(!$(prefix+"-reason").disabled)fields.push($(prefix+"-reason").value.trim()?"Evidence entered":"Evidence not entered");
-    target.textContent=fields.join(" · ")+". Pending confirmation; not committed."+(journeyRecoveryHint(j)?" "+journeyRecoveryHint(j):"");
+    let balance="";
+    if(facts?.quantity){
+        const input=$(prefix+"-cases"),n=Number(input.value);
+        const valid=input.value!==""&&Number.isInteger(n)&&n>0&&n<=facts.available;
+        target.dataset.custody=valid?"valid":"invalid";
+        balance=valid?" Projected remaining custody: "+(facts.total-n)+" cases if confirmed and committed.":" Select a confirmed quantity between 1 and "+facts.available+"; current total custody "+facts.total+".";
+    }else if(facts?.kind==="close"){
+        target.dataset.custody=facts.total===0?"valid":"invalid";
+        balance=facts.total===0?" No outstanding custody in this snapshot; server must validate closure.":" "+facts.total+" outstanding cases must be reconciled before closure.";
+    }else if(facts?.kind==="leave")balance=" "+facts.total+" outstanding cases remain in transit until explicitly reconciled.";
+    target.textContent=fields.join(" · ")+". Pending confirmation; not committed."+balance+(journeyRecoveryHint(j)?" "+journeyRecoveryHint(j):"");
 }
 function renderSingleActionContext(){
     const j=simulation?.journeys.find(x=>x.plan===$("sim-journey").value),kind=$("sim-kind").value;
     const quantity=["deliver","return","handover"].includes(kind),reason=["delay","breakdown","repair","handover"].includes(kind);
     setJourneyField("sim-cases",!!j&&quantity);setJourneyField("sim-reason",!!j&&reason);setJourneyField("sim-replacement",!!j&&kind==="handover");
     const remaining=j?j.dispatched-j.delivered-j.returned:null;
+    $("sim-cases").min=String(j&&quantity?(kind==="handover"?remaining:1):0);$("sim-cases").max=String(j&&quantity?Math.max(0,remaining):1000000);
     $("sim-action-context").textContent=j?identityVehicleDisplay(j.vehicle)+" · "+(j.pausedTick!==null?"Paused":j.stage)+" · "+remaining+" cases in custody · "+j.delivered+" accepted · "+j.returned+" returned"+(j.incident?" · "+j.incident:"")+" · "+journeyMilestone(j,simulation.tick):"No active single-stop journey selected. Use the departure queue to start a committed plan.";
     renderJourneyActionReview("sim");
 }
@@ -1518,6 +1544,13 @@ if(inventoryEnabled){
     $("sim-journey").addEventListener("change",()=>{clearJourneyDraft();simActions();});
     $("sim-kind").addEventListener("change",()=>{clearJourneyDraft();renderSingleActionContext();});
     $("sim-ready").addEventListener("change",()=>{$("sim-inspection").checked=false;renderDepartureContext();});
+    for(const prefix of ["sim","multi"])$(prefix+"-use-outstanding").addEventListener("click",()=>{
+        const facts=custodyReviewFacts(prefix);
+        if(current!=="ready"||busy||!facts?.quantity||!Number.isInteger(facts.available)||facts.available<=0||$(prefix+"-cases").disabled)return;
+        $(prefix+"-cases").value=String(facts.available);
+        $(prefix+"-confirm").checked=false;
+        renderJourneyActionReview(prefix);
+    });
     for(const prefix of ["sim","multi"])for(const field of ["cases","reason","replacement"])for(const event of ["input","change"])$(prefix+"-"+field).addEventListener(event,()=>{$(prefix+"-confirm").checked=false;renderJourneyActionReview(prefix);});
     $("sim-filter").addEventListener("input",()=>{journeyPage=0;renderJourneyBoard();});
     $("sim-stage").addEventListener("change",()=>{journeyPage=0;renderJourneyBoard();});

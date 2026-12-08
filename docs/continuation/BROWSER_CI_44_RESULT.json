@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "extension_authority": "D-241",
+  "request_id": "BROWSER-CI-44",
+  "result": "PASS",
+  "tested_head": "c358b346d47cc2694e0963c36cb1ae38e7b5c626",
+  "source_basis": "519a092a5a4f4370c36bd6e9ec8c9199f4f0bb1b",
+  "source_tree": "5841a1b183cdc33f5617c319df81ee7fc64f7c39",
+  "run_id": 48019885778,
+  "job_id": 147318074169,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "retained_checks": 28,
+  "operational_groups": 7,
+  "scale_groups": 5,
+  "multi_groups": 8,
+  "server_oracles": {
+    "operational": "verified",
+    "scale": "verified",
+    "multi": "verified"
+  },
+  "incident_review": "PASS within M02 and M04: exact paused assignment, no mutation, delay and repair guidance",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "mapTop": 259,
+      "mapHeight": 420,
+      "visibleMap": 341,
+      "overflow": false
+    }
+  ],
+  "visual": {
+    "captured": 10,
+    "expected": 10,
+    "reviewed": [
+      "tower-active-1366x768",
+      "journey-single-1366x768"
+    ],
+    "review": "Two complete JPEGs inspected. Existing active tower and journey desk retained; incident-specific view not independently captured."
+  },
+  "e1_baseline": {
+    "result": "PASS",
+    "segments": [
+      {
+        "task": "export",
+        "segment": "scoped_order_csv",
+        "elapsedMs": 3,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_demand",
+        "segment": "navigate_select_drill",
+        "elapsedMs": 118,
+        "scriptedControls": 3,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "horizon_and_preview",
+        "elapsedMs": 144,
+        "scriptedControls": 1,
+        "scriptedFields": 2,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "prepare_publish",
+        "segment": "approved_publish_to_oracle",
+        "elapsedMs": 868,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "select_to_rendered_position",
+        "elapsedMs": 106,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "inspect_journey",
+        "segment": "context_to_exact_journey_desk",
+        "elapsedMs": 30,
+        "scriptedControls": 1,
+        "scriptedFields": 0,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      },
+      {
+        "task": "resolve_incident",
+        "segment": "repair_rescreen_resume",
+        "elapsedMs": 1076,
+        "scriptedControls": 6,
+        "scriptedFields": 1,
+        "method": "existing_dom_test_path",
+        "scope": "synthetic_segment_including_assertions"
+      }
+    ],
+    "relay_counts": [
+      6,
+      1
+    ],
+    "limitations": "Single hosted scripted observations including assertions; not human timings or counts."
+  },
+  "cleanup": "verified",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "disposition": "PASS_CONSUMED",
+  "additional_expenditure_zar": 0
+}

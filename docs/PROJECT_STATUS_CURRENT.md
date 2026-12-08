@@ -100,3 +100,5 @@ The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution
 [CI42](continuation/BROWSER_CI_42_RESULT.json) verifies assisted draft and unchanged map viewport, all 48 checks and three oracles. [Slice 53](engineering/PINNACLE_DEPARTURE_REVIEW_SLICE_53.md) adds exact committed departure review facts and contextual journey link; hosted verification pending. Original acceptance unchanged.
 
 [CI43](continuation/BROWSER_CI_43_RESULT.json) verifies exact contextual departure review, 48 checks, seven measurements and three oracles. [Slice 54](engineering/PINNACLE_INCIDENT_REVIEW_SLICE_54.md) adds bounded paused-assignment links and recovery guidance, source-only pending hosted verification. Original acceptance unchanged.
+
+[CI44](continuation/BROWSER_CI_44_RESULT.json) verifies contextual incident review, 48 checks, seven metrics and three oracles. [Slice 55](engineering/PINNACLE_CUSTODY_REVIEW_SLICE_55.md) implements explicit outstanding quantity assistance and projected custody review, source-only pending CI. Original acceptance unchanged.
