@@ -100,6 +100,26 @@ internal static class CiShellBrowser
                 _=await stderr;
                 var groups=new[]{"P5_BROWSER_MULTI_PASS M01_PUBLICATION","P5_BROWSER_MULTI_PASS M02_DELAY_RELOAD_RESUME","P5_BROWSER_MULTI_PASS M04_BREAKDOWN_REPAIR_RESUME","P5_BROWSER_MULTI_PASS M05_REPLACEMENT_RELOAD_CUSTODY","P5_BROWSER_MULTI_PASS M06_GEOGRAPHIC_MOVEMENT","P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI","P5_BROWSER_MULTI_PASS M08_UNIFIED_COST_HISTORY","P5_BROWSER_MULTI_PASS M03_CUSTODY_CLOSURE_LOGOUT"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_MULTI_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("MULTI_BROWSER_ASSERTIONS");
+                // Bounded, explicit synthetic-only visual evidence; never relay arbitrary browser output.
+                var visualTags=new[]{"mx05-cost-1366x768","mx05-cost-760x768","mx05-recovery-1366x768","mx05-custody-1366x768"};
+                foreach(var line in lines.Where(x=>x.StartsWith("D243_VISUAL_LAYOUT ",StringComparison.Ordinal)).Take(2))
+                    if(line.Length<=400&&line.All(c=>c>=32&&c<=126))Console.WriteLine(line);
+                var visualCount=0;
+                foreach(var tag in visualTags){
+                    var prefix="D243_VISUAL_CHUNK "+tag+" ";
+                    var chunks=lines.Where(x=>x.StartsWith(prefix,StringComparison.Ordinal)).Take(33).ToArray();
+                    var complete=lines.SingleOrDefault(x=>x.StartsWith("D243_VISUAL_CAPTURE "+tag+" ",StringComparison.Ordinal));
+                    var valid=complete!=null&&chunks.Length is >0 and <=32&&complete=="D243_VISUAL_CAPTURE "+tag+" jpeg_base64_chars="+chunks.Sum(x=>x.Length-x.LastIndexOf(' ')-1)+" chunks="+chunks.Length;
+                    for(var i=0;i<chunks.Length&&valid;i++){
+                        var header=prefix+(i+1)+"/"+chunks.Length+" ";
+                        valid=chunks[i].StartsWith(header,StringComparison.Ordinal)&&chunks[i].Length<=header.Length+6000&&chunks[i].Skip(header.Length).All(c=>char.IsAsciiLetterOrDigit(c)||c=='+'||c=='/'||c=='=');
+                    }
+                    if(valid){foreach(var chunk in chunks)Console.WriteLine(chunk);Console.WriteLine(complete);visualCount++;}
+                    else Console.WriteLine("D243_VISUAL_HELD "+tag+" NO_VALID_COMPLETE_CAPTURE");
+                }
+                Console.WriteLine("MX05_VISUAL_SUMMARY captured="+visualCount+" expected="+visualTags.Length);
+                if(lines.Count(x=>x=="MX05_PAIRED_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX05_PAIRED_MARKER_COUNT");
+                Console.WriteLine("MX05_PAIRED_WORKFLOW_PASS");
                 RelayE1Baseline(lines,true);
                 return;
             }
