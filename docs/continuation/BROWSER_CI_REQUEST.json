@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-38",
-  "source_basis": "61fb990336cee65d83d0dfaafa29c3ca4a37523b",
-  "source_tree": "5f651fa905d3882850b6b3fb19bb36b9a5de241a",
-  "scope": "E1 seven synthetic task-segment metrics on unchanged application, existing fixture and retained browser checks; logs only, no new provider traffic, no human/physical acceptance.",
+  "request_id": "BROWSER-CI-39",
+  "source_basis": "2d16c78700e1be97e9570dde426720effd1f753f",
+  "source_tree": "fc55519392a99b6bfbd26a03195b8ddf2ac392c9",
+  "scope": "Verify corrected bounded synthetic metric relay; existing seven task segments, retained checks, no production change, provider traffic, human or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
