@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-93",
+  "result": "PASS",
+  "tested_head": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+  "tested_tree": "f20e9299387e1540bdf7d5a9d634e630bf8f7bec",
+  "source_basis": "67e589289279ba009d14f1db4a1964aaccacebda",
+  "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
+  "run_id": 48129216559,
+  "job_id": 147700519589,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "restore": "PASS",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "full_tasks": [
+    {
+      "task": "T5_EXPORT",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 4,
+      "oracleMs": 29,
+      "result": "PASS"
+    },
+    {
+      "task": "T4_DEMAND",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 41,
+      "oracleMs": 207,
+      "result": "PASS"
+    },
+    {
+      "task": "T2_DIRECT_PREVIEW",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 117,
+      "oracleMs": 208,
+      "result": "PASS"
+    },
+    {
+      "task": "T2_PREPARE_PUBLISH",
+      "actions": 3,
+      "fields": 4,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 1,
+      "elapsedMs": 954,
+      "oracleMs": 193,
+      "result": "PASS"
+    },
+    {
+      "task": "T1_TOWER",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 117,
+      "oracleMs": 39,
+      "result": "PASS"
+    },
+    {
+      "task": "T1_JOURNEY",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 2,
+      "focusSetup": 1,
+      "approvals": 0,
+      "elapsedMs": 211,
+      "oracleMs": 59,
+      "result": "PASS"
+    },
+    {
+      "task": "T3_INCIDENT",
+      "actions": 6,
+      "fields": 1,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 2,
+      "elapsedMs": 888,
+      "oracleMs": 68,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": 23,
+    "expected": 23,
+    "reviewed": [
+      "planning-comparison-1366x768",
+      "planning-comparison-760x768"
+    ],
+    "observation": "Both captures show readable scenario provenance and accepted basis; strategy cards show coverage, trips, costs and distance within captured viewport."
+  },
+  "comparison_layout": {
+    "configClosed": true,
+    "toolbarCorrect": true,
+    "cardsTop": 604.46875,
+    "viewportHeight": 768,
+    "assistedVisible": false,
+    "resultsVisible": true,
+    "targetCardsTop": 640,
+    "baselineCardsTop": 663.984375,
+    "additionalVisibleHeight": 59.515625
+  },
+  "visual_audit": {
+    "states": 14,
+    "observations": 418,
+    "below_target": 0,
+    "unknown": 0,
+    "disabled": 27,
+    "native": 4,
+    "no_sampled_text": 4
+  },
+  "native_page_zoom": {
+    "reflow": 5,
+    "keyboard": 5,
+    "controls": 9,
+    "minText": 6.82,
+    "reducedMotion": true,
+    "readOnly": true,
+    "result": "PASS"
+  },
+  "server_oracles": [
+    "operational",
+    "scale",
+    "multi",
+    "isolated zoom"
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 68.7791304347826,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Two of 23 current captures reviewed, narrow screenshot after heading scroll. No matched human baseline, physical, live road, packaging or release acceptance. Layout improvement is visible card height, not human productivity.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_DECISION_HEADROOM",
+  "artifacts": 0
+}

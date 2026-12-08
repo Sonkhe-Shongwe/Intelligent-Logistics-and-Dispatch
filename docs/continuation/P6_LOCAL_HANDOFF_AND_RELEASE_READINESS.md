@@ -65,3 +65,8 @@ No additional expenditure recorded, no billing audit, deployment, publication or
 ## Integration CI23 historical source result
 
 [Integration CI23](INTEGRATION_CI_23_RESULT.json) PASS on application subtree `316250768d82fd2274906f4f947aec1dc4d8e8fb`, identical to CI71. Actual framework-dependent core publication, five core files, seven source-content byte comparisons, native hash, 13 locked packages, full retained integration and distinct-process recovery/isolated restoration. Hosted packaging verified; no owner build, physical verification or final shipped rights/notice signoff. The consolidated entry remains prepared rather than active. D246 subsequently approved temporary routing deferral, observed partial A1/A2, then paused remaining physical testing until end-stage. The [integrated checklist](INTEGRATED_OWNER_ACCEPTANCE.md#d246-follow-up--owner-testing-paused) and live state govern future entry. IC24 later verified the optimised core at its own revision; CI23 is historical. Preserve private data and reconcile actual observations before any new operation. No duplicate CI, no automatic release.
+
+
+## Current exact-source packaging gate
+
+[CI93](BROWSER_CI_93_RESULT.json) verifies the refined interface on application subtree `be5ae961f159122d7409785be301a1f8eed60046`. IC24 actual core publish and independent recovery are historical; IC25 retained independent recovery but no explicit publish marker. IC26 requests current locked publish and content/native parity plus full integration and independent recovery using the same existing lane; require explicit package markers. No distribution, owner build or handoff activation. Existing A1/A2 observations remain partial; physical/human/road/rights/release gates preserved.

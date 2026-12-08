@@ -154,3 +154,6 @@ Developer-side full current-variant scripted T1–T5 instrumentation is now sour
 
 
 [CI91](BROWSER_CI_91_RESULT.json) verifies the direct one-action tower read-only milestone and retains the detailed action desk. Direct dispatch preview assumptions disclosure and separate preparation measurement source ready; no new owner execution or matched human acceptance.
+
+
+[CI93](BROWSER_CI_93_RESULT.json) actual comparison captures and seven scripted paths verified. Current exact application tree packaging/recovery IC26 requested before further consolidated readiness work. This is not a request for owner execution; human/physical and release gates remain held.

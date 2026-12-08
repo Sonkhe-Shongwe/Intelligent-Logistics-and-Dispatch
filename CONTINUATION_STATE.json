@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DISPATCH-DECISION-HEADROOM-CI93",
-    "parent_sha": "67e589289279ba009d14f1db4a1964aaccacebda",
+    "id": "PACKAGE-02-CI93-CONSUMED-CURRENT-PUBLISH-IC26",
+    "parent_sha": "96ef7e8a59264262c65554b452c3d64dc33d6137",
     "date": "2026-12-08",
-    "scope": "Request hosted verification of decision-first comparison headroom after CI92 consumption.",
+    "scope": "CI93 exact PASS consumed, presentation refinement bounded closure; request latest-source existing integration publish/recovery lane with explicit publish gate.",
     "state": "HELD"
   },
   "phase": {
@@ -182,39 +182,26 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-DISPATCH-DECISION-HEADROOM",
+    "id": "PACKAGE-02-CURRENT-CORE-PUBLISH-RECOVERY",
     "status": "READY",
-    "scope": "Reduce excessive vertical spacing in active comparison status/results without hiding provenance or reducing control sizes. Preserve first-view baseline, target cardsTop <=640 and all seven task, keyboard, accessibility and material guards.",
-    "next_action": "Reconcile CI93 first-attempt result, desktop cardsTop against 640 target and CI92 baseline, actual two comparison captures, exact disclosures and retained seven task/regression/accessibility checks. No matched human credit.",
+    "scope": "Latest CI93-verified application subtree: existing locked framework-dependent win-x64 core publish, five core files and seven exact content comparisons, pinned native hash, retained full synthetic integration and distinct-process recovery/isolated restoration including IC25 dispatch oracles. No deployment, actual owner data or physical/release acceptance.",
+    "next_action": "Reconcile Integration CI26 exact first-attempt outcome; require explicit P6_PUBLISH_PASS and PUBLISH_LAYOUT_PASS, native hash, retained integration groups and independent recovery/cleanup. Match CI93 source tree; no owner testing activation or acceptance from hosted evidence alone. Then consolidate remaining developer-side risk/rights evidence and decision-ready owner gates.",
     "read": [
-      "docs/continuation/BROWSER_CI_92_RESULT.json",
-      "docs/continuation/BROWSER_CI_91_RESULT.json",
-      "docs/continuation/BROWSER_CI_90_RESULT.json",
-      "docs/continuation/BROWSER_CI_89_RESULT.json",
-      "docs/specification/PINNACLE_E1_DEFINITION.md",
+      "docs/continuation/BROWSER_CI_93_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_25_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
-      "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md"
+      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md"
     ],
     "after": [
-      "CI89 first attempt PASS: 64 focused/48 retained groups, 23 captures, 14 visual audit records, 418 measured observations with zero below target, two native captures reviewed; E2-04 +0.96 overall pp at documented target-verification scope.",
-      "No production CSS change justified by these measured states; native/unlabelled and unvisited state limitations explicitly retained. E2-05, E1-04/E8-01 matched human and remaining physical/routing/release boundaries held.",
-      "Added T1 exact journey/milestone and snapshot parity, T2 full assisted draft plus explicit publication and per-order allocation/no departure, T3 repair/resume custody/distance/fuel parity, T4 exact scoped demand and read-only parity, T5 full CSV row/header scope oracle. Fixed numeric relay records actions, fields, assignments, tabs, focus setup, approvals, elapsed and final-oracle elapsed. Existing seven segment and 14 visual audit contracts retained. Adapted JS syntax PASS; C#/runtime NOT_RUN.",
-      "CI90 requested after CI89 terminal consumption and public standard runner/no conflicting run verification.",
-      "CI90 first attempt PASS all five full scripted tasks (T1 2 actions/197ms, T2 3/867ms and four assignments, T3 6/1131ms, T4 2/45ms, T5 1/2ms), 64/48 retained, 14 visual states. No score change.",
-      "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending.",
-      "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification.",
-      "CI91 exact first attempt PASS, T1_TOWER 1 action/126ms/46ms subsequent oracle, T1_JOURNEY 2 actions/235ms; 64/48 retained, 14 visual states, actual active tower image inspected. No score change.",
-      "Added exact accepted preview basis to existing comparison decision paragraph; direct one-action zero-field read-only Prepare observation with independent window/rate/price request parity, visible collapsed settings basis, planning/simulation parity and cleared stale basis. Retained full assisted publish path. UI JS and adapted browser JS syntax PASS; runtime pending.",
-      "CI92 requested after CI91 consumption and fresh public standard runner/no competing run verification.",
-      "CI92 exact first attempt PASS, direct preview one action/zero assignments/107ms and 203ms oracle; seven full-task records, 64/48 retained, 14 visual states; two actual comparison images inspected; desktop cardsTop 663.984375 at 768 viewport, 4.015625px headroom. No acceptance movement.",
-      "Scoped preview spacing and stronger <=640 desktop cardsTop target prepared; exact visible provenance and basis and page overflow guard retained. Adapted browser JS syntax and CSS brace balance PASS; new runtime/layout NOT_RUN.",
-      "CI93 requested after CI92 consumption and fresh public standard runner/no competing run verification."
+      "CI93 exact first attempt PASS: 64/48 checks, seven scripted receipts, 14 visual states, two actual comparison images inspected. CardsTop 604.46875 versus 663.984375, target <=640 exceeded; additional visible height 59.515625 px. No further spacing-only work justified.",
+      "Current source packaging remains unverified: IC24 actual publish at older subtree, IC25 compile/recovery without publish marker. Extend existing explicit publish request allowlist for IC26; no new workflow, tool or dependency. Request same application subtree verified by CI93, after zero active/queued runs and public standard runner checks. PowerShell runtime NOT_RUN."
     ],
     "history": {
-      "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
+      "commit": "96ef7e8a59264262c65554b452c3d64dc33d6137",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -562,12 +549,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-25",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-26",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "fe28535f1a42d063115ba0fe153a442777a0db3a",
-    "source_tree": "2b02e5bc12209530ef9f9ae0edba12867b2ce7f0",
+    "source_basis": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+    "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -577,7 +564,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "fe28535f1a42d063115ba0fe153a442777a0db3a",
+      "commit": "96ef7e8a59264262c65554b452c3d64dc33d6137",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
@@ -588,18 +575,12 @@
       "tested_head": "05125342c963f64be70808fe459ce67e389dbc3e",
       "run_id": 48107332186
     },
-    "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance.",
-    "result": "PASS",
-    "tested_head": "05125342c963f64be70808fe459ce67e389dbc3e",
-    "run_id": 48107332186,
-    "job_id": 147622532363,
-    "receipt": "docs/continuation/INTEGRATION_CI_25_RESULT.json",
-    "disposition": "PASS_CONSUMED_PACKAGE02_DISPATCH_ORACLES"
+    "scope": "Latest CI93-verified application subtree: existing locked framework-dependent win-x64 core publish, five core files and seven exact content comparisons, pinned native hash, retained full synthetic integration and distinct-process recovery/isolated restoration including IC25 dispatch oracles. No deployment, actual owner data or physical/release acceptance."
   },
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-93",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -625,7 +606,13 @@
       "tested_head": "2006f1ccd05f7e9e694094ff2038eb07e5354e16",
       "run_id": 48127502747
     },
-    "scope": "Decision-first dispatch preview spacing, retained exact provenance and accepted basis, stronger desktop first-view headroom target, seven scripted task records and retained regression/accessibility checks."
+    "scope": "Decision-first dispatch preview spacing, retained exact provenance and accepted basis, stronger desktop first-view headroom target, seven scripted task records and retained regression/accessibility checks.",
+    "result": "PASS",
+    "tested_head": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+    "run_id": 48129216559,
+    "job_id": 147700519589,
+    "receipt": "docs/continuation/BROWSER_CI_93_RESULT.json",
+    "disposition": "PASS_CONSUMED_DECISION_HEADROOM"
   },
   "milestone_ci": {
     "authority": "D-220",

@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-25",
-  "source_basis": "fe28535f1a42d063115ba0fe153a442777a0db3a",
-  "source_tree": "2b02e5bc12209530ef9f9ae0edba12867b2ce7f0",
-  "scope": "Existing locked integration compile/publish and full synthetic/process regression plus three isolated Package02 dispatch groups: concurrent same-resource publication, exact 560 km fuel and later price preservation, concurrent same-order allocation and cancellation/reservation parity. No provider, dependency, physical or release acceptance.",
+  "request_id": "INTEGRATION-CI-26",
+  "source_basis": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+  "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
+  "scope": "Latest CI93-verified application subtree: existing locked framework-dependent win-x64 core publish, five core files and seven exact content comparisons, pinned native hash, retained full synthetic integration and distinct-process recovery/isolated restoration including IC25 dispatch oracles. No deployment, actual owner data or physical/release acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
