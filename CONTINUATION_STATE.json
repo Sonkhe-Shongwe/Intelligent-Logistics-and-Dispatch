@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D246-MX07-OWNER-PHYSICAL-ENTRY-A1",
-    "parent_sha": "b072848e0494fe2a8adfc851027be8251bbdfd8e",
+    "id": "D246-MX07-PHYSICAL-A1-OBSERVED-A2-READ-ONLY",
+    "parent_sha": "b0b4b157dd6455972a4175d162e8e14ea8f11ea9",
     "date": "2026-12-08",
-    "scope": "Activate consolidated existing-core read-only physical entry under owner-approved temporary routing deferral, preserve all gates.",
+    "scope": "Reconcile numeric baseline/host/authenticated samples and actual READY/login; activate bounded read-only navigation workload. No physical acceptance yet.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-07-INTEGRATED-EXCELLENCE-PHYSICAL-ENTRY",
     "status": "READY",
     "scope": "D246 existing-core physical testing; first canonical build and read-only baseline/host/authenticated measurement, no router. Preserve all routing and release obligations.",
-    "next_action": "Owner-local execution required: follow INTEGRATED_OWNER_ACCEPTANCE.md D246 active entry A1. Safe canonical pull/build on CI79/IC24 app tree; baseline before host, READY, HostIdle and Authenticated samples, reconcile actual safe tick/active/queue/map and observations. Stop on failure or pressure. Await actual evidence before broader workloads or acceptance. D245 production routing HOLD preserved; no replay or additional CI.",
+    "next_action": "Owner-local A2: keep current host/browser, clock paused; sample Navigation for 60 seconds while visiting the five primary areas (Control tower, Planning, Resources, Reference & custody, Analytics), inspect existing active journey/queue and inventory history if readily visible, return tower; no material commands or new basemap traffic. Report numeric samples, actual queue/custody if visible, responsiveness/issues. Record explicit build success/HEAD if available without rebuild. Reconcile before simulation/offline. D245 HOLD unchanged.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -209,7 +209,8 @@
       "docs/continuation/BROWSER_CI_78_RESULT.json",
       "scripts/measure-target-workload.ps1",
       "docs/continuation/BROWSER_CI_79_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_24_RESULT.json"
+      "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+      "docs/continuation/D246_PHYSICAL_A1_OBSERVATION.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
@@ -230,7 +231,8 @@
       "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree.",
       "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost.",
       "IC24 exact PASS at 4db08df7, CI79 identical app tree bf071483; core publish/native parity, 100 active journeys/60 advances p95 8.12 ms, four independent recovery process checks, sampler Windows parser/numeric PASS. Preview 255.62 ms vs IC23 202.72; hosted latency variability, no physical claims. No score change. Owner decision required for temporary routing deferral and core physical entry; no more routine CI.",
-      "D246 owner approval quoted in decision register. Temporary routing sequencing deferral only; existing-core physical entry A1 active. CI79/IC24 exact app tree unchanged. No physical execution or earned acceptance yet, owner must run canonical build and sampler."
+      "D246 owner approval quoted in decision register. Temporary routing sequencing deferral only; existing-core physical entry A1 active. CI79/IC24 exact app tree unchanged. No physical execution or earned acceptance yet, owner must run canonical build and sampler.",
+      "D246 A1 observed: expected application git tree verified, READY existing data reopening, authenticated local overlay tick15 paused one active/positioned journey. Baseline 6, idle 7, authenticated 7 numeric samples. Mean available 1834.74/1535.48/1592.04 MB; authenticated host private 43.67 MB, working set 136.51 MB, all Chrome 1398.35 MB; no paging input/output in authenticated samples. Build terminal success line and full HEAD, actual queue/custody not shown. No score credit. Next A2 read-only navigation sample."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",

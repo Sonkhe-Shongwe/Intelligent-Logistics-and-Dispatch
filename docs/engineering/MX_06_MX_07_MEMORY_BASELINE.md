@@ -68,3 +68,6 @@ Prepared numeric-only Windows sampler and consolidated stage/evidence matrix in 
 ## IC24 consolidated developer readiness
 
 [IC24](../continuation/INTEGRATION_CI_24_RESULT.json) PASS at exact CI79 application tree. Core publish/native parity and independent process recovery verified; Windows sampler parser/numeric smoke PASS only. Hosted 100 journeys and 60 advances p95 8.12 ms, preview 255.62 ms, compared with IC23 6.59 and 202.72 ms; not a matched physical benchmark. No actual RAM/physical claim. Owner routing deferral decision required before existing-core local testing; D245 unchanged. No weighted acceptance gain.
+
+
+D246 [A1 observed](../continuation/D246_PHYSICAL_A1_OBSERVATION.json): first real baseline/host/authenticated samples; no peak, physical scale or router acceptance. A2 navigation active.
