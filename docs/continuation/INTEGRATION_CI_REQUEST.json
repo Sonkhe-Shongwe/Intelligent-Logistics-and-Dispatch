@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-218",
-  "request_id": "INTEGRATION-CI-23",
-  "source_basis": "4b941ad641cbca3e9e75e30743d8cb6528bdce2a",
-  "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
-  "scope": "MX-07 current-source framework-dependent core publication and existing seven-content/five-core validator/native parity, existing locked compile, retained full integration and independent process checks. Application tree identical to CI71. No new dependencies, browser/provider traffic or owner/physical/release acceptance.",
+  "request_id": "INTEGRATION-CI-24",
+  "source_basis": "b682926d43e310f3379a97e9880ce868c16466a4",
+  "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
+  "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

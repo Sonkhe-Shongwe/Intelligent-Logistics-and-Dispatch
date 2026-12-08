@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX07-CI79-CONSUMED-CONSOLIDATED-INTEGRATION-READY",
-    "parent_sha": "55798029decb6fdcd787881d62044774c8d6fb0f",
+    "id": "MX07-CONSOLIDATED-INTEGRATION-CI24",
+    "parent_sha": "b682926d43e310f3379a97e9880ce868c16466a4",
     "date": "2026-12-08",
-    "scope": "Consume CI79; hosted memory implementation complete at scoped verification; prepare exact latest application publish, independent process and read-only sampler smoke verification.",
+    "scope": "Request current-source consolidated integration on CI79 app tree, with sampler verification; no owner or routing execution.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request exact INTEGRATION-CI-24 on CI79 application tree. Require core publish/native parity, full synthetic integration, independent process and sampler parser/numeric smoke; no new owner acceptance. On PASS route consolidated read-only physical entry only after explicit routing deferral/appropriate owner decision; keep D245 admission held.",
+    "next_action": "Consume exact INTEGRATION-CI-24. Require compile, P6_PUBLISH_PASS, full integration and independent process markers, TARGET_SAMPLER_PASS; on failure isolate actual stage, on PASS consolidate physical readiness and obtain appropriate routing disposition before owner-local read-only entry. D245 production routing hold unchanged. No physical or release credit.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -569,12 +569,12 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "VERIFIED",
-    "request_id": "INTEGRATION-CI-23",
+    "status": "REQUESTED",
+    "request_id": "INTEGRATION-CI-24",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "4b941ad641cbca3e9e75e30743d8cb6528bdce2a",
-    "source_tree": "316250768d82fd2274906f4f947aec1dc4d8e8fb",
+    "source_basis": "b682926d43e310f3379a97e9880ce868c16466a4",
+    "source_tree": "bf071483387015a9f6885edc08d88425fc5bac05",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -584,7 +584,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "bbee3121c0f81c74955f6900269693888fa2adc8",
+      "commit": "b682926d43e310f3379a97e9880ce868c16466a4",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
@@ -595,12 +595,7 @@
       "tested_head": "7488f7afdfe8cbad73c41de519275ef8970ed858",
       "run_id": 48068737751
     },
-    "result": "PASS",
-    "tested_head": "7488f7afdfe8cbad73c41de519275ef8970ed858",
-    "run_id": 48068737751,
-    "job_id": 147485586422,
-    "receipt": "docs/continuation/INTEGRATION_CI_23_RESULT.json",
-    "disposition": "PASS_CONSUMED_CONSOLIDATED_DEVELOPER_READINESS"
+    "scope": "Consolidated current-source verification on exact CI79 application subtree: locked compile, framework-dependent core publish and existing seven-content/five-core validator/native parity, retained full synthetic integration and independent process recovery, read-only Windows sampler parser/numeric smoke. No provider traffic, dependency change, physical or release acceptance."
   },
   "browser_ci": {
     "authority": "D-219",
