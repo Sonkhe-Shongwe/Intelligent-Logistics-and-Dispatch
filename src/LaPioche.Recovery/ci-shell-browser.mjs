@@ -1251,10 +1251,27 @@ try {
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===draftBefore,"MX03_NO_MATERIAL_WRITE");
         console.log("MX03_ASSISTED_PREPARATION_PASS");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
-        await click("opt-prepare");await waitExpr(idle+' && !document.getElementById("opt-results").hidden && !document.getElementById("opt-export").disabled',"PINNACLE_PREPARE_READ_ONLY");
+        const directBefore=await evaluate('Promise.all(["/api/planning/W1","/api/simulation/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(d=>JSON.stringify(d))');
+        const directExpected=await evaluate('fetch("/api/planning/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>{const o=d.orders.filter(x=>x.status==="Reserved"&&x.cases>x.allocated&&Number.isFinite(Date.parse(x.windowStart))&&Number.isFinite(Date.parse(x.windowEnd))&&Date.parse(x.windowEnd)>Date.parse(x.windowStart));return {start:new Date(Math.min(...o.map(x=>Date.parse(x.windowStart)))).toISOString(),end:new Date(Math.max(...o.map(x=>Date.parse(x.windowEnd)))).toISOString(),litresPer100:Number(document.getElementById("opt-rate").value),priceCents:Math.round(Number(document.getElementById("opt-price").value)*100)}})');
+        await evaluate('window.__directFetch=window.fetch;window.__directRequests=[];window.fetch=(path,options)=>{if(path==="/api/optimise/W1/preview")window.__directRequests.push(JSON.parse(options.body));return window.__directFetch(path,options)}');
+        const directTask=fullTask("T2_DIRECT_PREVIEW");
+        let directRequests;
+        try{
+            await click("opt-prepare");directTask.actions++;
+            await waitExpr(idle+' && !document.getElementById("opt-results").hidden && !document.getElementById("opt-export").disabled',"PINNACLE_PREPARE_READ_ONLY");
+            taskEnd(directTask);
+            directRequests=await evaluate('window.__directRequests');
+        }finally{await evaluate('window.fetch=window.__directFetch;delete window.__directFetch;delete window.__directRequests')}
+        need(Array.isArray(directRequests)&&directRequests.length===1&&Object.keys(directExpected).every(k=>directRequests[0][k]===directExpected[k]),"DIRECT_PREVIEW_INPUT_ORACLE");
+        const stamp=v=>v.slice(0,16).replace("T"," ");
+        const basis="Basis: "+stamp(directExpected.start)+" to "+stamp(directExpected.end)+" UTC · "+directExpected.litresPer100+" L/100 km · R"+(directExpected.priceCents/100).toFixed(2)+"/L (scenario).";
+        need(await evaluate('!document.getElementById("opt-config").open&&document.getElementById("opt-decision-detail").textContent.includes('+JSON.stringify(basis)+')&&document.getElementById("opt-decision-detail").getClientRects().length>0'),"DIRECT_PREVIEW_VISIBLE_BASIS");
         need(await evaluate('!document.getElementById("opt-confirm").checked && document.getElementById("opt-publish").disabled'),"PINNACLE_PREPARE_EXPLICIT_APPROVAL");
         need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===draftBefore,"PINNACLE_PREPARE_NO_MUTATION");
+        need(await evaluate('Promise.all(["/api/planning/W1","/api/simulation/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(d=>JSON.stringify(d))')===directBefore,"DIRECT_PREVIEW_READ_ONLY");
+        taskReceipt(directTask);
         need(await evaluate('(()=>{const e=document.getElementById("opt-start");e.dispatchEvent(new Event("input"));return document.getElementById("opt-results").hidden&&document.getElementById("opt-publish").disabled&&!document.getElementById("opt-confirm").checked})()'),"PINNACLE_PREPARE_INPUT_INVALIDATION");
+        need(await evaluate('document.getElementById("opt-decision-detail").textContent===""'),"DIRECT_PREVIEW_BASIS_CLEARED");
         const e1PreviewStart=performance.now();
         need(await evaluate('document.getElementById("opt-results").hidden && document.getElementById("opt-step-demand").getAttribute("aria-current")==="step"'),"OP_OPT_INITIAL_STEP");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");

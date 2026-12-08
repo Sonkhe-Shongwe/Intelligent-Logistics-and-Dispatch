@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-91",
+  "result": "PASS",
+  "tested_head": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
+  "tested_tree": "4656b1a9ccaacae57c6ee6a27e3539557a5e9db6",
+  "source_basis": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
+  "source_tree": "ff0760def8f194ef455b17397a62fa737b531b30",
+  "run_id": 48125558284,
+  "job_id": 147687468272,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "restore": "PASS",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "full_tasks": [
+    {
+      "task": "T1_TOWER",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 126,
+      "oracleMs": 46,
+      "result": "PASS"
+    },
+    {
+      "task": "T1_JOURNEY",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 2,
+      "focusSetup": 1,
+      "approvals": 0,
+      "elapsedMs": 235,
+      "oracleMs": 78,
+      "result": "PASS"
+    },
+    {
+      "task": "T2_PREPARE_PUBLISH",
+      "actions": 3,
+      "fields": 4,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 1,
+      "elapsedMs": 940,
+      "oracleMs": 205,
+      "result": "PASS"
+    },
+    {
+      "task": "T3_INCIDENT",
+      "actions": 6,
+      "fields": 1,
+      "assignments": 4,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 2,
+      "elapsedMs": 899,
+      "oracleMs": 81,
+      "result": "PASS"
+    },
+    {
+      "task": "T4_DEMAND",
+      "actions": 2,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 57,
+      "oracleMs": 228,
+      "result": "PASS"
+    },
+    {
+      "task": "T5_EXPORT",
+      "actions": 1,
+      "fields": 0,
+      "assignments": 0,
+      "tabs": 0,
+      "focusSetup": 0,
+      "approvals": 0,
+      "elapsedMs": 6,
+      "oracleMs": 43,
+      "result": "PASS"
+    }
+  ],
+  "visual": {
+    "captured": 23,
+    "expected": 23,
+    "reviewed": [
+      "tower-active-1366x768"
+    ],
+    "observation": "Selected truck context displays next virtual tick 110 and 106 virtual minutes remaining at committed tick 4; existing management action remains visible."
+  },
+  "visual_audit": {
+    "states": 14,
+    "observations": 418,
+    "below_target": 0,
+    "unknown": 0,
+    "disabled": 27,
+    "native": 4,
+    "no_sampled_text": 4
+  },
+  "native_page_zoom": {
+    "reflow": 5,
+    "keyboard": 5,
+    "controls": 9,
+    "minText": 6.82,
+    "reducedMotion": true,
+    "readOnly": true,
+    "result": "PASS"
+  },
+  "server_oracles": [
+    "operational",
+    "scale",
+    "multi",
+    "isolated zoom"
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 68.7791304347826,
+    "delta_overall_pp": 0
+  },
+  "limitations": "T1_TOWER one scripted selection versus two for detailed path, exact goal read-only milestone; not matched human improvement or a timing benchmark. Detailed route remains. Other tasks retain their prior scope. Only one current capture inspected. No new E1-04/E8-01 credit.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_TOWER_INSPECTION",
+  "artifacts": 0
+}

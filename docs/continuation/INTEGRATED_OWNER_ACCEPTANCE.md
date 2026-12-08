@@ -151,3 +151,6 @@ Developer-side full current-variant scripted T1–T5 instrumentation is now sour
 
 
 [CI90](BROWSER_CI_90_RESULT.json) verifies all five current scripted tasks, not matched human tasks. Direct tower next-milestone refinement source ready, no change to owner acceptance criteria or activation. Full matched baseline and physical/owner gates remain held.
+
+
+[CI91](BROWSER_CI_91_RESULT.json) verifies the direct one-action tower read-only milestone and retains the detailed action desk. Direct dispatch preview assumptions disclosure and separate preparation measurement source ready; no new owner execution or matched human acceptance.

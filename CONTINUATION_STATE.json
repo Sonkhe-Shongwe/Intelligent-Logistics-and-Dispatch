@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DIRECT-TOWER-INSPECTION-CI91",
-    "parent_sha": "7ab188c2347280ebc9885dd28e5bf76d7393e7d5",
+    "id": "PACKAGE-02-CI91-CONSUMED-DISPATCH-BASIS",
+    "parent_sha": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
     "date": "2026-12-08",
-    "scope": "Request hosted verification of direct tower inspection refinement after CI90 consumption.",
+    "scope": "CI91 one-action tower inspection accepted at scripted task scope; direct preview assumptions disclosure and independent zero-entry read-only path measurement source ready.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-DIRECT-TOWER-INSPECTION",
+    "id": "PACKAGE-02-DIRECT-DISPATCH-PREVIEW-BASIS",
     "status": "READY",
-    "scope": "Expose committed next milestone in existing selected-journey tower context, reuse shared milestone projection and preserve explicit action desk. Verify one-action read-only inspection against server due tick and retain prior detailed navigation.",
-    "next_action": "Reconcile CI91 first-attempt outcome, six full-task receipts and retained checks; inspect active tower capture and exact committed milestone/clear-selection behaviour. No matched human credit.",
+    "scope": "Show exact comparison horizon and cost assumptions after advanced settings collapse; measure direct read-only Prepare path and preserve full assisted publication and explicit approval tests.",
+    "next_action": "Request eligible Browser CI92 against changed source. Reconcile seven scripted records, exact direct request/visible assumptions and read-only parity, clear-on-edit, retained assisted publication and browser suite. Inspect both comparison captures; retain first-view thresholds. No human acceptance.",
     "read": [
+      "docs/continuation/BROWSER_CI_91_RESULT.json",
       "docs/continuation/BROWSER_CI_90_RESULT.json",
       "docs/continuation/BROWSER_CI_89_RESULT.json",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -203,7 +204,9 @@
       "CI90 requested after CI89 terminal consumption and public standard runner/no conflicting run verification.",
       "CI90 first attempt PASS all five full scripted tasks (T1 2 actions/197ms, T2 3/867ms and four assignments, T3 6/1131ms, T4 2/45ms, T5 1/2ms), 64/48 retained, 14 visual states. No score change.",
       "Added existing journeyMilestone projection to tower context and separate one-action inspection with exact server due tick/remaining minutes and read-only parity, clear-selection guard; retained detailed path and safety approvals. UI JS and adapted test syntax PASS, C#/runtime pending.",
-      "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification."
+      "CI91 requested after CI90 consumption and fresh public standard runner/no competing run verification.",
+      "CI91 exact first attempt PASS, T1_TOWER 1 action/126ms/46ms subsequent oracle, T1_JOURNEY 2 actions/235ms; 64/48 retained, 14 visual states, actual active tower image inspected. No score change.",
+      "Added exact accepted preview basis to existing comparison decision paragraph; direct one-action zero-field read-only Prepare observation with independent window/rate/price request parity, visible collapsed settings basis, planning/simulation parity and cleared stale basis. Retained full assisted publish path. UI JS and adapted browser JS syntax PASS; runtime pending."
     ],
     "history": {
       "commit": "03428c2f6c4aa4791f71ada4f2fc74c36b389623",
@@ -591,7 +594,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-91",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -617,7 +620,13 @@
       "tested_head": "c3880d7407338baf05e5b9fef396ef3ade295f92",
       "run_id": 48123946115
     },
-    "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved."
+    "scope": "Direct committed tower milestone and one-action read-only inspection oracle, retained detailed journey route and all five full scripted tasks; previous accessibility and regression contracts preserved.",
+    "result": "PASS",
+    "tested_head": "2974a622f3b6b4235eacf2feaff8a41b0dc8ea05",
+    "run_id": 48125558284,
+    "job_id": 147687468272,
+    "receipt": "docs/continuation/BROWSER_CI_91_RESULT.json",
+    "disposition": "PASS_CONSUMED_TOWER_INSPECTION"
   },
   "milestone_ci": {
     "authority": "D-220",
