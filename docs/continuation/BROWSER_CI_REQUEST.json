@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-81",
-  "source_basis": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
-  "source_tree": "88d6a367ae441b912020c477a50d2714abe20bff",
-  "scope": "Retained synthetic browser suite plus exact 12-link/one-settings decorative icon contract and tower selection-before-context action, trusted Tab/Enter exact journey navigation and unchanged server snapshot. Actual synthetic captures reviewed separately. No new provider, dependency, owner or physical acceptance.",
+  "request_id": "BROWSER-CI-82",
+  "source_basis": "ff4efbb24d0f48bec83130822430c029ef575a7e",
+  "source_tree": "3c7d82c6a5a7d9685df28c379aecffbc636873a0",
+  "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

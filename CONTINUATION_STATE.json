@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-SOURCE",
-    "parent_sha": "86c210392403b803dffe8e91644c92af29c31fad",
+    "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-CI82",
+    "parent_sha": "ff4efbb24d0f48bec83130822430c029ef575a7e",
     "date": "2026-12-08",
-    "scope": "CI81 consumed exact PASS, four actual captures inspected; tower primary action priority and trusted location drill regression source ready; runtime pending.",
+    "scope": "CI82 exact-source runtime verification requested; no earned acceptance.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-VERIFY",
     "status": "READY",
     "scope": "First-view planning action and context-led hierarchy, retained read-only location/analytics workflow. Package 02 remains active.",
-    "next_action": "Verify exact new source using one eligible Browser CI82. Require all retained markers plus MX_DEMO_PLAN_FIRST_VIEW_PASS and MX_DEMO_LOCATION_KEYBOARD_PASS; inspect new tower captures. Continue integrated accessibility/domain gaps without owner tests.",
+    "next_action": "Reconcile first-attempt CI82 exact source and all retained/new markers; inspect actual tower captures and diagnose any failures. Continue highest-value accessibility/domain gaps, no routine owner tests.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
@@ -196,7 +196,8 @@
     ],
     "after": [
       "CI81 exact PASS at 86c210392403b803dffe8e91644c92af29c31fad; 64 focused contracts, 48 groups, 21 captures/4 inspected; icons and trusted journey transition verified. No acceptance credit.",
-      "Moved planning action before exception inbox; contextual location becomes primary and general planning demoted when selection exists; retained route, permission and material command contracts. Added first-view, read-only planning and trusted location analytics tests. Adapted JS syntax PASS only; exact Node/C# runtime pending."
+      "Moved planning action before exception inbox; contextual location becomes primary and general planning demoted when selection exists; retained route, permission and material command contracts. Added first-view, read-only planning and trusted location analytics tests. Adapted JS syntax PASS only; exact Node/C# runtime pending.",
+      "CI82 requested using existing standard public Windows runner, zero conflicting active runs. No paid fallback."
     ],
     "history": {
       "commit": "86c210392403b803dffe8e91644c92af29c31fad",
@@ -584,12 +585,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-81",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-82",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
-    "source_tree": "88d6a367ae441b912020c477a50d2714abe20bff",
+    "source_basis": "ff4efbb24d0f48bec83130822430c029ef575a7e",
+    "source_tree": "3c7d82c6a5a7d9685df28c379aecffbc636873a0",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,7 +600,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "fd4f936c60cbaea83c71e1e30f217b09e75edb89",
+      "commit": "ff4efbb24d0f48bec83130822430c029ef575a7e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -610,13 +611,7 @@
       "tested_head": "86c210392403b803dffe8e91644c92af29c31fad",
       "run_id": 48102832599
     },
-    "scope": "Retained synthetic browser suite plus exact 12-link/one-settings decorative icon contract and tower selection-before-context action, trusted Tab/Enter exact journey navigation and unchanged server snapshot. Actual synthetic captures reviewed separately. No new provider, dependency, owner or physical acceptance.",
-    "result": "PASS",
-    "tested_head": "86c210392403b803dffe8e91644c92af29c31fad",
-    "run_id": 48102832599,
-    "job_id": 147606476913,
-    "receipt": "docs/continuation/BROWSER_CI_81_RESULT.json",
-    "disposition": "PASS_CONSUMED_DEMO_CONTEXT"
+    "scope": "Retained browser suite plus first-view tower planning action at 1366/1024x600, read-only planning navigation without implicit approval, one contextually emphasised action, trusted Tab/Enter location drill to exact analytics focus and unchanged server facts. No provider, dependency, owner or physical acceptance."
   },
   "milestone_ci": {
     "authority": "D-220",
