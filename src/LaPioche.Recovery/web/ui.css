@@ -567,3 +567,29 @@ body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch)>.s
 body[data-inventory-enabled="true"].workbench-active :is(#recovery,#dispatch)>.section-head h2{font-size:1.05rem;margin:0}
 body[data-inventory-enabled="true"] #resources .resource-records td{overflow-wrap:break-word}
 body[data-inventory-enabled="true"] #resources .resource-records th:first-child,body[data-inventory-enabled="true"] #resources .resource-records td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* MX-01: narrow operational layout, readable controls and visible keyboard focus. */
+body[data-inventory-enabled="true"] :is(input:not([type="checkbox"]),select){max-width:100%;min-width:0}
+body[data-inventory-enabled="true"] .table-scroll{min-width:0;max-width:100%;overflow-x:auto}
+body[data-inventory-enabled="true"] .sidebar :is(a,summary):focus-visible{outline:3px solid #bddbff;outline-offset:2px}
+body[data-inventory-enabled="true"] .resource-row-link:not(:disabled){text-decoration-thickness:1px}
+@media(max-width:850px){
+  body[data-inventory-enabled="true"] .sidebar{padding:.55rem .65rem}
+  body[data-inventory-enabled="true"] .sidebar .workspace{margin:.2rem .3rem .45rem}
+  body[data-inventory-enabled="true"] .sidebar nav{gap:.25rem}
+  body[data-inventory-enabled="true"] .sidebar .nav-group{margin:0}
+  body[data-inventory-enabled="true"] .sidebar :is(.workspace-state,#demo-disclosure){margin-top:.45rem;padding-top:.35rem}
+  body[data-inventory-enabled="true"] .sidebar .side-note{margin:.45rem 0}
+  body[data-inventory-enabled="true"] :is(main,#protected,.panel,.section-head,.workbench-header-actions){min-width:0;max-width:100%}
+  body[data-inventory-enabled="true"] .section-head{flex-wrap:wrap}
+  body[data-inventory-enabled="true"] .workbench-header-actions{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  body[data-inventory-enabled="true"] .top{flex-wrap:wrap;padding:.5rem;gap:.35rem}
+  body[data-inventory-enabled="true"] .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-inventory-enabled="true"] .sidebar .nav-group{min-width:0}
+  body[data-inventory-enabled="true"] :is(.metrics,.bi-briefing,#analytics .bi-metrics,.availability,.resource-inspection,.journey-modes){grid-template-columns:minmax(0,1fr)}
+  body[data-inventory-enabled="true"] :is(.inventory-form,.directory-facets,.workbench-modes,.tower-map-tools){flex-wrap:wrap;min-width:0}
+  body[data-inventory-enabled="true"] :is(.inventory-form label,.directory-facets label,.workbench-modes button){min-width:0;max-width:100%;flex-basis:100%}
+  body[data-inventory-enabled="true"] :is(.panel,.metric,.section-head,.sidebar){overflow-wrap:anywhere}
+}

@@ -113,7 +113,7 @@ internal static class CiShellBrowser
             if(operational){
                 foreach(var line in lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)||x.StartsWith("P5_BROWSER_MAP_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)))Console.WriteLine(line);
                 // Bounded, explicit synthetic-only visual evidence; never relay arbitrary browser output.
-                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768","tower-location-1366x768","settings-1366x768"};
+                var visualTags=new[]{"tower-1366x600","tower-1024x600","planning-comparison-1366x768","journey-single-1366x768","resources-1366x768","analytics-1366x768","planning-decision-1366x768","tower-active-1366x768","analytics-demand-1366x768","tower-location-1366x768","settings-1366x768","settings-760x768","resources-760x768","analytics-760x768","planning-comparison-760x768","journey-single-760x768"};
                 foreach(var line in lines.Where(x=>x.StartsWith("D243_VISUAL_LAYOUT ",StringComparison.Ordinal)).Take(2))
                     if(line.Length<=400&&line.All(c=>c>=32&&c<=126))Console.WriteLine(line);
                 var visualCount=0;
@@ -135,6 +135,24 @@ internal static class CiShellBrowser
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
                 RelayE1Baseline(lines,false);
                 RelayTrustedResourceInput(lines);
+                foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS"}){
+                    if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("MX01_FIXED_MARKER");
+                    Console.WriteLine(marker);
+                }
+                const string mxPrefix="MX01_ACCESSIBILITY ";
+                var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
+                if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");
+                using(var mxJson=JsonDocument.Parse(mxRecords[0][mxPrefix.Length..])){
+                    var v=mxJson.RootElement;
+                    var keys=new[]{"coreContrast","keyboard","reducedMotion","reflow320","zoomEquivalent683","checked"};
+                    if(v.ValueKind!=JsonValueKind.Object||!v.EnumerateObject().Select(x=>x.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(keys.OrderBy(x=>x,StringComparer.Ordinal))||
+                       !v.GetProperty("coreContrast").TryGetDouble(out var contrast)||!double.IsFinite(contrast)||contrast<4.5||contrast>21||
+                       v.GetProperty("keyboard").ValueKind!=JsonValueKind.True||v.GetProperty("reducedMotion").ValueKind!=JsonValueKind.True||
+                       !v.GetProperty("reflow320").TryGetInt32(out var reflow)||reflow<0||reflow>5||
+                       !v.GetProperty("zoomEquivalent683").TryGetInt32(out var zoom)||zoom<0||zoom>5||v.GetProperty("checked").GetInt32()!=5)
+                       throw new InvalidOperationException("MX01_ACCESSIBILITY_SCHEMA");
+                    Console.WriteLine(mxPrefix+JsonSerializer.Serialize(new{coreContrast=contrast,keyboard=true,reducedMotion=true,reflow320=reflow,zoomEquivalent683=zoom,checked=5}));
+                }
                 return;
             }
             foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_PASS B",StringComparison.Ordinal)||x.StartsWith("D203_SHELL_HELD ",StringComparison.Ordinal)||x.StartsWith("D221_DIRECTORY_PASS ",StringComparison.Ordinal)||x.StartsWith("D222_FLEET_PASS ",StringComparison.Ordinal)||x.StartsWith("D223_OVERVIEW_PASS ",StringComparison.Ordinal)||x.StartsWith("D224_NAVIGATION_PASS ",StringComparison.Ordinal)||x.StartsWith("D225_CUSTOMER_PASS ",StringComparison.Ordinal)))Console.WriteLine(line);

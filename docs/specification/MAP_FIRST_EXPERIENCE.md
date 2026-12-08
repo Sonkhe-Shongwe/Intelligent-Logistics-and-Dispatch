@@ -75,3 +75,5 @@ Slice 59 source unifies shared visual primitives for the operational shell; [des
 CI50 accepted E2-02 shared primitives; [slice 60](../engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md) aligns Settings header and navigation affordance; fresh evidence pending.
 
 CI51 bounded workspace coherence verified; wide workbench images reviewed; narrow actual workbench review remains. [Receipt](../continuation/BROWSER_CI_51_RESULT.json) and [macro plan](../continuation/MACRO_EXECUTION_V2.md). No full aesthetic/physical acceptance.
+
+[MX-01 integrated package](../engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md): narrow responsive refinements, explicit active journey selection continuity and expanded verification. No new runtime acceptance yet.

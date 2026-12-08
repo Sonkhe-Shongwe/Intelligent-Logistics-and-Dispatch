@@ -119,12 +119,12 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
 | E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | PASS | 2.40 / 0.96 | [CI50](continuation/BROWSER_CI_50_RESULT.json) |
-| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | ACTIVE | 2.40 / 0.96 | [CI51](continuation/BROWSER_CI_51_RESULT.json) bounded PASS; actual narrow workbench captures pending in MX-01 |
-| E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
+| E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
 | E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
-| E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
 | E3-02 Component boundaries | Separate workspace responsibilities in reviewed stack or approved alternative; no duplicate runtime, route parity. | OPEN | 2.40 / 0.96 | Evidence pending |
-| E3-03 State continuity | Verify cross-workspace selection, back/forward, deep links, refresh and scoped context. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-03 State continuity | Verify cross-workspace selection, back/forward, deep links, refresh and scoped context. | SOURCE_READY | 2.40 / 0.96 | [MX-01](engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md); individual runtime/evidence pending |
 | E3-04 Failure contracts | Verify stale, cancelled, loading, denied and unavailable responses cannot overwrite or leak current authorised state. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E3-05 Migration and regression | Locked build, changed-workflow regression and non-destructive rollback preserving existing records. | OPEN | 2.40 / 0.96 | Evidence pending |
 | E4-01 Routing admission | Exact approved R0 engine/provider, rights, restrictions, retention and typed directed geometry contract. | OPEN | 3.60 / 1.44 | Evidence pending |
@@ -161,9 +161,9 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | CI51 bounded verification and documentation consolidation; no new scored exit |
 | Active package | [MX-01 unified operational experience](continuation/MACRO_EXECUTION_V2.md), E2-03/E2-04/E3-01/E3-03, potential +3.84 overall pp |
-| Current steps | E2-03 runtime PASS, wide captures reviewed; narrow actual workbench renders outstanding. E2-04 accessibility and E3-01/E3-03 shell/continuity work next |
+| Current steps | Four integrated source/verification changes ready; actual narrow renders, accessibility audit and shell/history runtime pending |
 | Movement | Original 69.5652%, Pinnacle 25.60%, E1 60%, E2 40%, E3 0%, overall 51.9791% unchanged (+0.00 pp); no rebaseline |
-| Source and verification | CI51 PASS at exact application, 48 groups, three oracles, six actual images reviewed; no product source changes in cleanup |
+| Source and verification | CI51 consumed; MX-01 source ready, fresh verification required; 16 intended capture targets |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

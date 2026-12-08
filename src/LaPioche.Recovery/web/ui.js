@@ -1114,8 +1114,19 @@ function focusJourneyControl(id){
     if(location.hash==="#simulation")focus();
     else {window.addEventListener("hashchange",focus,{once:true});location.hash="#simulation";}
 }
+// Explicit inspection shares the authorised active journey across the tower and desk.
+// Do not promote published, closed or unavailable assignments into a live map selection.
+function syncActiveJourneySelection(id){
+    if(!inventoryEnabled||current!=="ready"||!towerActiveJourneys().some(x=>x.plan===id))return;
+    if(![...$("tower-journey").options].some(o=>o.value===id))renderTowerContext(null);
+    if([...$("tower-journey").options].some(o=>o.value===id)){
+        $("tower-journey").value=id;$("geo-node").value="";
+        if(geography&&!$("intelligence").hidden)renderGeography();
+    }
+}
 function selectJourneyControl(j){
     if(!j)return;
+    syncActiveJourneySelection(j.plan);
     if(j.multiRoute){$("multi-route").value=j.plan;multiControls();focusJourneyControl("multi-route");}
     else {$("sim-journey").value=j.plan;clearJourneyDraft();simActions();focusJourneyControl("sim-journey");}
 }
@@ -1625,7 +1636,7 @@ if(inventoryEnabled){
     $("sim-geo-close").addEventListener("click",closeJourneyGeography);
     window.addEventListener("hashchange",()=>{if(location.hash!=="#simulation"&&!$("sim-geo-panel").hidden)closeJourneyGeography();});
     window.addEventListener("offline",()=>{if(!$("sim-geo-panel").hidden){closeJourneyGeography();$("sim-geo-state").textContent="Connectivity lost. Local schematic available.";}});
-    $("sim-map-inspect").addEventListener("click",()=>{const j=simulation&&journeyBoardRows().find(x=>x.plan===$("sim-map-select").value&&x.stage!=="Closed");if(!j)return;if(j.multiRoute){$("multi-route").value=j.plan;multiControls();focusJourneyControl("multi-route");return;}if($("sim-journey").value!==j.plan){$("sim-journey").value=j.plan;clearJourneyDraft();simActions();}focusJourneyControl("sim-journey");});
+    $("sim-map-inspect").addEventListener("click",()=>{const j=simulation&&journeyBoardRows().find(x=>x.plan===$("sim-map-select").value&&!["Closed","Cancelled"].includes(x.stage));if(j)selectJourneyControl(j);});
     $("sim-latest").addEventListener("click",()=>action(()=>loadReplay(null)));
     $("sim-older").addEventListener("click",()=>{if(replayBefore!==null)action(()=>loadReplay(replayBefore));});
     $("sim-backup-form").addEventListener("submit",ev=>{ev.preventDefault();if(!simulation||!$("sim-backup-confirm").checked)return;

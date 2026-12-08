@@ -407,6 +407,16 @@ try {
         await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
         await command("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
         await waitExpr(screenIs("analytics")+' && document.activeElement.id==="screen-title"',"OP_KEYBOARD");
+        // Separate shell identity and contrast checks, using synthetic browser only.
+        await evaluate('window.__mxShell=["workspace-nav","workspace-toolbar","clock-controls","tower-planning","committed-departure-queue"].map(id=>document.getElementById(id))');
+        const mxShell='(()=>{const ids=["workspace-nav","workspace-toolbar","clock-controls","tower-planning","committed-departure-queue"];return ids.every((id,i)=>document.querySelectorAll("#"+id).length===1&&document.getElementById(id)===window.__mxShell[i])&&document.getElementById("sim-clock-tick").textContent===document.getElementById("sim-tick").textContent})()';
+        const mxContrast=await evaluate('(()=>{const rgb=v=>v.match(/\\d+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05),nav=document.querySelector(".sidebar"),active=document.querySelector("#workspace-nav a[aria-current=page]"),title=document.getElementById("screen-title"),body=getComputedStyle(document.body),pairs=[[getComputedStyle(nav).color,getComputedStyle(nav).backgroundColor],[getComputedStyle(active).color,getComputedStyle(active).backgroundColor],[getComputedStyle(title).color,body.backgroundColor],["rgb(255,255,255)", "rgb(17,102,92)"]];return Math.floor(Math.min(...pairs.map(([a,b])=>ratio(a,b)))*100)/100})()');
+        need(Number.isFinite(mxContrast)&&mxContrast>=4.5,"MX01_CORE_CONTRAST");
+        await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+        need(await evaluate('(()=>{const e=document.getElementById("screen-title"),s=getComputedStyle(e);return matchMedia("(prefers-reduced-motion: reduce)").matches&&s.animationName==="none"&&s.transitionProperty==="none"&&s.scrollBehavior==="auto"})()'),"MX01_REDUCED_MOTION");
+        await command("Emulation.setEmulatedMedia",{features:[]});
+        need(await evaluate('(()=>{const e=document.getElementById("screen-title"),s=getComputedStyle(e);return document.activeElement===e&&s.outlineStyle==="solid"&&parseFloat(s.outlineWidth)>=2})()'),"MX01_KEYBOARD_FOCUS");
+
         for(const width of [1366,760]){
             await command("Emulation.setDeviceMetricsOverride",{width,height:768,deviceScaleFactor:1,mobile:false});
             for(const route of routes){
@@ -414,9 +424,23 @@ try {
                 need(await evaluate('document.documentElement.scrollWidth<=innerWidth+2 && document.querySelectorAll("#workspace-nav a[aria-current=page]").length===1'),"OP_REFLOW_"+route.toUpperCase());
                 need(await evaluate('(()=>{const b=getComputedStyle(document.body),nav=getComputedStyle(document.querySelector(".sidebar")),active=getComputedStyle(document.querySelector("#workspace-nav a[aria-current=page]"));return b.getPropertyValue("--accent").trim()==="#11665c"&&nav.backgroundColor==="rgb(16, 31, 50)"&&active.backgroundColor==="rgb(37, 71, 98)"&&active.borderLeftColor==="rgb(100, 197, 189)"})()'),"PINNACLE_SHARED_DESIGN_"+route.toUpperCase());
                 if(["recovery","dispatch"].includes(route))need(await evaluate('(()=>{const a=document.getElementById("workspace-toolbar"),b=document.getElementById("screen-title"),c=document.querySelector("#"+location.hash.slice(1)+" .section-head");return a.parentElement.id===location.hash.slice(1)+"-toolbar-slot"&&document.body.classList.contains("workbench-active")&&b.getBoundingClientRect().top>=0&&c.getBoundingClientRect().top<innerHeight-100})()'),"PINNACLE_SETTINGS_COMPACT_"+route.toUpperCase());
+                need(await evaluate(mxShell),"MX01_SHARED_SHELL_"+route.toUpperCase());
                 if(width===1366&&route==="recovery")await visualEvidence("settings-1366x768");
+                if(width===760&&route==="recovery"){await evaluate('document.getElementById("screen-title").scrollIntoView({block:"start"})');await visualEvidence("settings-760x768");}
             }
         }
+        // Audit equivalent reflow viewports separately from a real user-agent zoom test.
+        // Log exact counts, not a blanket accessibility pass; narrower failures leave E2-04 open.
+        const mxAudit={reflow320:0,zoomEquivalent683:0,checked:5};
+        for(const [width,key] of [[320,"reflow320"],[683,"zoomEquivalent683"]]){
+            await command("Emulation.setDeviceMetricsOverride",{width,height:768,deviceScaleFactor:1,mobile:false});
+            for(const route of ["intelligence","planning","resources","analytics","recovery"]){
+                await screen(route);
+                if(await evaluate('document.documentElement.scrollWidth<=innerWidth+2'))mxAudit[key]++;
+            }
+        }
+        console.log("MX01_ACCESSIBILITY "+JSON.stringify({coreContrast:mxContrast,keyboard:true,reducedMotion:true,...mxAudit}));
+        console.log("MX01_SHARED_SHELL_PASS");
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         await screen("directory");
         need(await evaluate('new Set([...document.querySelectorAll("#employees tr .identity-name")].slice(0,6).map(x=>x.textContent.trim().split(" ").at(-1))).size>=5'),"OP_DIVERSE_NAMES");
@@ -458,7 +482,7 @@ try {
         await click("resource-manage");need(await evaluate('document.getElementById("resource-vehicle-admin").open && document.getElementById("resource-vehicle").value==="VEH-01" && document.activeElement.id==="resource-vehicle"'),"OP_RESOURCE_EXACT_ADMIN_TARGET");
         await click("resource-mode-driver");need(await evaluate('!document.getElementById("resource-pane-driver").hidden && document.getElementById("resource-pane-vehicle").hidden && document.getElementById("resource-mode-driver-count").textContent==="0"'),"OP_RESOURCE_DRIVER_FOCUS");
         await click("resource-mode-vehicle");await click("resource-reset");
-        await evaluate('window.scrollTo(0,0)');await visualEvidence("resources-1366x768");need(await evaluate('document.getElementById("resource-mode-vehicle").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="resources-toolbar-slot"'),"OP_RESOURCE_FIRST_VIEW");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("resources-1366x768");await command("Emulation.setDeviceMetricsOverride",{width:760,height:768,deviceScaleFactor:1,mobile:false});await evaluate('document.getElementById("screen-title").scrollIntoView({block:"start"})');await visualEvidence("resources-760x768");await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("resource-mode-vehicle").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="resources-toolbar-slot"'),"OP_RESOURCE_FIRST_VIEW");
         need(await evaluate('(()=>{const row=document.querySelector("#resource-vehicles tr"),inspector=document.querySelector(".resource-inspection");return !!row&&row.getBoundingClientRect().bottom<innerHeight-55&&inspector.getBoundingClientRect().top<innerHeight-100&&inspector.getBoundingClientRect().left>row.getBoundingClientRect().left;})()'),"OP_RESOURCE_RECORDS_FIRST_VIEW");
         need(await evaluate('document.getElementById("resource-filter").value==="" && document.querySelectorAll("#resource-vehicles tr").length>1'),"OP_RESOURCE_FILTER_RESET");
         need(await evaluate('!document.getElementById("demo-disclosure").hidden&&document.getElementById("demo-disclosure").textContent.includes("Telemetry is simulated")'),"OP_IDENTITY_DISCLOSURE");
@@ -473,7 +497,7 @@ try {
         const choose=async(id,value)=>evaluate('(()=>{const e=document.getElementById('+JSON.stringify(id)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"));return e.value})()');
         need(await evaluate(text("bi-demand","360")+' && '+text("bi-delivered","0")+' && '+text("bi-infull","N/A")+' && '+text("bi-cost-km","N/A")),"OP_INITIAL_KPI");
         need(await evaluate('!document.getElementById("bi-pane-service").hidden && document.getElementById("bi-pane-cost").hidden && document.getElementById("bi-pane-recovery").hidden'),"OP_BI_SERVICE_FOCUS");
-        await evaluate('window.scrollTo(0,0)');await visualEvidence("analytics-1366x768");need(await evaluate('document.getElementById("bi-view-service").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="analytics-toolbar-slot"'),"OP_BI_FIRST_VIEW");
+        await evaluate('window.scrollTo(0,0)');await visualEvidence("analytics-1366x768");await command("Emulation.setDeviceMetricsOverride",{width:760,height:768,deviceScaleFactor:1,mobile:false});await evaluate('document.getElementById("screen-title").scrollIntoView({block:"start"})');await visualEvidence("analytics-760x768");await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("bi-view-service").getBoundingClientRect().top<innerHeight-60 && document.getElementById("workspace-toolbar").parentElement.id==="analytics-toolbar-slot"'),"OP_BI_FIRST_VIEW");
         need(await evaluate('(()=>{const row=document.querySelector("#bi-facility-bars .bi-demand-row"),bar=row?.querySelector(".bi-demand-outstanding");return !!row&&!!bar&&row.getBoundingClientRect().bottom<innerHeight-10&&bar.getBoundingClientRect().width>0;})()'),"OP_BI_CHART_FIRST_VIEW");
         need(await evaluate('(()=>{const host=document.querySelector(".bi-service-grid>.bi-columns"),card=host.firstElementChild;return card.getBoundingClientRect().width>=host.getBoundingClientRect().width-2})()'),"OP_BI_FULFILMENT_WIDTH");
         need(await evaluate('document.querySelectorAll("#bi-facility-bars .bi-demand-row").length>1 && document.querySelectorAll("#bi-facility-bars .bi-drill").length===document.querySelectorAll("#bi-facility-bars .bi-demand-row").length'),"OP_BI_RANKED_DEMAND");
@@ -540,6 +564,8 @@ try {
         await evaluate('window.scrollTo(0,0)');await visualEvidence("tower-location-1366x768");
         await click("geo-refresh");await waitExpr(idle+' && document.getElementById("geo-node").value==="Facility:NAT-FAC-001" && document.getElementById("tower-location-outstanding").textContent==="45" && !document.getElementById("tower-location-review").disabled',"OP_TOWER_LOCATION_REFRESH");
         await click("tower-location-review");await waitExpr(screenIs("analytics"),"OP_TOWER_FACILITY_DRILL");
+        await evaluate('history.back()');await waitExpr(screenIs("intelligence")+' && document.getElementById("geo-node").value==="Facility:NAT-FAC-001"',"MX01_LOCATION_BACK");
+        await evaluate('history.forward()');await waitExpr(screenIs("analytics")+' && document.getElementById("bi-facility").value==="NAT-FAC-001" && document.getElementById("bi-order-scope").value==="outstanding"',"MX01_SCOPE_FORWARD");
         need(await evaluate('document.getElementById("bi-facility").value==="NAT-FAC-001"&&document.getElementById("bi-order-scope").value==="outstanding"&&document.getElementById("bi-order-detail").open&&document.getElementById("bi-demand").textContent==="45"'),"OP_TOWER_FACILITY_EXACT_SCOPE");
         const e1DemandStart=performance.now();
         await screen("intelligence");await choose("geo-node","Customer:NAT-CUS-001");
@@ -620,7 +646,7 @@ try {
         e1Metric("prepare_publish","horizon_and_preview",e1PreviewStart,1,2);
         await screen("planning");await evaluate('window.scrollTo(0,0)');
         need(await evaluate('!document.getElementById("opt-config").open && document.getElementById("workspace-toolbar").parentElement.id==="planning-toolbar-slot" && document.getElementById("opt-strategy-cards").getBoundingClientRect().top<innerHeight-100'),"OP_COMPARISON_FIRST_VIEW");
-        await visualEvidence("planning-comparison-1366x768");
+        await visualEvidence("planning-comparison-1366x768");await command("Emulation.setDeviceMetricsOverride",{width:760,height:768,deviceScaleFactor:1,mobile:false});await evaluate('document.getElementById("screen-title").scrollIntoView({block:"start"})');await visualEvidence("planning-comparison-760x768");await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});await evaluate('window.scrollTo(0,0)');
         need(await evaluate('document.getElementById("opt-decision-title").textContent==="Comparable fuel estimates are equal" && document.getElementById("opt-decision-detail").textContent.includes("not actual savings")'),"OP_COMPARABLE_DECISION");
         need(await evaluate('(()=>{const d=document.getElementById("opt-decision-title"),c=document.getElementById("opt-strategy-cards"),rows=[...document.querySelectorAll("#opt-trips tr[data-order]")];return d.getBoundingClientRect().top<c.getBoundingClientRect().top&&rows.length>0&&rows.every(r=>r.cells[0].title===r.dataset.order&&r.cells[0].textContent.includes(r.dataset.order.slice(0,8))&&r.cells[1].textContent.includes(r.dataset.vehicle)&&r.cells[2].textContent.includes(r.dataset.driver))})()'),"OP_DECISION_AND_ALLOCATION_KEYS");
         need(await evaluate('!document.getElementById("opt-evidence").open && !document.getElementById("opt-open-allocation").disabled && !document.getElementById("opt-confirm").checked'),"OP_COMPARISON_PROGRESSIVE_EVIDENCE");
@@ -665,7 +691,7 @@ try {
         await evaluate('document.getElementById("sim-inspection").checked=true');await click("sim-start");
         await waitExpr(idle+' && '+text("sim-open","1")+' && document.querySelector("#sim-journeys").textContent.includes("Outbound")',"OP_JOURNEY_STARTED");
         need(await evaluate('!document.getElementById("journey-pane-single").hidden && document.getElementById("journey-pane-depart").hidden && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)), "OP_START_EXACT_FOCUSED");
-        await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("journey-pane-single").getBoundingClientRect().top<innerHeight-100 && document.getElementById("workspace-toolbar").parentElement.id==="simulation-toolbar-slot"'),"OP_JOURNEY_FIRST_VIEW");await visualEvidence("journey-single-1366x768");
+        await evaluate('window.scrollTo(0,0)');need(await evaluate('document.getElementById("journey-pane-single").getBoundingClientRect().top<innerHeight-100 && document.getElementById("workspace-toolbar").parentElement.id==="simulation-toolbar-slot"'),"OP_JOURNEY_FIRST_VIEW");await visualEvidence("journey-single-1366x768");await command("Emulation.setDeviceMetricsOverride",{width:760,height:768,deviceScaleFactor:1,mobile:false});await evaluate('document.getElementById("screen-title").scrollIntoView({block:"start"})');await visualEvidence("journey-single-760x768");await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});await evaluate('window.scrollTo(0,0)');
         need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Outbound") && document.getElementById("sim-reason").disabled===false && document.getElementById("sim-cases").disabled && document.getElementById("sim-replacement").disabled'),"OP_JOURNEY_CONTEXT_FIELDS");
         need(await evaluate('document.getElementById("sim-action-context").textContent.includes("Next scheduled milestone") && document.getElementById("sim-action-review").textContent.includes(document.getElementById("sim-journey").value.slice(0,8)) && document.getElementById("sim-action-review").textContent.includes("not committed")'),"OP_JOURNEY_MILESTONE_REVIEW");
         need(await evaluate('(()=>{const b=document.getElementById("sim-submit").getBoundingClientRect(),c=document.getElementById("sim-confirm").getBoundingClientRect();return b.bottom<=innerHeight&&c.top>=0&&c.bottom<=innerHeight})()'),"OP_JOURNEY_CONFIRMATION_FIRST_VIEW");
@@ -707,6 +733,13 @@ try {
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");
         need(await evaluate('document.getElementById("board-moving").textContent==="1" && document.getElementById("board-paused").textContent==="0"'),"OP_BOARD_COMMITTED_COUNTS");
         e1Metric("inspect_journey","context_to_exact_journey_desk",e1JourneyDeskStart,1,0);
+        const mxFacts=()=>evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))');
+        const mxBefore=await mxFacts();
+        await evaluate('history.back()');await waitExpr(screenIs("intelligence")+' && document.getElementById("tower-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_BACK");
+        await evaluate('history.forward()');await waitExpr(screenIs("simulation")+' && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_FORWARD");
+        await click("sim-refresh");await waitExpr(idle+' && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.getElementById("tower-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_REFRESH");
+        need(await mxFacts()===mxBefore&&await evaluate(mxShell),"MX01_SHELL_READ_ONLY_PARITY");
+        console.log("MX01_CONTEXT_CONTINUITY_PASS");
         await evaluate('document.querySelector("#sim-journeys .journey-row-link").click()');
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.activeElement.id==="sim-journey" && !document.getElementById("sim-confirm").checked'),"OP_BOARD_EXACT_INSPECT");
         await screen("intelligence");await choose("sim-speed","60");await click("sim-run");await screen("analytics");
@@ -718,6 +751,10 @@ try {
         await evaluate('document.getElementById("bi-duty").value="60";document.getElementById("bi-hourly").value="120";document.getElementById("bi-toll").value="50";document.getElementById("bi-reserve").value="1";document.getElementById("bi-recovery-cost").value="0";document.getElementById("bi-cost-confirm").checked=true');
         await click("bi-cost-save");await waitExpr(idle+' && document.getElementById("bi-cost-status").textContent.includes("recorded") && document.querySelectorAll("#bi-cost-versions tr").length===1',"OP_COST_SAVED");
         const costs=await csv("bi-export-costs");need(typeof costs==="string"&&costs.trim().split(/\r?\n/).length===2&&costs.includes('"120.00"')&&costs.includes('"0.00"'),"OP_COST_CSV");
+        // Full reload retains the authorised route, never an uncommitted confirmation.
+        const mxReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>mxReload,"MX01_DEEP_LINK_RELOAD");
+        await waitExpr(screenIs("analytics")+' && '+idle+' && !document.getElementById("bi-cost-confirm").checked && document.getElementById("bi-demand").textContent!=="—"',"MX01_DEEP_LINK_AUTHORISED");
+        console.log("MX01_DEEP_LINK_PASS");
         await click("logout");await waitExpr(visible("signin")+' && document.getElementById("protected").hidden && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("bi-lot").options.length===0 && document.getElementById("bi-export-orders").disabled && document.getElementById("geo-origin").options.length===0 && document.getElementById("geo-demand-rows").children.length===0 && document.getElementById("tower-journey").options.length===0 && document.getElementById("resource-facility").options.length===0 && document.getElementById("stock-filter-lot").options.length===0 && document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas")',"OP_LOGOUT_CLEAR");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.status)')===401,"OP_LOGOUT_DENIED");
         need(external===0&&exceptions===0,"OP_NETWORK_OR_JS_EXCEPTION");

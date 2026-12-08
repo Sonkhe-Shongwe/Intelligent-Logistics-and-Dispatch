@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MACRO-V2-DOCUMENT-CLEANUP-CI51",
-    "parent_sha": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
+    "id": "MX-01-INTEGRATED-SOURCE",
+    "parent_sha": "4fae6aff34f67c3a9d36540d544ffe423a59e729",
     "date": "2026-12-08",
-    "scope": "Focused documentation consolidation; CI51 consumed; no new scored exit or application source changes. MX-01 routed.",
+    "scope": "Four integrated source/evidence activities, runtime pending; no score movement.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-01-UNIFIED-OPERATIONAL-EXPERIENCE",
     "status": "READY",
     "scope": "Integrated E2-03/E2-04/E3-01/E3-03 work within D238–D244, existing stack/R0, no material scope or provider admission. Independent acceptance criteria retained.",
-    "next_action": "Execute MX-01 integrated package: capture remaining actual narrow workbench renders, verify accessibility states, shared clock/shell/selection and state continuity; combine compatible source work and tests into one existing R0 lane. Score four exits individually; potential +3.84 pp, current 51.9791%. Do not replay CI51 or owner-local holds. E1-04/E1-05 and physical/provider/release gates retained.",
+    "next_action": "Verify MX-01 integrated package in one existing browser lane: 16 capture targets including five narrow workspaces, bounded accessibility audit, shell identity, exact history/refresh/reload, existing regressions. Credit only individual demonstrated exits. No CI51 replay.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -194,15 +194,17 @@
       "docs/specification/REQUIREMENTS_TRACEABILITY.md",
       "docs/specification/MAP_FIRST_EXPERIENCE.md",
       "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md",
-      "docs/continuation/BROWSER_CI_51_RESULT.json"
+      "docs/continuation/BROWSER_CI_51_RESULT.json",
+      "docs/engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
       "CI51 PASS consumed: 48 groups, three oracles, 11 captures (six reviewed), bounded workbench and navigation verification. E2-03 actual narrow workbench captures open; no credit or rebaseline.",
-      "Macro execution v2.0 grouped 30 remaining activities (29.76 overall pp) under existing D238/D244. No additional authority, product source changes, owner local operation or new CI request. Next MX-01."
+      "Macro execution v2.0 grouped 30 remaining activities (29.76 overall pp) under existing D238/D244. No additional authority, product source changes, owner local operation or new CI request. Next MX-01.",
+      "MX-01 source ready: narrow reflow and captures, bounded WCAG-target audit, exact shared active selection and shell/history continuity assertions. No new acceptance; +3.84 pp potential."
     ],
     "history": {
-      "commit": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
+      "commit": "4fae6aff34f67c3a9d36540d544ffe423a59e729",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
