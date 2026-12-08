@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI84-COMPACT-NAV-SOURCE",
-    "parent_sha": "f21c244c181e053be2e234399ea80db441870f96",
+    "id": "PACKAGE-02-COMPACT-NAV-CI85",
+    "parent_sha": "871c9b25d155bda8e31ea211c3b60d28643efe49",
     "date": "2026-12-08",
-    "scope": "Actual native zoom CI84 PASS consumed, two images inspected; compact narrow navigation correction and retained keyboard oracle ready.",
+    "scope": "CI85 exact-source runtime and visual verification requested.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-COMPACT-NAV-VERIFY",
     "status": "READY",
     "scope": "Responsive workspace disclosure at narrow/zoom layout; preserve all 12 routes, access information, native keyboard return and read-only state.",
-    "next_action": "Request next eligible Browser CI85 on new application tree, require MX_ZOOM_COMPACT_NAV_PASS and all retained markers; inspect actual first-view zoom captures and evaluate E2-04/E8-02 remaining criteria. No owner test.",
+    "next_action": "Reconcile CI85 first attempt, exact source and retained markers; require MX_ZOOM_COMPACT_NAV_PASS and inspect both actual zoom captures. Diagnose failures and assess E2-04/E8-02 residual gaps, then continue integrated closure. No owner tests.",
     "read": [
       "docs/continuation/BROWSER_CI_84_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
@@ -196,7 +196,8 @@
     ],
     "after": [
       "CI84 exact first-attempt PASS, actual DPR=2, layout=675, outer=1366, scale=1; 5/5 native reflow and keyboard return, 8 sampled controls min 6.82, 23 captures, two native zoom screenshots inspected.",
-      "Observed initial viewport dominated by sidebar. Added narrow-only keyboard-operable menu disclosure, preserve desktop routes and access state, collapse on navigation, expand on return, restore heading on active route, verify first-view heading and menu toggle. Adapted JS parse PASS; runtime pending. No acceptance award."
+      "Observed initial viewport dominated by sidebar. Added narrow-only keyboard-operable menu disclosure, preserve desktop routes and access state, collapse on navigation, expand on return, restore heading on active route, verify first-view heading and menu toggle. Adapted JS parse PASS; runtime pending. No acceptance award.",
+      "CI85 requested on existing public standard runner, zero conflicting active runs; no paid fallback."
     ],
     "history": {
       "commit": "f21c244c181e053be2e234399ea80db441870f96",
@@ -584,12 +585,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-84",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-85",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
-    "source_tree": "028627335790b6ecac210d7d278d253e629cf312",
+    "source_basis": "871c9b25d155bda8e31ea211c3b60d28643efe49",
+    "source_tree": "b8f558ed4bca964199a715d45babb429f259d0f2",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -599,7 +600,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
+      "commit": "871c9b25d155bda8e31ea211c3b60d28643efe49",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -610,13 +611,7 @@
       "tested_head": "f21c244c181e053be2e234399ea80db441870f96",
       "run_id": 48109311606
     },
-    "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency.",
-    "result": "PASS",
-    "tested_head": "f21c244c181e053be2e234399ea80db441870f96",
-    "run_id": 48109311606,
-    "job_id": 147629645615,
-    "receipt": "docs/continuation/BROWSER_CI_84_RESULT.json",
-    "disposition": "PASS_CONSUMED_NATIVE_ZOOM_VISUAL_REFINEMENT_REQUIRED"
+    "scope": "Retained browser regression and actual native 200% zoom plus compact narrow navigation first-view heading, trusted return disclosure, current-route close/focus, menu toggle and 12 retained links; two actual zoom captures. No dependency, provider, schema, permission, owner or physical change."
   },
   "milestone_ci": {
     "authority": "D-220",

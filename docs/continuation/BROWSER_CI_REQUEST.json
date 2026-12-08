@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-84",
-  "source_basis": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
-  "source_tree": "028627335790b6ecac210d7d278d253e629cf312",
-  "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency.",
+  "request_id": "BROWSER-CI-85",
+  "source_basis": "871c9b25d155bda8e31ea211c3b60d28643efe49",
+  "source_tree": "b8f558ed4bca964199a715d45babb429f259d0f2",
+  "scope": "Retained browser regression and actual native 200% zoom plus compact narrow navigation first-view heading, trusted return disclosure, current-route close/focus, menu toggle and 12 retained links; two actual zoom captures. No dependency, provider, schema, permission, owner or physical change.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
