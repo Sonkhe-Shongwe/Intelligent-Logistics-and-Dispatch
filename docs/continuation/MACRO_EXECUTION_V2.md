@@ -37,3 +37,5 @@ CI55 consumed; E3-02/E3-05 accepted (+1.92 overall pp), E3 5/5 at tested revisio
 CI56 failure consumed: test-only newline portability defect before browser; CI57 requested following reproduced and corrected extraction. Prior acceptance 57.7391% retained. [Failure receipt](BROWSER_CI_56_RESULT.json).
 
 CI57 failed existing comparison first-view check; [receipt](BROWSER_CI_57_RESULT.json). E2-03 suspended (-0.96 overall pp) pending corrected actual capture review. CI58 requested with unchanged threshold and bounded diagnostics. E5-04 remains unaccepted; no blind retry or weakening criteria.
+
+CI58 consumed: E2-03 restored and E5-04 PASS (+2.40 overall pp), overall 59.1791%. E5-05 integrated test-only verification requested CI59; distinguish browser reload from process restart. E2-04 remains held. [Receipt](BROWSER_CI_58_RESULT.json).

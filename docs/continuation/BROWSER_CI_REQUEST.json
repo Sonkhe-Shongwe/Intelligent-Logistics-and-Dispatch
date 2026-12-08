@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-58",
-  "source_basis": "ddeca088ad1cb26c6af7493b8cc996fdd7297471",
-  "source_tree": "aaf13a352f99977ab18bc38ba646f3a8720d44aa",
-  "scope": "Restore compact comparison layout following CI57 regression; retain original threshold and full regression; capture comparison before assertion, relay bounded per-condition geometry and assisted marker even if later regression fails. Verify E2-03 reacceptance with actual captures and E5-04 independently.",
+  "request_id": "BROWSER-CI-59",
+  "source_basis": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
+  "source_tree": "b5b6fd34aad4daa5fb5cfae38eb7229d14ec13a4",
+  "scope": "E5-05 integrated assisted workflow: out-of-horizon unserved demand independent oracle, unchanged facts before approval, reload discards approval, explicit reapproval and single assisted publication, post-publication reload parity, duplicate fingerprint rejection and unchanged records; retained browser regression. Browser reload only, no host process restart claimed.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

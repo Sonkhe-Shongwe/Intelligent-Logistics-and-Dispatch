@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX03-CI57-LAYOUT-REGRESSION-CI58",
-    "parent_sha": "ddeca088ad1cb26c6af7493b8cc996fdd7297471",
+    "id": "MX03-CI58-CONSUMED-INTEGRATED-CI59",
+    "parent_sha": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
     "date": "2026-12-08",
-    "scope": "CI57 failure consumed; E2-03 suspended (-0.96 pp); checkbox moved into settings, exact layout diagnostics and pre-assertion capture added; CI58 requested.",
+    "scope": "CI58 PASS; E2-03 restored, E5-04 accepted; integrated assisted workflow browser tests added, CI59 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-03-INTELLIGENT-DISPATCH-AND-AUTOMATION",
     "status": "READY",
     "scope": "E5-04/E5-05 existing D238-D244; opt-in read-only automation, explicit material approvals, unchanged facts, restart/idempotency and unserved evidence. E2-04 remains held.",
-    "next_action": "Consume CI58 exact result; inspect individual geometry and actual planning desktop/narrow captures before restoring E2-03; assess E5-04 separately from E5-05; if failure use exact diagnostic evidence, no blind retry. E3 prior evidence retained.",
+    "next_action": "Consume CI59 exact result; assess E5-05 restart/idempotency/failure/unserved/full assisted workflow independently, explicitly distinguish browser reload from process restart. Continue MX-04 only on warranted acceptance or documented hold; E2-04 actual zoom and broader contrast remain held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -203,7 +203,8 @@
       "docs/engineering/MX_03_ASSISTED_PREPARATION.md",
       "docs/continuation/BROWSER_CI_55_RESULT.json",
       "docs/continuation/BROWSER_CI_56_RESULT.json",
-      "docs/continuation/BROWSER_CI_57_RESULT.json"
+      "docs/continuation/BROWSER_CI_57_RESULT.json",
+      "docs/continuation/BROWSER_CI_58_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -221,10 +222,11 @@
       "CI55 PASS, exact prior source, 48 groups, three server oracles, eight transport and seven projection actual Node cases, pinned CI54 UI rollback and restored current UI on same disposable server with unchanged records. E3-02/E3-05 accepted +1.92 overall pp; E3 5/5, Pinnacle 16/40 weighted 40.00%, overall 57.7391%.",
       "MX-03 integrated synthetic browser test added for coalesced latest input, stale response, refresh, view departure, unknown and denied responses, unchanged planning facts and manual fallback. Controller syntax parsed with imports stripped/wrapped; CI56 requested, newer automation source has no runtime credit.",
       "CI56 FAIL before browser: locked compile, JS syntax, 8 transport and 7 projection cases passed; LF-only marker extraction throws TypeError on CRLF, reproduced against exact source transformed to CRLF. Corrected complete-line extraction and marker validation; seven queue cases plus two newline variants and three malformed-marker cases pass in adapted JS harness for both LF and CRLF. No product changes or new credit; CI57 requested.",
-      "CI57 failed OP_COMPARISON_FIRST_VIEW after compile, 22 queue/request/projection cases, extraction validation, basic browser, four operational groups and assisted scenario traversal. New checkbox outside collapsed settings is sole HTML difference from CI55; exact failing clause unlogged, likely vertical displacement. Moved control inside existing disclosure, preserved threshold, added bounded layout metrics and pre-assertion screenshot; E2-03 suspended pending actual visual reacceptance; Pinnacle 15/40 weighted 37.60%, overall 56.7791%. CI58 requested."
+      "CI57 failed OP_COMPARISON_FIRST_VIEW after compile, 22 queue/request/projection cases, extraction validation, basic browser, four operational groups and assisted scenario traversal. New checkbox outside collapsed settings is sole HTML difference from CI55; exact failing clause unlogged, likely vertical displacement. Moved control inside existing disclosure, preserved threshold, added bounded layout metrics and pre-assertion screenshot; E2-03 suspended pending actual visual reacceptance; Pinnacle 15/40 weighted 37.60%, overall 56.7791%. CI58 requested.",
+      "CI58 PASS exact tree; 22 focused contract cases, 48 retained groups, three server oracles, 16 captures; actual planning desktop/narrow and allocation screenshots reviewed. Comparison top 645.65625<668, configuration closed, toolbar correct, assisted control hidden. E2-03 restored +0.96, E5-04 accepted +1.44, overall 59.1791%, Pinnacle 17/40 weighted 43.60%. Added E5-05 integrated unserved, approval reset on reload, actual assisted publication and repeat fingerprint rejection/record parity probes; no production source change; controller parsed adapted JS. CI59 requested."
     ],
     "history": {
-      "commit": "d853bec77f7152ae4566e1fd4c238ee8b91116ad",
+      "commit": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -592,11 +594,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-58",
+    "request_id": "BROWSER-CI-59",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "ddeca088ad1cb26c6af7493b8cc996fdd7297471",
-    "source_tree": "aaf13a352f99977ab18bc38ba646f3a8720d44aa",
+    "source_basis": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
+    "source_tree": "b5b6fd34aad4daa5fb5cfae38eb7229d14ec13a4",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -606,16 +608,16 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "d853bec77f7152ae4566e1fd4c238ee8b91116ad",
+      "commit": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-57",
-      "receipt": "docs/continuation/BROWSER_CI_57_RESULT.json",
-      "result": "FAIL",
-      "tested_head": "d853bec77f7152ae4566e1fd4c238ee8b91116ad",
-      "run_id": 48046226605
+      "request_id": "BROWSER-CI-58",
+      "receipt": "docs/continuation/BROWSER_CI_58_RESULT.json",
+      "result": "PASS",
+      "tested_head": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
+      "run_id": 48047067781
     }
   },
   "milestone_ci": {

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-58",
+  "result": "PASS",
+  "tested_head": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
+  "tested_tree": "c650e6e79abbff55f536311abc2786cfd7660fc1",
+  "source_basis": "ddeca088ad1cb26c6af7493b8cc996fdd7297471",
+  "source_tree": "aaf13a352f99977ab18bc38ba646f3a8720d44aa",
+  "run_id": 48047067781,
+  "job_id": 147410857737,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "draft_queue_contract_cases": 7,
+  "layout": {
+    "configClosed": true,
+    "toolbarCorrect": true,
+    "cardsTop": 645.65625,
+    "viewportHeight": 768,
+    "assistedVisible": false,
+    "resultsVisible": true
+  },
+  "visual": {
+    "captured": 16,
+    "expected": 16,
+    "reviewed": [
+      "planning-comparison-1366x768",
+      "planning-comparison-760x768",
+      "planning-decision-1366x768"
+    ],
+    "finding": "Restored compact hierarchy, selected strategy and demand visible, no visible horizontal page overflow; existing CI53 other workspace captures retained."
+  },
+  "assisted_preparation": "PASS",
+  "retained_mx01_mx02": "PASS",
+  "accessibility": {
+    "coreContrast": 6.82,
+    "keyboard": true,
+    "reducedMotion": true,
+    "reflow320": 5,
+    "zoomEquivalent683": 5,
+    "checked": 5
+  },
+  "accepted": [
+    "E2-03_RESTORED",
+    "E5-04"
+  ],
+  "delta_overall_pp": 2.4,
+  "overall": 59.17913043478261,
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "additional_expenditure_zar": 0
+}
