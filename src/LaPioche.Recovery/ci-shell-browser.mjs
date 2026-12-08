@@ -540,6 +540,13 @@ try {
         need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
+        // Assisted path is an additional read-only check; keep the original E1 segment unchanged.
+        need(await evaluate('!document.getElementById("opt-prepare").disabled && document.getElementById("opt-results").hidden'),"PINNACLE_PREPARE_READY");
+        const draftBefore=await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))');
+        await click("opt-prepare");await waitExpr(idle+' && !document.getElementById("opt-results").hidden && !document.getElementById("opt-export").disabled',"PINNACLE_PREPARE_READ_ONLY");
+        need(await evaluate('!document.getElementById("opt-confirm").checked && document.getElementById("opt-publish").disabled'),"PINNACLE_PREPARE_EXPLICIT_APPROVAL");
+        need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===draftBefore,"PINNACLE_PREPARE_NO_MUTATION");
+        need(await evaluate('(()=>{const e=document.getElementById("opt-start");e.dispatchEvent(new Event("input"));return document.getElementById("opt-results").hidden&&document.getElementById("opt-publish").disabled&&!document.getElementById("opt-confirm").checked})()'),"PINNACLE_PREPARE_INPUT_INVALIDATION");
         const e1PreviewStart=performance.now();
         need(await evaluate('document.getElementById("opt-results").hidden && document.getElementById("opt-step-demand").getAttribute("aria-current")==="step"'),"OP_OPT_INITIAL_STEP");
         need(await evaluate('(async()=>{const d=await fetch("/api/planning/W1").then(r=>r.json());const o=d.orders[0];const local=s=>{const x=new Date(s);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,16)};document.getElementById("opt-start").value=local(o.windowStart);document.getElementById("opt-end").value=local(o.windowEnd);return true})()'),"OP_HORIZON");

@@ -94,3 +94,5 @@ The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution
 [Pinnacle slice 51](engineering/PINNACLE_MAP_FIRST_SLICE_51.md) source moves the shared clock above a larger map, retains network metrics below and focuses the contextual inbox. [CI39](continuation/BROWSER_CI_39_RESULT.json) verified seven baseline scripted segments on unchanged prior app. Slice 51 runtime and actual rendered review pending; no macro credit.
 
 [CI40 failure](continuation/BROWSER_CI_40_RESULT.json) rejected reduced initially visible map area; compact clock correction published source-only in [slice 51](engineering/PINNACLE_MAP_FIRST_SLICE_51.md). All original acceptance remains unchanged; no new metric credit pending hosted verification.
+
+[CI41](continuation/BROWSER_CI_41_RESULT.json) verified slice 51 after correction, 341 px visible at both 600 px viewport widths, all 48 groups/checks, seven metrics and three oracles. [Slice 52](engineering/PINNACLE_ASSISTED_DISPATCH_SLICE_52.md) adds assisted read-only preparation, source-only pending CI; original acceptance unchanged.

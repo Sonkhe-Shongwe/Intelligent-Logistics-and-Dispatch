@@ -474,6 +474,9 @@ function demandWindows(){
 function renderDispatchContext(){
     const demand=geography?.demand,resources=operationalResources,window=demandWindows();
     $("opt-use-demand").dataset.allowed=String(!!window&&!!geography);
+    const canPrepare=!!window&&!!demand?.length&&!!resources&&!!geography;
+    $("opt-prepare").dataset.allowed=String(canPrepare);
+    $("opt-prepare-status").textContent=!planningData||!demand||!resources?"Refresh workspace to load demand and resources.":!canPrepare?"No eligible reserved demand window to prepare.":"Ready to compare · "+demand.length+" unallocated orders · "+demand.reduce((n,o)=>n+o.cases,0)+" cases. Server screening determines feasibility.";
     $("opt-demand-context").textContent=!planningData||!demand||!resources?"Demand or resource facts unavailable. Refresh before relying on readiness.":demand.length+" unallocated reserved orders · "+demand.reduce((n,o)=>n+o.cases,0)+" cases · "+demand.filter(o=>o.state==="Scenario estimate available").length+" orders with scenario estimates · "+resources.vehicles.filter(v=>v.category==="Truck"&&v.eligible).length+" screened trucks · "+resources.drivers.filter(v=>v.eligible).length+" screened drivers. Shift, capacity and overlap validation still apply.";
     if(window&&geography&&!$("opt-start").value&&!$("opt-end").value){$("opt-start").value=localDateTime(window.start);$("opt-end").value=localDateTime(window.end);}
 }
@@ -506,7 +509,7 @@ function clearPlanning(message="Awaiting authorised planning"){
     for(const id of ["planning-orders","planning-shifts","planning-plans","planning-multi","order-customer","order-lot","order-source","order-cancel","shift-driver","plan-order","plan-vehicle","plan-trailer","plan-driver","plan-cancel","shipment-plan","planning-shipments"])$(id).replaceChildren();
     for(const id of ["planning-reserved","planning-published","planning-cost"])$(id).textContent="—";
     for(const id of planButtons){$(id).dataset.allowed="false";$(id).disabled=true;}
-    planningData=null;$("planning-order-search").value="";$("planning-order-scope").value="";$("planning-order-scope-status").textContent=message;$("planning-records-count").textContent="";$("planning-order-search").disabled=true;$("planning-order-scope").disabled=true;$("opt-use-demand").dataset.allowed="false";$("opt-demand-context").textContent="Awaiting current demand and resource facts.";$("planning-status").textContent=message;$("planning-feedback").textContent="";$("shipment-feedback").textContent="";
+    planningData=null;$("planning-order-search").value="";$("planning-order-scope").value="";$("planning-order-scope-status").textContent=message;$("planning-records-count").textContent="";$("planning-order-search").disabled=true;$("planning-order-scope").disabled=true;$("opt-use-demand").dataset.allowed="false";$("opt-prepare").dataset.allowed="false";$("opt-prepare-status").textContent="Awaiting current demand and resource facts.";$("opt-demand-context").textContent="Awaiting current demand and resource facts.";$("planning-status").textContent=message;$("planning-feedback").textContent="";$("shipment-feedback").textContent="";
 }
 async function loadPlanning(){
     if(!inventoryEnabled)return;
@@ -561,7 +564,9 @@ async function openGeographicMap(){
     }catch{if(valid()){closeGeographicMap();$("geo-map-state").textContent="Map renderer unavailable. Coordinate grid remains available.";}}
 }
 
+let optimiseRevision=0;
 function clearOptimiser(){
+    optimiseRevision++;
     optimisePreview=null;optimiseInputs=null;$("opt-evidence").open=false;$("opt-open-allocation").dataset.allowed="false";$("opt-config").open=true;$("opt-results").hidden=true;$("opt-strategy-cards").replaceChildren();$("opt-decision-title").textContent="Comparison unavailable";$("opt-decision-detail").textContent="";dispatchStep(0);$("opt-confirm").checked=false;$("opt-confirm").disabled=true;$("opt-review").textContent="Compare plans before allocating resources.";
     for(const id of ["opt-comparison","opt-trips","opt-unserved","opt-consolidation"])$(id).replaceChildren();
     $("opt-consolidation-panel").hidden=true;$("opt-consolidation-status").textContent="";$("multi-offer").replaceChildren();$("multi-publish").dataset.allowed="false";$("multi-publish-confirm").checked=false;
@@ -1503,6 +1508,7 @@ if(inventoryEnabled){
     $("tower-location-review").addEventListener("click",openTowerLocationOrders);
     $("tower-journey-action").addEventListener("click",()=>selectJourneyControl(towerActiveJourneys().find(j=>j.plan===$("tower-journey").value)));
     $("opt-use-demand").addEventListener("click",()=>{const window=demandWindows();if(!window||!geography)return;clearOptimiser();$("opt-start").value=localDateTime(window.start);$("opt-end").value=localDateTime(window.end);});
+    $("opt-prepare").addEventListener("click",()=>{if(busy||current!=="ready"||$("opt-prepare").dataset.allowed!=="true")return;const window=demandWindows();if(!window||!geography?.demand?.length||!operationalResources)return;clearOptimiser();$("opt-start").value=localDateTime(window.start);$("opt-end").value=localDateTime(window.end);$("optimise-form").requestSubmit($("opt-preview"));});
     $("opt-ready").addEventListener("change",()=>{$("opt-open-ready").dataset.allowed=String(!!$("opt-ready").value);controls();});
     $("opt-open-ready").addEventListener("click",()=>{
         if(!simulation)return;
@@ -1526,7 +1532,9 @@ if(inventoryEnabled){
     for(const id of ["opt-start","opt-end","opt-rate","opt-price"])$(id).addEventListener("input",clearOptimiser);
     $("optimise-form").addEventListener("submit",ev=>{ev.preventDefault();clearOptimiser();
         const body=readOptimiseInputs();if(!body){$("opt-feedback").textContent="Choose a valid horizon with an end after its start.";return;}
+        const revision=optimiseRevision;
         action(async()=>{await refreshToken();const r=await request("/api/optimise/W1/preview","POST",body);if(denied(r))return;
+            if(current!=="ready"||revision!==optimiseRevision||JSON.stringify(readOptimiseInputs())!==JSON.stringify(body)){if(current==="ready")$("opt-feedback").textContent="Inputs changed during comparison. Prepare a new draft.";return;}
             if(r.status!==200||!r.data?.result){$("opt-feedback").textContent="Cannot compare: "+(r.data?.outcome??"unavailable");return;}
             optimiseInputs=body;optimisePreview=r.data.result;$("opt-config").open=false;renderOptimiser();$("opt-feedback").textContent="Preview only. "+optimisePreview.provenance;});
     });

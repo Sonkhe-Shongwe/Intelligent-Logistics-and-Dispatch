@@ -525,3 +525,6 @@ body[data-inventory-enabled="true"].tower-active main{max-width:1500px}
 #tower-metrics .metric{box-shadow:none;background:#f8fafc;border-color:#d2dee8}
 @media(min-width:851px) and (max-width:1150px){.tower-grid{grid-template-columns:minmax(0,1fr) minmax(190px,215px)}}
 @media(max-width:850px){.tower-grid{grid-template-columns:1fr}#tower-clock-slot #clock-controls{display:flex;flex-wrap:wrap;gap:.45rem}#tower-clock-slot #clock-controls form{flex:1 1 180px}#tower-clock-slot #sim-pace-status{flex:1 1 160px}#tower-clock-slot .clock-help{flex:0 1 auto}.tower-map-surface #geo-basemap{height:clamp(300px,55vh,550px)}.tower-local #geo-map{min-height:250px}}
+
+/* Pinnacle slice 52: assisted read-only draft entry. */
+.dispatch-prepare{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;padding:.65rem .75rem;margin:.55rem 0;border:1px solid #bfd4d8;border-left:3px solid #16766c;background:#edf5f5;border-radius:7px}.dispatch-prepare>div{flex:1 1 280px;min-width:0}.dispatch-prepare h3{margin:0 0 .15rem;font-size:.92rem}.dispatch-prepare p{margin:.15rem 0;line-height:1.35;font-size:.76rem}.dispatch-prepare button{flex:none;min-height:36px;font-size:.8rem;background:#11665c;border-color:#11665c}.dispatch-prepare button:hover:not(:disabled){background:#0a4f47}
