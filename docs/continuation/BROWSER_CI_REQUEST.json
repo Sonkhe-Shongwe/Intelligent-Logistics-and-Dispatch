@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-89",
-  "source_basis": "24b4cafdace4d7d0794ae78e4b0a31fcaac816fb",
-  "source_tree": "e7d5b879ece42e21735ab49ff0e152b7a83abbe3",
-  "scope": "E2-04: fourteen-state rendered accessibility diagnostic census with retained CI88 keyboard and regression contracts; diagnostic evidence, not automatic acceptance.",
+  "request_id": "BROWSER-CI-90",
+  "source_basis": "4fde1ac908a52fc5f5b28b8161569664a6054a58",
+  "source_tree": "f320a78fff0f2ebae1d67b10185bf2b119197af4",
+  "scope": "T1–T5 complete current-variant scripted task observations and independent outcome assertions, retained seven segment measures, 14 accessibility states, 64 focused and 48 browser groups; no matched human acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
