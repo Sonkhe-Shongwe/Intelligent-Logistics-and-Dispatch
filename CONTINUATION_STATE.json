@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX07-IC23-CONSUMED-ROUTING-DECISION-BOUNDARY",
-    "parent_sha": "7488f7afdfe8cbad73c41de519275ef8970ed858",
+    "id": "MX06-D245-VALHALLA-FEASIBILITY-DISTRIBUTION-HOLD",
+    "parent_sha": "79e66cd98220e9344bade2f93ef4ef68e632fae9",
     "date": "2026-12-08",
-    "scope": "Integration CI23 PASS consumed; same application subtree as CI71, actual core publish and independent integration/recovery verified. Consolidated owner handoff prepared; specific routing feasibility decision recommended before final owner build to avoid repeat testing. No source changes or pending CI.",
+    "scope": "Owner approves bounded Valhalla feasibility, not acquisition or production. Current exact upstream release and master dependency pin, previous actual archive receipts, public road-data licences and target/fixture scope reviewed. Released native distribution remains held; no executable, graph or provider traffic. No new CI.",
     "state": "HELD"
   },
   "phase": {
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX-07-INTEGRATED-EXCELLENCE-AND-CLOSURE",
+    "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
-    "scope": "Independent E1-04/E1-05, E2-04/E2-05, E8-01–E8-05 preparation and applicable evidence. MX-06 E4 material routing admission remains held. Preserve all original exits, existing five-area product, data/permissions and owner physical/release gates.",
-    "next_action": "Genuine owner decision boundary. Present the scoped conditional Valhalla feasibility proposal in MX-06 preparation; obtain explicit authority for bounded feasibility, not production admission. Check exact release/dependency/security/data rights and R0 resource feasibility before any acquisition; no graph/runtime download or configuration without cleared scope. If approved, execute authorised feasibility and subsequent separately authorised admission work; if declined or deferred, preserve E4/P3 holds and route consolidated owner read-only entry per local handoff when owner chooses. Recommend resolving routing before a final local build to avoid duplicate walkthroughs under D240. Do not start another unchanged CI or synthetic fixture cycle. Full matched human baseline/exception, actual zoom, physical performance/offline/reconnect/backup, visual acceptance, two rehearsals, rights and release remain outstanding. No approval inferred from a test pass or next.",
+    "scope": "D245 bounded local Valhalla feasibility; exact source/runtime distribution, applicable security/licensing, road data and target feasibility; existing production and E4/P3 admission gates preserved.",
+    "next_action": "Do not re-download or execute the held 3.9.3 Windows wheel, replay OCI inspections or undertake heavy source builds on owner laptop. Evaluate a demonstrably patched supported distribution and exact bounded execution scope; if unavailable, recommend existing HeiGIT hosted directions-first feasibility as an explicitly separate alternative (current actual no-billing entitlement, rights, limited route-derived cost snapshot arithmetic, truck restriction parity and owner scope required). No automatic provider change. Current D245 approval covers research; no repeat approval for documentary work. No physical owner build until a meaningful routing path chosen or owner elects defer. If no executable candidate is cleared, disclose genuine distribution/admission boundary and decision-ready alternatives rather than add fixture churn.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -231,7 +231,12 @@
       "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
       "docs/continuation/INTEGRATION_CI_23_RESULT.json",
-      "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md"
+      "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
+      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
+      "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
+      "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
+      "docs/engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md",
+      "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -268,7 +273,8 @@
       "CI69 exact PASS, 15 path +16 itinerary grouped cases, 64 total focused cases, three server oracles, 21 captures generated and cleanup. No E4 credit; MX-06 material admission held, synthetic preparation complete. Started independent MX-07: keyboard-only return link after heading focuses exact current navigation item without hash change, hidden when unauthorised; analytics reset restores facility focus; stronger shared control border token and full-width outcome progress bars. Five representative workspace heading/Tab/Enter paths, sequential Tab to resource export and analytics reset, sampled control-border contrast probe added to retained operational lane. UI/controller adapted syntax pass; CSS/C# source reviewed; CI70 actual runtime/visual review pending. No matched human timings, full accessibility, physical or release credit. Overall 67.0191% unchanged.",
       "CI70 FAIL exact source: compile and 64 focused cases, basic browser PASS; operational stopped at MX07_KEYBOARD_WORKFLOW / MX07_ANALYTICS_RESET_KEYBOARD; 4/17 operational captures, scale/multi not reached, cleanup PASS. Earlier five heading-return and resource focus checks reached but no full new acceptance. Independent local Chromium minimal native controls reproduction: rawKeyDown+keyUp Enter emits trusted keydown/up only, no click, unchanged selection/focus; keyDown with text and unmodifiedText CR produces trusted keypress/click and resets nonempty selects/focus. This reproduces test-input defect, not full product execution; original combined log cannot establish individual failed clause. Controller only corrected Enter sequence, seeded nonempty fixture, separate enabled target/trusted click/all four scope values/focus and independent API/DOM oracle assertions. Adapted syntax PASS. No application handler or threshold change; CI71 requested; no score movement.",
       "CI71 exact PASS: 64 focused cases, native trusted keyboard reset with nonempty scope/independent oracle, five area keyboard return, sampled control-border contrast, core 6.82, reduced motion, 5/5 equivalent reflow 320/683, three server oracles, 21 captures; reviewed four actual revised cost/recovery/custody images. E2-04 actual zoom/broader audit and E8-02 complete representative workflows still held. Prepared consolidated owner decision/task/measurement/physical checklist and exact source handoff note. Historical complete matched human baseline missing; no invented timing or target exception. Latest core publication evidence predates request/projection module changes; re-enabled exact existing D218 publish branch only for Integration CI23, same application subtree as CI71, existing seven-file validator and pinned tools, no production change or new lane. No new acceptance; 67.0191% unchanged.",
-      "Integration CI23 exact PASS on same CI71 application subtree: locked 13 packages, real win-x64 framework-dependent publication, 5 core/7 byte-parity content files, native hash, retained integration, distinct-process restart, isolated backup/restore, role/custody parity. Hosted 100 journeys, 60 advances p95 6.59 ms, preview 202.72 ms for 860 cases/116 trips, batch publication 230.85 ms. No owner-local, physical or new road proof. No new acceptance. Consolidated readiness boundary reached; recommend specific Valhalla feasibility authority before final owner build. No new CI requested; no production source changed."
+      "Integration CI23 exact PASS on same CI71 application subtree: locked 13 packages, real win-x64 framework-dependent publication, 5 core/7 byte-parity content files, native hash, retained integration, distinct-process restart, isolated backup/restore, role/custody parity. Hosted 100 journeys, 60 advances p95 6.59 ms, preview 202.72 ms for 860 cases/116 trips, batch publication 230.85 ms. No owner-local, physical or new road proof. No new acceptance. Consolidated readiness boundary reached; recommend specific Valhalla feasibility authority before final owner build. No new CI requested; no production source changed.",
+      "D245 approved bounded Valhalla feasibility by owner 'okay lets do that' in response to recommendation explicitly excluding immediate installation/purchase and production admission. 8 Dec upstream release API remains 3.9.3 (17 Nov 08:27:41 UTC), latest master abbd278e78696df3ddb40388db770369ba7d7d19 same vcpkg baseline 66c0373dc7fca549e5803087b9487edfe3aca0a1. Prior actual wheel SHA and upstream build evidence show SQLite 3.51.2, curl 8.18.0, OpenSSL 3.6.0 and notice gaps; official SQLite WAL/curl advisory pages reaffirm unresolved applicability, exact two Valhalla advisories unavailable. Native release held, OCI A2/A3 failures retained, Alpine indexed 3.9.1-r0 older rolling candidate not selected. Exact release config defaults 1e9 bytes tile cache per thread, LRU/hard control off; propose bounded one worker measured 64/128/256 MiB, not total cap. Historical <1 GiB target headroom. Johannesburg BBBike ~27M cached listing, actual mutable December 6 directory, no exact data pin. FAC-01 (-26.1,28.0) inside historical city box, CUS-01 (-25.78,28.12) outside northern boundary -25.9, so local city graph cannot establish app pair; regional proof only, later broader pinned extract required. No download, execution, acquisition, provider calls, source or score change. New decision-ready feasibility dossier and status synchronised."
     ],
     "history": {
       "commit": "2c529b5efbd1ec28a94ab27463a816e75ac4b2e7",
@@ -293,7 +299,7 @@
     }
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {

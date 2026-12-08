@@ -81,3 +81,7 @@ Use existing A–C walkthrough, safe ordinary device controls and private data h
 ### Current entry disposition
 
 [Integration CI23](INTEGRATION_CI_23_RESULT.json) PASS on exact CI71 application subtree, current core publish and independent process recovery. Owner execution is not yet active: live state holds at explicit routing feasibility decision. Recommendation is resolve routing before final consolidated build rather than repeat a major walkthrough. If routing is deferred and owner elects read-only entry, use A and existing local workflow, reconcile prior committed facts, then assess whether unconsumed B/C tasks are eligible. No local operation or release inferred from hosted tests. No matched baseline exception approved.
+
+### D245 decision update
+
+A3 bounded Valhalla feasibility now approved, not production routing admission. [Current dossier](../engineering/MX_06_D245_VALHALLA_FEASIBILITY.md) records distribution and resource holds. Consolidated owner walkthrough remains prepared and not active pending routing feasibility disposition; no local build, material operations or historical replay requested. E1-05 still open.

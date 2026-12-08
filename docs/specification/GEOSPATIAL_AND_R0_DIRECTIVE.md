@@ -64,3 +64,7 @@ Current next dependency and decisions: [live state](../../CONTINUATION_STATE.jso
 ## Pinnacle road geometry investigation | 8 December 2026
 
 Owner requests road-following paths. [Research](../research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) identifies Valhalla local truck routing as leading evaluation candidate; GraphHopper/OSRM/HeiGIT historical alternatives. D155 graph-build deferral remains until separate review. No graph download, installation, provider request or account authorised. MapLibre renders geometry; OpenFreeMap is not a router. Owner observed populated basemap/attribution; exact source/repeated reliability unverified. ODbL, profile completeness, physical resource and route legality holds retained. [Blueprint](PINNACLE_PRODUCT_BLUEPRINT.md).
+
+## D245 bounded feasibility amendment | 8 December 2026
+
+[D245](../DECISIONS.md#d-245--bounded-valhalla-routing-feasibility-approved) authorises investigation of local Valhalla feasibility, not production adoption or change to D241 basemap scope. [Current feasibility dossier](../engineering/MX_06_D245_VALHALLA_FEASIBILITY.md) reconciles previously inspected 3.9.3 distribution, exact current public metadata, security/rights and regional coverage. Released Windows wheel remains held; no graph acquisition or runtime. National local geography remains conditional, hosted fallback separate, all original outcomes and strict R0 unchanged.

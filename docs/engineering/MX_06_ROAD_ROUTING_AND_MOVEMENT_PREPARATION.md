@@ -33,3 +33,7 @@ Recommendation: seek specific authority for one bounded local Valhalla feasibili
 ## CI69 disposition
 
 [CI69](../continuation/BROWSER_CI_69_RESULT.json) exact source PASS: 15 directed and 16 itinerary fixture groups, 64 total focused cases, three server oracles, 21 captures generated and cleanup. Synthetic preparation complete at current scope; actual engine selection/acquisition, geometry, matrix, real restrictions, reroute, physical/device and rights evidence held. No E4 acceptance. Independent MX-07 work now active; do not infer routing approval or repeatedly extend isolated fixture tests. Overall 67.0191% unchanged.
+
+## D245 approval and revised feasibility disposition
+
+Owner has approved bounded investigation; see [decision](../DECISIONS.md#d-245--bounded-valhalla-routing-feasibility-approved) and [exact current dossier](MX_06_D245_VALHALLA_FEASIBILITY.md). Native release still held, no acquisition/execution or provider traffic. Earlier proposal of Johannesburg city data is only suitable for a bounded regional engine proof, not existing FAC-01 to CUS-01 pair. Preserve national objective and independent source/physical acceptance. No repeated static acquisition or synthetic fixture churn.
