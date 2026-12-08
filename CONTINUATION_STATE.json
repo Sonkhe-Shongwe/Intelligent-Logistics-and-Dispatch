@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D243-DEMO-FIRST-NAVIGATION-PREP-CI80-PENDING",
-    "parent_sha": "ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0",
+    "id": "DOC-CONSOLIDATION-D1-BASELINE",
+    "parent_sha": "dd3bdc960a4296292f626b2599db4736500c3a99",
     "date": "2026-12-08",
-    "scope": "Record demo-first direction and prepare original navigation icon source independently of CI80; exact active request unchanged.",
+    "scope": "Documentation-only inventory, CI80 receipt and compact routing; technical audit not started.",
     "state": "HELD"
   },
   "phase": {
@@ -182,64 +182,26 @@
     ]
   },
   "task": {
-    "id": "MX-07-INTEGRATED-EXCELLENCE-PHYSICAL-ENTRY",
+    "id": "DOC-CONSOLIDATION-D1-INVENTORY",
     "status": "READY",
-    "scope": "Development-first automated closure; owner-local A1/A2 observed, further manual testing paused until end-stage. Verify inventory fault and recovery behaviour and continue meaningful authorised product gaps, D245 held.",
-    "next_action": "Consume CI80 at exact ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0. On PASS continue coherent demonstration-first map/context/primary-action and table drill-down refinement, including prepared navigation icon source; verify actual renders, retained routes, keyboard, reflow and functional regression in next eligible R0 lane. Diagnose CI80 failure if present. No owner tests before end-stage. D245 hold and all requirements retained.",
+    "scope": "Package 01 documentation-only consolidation; Package 02 NOT_STARTED.",
+    "next_action": "Consume DOCUMENT-HEALTH-CI-10 baseline, then D2 grouped content review and consolidation/pruning with dependency checks; D3 narrative alignment; D4 verified report before Package 02. CI80 consumed, icon source unverified. No app source edits or owner testing.",
     "read": [
-      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/continuation/DOCUMENT_CONSOLIDATION_PLAN.md",
+      "docs/continuation/DOCUMENT_CONSOLIDATION_BASELINE_2026-12-08.json",
+      "docs/INDEX.md",
+      "docs/DECISIONS.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md",
-      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
-      "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
-      "docs/engineering/MX_07_INTEGRATED_EXCELLENCE_PREPARATION.md",
-      "docs/continuation/BROWSER_CI_71_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_23_RESULT.json",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md",
-      "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
-      "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md",
-      "docs/continuation/BROWSER_CI_72_RESULT.json",
-      "docs/continuation/BROWSER_CI_73_RESULT.json",
-      "docs/continuation/BROWSER_CI_74_RESULT.json",
-      "docs/continuation/BROWSER_CI_75_RESULT.json",
-      "docs/continuation/BROWSER_CI_76_RESULT.json",
-      "docs/continuation/BROWSER_CI_77_RESULT.json",
-      "docs/continuation/BROWSER_CI_78_RESULT.json",
-      "scripts/measure-target-workload.ps1",
-      "docs/continuation/BROWSER_CI_79_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_24_RESULT.json",
-      "docs/continuation/D246_PHYSICAL_A1_OBSERVATION.json",
-      "docs/continuation/D246_PHYSICAL_A2_OBSERVATION.json"
+      "docs/continuation/DOCUMENT_HEALTH_V3.md",
+      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/continuation/BROWSER_CI_80_RESULT.json"
     ],
     "after": [
-      "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
-      "D245 bounded Valhalla feasibility approved; native distribution 3.9.3 held on unresolved component/security/rights evidence, no acquisition/execution. Owner reports ~1.5 GB available with apps closed; actual joint memory workload not measured. Low-memory source audit identifies eager snapshots, hidden DOM/data, full history and repeated simulation/map allocations; baseline and measured optimisation proposed, not implemented.",
-      "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested.",
-      "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission.",
-      "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement.",
-      "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged.",
-      "While CI74 running, independent map overlay source prepared: exact structural no-op detection, independent point/line writes, style-reset/destroy release, counters, scale stable-line and normal unchanged-snapshot probes. Seven adapted mock lifecycle checks PASS and syntax PASS; actual browser and memory effects NOT_RUN. Existing CI74 request untouched; no score change or additional expense.",
-      "CI74 exact PASS consumed at 73e26b26, not subsequent map commit. 64 contracts, 48 browser groups, 21 generated captures, lazy-reference/detail markers. Login nodes 26,620 (-61.2% vs CI72), map 45,793 (-18.6% vs CI72), backend cumulative allocation 34,150,912 bytes (+14.9% vs CI72; extra navigation). No total RAM or physical claim. Prepared map slice still needs browser verification. No score change.",
-      "CI75 exact PASS: 64 contracts, 48 groups, 21 generated captures, map no-op and stable-line markers. Login nodes 26,624, pace-60 25,326; map 59,490 vs CI74 45,793; allocation 34,124,952 bytes. No overall memory or physical claim. Added optional replay omission for closed-history pacing, default full contract unchanged, keyset query and deferred reload; JS syntax passes, actual CI76 pending. No new score.",
-      "CI76 still active when independent simulation source prepared: derive board and active rows once per authorised committed snapshot, clear projections on access loss, preserve unchanged ordered plain journey select option nodes; changed IDs/order/labels use existing rebuild. Eight adapted mock checks and JS syntax PASS. Browser stable option identity across 1x/10x/60x prepared, runtime NOT_RUN. No API/DB/schema changes, score or spending.",
-      "CI76 exact PASS consumed at 6be6ef58, before stable simulation source. 64 focused cases, 48 groups, 21 generated captures and lazy replay marker. Login 26,622 nodes (−61.2% vs CI72), map 23,803 (−57.7%, variable samples), 60x 25,012 (−51.1%); host cumulative 35,897,904 bytes with extra history navigation. No total RAM/physical claim. Stable simulation slice awaits CI77; no score change.",
-      "CI77 active when independent bounded inventory API prepared: preserve full ReadInventory contract; summary reads core balances/consignments and full per-lot inbound/count/watermark in one transaction without movement DTO allocation, pages at most 100 rows by descending seq, optional lot/facility scope excludes pooled endpoints, changed watermark returns 409, existing authorisation. Scale test reconstructs entire ledger and scoped records, aggregate parity, cursor, stale/invalid and access. Adapted JS syntax PASS, C# compile/runtime NOT_RUN; UI still full-read, no savings claim or score change.",
-      "CI77 exact PASS consumed at b4c75c64, before bounded inventory API source. 64 cases, 48 groups, 21 captures generated, stable journey options marker. Login nodes 26,607 (−61.2% vs CI72), pace-60 24,136 (−52.8%); map 46,101, host allocation 35,875,184 bytes. No physical claim or score movement. Bounded inventory API source pending CI78; existing UI unchanged.",
-      "CI78 exact PASS bounded API marker, 64 cases, 48 groups, 21 captures generated. Login 26,609 nodes; pace-60 30,078; extra oracle reads and GC confound host allocations 38,489,536 bytes. UI now uses compact summary, bounded general and lot history pages, latest/older, route/access release and stale summary clear; adapted syntax and compact projection check pass; CI79 runtime pending. No score change.",
-      "CI79 still active when consolidated physical measurement prepared: read-only numeric Windows sampler, bounded durations and staged evidence, no new dependencies or material writes. Windows parser/runtime NOT_RUN; no physical/peak/whole-browser claim. Existing CI79 source and request preserved. No score change.",
-      "CI79 PASS consumed: 64 cases, 48 groups, 21 captures generated, bounded inventory UI/API and prior markers. CI72→79 login 68,657→26,631 nodes (−61.2%); 60x 51,148→24,148 (−52.8%); cumulative host allocation 29,713,320→39,302,056 bytes, extra oracle/navigation and GC caveat. Hosted M01–05 complete at scope, physical M06 outstanding. No new acceptance. Extend existing publish predicate and bounded sampler smoke for IC24, same app tree.",
-      "IC24 active. New upstream Valhalla issue 6576 and unmerged PR 6577 (7 Dec) inspected; exact 3.9.3 wrapper contains reported argument/PATH/suffix patterns, static applicability only. Latest release unchanged; no security/rights clearance or runtime proof. HeiGIT current account terms not recovered. Prepared decision: temporary routing deferral for existing-core physical measurement recommended after IC24, preserves all acceptance; alternate hosted feasibility separately authorised only after account evidence. No new provider, dependency, app change, acceptance or cost.",
-      "IC24 exact PASS at 4db08df7, CI79 identical app tree bf071483; core publish/native parity, 100 active journeys/60 advances p95 8.12 ms, four independent recovery process checks, sampler Windows parser/numeric PASS. Preview 255.62 ms vs IC23 202.72; hosted latency variability, no physical claims. No score change. Owner decision required for temporary routing deferral and core physical entry; no more routine CI.",
-      "D246 owner approval quoted in decision register. Temporary routing sequencing deferral only; existing-core physical entry A1 active. CI79/IC24 exact app tree unchanged. No physical execution or earned acceptance yet, owner must run canonical build and sampler.",
-      "D246 A1 observed: expected application git tree verified, READY existing data reopening, authenticated local overlay tick15 paused one active/positioned journey. Baseline 6, idle 7, authenticated 7 numeric samples. Mean available 1834.74/1535.48/1592.04 MB; authenticated host private 43.67 MB, working set 136.51 MB, all Chrome 1398.35 MB; no paging input/output in authenticated samples. Build terminal success line and full HEAD, actual queue/custody not shown. No score credit. Next A2 read-only navigation sample.",
-      "D246 A2 navigation capture complete, 12 samples reported, seven complete rows visible (28.388–60.463s); six navigation checklist tasks marked complete. Visible available 1.420–1.557 GB; host private 46.3–52.1 MB, working set 130.4–146.0 MB; one 350 pages/sec input spike then zero, no visible output. Earlier five rows absent, responsiveness/current queue/custody not reported. No physical acceptance. Next reconcile current selected journey and owner choice of bounded committed simulation.",
-      "Owner reiterates no manual testing until endgame. A1/A2 retained, further physical entry inactive. Added browser fault injection for transient 503 history, retry, 409 stale summary and material control clear, refresh and no mutation; adapted JS syntax PASS, runtime pending. No production app behaviour change, no score or routing clearance.",
-      "D243 follow-up demonstration-first efficiency direction recorded; original lightweight decorative navigation icons implemented on existing routes, labels unchanged, adapted UI JS syntax PASS. CI80 still active at earlier revision; new visual/runtime evidence NOT_RUN. No acceptance or cost change."
+      "CI80 exact PASS: 64 cases, 48 groups, 21 generated captures, fault recovery marker; subsequent icon source untested.",
+      "D1 metadata inventory complete, selected content inspected. Exact prior task archived in Git. No source or earned-score change."
     ],
     "history": {
-      "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
+      "commit": "dd3bdc960a4296292f626b2599db4736500c3a99",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -527,26 +489,20 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-09",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-10",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
-    "scope": "Small documentation audit: live routing, duplicate references, current evidence and historic archive, unchanged P0 and 106 requirements; separate D244 ledger arithmetic comparison.",
+    "basis": "dd3bdc960a4296292f626b2599db4736500c3a99",
+    "scope": "D1 audit entry baseline; existing structural and narrow semantic validator, unchanged 106 requirements and P0, compact task, no source change; logs only.",
     "previous": {
-      "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
+      "commit": "dd3bdc960a4296292f626b2599db4736500c3a99",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
     },
-    "result": "PASS",
-    "tested_head": "9a5a3997e3e0c4e3fe738675de0b067f22b3f169",
-    "run_id": 48075387268,
-    "job_id": 147508875758,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json"
   },
   "fast_ci": {
     "authority": "D-217",
@@ -616,7 +572,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-80",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -636,13 +592,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-79",
-      "receipt": "docs/continuation/BROWSER_CI_79_RESULT.json",
+      "request_id": "BROWSER-CI-80",
+      "receipt": "docs/continuation/BROWSER_CI_80_RESULT.json",
       "result": "PASS",
-      "tested_head": "82848669fe0b5df43fc7d086f5fb1ede68cd850d",
-      "run_id": 48087657594
+      "tested_head": "ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0",
+      "run_id": 48094309866
     },
-    "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance."
+    "scope": "Isolated synthetic inventory history fault regression: 503 fail-closed history with retained authorised totals, explicit retry parity, 409 stale summary and write-control clear, explicit refresh recovery, no mutation, retained browser suite. No owner execution, provider, dependency or physical acceptance.",
+    "result": "PASS",
+    "tested_head": "ce8302db71aa4ab2385780cc80f5a5bf25bc3bc0",
+    "run_id": 48094309866,
+    "job_id": 147576153438,
+    "receipt": "docs/continuation/BROWSER_CI_80_RESULT.json",
+    "disposition": "PASS_CONSUMED_LEDGER_FAULT_RECOVERY"
   },
   "milestone_ci": {
     "authority": "D-220",

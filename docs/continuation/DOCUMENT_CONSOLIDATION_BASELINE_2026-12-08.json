@@ -1,0 +1,4937 @@
+{
+  "schema": 1,
+  "basis": "dd3bdc960a4296292f626b2599db4736500c3a99",
+  "root_tree": "568d031b4d5cdabcbe76818c79d4d9be5a273686",
+  "definition": "All tracked blobs under docs/, all tracked Markdown anywhere, plus CONTINUATION_STATE.json. Includes machine-readable historical evidence.",
+  "totals": {
+    "tracked_files": 970,
+    "documentation_files": 696,
+    "documentation_bytes": 12364447,
+    "markdown_files": 356,
+    "markdown_bytes": 3715738,
+    "json_files": 331,
+    "state_bytes": 41254,
+    "task_references": 25,
+    "task_after_entries": 23,
+    "exact_duplicate_blob_groups": 0,
+    "exact_duplicate_extra_paths": 0
+  },
+  "categories": {
+    "live_governance_review": {
+      "files": 19,
+      "bytes": 571965
+    },
+    "historical_evidence_preserve": {
+      "files": 20,
+      "bytes": 126740
+    },
+    "structured_evidence_preserve": {
+      "files": 325,
+      "bytes": 8511492
+    },
+    "request_contract": {
+      "files": 5,
+      "bytes": 3494
+    },
+    "continuation_reference_review": {
+      "files": 9,
+      "bytes": 140589
+    },
+    "engineering_reference_review": {
+      "files": 127,
+      "bytes": 417290
+    },
+    "historical_foundation_review_dependencies": {
+      "files": 146,
+      "bytes": 1793887
+    },
+    "research_reference_preserve": {
+      "files": 31,
+      "bytes": 587919
+    },
+    "specification_preserve_review_alignment": {
+      "files": 12,
+      "bytes": 203665
+    },
+    "other_reference_review": {
+      "files": 2,
+      "bytes": 7406
+    }
+  },
+  "exact_duplicate_groups": [],
+  "limitations": "Complete path/size/blob inventory, provisional path-role categorisation. Selected content inspected only. No removal based on name, size or identical blob alone.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "blob": "a2d399bd3bb4fa49e878ffe99c587f9884532b5e",
+      "bytes": 7573,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "CONTINUATION_STATE.json",
+      "blob": "6023b03fd98d658b91938b05243c06c1271fbebb",
+      "bytes": 41254,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "README.md",
+      "blob": "4ee79d4b3d10f230c09e81f11c1b4d07ccb86c0b",
+      "bytes": 1988,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "START_HERE.md",
+      "blob": "158906381a8c743205a6bf46a4286572d6d61f2b",
+      "bytes": 1503,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/CONTINUE_HERE.md",
+      "blob": "be3e75b26c45ff898d54bcca5670b42e855a01ad",
+      "bytes": 444,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "blob": "2fbee7f11e91e45f9e4e95c77b68b3c1c7bad2f3",
+      "bytes": 206740,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "blob": "a827d081d8ea1e157f4fd1465267ead0d0be1113",
+      "bytes": 3375,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/PROJECT_STATUS_CURRENT.md",
+      "blob": "af21b2546528253a3ae769b8d356ca8d4eedad07",
+      "bytes": 39472,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/PROJECT_STATUS_HISTORY_2026-12-01.md",
+      "blob": "4d004616088453565b8d7be8ec3910922a285104",
+      "bytes": 29863,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/RISK_REGISTER.md",
+      "blob": "9dfc6a834263c76ba16b6dcf932ae3f59417859f",
+      "bytes": 36280,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/SOURCE_REGISTER.md",
+      "blob": "4b64a8d419031939bc0fe80d7947079c0edcf58e",
+      "bytes": 141273,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/company/PRODUCT_VISION.md",
+      "blob": "34777fc14156ecfedb14e218d349809beac340c2",
+      "bytes": 6066,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_01_RESULT.json",
+      "blob": "2409e6e0e5fe766d5ff52acf56c15930ea58663b",
+      "bytes": 2060,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_02_RESULT.json",
+      "blob": "b30e0f602ca974a88dabd72ea9c42cdc282abf1d",
+      "bytes": 3474,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_03_RESULT.json",
+      "blob": "6391b0f195cc58166176993d33381e8bb81c482f",
+      "bytes": 3666,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_04_RESULT.json",
+      "blob": "884974cca9d4d1202bfebfbbfd05bbb1329e00f8",
+      "bytes": 1345,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_05_RESULT.json",
+      "blob": "58e82aeb0d3ed93ddcace98c5261d59a1ecf4c99",
+      "bytes": 922,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_06_RESULT.json",
+      "blob": "5cf7b6d8c7fc27f534a8f15352d832cfbdf4360e",
+      "bytes": 1485,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_07_RESULT.json",
+      "blob": "5624303105b3ea1e707217aeb287c87f1983e859",
+      "bytes": 1333,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_08_RESULT.json",
+      "blob": "4ff5aa7e3d6932ea3b39b94e7d480b5790195af6",
+      "bytes": 959,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_09_RESULT.json",
+      "blob": "c5d0bec83945ff821dc4c27bb59fad5696399545",
+      "bytes": 1154,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_10_RESULT.json",
+      "blob": "78914c7a2be7408b5659752e6b5e4ca400b15e66",
+      "bytes": 1224,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_11_RESULT.json",
+      "blob": "2116e43151455162c2c19eab14cdfcb057e1fb11",
+      "bytes": 1076,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_12_RESULT.json",
+      "blob": "0cbfa9dd7a42e54f9828a9ffbdcee9b2e7ac903f",
+      "bytes": 1091,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_13_RESULT.json",
+      "blob": "d84d4d24d1eb309079d12f9b5570ebdd09001701",
+      "bytes": 1466,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_14_RESULT.json",
+      "blob": "7bbd86bbad58ba30dc8259882300565c1076738c",
+      "bytes": 1539,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_15_RESULT.json",
+      "blob": "bed4d17b3c1be03995919bd4238cf15cc2a20804",
+      "bytes": 1249,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_16_RESULT.json",
+      "blob": "13a425fc4491d8127589c4067344baa47a1c259b",
+      "bytes": 1570,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_17_RESULT.json",
+      "blob": "4245a280d6c5d9164082e59547141ad6d4867eea",
+      "bytes": 1323,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_18_RESULT.json",
+      "blob": "54ab5872e4478bd6160d2c66aabe5aea7ea6c5a6",
+      "bytes": 1666,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_19_RESULT.json",
+      "blob": "802b72946db1ab292b65597b802d11f7420b86c3",
+      "bytes": 1739,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_20_RESULT.json",
+      "blob": "b7ee1e89b57db524764d120bf2339ad2f47d9886",
+      "bytes": 1806,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_21_RESULT.json",
+      "blob": "f4cbf720b0e83c7b622268e5b979442cc54af1f8",
+      "bytes": 1867,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_22_RESULT.json",
+      "blob": "dceb5b9907bcafcef7f3678ba1a385653aca56c4",
+      "bytes": 1868,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_23_RESULT.json",
+      "blob": "ad8244db499cc9404afc37aa537bf3e15e12c12c",
+      "bytes": 2006,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_24_RESULT.json",
+      "blob": "d8acba599361bd9327047ad891289d18ea6be64e",
+      "bytes": 1702,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_25_RESULT.json",
+      "blob": "51c847ce8d2f60e3bc9af657408c4da8f1467a51",
+      "bytes": 1354,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_26_RESULT.json",
+      "blob": "a822802adf7c58b3733642e5e5dac9d24b1f02fb",
+      "bytes": 1234,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_27_RESULT.json",
+      "blob": "9828280acea64cbc2c2b995c2665ab442cef3370",
+      "bytes": 1419,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_28_RESULT.json",
+      "blob": "4cb1a5ae68d66d89ced71faf3b96254b66f62d3c",
+      "bytes": 1457,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_29_RESULT.json",
+      "blob": "338f5abd4fe49c18c39442307383632ea0db3870",
+      "bytes": 1754,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_30_RESULT.json",
+      "blob": "9f76efe1b76db63bf8fd2fc847644d594da1a648",
+      "bytes": 1719,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_31_RESULT.json",
+      "blob": "646940f3825d684e0d5a03f182d52576ffada786",
+      "bytes": 2549,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_32_RESULT.json",
+      "blob": "c37d617e2866c821b646289f6dc9efe142dfc5aa",
+      "bytes": 4080,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_33_RESULT.json",
+      "blob": "1baacf3aa85e52ad08a29037abb37d70207456fd",
+      "bytes": 4011,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_34_RESULT.json",
+      "blob": "8cb44a0df797d6b34919fe6040fc3766914cdf77",
+      "bytes": 4305,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_35_RESULT.json",
+      "blob": "dd767e3475c78103cde18774c2b49afd3fe1f1e3",
+      "bytes": 4613,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_36_RESULT.json",
+      "blob": "752acbd75f9218156da54c2113b01e7c77f256ec",
+      "bytes": 4740,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_37_RESULT.json",
+      "blob": "0b0d5cee3356b45e723036c6f47eb5292d955c2b",
+      "bytes": 5376,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_38_RESULT.json",
+      "blob": "71db1ea62beef2c3a091cf7b14bbb9b61c23170d",
+      "bytes": 1669,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_39_RESULT.json",
+      "blob": "3c8b59294eead7c655727adf461c663a210a7e35",
+      "bytes": 3533,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_40_RESULT.json",
+      "blob": "16f9e52499c9502ac936280b8d06e91f6ee112c7",
+      "bytes": 1740,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_41_RESULT.json",
+      "blob": "10e13fb784781e85453e299567d19bf4894c89eb",
+      "bytes": 3915,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_42_RESULT.json",
+      "blob": "4922ff582a8174579de7c7d405ccbcd150ee2a2e",
+      "bytes": 3860,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_43_RESULT.json",
+      "blob": "835bafb0da8e57200894d17065621755ad09b06f",
+      "bytes": 3781,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_44_RESULT.json",
+      "blob": "23fd4b0494e11a6fc1da8e0f25c10f535f8a4efd",
+      "bytes": 3731,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_45_RESULT.json",
+      "blob": "c12aac2f497fa1555a4a60b4f00178d6e94fffdf",
+      "bytes": 3728,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_46_RESULT.json",
+      "blob": "8bdf7148941fd1606cb926f6e17d4dc310cff7b0",
+      "bytes": 3785,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_47_RESULT.json",
+      "blob": "23d4a0e8d6a73cded1ab2291b6eacd1930dfe21e",
+      "bytes": 3689,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_48_RESULT.json",
+      "blob": "154ed0973c25977cc746cad9076da25a98caf84b",
+      "bytes": 3969,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_49_RESULT.json",
+      "blob": "53699a8e417c12ada2fc1efc86c1bb21a8ea7791",
+      "bytes": 1845,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_50_RESULT.json",
+      "blob": "1525d9538356b142f2817836cc62aa77091848e4",
+      "bytes": 4211,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_51_RESULT.json",
+      "blob": "8dc4232484976609cd6f9dbcde73ee6cfe89e519",
+      "bytes": 4567,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_52_RESULT.json",
+      "blob": "b5d90f5749142970773b95f16c528e635104f727",
+      "bytes": 1214,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_53_RESULT.json",
+      "blob": "c80eacd11a0f75c46d9d1c64b324bc29ca273f4f",
+      "bytes": 2164,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_54_RESULT.json",
+      "blob": "0e052df096ab332206eeac36d660d805682d0f44",
+      "bytes": 1845,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_55_RESULT.json",
+      "blob": "0ea0eaf22d8d9178ecbae3b36aa97db56eabcea8",
+      "bytes": 1760,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_56_RESULT.json",
+      "blob": "eae67c1510394e2a5f16583fce1f31dcf2372ac2",
+      "bytes": 1116,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_57_RESULT.json",
+      "blob": "6a85bdbc31cd8a7d73ecca814b3d9ab82eb14362",
+      "bytes": 2238,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_58_RESULT.json",
+      "blob": "d3b200e9331c13ec66914e62bb1bf2e681d5759a",
+      "bytes": 1600,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_59_RESULT.json",
+      "blob": "2ef0fe97cfdd3c540334f7de3e057b9dbf818cc2",
+      "bytes": 2314,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_60_RESULT.json",
+      "blob": "188a16b6ca7aacbda8999b6a1beae6c4515121ac",
+      "bytes": 1341,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_61_RESULT.json",
+      "blob": "53588378b6262eba3b7cac96a3731449a4472b71",
+      "bytes": 1293,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_62_RESULT.json",
+      "blob": "20493a278cb4a8accf9e0871223bc8f6d9e9de4f",
+      "bytes": 1247,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_63_RESULT.json",
+      "blob": "f3b0882e58c4b0dcf832742563fe9b66163ed6b2",
+      "bytes": 1389,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_64_RESULT.json",
+      "blob": "5eed98fb29f1f2eab692c5663b76bf0642b04b09",
+      "bytes": 1450,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_65_RESULT.json",
+      "blob": "da8a447db7c6d194aac0eacc317b252ecf7fb35f",
+      "bytes": 1163,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_66_RESULT.json",
+      "blob": "2673fdd4beefbf07aa35bd7271512201597eebc8",
+      "bytes": 1483,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_67_RESULT.json",
+      "blob": "1b6f71a542be7866d7f39e6106ce666b0b7acf18",
+      "bytes": 1062,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_68_RESULT.json",
+      "blob": "624c18815e537b0b9794015496ae84c730339432",
+      "bytes": 963,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_69_RESULT.json",
+      "blob": "0d0ce6d5e3a16c30ade2d5817cbf91dfa257ed20",
+      "bytes": 1010,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_70_RESULT.json",
+      "blob": "7e217669c30572f83bf7eef66d25898ced22cf66",
+      "bytes": 1602,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_71_RESULT.json",
+      "blob": "d400a8773ea97db2b4f8bedb3fd16a112d878737",
+      "bytes": 1571,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_72_RESULT.json",
+      "blob": "a914104448dc7017f6bb7162678e664012ca5af2",
+      "bytes": 3105,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_73_RESULT.json",
+      "blob": "69e6645d2a842f2e7bfa2ffa962586334ae67082",
+      "bytes": 3150,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_74_RESULT.json",
+      "blob": "9b41dfe3bd41beaed8bc44c30e73436811c88333",
+      "bytes": 3226,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_75_RESULT.json",
+      "blob": "d7c723c8d15eb81655702df260ba6b612bcc33e0",
+      "bytes": 3237,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_76_RESULT.json",
+      "blob": "f523384fe682d3f902f4ccbe977312b8d98f713f",
+      "bytes": 3471,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_77_RESULT.json",
+      "blob": "7e83064f85d39099dcea49e645fb916ff2fcb56a",
+      "bytes": 3390,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_78_RESULT.json",
+      "blob": "0c7039bae2f63018e1d12d9cad650dbd0ad46c05",
+      "bytes": 3243,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_79_RESULT.json",
+      "blob": "119803570d41788fa557a37de80f016146b7d46e",
+      "bytes": 3500,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/BROWSER_CI_REQUEST.json",
+      "blob": "5466d8e7f8f8247fe554846377d66acb829e0201",
+      "bytes": 609,
+      "category": "request_contract",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/CLOUD_ENGINEERING_V3_PROPOSAL.md",
+      "blob": "9a1dbb4970af1d952607664cd877fccad621686b",
+      "bytes": 11031,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/CLOUD_ENGINEERING_WORKFLOW.md",
+      "blob": "264d7ac873e3df018c76e54d1aacb844c422fda9",
+      "bytes": 12822,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D158_S2_EXISTING_BROWSER_OFFLINE_RECEIPT.json",
+      "blob": "c305c2fe4acd563be361e80ee22dcec320612691",
+      "bytes": 2128,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D158_S2_STYLE_CORRECTION_OFFLINE_RECEIPT.json",
+      "blob": "d923ed694eb036f9c84228fd7b425e9faf486e08",
+      "bytes": 1289,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D158_S2_TASK04_OFFLINE_RECEIPT.json",
+      "blob": "8ca055a7e2384322277072d29dc0425b2a1810f5",
+      "bytes": 1136,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D158_S2_WORKSPACE_OFFLINE_RECEIPT.json",
+      "blob": "ab84de1b3e7f3e577228b0412d303b6d4934f993",
+      "bytes": 2231,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D159_WORKSPACE_OFFLINE_RECEIPT.json",
+      "blob": "a9122c23bed9dab730706436707989a50a82e31a",
+      "bytes": 1334,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D160_ADMIN_OFFLINE_C1_RECEIPT.json",
+      "blob": "d2a5c080696e32e00ea19739f0f0be997845db62",
+      "bytes": 2661,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D160_ADMIN_OFFLINE_C2_RECEIPT.json",
+      "blob": "e941e80d783db1f018feb00607c31a912867b1ff",
+      "bytes": 2084,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D160_OWNER_TOKEN_HELD_RECEIPT.json",
+      "blob": "be5022468470d3b2a17fae1e11180e2e69db6d3b",
+      "bytes": 1173,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D160_RESTRICTED_TOKEN_C2_RECEIPT.json",
+      "blob": "2dcecce6e9f009d3df66867f9fec0ec5a8297b7a",
+      "bytes": 1010,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D160_RESTRICTED_TOKEN_OFFLINE_RECEIPT.json",
+      "blob": "938a2483d86b018d47f9fbc405223621d35db795",
+      "bytes": 930,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D246_PHYSICAL_A1_OBSERVATION.json",
+      "blob": "7461c3cdcbb4dc40e99260219e9fe68ee1766411",
+      "bytes": 6928,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/D246_PHYSICAL_A2_OBSERVATION.json",
+      "blob": "ed294a5bff26e99e72e6fd8976e16746c03747ff",
+      "bytes": 3562,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DELIVERY_EXECUTION_POLICY.md",
+      "blob": "1a847882237ce03c6ec3a38a0db35e5343be99d9",
+      "bytes": 5303,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_2026-12-06.md",
+      "blob": "8b4ddae098e1b43b4bd7c6d6cf0440b4f88947e7",
+      "bytes": 4822,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_2026-12-07.md",
+      "blob": "91c5caa2b0518b4749a0d38b29b9a9088c63feae",
+      "bytes": 3639,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_D243_2026-12-07.md",
+      "blob": "eba85f847c0cda854476e72efe7e4b8fca6921e1",
+      "bytes": 2804,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_LOW_MEMORY_2026-12-08.md",
+      "blob": "58e4bd7880539f001c5f5100610095e11ab745ed",
+      "bytes": 1988,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_PINNACLE_2026-12-08.md",
+      "blob": "f17ee23aa6baaa5e122dda560b845f10d21efaae",
+      "bytes": 5306,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_AUDIT_PRODUCT_POLISH_2026-12-07.md",
+      "blob": "a6f660382e555226f5c6dd463a32bc62fda1baf7",
+      "bytes": 3097,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_01_RESULT.json",
+      "blob": "f018357809cf8f7522993916c54e442b4061a206",
+      "bytes": 1626,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_02_RESULT.json",
+      "blob": "96362a9184c0ae0b724f7f0691f0c91651f275fc",
+      "bytes": 1564,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_03_RESULT.json",
+      "blob": "b4e9ebf674dcf86787c6c5c5d34b4fa3a818d62e",
+      "bytes": 1463,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_04_RESULT.json",
+      "blob": "5ed8b453f6da3c8f61493e7ba71a2b92204bdb5a",
+      "bytes": 1469,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_05_RESULT.json",
+      "blob": "7340a9cedfb68716c66d88ded61b37e7e4724e06",
+      "bytes": 1345,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_06_RESULT.json",
+      "blob": "9406390a06d0de63344ed1212bb43beb76b69195",
+      "bytes": 1359,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json",
+      "blob": "4bd448ff27f376d63a3c4d2c675a10f2a00714e2",
+      "bytes": 1393,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_08_RESULT.json",
+      "blob": "3f6dcec019c1dc5626a86eb378b286188fb6f31d",
+      "bytes": 1312,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
+      "blob": "b9a980bf6ae1cc675b52acf0ae15917291b93564",
+      "bytes": 1383,
+      "category": "structured_evidence_preserve",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
+      "blob": "384f9bfe37b7be5e11747833f4a267683c27bd5b",
+      "bytes": 585,
+      "category": "request_contract",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/DOCUMENT_HEALTH_V3.md",
+      "blob": "d22d6806d4382c8cf085ed068614f5d592f64b86",
+      "bytes": 12448,
+      "category": "historical_evidence_preserve",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_01_RESULT.json",
+      "blob": "7dcd24afb2f2558b72db9be85f5e9f4979c5168b",
+      "bytes": 1523,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_02_RESULT.json",
+      "blob": "ae1d79b452e13189349b224139fe5e00c74a55a4",
+      "bytes": 1049,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_03_RESULT.json",
+      "blob": "9b0c8a0a94aff677aab80d16c0b32ff515d73131",
+      "bytes": 1049,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_04_RESULT.json",
+      "blob": "849a75c357e8c75dc626dca72ef4def870897ce0",
+      "bytes": 1049,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_05_RESULT.json",
+      "blob": "23d55ac3ebae9155061345e0704564a0d1085ea5",
+      "bytes": 1332,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/FAST_CI_REQUEST.json",
+      "blob": "236f94fc958173b1c161621303a3aaf4d7e71ab3",
+      "bytes": 558,
+      "category": "request_contract",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "blob": "4dd8a044ee92eaa72bc6af3dff0db6d641d0fab9",
+      "bytes": 26817,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_01_RESULT.json",
+      "blob": "fcd17842b77a5cf8f8cbc4abfe47054743e5488e",
+      "bytes": 2611,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_02_RESULT.json",
+      "blob": "e0fc54ed032c92197f37f90073fd73f16f493aa5",
+      "bytes": 3405,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_03_RESULT.json",
+      "blob": "a59a2cd87b220f00911cc621cd32c6c297bca9d3",
+      "bytes": 2305,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_04_RESULT.json",
+      "blob": "5866fd73ac54ef61804c846006841a38843fec5c",
+      "bytes": 3656,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_05_RESULT.json",
+      "blob": "8670d61591cc7537a0226aa251a960c3e1eec50a",
+      "bytes": 1049,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_06_RESULT.json",
+      "blob": "9ed4d4af012f8c69e781313a10b9d43dbe7c1c01",
+      "bytes": 1257,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_07_RESULT.json",
+      "blob": "a644b4b322bc16da67760a7ea13ac9c3f925cc41",
+      "bytes": 960,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_08_RESULT.json",
+      "blob": "fec4da42e44dc2601de0a18a902aef5e999eea4a",
+      "bytes": 1258,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_09_RESULT.json",
+      "blob": "37bb924bc50b5981be098d8d3cb555f8bb3cdba4",
+      "bytes": 1402,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_10_RESULT.json",
+      "blob": "88dc49d76b12f8bd15612166d82ee985cdfd1405",
+      "bytes": 1299,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_11_RESULT.json",
+      "blob": "8090241dd78ce1533b07d6b996f7cc8e2b24b33e",
+      "bytes": 790,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_12_RESULT.json",
+      "blob": "6be9dce033683cd04d13113f6a9ec5be6d267916",
+      "bytes": 1211,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_13_RESULT.json",
+      "blob": "f0c8a48d8cf1c0b280f1f69bf02627dc695dafdd",
+      "bytes": 1368,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_14_RESULT.json",
+      "blob": "dfc3ef2e481837c32726a5f812f10342d0f5129f",
+      "bytes": 1511,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_15_RESULT.json",
+      "blob": "c4c75e63e3b8b05d2f7a1fc8ae1c2ec68cd2345d",
+      "bytes": 1261,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_16_RESULT.json",
+      "blob": "1b69879b396d34e5a2a974b2a6cbef485700b7fe",
+      "bytes": 1109,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_17_RESULT.json",
+      "blob": "958ce27c37b10f777419cca0bf075262b4e67d80",
+      "bytes": 1265,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_18_RESULT.json",
+      "blob": "769a9104bcde8693f04c59e24d037ecdee82e650",
+      "bytes": 1330,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_19_RESULT.json",
+      "blob": "cdaeedc818daf550f431649a9f87262f910c7e64",
+      "bytes": 1422,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_20_RESULT.json",
+      "blob": "da0d5d169018e4dc5eae198d457848173913ba3f",
+      "bytes": 1420,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_21_RESULT.json",
+      "blob": "b42d374969f1344d738923d055c02355a4ee3699",
+      "bytes": 1019,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_22_RESULT.json",
+      "blob": "205bd1a6985238a3581db125ff9bcbaf2160e78d",
+      "bytes": 1164,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_23_RESULT.json",
+      "blob": "84455f3145eb86ccdbaaeef9949dc7d47a59f9ee",
+      "bytes": 1695,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+      "blob": "4994bc3022531a733c55c7824e5e230cd3744276",
+      "bytes": 2121,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/INTEGRATION_CI_REQUEST.json",
+      "blob": "fcb63bc53811f98e1e5253a96be0ba35f040a7ab",
+      "bytes": 683,
+      "category": "request_contract",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/LOCAL_DEVELOPMENT.md",
+      "blob": "35c4fb119e09cd6e815270a085c19bee42770e95",
+      "bytes": 4548,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/LOCAL_WORKFLOW.md",
+      "blob": "06895e7a6a7d6f4140e0e707b038fa7d68b563d8",
+      "bytes": 7817,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MACRO_EXECUTION_V2.md",
+      "blob": "3e071b44732b442f7feddf01534c049480b861ec",
+      "bytes": 10755,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-11-28.md",
+      "blob": "a9a74ca6b2a25a632c309dda7ad040546356f674",
+      "bytes": 8584,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-11-29.md",
+      "blob": "909ec35ab11fd6aad9858fa28b16d65b1d34193f",
+      "bytes": 9393,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-11-30.md",
+      "blob": "9771e9f8e49ab622965b6fa2ea6c97010b021f18",
+      "bytes": 3983,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-01.md",
+      "blob": "93fafeff9b0e5d70f1948649a59bb40fcb91078b",
+      "bytes": 1889,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-01_ROUTING.md",
+      "blob": "ed191c3998d0a965f25e0f7b98417de81f01f8bb",
+      "bytes": 2473,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-01_SPLIT_V21.md",
+      "blob": "fe09a854e4863aa8e2add7ec32747e57a05a5589",
+      "bytes": 2132,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-01_WORKSPACE_V2.md",
+      "blob": "f6b74eb3e9e7e4100e885c229ad4c1388396660c",
+      "bytes": 7522,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-02.md",
+      "blob": "4846651a28a5fac265b481ef41a73658c552fe0e",
+      "bytes": 3428,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MIGRATION_HANDOFF_2026-12-03.md",
+      "blob": "7cdaa284c22627b076de47ffb3cef817f777ae1f",
+      "bytes": 2505,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MILESTONE_CI_01_RESULT.json",
+      "blob": "9c93f7825e05e6802f45d155619d89c1ec7e4560",
+      "bytes": 3981,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MILESTONE_CI_02_RESULT.json",
+      "blob": "a05fd208b153de3bc817f92dbbd4716215d7ff33",
+      "bytes": 4533,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MILESTONE_CI_03_RESULT.json",
+      "blob": "255bfe40a9d97f68905bfaac7392d723a7d6ca0d",
+      "bytes": 4893,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MILESTONE_CI_04_RESULT.json",
+      "blob": "9542ead9c4a200f9587ada4bb5319a8db6d828dc",
+      "bytes": 5896,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/MILESTONE_CI_REQUEST.json",
+      "blob": "a7a16906335663d7022cfb103085c8a44defcef3",
+      "bytes": 1059,
+      "category": "request_contract",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "blob": "6de57fe71ba2253e79d10b1c1ff2124aa3e809b6",
+      "bytes": 12199,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/P6_OWNER_WALKTHROUGH_OBSERVATIONS.md",
+      "blob": "81e70b8eaf49451ba00ded931ad06f45a9e54c45",
+      "bytes": 5825,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md",
+      "blob": "1b3307f70f94fa657de251327146d29fc9373226",
+      "bytes": 10755,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md",
+      "blob": "5e3afca44807eb010dea90f6f07fc5d41074d2b2",
+      "bytes": 4284,
+      "category": "historical_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/PROTOCOL.md",
+      "blob": "eaddeb8a695505e906aa508804e042b3385999c7",
+      "bytes": 8084,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_S2_ADAPTER.md",
+      "blob": "736d5aeb54bdfc483c8b51529143662cce7a2cc4",
+      "bytes": 30112,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V2.md",
+      "blob": "f931fda65ea61b83d806e33b5b917c2399f97cc0",
+      "bytes": 11245,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_ARCHIVE_DEADLINE_OFFLINE_RECEIPT.json",
+      "blob": "05c1a75b51f62aeafb602ebec151d08bbac81ae9",
+      "bytes": 1341,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_CI_RENDERER_OFFLINE_RECEIPT.json",
+      "blob": "3e1009e5bf22704eb8ba3bcb87262bd67a67b26a",
+      "bytes": 1442,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_GUIDED_S2_OFFLINE_RECEIPT.json",
+      "blob": "30b476e8aad7c3d5976728a8fd193713937b1562",
+      "bytes": 1278,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_IMPLEMENTATION.md",
+      "blob": "b8c0423f2ed1aafe628f0436e0258acf87de2c3a",
+      "bytes": 38694,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_S2_AUTOMATION_REFINEMENT.md",
+      "blob": "25de9fb53d03b4f07a63f951e93cd745d654b617",
+      "bytes": 6359,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_S2_IDENTITY_OFFLINE_RECEIPT.json",
+      "blob": "f620cbcb0e46b69290826e9b6866d42d866f4ea5",
+      "bytes": 1439,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_SPLIT_OFFLINE_RECEIPT.json",
+      "blob": "b63940e523308deb1fe44224ddabdae83a7b6606",
+      "bytes": 1187,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_STAGE1_OFFLINE_RECEIPT.json",
+      "blob": "ab24b51b2fe60e2f90e0e9bd64bd81df27ab4f98",
+      "bytes": 1580,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_TARGETED_RECOVERY_OFFLINE_RECEIPT.json",
+      "blob": "638eb67e73e63d972ef9d6fe4dfe8ce63d68b0cf",
+      "bytes": 1476,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V21_TLS_CORRECTION_OFFLINE_RECEIPT.json",
+      "blob": "1ea0a73eef8051e94b0edd4c24e330d23bb83ecb",
+      "bytes": 1166,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/continuation/WORKSPACE_V3_RESEARCH_PROPOSAL.md",
+      "blob": "7d66675ab73a3fbf3385d437bab6e544b6e17617",
+      "bytes": 10310,
+      "category": "continuation_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_COMPILE_01_RESULT.md",
+      "blob": "d07df069a0c41bee98356d15858da4415fc2919a",
+      "bytes": 1039,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "909ef205cf410cbb6001ca17339be39ab792b0d0",
+      "bytes": 1178,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_COMPILE_02_RESULT.json",
+      "blob": "c9d1db424dfda0d9fb8458b68a8d2395eb8c5fe3",
+      "bytes": 1725,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_COMPILE_02_WRITE_AHEAD.json",
+      "blob": "42c38065a0c11b1152476c3a71c6098720e3e71e",
+      "bytes": 1231,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_01_RESULT.json",
+      "blob": "bfc77c577f23b34de4abf33d9c9beef6842077a5",
+      "bytes": 2399,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_01_SOURCE.md",
+      "blob": "3d8e6f37cfe2b3e4d9020e683fc654644581031a",
+      "bytes": 2267,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_01_WRITE_AHEAD.json",
+      "blob": "77073fb15eb0f0c02f8cfeb9884984cf9d5f2fdd",
+      "bytes": 1903,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_02_RESULT.json",
+      "blob": "6c4b1cdc2d29f44f38273a05d4fb6d1de0c08f45",
+      "bytes": 2313,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_02_SOURCE.md",
+      "blob": "3fb042d8a3b287f0ef39483ed319771a3c48406e",
+      "bytes": 1623,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_CI_FUNCTIONAL_02_WRITE_AHEAD.json",
+      "blob": "8adf7f16be5b7db949ffec6bf61ac2ed403d53c2",
+      "bytes": 1798,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_LOCAL_DELIVERY_PATH_REVIEW.md",
+      "blob": "5deeabb5e669509954f605d4f678b71df18f8cb7",
+      "bytes": 6625,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_01_RESULT.json",
+      "blob": "0518b47afe121c99e033fa07a0cf6621b5249f6a",
+      "bytes": 1965,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_01_SOURCE.md",
+      "blob": "e2f0fb7ecdd34034dd844c3a288f3dbf1777053f",
+      "bytes": 1536,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_01_TEST_SOURCE.md",
+      "blob": "23cf5436709c5f4e992690b852d6c5d50a8c1fea",
+      "bytes": 1684,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_01_WRITE_AHEAD.json",
+      "blob": "a5046a6f55a93889f5402cdcdf2b7dd2c8595905",
+      "bytes": 1722,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_02_RESULT.json",
+      "blob": "13ec6ef97f59fddc294526c27b359f926a52390c",
+      "bytes": 2146,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_02_SOURCE.md",
+      "blob": "663424c69c0826c0e06fd72db72d0f66ce7b6358",
+      "bytes": 1100,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_02_WRITE_AHEAD.json",
+      "blob": "5b372ad09f130df5081576ac4f8881ed2e0165ed",
+      "bytes": 1645,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_03_RESULT.json",
+      "blob": "a804abf20bf6cd2ab97c6e578a31cf17a551b9ea",
+      "bytes": 2863,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_03_SOURCE.md",
+      "blob": "6787893e5b6999bbdb058f71033ac19b110bfea0",
+      "bytes": 1057,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_03_WRITE_AHEAD.json",
+      "blob": "0ff0cea58fefd28fcae3432858b0eaad7be13045",
+      "bytes": 1822,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D203_SHELL_METHOD_REVIEW.md",
+      "blob": "613d421f0357a04a57cf76dc266946d3ac497ec4",
+      "bytes": 2112,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D204_ELEVATED_ONLY_DELIVERY_AND_SEQUENCING_REVIEW.md",
+      "blob": "f41cea226bb273fa7aea10f37a66e447dec7aa35",
+      "bytes": 5675,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D204_LOCAL_READINESS_HANDOFF.md",
+      "blob": "15a7202098a5e9c6e14c29ec20e8f5d1fc796776",
+      "bytes": 1390,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D204_LOCAL_READY_01_RESULT.json",
+      "blob": "3384bb99319766111badffd9d4a94bb598115c3f",
+      "bytes": 1037,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D204_LOCAL_READY_01_WRITE_AHEAD.json",
+      "blob": "e5a00ebc526c7defaab1694a79f44a9a7c044f3a",
+      "bytes": 2472,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_AUTH_01_RESULT.json",
+      "blob": "8691112832ae2e8bcaf78e36b1f49ee2f19630b5",
+      "bytes": 2709,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_AUTH_01_WRITE_AHEAD.json",
+      "blob": "5a3ecd38f3cccdab489b480dc0fe02c2b0a33d59",
+      "bytes": 384546,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_INTEGRATION_01_RESULT.json",
+      "blob": "25dc3fff898992f6c945c9cc8af781c4ff85afb2",
+      "bytes": 4300,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_INTEGRATION_01_WRITE_AHEAD.json",
+      "blob": "e319320c2fe2bb8aef93fb8242d3d51f61f5aae5",
+      "bytes": 406589,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_LIFECYCLE_01_RESULT.json",
+      "blob": "1ccf7bef0be7a93bbd733274e560e74ca3f7509f",
+      "bytes": 3096,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_LIFECYCLE_01_WRITE_AHEAD.json",
+      "blob": "0329e605914b456eef546cd92d5a0c02089ea902",
+      "bytes": 395196,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_P1_AUTH_PACKAGE.md",
+      "blob": "4f47bb90d22659fd1e538f0dbe24553815c628a3",
+      "bytes": 2207,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_P1_INTEGRATION_PACKAGE.md",
+      "blob": "f7c8536577e5add7069da459d4c08b739b2500d3",
+      "bytes": 1988,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_P1_LIFECYCLE_PACKAGE.md",
+      "blob": "1f691b7f8cbbe0728962785155ef42334b03e26c",
+      "bytes": 2472,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_P1_PERSISTENCE_PACKAGE.md",
+      "blob": "2f397069e7f7aa64c730def67306ad0b11540514",
+      "bytes": 2206,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_PERSISTENCE_01_RESULT.json",
+      "blob": "333f28880eaf23053c0c3ba0ec9dc222c05d2766",
+      "bytes": 2580,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D205_PERSISTENCE_01_WRITE_AHEAD.json",
+      "blob": "b47b5ae359557abb51b9c3f311f281f1629a4404",
+      "bytes": 1931,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D206_LOCAL_READINESS_HANDOFF.md",
+      "blob": "0d3002f55c5d9e4ac14b4388dedebfe50032de7d",
+      "bytes": 6880,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D206_LOCAL_READY_01_RESULT.json",
+      "blob": "a382ab6684e01bab973aed3f84f299d081ee3684",
+      "bytes": 1641,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D206_LOCAL_READY_01_WRITE_AHEAD.json",
+      "blob": "fcb5c138321eb03ffd43c502f497323e831e4a76",
+      "bytes": 2966,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D207_COMPATIBLE_DELIVERY_AND_PROCESS_PROOF_REVIEW.md",
+      "blob": "429995ec01433721087d8398d62fd1d5a55868d4",
+      "bytes": 7631,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D208_P1_E_PROCESS_PACKAGE.md",
+      "blob": "e00544f249e999c1a826487be361232fc6fa0666",
+      "bytes": 2048,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D208_PRIVATE_R0_DELIVERY_FEASIBILITY.md",
+      "blob": "93025081f45f989d4d1c99dc8f1764823f560c7a",
+      "bytes": 4978,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D208_PROCESS_01_RESULT.json",
+      "blob": "aab23520cfbce1cf9501b92051ec165383a5e341",
+      "bytes": 2834,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D208_PROCESS_01_WRITE_AHEAD.json",
+      "blob": "07273268778261803cd23c48d7a7d88ed603ce63",
+      "bytes": 2013,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D210_CONVENTIONAL_LOCAL_DELIVERY_PLAN.md",
+      "blob": "6feefe67d92b4c414f3e3b556c3fcf2498778659",
+      "bytes": 7498,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_GIT_CONFIG_DIAGNOSTIC_2026-12-05.json",
+      "blob": "6ae05a924dcfcc44c7c8b279d4b1c2d33b56d5e7",
+      "bytes": 2987,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "42ec3a7069f8729574f23f1a9d0b95396dca76b5",
+      "bytes": 1624,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "0eac372693cf27db8a25532d7b448818fe13aa79",
+      "bytes": 7682,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_COMPILE_HANDOFF.md",
+      "blob": "20d2a509c9e41b32ff56fd717544de66673a65bf",
+      "bytes": 1483,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_FOREGROUND_WORKFLOW_PREPARATION.md",
+      "blob": "5156a3308ce4f49ddd35038725f969637132fda9",
+      "bytes": 3468,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_LAUNCHER_PROCESS_PREPARATION.md",
+      "blob": "9dba7d9af1cfeae8f02b0264aaa152c4d053b993",
+      "bytes": 2916,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D211_LOCAL_RUNTIME_ADMISSION_PREPARATION.md",
+      "blob": "34ed5e585a68d55a04d6764d3d8cdf43c5998db8",
+      "bytes": 2516,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D212_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "a253bdf5a13b2e4fc6801b8ac8afe5a7c1244e6b",
+      "bytes": 3524,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D212_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "798431c8f9e35b3ebd0ece2318520382d4064f44",
+      "bytes": 10018,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D212_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
+      "blob": "f04d8e03ffebaf8e93b725278b0114ed832c0e17",
+      "bytes": 6526,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D212_LOCAL_COMPILE_PREPARATION.md",
+      "blob": "18e5d704a98829652f89018236257ff5bfd1939e",
+      "bytes": 2313,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D212_SOURCE_BYTES_DIAGNOSTIC_2026-12-05.json",
+      "blob": "364a7d15e72cffca2d1b85cf7ed5a86b33048000",
+      "bytes": 5284,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D213_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "0e08adeaaa2b1ba60bd81fbf270713e786edd63e",
+      "bytes": 5678,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D213_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "7144f1a1302d92aa9d04fe56da13c8ca27191802",
+      "bytes": 10287,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D213_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
+      "blob": "72589e94d469a39ce2ea4b3a63accde3e7279e09",
+      "bytes": 6526,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D213_LOCAL_COMPILE_PREPARATION.md",
+      "blob": "b30fd392273c836b71dbd69006e9a3fe389de9db",
+      "bytes": 1241,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D213_POST_COMPILE_RUNTIME_READINESS.md",
+      "blob": "81d659554aa12e5077c60246c7cbe6c57b9b3fff",
+      "bytes": 2837,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D214_LAUNCHER_COMPILE_AND_PHYSICAL_PLAN.md",
+      "blob": "0fb31d76a7bd49aca027558095379c459932984e",
+      "bytes": 5033,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D214_LOCAL_COMPILE_01_DISPOSITION.json",
+      "blob": "f87bf356ea01ba193c9bc7ee47b71b53e7c8c93a",
+      "bytes": 1204,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D214_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "d89610eec6801697b8ec761540b0be8a2c03c83f",
+      "bytes": 10694,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D214_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
+      "blob": "19d14b50d9e1e273ed189792f47955f83db14e31",
+      "bytes": 6526,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D214_LOCAL_COMPILE_PREPARATION.md",
+      "blob": "5071fad108e7f78c86fc69725ce06befecf00667",
+      "bytes": 1278,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D227_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "f680e371fbd61c0b2eebdcc43bd5d07f6f4ddb16",
+      "bytes": 2413,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D227_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "dfbd677391d63a4f78fe688aa4f9d9da255026df",
+      "bytes": 10972,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D227_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
+      "blob": "fac0b766aaca205a20a0a5eb883beeccf1bcef91",
+      "bytes": 6526,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D228_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "3c638f929cf1d997097e4fd043ed4bc46a28bbcb",
+      "bytes": 6612,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D228_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "56be26f57a8a1a54a601730ac1dcd0cf49563467",
+      "bytes": 10972,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D228_LOCAL_COMPILE_COMMAND_TEMPLATE.ps1",
+      "blob": "47c27322c41225ad2a97db82596a05a53f96c84c",
+      "bytes": 6526,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D229_LOCAL_READINESS_01_RESULT.json",
+      "blob": "be15685e8dcc3be1f76a6c7bf83922a08ceccd70",
+      "bytes": 2316,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D229_LOCAL_READINESS_01_WRITE_AHEAD.json",
+      "blob": "cd936716257100ed3a11cfbbf0214ab39976acd0",
+      "bytes": 2072,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_RESULT.json",
+      "blob": "78319ce547d74d6848bfc3ded82eb51ee65ffd83",
+      "bytes": 6256,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D230_LOCAL_DIAGNOSTIC_01_WRITE_AHEAD.json",
+      "blob": "a2fb878aabad499c5ad5e44d7423ca924a597733",
+      "bytes": 1468,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D231_LOCAL_READINESS_01_RESULT.json",
+      "blob": "625a73244efaf91545db1c699c43f089b70bdf4f",
+      "bytes": 2140,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D231_LOCAL_READINESS_01_WRITE_AHEAD.json",
+      "blob": "c5dbc6204d2559419173fff929c16434148ce503",
+      "bytes": 2656,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D232_LOCAL_READINESS_01_RESULT.json",
+      "blob": "b1cf51eabd1c7c3499be1f3b49181e5c96dd8e98",
+      "bytes": 3550,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D232_LOCAL_READINESS_01_WRITE_AHEAD.json",
+      "blob": "49e456cbf840db3929f703eef20caf7e888be656",
+      "bytes": 2734,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D233_PHYSICAL_01_DISPOSITION.json",
+      "blob": "fcf411c6d74632482115bb1bad06ceeb6dada16b",
+      "bytes": 1015,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D233_PHYSICAL_01_INTERIM_OBSERVATION.json",
+      "blob": "24c7a59815851384a6e80d2413da17604281c58b",
+      "bytes": 1245,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D233_PHYSICAL_01_WRITE_AHEAD.json",
+      "blob": "c7b670c181448c015e994abbfacf0451d5ee220e",
+      "bytes": 2749,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D233_PHYSICAL_PREP_01_RESULT.json",
+      "blob": "4dfaa0c73c6ab56039bff82cf3162b7e885c40f1",
+      "bytes": 2585,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D233_PHYSICAL_PREP_01_WRITE_AHEAD.json",
+      "blob": "6e5cc905948131ac8cfcd0062255252ae7f19da6",
+      "bytes": 3159,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D234_CONVENTIONAL_RUNTIME.md",
+      "blob": "3a3bc83b7ed197fa567806b6138f09f3bdd0415e",
+      "bytes": 2563,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D235_CONVENTIONAL_PREVIEW_DELIVERY_PROPOSAL.md",
+      "blob": "b174757cceb59d820a808d57726fa8b53b9f2f58",
+      "bytes": 4171,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D235_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "8e6fcd9ed6c02b52da32affaf16a68cbf5b772ef",
+      "bytes": 4474,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D235_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "e5930c3a5935d5a56c58f4191dc82c0e45b18d62",
+      "bytes": 4474,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D235_LOCAL_PREVIEW_01_RESULT.json",
+      "blob": "cbf93b31a07fb6baecf9daa816a8650c9a890bee",
+      "bytes": 1864,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D235_LOCAL_PREVIEW_01_WRITE_AHEAD.json",
+      "blob": "1b42178fde7a1d3b451270c0c1918ebd08344046",
+      "bytes": 2095,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D236_TOKEN_QUERY_CORRECTION_PROPOSAL.md",
+      "blob": "e9d59cd8bd4578cc2839d31e31a43775542b0e9e",
+      "bytes": 4088,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D237_LOCAL_COMPILE_01_RESULT.json",
+      "blob": "f433c3676ddd4949049a70683da149453d6b7543",
+      "bytes": 4291,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D237_LOCAL_COMPILE_01_WRITE_AHEAD.json",
+      "blob": "2df6ea19c30d1549a31721bbcd44575cb1bffc60",
+      "bytes": 4271,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/D237_READ_ONLY_ADMIN_GROUP_CORRECTION.md",
+      "blob": "7d8b71d4278ff1e09c314f0b5fd19c41fe3f56f5",
+      "bytes": 3782,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_01_UNIFIED_OPERATIONAL_EXPERIENCE.md",
+      "blob": "7c5d1c3f0f69fa934c21c9b1cdf22343255cd5cc",
+      "bytes": 3478,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_02_FRONTEND_FOUNDATION_PREPARATION.md",
+      "blob": "50e8cc318cc6b613285b8875c177c9b79caf00e0",
+      "bytes": 5959,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_03_ASSISTED_PREPARATION.md",
+      "blob": "4a95feb077a12a041107f8d48d015397c80ba699",
+      "bytes": 8595,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_04_NETWORK_AND_ASSETS_PREPARATION.md",
+      "blob": "83cc239b87a824423330a35d41f9a96e30a2d054",
+      "bytes": 10555,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_05_ADVANCED_OPERATIONAL_INTELLIGENCE.md",
+      "blob": "72291a85dac294455b09d47353ba83b1a5c42af4",
+      "bytes": 5494,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
+      "blob": "ca26a29ca23f618ded9bfcd98715df6b4fe03de2",
+      "bytes": 11416,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md",
+      "blob": "7f7f0d133541ea2b9a76dd4f6d62c379340aecf1",
+      "bytes": 11410,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md",
+      "blob": "212a549a70d2a28773926de445f5637eff8dd51b",
+      "bytes": 16559,
+      "category": "live_governance_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
+      "blob": "8d398998c5ecd3596249be976e22d6978ce8e029",
+      "bytes": 7722,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/MX_07_INTEGRATED_EXCELLENCE_PREPARATION.md",
+      "blob": "e6f1d86ce4a5c0d890f27590343d9fefc3ec5a9e",
+      "bytes": 7836,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P0_MACRO_BATCH_III_DELIVERY_AND_DECISION_DRAFT.md",
+      "blob": "60810e260728281f531d2853ac8b4ea8e59ca044",
+      "bytes": 60356,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_A_INVENTORY_SLICE_01.md",
+      "blob": "5551cbcd194ae7f667a68b0f243e1af1cbb110b6",
+      "bytes": 3055,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_A_INVENTORY_SLICE_02.md",
+      "blob": "cb40798e79eb50a2b5715f099354235433db1d10",
+      "bytes": 3208,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_B_RESOURCES_SLICE_01.md",
+      "blob": "674efe6747b4dca070326c12e30df526f448e1fc",
+      "bytes": 1664,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_INTEGRATED_PLANNING.md",
+      "blob": "d56d095b0eb2b18372376a629d5a850ab4227b3c",
+      "bytes": 1883,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_P5_ACCEPTANCE_AUDIT_2026-12-07.md",
+      "blob": "b35780f992d0348c5947eca8026348a81c3be7e2",
+      "bytes": 4185,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P2_SHIPMENT_EXECUTION.md",
+      "blob": "930db6b3bbef6950905827c4271c952d940e3efc",
+      "bytes": 1472,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_COORDINATE_NETWORK_SLICE_11.md",
+      "blob": "b770f3218ac513603469065609284078d083cf1d",
+      "bytes": 2555,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_INTELLIGENT_DISPATCH_SLICE_01.md",
+      "blob": "3bb17d03faf1e1eda3240f743643d16e6d1acaa9",
+      "bytes": 1781,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_MAPLIBRE_OPENFREEMAP_SLICE_12.md",
+      "blob": "71fee846dcbfb9c1a35be3508f802f2856f288c4",
+      "bytes": 2746,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_MAP_FILTER_CI09_DIAGNOSIS.md",
+      "blob": "522d339523844e4cf9867349b0128eb7835e6f68",
+      "bytes": 2055,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_MAP_FILTER_CI10_DIAGNOSIS.md",
+      "blob": "00dcd57b19651a56f6fc0d2d306e35686c762a68",
+      "bytes": 1820,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_GEOGRAPHIC_JOURNEY_SLICE_13.md",
+      "blob": "599a0c7bc049cf53bd05754d01be252e8bc5ef0f",
+      "bytes": 1789,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_LINKED_JOURNEY_SCHEMATIC_SLICE_10.md",
+      "blob": "2bcd17e79839336ddbd82fd9f8aa91bf8361dd4a",
+      "bytes": 1789,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_MULTI_STOP_BROWSER_SLICE_18.md",
+      "blob": "a6bf06ea04f27591555d01d2a27d469b88c6af08",
+      "bytes": 1514,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_MULTI_STOP_DELAY_SLICE_17.md",
+      "blob": "38325cd52fb19b5d8a3cc824ed9f8fc073416180",
+      "bytes": 1671,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_21.md",
+      "blob": "d7d827f31c4bf66b48ae04cc3f1fe6bd7fa2eeca",
+      "bytes": 1790,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_MULTI_STOP_GEOGRAPHY_SLICE_22.md",
+      "blob": "e0b5b67042b8375ad6db017ddafa6de8a4fdc8c9",
+      "bytes": 1861,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P4_TWO_STOP_EXECUTION_SLICE_16.md",
+      "blob": "1ba9a209a827ca70c156a005d9957d0eea62656a",
+      "bytes": 1963,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_P5_ROUTING_COVERAGE_SLICE_25.md",
+      "blob": "8a4da1055d91d5ce608597291e461f75fae52734",
+      "bytes": 1327,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_SPLIT_LOAD_CI11_DIAGNOSIS.md",
+      "blob": "1893f61a7850e9f060912c16f23920492410a073",
+      "bytes": 1888,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_SPLIT_LOAD_OPTIMISATION_SLICE_14.md",
+      "blob": "488e41b7334049b2c24b612556413d58b494b0be",
+      "bytes": 1965,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P3_TWO_STOP_CONSOLIDATION_SLICE_15.md",
+      "blob": "d2e60d6f9fb29aac5fbc36d00ff555a6eef15775",
+      "bytes": 1834,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_JOURNEY_RECOVERY_SLICE_02.md",
+      "blob": "66a22d28acd2970dd71eed4ac207decac0154bb0",
+      "bytes": 2513,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_JOURNEY_SIMULATION_SLICE_01.md",
+      "blob": "f1dcafb3197ef3f6fd1f31ec4ced7adfaa0532fb",
+      "bytes": 2011,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_MULTI_STOP_BROWSER_RECOVERY_SLICE_20.md",
+      "blob": "1734e257b747df48a3d2824f4d6fe3f601654bf3",
+      "bytes": 1105,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_MULTI_STOP_CI16_DIAGNOSIS.md",
+      "blob": "d25d1350820dbfbe5ee7e16467372e4b63f269c9",
+      "bytes": 1396,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_MULTI_STOP_RECOVERY_SLICE_19.md",
+      "blob": "54080617a680a722d2df92439f1e947994402ea2",
+      "bytes": 1784,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_OPERATIONAL_PROCESS_RECOVERY_SLICE_05.md",
+      "blob": "9249757fba2c8d2186232db743f6689347affff5",
+      "bytes": 1777,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_REPLACEMENT_HANDOVER_SLICE_04.md",
+      "blob": "d434d2fe73de07b8faec07ffeb0195f79b75ccaa",
+      "bytes": 2059,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P4_SIMULATED_TELEMETRY_SLICE_03.md",
+      "blob": "8b32aa9e0cb802d8bc39dcdbc4cdbe3f5591cf90",
+      "bytes": 1989,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_BROWSER_ACCEPTANCE_SLICE_06.md",
+      "blob": "86f7492a705abf03a43e674c01b230f00f893e41",
+      "bytes": 2069,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_BROWSER_CI04_DIAGNOSIS.md",
+      "blob": "55a6c0b1dffeabff0bcc53a96252abc26b0d007a",
+      "bytes": 2247,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_BROWSER_CI17_STARTUP_DIAGNOSIS.md",
+      "blob": "7f3adf5cadbf88c22cd838da480ccbe60ff60493",
+      "bytes": 1322,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_COST_RECOVERY_SLICE_02.md",
+      "blob": "0c6f9d36cd5b0a5798825a12e9eed647250c01b5",
+      "bytes": 2092,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_D181_VISUAL_CATALOGUE_SLICE_28.md",
+      "blob": "31678a7cbbb2bdf7ec6886a6b725ff9750ffc7c1",
+      "bytes": 1940,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_D242_COMPANY_IDENTITY_SLICE_26.md",
+      "blob": "8cdba1906e087d79aceebd728581d76981ae1dd4",
+      "bytes": 1656,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_NATIONAL_BROWSER_SLICE_09.md",
+      "blob": "52577919a18da2d3e26a7569c9e617b671a3b015",
+      "bytes": 1771,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_NATIONAL_FIXTURE_SLICE_04.md",
+      "blob": "88998b12afaa23ea0916a05d92ea8ee506179d36",
+      "bytes": 1983,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_NATIONAL_OPTIMISER_SLICE_08.md",
+      "blob": "28eb4dabd76f348499cd916b04c5c3bc6cbacf58",
+      "bytes": 2166,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_NATIONAL_SCALE_SLICE_07.md",
+      "blob": "03f3a3e781f3a2bb095e2fd428781ce1a5c24b51",
+      "bytes": 2158,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_OPERATIONAL_BI_SLICE_01.md",
+      "blob": "1e168157253fb114bdd4edb965c53d2634b33b9e",
+      "bytes": 2679,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_OPERATIONAL_HTTP_REGRESSION_SLICE_05.md",
+      "blob": "c99ae0bf558160f16980e40c99689cbd3968fb82",
+      "bytes": 1364,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_PRECISION_WORKSPACE_SLICE_27.md",
+      "blob": "8035cc62df4e97226fd7ab8dc919edbd68184547",
+      "bytes": 1482,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_UNIFIED_COST_VERSIONS_SLICE_24.md",
+      "blob": "ee34d0ed7b9a8f8f977ede873ab46b5c8a40708d",
+      "bytes": 1560,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_UNIFIED_JOURNEY_BI_SLICE_23.md",
+      "blob": "2f934a09121f1b3b84b3d35e1438b92b7a452eb6",
+      "bytes": 1568,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P5_VISUAL_REFINEMENT_SLICE_03.md",
+      "blob": "f551ddbcfaecbfc9e168e6ba45bc0ef685a82926",
+      "bytes": 1824,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md",
+      "blob": "359eff1d2eefc4890651fb909d7107fe01fb1ff5",
+      "bytes": 1944,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_INTEGRATION_CI18_PACKAGING_DIAGNOSIS.md",
+      "blob": "61de7624ec741221e27daefed8fb1277c99a925b",
+      "bytes": 1963,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_INTELLIGENT_DISPATCH_SLICE_31.md",
+      "blob": "7dbd08e45f0c47f49cfcb7f08f2dc5c524fd6b55",
+      "bytes": 1348,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_MAP_FIRST_REFINEMENT_SLICE_30.md",
+      "blob": "9f198c32a2fa06179b2a6cbe7a888dbe0f88c364",
+      "bytes": 2778,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_33.md",
+      "blob": "c4fda56521c97aa77f16b30b4ddd3442ce0777d5",
+      "bytes": 1810,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_34.md",
+      "blob": "ca06dfc5215dd7fc816924256fd2b786c0f29484",
+      "bytes": 1688,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_35.md",
+      "blob": "9191e8e89fc7cdcdc2a0512164004e779f978cd9",
+      "bytes": 2285,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_36.md",
+      "blob": "2674ac6156d018549e3e34a426a525fd47057301",
+      "bytes": 1762,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_37.md",
+      "blob": "4f29c3a045f38db48c66ecd2a2ab89eb092513c2",
+      "bytes": 1824,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_38.md",
+      "blob": "bc7450a62fdff1f800a5fd4ed16f920d237c8f05",
+      "bytes": 1461,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_39.md",
+      "blob": "ee85dd51db36c823cbbcd6367076a4c59e187865",
+      "bytes": 1476,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_40.md",
+      "blob": "8b0956a72e70f6615f94eead8aee5cf451ae13d4",
+      "bytes": 1295,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_41.md",
+      "blob": "cd4e5e6a25b1cbc45a696c66a0bcb911961a2f7f",
+      "bytes": 969,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_42.md",
+      "blob": "f87533b53ba9ca8075e0f15d431ffd80fedde1ac",
+      "bytes": 1309,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_43.md",
+      "blob": "9cfba344f5b7198ed6b3ba01d2016a6ad005f273",
+      "bytes": 1523,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_44.md",
+      "blob": "612e183f798e2926e65e8edeee0ff2c576e3498d",
+      "bytes": 1502,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_45.md",
+      "blob": "7ac7fe8fa3eb0177567d9399aff3a010652a0d24",
+      "bytes": 1177,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_46.md",
+      "blob": "c24d8ea137fb267484ec9f37445e7c9002fc54fe",
+      "bytes": 1306,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_47.md",
+      "blob": "607b4155aa6e4030767d3b7a072bb26a28f58f4a",
+      "bytes": 1440,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_48.md",
+      "blob": "41be3decb2a96885e8603d6aaf46381adc25c666",
+      "bytes": 1363,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_49.md",
+      "blob": "e5460858a3472f2db2a4bcb005de35006e50a286",
+      "bytes": 1294,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PRODUCT_EXPERIENCE_SLICE_50.md",
+      "blob": "e4ec868752cc0a2e2da0b04f1e33b190d2f37173",
+      "bytes": 1605,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md",
+      "blob": "c98abd9571192527519e1348ccde233e99807be9",
+      "bytes": 1860,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/P6_RESOURCES_ANALYTICS_SLICE_32.md",
+      "blob": "eaa8166adc8266fb63b30594c6b0794bf28c8f61",
+      "bytes": 1299,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_ANALYTICS_REVIEW_SLICE_56.md",
+      "blob": "045ced20c1284299576d3cb943fc8c1c296ddf98",
+      "bytes": 2805,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_ASSISTED_DISPATCH_SLICE_52.md",
+      "blob": "9e3fb9c3c8fb41f0bfe84bd93ec5ec85e6057cb2",
+      "bytes": 1589,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_CUSTODY_REVIEW_SLICE_55.md",
+      "blob": "3b893813e791fe44cac7859d39e07d85ec3fca50",
+      "bytes": 1633,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_DEPARTURE_REVIEW_SLICE_53.md",
+      "blob": "a6974ebd4a98d8edb116ba8ea6b18a4f8703a358",
+      "bytes": 1657,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md",
+      "blob": "297208dfec3b1964f932aaf9df5735d0ee4ad9a1",
+      "bytes": 3327,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_INCIDENT_REVIEW_SLICE_54.md",
+      "blob": "76cae13c68c210dc48d8260346779890af63dd6e",
+      "bytes": 1785,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_MAP_FIRST_SLICE_51.md",
+      "blob": "54d7675fe701f455ea9d31bbf615cdc6b4c84634",
+      "bytes": 2845,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md",
+      "blob": "bfaf0b8e0e598992f9c4b8314ccd4996e9b4a041",
+      "bytes": 2072,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/PINNACLE_WORKSPACE_COHERENCE_SLICE_60.md",
+      "blob": "45cb16c6226fd713e03a17e607bc0243ee631538",
+      "bytes": 1377,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/STRATEGIC_DELIVERY_RESET_2026-12-05.md",
+      "blob": "74b833dc6876a5664b81fdd54edbbd5c6c33096a",
+      "bytes": 13849,
+      "category": "engineering_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/CONTINUATION_READINESS_2026-11-28.md",
+      "blob": "6fa5df7d46602a759a17f6a225b735da13b98752",
+      "bytes": 2587,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-28.md",
+      "blob": "534d18e2956181c8f250efec93975590341df153",
+      "bytes": 12870,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-29.md",
+      "blob": "73d540e810e00eea1ef3292ef29ab55adf60c0fb",
+      "bytes": 4242,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-11-30.md",
+      "blob": "3b0dddd9a78cb07680679f71797b8d2e9ed11c2c",
+      "bytes": 1844,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-01.md",
+      "blob": "5215770fd7f2b86ba2c13fadcebf01b08982fd7a",
+      "bytes": 14720,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_ROUTING.md",
+      "blob": "1095c7fd405dd226108282d665de98fde11a9e41",
+      "bytes": 3251,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-01_SPLIT_V21.md",
+      "blob": "b979a415cc768bc183d70f3ea5ef25bf8c63c153",
+      "bytes": 1593,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-02.md",
+      "blob": "8ab3702cb742c1c1ae4d9e0a67432f57790817f7",
+      "bytes": 5018,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_2026-12-03.md",
+      "blob": "cbcda5b97a99b370c08636ff6bdfcf0c04987b94",
+      "bytes": 4254,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_AUDIT_HARDWARE_2026-11-29.md",
+      "blob": "6ccaa36ea8d974b44e799375588188c5161c4809",
+      "bytes": 3445,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/DOCUMENTATION_REMEDIATION_2026-11-28.md",
+      "blob": "2998b5d7f303e246ea56110ff7e9c3d3f3c98ec2",
+      "bytes": 3641,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/HARDWARE_AWARE_FEASIBILITY_REVIEW.md",
+      "blob": "5121761ec22da86a100055911e9f77d1ec78a11a",
+      "bytes": 105211,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/M0_INITIAL_FEASIBILITY_RECEIPT.md",
+      "blob": "aae369430e8b770bf1b3a8f96035fa4024ccae50",
+      "bytes": 6804,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/M0_TARGET_INVENTORY_RECEIPT.md",
+      "blob": "3c1dcf08ffe5e6160e069bdb21260ad68ca487f3",
+      "bytes": 8551,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_D169_ACCEPTANCE_AND_P0_12_DISPOSITION_2026-12-02.md",
+      "blob": "b56c540afb7f550b04fda0edee4c6cf55578686f",
+      "bytes": 7095,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
+      "blob": "9a3addedc58b4021484c176e8fc6927cebea6aaf",
+      "bytes": 6275,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_ADMISSION_REVIEW_2026-12-01.md",
+      "blob": "656222f67d0dc9daa73d797207f7790b6a4a1ac3",
+      "bytes": 4546,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_C1_ACTIVATION_REVIEW_2026-12-02.md",
+      "blob": "ca9b558525fd3af64ed36c19cd0a7e714a1ae086",
+      "bytes": 3427,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_C1_OWNER_RESULT_2026-12-02.md",
+      "blob": "9ec527f87afbd026b0014b7ced79516e13fb86dc",
+      "bytes": 3777,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_C2_SCOPE_DISPOSITION_2026-12-02.md",
+      "blob": "5aadd96086e76f8f346a0ca57672d2a81bc262f7",
+      "bytes": 7059,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_PLAN_TERMS_OWNER_REVIEW.md",
+      "blob": "c538e59c976167f4166ab2c693699d67e13c0518",
+      "bytes": 4770,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_INTEGRATION_REVIEW.md",
+      "blob": "bb469c25f24e2c023de013c7475e58117678acb6",
+      "bytes": 4836,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_OFFLINE_REVIEW.md",
+      "blob": "05441bf4cbcb43b90eec0cf4a071fe2510be5608",
+      "bytes": 4570,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_POLICY_REVIEW.md",
+      "blob": "ac8ab527b4261924b79584984495fc469aef418e",
+      "bytes": 5379,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_A_TRANSPORT_REVIEW.md",
+      "blob": "7bc807d44468464e1e5d0fcf6ac1f390c1fa2f6e",
+      "bytes": 4752,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_CANDIDATE_REVIEW.md",
+      "blob": "26c7563d4a8a50719fbbbb19ff7888c378a6ba64",
+      "bytes": 5905,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_LAUNCH_REVIEW.md",
+      "blob": "f863130e6733f08e41f065c7a3bf93e130a26209",
+      "bytes": 4384,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_B_OWNER_RESULT_2026-12-02.md",
+      "blob": "7a04a74f3697c9142cc8360da0bd4cadf82a0973",
+      "bytes": 5797,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_C1_ADAPTER_REVIEW_2026-12-02.md",
+      "blob": "f9747c1de7f15a16a680bd76919d155f9f1d31fd",
+      "bytes": 5166,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_HEIGIT_STAGE_C_RESEARCH_AND_FIXTURES_2026-12-02.md",
+      "blob": "f26597ccf1c7cad162fba923df465d72774772ae",
+      "bytes": 7511,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_P0_12_CONNECTED_READINESS_REVIEW_2026-12-01.md",
+      "blob": "751267190182590e422f7ea273b26104721f1c8e",
+      "bytes": 9063,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_10_ROUTING_COMPARATIVE_FEASIBILITY_2026-12-01.md",
+      "blob": "b17b0a796d6714716e55816d297159c0fc5a6b1a",
+      "bytes": 12293,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_A1_DEPENDENCY_READINESS_PROPOSAL.md",
+      "blob": "5f805b2ae16a2e597ec6033d21ecb4a52051f00e",
+      "bytes": 5534,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_A1_SECURITY_AND_PUBLISHER_PROVENANCE_REVIEW.md",
+      "blob": "725babcbbc4ce2df8187023fc15ee4cc03d019d6",
+      "bytes": 3326,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_A2A_CONSOLIDATED_INSPECTION_PROPOSAL.md",
+      "blob": "db54336094ac1ebd60a75f8393e4ff218836a633",
+      "bytes": 8227,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_A2_STATIC_AND_RANGE_READINESS_PROPOSAL.md",
+      "blob": "71aca22985c21d8ba1316e9106af87d9b910f0e7",
+      "bytes": 6647,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_COMBINED_PHYSICAL_ACCEPTANCE_REVIEW.md",
+      "blob": "9119065149f359d6a0ac210dd3afb38fa46ec9af",
+      "bytes": 5407,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D149_C4_ARCHIVE_ENTRY_DIAGNOSTIC.md",
+      "blob": "88f157987293dfe55e1b7db7564a80153caf276c",
+      "bytes": 5271,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D151_TAR_COMPATIBILITY_PROPOSAL.md",
+      "blob": "3680c8bf9f41f3f3dd2491156631a259d8b9fd85",
+      "bytes": 12216,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D152_ENTRYPOINT_AND_EVIDENCE_PROPOSAL.md",
+      "blob": "b938e433cc7a716882d0aab0bbaa9bbbdedef14c",
+      "bytes": 11526,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D153_PROPOSED_SCOPE.json",
+      "blob": "d2347f5a750f59ef673101ffa4ae265ab1406ea1",
+      "bytes": 4663,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D153_PROVENANCE_EXECUTION_PROPOSAL.md",
+      "blob": "31c37a4a3f72def85eb577b9071d8199ebb3bfb7",
+      "bytes": 12472,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D154_NESTED_SOURCE_PROVENANCE_PROPOSAL.md",
+      "blob": "3b451391779421724e9091d0034b63be9fe11b54",
+      "bytes": 11986,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_D154_PROPOSED_SCOPE.json",
+      "blob": "7a8a9b64b98ab198b4526f0430f5b17c86fb22d3",
+      "bytes": 7138,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_METADATA_READINESS_PROPOSAL.md",
+      "blob": "47aecf26412ee37d90ce6e15198a4cc03f778e76",
+      "bytes": 4122,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_ONLINE_MAP_READINESS_PROPOSAL.md",
+      "blob": "6af4f546eb3bcf6c31657f4a3964e59d31391185",
+      "bytes": 28770,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_S2_D158_OWNER_LOCAL_HANDOFF.md",
+      "blob": "5ad1a83ca044ad78c3f42165aaa5a765910e1ff6",
+      "bytes": 10334,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_STATIC_READINESS_RECONCILIATION.json",
+      "blob": "5fe1200d8eeca15729c81258a7ff245a65708e39",
+      "bytes": 35949,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_11_STATIC_READINESS_REVIEW.md",
+      "blob": "af2fc5dafe95465807bf97dea26705236b4d1d8a",
+      "bytes": 11403,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_12_B0_METADATA_SECURITY_REVIEW.md",
+      "blob": "581fea0459bf0555c6b6502fb571a885556dd763",
+      "bytes": 5577,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_12_BATCH_B_READINESS_PROPOSAL.md",
+      "blob": "0595f7628f7dce27b0079b291f6c113c9d91d5b1",
+      "bytes": 9893,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_12_D170_ACCEPTANCE_AND_P0_14_JOINT_PROPOSAL_2026-12-02.md",
+      "blob": "d2dd97a5134e09c86c0bc194e8e05dbfc955314c",
+      "bytes": 8364,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_12_NATIVE_ALTERNATIVES_AND_MANAGED_PROOF_PROPOSAL.md",
+      "blob": "791cedcc5b82d04de6d00aa9c8250234f8b271e9",
+      "bytes": 10155,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_13_SIMULATION_ACCEPTANCE_REVIEW.md",
+      "blob": "88016e06af002e840221a4b60beef0cfad471b1d",
+      "bytes": 4567,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_ACQUISITION_RELIABILITY_RESEARCH_2026-12-02.md",
+      "blob": "c56d205977359d7977845adacb36fe8520900671",
+      "bytes": 5973,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D171_JOINT_CONTROLLER_REVIEW_2026-12-02.md",
+      "blob": "38b81e88521e686e0c381fea519c78e8219dc714",
+      "bytes": 6225,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D171_JOINT_SOURCE_PREPARATION_2026-12-02.md",
+      "blob": "7d4926bd9cb7fcfabf528bd6a01db3b32877afbd",
+      "bytes": 6278,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D172_ACTIVATION_PREPARATION_2026-12-02.md",
+      "blob": "ace3603055d45e2dd77eef0e4296ee701084b737",
+      "bytes": 5274,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D172_OWNER_RESULT_2026-12-02.md",
+      "blob": "6bbdcb8ca4d41f9b923195f98067bec16127835c",
+      "bytes": 4094,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D173_ACQUISITION_PREPARATION_2026-12-02.md",
+      "blob": "0fb162ecb949f23fadc2d3bfb37535a88ecea925",
+      "bytes": 2529,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D173_CURL_SCOPE_AND_INTEGRATION_2026-12-02.md",
+      "blob": "a13de63d2eb66e62c6806ceb72694e935a33fd3d",
+      "bytes": 6689,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D173_OWNER_RESULT_2026-12-02.md",
+      "blob": "1ca095bed81dcbd8f0d943623bef9bfd7785252f",
+      "bytes": 4762,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D174_CACHE_ONLY_PREPARATION_2026-12-02.md",
+      "blob": "e1e7e46366b0d5c10cc07bbb896156d16cccf502",
+      "bytes": 5395,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D174_OWNER_RESULT_2026-12-02.md",
+      "blob": "d654479e7c4059fa54f67c29cb81619657ab0073",
+      "bytes": 4284,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D175_BROWSER_DIAGNOSTIC_PREPARATION_2026-12-02.md",
+      "blob": "3e9a43d9e94178b800524903294a13c3a9c749d9",
+      "bytes": 6069,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D175_OWNER_RESULT_2026-12-02.md",
+      "blob": "936c62759df14bab732019af4bc8c771f2c6afc8",
+      "bytes": 6733,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D175_WINDOWS_ENCODING_RECOVERY_2026-12-02.md",
+      "blob": "be97db47df0137777f570003d0ffe753f4db19b3",
+      "bytes": 3685,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D176_OWNER_RESULT_2026-12-03.md",
+      "blob": "9e68ffdc16e7269d3afc84dfd943b767df6fbaa1",
+      "bytes": 6757,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D176_PDH_CLOCK_RECOVERY_2026-12-02.md",
+      "blob": "06afdd4cacba7db86a527887eafdd7e108a59b77",
+      "bytes": 3558,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D176_TIMING_ORCHESTRATION_PREPARATION_2026-12-02.md",
+      "blob": "ff709fe575b5f1704ad96cc8510b2003b39a8f9f",
+      "bytes": 9211,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D177_OWNER_RESULT_2026-12-03.md",
+      "blob": "893a6f2319a97f26a0d929f1b9f345bb34e555b4",
+      "bytes": 7573,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D177_REPRESENTATIVE_PROOF_PREPARATION_2026-12-03.md",
+      "blob": "b0fde12de05cb46c5134b515befb714bf47d9039",
+      "bytes": 4395,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_D178_ACCEPTANCE_AND_P0_16_PREPARATION_2026-12-03.md",
+      "blob": "b04b6caf9cfa2060ce123455ac5a0779523d8246",
+      "bytes": 6623,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_14_RESOURCE_PRESSURE_DIAGNOSTIC_2026-12-03.md",
+      "blob": "f4880420d72136455fff38a2b54d1d3e7798369a",
+      "bytes": 2934,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_15_VISUAL_ACCEPTANCE_REVIEW.md",
+      "blob": "6454345b5c8ad356725103222db4be96231fafde",
+      "bytes": 5078,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O01_RECEIPT_2026-12-03.json",
+      "blob": "2e02c8824c75e13f892ee9aa765b1056b0050020",
+      "bytes": 6655,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_CORRECTIVE_RECEIPT_2026-12-03.json",
+      "blob": "9d9870174c0bcdd322168584d40586b3a35e3edb",
+      "bytes": 3321,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O02_RECEIPT_2026-12-03.json",
+      "blob": "5e5fd36f4b8f647cc06bc8d6ca663bf1f471d229",
+      "bytes": 1625,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_CORRECTIVE_RECEIPT_2026-12-03.json",
+      "blob": "fd49df902ce00adef13090d641e7e44056dba5df",
+      "bytes": 3042,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O03_RECEIPT_2026-12-03.json",
+      "blob": "1720dd2516e335096ed29e1082695df08b2f9638",
+      "bytes": 1780,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O04_RECEIPT_2026-12-03.json",
+      "blob": "30605941b752bf56dd1dd71dd3ac3381bb78f929",
+      "bytes": 3703,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_B01_O05_RECEIPT_2026-12-03.json",
+      "blob": "045beb7a28277cbf7d094521d0588f204c70fb2e",
+      "bytes": 3952,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_FINAL_REVIEW_2026-12-03.json",
+      "blob": "fb9361695ae9e1ef7946693364dca80d55505eea",
+      "bytes": 4554,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_OWNER_BROWSER_RECEIPT_REVIEW_2026-12-03.json",
+      "blob": "b2e5f9c180d54ec3dffa24878d4d9af30388bd08",
+      "bytes": 3616,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_ASSET_STUDIO_PROCESSOR_RECEIPT_2026-12-03.json",
+      "blob": "3bfc24b2a3a501fd5c8345da44904a9b695399c0",
+      "bytes": 13757,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_GENERATION_HOLD_2026-12-03.md",
+      "blob": "cd5efff499de38f0fd643bbc4a0cb3d6635750a7",
+      "bytes": 2118,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_ISOLATED04_RECEIPT_2026-12-03.json",
+      "blob": "dd8c4cbf5d61c612303ed226c3c67d2bfb33da1e",
+      "bytes": 5131,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_ISOLATED05_RECEIPT_2026-12-03.json",
+      "blob": "824ab82742612e6b175df7835cc500eb081fdba6",
+      "bytes": 6884,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_ISOLATED06_RECEIPT_2026-12-03.json",
+      "blob": "d92810b9643bf905581af5a761c437c82e7cc84b",
+      "bytes": 1585,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_RETRY02_RECEIPT_2026-12-03.json",
+      "blob": "c9f9fe9e8ad0e2ac8a7e9bbc4dd79870220b2537",
+      "bytes": 15784,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_D179_REVISED03_RECEIPT_2026-12-03.json",
+      "blob": "60767a079456f7f7e800476396fa5848b78acff3",
+      "bytes": 2934,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_16_FINAL_ACCEPTANCE_2026-12-03.json",
+      "blob": "9ca405876d707fde97a242985443ade5983f5df7",
+      "bytes": 4415,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_A_DEPENDENCY_INVENTORY.json",
+      "blob": "1933fed87d14720bac055960256dd2b5cae0c77d",
+      "bytes": 167487,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_A_INVENTORY_REVIEW_2026-12-03.md",
+      "blob": "ae2f06443f437cd4555aaea229a8e71c45959ca7",
+      "bytes": 9320,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_B_LICENSING_REVIEW_2026-12-03.md",
+      "blob": "09277be1ff8367d8ec82caee9a752897d218c482",
+      "bytes": 10643,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
+      "blob": "86c1a54b8377bf68e8cbb32ab4cfb873673f43d6",
+      "bytes": 7867,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_C_PROVIDER_DATA_RIGHTS_2026-12-03.md",
+      "blob": "c86ee2eba8e6ef6c28b5be706d8857387c16d5ee",
+      "bytes": 11178,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_D_DEPENDENCY_SECURITY_2026-12-03.md",
+      "blob": "8b4f9864e4803af4631599fb570de769ec3d01b2",
+      "bytes": 9270,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_E_PRIVACY_DATA_PROTECTION_2026-12-03.md",
+      "blob": "558f5b207c4f642959791af44008aab44dbbccdc",
+      "bytes": 11215,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_F_OWN_CODE_ASSET_RIGHTS_2026-12-03.md",
+      "blob": "329dcd86ecca276595e616d19ceaea0d31e847d9",
+      "bytes": 10085,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md",
+      "blob": "568af19858f596a6ba70556b9d4dbaccfb84f8d9",
+      "bytes": 10727,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_17_WORKPLAN.md",
+      "blob": "3e37effbf17a1b977af45761519c3eefaf79da56",
+      "bytes": 3597,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_18_NO_BILLING_DELIVERY_REVIEW_2026-12-03.md",
+      "blob": "066ae10c8bf8a60136c7146298113c4e1c89a599",
+      "bytes": 16165,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D187_CONTROLLER_INTEGRATION_2026-12-03.md",
+      "blob": "0a6fe2bdb131404eec0869876ef42569bb694bf3",
+      "bytes": 10662,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D187_SOURCE_PREPARATION_CHECKPOINT_2026-12-03.md",
+      "blob": "6a729c8cbdc445682a66e5aed8ac013a695c084f",
+      "bytes": 8007,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D188_POLICY_DIAGNOSIS_2026-12-03.md",
+      "blob": "7837612d63b0e8edeb8ee8ec9bf650e6c7075106",
+      "bytes": 2512,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D188_PREFLIGHT_HANDOFF_2026-12-03.md",
+      "blob": "a1735ade649102fa3a9df2ae597c0b453323939b",
+      "bytes": 4075,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D188_PREFLIGHT_NONSTART_2026-12-03.json",
+      "blob": "ad19edb67df5a124962a48c59f9effa92eddabf0",
+      "bytes": 1920,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D189_PREFLIGHT_CORRECTION_2026-12-03.md",
+      "blob": "7f254f251875fd3c888e3324f82be0bc48463e69",
+      "bytes": 3450,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D189_PREFLIGHT_OWNER_RECEIPT_2026-12-03.json",
+      "blob": "6e8dc76bfd59b64c7f27d7fdb5e9b90163aa2fe5",
+      "bytes": 5668,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D190_ACQUISITION_HANDOFF_2026-12-03.md",
+      "blob": "6d0ae19a771db5a6555c9c5ddb83b3c627840cf4",
+      "bytes": 5258,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D190_ACQUISITION_OWNER_RECEIPT_2026-12-03.json",
+      "blob": "5e88f90c6b87854a44b5615a3bf53dfd9a3e945e",
+      "bytes": 6249,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_CONSOLIDATED_ADMISSION_REVIEW_2026-12-03.md",
+      "blob": "9df614fe9c65a9a46579ba5aa32c0b272aedcb8e",
+      "bytes": 16969,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_EXECUTION_BOUNDARY_REVIEW_2026-12-03.md",
+      "blob": "c21b706156890125de8aea2c7305e0884c599212",
+      "bytes": 7764,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_SECURITY_VERIFICATION_SOURCE_PREPARATION_2026-12-03.md",
+      "blob": "8ea717747c3a04eb4441f642ef961e2cd3074fe6",
+      "bytes": 6409,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_SOURCE_GUARD_REVIEW_2026-12-03.md",
+      "blob": "182183b0bada130fa06275a46707d6c97cd75236",
+      "bytes": 5125,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_SUPERVISED_VERIFICATION_HANDOFF_2026-12-03.md",
+      "blob": "81e235c8efaa2059258fa21b9ada88103d6e7eeb",
+      "bytes": 4283,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_01_OWNER_SNAPSHOT_2026-12-03.json",
+      "blob": "64737c163bc710b08c840449acdd8ec074131931",
+      "bytes": 10360,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_01_RECONCILIATION_2026-12-03.md",
+      "blob": "55b61554e5a80a4a3ea0cb1f6116a769c5682f5b",
+      "bytes": 3533,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_02_CORRECTION_2026-12-03.md",
+      "blob": "29e7f8edd8efe76c8010cdfe8aa996e340d7db52",
+      "bytes": 5303,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_02_OWNER_SNAPSHOT_2026-12-03.json",
+      "blob": "286a247a860fd5d0a8ce2b96121e6e7f43ee1899",
+      "bytes": 19932,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_02_RECONCILIATION_2026-12-03.md",
+      "blob": "923386313bdec3377ba14b79f8eeabbe10ede248",
+      "bytes": 6193,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_03_ARRAY_DIAGNOSTIC_2026-12-03.json",
+      "blob": "dff646f28d4f82d4e8f003354cc66b61001e13ec",
+      "bytes": 334,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_03_OWNER_TERMINAL_2026-12-03.txt",
+      "blob": "53e599081387fc99f36e5640ef516fe3a66c4949",
+      "bytes": 17085,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_03_RECONCILIATION_2026-12-03.md",
+      "blob": "e4560a741826cf3312610814b2a77daff780c2ad",
+      "bytes": 4990,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_03_RETAINED_ADVISORY_INDEX_2026-12-03.json",
+      "blob": "a0290c66586c980c42d5e26b24ce77c3220840eb",
+      "bytes": 507,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_03_TARGETED_RECOVERY_2026-12-03.md",
+      "blob": "99a61a9f71854b0cedae52e69d385dcbc7f7b2a5",
+      "bytes": 5510,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_04_ARRAY_CORRECTION_2026-12-03.md",
+      "blob": "0fa32227b5720417a6ddf99722a65d7f85ba0b59",
+      "bytes": 1766,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_04_OWNER_TERMINAL_2026-12-03.txt",
+      "blob": "21d27ff6cccf7badf35476adc76516eb87b4ad7a",
+      "bytes": 18328,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D191_VERIFY_04_RECONCILIATION_2026-12-03.md",
+      "blob": "cd8c7949d542e86985d53b7a86146a4b6cdca43c",
+      "bytes": 4240,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPATIBILITY_HANDOFF_2026-12-03.md",
+      "blob": "7de4702dedda6c8ccc6e6b447dd8d9c437c0d622",
+      "bytes": 3410,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPAT_01_OWNER_RECEIPT_2026-12-03.json",
+      "blob": "428d1ae92a42c86b9a9d45b0c5af3e730b8a8464",
+      "bytes": 1437,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPAT_01_RECONCILIATION_2026-12-03.md",
+      "blob": "0154e124c871002b97bc541fc3484387c6e6907d",
+      "bytes": 1761,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPAT_02_CORRECTION_HANDOFF_2026-12-03.md",
+      "blob": "5e93bf1c3f45bfc3d1f218d496bfeda43c6ff0b5",
+      "bytes": 2102,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPAT_02_OWNER_RECEIPT_2026-12-03.json",
+      "blob": "145f73eaf4e3d2902236d654b3d7a6c036297ae8",
+      "bytes": 2356,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D192_COMPAT_02_RECONCILIATION_2026-12-03.md",
+      "blob": "79677f6d184ed2ce7440ef27de0298e225336ea6",
+      "bytes": 2100,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D194_BUILD_BOUNDARY_REVIEW_2026-12-04.md",
+      "blob": "bce71c4f0a33994fd2779667f0e2a4691269cd83",
+      "bytes": 106091,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D199_SIGNER_DIAGNOSTIC_2026-12-05.json",
+      "blob": "9de830355a6c8869054f0e04a0d0ed69d19b990c",
+      "bytes": 3514,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D200_TLS_DIAGNOSTIC_2026-12-05.json",
+      "blob": "1b34175050b7419431c064bc0162544c56da637d",
+      "bytes": 3071,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_D201_ACL_DIAGNOSTIC_2026-12-05.json",
+      "blob": "2a07ac25aac453e914df8a4c45ab9aa78e6634cc",
+      "bytes": 5402,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_DEPENDENCY_ADMISSION_AND_ACQUISITION_PLAN_2026-12-03.md",
+      "blob": "321bf2eceeccd7288a19e909087d474e336d480c",
+      "bytes": 13030,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_LOCAL_RECOVERY_PREPARATION_2026-12-03.md",
+      "blob": "a1b666d342f3d8fc481014f357e86133c7fca410",
+      "bytes": 7190,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_QUARANTINE_SECURITY_VERIFICATION_PLAN_2026-12-03.md",
+      "blob": "a32eea094f75f0382aaea050390a17aa106b415e",
+      "bytes": 12224,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_19_SOURCE_ADMISSION_AND_PROOF_CONTRACT_2026-12-03.md",
+      "blob": "da44daf4127e19d5d144d942b0c23b310b1a028e",
+      "bytes": 14724,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_ACCEPTANCE_REPORT.md",
+      "blob": "feac3408d860f019a3ced086c28d3080200d7928",
+      "bytes": 3403,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_NATIVE_BUILD_PROOF_PLAN.md",
+      "blob": "84b79e906d450de2c096ee71a5cc455823c5bdaf",
+      "bytes": 3642,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_NATIVE_WEB_STAGE1_RECEIPT.json",
+      "blob": "9bde35ef131ee0e32e368e5200804811f0c4c1f2",
+      "bytes": 4221,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_LOCKFILE_RECEIPT.json",
+      "blob": "26fc31ad7bab1a4c7b87c0e509ff2136f1223ef2",
+      "bytes": 115148,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_LOCKFILE_REVIEW.md",
+      "blob": "ce1636bc4b31fb79f557d7a25f16d138d62b018a",
+      "bytes": 4930,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_METADATA_FAILURE_RECEIPT.json",
+      "blob": "2b77db8a939bb2583e9df24c06203ff342c21290",
+      "bytes": 1676,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_METADATA_REVIEW.md",
+      "blob": "ccab73d6ad9c901a6507278e7a59e4f6b8229c33",
+      "bytes": 8305,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_METADATA_SUCCESS_RECEIPT.json",
+      "blob": "b5f54cc43775ffc95f3ef29e6664add6f8f50035",
+      "bytes": 7456,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_PROOF_PLAN.md",
+      "blob": "870123e4b77e6ea62c032c4d31bebb5014d8707f",
+      "bytes": 7762,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_A_REACT_WEB_RECEIPT.json",
+      "blob": "d2810d388ca101d1e1ec1f06837c85f2bdad33e9",
+      "bytes": 8434,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_ACQUISITION_SCOPE.md",
+      "blob": "45fe620501ab7eee4ff40abd08b7423df4461ca2",
+      "bytes": 8078,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_ARCHIVE_INSPECTION_REPORT.md",
+      "blob": "2087802adffe2dca7167de6f58b8797ac053e8df",
+      "bytes": 7757,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_DATABASE_IDENTITY_PROOF_PLAN.md",
+      "blob": "7b4fd71eff2e0b1e91fe7a0967535c9bb4012961",
+      "bytes": 6033,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_IDENTITY_FIRST_RECEIPT.json",
+      "blob": "11e23702ec91e2b8258dc31d6956cf7cd9726c83",
+      "bytes": 15735,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_IDENTITY_FIRST_STAGES.json",
+      "blob": "aeb61b02738eb1bccbe50e2bf451c5570197caec",
+      "bytes": 8277,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_IDENTITY_PROOF_PLAN.md",
+      "blob": "22b9762a86b48e6d9b1a7fb9d6262cced5770168",
+      "bytes": 14387,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_IDENTITY_TLS_RECEIPT.json",
+      "blob": "7b410d9ac2a6de11f925fc340ab016fd5649fac8",
+      "bytes": 16112,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_IDENTITY_TLS_STAGES.json",
+      "blob": "f0b8629d47ebe10ec31c9defb22854f7b59b7ab6",
+      "bytes": 9122,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_LOADER_DIAGNOSIS_RECEIPT.json",
+      "blob": "884f782da64eb4dfac7ff96f4d4e56ee22634cf8",
+      "bytes": 89070,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_NOTICE_RECEIPT.json",
+      "blob": "5d0f0fa37eeae9908676dea2ea23dac678bc1566",
+      "bytes": 2253,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_PROOF_PLAN.md",
+      "blob": "08279ef8aa0fd8e05aa96a26717b035d5647d569",
+      "bytes": 50180,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_FIRST_RECEIPT.json",
+      "blob": "0c7dc788f66adec99fd859885ad62422388a56af",
+      "bytes": 1184,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_NATIVE_STATIC_RECEIPT.json",
+      "blob": "f1b28ed4eeed68c09d68179be0f3e158c7c1ac79",
+      "bytes": 132995,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RESTORE_PARTIAL_REPORT.md",
+      "blob": "1677c79887b7bb7902ba93a546734efd6258a7b2",
+      "bytes": 4821,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_ENV_RECEIPT.json",
+      "blob": "d8980ce856d9fbb2b2c1be632588dd7c107e7f7e",
+      "bytes": 12885,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_EXTRA_NOTICES.json",
+      "blob": "0f7d4d3091b8903214f7894b592b8a506574a919",
+      "bytes": 105836,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_FILEIO_RECEIPT.json",
+      "blob": "d09530a8ae419927fbb64d56a008864938024510",
+      "bytes": 14335,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_FILEIO_STAGES.json",
+      "blob": "2f14a0a170a4cdf22ba72999868a43b81f85ecf3",
+      "bytes": 6361,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_RECEIPT.json",
+      "blob": "4f703083b04dae1a44fcc0689b8b3e80fc9c48d1",
+      "bytes": 20990,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_HANDLES_STAGES.json",
+      "blob": "40ae76f688f42d8e429299df4fa80d371dc1f9e4",
+      "bytes": 9151,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_INHERITED_CANCELLED.json",
+      "blob": "145f4608f71ebdf537450e30668bfd65f6e8b3c2",
+      "bytes": 4919,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_LOADER_RECEIPT.json",
+      "blob": "cd95f85ad4638f7af484040a8d21fcc78c701ccf",
+      "bytes": 10420,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_RUNTIME_NOTICE_GATE_RECEIPT.json",
+      "blob": "2bfe118b3aea9a1822cd8bcc42d64ede2252f104",
+      "bytes": 3903,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_TEMP_ACCESS_RECEIPT.json",
+      "blob": "8dbb8058556de75e638f3107c639c11bb59677a7",
+      "bytes": 692,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_POSTGRESQL_VERSION_DIAGNOSIS_RECEIPT.json",
+      "blob": "28d4fe480ae71b78d1d1da0a1fe3fd63ee451cf4",
+      "bytes": 3129,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_PROVIDER_COMPARISON.md",
+      "blob": "0d50f8f6c2a754cbc337c3ff03734fbaa382697f",
+      "bytes": 6291,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_PROVIDER_METADATA_RECEIPT.json",
+      "blob": "ccba2d5ccd5bd10e4f3ceeca820aaf0c8a997951",
+      "bytes": 18989,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
+      "blob": "0b82b41299495ff580f0984447dd7ef6de12f1d7",
+      "bytes": 13339,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_PROVIDER_REVIEW.md",
+      "blob": "d893a6a8f4ed47acfea68940f7bca62c5034ad24",
+      "bytes": 7199,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_RESTORE_ADMIN_GUARD_FAILURE_RECEIPT.json",
+      "blob": "adf2f73031ad90184ca37313d720cdc43ed06b18",
+      "bytes": 1611,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_RESTORE_ONLY_PLAN.md",
+      "blob": "576b0e7d46083db4d2aab94fd4a08b108e6dcf83",
+      "bytes": 14077,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_D118_RECEIPT.json",
+      "blob": "88ae3e7966bd10994535800fa2731bfa66089e36",
+      "bytes": 13850,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_SQLITE_IDENTITY_SOURCE_REVIEW.md",
+      "blob": "5a8b476e8e69616a9d43b1b3d66cce99a8e35bf8",
+      "bytes": 18682,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_SQLITE_RUNTIME_CI_RECEIPT.json",
+      "blob": "71bd5405e374050c83c3e27f78f0067bbaca0fd2",
+      "bytes": 18352,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_B_SQLITE_RUNTIME_PROOF.md",
+      "blob": "45fb19a84b61cf8564c5a44bb17c1de7237a0660",
+      "bytes": 22816,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_GEOSPATIAL_PROOF_PLAN.md",
+      "blob": "20238cb59f3d630da9824575ab8334602f87280e",
+      "bytes": 9882,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_MAP_OFFLINE_CANDIDATE_REVIEW.md",
+      "blob": "8c970dd5397755756bae935128b85e166f98375d",
+      "bytes": 11777,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_CANDIDATE_REVIEW.md",
+      "blob": "6986d3b93eb912a2304a4222175a4bbdb3d6ae34",
+      "bytes": 22634,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_CONTROLLED_SOURCE_BUILD_DESIGN.md",
+      "blob": "98e42717684056df5092a5af79a910469b14bd4f",
+      "bytes": 43315,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
+      "blob": "4f87a9ff09e92fab57a8bb5d3b3436beb66b1111",
+      "bytes": 54908,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_OFFLINE_INSPECTOR_RECEIPT.json",
+      "blob": "8d4c15983187152f9ea2f3d56cb61b5f1b341c81",
+      "bytes": 2118,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_STATIC_A2_RECEIPT.json",
+      "blob": "7a5db87acd410609cac0bf99688a1defd4fda577",
+      "bytes": 7138,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_STATIC_A3_RECEIPT.json",
+      "blob": "5032d6805d9f6ec132dbae3c407fa29e379cca1d",
+      "bytes": 6519,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_EVENTS.json",
+      "blob": "d8b422c3e251e0cd0a66e85feee9eb85f7f81e7c",
+      "bytes": 46024,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_RECEIPT.json",
+      "blob": "0653c25013b422a5fb5801d466ed8f6e5b5c9e2b",
+      "bytes": 4806,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_ROUTING_STATIC_A_REVIEW.md",
+      "blob": "7cb46ee128950bb63eac724560802bf1899adbab",
+      "bytes": 9826,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D128_METADATA_RECEIPT.json",
+      "blob": "77eb2be0c1d7bf2a56b5baa3ec64c30f7fca1896",
+      "bytes": 56802,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D129_ADVISORY_RECEIPT.json",
+      "blob": "35ca304c7e8b6afa54aa8e4ed906044bc4138df4",
+      "bytes": 26834,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D130_STATIC_RECEIPT.json",
+      "blob": "4dbb54ace416526d1bdde9af444fac3bb1b9a10d",
+      "bytes": 297219,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D131_BUILDTEXT_RECEIPT.json",
+      "blob": "d20acd08b17d92330f549468ba45de33a109003d",
+      "bytes": 30978,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D132_RESTORE_RECEIPT.json",
+      "blob": "5045e0b8c86f37d5d3c63cc6ed7c2845f1e9f47a",
+      "bytes": 172405,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D133_RESTORE_RECEIPT.json",
+      "blob": "0bf4443e57a322bd1ae8b39164ba404d1bd18be4",
+      "bytes": 204956,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D134_RESTORE_RECEIPT.json",
+      "blob": "da942d96aea4eb519055785a8b86e97f30b3431a",
+      "bytes": 213389,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIGNALR_D135_RESTORE_RECEIPT.json",
+      "blob": "647e0f8564efe2e512037e7f7ccb987c602adae9",
+      "bytes": 220375,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D120_FAILURE_RECEIPT.json",
+      "blob": "79311a8915ec22c47bbdbeacfab6f8b4dfb1d88c",
+      "bytes": 13281,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D122_PARTIAL_RECEIPT.json",
+      "blob": "99a713e066c2d095258f4ffbfb660ad2bb1883b7",
+      "bytes": 16422,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D124_FULL_PACE_RECEIPT.json",
+      "blob": "b102c0242d01f435e4cc23fae4f257977594f9e0",
+      "bytes": 20744,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D125_LOAD1_RECEIPT.json",
+      "blob": "b70f89a54da8c4b05615117e84d9dc386f6e86ae",
+      "bytes": 15130,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D126_LOAD10_RECEIPT.json",
+      "blob": "53f371a76da235ac8f8051e0cfaaf5d317944ed6",
+      "bytes": 15216,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_D127_LOAD60_RECEIPT.json",
+      "blob": "8976b28437a335edcdbe4478b9bb41eceee11c18",
+      "bytes": 15224,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_RECOVERY_PREPARATION.md",
+      "blob": "93dc41036fe6c0fd640338024e42853f9f8a02a7",
+      "bytes": 22187,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_REMAINING_SCOPE_REVIEW.md",
+      "blob": "39ed0e622f6ee136d44462292d3ce2b74761953e",
+      "bytes": 169604,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SIMULATION_SOURCE_REVIEW.md",
+      "blob": "2b83576decc1b57c6d204e80b72d3e3f47808841",
+      "bytes": 38022,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_C_SOLVER_CANDIDATE_REVIEW.md",
+      "blob": "1fb886c70d769dc499cc15c7a98825546d9a348e",
+      "bytes": 20095,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D138_A1_TRANSPORT_RECEIPT.json",
+      "blob": "b5f09e76d5a310aba701f6ab1d9ec44ddfeb5e0e",
+      "bytes": 52225,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D138_A2_RENDER_RECEIPT.json",
+      "blob": "a5def5629c3ca756c7ac8d2480f39358180ee4d5",
+      "bytes": 7058,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D138_A2_ZOOM_IMPORT_HOLD_RECEIPT.json",
+      "blob": "f16c9ea8654f03a84cddaa4724e0a96a3f91f51f",
+      "bytes": 4015,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D140_SPLIT_TRANSPORT_RECEIPT.json",
+      "blob": "bdb551dd33abd51cb2af087183735a964d17277f",
+      "bytes": 46592,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D141_SPLIT_TRANSPORT_RECEIPT.json",
+      "blob": "cb63d81df618f8ce1620942b103721c1c294928d",
+      "bytes": 135658,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_DIAG_C2_RECEIPT.json",
+      "blob": "e1e9071235495557e6ea8b602fcab28b1447e596",
+      "bytes": 4434,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_DIAG_RECEIPT.json",
+      "blob": "5f04991ad34247c419b55b1e32df4ede1fa2fbb1",
+      "bytes": 590,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_FAILURE_ROOT_CAUSE_REVIEW.md",
+      "blob": "710d37881363b7788e29add7b67f8a1f06a4e287",
+      "bytes": 14246,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_FOCUS_NATIVE_RECEIPT.json",
+      "blob": "fe21f7d4ccdbd8764a96d6acc56503b3471deaa2",
+      "bytes": 4948,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_FOCUS_RECEIPT.json",
+      "blob": "8f932d1745097d55a68e6917f3c343e6d9ca580e",
+      "bytes": 2081,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_BROWSER_STATIC_RECEIPT.json",
+      "blob": "0b8135bd1b340d7352684552e7c3374187cab526",
+      "bytes": 41143,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_LOAD10_RECEIPT.json",
+      "blob": "cb83684f3fa2ec1d0c3b83085743009dc6ede5d2",
+      "bytes": 782990,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_LOAD1_RECEIPT.json",
+      "blob": "6ae2045a057ddabb0d5d8e8df1d9a9e8bca7cce7",
+      "bytes": 254314,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_LOAD60_RECEIPT.json",
+      "blob": "7b566f3678e777348a8014c8e68e18b2de5854a4",
+      "bytes": 793030,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_PILOT_C2_RECEIPT.json",
+      "blob": "68c146708564eefbf679f76af73dcec6b87b7d02",
+      "bytes": 131475,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_PILOT_C3_RECEIPT.json",
+      "blob": "cde838e81de70b327f193e42e425220c65a47517",
+      "bytes": 132103,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_PILOT_C4_RECEIPT.json",
+      "blob": "93ebfe436848a0ce6c8a09b3bec65440450ed2b4",
+      "bytes": 144113,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D142_S10_PILOT_RECEIPT.json",
+      "blob": "0c0d08209240cd5ee8f7ae78ae9b649d89b1f3a4",
+      "bytes": 93763,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D143_A2_ZOOM_C2_RECEIPT.json",
+      "blob": "7611983b903e5647ea5670773103297376ca8a86",
+      "bytes": 3994,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D143_A2_ZOOM_C3_RECEIPT.json",
+      "blob": "f2e78c798e6577e3351a59722d5af71dfe7d9460",
+      "bytes": 5922,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D143_A2_ZOOM_C4_RECEIPT.json",
+      "blob": "72e359429150ff28dce15d3eecb715722e9c96c5",
+      "bytes": 1899,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D143_A2_ZOOM_C5_RECEIPT.json",
+      "blob": "3f3c9ead34381f576ecb9b5b3cf4453362b65048",
+      "bytes": 65423,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D143_A2_ZOOM_ROOT_CAUSE_REVIEW.md",
+      "blob": "3a90445f47e2d260be6af649c851f646bda0b2a7",
+      "bytes": 4673,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D144_B0_C2_METADATA_RECEIPT.json",
+      "blob": "bdca4337330634f33fb3d59dbc2e01ab73d9520b",
+      "bytes": 17372,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D144_B0_METADATA_RECEIPT.json",
+      "blob": "2ed9cb7a7f32c9e0844d2ae93f4ae532881d8c12",
+      "bytes": 15887,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D145_M01_M02_C2_RECEIPT.json",
+      "blob": "fc3536f8d6a26cf88284255070325093762d2852",
+      "bytes": 9365,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D145_M01_M02_RESTORE_HOLD_RECEIPT.json",
+      "blob": "aeae08296040d0e1451213c17bed8eda00ad1899",
+      "bytes": 2442,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D145_M03_M05_RECEIPT.json",
+      "blob": "0b5a41966fa8533bd1853a4e962731cc9fd6c804",
+      "bytes": 57596,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D145_M03_M05_SOURCE_REVIEW.md",
+      "blob": "5b68881e8611ba314ea80e878122064c04cf649b",
+      "bytes": 5000,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D145_MANAGED_ACCEPTANCE_REVIEW.md",
+      "blob": "121153322bb881b484f5fb50376c1e0b09109b88",
+      "bytes": 2744,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D146_A0_C2_PUBLISHER_RECEIPT.json",
+      "blob": "8dc9592a9ff8882ba4e3e9edd6e5f04670c1a72e",
+      "bytes": 5730,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D146_A0_METADATA_RECEIPT.json",
+      "blob": "5a05e0704fbc6dee8928a115ec1148702377d56b",
+      "bytes": 8523,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D147_A1_ADVISORY_HEADER_HOLD_RECEIPT.json",
+      "blob": "3f7c094b002b10c0e8f0f7a5e024ad317f116dd7",
+      "bytes": 55196,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D147_A1_C2_ADVISORY_RECEIPT.json",
+      "blob": "af44ddb618ec1cfb84692d7916a8b2b016da88e6",
+      "bytes": 40423,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D148_A2A_C2_PMTILES_NOTICE_HOLD_RECEIPT.json",
+      "blob": "ad31dc1e580d370ea493ca0aab4b4ce659d1a1e0",
+      "bytes": 12590,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D148_A2A_C3_BUNDLED_JS_HOLD_RECEIPT.json",
+      "blob": "2721b9f78832658feccfc4af46c1b1b4d3a30369",
+      "bytes": 52651,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D148_A2A_RIGHTS_HOLD_RECEIPT.json",
+      "blob": "57ea4c0bde42073df129485d14099bde6e807e8f",
+      "bytes": 5830,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D149_A2A_C4_ARCHIVE_ENTRY_HOLD_RECEIPT.json",
+      "blob": "415ddb827edd817953e918611edae96d6de87e63",
+      "bytes": 75986,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D150_GEOJSON_HEADER_DIAGNOSTIC_RECEIPT.json",
+      "blob": "7a24b225c437f5283c620f92aadc1914dc7f875e",
+      "bytes": 2693,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D151_A2A_GEOJSON_ENTRYPOINT_HOLD_RECEIPT.json",
+      "blob": "91c94eee557710a6caff7161343261a06397acf5",
+      "bytes": 13697,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D152_A2A_STATIC_COLLECTION_RECEIPT.json",
+      "blob": "a1d603c4e3633fc02a56af9e489d77180efae05a",
+      "bytes": 273637,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D153_PROVENANCE_NESTED_SOURCE_HOLD_RECEIPT.json",
+      "blob": "0d454f8b8da6840ec70988fd2b47afe64cca6a97",
+      "bytes": 158305,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D154_NESTED_PROVENANCE_COLLECTION_RECEIPT.json",
+      "blob": "da50e4f07047f7a0f794533e801aba134b19b125",
+      "bytes": 787053,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D157_S1_C2_MAP_RUNTIME_RECEIPT.json",
+      "blob": "63677390bcfeec78233623e7a1b066d3ade28750",
+      "bytes": 12959,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D157_S1_C3_MAP_RUNTIME_RECEIPT.json",
+      "blob": "9325b1c0906a3ef1761f48f611cee73e0d5b49c0",
+      "bytes": 44435,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D157_S1_C4_MAP_RUNTIME_RECEIPT.json",
+      "blob": "3357839b47609e4cf441a039f7a0c2319382c2c8",
+      "bytes": 63244,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_D157_S1_MAP_RUNTIME_RECEIPT.json",
+      "blob": "bdcb23b176e2b40aa24146a738d23f214e3fa551",
+      "bytes": 4735,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/P0_ENGINEERING_EFFICIENCY_REVIEW.md",
+      "blob": "4b0492d6b0deda55ca69de9bcef1743cb8091eb6",
+      "bytes": 158015,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/PROOF_RECEIPT_TEMPLATE.json",
+      "blob": "6ef97daf1986cbb9d4041d798db509b929a30ef3",
+      "bytes": 895,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/design_d138_prototype.html",
+      "blob": "d3c751db9671657eed082cdd9ad26b8fa6edb539",
+      "bytes": 15340,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/design_exploration.html",
+      "blob": "18f8f0b44f18842368be840ad38653354010ed29",
+      "bytes": 9086,
+      "category": "historical_foundation_review_dependencies",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/engineering/m0/sqlite_probe_receipt.json",
+      "blob": "ddcb8a4bfb4fce534c74237955e2d32031485901",
+      "bytes": 1229,
+      "category": "structured_evidence_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/01_LOGISTICS_DOMAIN_RESEARCH.md",
+      "blob": "12bb8f458259a4e6e21a0f4526e1dae2aa10726f",
+      "bytes": 17344,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/02_COMPETITOR_AND_SIMILAR_PROJECT_RESEARCH.md",
+      "blob": "fe8e0999eea6abf13b557b21ea30034175d3ca23",
+      "bytes": 16639,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/03_FUNCTIONAL_DISCOVERY.md",
+      "blob": "d624c661dcdd79ff8989623d987a017bc2bae7aa",
+      "bytes": 19045,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/03_FUNCTIONAL_REQUIREMENTS_CATALOGUE.md",
+      "blob": "dd1f1f6cd5c1b1320a87186331b3bf70b82af74e",
+      "bytes": 29408,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/04_MAP_TECHNOLOGIES_AND_GEOSPATIAL_ENGINEERING.md",
+      "blob": "83613c3d21f1d4b931d2a161b84c8270844f2c6a",
+      "bytes": 23096,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/05_ROUTING_ENGINES_AND_ROAD_NETWORKS.md",
+      "blob": "8c26d7f3c8cd7b02878aeb80227a6daced444ef2",
+      "bytes": 21498,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/06_ALGORITHMS_AND_INTELLIGENT_DISPATCH.md",
+      "blob": "6e0950ab3c9bfab007ef2d0c733b91ac13f5d52d",
+      "bytes": 22815,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/07_REAL_TIME_SIMULATION_AND_DIGITAL_TWIN.md",
+      "blob": "b27d55eed3213e682d5637c60556030028190712",
+      "bytes": 30555,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/08_APPLICATION_ARCHITECTURE_AND_SYSTEM_DESIGN.md",
+      "blob": "a59a5b4c177b531eed19d97e9e68a279c54379d1",
+      "bytes": 28965,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/09_OPTIMAL_TECHNOLOGY_STACK.md",
+      "blob": "d8f742d8377875b47fe2fb89c0c5c9142d903b2a",
+      "bytes": 23896,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/10_DATABASE_ENGINEERING_AND_DOMAIN_MODELLING.md",
+      "blob": "135909135f7dcc3dfd65f5a232804ab944633073",
+      "bytes": 25397,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/10_LOGICAL_DATA_MODEL.md",
+      "blob": "fadf54f946b9b00482646d39797e9a9c89df52c4",
+      "bytes": 30167,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/11_APIS_BACKGROUND_OPERATIONS_AND_REALTIME_COMMUNICATION.md",
+      "blob": "98aeeef6ed3487260c036e406325caea7db78e0d",
+      "bytes": 18649,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/12_SOUTH_AFRICAN_EXTERNAL_DATA_AND_INTEGRATIONS.md",
+      "blob": "ce29c478fe0cda43133ec2a3dbd0b1fc76a458c5",
+      "bytes": 21900,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/13_OPERATIONAL_BUSINESS_RULES.md",
+      "blob": "296661809f093098a0c9de0eca6ce2a696fd8659",
+      "bytes": 28767,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/14_SCREEN_AND_INTERACTION_CATALOGUE.md",
+      "blob": "e479804ce78fa4a16d7f04c65824267e6a22eed1",
+      "bytes": 10413,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/14_UI_UX_AND_DESIGN_SYSTEM.md",
+      "blob": "e7e09a267b5ad0737277fb2e01b5c045ad028be7",
+      "bytes": 26207,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/15_ENGINEERING_BEST_PRACTICES_AND_QUALITY_ASSURANCE.md",
+      "blob": "43bcbbe4a38bf16fcc518d30d88740090b693387",
+      "bytes": 20855,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/15_VERIFICATION_AND_EVIDENCE_CATALOGUE.md",
+      "blob": "a42887d17b8090e04041ae77d7d2a944906868f9",
+      "bytes": 9835,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/16A_GRADUATE_PORTFOLIO_SCOPE_CONSOLIDATION.md",
+      "blob": "5d505837bff36a18df8aa67d9ba86850fdc35c9f",
+      "bytes": 13301,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/16_SECURITY_PRIVACY_LEGAL_AND_LICENSING.md",
+      "blob": "2d08bde23b151cd421362726fa1b9a5e10b7156c",
+      "bytes": 23106,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/16_THREAT_AND_COMPLIANCE_CATALOGUE.md",
+      "blob": "b1ce0c5d6c3c44fcabd1c35cfe1c83129ef29872",
+      "bytes": 8966,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/17_FEASIBILITY_PROOF_CATALOGUE.md",
+      "blob": "c9160848fe21f51948be41eb6c403d6640f9d951",
+      "bytes": 6837,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/17_TECHNICAL_FINANCIAL_AND_DELIVERY_FEASIBILITY.md",
+      "blob": "5eec3380f328c43d756a0f8d004c036c3473cf70",
+      "bytes": 21672,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/18_DELIVERY_COST_AND_SYNTHETIC_ASSET_ADDENDUM.md",
+      "blob": "d7a24cd2e7a55ebebde2defeea4229fc90f54551",
+      "bytes": 11041,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/18_IMPLEMENTATION_AND_DEMO_ROADMAP.md",
+      "blob": "9a56310e09accb165fc09e4b8b533305096d46ea",
+      "bytes": 8984,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/18_MASTER_RECONSTRUCTION_BLUEPRINT.md",
+      "blob": "958a1c4738456a75d7d8c68bf9085a35b23d4648",
+      "bytes": 28379,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/18_REQUIREMENTS_AND_ACCEPTANCE_MATRIX.md",
+      "blob": "5df656ca5d76e5cad767f7f971a18598d4d29d16",
+      "bytes": 29784,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md",
+      "blob": "ed63abfb066986c69adaf3604daeec11e73d1f60",
+      "bytes": 4211,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/MASTER_RESEARCH_PLAN.md",
+      "blob": "0c296bc36c4ab417718183239f6c2864bafe4675",
+      "bytes": 4044,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/research/RESEARCH_METHOD.md",
+      "blob": "10b51b349f4032a04381207f77c862ba9f4d10bb",
+      "bytes": 2143,
+      "category": "research_reference_preserve",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/ASSET_STUDIO_PRODUCTION_PROPOSAL.md",
+      "blob": "3d22e772451f34c01af5c2a782043738250ba665",
+      "bytes": 20359,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
+      "blob": "a54eb1221f1a5fff3d3ee637f64e60395c807637",
+      "bytes": 16149,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/MAP_FIRST_EXPERIENCE.md",
+      "blob": "5011eb583bf9b1cd5071084ed874633b2ed132e3",
+      "bytes": 10802,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/PHASE_WORKFLOW.md",
+      "blob": "099e33e35517cee95a79bbcdd220af118a3a375d",
+      "bytes": 6902,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/PINNACLE_E1_DEFINITION.md",
+      "blob": "ca955549354414b53e1b0fd74e45eb156841854a",
+      "bytes": 46053,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
+      "blob": "0697a45a2bdb2178d7d879459eddec23653aedc7",
+      "bytes": 10161,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/README.md",
+      "blob": "0663d6fc885742538bea8f985700ed973c7b8f77",
+      "bytes": 2515,
+      "category": "live_governance_review",
+      "review": "CONTENT_INSPECTED_AT_LEAST_IN_PART"
+    },
+    {
+      "path": "docs/specification/REQUIREMENTS_TRACEABILITY.md",
+      "blob": "23bb56d3d2da09daebc756ef23d7eab9a2655124",
+      "bytes": 36150,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/SOFTWARE_REQUIREMENTS.md",
+      "blob": "a861cb4257256b166e963569afbae1ce6c994703",
+      "bytes": 6499,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/SYSTEM_DESIGN.md",
+      "blob": "c06c1a51d29b439d696a9fb3748fb896da48da7e",
+      "bytes": 14344,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/USE_CASES_AND_PERMISSIONS.md",
+      "blob": "afcaad48de9a8f1c53da13bdc94b15044e549c1f",
+      "bytes": 16004,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/VERIFICATION_AND_SECURITY.md",
+      "blob": "d37a6759cfc29055c7ac3b50f0b992fcd261a2f6",
+      "bytes": 11503,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "docs/specification/VISUAL_AND_SYNTHETIC_ASSETS.md",
+      "blob": "72d3c2d7311f0b7fd19b8e1a8a2a6ddf3e979d28",
+      "bytes": 8739,
+      "category": "specification_preserve_review_alignment",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "proofs/m0/synthetic-assets/ASSET_STUDIO_README.md",
+      "blob": "1c70605059a4906e06ee941d7002cc752757b9fd",
+      "bytes": 2976,
+      "category": "other_reference_review",
+      "review": "METADATA_ONLY"
+    },
+    {
+      "path": "src/LaPioche.Recovery/README.md",
+      "blob": "f2d7512c549ce6d32956b1161c06cac7e9bf6d83",
+      "bytes": 4430,
+      "category": "other_reference_review",
+      "review": "METADATA_ONLY"
+    }
+  ]
+}

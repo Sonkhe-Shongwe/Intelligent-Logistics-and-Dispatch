@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-09",
+  "request_id": "DOCUMENT-HEALTH-CI-10",
   "authority": "D-216",
-  "basis": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
-  "scope": "Small documentation audit: live routing, duplicate references, current evidence and historic archive, unchanged P0 and 106 requirements; separate D244 ledger arithmetic comparison.",
+  "basis": "dd3bdc960a4296292f626b2599db4736500c3a99",
+  "scope": "D1 audit entry baseline; existing structural and narrow semantic validator, unchanged 106 requirements and P0, compact task, no source change; logs only.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_08_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json"
 }
