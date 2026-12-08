@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-BOUNDED-LEDGER-UI-CI79",
-    "parent_sha": "188e7375893e5f7f0ccd05b002bf19798feb647a",
+    "id": "MX07-PHYSICAL-MEASUREMENT-PREP-CI79-PENDING",
+    "parent_sha": "82848669fe0b5df43fc7d086f5fb1ede68cd850d",
     "date": "2026-12-08",
-    "scope": "Request exact R0 verification of integrated bounded inventory UI; CI78 API evidence consumed.",
+    "scope": "Prepare consolidated target-device measurement protocol and read-only Windows sampler while CI79 remains unresolved; no app change, test request or owner execution.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-79. Require bounded inventory UI/API markers, full page reconstruction and scoped reconciliation with prior regressions. If failure diagnose actual stage before retry; if PASS consolidate low-memory optimisation evidence and physical performance entry (E8-03/P5-D), preserve D245 routing hold and avoid indefinite incremental optimisation. No provider or owner build until routed.",
+    "next_action": "Consume exact BROWSER-CI-79 at 82848669fe0b5df43fc7d086f5fb1ede68cd850d. If failed isolate actual stage; if PASS close hosted optimisation and request one R0 integration CI for latest application tree (not prior CI23), with read-only sampler Windows verification if existing lane supports it. Then route consolidated physical owner entry only when ready, preserve D245 hold. No new provider or local execution yet.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -206,7 +206,8 @@
       "docs/continuation/BROWSER_CI_75_RESULT.json",
       "docs/continuation/BROWSER_CI_76_RESULT.json",
       "docs/continuation/BROWSER_CI_77_RESULT.json",
-      "docs/continuation/BROWSER_CI_78_RESULT.json"
+      "docs/continuation/BROWSER_CI_78_RESULT.json",
+      "scripts/measure-target-workload.ps1"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
@@ -222,7 +223,8 @@
       "CI76 exact PASS consumed at 6be6ef58, before stable simulation source. 64 focused cases, 48 groups, 21 generated captures and lazy replay marker. Login 26,622 nodes (−61.2% vs CI72), map 23,803 (−57.7%, variable samples), 60x 25,012 (−51.1%); host cumulative 35,897,904 bytes with extra history navigation. No total RAM/physical claim. Stable simulation slice awaits CI77; no score change.",
       "CI77 active when independent bounded inventory API prepared: preserve full ReadInventory contract; summary reads core balances/consignments and full per-lot inbound/count/watermark in one transaction without movement DTO allocation, pages at most 100 rows by descending seq, optional lot/facility scope excludes pooled endpoints, changed watermark returns 409, existing authorisation. Scale test reconstructs entire ledger and scoped records, aggregate parity, cursor, stale/invalid and access. Adapted JS syntax PASS, C# compile/runtime NOT_RUN; UI still full-read, no savings claim or score change.",
       "CI77 exact PASS consumed at b4c75c64, before bounded inventory API source. 64 cases, 48 groups, 21 captures generated, stable journey options marker. Login nodes 26,607 (−61.2% vs CI72), pace-60 24,136 (−52.8%); map 46,101, host allocation 35,875,184 bytes. No physical claim or score movement. Bounded inventory API source pending CI78; existing UI unchanged.",
-      "CI78 exact PASS bounded API marker, 64 cases, 48 groups, 21 captures generated. Login 26,609 nodes; pace-60 30,078; extra oracle reads and GC confound host allocations 38,489,536 bytes. UI now uses compact summary, bounded general and lot history pages, latest/older, route/access release and stale summary clear; adapted syntax and compact projection check pass; CI79 runtime pending. No score change."
+      "CI78 exact PASS bounded API marker, 64 cases, 48 groups, 21 captures generated. Login 26,609 nodes; pace-60 30,078; extra oracle reads and GC confound host allocations 38,489,536 bytes. UI now uses compact summary, bounded general and lot history pages, latest/older, route/access release and stale summary clear; adapted syntax and compact projection check pass; CI79 runtime pending. No score change.",
+      "CI79 still active when consolidated physical measurement prepared: read-only numeric Windows sampler, bounded durations and staged evidence, no new dependencies or material writes. Windows parser/runtime NOT_RUN; no physical/peak/whole-browser claim. Existing CI79 source and request preserved. No score change."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",

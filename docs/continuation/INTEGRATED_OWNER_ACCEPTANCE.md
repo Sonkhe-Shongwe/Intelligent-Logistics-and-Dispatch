@@ -85,3 +85,19 @@ Use existing A–C walkthrough, safe ordinary device controls and private data h
 ### D245 decision update
 
 A3 bounded Valhalla feasibility now approved, not production routing admission. [Current dossier](../engineering/MX_06_D245_VALHALLA_FEASIBILITY.md) records distribution and resource holds. Consolidated owner walkthrough remains prepared and not active pending routing feasibility disposition; no local build, material operations or historical replay requested. E1-05 still open.
+
+
+## MX-07 physical measurement entry preparation (CI79 pending)
+
+This is a prepared, inactive owner procedure, not an instruction to start a local build. Consume exact CI79 first, then verify current source packaging and independent process recovery using the existing Integration CI lane. Only activate the consolidated read-only owner entry when live state routes it; D245 routing admission remains held. The new [read-only sampler](../../scripts/measure-target-workload.ps1) uses Windows built-in CIM memory counters and process properties, outputs numeric stage-labelled JSON lines only, and does not install, persist files, modify processes or read private application data. PowerShell is unavailable in the remote editing environment; Windows parser/runtime NOT_RUN. Verify on the approved hosted Windows lane before owner use, without altering the application source or adding a new CI lane.
+
+| Stage | Workload and evidence |
+| --- | --- |
+| Baseline | Before host launch, record browser open/closed and other ordinary apps; actual available/committed RAM, paging and counters. |
+| HostIdle / Authenticated | After successful canonical build and READY/login, same browser and viewport; capture startup latency separately and stable sample. |
+| MapLocal / Navigation / Inventory / Planning | Read-only local map, repeated five-area navigation, page history, existing eligible planning preview only; record exact safe counts, response observations and no new writes. |
+| Simulation1x / 10x / 60x | Only eligible unconsumed committed movement after read-only review and explicit owner choice; record actual committed steps, elapsed time, pauses and headroom. Never create 100 journeys or replay a prior tick merely for the test. |
+| Analytics / Sustained | Existing filters/export where appropriate; repeat normal task workflow and record sampled peak demand, observed delays or failures. |
+| Offline / Reconnected / Reopened | Ordinary user-controlled network disconnect/reconnect and canonical reopen, unchanged private data; backup/isolated restore via existing confirmed workflow only when routed. |
+
+Example only for the future active handoff: `powershell -NoProfile -File .\\scripts\\measure-target-workload.ps1 -Stage Authenticated -Seconds 30 -Interval 5`. Use an ordinary session and existing policy; no execution-policy bypass. Use a separate console while performing the named workload. Stop with Ctrl+C on memory pressure or unresponsiveness. Initial ~1.5 GB available is owner-reported, not measured; proposed 0.4 GB sustained headroom remains advisory, not a new acceptance threshold. If counter unavailable or physical workload too small, record HELD/NOT_RUN; do not infer acceptance. System available memory and paging are whole-device; browser process group includes all processes of the chosen name (other tabs included), summed working sets can double-count shared pages, private bytes are not physical RAM, cumulative CPU totals are not instantaneous CPU utilisation. A discovered/observed mismatch means process churn; do not treat missing process as proof of zero demand. No GPU/peak between samples, router or physical national-scale result claimed. Use actual stage peak/min and scope; match fixture/viewport and record initial state, errors, timings and safe IDs separately. Do not sum private and working-set counters. E8-03/P5-D remain open and no acceptance is awarded. No repeated owner build, no new provider, no R0 change.
