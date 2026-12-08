@@ -38,3 +38,25 @@ assert.deepEqual(o.recovery,{open:1,resolved:1,total:2});
 assert.deepEqual(p.intelligenceOutcomes(intelligence,"G","L").fuel,{closed:0,paired:0,planned:null,accrued:null,ids:[]});
 assert.equal(JSON.stringify(intelligence),intelligenceBefore);
 console.log("MX05_OUTCOME_CONTRACT_PASS cases=6");
+
+// Deliberately invented bent geometry in South African coordinate bounds, NOT
+// surveyed road geometry. Direction and effective profile are part of the key.
+const directed={from:"F-A",to:"C-B",profileKey:"fixture-truck-1",snapshotKey:"fixture-sa-v1",version:"1",status:"Available",restrictions:"Fixture compatible",provenance:"Synthetic fixture",metres:1000,seconds:120,points:[[28,-26],[28,-25.99],[28.02,-25.99]],cumulativeMetres:[0,200,1000]};
+const matrix={from:directed.from,to:directed.to,profileKey:directed.profileKey,snapshotKey:directed.snapshotKey,version:directed.version,status:directed.status,restrictions:directed.restrictions,provenance:directed.provenance,metres:1000,seconds:120,origin:[28,-26],destination:[28.02,-25.99]};
+const directedBefore=JSON.stringify([directed,matrix]);
+assert.equal(p.fixtureDirectedPath(directed,matrix).metres,1000);
+assert.equal(p.fixtureDirectedPath(directed,{...matrix,from:"C-B",to:"F-A"}),null);
+for(const key of ["profileKey","snapshotKey","version"])assert.equal(p.fixtureDirectedPath(directed,{...matrix,[key]:"other"}),null);
+for(const key of ["metres","seconds"])assert.equal(p.fixtureDirectedPath(directed,{...matrix,[key]:0}),null);
+for(const restrictions of ["Unknown","Incompatible"])assert.equal(p.fixtureDirectedPath({...directed,restrictions},{...matrix,restrictions}),null);
+assert.equal(p.fixtureDirectedPath({...directed,provenance:"Provider"},{...matrix,provenance:"Provider"}),null);
+assert.equal(p.fixtureDirectedPath(directed,{...matrix,destination:[28,-26]}),null);
+assert.equal(p.fixtureDirectedPath({...directed,cumulativeMetres:[0,0,1000]},matrix),null);
+assert.equal(p.fixtureDirectedPath({...directed,points:[[28,-26],[181,-26],[28.02,-25.99]]},matrix),null);
+assert.deepEqual(p.fixturePathProgress(directed,matrix,0).position,[28,-26]);
+const atBend=p.fixturePathProgress(directed,matrix,200);assert.deepEqual(atBend.position,[28,-25.99]);assert.equal(atBend.completed.length,2);assert.equal(atBend.remaining.length,2);
+const inside=p.fixturePathProgress(directed,matrix,600);assert.equal(Math.abs(inside.position[0]-28.01)<1e-10&&inside.position[1]===-25.99,true);assert.deepEqual(inside.completed.at(-1),inside.remaining[0]);
+assert.deepEqual(p.fixturePathProgress(directed,matrix,1000).position,[28.02,-25.99]);
+for(const n of [-1,1001,NaN,0.5])assert.equal(p.fixturePathProgress(directed,matrix,n),null);
+assert.equal(JSON.stringify([directed,matrix]),directedBefore);
+console.log("MX06_FIXTURE_PATH_CONTRACT_PASS cases=15");

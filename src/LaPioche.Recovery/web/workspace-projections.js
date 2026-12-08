@@ -126,5 +126,38 @@ function intelligenceOutcomes(snapshot,facility="",lot=""){
         custody:{site:siteCases,reserved,unreserved:siteCases-reserved,transit:sum(stock.filter(x=>x.custody==="Transit"),"cases"),customer:sum(stock.filter(x=>x.custody==="Customer"),"cases")},
         recovery:{open:open.length,resolved:resolved.length,total:recovery.length}};
 }
-return Object.freeze({intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+
+// MX06 preparation ONLY. Synthetic fixture geometry is not a road route or an
+// admitted provider result. No application screen, booking or transport consumes it.
+// Geometry uses explicit cumulative metres from the same directed leg, never
+// geographic distance inferred from its coordinates.
+function fixtureDirectedPath(path,cell){
+    const token=x=>typeof x==="string"&&x.trim().length>0;
+    const integer=x=>Number.isSafeInteger(x)&&x>=0;
+    const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+    const same=(a,b)=>point(a)&&point(b)&&a[0]===b[0]&&a[1]===b[1];
+    if(!path||!cell||path.provenance!=="Synthetic fixture"||cell.provenance!=="Synthetic fixture")return null;
+    if(path.status!=="Available"||cell.status!=="Available"||path.restrictions!=="Fixture compatible"||cell.restrictions!=="Fixture compatible")return null;
+    for(const key of ["from","to","profileKey","snapshotKey","version"]){
+        if(!token(path[key])||path[key]!==cell[key])return null;
+    }
+    if(path.from===path.to||!integer(path.metres)||path.metres===0||!integer(path.seconds)||path.seconds===0||path.metres!==cell.metres||path.seconds!==cell.seconds)return null;
+    if(!Array.isArray(path.points)||!Array.isArray(path.cumulativeMetres)||path.points.length<2||path.points.length!==path.cumulativeMetres.length||!path.points.every(point))return null;
+    if(!same(path.points[0],cell.origin)||!same(path.points.at(-1),cell.destination)||path.cumulativeMetres[0]!==0||path.cumulativeMetres.at(-1)!==path.metres)return null;
+    if(path.cumulativeMetres.some((n,i)=>!integer(n)||(i>0&&(n<=path.cumulativeMetres[i-1]||same(path.points[i],path.points[i-1])))))return null;
+    return {from:path.from,to:path.to,profileKey:path.profileKey,snapshotKey:path.snapshotKey,version:path.version,metres:path.metres,seconds:path.seconds,points:path.points.map(p=>[...p]),cumulativeMetres:[...path.cumulativeMetres],provenance:"Synthetic fixture"};
+}
+function fixturePathProgress(path,cell,committedMetres){
+    const route=fixtureDirectedPath(path,cell);
+    if(!route||!Number.isSafeInteger(committedMetres)||committedMetres<0||committedMetres>route.metres)return null;
+    const {points,cumulativeMetres:m}=route;
+    if(committedMetres===0)return {position:points[0],completed:[points[0]],remaining:points,metres:0,totalMetres:route.metres};
+    if(committedMetres===route.metres)return {position:points.at(-1),completed:points,remaining:[points.at(-1)],metres:committedMetres,totalMetres:route.metres};
+    const end=m.findIndex(n=>n>=committedMetres);
+    const exact=m[end]===committedMetres;
+    const f=(committedMetres-m[end-1])/(m[end]-m[end-1]);
+    const a=points[end-1],b=points[end],position=exact?b:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+    return {position,completed:[...points.slice(0,end),position],remaining:[position,...points.slice(exact?end+1:end)],metres:committedMetres,totalMetres:route.metres};
+}
+return Object.freeze({fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();
