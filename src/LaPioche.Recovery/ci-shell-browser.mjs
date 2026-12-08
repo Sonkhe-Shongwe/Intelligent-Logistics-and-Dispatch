@@ -504,6 +504,41 @@ try {
         console.log("MX01_ACCESSIBILITY "+JSON.stringify({coreContrast:mxContrast,keyboard:true,reducedMotion:true,...mxAudit}));
         console.log("MX01_SHARED_SHELL_PASS");
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
+        stage="MX07_KEYBOARD_WORKFLOW";
+        // Scripted setup chooses each starting workspace; all measured actions
+        // after heading focus are trusted CDP keyboard operations.
+        async function keyPress(key){
+            const vk=key==="Tab"?9:13;
+            await command("Input.dispatchKeyEvent",{type:"rawKeyDown",key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
+            await command("Input.dispatchKeyEvent",{type:"keyUp",key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
+        }
+        const keyboardStart=performance.now();
+        for(const route of ["intelligence","planning","resources","analytics","recovery"]){
+            await screen(route);
+            need(await evaluate('document.activeElement.id==="screen-title"'),"MX07_START_HEADING");
+            await keyPress("Tab");
+            need(await evaluate('document.activeElement.id==="workspace-nav-return"&&document.activeElement.getBoundingClientRect().left>=0'),"MX07_RETURN_VISIBLE_FOCUS");
+            await keyPress("Enter");
+            need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")&&location.hash==='+JSON.stringify("#"+route)),"MX07_RETURN_EXACT_NAV");
+        }
+        // Real sequential Tab traversal to two representative read-only actions.
+        async function tabTo(id,max=80){
+            for(let i=0;i<max;i++){if(await evaluate('document.activeElement.id==='+JSON.stringify(id)))return i;await keyPress("Tab");}
+            need(false,"MX07_TAB_TARGET_"+id.toUpperCase());
+        }
+        await screen("resources");
+        const resourceTabs=await tabTo("resource-export");
+        need(await evaluate('!document.activeElement.disabled'),"MX07_RESOURCE_EXPORT_KEYBOARD");
+        await screen("analytics");
+        const analyticsTabs=await tabTo("bi-reset");
+        await keyPress("Enter");
+        need(await evaluate('document.activeElement.id==="bi-facility"&&document.getElementById("bi-facility").value===""&&document.getElementById("bi-lot").value===""'),"MX07_ANALYTICS_RESET_KEYBOARD");
+        const elapsed=Math.round(performance.now()-keyboardStart);
+        need(Number.isFinite(elapsed)&&elapsed>=0,"MX07_KEYBOARD_TIME");
+        const controlContrast=await evaluate('(()=>{const rgb=v=>v.match(/\\d+(?:\\.\\d+)?/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);const ids=["bi-reset","bi-facility","bi-lot","bi-view-service"];return Math.min(...ids.map(id=>{const e=document.getElementById(id),s=getComputedStyle(e);return ratio(s.borderTopColor,"rgb(255,255,255)") }));})()');
+        need(Number.isFinite(controlContrast)&&controlContrast>=3,"MX07_CONTROL_BORDER_CONTRAST");
+        console.log("MX07_KEYBOARD_WORKFLOW_PASS");
+        stage="O01_OPERATIONAL_NAVIGATION_REFLOW";
         await screen("directory");
         need(await evaluate('new Set([...document.querySelectorAll("#employees tr .identity-name")].slice(0,6).map(x=>x.textContent.trim().split(" ").at(-1))).size>=5'),"OP_DIVERSE_NAMES");
         need(await evaluate('document.getElementById("facilities").textContent.includes("Bayview Distribution Centre, Gqeberha")&&document.getElementById("employees").textContent.includes("Ayanda Mokoena")&&document.getElementById("employees").textContent.includes("EMP-01")&&!document.getElementById("employees").textContent.includes("Fictional National Driver")'),"OP_IDENTITY_DIRECTORY");

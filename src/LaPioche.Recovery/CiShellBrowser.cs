@@ -195,6 +195,8 @@ internal static class CiShellBrowser
                 if(resourceScopeMarkers!=1)throw new InvalidOperationException("MX04_RESOURCE_SCOPE_MARKER_COUNT");
                 if(lines.Count(x=>x=="MX05_NORMAL_STALE_ORACLE_PASS")!=1)throw new InvalidOperationException("MX05_NORMAL_STALE_ORACLE_COUNT");
                 Console.WriteLine("MX05_NORMAL_STALE_ORACLE_PASS");
+                if(lines.Count(x=>x=="MX07_KEYBOARD_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX07_KEYBOARD_WORKFLOW_COUNT");
+                Console.WriteLine("MX07_KEYBOARD_WORKFLOW_PASS");
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");

@@ -151,7 +151,7 @@ function renderScreen(focus=false){
         if(authorised&&link.getAttribute("href")==="#"+route){link.setAttribute("aria-current","page");const group=link.closest("details");if(group)group.open=true;}
         else link.removeAttribute("aria-current");
     });
-    $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";
+    $("screen-title").textContent=authorised?screenNames.get(route):"Operations workspace";$("workspace-nav-return").hidden=!authorised;
     if(inventoryEnabled){
         document.body.classList.toggle("tower-active",authorised&&route==="intelligence");
         const workbench=authorised&&["planning","simulation","resources","analytics","recovery","dispatch"].includes(route);
@@ -188,6 +188,11 @@ window.addEventListener("hashchange",event=>{
     if(intent&&current==="ready"&&location.hash==="#"+intent.route&&!$(intent.route).hidden)intent.review();
 });
 document.querySelector(".skip").addEventListener("click",ev=>{ev.preventDefault();$("main").focus();});
+$("workspace-nav-return").addEventListener("click",ev=>{
+    ev.preventDefault();if(current!=="ready"||$("workspace-nav").hidden)return;
+    const target=$("workspace-nav").querySelector('a[aria-current="page"]')||$("workspace-nav").querySelector("a");
+    if(target){target.focus();target.scrollIntoView({block:"nearest"});}
+});
 let directoryData=null,fleetData=null,customerData=null;
 let directoryOverviewState="Awaiting authorised data",fleetOverviewState="Awaiting authorised data";
 const facetFields={directory:["directory-role","directory-active","directory-portrait"],fleet:["fleet-category","fleet-availability","fleet-model"],customer:["customer-active"]};
@@ -1685,7 +1690,7 @@ if(inventoryEnabled){
     $("bi-export-recovery").addEventListener("click",()=>exportAnalytics(biRecoveryHeaders,biRecoveryRows,"breakdown-recovery"));
     for(const id of ["bi-facility","bi-lot"])$(id).addEventListener("change",renderAnalytics);
     $("bi-order-scope").addEventListener("change",renderBiOrderRecords);$("bi-order-customer").addEventListener("change",renderBiOrderRecords);
-    $("bi-reset").addEventListener("click",()=>{$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="";$("bi-order-customer").value="";renderAnalytics();});
+    $("bi-reset").addEventListener("click",()=>{$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="";$("bi-order-customer").value="";renderAnalytics();$("bi-facility").focus();});
     $("bi-export-orders").addEventListener("click",()=>exportAnalytics(biOrderHeaders,biOrderRows,"orders"));
     $("bi-export-trips").addEventListener("click",()=>exportAnalytics(biTripHeaders,biTripRows,"trip-fuel-estimates"));
     $("bi-paired-review").addEventListener("click",()=>{if(!bi||busy||current!=="ready"||!biPairedRows.length)return;$("bi-cost-confirm").checked=false;$("bi-paired-detail").open=true;$("bi-paired-detail").querySelector("summary").focus();$("bi-paired-detail").scrollIntoView({block:"start"});});
