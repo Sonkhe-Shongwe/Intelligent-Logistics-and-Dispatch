@@ -677,7 +677,7 @@ try {
         await click("opt-preview");await waitExpr(idle+' && !document.getElementById("opt-export").disabled && !document.getElementById("opt-visual").hidden',"OP_OPT_PREVIEW");
         e1Metric("prepare_publish","horizon_and_preview",e1PreviewStart,1,2);
         await screen("planning");await evaluate('window.scrollTo(0,0)');
-        const comparisonLayout=await evaluate('(()=>{const cards=document.getElementById("opt-strategy-cards"),settings=document.getElementById("opt-config"),assisted=document.getElementById("opt-assisted");return {configClosed:!settings.open,toolbarCorrect:document.getElementById("workspace-toolbar").parentElement.id==="planning-toolbar-slot",cardsTop:cards.getBoundingClientRect().top,viewportHeight:innerHeight,assistedVisible:assisted.getClientRects().length>0,resultsVisible:!document.getElementById("opt-results").hidden}})()');
+        const comparisonLayout=await evaluate('(()=>{const cards=document.getElementById("opt-strategy-cards"),settings=document.getElementById("opt-config"),assisted=document.getElementById("opt-assisted");return {configClosed:!settings.open,toolbarCorrect:document.getElementById("workspace-toolbar").parentElement.id==="planning-toolbar-slot",cardsTop:cards.getBoundingClientRect().top,viewportHeight:innerHeight,assistedVisible:assisted.checkVisibility(),resultsVisible:!document.getElementById("opt-results").hidden}})()');
         console.log("MX03_COMPARISON_LAYOUT "+JSON.stringify(comparisonLayout));
         // Capture even when the existing first-view assertion fails; never relax its threshold.
         await visualEvidence("planning-comparison-1366x768");
