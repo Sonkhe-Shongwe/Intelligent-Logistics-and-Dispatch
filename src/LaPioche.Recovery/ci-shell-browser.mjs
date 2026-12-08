@@ -25,9 +25,10 @@ function command(method,params={}){
         ws.send(JSON.stringify({id,method,params}));
     });
 }
-async function evaluate(expression){
+async function evaluate(expression,code="PAGE_EVALUATION"){
     const r=await command("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
-    need(!r.exceptionDetails,"PAGE_EVALUATION");return r.result.value;
+    // No raw expression or exception text: may contain private inputs. Use caller-owned fixed codes.
+    need(!r.exceptionDetails,code);return r.result.value;
 }
 
 // Bounded JPEG evidence from the existing isolated synthetic Chrome session only.
@@ -408,8 +409,14 @@ try {
         await command("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
         await waitExpr(screenIs("analytics")+' && document.activeElement.id==="screen-title"',"OP_KEYBOARD");
         // Separate shell identity and contrast checks, using synthetic browser only.
-        await evaluate('window.__mxShell=["workspace-nav","workspace-toolbar","clock-controls","tower-planning","committed-departure-queue"].map(id=>document.getElementById(id))');
-        const mxShell='(()=>{const ids=["workspace-nav","workspace-toolbar","clock-controls","tower-planning","committed-departure-queue"];return ids.every((id,i)=>document.querySelectorAll("#"+id).length===1&&document.getElementById(id)===window.__mxShell[i])&&document.getElementById("sim-clock-tick").textContent===document.getElementById("sim-tick").textContent})()';
+        const mxShellIds=["workspace-nav","workspace-toolbar","clock-controls","tower-planning","committed-departure-queue"];
+        const mxShell='(()=>{const ids='+JSON.stringify(mxShellIds)+';return Array.isArray(window.__mxShell)&&window.__mxShell.length===ids.length&&ids.every((id,i)=>document.querySelectorAll("#"+id).length===1&&document.getElementById(id)===window.__mxShell[i])&&document.getElementById("sim-clock-tick").textContent===document.getElementById("sim-tick").textContent})()';
+        async function captureMxShell(){
+            need(await evaluate('typeof window.__mxShell==="undefined"'),"MX01_SHELL_BASELINE_ALREADY_EXISTS");
+            need(await evaluate('(()=>{const ids='+JSON.stringify(mxShellIds)+';if(!ids.every(id=>document.querySelectorAll("#"+id).length===1))return false;window.__mxShell=ids.map(id=>document.getElementById(id));return true})()',"MX01_SHELL_CAPTURE_EVALUATION"),"MX01_SHELL_CAPTURE_UNIQUE");
+            need(await evaluate(mxShell,"MX01_SHELL_CAPTURE_PARITY_EVALUATION"),"MX01_SHELL_CAPTURE_PARITY");
+        }
+        await captureMxShell();
         const mxContrast=await evaluate('(()=>{const rgb=v=>v.match(/\\d+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05),nav=document.querySelector(".sidebar"),active=document.querySelector("#workspace-nav a[aria-current=page]"),title=document.getElementById("screen-title"),body=getComputedStyle(document.body),pairs=[[getComputedStyle(nav).color,getComputedStyle(nav).backgroundColor],[getComputedStyle(active).color,getComputedStyle(active).backgroundColor],[getComputedStyle(title).color,body.backgroundColor],["rgb(255,255,255)", "rgb(17,102,92)"]];return Math.floor(Math.min(...pairs.map(([a,b])=>ratio(a,b)))*100)/100})()');
         need(Number.isFinite(mxContrast)&&mxContrast>=4.5,"MX01_CORE_CONTRAST");
         await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
@@ -712,8 +719,10 @@ try {
         await waitExpr(idle+' && !document.getElementById("opt-results").hidden && !document.getElementById("opt-confirm").disabled',"MX03_FEASIBLE_ASSISTED");
         await evaluate('(()=>{const e=document.getElementById("opt-confirm");e.checked=true;e.dispatchEvent(new Event("change"))})()');
         need(await facts()===beforeApproval,"MX03_APPROVAL_NO_MUTATION");
+        need(await evaluate(mxShell,"MX03_DRAFT_PRE_RELOAD_EVALUATION"),"MX03_DRAFT_PRE_RELOAD_SHELL");
         const draftReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>draftReload,"MX03_DRAFT_RELOAD");
         await waitExpr(screenIs("intelligence")+' && '+idle+' && !document.getElementById("opt-prepare").disabled',"MX03_DRAFT_RELOAD_READY");
+        await captureMxShell();
         need(await evaluate('!document.getElementById("opt-assisted").checked && !document.getElementById("opt-confirm").checked && document.getElementById("opt-results").hidden && document.getElementById("opt-publish").disabled'),"MX03_RESTART_DISCARDS_APPROVAL");
         need(await facts()===beforeApproval,"MX03_RESTART_NO_MUTATION");
         await setAssistedInputs(integratedInputs);
@@ -732,8 +741,10 @@ try {
         need(typeof committedBody==="string"&&await evaluate('window.__mxPublishCount===1'),"MX03_SINGLE_EXPLICIT_PUBLICATION");
         await evaluate('window.fetch=window.__mxPublishFetch;delete window.__mxPublishFetch;delete window.__mxPublishBody;delete window.__mxPublishCount');
         const committedFacts=await facts();
+        need(await evaluate(mxShell,"MX03_COMMITTED_PRE_RELOAD_EVALUATION"),"MX03_COMMITTED_PRE_RELOAD_SHELL");
         const committedReload=loads;await command("Page.reload",{ignoreCache:true});await until(()=>loads>committedReload,"MX03_COMMITTED_RELOAD");
         await waitExpr(screenIs("intelligence")+' && '+idle+' && document.getElementById("planning-published").textContent==="16"',"MX03_COMMITTED_RELOAD_READY");
+        await captureMxShell();
         need(await facts()===committedFacts,"MX03_COMMITTED_RESTART_PARITY");
         const repeat=await evaluate('(async()=>{const t=await fetch("/csrf",{cache:"no-store"}).then(r=>r.json());const r=await fetch("/api/optimise/W1/publish",{method:"POST",headers:{"Content-Type":"application/json","X-Lap-CSRF":t.token},body:'+JSON.stringify(committedBody)+'});return {status:r.status,outcome:(await r.json()).outcome}})()');
         need(repeat.status===409&&repeat.outcome==="candidate_changed","MX03_DUPLICATE_PUBLICATION_REJECTED");
@@ -772,6 +783,7 @@ try {
         need(await evaluate('(()=>{const b=document.getElementById("sim-submit").getBoundingClientRect(),c=document.getElementById("sim-confirm").getBoundingClientRect();return b.bottom<=innerHeight&&c.top>=0&&c.bottom<=innerHeight})()'),"OP_JOURNEY_CONFIRMATION_FIRST_VIEW");
         need(await evaluate('(()=>{const r=document.getElementById("sim-reason"),c=document.getElementById("sim-confirm");c.checked=true;r.value="Draft review only";r.dispatchEvent(new Event("input"));const ok=!c.checked&&document.getElementById("sim-action-review").textContent.includes("Evidence entered");r.value="";r.dispatchEvent(new Event("input"));return ok})()'),"OP_JOURNEY_EDIT_RECONFIRM");
         for(const [speed,timeout] of [[1,76000],[10,14000],[60,7000]]){
+            stage="O04_PACING_"+speed+"X";
             const before=Number(await evaluate('document.getElementById("sim-tick").textContent'));
             await choose("sim-speed",String(speed));await click("sim-run");
             const started=Date.now();
@@ -784,6 +796,7 @@ try {
             const movement=await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(j=>j.plan==='+JSON.stringify(pacedPlan)+');return {tick:d.tick,moving:j?.telemetry?.movingMinutes,distance:j?.telemetry?.distanceMetres}})');
             need(movement.tick===Number(stopped)&&movement.moving===movement.tick&&movement.distance>0,"OP_PACING_MOVEMENT_PARITY");
         }
+        stage="O04_TOWER_MOVEMENT";
         // Same committed journey and the same clock controls on the primary map.
         await screen("intelligence");
         await waitExpr('document.getElementById("clock-controls").parentElement.id==="tower-clock-slot" && document.getElementById("geo-basemap").dataset.points==="21"',"OP_TOWER_JOURNEY_OVERLAY");
@@ -808,13 +821,16 @@ try {
         need(await evaluate('document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && !document.getElementById("sim-confirm").checked'),"OP_TOWER_EXACT_JOURNEY");
         need(await evaluate('document.getElementById("board-moving").textContent==="1" && document.getElementById("board-paused").textContent==="0"'),"OP_BOARD_COMMITTED_COUNTS");
         e1Metric("inspect_journey","context_to_exact_journey_desk",e1JourneyDeskStart,1,0);
-        const mxFacts=()=>evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))');
+        stage="O04_HISTORY_REFRESH_PARITY";
+        const mxFacts=()=>evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify(d))',"MX01_SERVER_FACTS_EVALUATION");
         const mxBefore=await mxFacts();
         await evaluate('history.back()');await waitExpr(screenIs("intelligence")+' && document.getElementById("tower-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_BACK");
         await evaluate('history.forward()');await waitExpr(screenIs("simulation")+' && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_FORWARD");
         await click("sim-refresh");await waitExpr(idle+' && document.getElementById("sim-journey").value==='+JSON.stringify(pacedPlan)+' && document.getElementById("tower-journey").value==='+JSON.stringify(pacedPlan),"MX01_JOURNEY_REFRESH");
-        need(await mxFacts()===mxBefore&&await evaluate(mxShell),"MX01_SHELL_READ_ONLY_PARITY");
+        need(await mxFacts()===mxBefore,"MX01_SERVER_READ_ONLY_PARITY");
+        need(await evaluate(mxShell,"MX01_SHELL_READ_ONLY_EVALUATION"),"MX01_SHELL_READ_ONLY_PARITY");
         console.log("MX01_CONTEXT_CONTINUITY_PASS");
+        stage="O04_REVERSE_SELECTION";
         // Clear the map's prior selection before explicit reverse-direction inspection.
         await screen("intelligence");await click("tower-clear-selection");
         need(await evaluate('document.getElementById("tower-journey").value===""'),"MX01_REVERSE_PRECONDITION");
