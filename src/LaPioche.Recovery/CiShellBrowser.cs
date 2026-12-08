@@ -132,13 +132,29 @@ internal static class CiShellBrowser
                 Console.WriteLine("D243_VISUAL_SUMMARY captured="+visualCount+" expected="+visualTags.Length);
                 _=await stderr;
                 var expectedGroups=new[]{"P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW","P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT","P5_BROWSER_PASS O06_COORDINATE_NETWORK","P5_BROWSER_PASS O07_MAP_RENDERER","P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT","P5_BROWSER_PASS O04_PACING_1X_10X_60X","P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR"};
+                // Relay the fixed new marker even if an unrelated later regression fails.
+                var assistedMarkers=lines.Count(x=>x=="MX03_ASSISTED_PREPARATION_PASS");
+                if(assistedMarkers==1)Console.WriteLine("MX03_ASSISTED_PREPARATION_PASS");
+                const string comparisonPrefix="MX03_COMPARISON_LAYOUT ";
+                var comparisonRecords=lines.Where(x=>x.StartsWith(comparisonPrefix,StringComparison.Ordinal)).ToArray();
+                if(comparisonRecords.Length==1&&comparisonRecords[0].Length<=300){
+                    using var comparisonJson=JsonDocument.Parse(comparisonRecords[0][comparisonPrefix.Length..]);
+                    var v=comparisonJson.RootElement;
+                    var keys=new[]{"configClosed","toolbarCorrect","cardsTop","viewportHeight","assistedVisible","resultsVisible"};
+                    if(v.ValueKind==JsonValueKind.Object&&v.EnumerateObject().Select(x=>x.Name).OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(keys.OrderBy(x=>x,StringComparer.Ordinal))&&
+                       v.GetProperty("cardsTop").TryGetDouble(out var top)&&double.IsFinite(top)&&Math.Abs(top)<=100000&&
+                       v.GetProperty("viewportHeight").TryGetInt32(out var height)&&height is >0 and <=4096&&
+                       new[]{"configClosed","toolbarCorrect","assistedVisible","resultsVisible"}.All(k=>v.GetProperty(k).ValueKind is JsonValueKind.True or JsonValueKind.False))
+                        Console.WriteLine(comparisonPrefix+JsonSerializer.Serialize(new{configClosed=v.GetProperty("configClosed").GetBoolean(),toolbarCorrect=v.GetProperty("toolbarCorrect").GetBoolean(),cardsTop=top,viewportHeight=height,assistedVisible=v.GetProperty("assistedVisible").GetBoolean(),resultsVisible=v.GetProperty("resultsVisible").GetBoolean()}));
+                }
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_PASS ",StringComparison.Ordinal)).SequenceEqual(expectedGroups))throw new InvalidOperationException("OPERATIONAL_BROWSER_ASSERTIONS");
                 RelayE1Baseline(lines,false);
                 RelayTrustedResourceInput(lines);
-                foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS","MX02_REQUEST_ISOLATION_PASS","MX02_UI_ROLLBACK_PASS","MX03_ASSISTED_PREPARATION_PASS"}){
+                foreach(var marker in new[]{"MX01_SHARED_SHELL_PASS","MX01_CONTEXT_CONTINUITY_PASS","MX01_DEEP_LINK_PASS","MX02_REQUEST_ISOLATION_PASS","MX02_UI_ROLLBACK_PASS"}){
                     if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("MX01_FIXED_MARKER");
                     Console.WriteLine(marker);
                 }
+                if(assistedMarkers!=1)throw new InvalidOperationException("MX03_ASSISTED_MARKER_COUNT");
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");
