@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-83",
-  "source_basis": "242a91eab9e544e3f8244e3c745623f865adc27b",
-  "source_tree": "e5752f7583e1ea0603fddc1715a8fc0ad8d25056",
-  "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance.",
+  "request_id": "BROWSER-CI-84",
+  "source_basis": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
+  "source_tree": "028627335790b6ecac210d7d278d253e629cf312",
+  "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

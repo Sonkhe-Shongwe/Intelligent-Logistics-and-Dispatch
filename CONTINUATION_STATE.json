@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI83-COMPILE-CORRECTION",
-    "parent_sha": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
+    "id": "PACKAGE-02-NATIVE-ZOOM-CI84",
+    "parent_sha": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
     "date": "2026-12-08",
-    "scope": "CI83 compile failure consumed; harness-only identifier collision corrected; exact compile/runtime pending.",
+    "scope": "CI83 compile failure reconciled; changed-source CI84 requested. Compile and runtime remain pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-NATIVE-ZOOM-VERIFY",
     "status": "READY",
     "scope": "Five-area actual browser page zoom, sampled control contrast, trusted return focus, reduced motion and read-only parity in isolated Chrome profile.",
-    "next_action": "Request one eligible CI84 for corrected source; verify compile and actual native zoom geometry, five-area assertions and retained regression groups. Diagnose further failures at actual stage. No owner testing.",
+    "next_action": "Reconcile actual CI84 first attempt and exact source, verify compile/native geometry/result and retained suite; inspect actual captures if emitted, diagnose exact failure otherwise. No automatic owner test or acceptance gain.",
     "read": [
       "docs/continuation/BROWSER_CI_83_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
@@ -199,7 +199,8 @@
       "IC25 verified three new and retained six gate groups; exact fuel, price history, same-resource/order races and independent process PASS; no new earned acceptance.",
       "Prepared isolated Chrome profile with native default page zoom preference and actual DPR/layout/visualViewport evidence, five-area reflow, focus and text contrast probes. Adapted JS syntax PASS; runtime/C# not run.",
       "CI83 requested on existing public standard Windows runner; no conflicting active runs; no paid fallback.",
-      "CI83 first-attempt FAIL CS0136 at CiShellBrowser.cs:309:80; locked restore PASS, browser NOT_RUN. Renamed mode parameter nativePageZoom and legacy counter equivalentViewportCount, updated sole named call. All assertion conditions and payload keys unchanged. No score movement."
+      "CI83 first-attempt FAIL CS0136 at CiShellBrowser.cs:309:80; locked restore PASS, browser NOT_RUN. Renamed mode parameter nativePageZoom and legacy counter equivalentViewportCount, updated sole named call. All assertion conditions and payload keys unchanged. No score movement.",
+      "CI84 requested after terminal failure reconciliation; public standard runner, zero conflicting active runs."
     ],
     "history": {
       "commit": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
@@ -587,12 +588,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "FAILED",
-    "request_id": "BROWSER-CI-83",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-84",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "242a91eab9e544e3f8244e3c745623f865adc27b",
-    "source_tree": "e5752f7583e1ea0603fddc1715a8fc0ad8d25056",
+    "source_basis": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
+    "source_tree": "028627335790b6ecac210d7d278d253e629cf312",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -602,7 +603,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "242a91eab9e544e3f8244e3c745623f865adc27b",
+      "commit": "3a0188c9eb24f3a1d0f35a1e496a627365ffb59f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -613,13 +614,7 @@
       "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
       "run_id": 48108756950
     },
-    "scope": "Existing retained browser regression and isolated fresh Chrome profile native 200% page zoom, independently observed DPR/layout/visualViewport geometry, five-area reflow, sampled enabled control text contrast, trusted keyboard return, reduced motion, read-only state and logout denial. Two bounded captures. No owner profile, new provider, dependency, physical or release acceptance.",
-    "result": "FAIL",
-    "tested_head": "0b2e8f0dc262ea9fd79cee36efb46f7e2d730ced",
-    "run_id": 48108756950,
-    "job_id": 147627649612,
-    "receipt": "docs/continuation/BROWSER_CI_83_RESULT.json",
-    "disposition": "FAIL_CONSUMED_COMPILE_IDENTIFIER_COLLISION"
+    "scope": "CI83 harness-only CS0136 correction; retained browser suite and native 200% page zoom with unchanged geometry, five-area reflow, text contrast, trusted focus, reduced motion and read-only/logout assertions; two bounded captures. No weakened test, product change, owner data or new dependency."
   },
   "milestone_ci": {
     "authority": "D-220",
