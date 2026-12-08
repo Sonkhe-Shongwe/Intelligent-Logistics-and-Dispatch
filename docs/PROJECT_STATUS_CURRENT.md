@@ -122,7 +122,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | --- | --- | --- | ---: | --- |
 | E1-01 Requirements mapping | All 106 IDs and clauses mapped, allocation preserved, no unapproved retirement. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md) |
 | E1-02 Interface audit | Inventory controls and 12 routes in five areas, record viewport baseline and overlapping resource navigation. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md); source at CI47 |
-| E1-03 Workflow rationalisation | Verify integrated navigation/resource simplification retaining links, keys, permissions and custody. | ACTIVE | 2.00 / 0.80 | Next package |
+| E1-03 Workflow rationalisation | Verify integrated navigation/resource simplification retaining links, keys, permissions and custody. | SOURCE_READY | 2.00 / 0.80 | [Slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md); browser pending |
 | E1-04 Matched interaction evidence | Compare representative full tasks, deliberate actions, manual entries, errors and elapsed time; distinguish human vs scripted; meet targets or approved exceptions. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
@@ -168,10 +168,12 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed since retrospective baseline | E7-02 positive cost/recovery review, CI47 verified |
-| Current | E1-03 workflow rationalisation |
+| Current | E1-03 workflow rationalisation: source ready, browser verification pending |
 | Next | E1-04 interaction evidence; E1-05 decisions; E2-02 design primitives; coordinate distinct E6-01 profile outcomes without blocking independent work |
 | Movement | Original unchanged 69.5652%; Pinnacle 19.20% to 21.20%; overall 49.4191% to 50.2191% (+0.80 pp); separately +7.68 pp rebaseline |
-| Source and verification | Slice 57 hosted verified; no physical test or new JPEG inspection; next package not implemented |
+| Source and verification | Slice 57 hosted verified; CI08 structural PASS; slice 58 source ready, runtime pending; no physical test |
 | R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
 
 Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.
+
+D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) source ready. E1-03 before/current 40% / 40%, project 50.2191% / 50.2191%, +0.00 pp pending browser evidence. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance.

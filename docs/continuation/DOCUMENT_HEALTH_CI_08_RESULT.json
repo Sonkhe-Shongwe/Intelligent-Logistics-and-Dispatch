@@ -1,0 +1,39 @@
+{
+  "request_id": "DOCUMENT-HEALTH-CI-08",
+  "authority": "D-216/D238/D240",
+  "head": "728f70ac875672104c4425dc081ad107fc834f66",
+  "workflow": ".github/workflows/document-health.yml",
+  "workflow_blob": "1b62936719229567878656d5897745e401d49b35",
+  "validator_blob": "cc3bebf0862dc212310351aa696432111c99b48f",
+  "request_blob": "ba12061dc4e6e7b123650bac23a806fa1eea46c6",
+  "run_id": 48026149578,
+  "job_id": 147339184599,
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "success",
+  "runner": "ubuntu-24.04",
+  "checkout": "PASS",
+  "negative_fixtures": {
+    "duplicate_reference": "PASS",
+    "invalid_p0_points": "PASS"
+  },
+  "semantic": {
+    "result": "PASS",
+    "p0_pass": 18,
+    "p0_points": 90,
+    "task_references": 7,
+    "state_bytes": 32476
+  },
+  "structural": {
+    "result": "PASS",
+    "tracked_files": 909,
+    "relative_links": 2717,
+    "requirements": 106,
+    "failures": 0
+  },
+  "log_marker": "DOCUMENT_HEALTH_PASS 728f70ac875672104c4425dc081ad107fc834f66",
+  "artifacts": 0,
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json",
+  "limitations": "Exact tested revision; existing structural/narrow semantic validator, not granular ledger validation, product, security, external URL/anchor or licensing certification.",
+  "additional_expenditure_zar": 0
+}

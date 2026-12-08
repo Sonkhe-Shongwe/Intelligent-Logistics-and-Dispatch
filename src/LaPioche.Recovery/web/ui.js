@@ -103,7 +103,7 @@ if(inventoryEnabled){
     screenNames.set("resources","Fleet & workforce");$("resources").setAttribute("data-workspace-screen","");
     const resourceLink=document.createElement("a");resourceLink.href="#resources";resourceLink.textContent="Fleet & workforce";
     $("workspace-nav").insertBefore(resourceLink,$("workspace-nav").querySelector('a[href="#customers"]'));
-    const groups=[["Control tower",["intelligence","overview","simulation"]],["Planning",["planning"]],["Resources",["inventory","directory","fleet","resources","customers"]],["Analytics",["analytics"]],["Settings",["dispatch","recovery"]]];
+    const groups=[["Control tower",["intelligence","overview","simulation"]],["Planning",["planning"]],["Resources",["resources","inventory","directory","fleet","customers"]],["Analytics",["analytics"]],["Settings",["dispatch","recovery"]]];
     const nav=$("workspace-nav"),links=new Map([...nav.querySelectorAll("a")].map(a=>[a.hash.slice(1),a]));
     const fragment=document.createDocumentFragment();
     for(const [name,routes] of groups){
@@ -111,16 +111,17 @@ if(inventoryEnabled){
         if(routes.length===1){links.get(routes[0]).textContent=name;group.append(links.get(routes[0]));}
         else{
             const detail=document.createElement("details");detail.className="nav-subgroup";const heading=document.createElement("summary");
-            const tower=routes[0]==="intelligence";
-            if(tower){links.get("intelligence").textContent=name;group.append(links.get("intelligence"));}
-            heading.textContent=tower?"Tower details":name;detail.append(heading);
-            for(const route of tower?routes.slice(1):routes)detail.append(links.get(route));group.append(detail);
+            const primary=routes[0]==="intelligence"||routes[0]==="resources";
+            if(primary){links.get(routes[0]).textContent=name;group.append(links.get(routes[0]));}
+            heading.textContent=routes[0]==="intelligence"?"Tower details":routes[0]==="resources"?"Reference & custody":name;detail.append(heading);
+            for(const route of primary?routes.slice(1):routes)detail.append(links.get(route));group.append(detail);
         }
         fragment.append(group);
     }
     nav.replaceChildren(fragment);
     screenNames.set("intelligence","Control tower");screenNames.set("planning","Planning");screenNames.set("analytics","Analytics");
     links.get("overview").textContent="Network overview";links.get("simulation").textContent="Journey details";
+    links.get("directory").textContent="Facilities & staff";links.get("fleet").textContent="Fleet reference";links.get("customers").textContent="Customer accounts";
     $("workspace-name").textContent="W1 · National operations";
     $("workspace-note").textContent="Local control tower · W1";$("demo-disclosure").hidden=false;
     $("workspace-context").textContent="LA PIOCHÉ / OPERATIONS CONTROL";
@@ -205,7 +206,7 @@ function filterFleet(){
     const query=$("fleet-filter").value.trim().toLowerCase();
     const rows=fleetData.vehicles.filter(v=>facet("fleet-category",v.category)&&facet("fleet-availability",v.availability)&&facet("fleet-model",v.visualModel)).map(v=>[v.id,v.name,v.category,v.capability,v.payloadKg,v.active?"Active":"Inactive",v.availability])
         .filter(values=>values.some(v=>String(v).toLowerCase().includes(query)));
-    directoryRows("vehicles",rows,7);$("fleet-status").textContent=rows.length+" vehicles"+(inventoryEnabled?"":" (fictional)");
+    directoryRows("vehicles",rows,7);if(inventoryEnabled)linkReferenceResourceRows("vehicles","vehicle");$("fleet-status").textContent=rows.length+" vehicles"+(inventoryEnabled?"":" (fictional)");
 }
 function renderFleet(data){
     if(data?.workspace!=="W1"||!Array.isArray(data.vehicles)||!data.vehicles.every(v=>
@@ -269,7 +270,7 @@ function filterDirectory(){
     const matches=values=>values.some(v=>String(v).toLowerCase().includes(query));
     const facilities=directoryData.facilities.filter(f=>facet("directory-active",f.active)).map(f=>[f.id,f.name,f.province,f.region,[f.factory?"Factory":"",f.distributionCentre?"Distribution centre":""].filter(Boolean).join(" / "),f.active?"Active":"Inactive"]).filter(matches);
     const employees=directoryData.employees.filter(e=>facet("directory-active",e.active)&&facet("directory-role",e.role)&&facet("directory-portrait",Boolean(e.portraitGroup))).map(e=>[e.id,e.name,e.role,e.active?"Active":"Inactive"]).filter(matches);
-    directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);
+    directoryRows("facilities",facilities,6);directoryRows("employees",employees,4);if(inventoryEnabled)linkReferenceResourceRows("employees","driver");
     $("directory-status").textContent=facilities.length+" facilities · "+employees.length+" employees"+(inventoryEnabled?"":" (fictional)");
 }
 function renderDirectory(data){
@@ -380,6 +381,36 @@ function setWorkbenchMode(prefix,kinds,selected){
     for(const kind of kinds){$(prefix+"-pane-"+kind).hidden=kind!==selected;$(prefix+(prefix==="bi"?"-view-":"-mode-")+kind).setAttribute("aria-pressed",String(kind===selected));}
 }
 const resourceModes=["vehicle","driver","maintenance"],biModes=["service","cost","recovery"];
+// Connect reference records only to an exact, currently authorised operational record.
+function referenceResource(kind,id){
+    const rows=kind==="vehicle"?operationalResources?.vehicles:operationalResources?.drivers;
+    return rows?.find(r=>r.id===id)??null;
+}
+function linkReferenceResourceRows(table,kind){
+    if(!operationalResources)return;
+    for(const row of $(table).rows){
+        const id=row.cells[0]?.textContent,cell=row.cells[1],record=referenceResource(kind,id);
+        if(!cell||!record)continue;
+        const button=document.createElement("button");button.type="button";button.className="resource-row-link";
+        button.textContent=cell.textContent;button.dataset.referenceResource=kind+":"+id;button.disabled=busy;
+        button.setAttribute("aria-label","Inspect operational "+kind+" "+record.name+" "+id);
+        button.title="Open current operational screening for this exact record";
+        button.addEventListener("click",()=>openReferenceResource(kind,id));cell.replaceChildren(button);
+    }
+}
+function openReferenceResource(kind,id){
+    if(current!=="ready"||busy||!referenceResource(kind,id))return;
+    const focus=()=>{
+        if(current!=="ready"||busy||location.hash!=="#resources"||!referenceResource(kind,id))return;
+        $("resource-filter").value=id;$("resource-facility").value="";$("resource-screening").value="";
+        $("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
+        renderResourceLists();const value=kind+":"+id;
+        if(![...$("resource-inspect").options].some(o=>o.value===value))return;
+        $("resource-inspect").value=value;setWorkbenchMode("resource",resourceModes,kind);renderResourceInspector();
+        $("resource-inspect").focus();$("resource-inspect").scrollIntoView({block:"center"});
+    };
+    if(location.hash==="#resources")focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#resources";}
+}
 function selectedResource(){
     if(!operationalResources)return null;
     const value=$("resource-inspect").value,kind=value.startsWith("vehicle:")?"vehicle":value.startsWith("driver:")?"driver":null;
@@ -428,7 +459,7 @@ function clearResources(message="Awaiting authorised resources"){
     for(const id of ["resource-vehicles","resource-drivers","resource-maintenance","resource-vehicle","resource-driver"])$(id).replaceChildren();
     for(const id of ["resource-vehicles-count","resource-drivers-count","resource-maintenance-count"])$(id).textContent="—";
     for(const id of ["resource-vehicle-submit","resource-driver-submit"]){$(id).dataset.allowed="false";$(id).disabled=true;}
-    operationalResources=null;for(const kind of resourceModes)$("resource-mode-"+kind+"-count").textContent="—";setWorkbenchMode("resource",resourceModes,"vehicle");resetResourceFilters();$("resource-inspect").replaceChildren();$("resource-inspect").disabled=true;$("resource-focus-summary").textContent=message;renderResourceInspector();$("resource-inspect-detail").textContent=message;$("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
+    operationalResources=null;filterFleet();filterDirectory();for(const kind of resourceModes)$("resource-mode-"+kind+"-count").textContent="—";setWorkbenchMode("resource",resourceModes,"vehicle");resetResourceFilters();$("resource-inspect").replaceChildren();$("resource-inspect").disabled=true;$("resource-focus-summary").textContent=message;renderResourceInspector();$("resource-inspect-detail").textContent=message;$("resource-vehicle-admin").open=false;$("resource-driver-admin").open=false;
     $("resource-status").textContent=message;$("resource-feedback").textContent="";
 }
 async function loadResources(){
@@ -452,7 +483,7 @@ async function loadResources(){
         inventoryOptions("resource-driver",d.drivers,v=>v.id+" · "+v.name);
         $("resource-vehicle-submit").dataset.allowed=String(vehicles.length>0);
         $("resource-driver-submit").dataset.allowed=String(d.drivers.length>0);
-        $("resource-status").textContent="Current authorised resource records";setWorkbenchMode("resource",resourceModes,prior.mode);renderResourceInspector();
+        $("resource-status").textContent="Current authorised resource records";setWorkbenchMode("resource",resourceModes,prior.mode);renderResourceInspector();filterFleet();filterDirectory();
     }catch{clearResources("Resources unavailable. Refresh to try again.");}
 }
 const planButtons=["order-submit","order-cancel-submit","shift-submit","plan-submit","plan-cancel-submit","shipment-submit"];

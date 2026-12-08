@@ -412,6 +412,21 @@ try {
         need(await evaluate('document.getElementById("facilities").textContent.includes("Bayview Distribution Centre, Gqeberha")&&document.getElementById("employees").textContent.includes("Ayanda Mokoena")&&document.getElementById("employees").textContent.includes("EMP-01")&&!document.getElementById("employees").textContent.includes("Fictional National Driver")'),"OP_IDENTITY_DIRECTORY");
         await screen("fleet");
         need(await evaluate('document.getElementById("vehicles").textContent.includes("Mercedes-Benz Actros · LP-T001")&&document.getElementById("vehicles").textContent.includes("VEH-01")'),"OP_IDENTITY_FLEET");
+        // One direct resource entry; reference records keep their original routes and keys.
+        need(await evaluate('(()=>{const a=document.querySelector(\'#workspace-nav a[href="#resources"]\');return a.parentElement.classList.contains("nav-group")&&a.textContent==="Resources"&&a.parentElement.querySelector("summary").textContent==="Reference & custody"})()'),"PINNACLE_RESOURCE_PRIMARY_ENTRY");
+        const referenceFacts=()=>evaluate('Promise.all(["/api/resources/W1","/api/inventory/W1","/api/fleet/W1","/api/directory/W1"].map(p=>fetch(p,{cache:"no-store"}).then(r=>r.json()))).then(d=>JSON.stringify(d))');
+        const beforeReference=await referenceFacts();
+        await evaluate('document.querySelector(\'#vehicles [data-reference-resource="vehicle:VEH-01"]\').click()');
+        await waitExpr(screenIs("resources")+' && document.getElementById("resource-inspect").value==="vehicle:VEH-01" && document.activeElement.id==="resource-inspect"',"PINNACLE_REFERENCE_VEHICLE_EXACT");
+        need(await evaluate('!document.getElementById("resource-pane-vehicle").hidden&&!document.getElementById("resource-vehicle-admin").open&&document.getElementById("resource-filter").value==="VEH-01"'),"PINNACLE_REFERENCE_READ_ONLY");
+        await screen("directory");
+        const driverRef=await evaluate('document.querySelector("#employees [data-reference-resource]")?.dataset.referenceResource??null');
+        need(typeof driverRef==="string"&&driverRef.startsWith("driver:"),"PINNACLE_REFERENCE_DRIVER_EXISTS");
+        await evaluate('document.querySelector("#employees [data-reference-resource]").click()');
+        await waitExpr(screenIs("resources")+' && document.getElementById("resource-inspect").value==='+JSON.stringify(driverRef)+' && document.activeElement.id==="resource-inspect"',"PINNACLE_REFERENCE_DRIVER_EXACT");
+        need(await evaluate('!document.getElementById("resource-pane-driver").hidden&&!document.getElementById("resource-driver-admin").open'),"PINNACLE_REFERENCE_DRIVER_READ_ONLY");
+        need(await referenceFacts()===beforeReference,"PINNACLE_REFERENCE_SERVER_PARITY");
+        await click("resource-reset");await click("resource-mode-vehicle");
         await screen("customers");
         need(await evaluate('document.getElementById("customer-rows").textContent.includes("Aloe Ridge Markets")&&document.getElementById("customer-rows").textContent.includes("NAT-CUS-001")'),"OP_IDENTITY_CUSTOMERS");
         await screen("inventory");
