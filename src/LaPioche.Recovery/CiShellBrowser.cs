@@ -134,6 +134,8 @@ internal static class CiShellBrowser
                 var expectedGroups=new[]{"P5_BROWSER_PASS O01_OPERATIONAL_NAVIGATION_REFLOW","P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT","P5_BROWSER_PASS O06_COORDINATE_NETWORK","P5_BROWSER_PASS O07_MAP_RENDERER","P5_BROWSER_PASS O03_OPTIMISATION_COMPARISON_EXPORT","P5_BROWSER_PASS O04_PACING_1X_10X_60X","P5_BROWSER_PASS O05_COST_VERSION_AND_LOGOUT_CLEAR"};
                 // Relay the fixed new marker even if an unrelated later regression fails.
                 var assistedMarkers=lines.Count(x=>x=="MX03_ASSISTED_PREPARATION_PASS");
+                var integratedMarkers=lines.Count(x=>x=="MX03_INTEGRATED_ASSISTED_PASS");
+                if(integratedMarkers==1)Console.WriteLine("MX03_INTEGRATED_ASSISTED_PASS");
                 if(assistedMarkers==1)Console.WriteLine("MX03_ASSISTED_PREPARATION_PASS");
                 const string comparisonPrefix="MX03_COMPARISON_LAYOUT ";
                 var comparisonRecords=lines.Where(x=>x.StartsWith(comparisonPrefix,StringComparison.Ordinal)).ToArray();
@@ -154,7 +156,7 @@ internal static class CiShellBrowser
                     if(lines.Count(x=>x==marker)!=1)throw new InvalidOperationException("MX01_FIXED_MARKER");
                     Console.WriteLine(marker);
                 }
-                if(assistedMarkers!=1)throw new InvalidOperationException("MX03_ASSISTED_MARKER_COUNT");
+                if(assistedMarkers!=1||integratedMarkers!=1)throw new InvalidOperationException("MX03_ASSISTED_MARKER_COUNT");
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");
