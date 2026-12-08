@@ -39,3 +39,5 @@ CI56 failure consumed: test-only newline portability defect before browser; CI57
 CI57 failed existing comparison first-view check; [receipt](BROWSER_CI_57_RESULT.json). E2-03 suspended (-0.96 overall pp) pending corrected actual capture review. CI58 requested with unchanged threshold and bounded diagnostics. E5-04 remains unaccepted; no blind retry or weakening criteria.
 
 CI58 consumed: E2-03 restored and E5-04 PASS (+2.40 overall pp), overall 59.1791%. E5-05 integrated test-only verification requested CI59; distinguish browser reload from process restart. E2-04 remains held. [Receipt](BROWSER_CI_58_RESULT.json).
+
+CI59 consumed: integrated assisted marker PASS, later O04 test lifecycle failure; corrected per-document identity baseline and CI60 requested. Overall 59.1791% unchanged; E5-05 remains held for complete regression and restart scope. [Receipt](BROWSER_CI_59_RESULT.json).

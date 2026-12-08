@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-59",
+  "result": "FAIL",
+  "tested_head": "0bc8536030320cc9e90383fac8ca1ff0ed756646",
+  "tested_tree": "e5e3b9a273ed9b80eef1e5e8f98f592430d68e28",
+  "source_basis": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
+  "source_tree": "b5b6fd34aad4daa5fb5cfae38eb7229d14ec13a4",
+  "run_id": 48048238628,
+  "job_id": 147414885058,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "transport_contract_cases": 8,
+  "projection_contract_cases": 7,
+  "draft_queue_contract_cases": 7,
+  "queue_extraction": "PASS",
+  "assisted_preparation": "PASS",
+  "integrated_assisted": "PASS",
+  "layout": {
+    "configClosed": true,
+    "toolbarCorrect": true,
+    "cardsTop": 645.65625,
+    "viewportHeight": 768,
+    "assistedVisible": false,
+    "resultsVisible": true
+  },
+  "browser": {
+    "basic": "PASS",
+    "operational_groups_passed": [
+      "O01_OPERATIONAL_NAVIGATION_REFLOW",
+      "O02_FILTERED_KPI_EXPORT",
+      "O06_COORDINATE_NETWORK",
+      "O07_MAP_RENDERER",
+      "O03_OPTIMISATION_COMPARISON_EXPORT"
+    ],
+    "failure_stage": "O04_PACING",
+    "failure_assertion": "PAGE_EVALUATION",
+    "remaining": "NOT_RUN",
+    "visual_captures": 16,
+    "visual_reviewed": []
+  },
+  "diagnosis": {
+    "confirmed": "New integrated assisted test and existing optimisation group passed. Later O04 page evaluation failed. Exact runtime exception not relayed.",
+    "likely": "Two new document reloads destroy window.__mxShell DOM identity baseline, later mxShell predicate indexes undefined. Exact original predicate throws TypeError when mock window has no baseline.",
+    "correction": "Assert old shell parity before each added reload, require missing baseline and unique nodes after verified fresh document, capture new baseline; guard predicate, separate server and shell checks, fixed diagnostic codes and narrower pacing stages. Mock verifies original exception, missing reference rejection, new-document parity and replacement detection."
+  },
+  "acceptance": "No new credit; CI58 remains valid for unchanged product source; E5-05 held for complete regression and restart scope.",
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "disposition": "FAIL_CONSUMED_TEST_LIFECYCLE"
+}

@@ -136,7 +136,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E5-02 Departure and custody assistance | Exact departure facts, explicit quantity helper, projected custody, stale confirmation clearing, no preapproval mutation. | PASS | 3.60 / 1.44 | [CI43](continuation/BROWSER_CI_43_RESULT.json), [CI45](continuation/BROWSER_CI_45_RESULT.json) |
 | E5-03 Contextual exception recovery | Exact paused assignment, stage-specific repair/delay guidance and no review mutation. | PASS | 3.60 / 1.44 | [CI44](continuation/BROWSER_CI_44_RESULT.json) |
 | E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | PASS | 3.60 / 1.44 | [CI58](continuation/BROWSER_CI_58_RESULT.json): seven queue cases and independent integrated browser coalescing, stale response, refresh, permission/unknown stop, unchanged planning records. |
-| E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | SOURCE_READY | 3.60 / 1.44 | Integrated assisted unserved, explicit approval/reload/reapproval, publication and duplicate rejection/record parity probes ready; CI59 pending, browser reload not host process restart. |
+| E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | SOURCE_READY | 3.60 / 1.44 | [CI59](continuation/BROWSER_CI_59_RESULT.json) integrated assisted marker PASS, later O04 failure; CI60 correction and complete regression pending, browser reload not host restart. |
 | E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | OPEN | 2.00 / 0.80 | Evidence pending |
@@ -159,11 +159,11 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 
 | Field | Current checkpoint |
 | --- | --- |
-| Completed since prior checkpoint | CI58 consumed; E2-03 restored +0.96, E5-04 PASS +1.44 overall pp |
+| Completed since prior checkpoint | CI59 consumed; integrated assisted marker PASS, subsequent browser regression FAIL; no score movement |
 | Active package | MX-03 E5-05 +1.44 potential; residual E2-04 +0.96 |
-| Current steps | Integrated assisted unserved/reload/explicit approval/duplicate rejection browser checks prepared; CI59 requested |
-| Movement | Original 69.5652% unchanged; Pinnacle 37.60→43.60% (+6.00 pp); E2 40→60%, E5 60→80%; overall 56.7791→59.1791% (+2.40 pp); no rebaseline |
-| Source and verification | CI58 PASS exact source, actual three planning captures reviewed; CI59 new test-only scope pending |
+| Current steps | CI59 O04 page evaluation failure; corrected test-only shell baseline lifecycle; CI60 requested |
+| Movement | Original 69.5652%, Pinnacle 43.60%, E5 80%, overall 59.1791% unchanged; no rebaseline |
+| Source and verification | [CI59](continuation/BROWSER_CI_59_RESULT.json) integrated marker PASS; later O04 failed. Mock lifecycle reproduces and corrects missing baseline; CI60 hosted verification pending |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |
 
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns package grouping; this ledger owns acceptance. Report the fixed D244 before/current/delta and completed/current/next IDs for each meaningful package. Historic checkpoints and superseded pending statements are preserved at the [pre-cleanup revision](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/b0856a26537ca7143fbef4c364b6e60d00b637e5/docs/PROJECT_STATUS_CURRENT.md) and exact receipts, not repeated as live status. 

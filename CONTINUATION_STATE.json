@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX03-CI58-CONSUMED-INTEGRATED-CI59",
-    "parent_sha": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
+    "id": "MX03-CI59-FAILED-SHELL-LIFECYCLE-CI60",
+    "parent_sha": "1f7ee8878c837206e5f1b68cceb0e1b023294595",
     "date": "2026-12-08",
-    "scope": "CI58 PASS; E2-03 restored, E5-04 accepted; integrated assisted workflow browser tests added, CI59 requested.",
+    "scope": "CI59 consumed; integrated assisted marker PASS, later O04 PAGE_EVALUATION failure. Test-only per-document identity baseline correction and targeted diagnostics; CI60 requested.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-03-INTELLIGENT-DISPATCH-AND-AUTOMATION",
     "status": "READY",
     "scope": "E5-04/E5-05 existing D238-D244; opt-in read-only automation, explicit material approvals, unchanged facts, restart/idempotency and unserved evidence. E2-04 remains held.",
-    "next_action": "Consume CI59 exact result; assess E5-05 restart/idempotency/failure/unserved/full assisted workflow independently, explicitly distinguish browser reload from process restart. Continue MX-04 only on warranted acceptance or documented hold; E2-04 actual zoom and broader contrast remain held.",
+    "next_action": "Consume CI60 exact terminal result. Assess E5-05 using integrated assisted evidence, retained regression and separately established host restart scope; browser reload is not process restart. If failure, diagnose exact narrowed stage without blind retry. E2-04 remains held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -204,7 +204,8 @@
       "docs/continuation/BROWSER_CI_55_RESULT.json",
       "docs/continuation/BROWSER_CI_56_RESULT.json",
       "docs/continuation/BROWSER_CI_57_RESULT.json",
-      "docs/continuation/BROWSER_CI_58_RESULT.json"
+      "docs/continuation/BROWSER_CI_58_RESULT.json",
+      "docs/continuation/BROWSER_CI_59_RESULT.json"
     ],
     "after": [
       "Prior task history preserved at exact parent /task; D244 10/40, original 16/23, overall 51.9791%. CI48 E1-03, CI50 E2-02 accepted, CI49 failure consumed.",
@@ -223,10 +224,11 @@
       "MX-03 integrated synthetic browser test added for coalesced latest input, stale response, refresh, view departure, unknown and denied responses, unchanged planning facts and manual fallback. Controller syntax parsed with imports stripped/wrapped; CI56 requested, newer automation source has no runtime credit.",
       "CI56 FAIL before browser: locked compile, JS syntax, 8 transport and 7 projection cases passed; LF-only marker extraction throws TypeError on CRLF, reproduced against exact source transformed to CRLF. Corrected complete-line extraction and marker validation; seven queue cases plus two newline variants and three malformed-marker cases pass in adapted JS harness for both LF and CRLF. No product changes or new credit; CI57 requested.",
       "CI57 failed OP_COMPARISON_FIRST_VIEW after compile, 22 queue/request/projection cases, extraction validation, basic browser, four operational groups and assisted scenario traversal. New checkbox outside collapsed settings is sole HTML difference from CI55; exact failing clause unlogged, likely vertical displacement. Moved control inside existing disclosure, preserved threshold, added bounded layout metrics and pre-assertion screenshot; E2-03 suspended pending actual visual reacceptance; Pinnacle 15/40 weighted 37.60%, overall 56.7791%. CI58 requested.",
-      "CI58 PASS exact tree; 22 focused contract cases, 48 retained groups, three server oracles, 16 captures; actual planning desktop/narrow and allocation screenshots reviewed. Comparison top 645.65625<668, configuration closed, toolbar correct, assisted control hidden. E2-03 restored +0.96, E5-04 accepted +1.44, overall 59.1791%, Pinnacle 17/40 weighted 43.60%. Added E5-05 integrated unserved, approval reset on reload, actual assisted publication and repeat fingerprint rejection/record parity probes; no production source change; controller parsed adapted JS. CI59 requested."
+      "CI58 PASS exact tree; 22 focused contract cases, 48 retained groups, three server oracles, 16 captures; actual planning desktop/narrow and allocation screenshots reviewed. Comparison top 645.65625<668, configuration closed, toolbar correct, assisted control hidden. E2-03 restored +0.96, E5-04 accepted +1.44, overall 59.1791%, Pinnacle 17/40 weighted 43.60%. Added E5-05 integrated unserved, approval reset on reload, actual assisted publication and repeat fingerprint rejection/record parity probes; no production source change; controller parsed adapted JS. CI59 requested.",
+      "CI59 FAIL after integrated assisted marker and optimisation regression PASS; compile, 22 focused cases and 16 captures passed. O04 PAGE_EVALUATION, exact exception unlogged. New reloads invalidate test window.__mxShell; original predicate TypeError reproduced with missing baseline. Test-only correction verifies old identity before each reload, fresh baseline absence, unique node capture and parity after reload, rejects replacement. Mock lifecycle and controller syntax pass. CI60 requested; prior 59.1791% unchanged, E5-05 held for complete regression and restart scope."
     ],
     "history": {
-      "commit": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
+      "commit": "0bc8536030320cc9e90383fac8ca1ff0ed756646",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -594,11 +596,11 @@
     "authority": "D-219",
     "extension_authority": "D-241",
     "status": "REQUESTED",
-    "request_id": "BROWSER-CI-59",
+    "request_id": "BROWSER-CI-60",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "27b1a3aeec811e35deaf847c9bced01c7d40ddc2",
-    "source_tree": "b5b6fd34aad4daa5fb5cfae38eb7229d14ec13a4",
+    "source_basis": "1f7ee8878c837206e5f1b68cceb0e1b023294595",
+    "source_tree": "576421da09658c5435c51a253fe23732d12682eb",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -608,16 +610,16 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
+      "commit": "0bc8536030320cc9e90383fac8ca1ff0ed756646",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-58",
-      "receipt": "docs/continuation/BROWSER_CI_58_RESULT.json",
-      "result": "PASS",
-      "tested_head": "6202e2f37167aaaf736c6f562ffdf77028dafcd5",
-      "run_id": 48047067781
+      "request_id": "BROWSER-CI-59",
+      "receipt": "docs/continuation/BROWSER_CI_59_RESULT.json",
+      "result": "FAIL",
+      "tested_head": "0bc8536030320cc9e90383fac8ca1ff0ed756646",
+      "run_id": 48048238628
     }
   },
   "milestone_ci": {
