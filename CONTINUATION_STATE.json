@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-02-ACCEPTED-E2-03-SOURCE",
-    "parent_sha": "cd9991fe735875283d1f18c6fef926f8edce6088",
+    "id": "E2-03-SLICE60-CI51",
+    "parent_sha": "043d09c029413889edb9da1a835dca058dcee1e9",
     "date": "2026-12-08",
-    "scope": "CI50 accepted +0.96 pp; workspace coherence slice 60 source ready.",
-    "state": "COMPLETE"
+    "scope": "CI50 accepted E2-02; slice 60 source ready, CI51 requested, no new E2-03 credit.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Verify slice 60 compact Settings/ledger, hover/current distinction, resource readability and retained reflow; review fresh actual renders before E2-03 acceptance. E1-04 human evidence and material E1-05 held; no replay of CI50.",
+    "next_action": "Consume CI51 terminal result, review fresh settings, resource, planning, journey, analytics actual captures and retained checks, award E2-03 only if demonstrated. E1-04 human evidence open. No CI50 replay.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -593,12 +593,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-50",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-51",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
-    "source_tree": "b07c34f54bd19576477d6ddba9e117dca9efd314",
+    "source_basis": "043d09c029413889edb9da1a835dca058dcee1e9",
+    "source_tree": "64a123a26e00029cc1404e8892d70cd639e823d9",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -608,16 +608,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "1bd7324cd94a95175acb5f01bb695963159a5cfa",
+      "commit": "043d09c029413889edb9da1a835dca058dcee1e9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "cd9991fe735875283d1f18c6fef926f8edce6088",
-    "run_id": 48031964433,
-    "job_id": 147358969401,
-    "receipt": "docs/continuation/BROWSER_CI_50_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
