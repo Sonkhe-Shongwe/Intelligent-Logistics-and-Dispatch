@@ -214,7 +214,7 @@ function renderOverview(){
     $("overview-reference-status").textContent="Directory: "+(directoryData?"Authorised records":directoryOverviewState)+" · Fleet: "+(fleetData?"Authorised records":fleetOverviewState);
 }
 function clearFleet(message="Awaiting authorised fleet"){
-    fleetData=null;$("vehicles").replaceChildren();$("visual-model-rows").replaceChildren();$("visual-model-summary").textContent="Awaiting authorised fleet";$("fleet-filter").value="";resetFacets("fleet");
+    fleetData=null;if(inventoryEnabled&&$("resource-reference")){$("resource-reference").hidden=true;$("resource-reference").dataset.allowed="false";$("resource-reference").disabled=true;}$("vehicles").replaceChildren();$("visual-model-rows").replaceChildren();$("visual-model-summary").textContent="Awaiting authorised fleet";$("fleet-filter").value="";resetFacets("fleet");
     $("fleet-filter").disabled=true;$("fleet-status").textContent=message;
     fleetOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Fleet unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
@@ -253,7 +253,7 @@ function renderCustomers(data){
 }
 $("customer-filter").addEventListener("input",filterCustomers);
 function clearDirectory(message="Awaiting authorised directory"){
-    directoryData=null;$("facilities").replaceChildren();$("employees").replaceChildren();$("visual-portrait-rows").replaceChildren();$("visual-portrait-summary").textContent="Awaiting authorised directory";resetFacets("directory");
+    directoryData=null;if(inventoryEnabled&&$("resource-reference")){$("resource-reference").hidden=true;$("resource-reference").dataset.allowed="false";$("resource-reference").disabled=true;}$("facilities").replaceChildren();$("employees").replaceChildren();$("visual-portrait-rows").replaceChildren();$("visual-portrait-summary").textContent="Awaiting authorised directory";resetFacets("directory");
     $("directory-filter").value="";$("directory-filter").disabled=true;$("directory-status").textContent=message;
     directoryOverviewState=message.startsWith("Loading")?"Loading":message.startsWith("Directory unavailable")?"Unavailable":"Awaiting authorised data";renderOverview();
 }
@@ -435,6 +435,26 @@ function selectedResource(){
     const record=(kind==="vehicle"?operationalResources.vehicles:operationalResources.drivers).find(x=>kind+":"+x.id===value);
     return record?{kind,record}:null;
 }
+function referenceProfile(kind,id){
+    const rows=kind==="vehicle"?fleetData?.vehicles:kind==="driver"?directoryData?.employees:null;
+    return rows?.find(r=>r.id===id)??null;
+}
+function openResourceReference(){
+    const selected=selectedResource();
+    if(current!=="ready"||busy||!selected||!referenceProfile(selected.kind,selected.record.id))return;
+    const {kind,record:{id}}=selected,route=kind==="vehicle"?"fleet":"directory",table=kind==="vehicle"?"vehicles":"employees";
+    navigateWorkspaceReview(route,()=>{
+        if(current!=="ready"||busy||location.hash!=="#"+route||!referenceProfile(kind,id)||!referenceResource(kind,id))return;
+        resetFacets(route,true);$(route+"-filter").value=id;
+        if(kind==="vehicle")filterFleet();else filterDirectory();
+        // Search may include related matches; the focus target is always the exact stable key.
+        const row=[...$(table).rows].find(r=>r.cells[0]?.textContent===id);
+        const target=row?.querySelector("button[data-reference-resource]");
+        if(target&&target.dataset.referenceResource===kind+":"+id){
+            target.focus();target.scrollIntoView({block:"center"});
+        }
+    });
+}
 function renderResourceInspector(){
     const selection=selectedResource();
     $("resource-inspect-title").textContent=selection?selection.record.name+" · "+selection.record.id:"No resource selected";
@@ -447,6 +467,9 @@ function renderResourceInspector(){
     }
     $("resource-inspect-detail").textContent=detail;
     $("resource-manage").dataset.allowed=String(!!selection&&(selection.kind==="driver"||selection.record.availability!=="Inactive"));
+    const reference=$("resource-reference"),available=!!selection&&!!referenceProfile(selection.kind,selection.record.id);
+    reference.hidden=!available;reference.dataset.allowed=String(available);
+    reference.textContent=selection?.kind==="driver"?"View staff reference":"View fleet reference";
     controls();
 }
 function renderResourceLists(){
@@ -1736,6 +1759,7 @@ if(inventoryEnabled){
     $("plan-cancel-form").addEventListener("submit",ev=>{ev.preventDefault();submitPlanning({kind:"cancel_plan",id:$("plan-cancel").value});});
     for(const kind of resourceModes)$("resource-mode-"+kind).addEventListener("click",()=>setWorkbenchMode("resource",resourceModes,kind));
     $("resource-inspect").addEventListener("change",renderResourceInspector);
+    $("resource-reference").addEventListener("click",openResourceReference);
     $("resource-manage").addEventListener("click",()=>{
         if(busy||current!=="ready")return;
         const selected=selectedResource();if(!selected)return;
