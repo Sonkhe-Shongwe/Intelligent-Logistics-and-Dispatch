@@ -128,7 +128,7 @@ foreach($name in @('RecoveryProof.dll','RecoveryProof.deps.json','RecoveryProof.
 if((Get-FileHash -LiteralPath (Join-Path $out 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'NATIVE_OUTPUT'}
 if((Get-FileHash -LiteralPath packages.lock.json -Algorithm SHA256).Hash -cne $lock){throw 'LOCK_CHANGED'}
 # Revalidate current core publication for the consolidated MX-07 handoff.
-if($Lane -ceq 'Integration' -and ($request.request_id -ceq 'INTEGRATION-CI-20' -or $request.request_id -ceq 'INTEGRATION-CI-23' -or $request.request_id -ceq 'INTEGRATION-CI-24' -or $request.request_id -ceq 'INTEGRATION-CI-26')){
+if($Lane -ceq 'Integration' -and ($request.request_id -ceq 'INTEGRATION-CI-20' -or $request.request_id -ceq 'INTEGRATION-CI-23' -or $request.request_id -ceq 'INTEGRATION-CI-24' -or $request.request_id -ceq 'INTEGRATION-CI-26' -or $request.request_id -ceq 'INTEGRATION-CI-27')){
     $candidate=Join-Path $scratch 'publish-candidate'
     Invoke-Checked $dotnet @('publish','RecoveryProof.csproj','--no-restore','--disable-build-servers','-c','Release','-r','win-x64','--self-contained','false','--output',$candidate,'-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false')
     $validator=Join-Path $root 'scripts/validate-development-publish.ps1'
@@ -136,6 +136,9 @@ if($Lane -ceq 'Integration' -and ($request.request_id -ceq 'INTEGRATION-CI-20' -
     Invoke-Checked $windowsPS @('-NoProfile','-NonInteractive','-File',$validator,'-Candidate',$candidate)
     if((Get-FileHash -LiteralPath (Join-Path $candidate 'e_sqlite3.dll') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pins.native.sha256){throw 'PUBLISH_NATIVE_HASH'}
     Write-Output 'P6_PUBLISH_PASS framework_dependent=win-x64 core_content=verified native=verified physical=NOT_RUN'
+    if($request.request_id -ceq 'INTEGRATION-CI-27'){
+        & (Join-Path $root 'scripts/audit-core-publish-inventory.ps1') -Candidate $candidate -Source (Get-Location).Path -PackageRoot $env:NUGET_PACKAGES
+    }
 }
 Write-Output 'D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN'
 Write-Output 'FAST_CI_COMPILE_PASS runtime=NOT_RUN unit_tests=NOT_RUN physical=NOT_RUN'

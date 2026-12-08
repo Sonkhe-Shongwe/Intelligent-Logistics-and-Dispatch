@@ -157,3 +157,6 @@ Developer-side full current-variant scripted T1–T5 instrumentation is now sour
 
 
 [CI93](BROWSER_CI_93_RESULT.json) actual comparison captures and seven scripted paths verified. Current exact application tree packaging/recovery IC26 requested before further consolidated readiness work. This is not a request for owner execution; human/physical and release gates remain held.
+
+
+[IC26](INTEGRATION_CI_26_RESULT.json) current hosted core publish/recovery PASS on CI93 tree. IC27 core candidate inventory requested. No owner activation or physical/human/rights/release credit.

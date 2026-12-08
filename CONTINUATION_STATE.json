@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-CI93-CONSUMED-CURRENT-PUBLISH-IC26",
-    "parent_sha": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+    "id": "PACKAGE-02-IC26-CONSUMED-CORE-INVENTORY-IC27",
+    "parent_sha": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
     "date": "2026-12-08",
-    "scope": "CI93 exact PASS consumed, presentation refinement bounded closure; request latest-source existing integration publish/recovery lane with explicit publish gate.",
+    "scope": "IC26 terminal PASS consumed; current hosted core publish/recovery verified; new read-only inventory audit requested on same app tree.",
     "state": "HELD"
   },
   "phase": {
@@ -182,26 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-CURRENT-CORE-PUBLISH-RECOVERY",
+    "id": "PACKAGE-02-CORE-PUBLISH-INVENTORY",
     "status": "READY",
-    "scope": "Latest CI93-verified application subtree: existing locked framework-dependent win-x64 core publish, five core files and seven exact content comparisons, pinned native hash, retained full synthetic integration and distinct-process recovery/isolated restoration including IC25 dispatch oracles. No deployment, actual owner data or physical/release acceptance.",
-    "next_action": "Reconcile Integration CI26 exact first-attempt outcome; require explicit P6_PUBLISH_PASS and PUBLISH_LAYOUT_PASS, native hash, retained integration groups and independent recovery/cleanup. Match CI93 source tree; no owner testing activation or acceptance from hosted evidence alone. Then consolidate remaining developer-side risk/rights evidence and decision-ready owner gates.",
+    "scope": "Existing disposable current core publish inventory: exact runtime dependency mapping to pinned package cache, byte parity, classified complete candidate file set, package licence declarations and notice-candidate counts. Retain locked restore, core publish, synthetic integration and independent recovery. No distribution or legal clearance.",
+    "next_action": "Reconcile IC27 exact first attempt, P6_BOM_PACKAGE/FILE/PASS and retained package/recovery markers. Diagnose any unclassified output or mapping gap without silently permitting it. Match package licence declarations to historical rights review; actual notice content, optional renderer and owner distribution gates remain separate.",
     "read": [
-      "docs/continuation/BROWSER_CI_93_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_25_RESULT.json",
-      "docs/continuation/INTEGRATION_CI_24_RESULT.json",
+      "docs/continuation/INTEGRATION_CI_26_RESULT.json",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md",
+      "docs/engineering/m0/P0_17_G_CONSOLIDATED_ACCEPTANCE_2026-12-03.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md"
     ],
     "after": [
-      "CI93 exact first attempt PASS: 64/48 checks, seven scripted receipts, 14 visual states, two actual comparison images inspected. CardsTop 604.46875 versus 663.984375, target <=640 exceeded; additional visible height 59.515625 px. No further spacing-only work justified.",
-      "Current source packaging remains unverified: IC24 actual publish at older subtree, IC25 compile/recovery without publish marker. Extend existing explicit publish request allowlist for IC26; no new workflow, tool or dependency. Request same application subtree verified by CI93, after zero active/queued runs and public standard runner checks. PowerShell runtime NOT_RUN."
+      "IC26 exact first attempt PASS: locked 13 packages, five core/seven content, native parity, retained full integration, independent restart/restore and cleanup; no score change.",
+      "Add read-only hosted candidate inventory gate to existing IC27 publish lane; classify candidate files, compare resolved dependency bytes against pinned cache, count licence/notice metadata; no app tree change or distribution. PowerShell execution NOT_RUN."
     ],
     "history": {
-      "commit": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+      "commit": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -550,10 +548,10 @@
   "integration_ci": {
     "authority": "D-218",
     "status": "REQUESTED",
-    "request_id": "INTEGRATION-CI-26",
+    "request_id": "INTEGRATION-CI-27",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
-    "source_basis": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+    "source_basis": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
     "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
     "additional_expenditure_zar": 0,
     "eligibility": {
@@ -564,18 +562,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+      "commit": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/integration_ci"
     },
     "last_consumed": {
-      "request_id": "INTEGRATION-CI-25",
-      "receipt": "docs/continuation/INTEGRATION_CI_25_RESULT.json",
+      "request_id": "INTEGRATION-CI-26",
+      "receipt": "docs/continuation/INTEGRATION_CI_26_RESULT.json",
       "result": "PASS",
-      "tested_head": "05125342c963f64be70808fe459ce67e389dbc3e",
-      "run_id": 48107332186
+      "tested_head": "255e4a74725f8d1343c7fd04937aa2bfbc709932",
+      "run_id": 48130916720
     },
-    "scope": "Latest CI93-verified application subtree: existing locked framework-dependent win-x64 core publish, five core files and seven exact content comparisons, pinned native hash, retained full synthetic integration and distinct-process recovery/isolated restoration including IC25 dispatch oracles. No deployment, actual owner data or physical/release acceptance."
+    "scope": "Existing disposable current core publish inventory: exact runtime dependency mapping to pinned package cache, byte parity, classified complete candidate file set, package licence declarations and notice-candidate counts. Retain locked restore, core publish, synthetic integration and independent recovery. No distribution or legal clearance."
   },
   "browser_ci": {
     "authority": "D-219",
