@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-64",
+  "result": "PASS",
+  "tested_head": "3ff301b42dda5b4370101213af1fa268d3a01270",
+  "tested_tree": "f0ff94e6db34f2c773393c67a4db0d1c8c25cb47",
+  "source_basis": "5d064393da7b31dbad9fd2e7424cc7fdd2ce2efb",
+  "source_tree": "0aad125ef6274fbdd4c884d9283b802988643cba",
+  "run_id": 48057630133,
+  "job_id": 147447153758,
+  "runner": "windows-2025",
+  "compile": "PASS",
+  "retained_checks": 48,
+  "server_oracles": 3,
+  "focused_contract_cases": 27,
+  "connected_profiles": "PASS",
+  "inventory_context": "PASS",
+  "identity_parity": "PASS",
+  "admin_context": "PASS",
+  "resource_scope_export": "PASS",
+  "visual": {
+    "captured": 17,
+    "expected": 17,
+    "reviewed": [
+      "resources-1366x768",
+      "resources-760x768",
+      "resources-drivers-1366x768"
+    ],
+    "note": "Export placement and tabs visible; desktop filtered facility driver, counts and inspector agree; narrow table contained scrolling, not physical device acceptance."
+  },
+  "cleanup": "PASS",
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN_IN_BROWSER_LANE",
+  "related_integration": "docs/continuation/INTEGRATION_CI_22_RESULT.json",
+  "acceptance": {
+    "E6_03": "PASS_WITH_CI63_IC22",
+    "E6_05": "PASS_WITH_IC22",
+    "E6": "5/5",
+    "overall": 64.6191304347826,
+    "delta_overall_pp": 1.6
+  },
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_MX04_COMPLETE"
+}

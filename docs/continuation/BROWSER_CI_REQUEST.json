@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-64",
-  "source_basis": "5d064393da7b31dbad9fd2e7424cc7fdd2ce2efb",
-  "source_tree": "0aad125ef6274fbdd4c884d9283b802988643cba",
-  "scope": "MX-04 final resource acceptance: corrected driver facility label and scope parity, current-list CSV fleet/driver/maintenance exact IDs, filtered counts, selection continuity, empty and logout states, unchanged facts, added bounded filtered driver capture and retained full browser regression. Integration CI22 role and process evidence retained. No new API/schema/material write.",
+  "request_id": "BROWSER-CI-65",
+  "source_basis": "6104bc5fd8a6809c4c58d47c2efae5b7ea56f590",
+  "source_tree": "c2498c53d057c13ad4e960df4a818053162d5b43",
+  "scope": "MX-05 initial outcome-oriented visuals: same closed-journey paired fuel estimates, recovery incident grain, disjoint custody composition, six outcome projection cases; multi-stop paired and recovery checks, empty/unavailable clearing and retained full browser regression/17 captures. No actual cost or savings claim. No material API/schema changes.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
