@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-52-SOURCE",
-    "parent_sha": "426f8f919376e52afe16a1beca9f5e185f74bc6c",
+    "id": "PINNACLE-SLICE-52-CI42-REQUEST",
+    "parent_sha": "8fb09cb6a064732b55197fef68bd319f894ea2c5",
     "date": "2026-12-08",
-    "scope": "Consume CI41 terminal PASS and inspect three actual captures; add assisted non-mutating dispatch draft path and retained validation; runtime pending.",
-    "state": "COMPLETE"
+    "scope": "One existing R0 browser lane requested for assisted dispatch, terminal evidence pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Request existing R0 Browser CI42 for slice 52; verify no mutation and approval/invalidation assertions, original viewport thresholds, seven E1 segments, regression groups, oracles and actual captures.",
+    "next_action": "Reconcile BROWSER-CI-42 terminal result, assisted draft no-mutation and approval/invalidation assertions, original viewport baselines, seven E1 metrics, regression groups, server oracles and actual captures before any further change or retry. Continue coherent existing-shell refinement under D243. No owner rebuild or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -208,7 +208,7 @@
       "CI41 PASS consumed, 341 px visible at both widths; three actual captures inspected. Slice 52 one-action read-only draft and stale comparison guard prepared; runtime pending; no acceptance credit."
     ],
     "history": {
-      "commit": "426f8f919376e52afe16a1beca9f5e185f74bc6c",
+      "commit": "8fb09cb6a064732b55197fef68bd319f894ea2c5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -575,12 +575,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-41",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-42",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "a306aa20650364fa28c3cd7e551229af7c9136e0",
-    "source_tree": "f3e5b4c6356441a26b6b639c3a3386b5cd118532",
+    "source_basis": "8fb09cb6a064732b55197fef68bd319f894ea2c5",
+    "source_tree": "b66710deef02c17a50e4ed6c42f15686768293cd",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -590,16 +590,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "a306aa20650364fa28c3cd7e551229af7c9136e0",
+      "commit": "8fb09cb6a064732b55197fef68bd319f894ea2c5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "426f8f919376e52afe16a1beca9f5e185f74bc6c",
-    "run_id": 48014552030,
-    "job_id": 147300318565,
-    "receipt": "docs/continuation/BROWSER_CI_41_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
