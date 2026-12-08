@@ -151,6 +151,10 @@ internal static class CiShellBrowser
                 }
                 if(child.ExitCode!=0||lines.Count(x=>x=="MX_PAGE_ZOOM_PASS")!=1)throw new InvalidOperationException("NATIVE_ZOOM_ASSERTIONS");
                 if(closeRecords.Length!=5||closeRecords.Any(x=>!x.EndsWith(" 1 1 1 1 1 1",StringComparison.Ordinal)))throw new InvalidOperationException("ZOOM_CLOSE_EVIDENCE");
+                var tourExpected=new[]{"MX_ZOOM_TOUR_PASS TOWER_PLANNING_PREVIEW","MX_ZOOM_TOUR_PASS RESOURCE_INSPECTION","MX_ZOOM_TOUR_PASS ANALYTICS_DEMAND","MX_ZOOM_TOUR_PASS SETTINGS_READ_ONLY"};
+                var tourActual=lines.Where(x=>x.StartsWith("MX_ZOOM_TOUR_PASS ",StringComparison.Ordinal)).ToArray();
+                if(!tourActual.SequenceEqual(tourExpected))throw new InvalidOperationException("ZOOM_TOUR_EVIDENCE");
+                foreach(var marker in tourExpected)Console.WriteLine(marker);
                 var result=lines.Single(x=>x.StartsWith(resultPrefix,StringComparison.Ordinal));
                 if(result.Length>220)throw new InvalidOperationException("ZOOM_RESULT_SIZE");
                 using(var doc=JsonDocument.Parse(result[resultPrefix.Length..])){

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-COMPACT-NAV-CI86",
-    "parent_sha": "4fb78a8d1e4e5a40847581534255342cc216a6b9",
+    "id": "PACKAGE-02-CI86-KEYBOARD-TOUR-SOURCE",
+    "parent_sha": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
     "date": "2026-12-08",
-    "scope": "CI85 terminal failure consumed; changed-source CI86 requested, runtime and visual verification pending.",
+    "scope": "CI86 native zoom compact navigation PASS consumed, actual captures reviewed; continuous trusted keyboard tour source ready.",
     "state": "HELD"
   },
   "phase": {
@@ -182,28 +182,24 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-COMPACT-NAV-VERIFY",
+    "id": "PACKAGE-02-INTEGRATED-KEYBOARD-TOUR",
     "status": "READY",
-    "scope": "Responsive workspace disclosure at narrow/zoom layout; preserve all 12 routes, access information, native keyboard return and read-only state.",
-    "next_action": "Reconcile CI86 exact first-attempt outcome; require five MX_ZOOM_ROUTE_CLOSE records all flags 1, MX_ZOOM_COMPACT_NAV_PASS, native geometry and retained suite; inspect actual zoom images if emitted. Diagnose any failed predicate directly. No owner tests.",
+    "scope": "Continuous read-only keyboard operator workflow at actual native 200% zoom across five areas; Escape disclosure, planning preview, exact driver inspection, demand review, Settings diagnostics.",
+    "next_action": "Request next eligible Browser CI87 on exact source, retain all 48 groups and native zoom contracts, require four MX_ZOOM_TOUR_PASS groups; verify actual evidence and diagnose failures. Broad contrast and complete material workflow remain distinct. No owner test.",
     "read": [
-      "docs/continuation/BROWSER_CI_85_RESULT.json",
-      "docs/continuation/BROWSER_CI_84_RESULT.json",
+      "docs/continuation/BROWSER_CI_86_RESULT.json",
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/MAP_FIRST_EXPERIENCE.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md"
+      "docs/continuation/MACRO_EXECUTION_V2.md",
+      "docs/specification/MAP_FIRST_EXPERIENCE.md"
     ],
     "after": [
-      "CI84 exact first-attempt PASS, actual DPR=2, layout=675, outer=1366, scale=1; 5/5 native reflow and keyboard return, 8 sampled controls min 6.82, 23 captures, two native zoom screenshots inspected.",
-      "Observed initial viewport dominated by sidebar. Added narrow-only keyboard-operable menu disclosure, preserve desktop routes and access state, collapse on navigation, expand on return, restore heading on active route, verify first-view heading and menu toggle. Adapted JS parse PASS; runtime pending. No acceptance award.",
-      "CI85 requested on existing public standard runner, zero conflicting active runs; no paid fallback.",
-      "CI85 compile and 64 contracts/35 reached browser groups PASS, native DPR2/675px verified, fails ZOOM_CURRENT_ROUTE_CLOSE_INTELLIGENCE. Same-route anchor default action not cancelled; likely native focus competition. Cancel only same-route narrow authorised navigation and focus before hiding. Strengthen oracle with trusted/default-prevented/hash and six fixed boolean diagnostics. Adapted JS parse and extracted handler mock order/other-route test PASS, exact C#/browser pending.",
-      "CI86 requested on public standard Windows runner after terminal CI85 reconciliation, no conflicting active runs, no paid fallback."
+      "CI86 exact first-attempt PASS, 64 focused cases, 48 groups, 23 captures, both actual zoom images inspected; all 30 focus diagnostics passed, first-view content now visible.",
+      "Added narrow menu Escape focus return and a continuous trusted Tab/Shift+Tab/Enter workflow from tower to planning preview, resource driver inspection, analytics service review, Settings diagnostics with exact snapshot parity and no publication. Adapted JS parse PASS; C#/browser not run."
     ],
     "history": {
-      "commit": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
+      "commit": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -588,7 +584,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-86",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -608,13 +604,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-85",
-      "receipt": "docs/continuation/BROWSER_CI_85_RESULT.json",
-      "result": "FAIL",
-      "tested_head": "1a24e94484cbd5bab226dd7ba8047943155c27bc",
-      "run_id": 48111579022
+      "request_id": "BROWSER-CI-86",
+      "receipt": "docs/continuation/BROWSER_CI_86_RESULT.json",
+      "result": "PASS",
+      "tested_head": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
+      "run_id": 48112946787
     },
-    "scope": "CI85 same-route compact navigation focus correction; retain all browser contracts/native 200% zoom geometry and first-view checks, require five trusted current-route close records including default prevention, unchanged route, settled heading, collapsed and hidden menu. No weakened assertions, new dependency, owner data or physical execution."
+    "scope": "CI85 same-route compact navigation focus correction; retain all browser contracts/native 200% zoom geometry and first-view checks, require five trusted current-route close records including default prevention, unchanged route, settled heading, collapsed and hidden menu. No weakened assertions, new dependency, owner data or physical execution.",
+    "result": "PASS",
+    "tested_head": "353d85ce6b42b8699c61bc8f246abefae4bf496e",
+    "run_id": 48112946787,
+    "job_id": 147642654725,
+    "receipt": "docs/continuation/BROWSER_CI_86_RESULT.json",
+    "disposition": "PASS_CONSUMED_COMPACT_NAV"
   },
   "milestone_ci": {
     "authority": "D-220",

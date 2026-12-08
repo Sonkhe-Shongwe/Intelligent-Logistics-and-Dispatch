@@ -128,7 +128,7 @@ All source links refer to the audited application tree; oracle IDs refer to exis
 | NFR-04 | NFR / BASE candidate | Managed comparison and explicit search limit; historical small fixture evidence and national hosted checks; target budget/quality not fully signed off. |
 | NFR-05 | NFR / BASE candidate | Immediate transactions and IC24 distinct process/restore, C01 race, IC25 competing publication and process recovery; physical outage and all fault boundaries held. |
 | NFR-06 | NFR / BASE candidate | Loopback HTTPS, framework Identity, CSRF/role checks and private path controls; final scope/security/hosted review held. |
-| NFR-07 | NFR / BASE candidate | CI53/71 core contrast/reflow/keyboard and reduced motion; CI84 actual 200% zoom/reflow and sampled controls PASS; compact navigation visual issue found; full keyboard tasks, monochrome and conformance held. |
+| NFR-07 | NFR / BASE candidate | CI53/71 core contrast/reflow/keyboard and reduced motion; CI84 actual 200% zoom/reflow and sampled controls PASS; compact navigation visual issue corrected and verified CI86; continuous keyboard tour prepared; full keyboard tasks, monochrome and conformance held. |
 | NFR-08 | NFR / BASE candidate | Fixture hash, persisted inputs and versions; full seed/config/external-data snapshot parity not demonstrated. |
 | NFR-09 | NFR / BASE candidate | CI80 503/409 ledger failure and local map fallback; real provider/routing outage and physical reconnect held. |
 | NFR-10 | NFR / BASE candidate | Recovery events, operation IDs and bounded numeric logs; comprehensive correlation and secret review held. |

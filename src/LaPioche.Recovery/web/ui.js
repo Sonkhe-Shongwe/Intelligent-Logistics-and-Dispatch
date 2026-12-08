@@ -207,6 +207,10 @@ function revealWorkspaceNavigation(){
 if(inventoryEnabled){
     setWorkspaceMenu(false);
     workspaceMenu.addEventListener("click",()=>{if(current==="ready")setWorkspaceMenu(workspaceMenu.getAttribute("aria-expanded")!=="true");});
+    workspaceSidebar.addEventListener("keydown",e=>{
+        if(e.key!=="Escape"||!narrowWorkspace.matches||current!=="ready"||workspaceMenu.getAttribute("aria-expanded")!=="true"||!(e.target===workspaceMenu||$("workspace-menu-content").contains(e.target)))return;
+        e.preventDefault();workspaceMenu.focus({preventScroll:true});setWorkspaceMenu(false);
+    });
     narrowWorkspace.addEventListener("change",e=>{
         if(e.matches)setWorkspaceMenu(current==="ready"&&$("workspace-menu-content").contains(document.activeElement));
         else if(document.activeElement===workspaceMenu&&current==="ready")$("screen-title").focus();

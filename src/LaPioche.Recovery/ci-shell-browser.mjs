@@ -132,8 +132,8 @@ try {
         await waitExpr(screenIs("intelligence")+' && '+idle+' && document.getElementById("ops-orders").textContent!=="—"',"ZOOM_LOGIN");
         const facts=()=>evaluate('Promise.all(["/api/planning/W1","/api/simulation/W1","/api/inventory/W1"].map(async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw Error("fact");return r.json()})).then(d=>JSON.stringify(d))');
         const before=await facts();
-        async function key(key){
-            const vk=key==="Tab"?9:13,e={key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk};
+        async function key(key,reverse=false){
+            const vk=key==="Tab"?9:key==="Escape"?27:13,e={key,code:key,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,modifiers:reverse?8:0};
             await command("Input.dispatchKeyEvent",key==="Enter"?{...e,type:"keyDown",text:"\r",unmodifiedText:"\r"}:{...e,type:"rawKeyDown"});
             await command("Input.dispatchKeyEvent",{...e,type:"keyUp"});
         }
@@ -174,6 +174,82 @@ try {
         need(await evaluate('document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"&&document.querySelectorAll("#workspace-nav a").length===12'),"ZOOM_MENU_OPEN");
         await key("Enter");need(await evaluate('document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false"&&document.getElementById("workspace-menu-content").getClientRects().length===0'),"ZOOM_MENU_CLOSE");
         console.log("MX_ZOOM_COMPACT_NAV_PASS");
+        // One continuous read-only operator tour. Only the initial route is set up
+        // programmatically. All subsequent focus changes and activations use trusted keys.
+        const tourBefore=await facts();
+        await screen("intelligence");
+        const activeIs=selector=>evaluate('document.activeElement.matches('+JSON.stringify(selector)+')');
+        async function walk(selector,label,reverse=false){
+            for(let i=0;i<=160;i++){
+                if(await activeIs(selector))return i;
+                if(i<160)await key("Tab",reverse);
+            }
+            throw Error("ZOOM_TOUR_TAB_"+label);
+        }
+        async function activate(selector,label){
+            need(await activeIs(selector),"ZOOM_TOUR_FOCUS_"+label);
+            await evaluate('(()=>{window.__tourTrusted=false;document.activeElement.addEventListener("click",e=>{window.__tourTrusted=e.isTrusted},{once:true})})()');
+            await key("Enter");
+            need(await evaluate('window.__tourTrusted===true'),"ZOOM_TOUR_TRUST_"+label);
+            await evaluate('delete window.__tourTrusted');
+        }
+        async function returnNav(label){
+            await walk("#workspace-nav-return",label,true);
+            await activate("#workspace-nav-return",label);
+            need(await activeIs('#workspace-nav a[aria-current="page"]'),"ZOOM_TOUR_RETURN_"+label);
+        }
+        async function nextArea(route,label){
+            await returnNav(label);
+            const selector='#workspace-nav a[href="#'+route+'"]';
+            if(route==="recovery"){
+                const settings="#workspace-nav .nav-group:last-child summary";
+                await walk(settings,"SETTINGS_MENU");
+                await activate(settings,"SETTINGS_MENU");
+            }
+            await walk(selector,label);
+            await activate(selector,label);
+            await waitExpr(screenIs(route)+' && '+idle,"ZOOM_TOUR_ROUTE_"+label);
+            need(await activeIs("#screen-title"),"ZOOM_TOUR_HEADING_"+label);
+        }
+        // Dismiss the open menu from inside it, then reopen by keyboard.
+        await key("Tab");await activate("#workspace-nav-return","ESCAPE_SETUP");
+        await key("Escape");
+        need(await evaluate('document.activeElement.id==="workspace-menu"&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="false"'),"ZOOM_TOUR_ESCAPE");
+        await activate("#workspace-menu","MENU_REOPEN");
+        await walk('#workspace-nav a[href="#intelligence"]',"TOWER_LINK");
+        await activate('#workspace-nav a[href="#intelligence"]',"TOWER_LINK");
+        need(await activeIs("#screen-title"),"ZOOM_TOUR_TOWER_HEADING");
+        await walk("#tower-plan","TOWER_PLAN");
+        await activate("#tower-plan","TOWER_PLAN");
+        await waitExpr(screenIs("planning")+' && '+idle,"ZOOM_TOUR_PLANNING");
+        await walk("#opt-prepare","PREVIEW");
+        await activate("#opt-prepare","PREVIEW");
+        await waitExpr(idle+' && !document.getElementById("opt-results").hidden && document.getElementById("opt-strategy-cards").children.length>0',"ZOOM_TOUR_PREVIEW");
+        need(await evaluate('!document.getElementById("opt-confirm").checked&&document.getElementById("opt-publish").disabled'),"ZOOM_TOUR_NO_APPROVAL");
+        console.log("MX_ZOOM_TOUR_PASS TOWER_PLANNING_PREVIEW");
+        await nextArea("resources","RESOURCES");
+        await walk("#resource-mode-driver","DRIVERS");
+        await activate("#resource-mode-driver","DRIVERS");
+        need(await evaluate('document.getElementById("resource-mode-driver").getAttribute("aria-pressed")==="true"&&!document.getElementById("resource-pane-driver").hidden&&document.querySelectorAll("#resource-drivers tr .resource-row-link").length>0'),"ZOOM_TOUR_DRIVER_RECORDS");
+        const driverLink="#resource-drivers tr:first-child .resource-row-link";
+        await walk(driverLink,"DRIVER_INSPECT");
+        await activate(driverLink,"DRIVER_INSPECT");
+        need(await evaluate('document.activeElement.id==="resource-inspect"&&document.getElementById("resource-inspect").value==="driver:"+document.querySelector("#resource-drivers tr:first-child td").textContent'),"ZOOM_TOUR_EXACT_DRIVER");
+        console.log("MX_ZOOM_TOUR_PASS RESOURCE_INSPECTION");
+        await nextArea("analytics","ANALYTICS");
+        await walk("#bi-service-review","SERVICE_REVIEW");
+        await activate("#bi-service-review","SERVICE_REVIEW");
+        need(await evaluate('document.activeElement.id==="bi-order-scope"&&document.getElementById("bi-order-detail").open&&["outstanding","overdue"].includes(document.getElementById("bi-order-scope").value)'),"ZOOM_TOUR_SERVICE_SCOPE");
+        await checkIntelligenceOracle("ZOOM_TOUR_ANALYTICS_ORACLE");
+        console.log("MX_ZOOM_TOUR_PASS ANALYTICS_DEMAND");
+        await nextArea("recovery","SETTINGS");
+        await walk("#recovery details > summary","DIAGNOSTICS");
+        await activate("#recovery details > summary","DIAGNOSTICS");
+        need(await evaluate('document.querySelector("#recovery details").open&&document.getElementById("denial").getClientRects().length>0'),"ZOOM_TOUR_DIAGNOSTICS_OPEN");
+        await activate("#recovery details > summary","DIAGNOSTICS_CLOSE");
+        need(await evaluate('!document.querySelector("#recovery details").open'),"ZOOM_TOUR_DIAGNOSTICS_CLOSE");
+        need(await facts()===tourBefore,"ZOOM_TOUR_SERVER_PARITY");
+        console.log("MX_ZOOM_TOUR_PASS SETTINGS_READ_ONLY");
         await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
         need(await evaluate('(()=>{const s=getComputedStyle(document.getElementById("screen-title"));return matchMedia("(prefers-reduced-motion: reduce)").matches&&s.animationName==="none"&&s.transitionProperty==="none"&&s.scrollBehavior==="auto"})()'),"ZOOM_REDUCED_MOTION");
         await command("Emulation.setEmulatedMedia",{features:[]});
