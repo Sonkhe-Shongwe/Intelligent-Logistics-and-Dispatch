@@ -345,6 +345,7 @@ try {
         await waitExpr('document.querySelector("#geo-basemap canvas") && document.getElementById("geo-basemap").dataset.points==="20" && !document.getElementById("tower-planning").open && !document.getElementById("tower-network-details").open',"OP_TOWER_DEFAULT_MAP");
         need(await evaluate('document.getElementById("sim-pace-status").textContent.includes("committed tick") && !document.getElementById("sim-pace-status").textContent.includes("no authorised simulation")'),"OP_AUTHORISED_CLOCK_STATUS");
         need(await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>{const expected=[["paused",d.openIncidents],["overdue",d.orders.filter(x=>x.status!=="Cancelled"&&x.due&&x.delivered<x.requested).length],["fleet",d.fleet.filter(x=>x.active&&x.status!=="Available").length]].filter(x=>x[1]>0);const rows=[...document.querySelectorAll("#tower-exceptions-list .tower-exception-row")];return rows.length===expected.length&&expected.every(([key,n],i)=>rows[i].dataset.exception===key&&Number(rows[i].dataset.count)===n)})'),"OP_TOWER_EXCEPTION_PARITY");
+        need(await evaluate('document.getElementById("sim-clock-tick").textContent===document.getElementById("sim-tick").textContent && document.getElementById("sim-clock-mode").textContent==="Paused" && document.querySelectorAll("#clock-controls").length===1'),"PINNACLE_CLOCK_PARITY");
         const towerLayouts=[];
         for(const width of [1366,1024]){
             await command("Emulation.setDeviceMetricsOverride",{width,height:600,deviceScaleFactor:1,mobile:false});
@@ -352,10 +353,11 @@ try {
             const layout=await evaluate('(()=>{const b=document.getElementById("geo-basemap").getBoundingClientRect();return {width:innerWidth,height:innerHeight,mapTop:Math.round(b.top),mapHeight:Math.round(b.height),visibleMap:Math.round(Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))),overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
             need(await evaluate('(()=>{const s=document.getElementById("geo-node").getBoundingClientRect();return s.top>=0&&s.bottom<=innerHeight&&document.getElementById("tower-journey").hidden})()'),"OP_LOCATION_SELECTOR_FIRST_VIEW_"+width);
             console.log("D243_VISUAL_LAYOUT "+JSON.stringify(layout));
+            need(await evaluate('(()=>{const c=document.getElementById("clock-controls").getBoundingClientRect(),m=document.getElementById("geo-basemap").getBoundingClientRect(),s=document.getElementById("tower-metrics").getBoundingClientRect();return c.top>=0&&c.bottom<=m.top&&c.bottom<=innerHeight&&s.top>=m.bottom})()'),"PINNACLE_MAP_CLOCK_HIERARCHY_"+width);
             towerLayouts.push(layout);
             await visualEvidence("tower-"+width+"x600");
         }
-        for(const layout of towerLayouts)need(!layout.overflow&&layout.mapTop<=layout.height*.52&&layout.visibleMap>=layout.height*.35,"OP_MAP_FIRST_VIEWPORT_"+layout.width);
+        for(const layout of towerLayouts)need(!layout.overflow&&layout.mapTop<=(layout.width===1366?271:286)&&layout.visibleMap>=(layout.width===1366?329:314),"OP_MAP_FIRST_VIEWPORT_"+layout.width);
         await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});
         const routes=["overview","simulation","inventory","planning","intelligence","directory","fleet","resources","customers","analytics","dispatch","recovery"];
         need(await evaluate('document.querySelectorAll("#workspace-nav a").length===12 && document.querySelectorAll("#workspace-nav .nav-group").length===5'),"OP_NAV_GROUPS");
@@ -615,6 +617,7 @@ try {
         await choose("sim-speed","60");await click("sim-run");
         await until(async()=>Number(await evaluate('document.getElementById("sim-tick").textContent'))>towerBefore&&await evaluate(idle),"OP_TOWER_PACE",7000);
         await click("sim-pause");await waitExpr(towerJourney,"OP_TOWER_COMMITTED_MOVEMENT");
+        need(await evaluate('document.getElementById("sim-clock-tick").textContent===document.getElementById("sim-tick").textContent&&document.getElementById("sim-clock-mode").textContent==="Paused" && document.querySelectorAll("#clock-controls").length===1'),"PINNACLE_COMMITTED_CLOCK_PARITY");
         need(await evaluate('document.getElementById("tower-context-detail").textContent.includes("Driver:") && document.getElementById("tower-context-detail").textContent.includes("Destination:")'),"OP_TOWER_JOURNEY_CONTEXT");
         need(await evaluate('fetch("/api/simulation/W1").then(r=>r.json()).then(d=>{const j=d.journeys.find(x=>x.plan===document.getElementById("tower-journey").value);return j&&!document.getElementById("tower-custody").hidden&&document.getElementById("tower-custody-remaining").textContent===String(j.dispatched-j.delivered-j.returned)&&document.getElementById("tower-custody-accepted").textContent===String(j.delivered)&&document.getElementById("tower-custody-returned").textContent===String(j.returned)})'),"OP_TOWER_CUSTODY_PARITY");
         need(await evaluate('!document.getElementById("tower-movement").hidden && !document.getElementById("tower-movement-progress").hidden && document.getElementById("tower-movement-progress").value>0 && document.getElementById("tower-movement-detail").textContent.includes("committed tick")'),"OP_TOWER_MOVEMENT_EVIDENCE");

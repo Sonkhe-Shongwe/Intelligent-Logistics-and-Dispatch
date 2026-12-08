@@ -711,11 +711,16 @@ function renderOptimiser(){
 }
 let simulation=null,replayBefore=null,paceTimer=null,paceRate=0,paceLast=0,paceCredit=0,journeyPage=0;
 const journeyPageSize=25;
+function renderClockSnapshot(){
+    $("sim-clock-tick").textContent=simulation?String(simulation.tick):"—";
+    $("sim-clock-mode").textContent=!simulation?"Unavailable":paceRate?"Playing "+paceRate+"×":"Paused";
+}
 function paceStop(message="Clock stopped. Manual steps available."){
     if(paceTimer!==null)clearInterval(paceTimer);
     paceTimer=null;paceRate=0;paceCredit=0;
     if(!inventoryEnabled)return;
-    $("sim-pace-status").textContent=message;
+    renderClockSnapshot();
+    $("sim-pace-status").textContent=simulation&&message==="Clock stopped. Manual steps available."?"Clock paused · committed tick "+simulation.tick+" · manual steps available":message;
     $("sim-pause").dataset.allowed="false";
     $("sim-run").dataset.allowed=String(simulation!==null);
     $("sim-advance").dataset.allowed=String(simulation!==null);
@@ -1032,7 +1037,7 @@ function selectJourneyControl(j){
 }
 function clearSimulation(message="Awaiting authorised simulation"){
     if(!inventoryEnabled)return;
-    simulation=null;renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
+    simulation=null;renderClockSnapshot();renderTowerCustody(null);for(const id of ["board-moving","board-service","board-paused","board-closed"])$(id).textContent="—";journeyMode=null;updateJourneyDesk();journeyMode=null;closeJourneyGeography();replayBefore=null;journeyPage=0;renderDepartureQueue();$("tower-journey-action").dataset.allowed="false";
     $("tower-journey").replaceChildren();$("tower-journey").disabled=true;$("tower-journey-status").textContent="Journey state unavailable";$("tower-positioned").textContent="";$("tower-context-title").textContent="National network";$("tower-context-detail").textContent="No authorised journey selected.";if(geography&&!$("intelligence").hidden)renderGeography();
     for(const id of ["multi-journeys","multi-route","multi-kind","multi-stop","multi-replacement"])$(id).replaceChildren();$("multi-act").dataset.allowed="false";$("multi-confirm").checked=false;$("multi-cases").value="0";$("multi-reason").value="";$("multi-reason").disabled=true;$("multi-reason").required=false;$("multi-replacement").disabled=true;$("multi-replacement").required=false;$("multi-feedback").textContent="";
     $("sim-filter").value="";$("sim-stage").value="";$("sim-filter").disabled=true;$("sim-stage").disabled=true;
@@ -1108,7 +1113,7 @@ async function loadSimulation(){
     try{
         const r=await request("/api/simulation/W1");if(denied(r))return;
         const d=r.data;if(r.status!==200||!Number.isInteger(d?.tick)||!["journeys","ready","events","multiRoutes"].every(k=>Array.isArray(d[k])))throw Error("Unavailable");
-        simulation=d;updateJourneyDesk();renderDepartureQueue();const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
+        simulation=d;renderClockSnapshot();updateJourneyDesk();renderDepartureQueue();const open=d.journeys.filter(j=>j.stage!=="Closed"),short=x=>x?.slice(0,8)??"—";
         renderMultiJourneys();
         const multiOpen=(d.multiRoutes??[]).filter(r=>!["Published","Cancelled","Closed"].includes(r.stage));
         $("sim-tick").textContent=d.tick;$("sim-open").textContent=open.length+multiOpen.length;$("sim-paused").textContent=open.filter(j=>j.pausedTick!==null).length+multiOpen.filter(r=>r.pausedTick!=null).length;
@@ -1125,7 +1130,7 @@ async function loadSimulation(){
         renderDepartureContext();
         $("sim-backup-confirm").checked=false;
         $("sim-status").textContent="Persisted virtual clock; movement is simulated";
-        if(!paceRate&&(!previous||$("sim-pace-status").textContent.startsWith("Clock idle")))$("sim-pace-status").textContent="Clock idle · committed tick "+d.tick+" · manual steps available";
+        if(!paceRate&&(!previous||/^(Clock idle|Clock paused|Clock stopped\. Manual steps)/.test($("sim-pace-status").textContent)))$("sim-pace-status").textContent="Clock paused · committed tick "+d.tick+" · manual steps available";
     }catch{clearSimulation("Simulation unavailable. Refresh to try again.");paceStop("Clock stopped: simulation unavailable.");}
 }
  let bi=null,biOrderRows=[],biTripRows=[],biCostRows=[],biRecoveryRows=[];
@@ -1162,11 +1167,12 @@ function openExceptionReview(route,target){
     if(location.hash==="#"+route)focus();else{window.addEventListener("hashchange",focus,{once:true});location.hash="#"+route;}
 }
 function renderTowerExceptions(snapshot){
-    const target=$("tower-exceptions-list");target.replaceChildren();
+    const target=$("tower-exceptions-list"),first=$("tower-exceptions-summary").textContent==="Exceptions unavailable";target.replaceChildren();
     if(!snapshot){$("tower-exceptions").open=false;$("tower-exceptions-summary").textContent="Exceptions unavailable";$("tower-exceptions-basis").textContent="Awaiting authorised operational snapshot";return;}
     const orders=snapshot.orders.filter(x=>x.status!=="Cancelled"&&x.due&&x.delivered<x.requested),trucks=snapshot.fleet.filter(x=>x.active&&x.status!=="Available");
     const rows=[["paused","Paused journeys",snapshot.openIncidents,"#simulation",snapshot.openBreakdowns+" open breakdowns (may overlap)"],["overdue","Overdue orders",orders.length,"#analytics",biNumber(orders.reduce((n,x)=>n+x.requested-x.delivered,0))+" outstanding packages in due orders"],["fleet","Active trucks unavailable",trucks.length,"#resources","Point-in-time status, not shift eligibility"]];
     const flagged=rows.filter(x=>x[2]>0);
+    if(first)$("tower-exceptions").open=flagged.length>0;
     $("tower-exceptions-summary").textContent=flagged.length?flagged.length+" flagged exception "+(flagged.length===1?"category":"categories"):"No flagged exceptions";
     $("tower-exceptions-basis").textContent="Workspace snapshot · virtual tick "+snapshot.tick+" · not filtered by map";
     for(const [key,name,n,href,detail] of flagged){const row=document.createElement("article"),link=document.createElement("a"),note=document.createElement("p");row.className="tower-exception-row";row.dataset.exception=key;row.dataset.count=String(n);link.href=href;link.textContent=name+" · "+biNumber(n);note.textContent=detail;note.className="muted";link.addEventListener("click",ev=>{if(key==="paused"&&simulation){ev.preventDefault();$("sim-filter").value="";$("sim-stage").value="Paused";journeyPage=0;renderJourneyBoard();openExceptionReview("simulation","sim-stage");}else if(key==="overdue"&&bi){ev.preventDefault();$("bi-facility").value="";$("bi-lot").value="";$("bi-order-scope").value="overdue";$("bi-order-customer").value="";renderAnalytics();setWorkbenchMode("bi",biModes,"service");$("bi-order-detail").open=true;openExceptionReview("analytics","bi-order-scope");}else if(key==="fleet"&&operationalResources){ev.preventDefault();resetResourceFilters(true);renderResourceLists();setWorkbenchMode("resource",resourceModes,"vehicle");openExceptionReview("resources","resource-filter");}});row.append(link,note);target.append(row);}
@@ -1440,7 +1446,7 @@ if(inventoryEnabled){
     $("sim-pace-form").addEventListener("submit",ev=>{ev.preventDefault();
         if(busy||!simulation||paceRate||document.hidden||($("simulation").hidden&&$("intelligence").hidden))return;
         const speed=Number($("sim-speed").value);if(![1,10,60].includes(speed))return;
-        paceRate=speed;paceCredit=0;paceLast=performance.now();
+        paceRate=speed;paceCredit=0;paceLast=performance.now();renderClockSnapshot();
         $("sim-run").dataset.allowed="false";$("sim-advance").dataset.allowed="false";$("sim-pause").dataset.allowed="true";
         $("sim-pace-status").textContent="Running "+speed+"× · committed tick "+simulation.tick;
         paceTimer=setInterval(()=>void paceTick(),1000);controls();

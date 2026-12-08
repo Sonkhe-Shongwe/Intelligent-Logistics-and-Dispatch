@@ -161,3 +161,7 @@ The existing browser controller now emits seven bounded E1_BASELINE segments cov
 ## CI38 reconciliation and evidence relay correction
 
 [CI38 receipt](../continuation/BROWSER_CI_38_RESULT.json): terminal PASS at exact marker/source tree; 28 retained, 7 operational, 5 scale, 8 multi groups and three server oracles; unchanged measured layout, 10 capture markers (not newly visually reviewed). Zero E1_BASELINE lines in the published job log. Root cause is the parent C# child-output filter, not established browser measurement failure. The correction validates exact ordered fixed task/segment labels, numeric ranges, known counts and exact JSON field names, reconstructs only bounded synthetic records, and requires six operational and one multi record before returning success. No raw browser output, credentials or form values relayed. Fresh execution required; no metrics invented, no source/product acceptance uplift.
+
+## CI39 verified synthetic baseline
+
+[CI39 receipt](../continuation/BROWSER_CI_39_RESULT.json): exact seven metrics and relay counts six/one; 28 retained checks, 7 operational, 5 scale, 8 multi groups and three server oracles. Scripted milliseconds: scoped_order_csv 4; navigate_select_drill 120; horizon_and_preview 138; approved_publish_to_oracle 710; select_to_rendered_position 120; context_to_exact_journey_desk 26; repair_rescreen_resume 1186. Single hosted observations, not complete task times or human entry counts. No E1 exit or P-series credit.
