@@ -189,6 +189,7 @@ static class Program
             return Results.Content(html,"text/html; charset=utf-8");
         });
         app.MapGet("/workspace-requests.js",()=>Results.File(Path.Combine(webRoot,"workspace-requests.js"),"application/javascript"));
+        app.MapGet("/workspace-projections.js",()=>Results.File(Path.Combine(webRoot,"workspace-projections.js"),"application/javascript"));
         app.MapGet("/ui.js",()=>Results.File(Path.Combine(webRoot,"ui.js"),"application/javascript"));
         app.MapGet("/ui.css",()=>Results.File(Path.Combine(webRoot,"ui.css"),"text/css"));
         if(operational){

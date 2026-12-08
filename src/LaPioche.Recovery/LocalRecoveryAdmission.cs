@@ -91,7 +91,7 @@ internal static class LocalRecoveryAdmission
         }
         var publish=Path.TrimEndingDirectorySeparator(Path.GetFullPath(AppContext.BaseDirectory));
         Need(!publish.Equals(root,StringComparison.OrdinalIgnoreCase)&&!publish.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&!root.StartsWith(publish+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"ACTIVATION_SEPARATION");
-        string[] required={"RecoveryProof.exe","RecoveryProof.dll","RecoveryProof.deps.json","RecoveryProof.runtimeconfig.json","e_sqlite3.dll","fixture.json","web/index.html","web/ui.css","web/ui.js","web/workspace-requests.js"};
+        string[] required={"RecoveryProof.exe","RecoveryProof.dll","RecoveryProof.deps.json","RecoveryProof.runtimeconfig.json","e_sqlite3.dll","fixture.json","web/index.html","web/ui.css","web/ui.js","web/workspace-requests.js","web/workspace-projections.js"};
         var outputs=d.Outputs??throw new InvalidOperationException("OUTPUT_INVENTORY");
         Need(outputs.Count>=required.Length&&outputs.Count<=128&&required.All(outputs.ContainsKey),"OUTPUT_INVENTORY");
         var actual=new HashSet<string>(StringComparer.Ordinal);

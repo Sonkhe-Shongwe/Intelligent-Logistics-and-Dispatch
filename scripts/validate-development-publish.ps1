@@ -9,14 +9,14 @@ try {
         if(-not (Test-Path -LiteralPath $path -PathType Leaf)){throw "PUBLISH_HELD missing $name"}
         if((Get-Item -LiteralPath $path).Length -le 0){throw "PUBLISH_HELD empty $name"}
     }
-    foreach($name in @('fixture.json','web/index.html','web/ui.css','web/ui.js','web/workspace-requests.js','web/operational-map.mjs')){
+    foreach($name in @('fixture.json','web/index.html','web/ui.css','web/ui.js','web/workspace-requests.js','web/workspace-projections.js','web/operational-map.mjs')){
         $path=Join-Path $Candidate $name
         if(-not (Test-Path -LiteralPath $path -PathType Leaf)){throw "PUBLISH_HELD missing $name"}
         $expected=Join-Path $source $name
         if(-not (Test-Path -LiteralPath $expected -PathType Leaf)){throw "PUBLISH_HELD source missing $name"}
         if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -cne (Get-FileHash -LiteralPath $expected -Algorithm SHA256).Hash){throw "PUBLISH_HELD content mismatch $name"}
     }
-    Write-Output 'PUBLISH_LAYOUT_PASS core=5 content=6'
+    Write-Output 'PUBLISH_LAYOUT_PASS core=5 content=7'
     exit 0
 }catch{
     Write-Output $_.Exception.Message

@@ -100,7 +100,7 @@ internal static class ConventionalRuntime
             var fixture=Path.Combine(publish,"fixture.json");
             var web=Path.Combine(publish,"web");
             CheckPath(fixture);CheckPath(web);
-            foreach(var name in new[]{"index.html","ui.css","ui.js","workspace-requests.js"})CheckPath(Path.Combine(web,name));
+            foreach(var name in new[]{"index.html","ui.css","ui.js","workspace-requests.js","workspace-projections.js"})CheckPath(Path.Combine(web,name));
             Need(!IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(p=>p.Port==Port),"PREVIEW_PORT_IN_USE");
             Stage("VALIDATING_EXISTING_CERTIFICATE");
             LocalRecoveryAdmission.CheckConnectedCertificate(CertificateHash);
