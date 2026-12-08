@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-51",
-  "source_basis": "043d09c029413889edb9da1a835dca058dcee1e9",
-  "source_tree": "64a123a26e00029cc1404e8892d70cd639e823d9",
-  "scope": "Slice 60 coherent compact Settings/ledger layout, nonselected hover distinction, resource identifiers and retained 12-route reflow, shared palette, 11 representative screenshots and 48 regression groups. Synthetic only.",
+  "request_id": "BROWSER-CI-52",
+  "source_basis": "5b4273987930942a208b91fc67aaa7505b46f9e2",
+  "source_tree": "5a0c3d4625865b06105fbd7bde06fce7796fb4aa",
+  "scope": "MX-01 four distinct exits: narrow five-workbench actual captures (16 total), bounded accessibility contrast/focus/reduced motion/reflow audit, shared shell DOM identity and committed clock, exact context history/refresh/deep link and retained 48 groups. Synthetic only; no provider/owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX-01-INTEGRATED-SOURCE",
-    "parent_sha": "4fae6aff34f67c3a9d36540d544ffe423a59e729",
+    "id": "MX-01-CI52",
+    "parent_sha": "5b4273987930942a208b91fc67aaa7505b46f9e2",
     "date": "2026-12-08",
-    "scope": "Four integrated source/evidence activities, runtime pending; no score movement.",
-    "state": "COMPLETE"
+    "scope": "Integrated MX-01 source published; CI52 requested; individual acceptance pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "MX-01-UNIFIED-OPERATIONAL-EXPERIENCE",
     "status": "READY",
     "scope": "Integrated E2-03/E2-04/E3-01/E3-03 work within D238–D244, existing stack/R0, no material scope or provider admission. Independent acceptance criteria retained.",
-    "next_action": "Verify MX-01 integrated package in one existing browser lane: 16 capture targets including five narrow workspaces, bounded accessibility audit, shell identity, exact history/refresh/reload, existing regressions. Credit only individual demonstrated exits. No CI51 replay.",
+    "next_action": "Consume CI52 terminal outcome. Review actual 760 and desktop workbench captures; assess E2-03, E2-04 (bounded audit, actual zoom and other gaps not automatically passed), E3-01, E3-03 independently. Retain proven unrelated evidence, no blanket credit. Continue independent MX-02 authorised work where feasible.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -571,12 +571,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-51",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-52",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "043d09c029413889edb9da1a835dca058dcee1e9",
-    "source_tree": "64a123a26e00029cc1404e8892d70cd639e823d9",
+    "source_basis": "5b4273987930942a208b91fc67aaa7505b46f9e2",
+    "source_tree": "5a0c3d4625865b06105fbd7bde06fce7796fb4aa",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -586,16 +586,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "043d09c029413889edb9da1a835dca058dcee1e9",
+      "commit": "5b4273987930942a208b91fc67aaa7505b46f9e2",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "b0856a26537ca7143fbef4c364b6e60d00b637e5",
-    "run_id": 48033060957,
-    "job_id": 147362738335,
-    "receipt": "docs/continuation/BROWSER_CI_51_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
