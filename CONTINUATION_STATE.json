@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-02-SLICE59-SOURCE",
-    "parent_sha": "07f05390a26c0a36fd275193cf916d6c2056196e",
+    "id": "E2-02-SLICE59-CI49",
+    "parent_sha": "4beb6eaa7bbff8d174d9f983125523789703468e",
     "date": "2026-12-08",
-    "scope": "Unified shared design primitives and trusted input measurement preparation; runtime pending. E1-03 already accepted.",
-    "state": "COMPLETE"
+    "scope": "Unified design source and trusted input measurement preparation; CI49 pending. E1-03 accepted.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Verify slice 59 shared design primitives across retained routes and representative actual renders; reconcile trusted resource pointer input evidence. E1-04 full matched human evidence stays open under D240; E2-02 credit only if demonstrated criteria met. Review E1-05 decisions and independent product packages. No CI48 replay.",
+    "next_action": "Consume CI49 exact terminal outcome and review actual representative renders and trusted input metric. E2-02 only if distinct exit demonstrated; E1-04 full matched human evidence still open; continue decision-ready E1-05 and integrated packages. No replay.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -587,12 +587,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-48",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-49",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "052b226fb2b28222004188df14c623868da92780",
-    "source_tree": "04e9a3cb3cd8fe3c89debe7fbc516dc9cf107c80",
+    "source_basis": "4beb6eaa7bbff8d174d9f983125523789703468e",
+    "source_tree": "3373be6c5f912a34217efce6f234479e3e46e677",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -602,16 +602,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "052b226fb2b28222004188df14c623868da92780",
+      "commit": "4beb6eaa7bbff8d174d9f983125523789703468e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "581eb1b92b4b71c3193881a54d5aadbfa5afb600",
-    "run_id": 48026926542,
-    "job_id": 147341810563,
-    "receipt": "docs/continuation/BROWSER_CI_48_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
