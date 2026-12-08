@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-76",
+  "result": "PASS",
+  "tested_head": "6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3",
+  "tested_tree": "b51ddb9283aab7ca73f871fc569d31aed555b1ae",
+  "source_basis": "75ccb154e08d5949d5d6be62b2f9fbbcce0a1851",
+  "source_tree": "239be5068edc53ee563a6dc06c569fddcde68d20",
+  "run_id": 48083249353,
+  "job_id": 147536681750,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": []
+  },
+  "lazy_reference": "PASS",
+  "lazy_detail": "PASS",
+  "map_noop": "PASS",
+  "map_stable_line": "PASS",
+  "lazy_replay": "PASS",
+  "renderer_columns": [
+    "stage",
+    "used_heap_bytes",
+    "total_heap_bytes",
+    "documents",
+    "nodes",
+    "listeners"
+  ],
+  "renderer_samples": [
+    [
+      "anonymous",
+      1280696,
+      2621440,
+      4,
+      4855,
+      182
+    ],
+    [
+      "authenticated",
+      6657776,
+      12058624,
+      8,
+      26622,
+      716
+    ],
+    [
+      "directory",
+      7440124,
+      12058624,
+      8,
+      32570,
+      891
+    ],
+    [
+      "fleet",
+      5742296,
+      11534336,
+      8,
+      35927,
+      860
+    ],
+    [
+      "map",
+      6691900,
+      15466496,
+      3,
+      23803,
+      593
+    ],
+    [
+      "pace-1",
+      7055652,
+      9175040,
+      3,
+      25734,
+      630
+    ],
+    [
+      "pace-10",
+      6997092,
+      9699328,
+      3,
+      26945,
+      634
+    ],
+    [
+      "pace-60",
+      7347000,
+      11796480,
+      3,
+      25012,
+      592
+    ],
+    [
+      "analytics",
+      6777348,
+      12058624,
+      3,
+      30150,
+      559
+    ],
+    [
+      "logout",
+      6678172,
+      11534336,
+      4,
+      25914,
+      559
+    ]
+  ],
+  "host_columns": [
+    "stage",
+    "private_bytes",
+    "working_set_bytes",
+    "managed_live_bytes",
+    "cumulative_allocated_bytes"
+  ],
+  "host_samples": [
+    [
+      "before-scale-browser",
+      73154560,
+      179560448,
+      20659456,
+      215818064
+    ],
+    [
+      "after-scale-browser",
+      69300224,
+      154628096,
+      24226560,
+      251715968
+    ]
+  ],
+  "host_allocation_delta_bytes": 35897904,
+  "pace": [
+    {
+      "speed": 1,
+      "steps": 1,
+      "committed": 1,
+      "elapsed_ms": 60118
+    },
+    {
+      "speed": 10,
+      "steps": 2,
+      "committed": 2,
+      "elapsed_ms": 12063
+    },
+    {
+      "speed": 60,
+      "steps": 5,
+      "committed": 5,
+      "elapsed_ms": 5085
+    }
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "Lazy replay marker confirms closed-history omission, lightweight live/default/replay parity, automatic load, and no mutation; older cursor assertions conditional on available next page. Access/clear regression passed. Map sample 59,490→23,803 vs CI75; before pacing test, not attributable solely to replay. Unforced GC and extra history navigation confound samples; host cumulative allocation 35,897,904 vs 34,124,952 bytes. No peak/whole-browser/physical conclusion. Captures generated, not reviewed. Subsequent stable simulation commit not tested.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_DEFERRED_REPLAY"
+}
