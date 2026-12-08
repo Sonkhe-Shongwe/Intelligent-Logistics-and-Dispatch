@@ -166,6 +166,8 @@ internal static class CiShellBrowser
                 Console.WriteLine("MX_MEMORY_LAZY_REFERENCE_PASS");
                 if(lines.Count(x=>x=="MX_MEMORY_LAZY_DETAIL_PASS")!=1)throw new InvalidOperationException("SCALE_LAZY_DETAIL_MARKER");
                 Console.WriteLine("MX_MEMORY_LAZY_DETAIL_PASS");
+                if(lines.Count(x=>x=="MX_MEMORY_MAP_STABLE_LINE_PASS")!=1)throw new InvalidOperationException("SCALE_MAP_STABLE_LINE_MARKER");
+                Console.WriteLine("MX_MEMORY_MAP_STABLE_LINE_PASS");
                 var allocationEnd=SampleHostMemory("after-scale-browser");
                 if(allocationEnd<allocationStart)throw new InvalidOperationException("SCALE_MEMORY_ALLOCATION");
                 Console.WriteLine("MX_MEMORY_HOST_ALLOCATION_DELTA "+(allocationEnd-allocationStart));
@@ -234,6 +236,8 @@ internal static class CiShellBrowser
                 if(resourceScopeMarkers!=1)throw new InvalidOperationException("MX04_RESOURCE_SCOPE_MARKER_COUNT");
                 if(lines.Count(x=>x=="MX05_NORMAL_STALE_ORACLE_PASS")!=1)throw new InvalidOperationException("MX05_NORMAL_STALE_ORACLE_COUNT");
                 Console.WriteLine("MX05_NORMAL_STALE_ORACLE_PASS");
+                if(lines.Count(x=>x=="MX_MEMORY_MAP_NOOP_PASS")!=1)throw new InvalidOperationException("NORMAL_MAP_NOOP_MARKER");
+                Console.WriteLine("MX_MEMORY_MAP_NOOP_PASS");
                 if(lines.Count(x=>x=="MX07_KEYBOARD_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX07_KEYBOARD_WORKFLOW_COUNT");
                 Console.WriteLine("MX07_KEYBOARD_WORKFLOW_PASS");
                 const string mxPrefix="MX01_ACCESSIBILITY ";

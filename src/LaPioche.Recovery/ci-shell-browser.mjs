@@ -415,6 +415,9 @@ try {
             await waitExpr(geoMatches(selectedGeoKeys)+' && (()=>{const r=JSON.parse(document.getElementById("sim-geo-map").dataset.renderedJourney||"null"),e='+JSON.stringify(expected)+';return !!r && ["key","tick","movingMinutes","vehicle","assignment","paused"].every(k=>r[k]===e[k]) && Math.abs(r.lon-e.lon)<1e-9 && Math.abs(r.lat-e.lat)<1e-9 && Math.abs(r.geometry[0]-e.lon)<0.03 && Math.abs(r.geometry[1]-e.lat)<0.03})()',"SCALE_GEO_COMMITTED_POSITION");
         }
         await checkGeo(0);
+        const mapWrites=()=>evaluate('(()=>{const d=document.getElementById("sim-geo-map").dataset;return {points:Number(d.pointWrites),lines:Number(d.lineWrites)}})()');
+        let priorMapWrites=await mapWrites();
+        need(Number.isSafeInteger(priorMapWrites.points)&&priorMapWrites.points>0&&Number.isSafeInteger(priorMapWrites.lines)&&priorMapWrites.lines>0,"MX_MEMORY_MAP_WRITE_COUNTERS");
         for(const [speed,steps,timeout] of [[1,1,76000],[10,2,19000],[60,5,13000]]){
             const initial=Number(await evaluate('document.getElementById("sim-tick").textContent'));
             await change("sim-speed",String(speed));await click("sim-run");const started=Date.now();
@@ -427,9 +430,13 @@ try {
             need(await evaluate('fetch("/api/simulation/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>d.tick==='+tick+' && d.journeys.length===100 && d.journeys.every(j=>j.stage==="Outbound" && j.telemetry.movingMinutes===d.tick && j.telemetry.distanceMetres===d.tick*500 && j.telemetry.fuelMillilitres===d.tick*160))'),"SCALE_MOVEMENT");
             need(await evaluate(mapCount(25)+' && document.getElementById("sim-map-select").value==='+JSON.stringify(mapPlan)+' && document.getElementById("sim-map").dataset.virtualTick==='+JSON.stringify(String(tick))+' && document.querySelector("#sim-map [data-plan]").dataset.plan==='+JSON.stringify(mapPlan)+' && Math.abs(Number(document.querySelector("#sim-map [data-progress]").dataset.progress)-'+(tick/160)+')<1e-9'),"SCALE_MAP_PROGRESS");
             await checkGeo(tick);
+            const writes=await mapWrites();
+            need(writes.points>priorMapWrites.points&&writes.lines===priorMapWrites.lines,"MX_MEMORY_MAP_STABLE_LINE");
+            priorMapWrites=writes;
         await memoryProbe(`pace-${speed}`);
             console.log("P5_BROWSER_SCALE_METRIC speed="+speed+" requested_steps="+steps+" committed_delta="+(tick-initial)+" observed_elapsed_ms="+elapsed);
         }
+        console.log("MX_MEMORY_MAP_STABLE_LINE_PASS");
         console.log("P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY");
         console.log("P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC");
         console.log("P5_BROWSER_SCALE_PASS S05_GEOGRAPHIC_JOURNEY_OVERLAY");
@@ -865,6 +872,13 @@ try {
         const expectedKeys=await evaluate('fetch("/api/geography/W1").then(r=>r.json()).then(d=>d.nodes.filter(n=>Number.isFinite(n.latitude)&&Number.isFinite(n.longitude)).map(n=>n.kind+":"+n.id).sort())');
         need(expectedKeys.length===20,"MAP_EXPECTED_IDS");
         await mapCheck(renderedKeys(expectedKeys)+' && document.getElementById("geo-basemap").dataset.points==="20"',"MAP_RESTORE_ALL_IDS");
+        const mapRevisionWrites=()=>evaluate('(()=>{const d=document.getElementById("geo-basemap").dataset;return [d.requestedRevision,d.submittedRevision,d.renderedRevision,d.pointWrites,d.lineWrites]})()');
+        const beforeNoop=await mapRevisionWrites();
+        need(beforeNoop.every(x=>typeof x==="string"&&/^\d+$/.test(x)),"MX_MEMORY_MAP_NOOP_COUNTERS");
+        await evaluate('document.getElementById("geo-province").dispatchEvent(new Event("change"))');
+        await mapCheck(renderedKeys(expectedKeys),"MX_MEMORY_MAP_NOOP_PARITY");
+        need(JSON.stringify(await mapRevisionWrites())===JSON.stringify(beforeNoop),"MX_MEMORY_MAP_NOOP_WRITES");
+        console.log("MX_MEMORY_MAP_NOOP_PASS");
         await evaluate('window.__retainedTowerCanvas=document.querySelector("#geo-basemap canvas")');
         await click("geo-refresh");await waitExpr(idle+' && document.querySelector("#geo-basemap canvas")===window.__retainedTowerCanvas',"MAP_REFRESH_RETAINS_RENDERER");
         await mapCheck(renderedKeys(expectedKeys),"MAP_REFRESH_RETAINS_FACTS");

@@ -1,6 +1,15 @@
 import {Map,setWorkerUrl,setWorkerCount,NavigationControl} from "/map-vendor/maplibre-gl.mjs";
 setWorkerUrl(location.origin+"/map-vendor/maplibre-gl-worker.mjs");setWorkerCount(1);
 const empty=()=>({type:"FeatureCollection",features:[]});
+// Exact structural comparison of fresh JSON-shaped overlay facts; order matters.
+// Do not use a hash, rounded coordinate, or display label as an identity.
+function sameOverlay(a,b){
+    if(Object.is(a,b))return true;
+    if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+    if(Array.isArray(a))return a.length===b.length&&a.every((v,i)=>sameOverlay(v,b[i]));
+    const keys=Object.keys(a);
+    return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameOverlay(a[k],b[k]));
+}
 // Mathematical latitude/longitude reference only. No invented borders, roads or external requests.
 function localStyle(){
     const features=[];
@@ -27,10 +36,12 @@ export function createOperationalMap(container,status,select){
     }});
     map.addControl(new NavigationControl({showCompass:false}),"top-right");
     let facts={points:empty(),lines:empty()},active=false,disposed=false,failed=false,timer=null,styleReady=false;
-    let revision=0,submitted=-1,settled=-1,frame=null;
+    let revision=0,submitted=-1,settled=-1,frame=null,submittedPoints=null,submittedLines=null;
+    let pointWrites=0,lineWrites=0;
+    function recordWrites(){container.dataset.pointWrites=String(pointWrites);container.dataset.lineWrites=String(lineWrites);}
     function invalidateRendered(){delete container.dataset.renderedKeys;delete container.dataset.renderedSelected;delete container.dataset.renderedRevision;delete container.dataset.renderedJourney;}
     function cancelFrame(){if(frame!==null){cancelAnimationFrame(frame);frame=null;}}
-    function changeStyle(style){cancelFrame();styleReady=false;submitted=-1;settled=-1;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
+    function changeStyle(style){cancelFrame();styleReady=false;submitted=-1;settled=-1;submittedPoints=null;submittedLines=null;invalidateRendered();delete container.dataset.points;map.setStyle(style,{diff:false});}
     function schedule(){if(disposed||!styleReady||frame!==null||submitted!==settled||submitted===revision)return;
         frame=requestAnimationFrame(()=>{frame=null;overlay();});}
     function overlay(){
@@ -43,7 +54,15 @@ export function createOperationalMap(container,status,select){
             map.addSource("ops-lines",{type:"geojson",data:facts.lines});
             map.addLayer({id:"ops-lines",type:"line",source:"ops-lines",paint:{"line-color":"#b77820","line-width":2.5,"line-dasharray":[3,3]}});
             map.addLayer({id:"ops-points",type:"circle",source:"ops-points",paint:{"circle-radius":["case",["get","selected"],9,6],"circle-color":["case",["==",["get","paused"],true],"#e1a128",["==",["get","kind"],"Facility"],"#155c98",["==",["get","kind"],"Journey"],"#7058ae","#168579"],"circle-stroke-color":["case",["get","selected"],"#172e4d","#fff"],"circle-stroke-width":["case",["get","selected"],3,2]}});
-        }else{map.getSource("ops-points").setData(facts.points);map.getSource("ops-lines").setData(facts.lines);}
+            pointWrites++;lineWrites++;
+        }else{
+            const pointsChanged=!sameOverlay(submittedPoints,facts.points),linesChanged=!sameOverlay(submittedLines,facts.lines);
+            // A coalesced revision can return to the last submitted facts. A point
+            // submission in that rare case preserves the existing idle acknowledgement.
+            if(pointsChanged||!linesChanged){map.getSource("ops-points").setData(facts.points);pointWrites++;}
+            if(linesChanged){map.getSource("ops-lines").setData(facts.lines);lineWrites++;}
+        }
+        submittedPoints=facts.points;submittedLines=facts.lines;recordWrites();
         container.dataset.points=String(facts.points.features.length);
     }
     function local(message){
@@ -70,9 +89,9 @@ export function createOperationalMap(container,status,select){
     return {
         // Keep only the newest requested snapshot. Do not overlap source writes;
         // idle acknowledges the submitted revision and drains any newer request.
-        update(points,lines){if(disposed)return;facts={points,lines};revision++;container.dataset.requestedRevision=String(revision);invalidateRendered();schedule();},
+        update(points,lines){if(disposed)return;if(revision>0&&sameOverlay(facts.points,points)&&sameOverlay(facts.lines,lines))return;facts={points,lines};revision++;container.dataset.requestedRevision=String(revision);invalidateRendered();schedule();},
         online(){if(disposed||active)return;failed=false;active=true;status("Loading OpenFreeMap…");changeStyle(onlineStyle());clearTimeout(timer);timer=setTimeout(()=>{if(active&&!disposed){failed=true;local("Provider timed out. Local geographic overlay; no basemap.");}},20000);},
-        destroy(){disposed=true;clearTimeout(timer);cancelFrame();map.remove();for(const key of ["points","requestedRevision","submittedRevision","viewport","coordinateGrid"])delete container.dataset[key];invalidateRendered();},
+        destroy(){disposed=true;clearTimeout(timer);cancelFrame();map.remove();submittedPoints=null;submittedLines=null;facts={points:empty(),lines:empty()};for(const key of ["points","requestedRevision","submittedRevision","viewport","coordinateGrid","pointWrites","lineWrites"])delete container.dataset[key];invalidateRendered();},
         reset(){map.fitBounds([[16.4,-34.9],[33.1,-22.1]],{padding:32,duration:0});}
     };
 }

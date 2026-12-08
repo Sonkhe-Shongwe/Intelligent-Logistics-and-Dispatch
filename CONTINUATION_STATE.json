@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-LAZY-DETAIL-CI74",
-    "parent_sha": "39ac736da659a4d9d22fa57c9930903d176937d9",
+    "id": "MX06-MX07-MAP-SOURCE-PREP-CI74-PENDING",
+    "parent_sha": "73e26b26c89925102529ee19418d685c553ce5b6",
     "date": "2026-12-08",
-    "scope": "Request comparative existing R0 browser verification, exact CI73 evidence and new lazy detail source preserved.",
+    "scope": "Independent map overlay deduplication prepared while exact CI74 is running; no new CI request or acceptance. Existing CI74 source and request preserved.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-74, compare fixed-stage renderer samples with CI73 (additional detail roundtrip after analytics). If failure diagnose before retry; if pass investigate map/source churn, bounded history and redundant refresh with data/export/permission parity. Physical E8-03/P5-D and D245 route admission held. No owner build or new provider.",
+    "next_action": "Consume exact BROWSER-CI-74 at 73e26b26c89925102529ee19418d685c553ce5b6, not newer HEAD. If failure isolate the lazy detail predicate before including separate map slice; if PASS compare CI73/74 then request one R0 browser verification of prepared map deduplication. Seven adapted mock lifecycle checks and syntax pass only; no actual MapLibre or memory result. Physical E8-03/P5-D and D245 admission held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -209,7 +209,8 @@
       "Documentation-only audit preserves previous full task and evidence at immutable history reference; no changed criteria, score, application source or pending operation replay. Document health CI09 requested.",
       "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission.",
       "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement.",
-      "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged."
+      "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged.",
+      "While CI74 running, independent map overlay source prepared: exact structural no-op detection, independent point/line writes, style-reset/destroy release, counters, scale stable-line and normal unchanged-snapshot probes. Seven adapted mock lifecycle checks PASS and syntax PASS; actual browser and memory effects NOT_RUN. Existing CI74 request untouched; no score change or additional expense."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
