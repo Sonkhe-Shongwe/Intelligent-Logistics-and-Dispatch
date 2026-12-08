@@ -139,8 +139,8 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed since prior checkpoint | Whole-app memory research and documentation audit; historical evidence archived by immutable revision; no new acceptance |
-| Active package | MX-07 existing-core physical entry active (+6.56 package potential, E8-03 +0.80 and P5-D +2.608696 conditional); MX-06 +7.20 and original P3 A/B held, residual E2-04 +0.96 |
-| Current steps | CI72–79 and current-source IC24 consumed PASS; hosted optimisation and developer readiness complete at scope; D245 distribution hold retained; D246 approves temporary deferral and A1 observed at bounded read-only scope; A2 navigation observed at partial numeric scope; current facts and simulation choice pending, full physical acceptance outstanding |
+| Active package | MX-07 automated closure active; physical entry paused (+6.56 package potential, E8-03 +0.80 and P5-D +2.608696 conditional); MX-06 +7.20 and original P3 A/B held, residual E2-04 +0.96 |
+| Current steps | CI72–79 and current-source IC24 consumed PASS; hosted optimisation and developer readiness complete at scope; D245 distribution hold retained; D246 approves temporary deferral and A1 observed at bounded read-only scope; A2 navigation observed at partial numeric scope; owner testing paused until end-stage; automated ledger fault/recovery regression prepared; full physical acceptance outstanding |
 | Movement | Original 69.5652%, Pinnacle 63.20%, E4/E8 0%, overall 67.0191% unchanged; no rebaseline |
 | Source and verification | CI71/IC23 exact application evidence retained; current upstream metadata and historical actual archive receipts reconciled; no new source/CI, runtime, graph or physical proof |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |

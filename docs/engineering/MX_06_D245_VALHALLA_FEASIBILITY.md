@@ -41,3 +41,6 @@ Decision-ready recommendation after IC24: do the consolidated physical **existin
 
 
 D246 approved temporary routing deferral to perform existing-core physical testing. The distribution/security/rights HOLD and all national routing requirements remain unchanged. No acquisition, provider activation, execution, E4 or P3 acceptance. See [decision](../DECISIONS.md#d-246--temporary-routing-deferral-and-consolidated-physical-testing-approved) and [active physical entry](../continuation/INTEGRATED_OWNER_ACCEPTANCE.md#d246-active-existing-core-physical-entry).
+
+
+D246 follow-up: A1/A2 existing-core memory observations retained; remaining manual physical workload paused until end-stage per owner. No revised routing admission, scope or engine decision. Continue independent authorised automated development and material new routing evidence only.

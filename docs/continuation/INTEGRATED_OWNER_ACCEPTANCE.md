@@ -135,3 +135,8 @@ After actual A1 evidence is reconciled, consolidate map/navigation/inventory/pla
 ## D246 A2 navigation observed | simulation choice
 
 [A2 numeric observation](D246_PHYSICAL_A2_OBSERVATION.json): completed 60-second capture with 12 samples reported; only seven complete visible rows retained. Six navigation tasks marked complete. Visible available 1.420–1.557 GB, host private 46.3–52.1 MB, working set 130.4–146.0 MB, one 350 pages/sec input spike followed by zero and no visible paging output. No full-sample extrema or cause inference. Responsiveness, current tick/queue/custody after navigation and explicit build-success line remain unreported. Before committed simulation, show current selected journey and queue/custody and confirm any lag; reconcile actual existing state, no replay. Bounded 1x/10x/60x only when owner explicitly elects real committed movement and uses Play/Pause; clock can trigger eligible existing operations, no forced workload expansion. Otherwise read-only/offline/reopen evidence may proceed. No score or routing change.
+
+
+## D246 follow-up | owner testing paused
+
+Owner requests manual testing only at application end-stage. Preserve A1/A2 numeric observations and last observed paused tick 15 (post-navigation facts not yet reconfirmed). Do not continue physical commands, request screenshots, advance clock or rebuild until consolidated end-stage handoff. Remaining simulation, sustained workload, offline/reconnect, actual zoom/human tasks and release remain NOT_RUN. Automated synthetic regression is not a substitute for physical/human acceptance. No changed criteria or scope.

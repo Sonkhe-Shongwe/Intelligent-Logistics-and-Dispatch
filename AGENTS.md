@@ -27,3 +27,6 @@ Use the protocol's synchronisation and acceptance rules. Update governing docume
 [Prior full standing instructions](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/a8bc62afc9dbd21fd61188a311c1d498c817664a/AGENTS.md) preserve earlier wording and decision-specific evidence. No new execution authority is granted by reorganising these instructions.
 
 D238/D244: follow [macro execution v2.0](docs/continuation/MACRO_EXECUTION_V2.md) for grouping and [uniform accountability ledger](docs/PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) for individual criteria, status and weights. Report previous/current/delta project, original, Pinnacle and active phase; completed/current/next IDs and values, package potential versus earned, evidence, R0 and genuine blocker. Batch compatible work and verification; no hidden rebaseline, unverified credit or expanded authority.
+
+
+Owner development-first direction (D246 follow-up): consolidate remaining manual and physical verification at end-stage product readiness. Do not ask the owner for intermediate builds, screenshots or simulation runs unless a genuine owner-only blocker cannot be resolved by approved automated evidence. Preserve observed partial physical evidence, criteria and explicit material approval boundaries.
