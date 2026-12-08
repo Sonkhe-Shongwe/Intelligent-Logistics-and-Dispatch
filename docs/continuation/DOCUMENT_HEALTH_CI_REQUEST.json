@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-07",
+  "request_id": "DOCUMENT-HEALTH-CI-08",
   "authority": "D-216",
-  "basis": "d953fa8163acf4370debee9e52e7462490787d97",
-  "scope": "Final structural and narrow semantic validation of permanent continuation governance, unchanged original requirements and acceptance, valid links and compact live routing. No application runtime or workflow changes.",
+  "basis": "2397987e8e31dd47c222be87351ad7961c380b07",
+  "scope": "D244 uniform accountability governance, synchronised documents, original P0 and original requirements preserved. No application source or runtime changes; granular score independently checked separately.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_06_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json"
 }

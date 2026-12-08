@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D244-ACCOUNTABILITY-V1-CI47-RECONCILED",
-    "parent_sha": "9246587ede149aa5917564159a8c101f9040f478",
+    "id": "D244-ACCOUNTABILITY-DOC-CI08",
+    "parent_sha": "2397987e8e31dd47c222be87351ad7961c380b07",
     "date": "2026-12-08",
-    "scope": "Adopt uniform accountability, retrospectively map evidence, consume CI47 and route E1-03; documentation only.",
-    "state": "COMPLETE"
+    "scope": "D244 published and independently audited; document-health lane requested, terminal result pending. Product next E1-03.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "E1-03 workflow rationalisation: integrated navigation/resource simplification under D243; coordinate distinct E6-01 outcomes; then E1-04 matched interaction and E1-05 decision-ready boundaries. D244 scorecard owns activity values and before/current/delta. No CI47 or D237/R4 replay.",
+    "next_action": "Reconcile DOCUMENT-HEALTH-CI-08 terminal result without replay; then E1-03 workflow rationalisation: integrated navigation/resource simplification under D243, coordinate distinct E6-01 outcomes. D244 scorecard owns activity values and before/current/delta. No CI47 or D237/R4 replay.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -503,23 +503,19 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "PASS_CONSUMED",
-    "request_id": "DOCUMENT-HEALTH-CI-07",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-08",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "d953fa8163acf4370debee9e52e7462490787d97",
-    "scope": "Final structural and narrow semantic validation of permanent continuation governance, unchanged original requirements and acceptance, valid links and compact live routing. No application runtime or workflow changes.",
+    "basis": "2397987e8e31dd47c222be87351ad7961c380b07",
+    "scope": "D244 uniform accountability governance, synchronised documents, original P0 and original requirements preserved. No application source or runtime changes; granular score independently checked separately.",
     "previous": {
-      "commit": "d953fa8163acf4370debee9e52e7462490787d97",
+      "commit": "2397987e8e31dd47c222be87351ad7961c380b07",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
-    },
-    "result": "docs/continuation/DOCUMENT_HEALTH_CI_07_RESULT.json",
-    "tested_head": "43871219009f2c7b2ebbdb6107f665645b5fd6cd",
-    "run_id": 47965982614,
-    "job_id": 147139809212
+    }
   },
   "fast_ci": {
     "authority": "D-217",
