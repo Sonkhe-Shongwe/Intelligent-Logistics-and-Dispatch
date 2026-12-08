@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "E2-02-SLICE59-CI49",
-    "parent_sha": "4beb6eaa7bbff8d174d9f983125523789703468e",
+    "id": "E2-02-SLICE59-CASCADE-CORRECTION",
+    "parent_sha": "57e8bca3dc6d6eeeaa3fb722097192c54ba8c04a",
     "date": "2026-12-08",
-    "scope": "Unified design source and trusted input measurement preparation; CI49 pending. E1-03 accepted.",
+    "scope": "Static inspection identified later legacy palette override after CI49 request. Corrected source published; CI49 still tests prior revision and cannot establish corrected-source acceptance.",
     "state": "PENDING_VERIFICATION"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Consume CI49 exact terminal outcome and review actual representative renders and trusted input metric. E2-02 only if distinct exit demonstrated; E1-04 full matched human evidence still open; continue decision-ready E1-05 and integrated packages. No replay.",
+    "next_action": "Consume CI49 exact terminal outcome at 57e8bca3dc6d6eeeaa3fb722097192c54ba8c04a, which predates palette cascade correction. Known earlier source contains legacy --accent override; report actual result rather than predict. Verify corrected source with one new meaningful lane only after CI49 consumed; no replay or credit from old source. E1-04 matched human evidence open.",
     "read": [
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -217,10 +217,11 @@
       "D244 adopted uniform 60/40 granular scoring; CI47 PASS consumed, E7-02 verified. Original 16/23 unchanged; scorecard owns baseline and activities. Next E1-03; no material scope authority.",
       "Document-health CI08 PASS consumed: 909 files, 2717 links, 106 requirements, P0 18/20, both negative checks. E1-03 source: one direct Resources entry with secondary reference/custody routes, exact existing vehicle/driver links with no automatic administration or mutations. Runtime pending.",
       "CI48 first attempt PASS; 48 groups, 3 oracles, 7 scripted segments, 10 captures (resources and tower reviewed), cleanup. E1-03 accepted, E1 3/5=60%, E 23.20%, overall 51.0191% (+0.80 pp), original 16/23 unchanged. Human, physical and live provider open.",
-      "Slice 59 shared navy/teal design primitives, retained reflow checks with palette assertions, trusted pointer measurement for current resource entry. Source only; D244 unchanged 51.0191%."
+      "Slice 59 shared navy/teal design primitives, retained reflow checks with palette assertions, trusted pointer measurement for current resource entry. Source only; D244 unchanged 51.0191%.",
+      "Static readback exposed old later body palette declarations overriding shared design tokens. Removed legacy override without altering geometry; CI49 already running at earlier head, correction untested, no new lane until consumed."
     ],
     "history": {
-      "commit": "07f05390a26c0a36fd275193cf916d6c2056196e",
+      "commit": "57e8bca3dc6d6eeeaa3fb722097192c54ba8c04a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

@@ -169,7 +169,8 @@ body[data-inventory-enabled="true"] :is(#planning,#resources,#inventory,#analyti
 .tower-key{display:inline-flex;align-items:center;gap:.25rem;margin-right:.6rem}.tower-key::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#155c98;border:1px solid #fff}.tower-key.customer::before{background:#168579}.tower-key.journey::before{background:#7058ae}.tower-key.paused::before{background:#e1a128}
 
 /* Slice 33 | Product-grade operations desk: shared controls, restrained hierarchy. */
-body[data-inventory-enabled="true"]{--ink:#182d42;--muted:#526579;--accent:#205da8;--border:#dce4eb;--surface:#fff;--canvas:#f0f3f7;background:var(--canvas)}
+/* Shared operational palette defined above; retain canvas application without overriding tokens. */
+body[data-inventory-enabled="true"]{background:var(--canvas)}
 body[data-inventory-enabled="true"] .top{padding:.55rem 1.2rem;min-height:58px;box-shadow:0 1px 3px #172e4d08}
 body[data-inventory-enabled="true"] .mark{width:34px;height:34px;border-radius:7px}
 body[data-inventory-enabled="true"] .layout{grid-template-columns:184px minmax(0,1fr);min-height:calc(100vh - 58px)}

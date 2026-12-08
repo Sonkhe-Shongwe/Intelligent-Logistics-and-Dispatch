@@ -179,3 +179,5 @@ Every continuation or activity reports version, previous/current/delta project, 
 D244 activity checkpoint: [slice 58](engineering/PINNACLE_RESOURCE_WORKFLOW_SLICE_58.md) now accepted through CI48. E1-03 before/current 40% / 60%, project 50.2191% / 51.0191%, +0.80 pp. [Document CI08](continuation/DOCUMENT_HEALTH_CI_08_RESULT.json) consumed; structural validation not product acceptance. E6-01 not scored to avoid overlap.
 
 Slice 59 source: unified design primitives and bounded current-variant trusted pointer measurement preparation. E2-02 remains 1/5 (20%) phase, E1-04 remains open, project unchanged 51.0191%. [Package](engineering/PINNACLE_DESIGN_PRIMITIVES_SLICE_59.md). No new acceptance pending runtime/visual and full matched evidence.
+
+Slice 59 correction: static readback identified a later legacy palette override; source corrected after CI49 started. CI49 is tied to the earlier revision; corrected source requires distinct verification after result consumption. E2-02 remains SOURCE_READY, no additional acceptance.
