@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-77",
-  "source_basis": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
-  "source_tree": "61818cce8a919eb072a61a4564ccdc2ab0c9523f",
-  "scope": "Verify stable journey option node identity across 1x/10x/60x committed pacing, cached per-snapshot journey projection, exact movement/selection/filter and access clearing, retained lazy replay, map parity, all existing browser regression and matched ten memory samples. No dependency, provider, data/schema or physical acceptance change.",
+  "request_id": "BROWSER-CI-78",
+  "source_basis": "627b876fc553fd44c9038409e98b6904979d81ae",
+  "source_tree": "c160b8090ab5a3cb26b3c25df99e5245a07c4df5",
+  "scope": "Verify bounded inventory summary and movement-page read API: exact full legacy/core and aggregate parity, reconstruct complete ledger across 100-row keyset pages, exact lot/physical facility scoped parity, stale watermark 409, invalid cursor 400, denied requests, no mutation, retained existing UI and complete browser regression. No dependency, provider, schema or physical acceptance change.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

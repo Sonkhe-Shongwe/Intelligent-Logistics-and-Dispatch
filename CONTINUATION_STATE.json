@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-CI77-CONSUMED-LEDGER-API-READY",
-    "parent_sha": "c74b3bd71cd4578a35399b08009b31c3d4e292bd",
+    "id": "MX06-MX07-BOUNDED-LEDGER-API-CI78",
+    "parent_sha": "627b876fc553fd44c9038409e98b6904979d81ae",
     "date": "2026-12-08",
-    "scope": "Consume exact stable simulation evidence; independently prepared bounded inventory API awaiting compile/runtime.",
+    "scope": "Request exact R0 verification of bounded inventory API; CI77 evidence consumed and current frontend unchanged.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request CI78 for prepared inventory summary and keyset pages. Require full legacy/core aggregate parity, reconstruct complete multi-page ledger, scoped parity, cursor/stale/invalid/denied checks and retained regression. UI remains full endpoint until verification. Then integrate bounded inventory UI. Physical E8-03/P5-D and D245 held.",
+    "next_action": "Consume exact BROWSER-CI-78. Require bounded inventory ledger marker, full legacy parity, complete multi-page reconstruction, scoped/inbound parity and stale/invalid/denied checks. On failure isolate predicate; on PASS integrate compact summary and bounded history UI, fail closed on changed watermark, preserve complete ledger reconciliation, existing API and permissions. Physical E8-03/P5-D and D245 admission held.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -599,12 +599,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-77",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-78",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
-    "source_tree": "61818cce8a919eb072a61a4564ccdc2ab0c9523f",
+    "source_basis": "627b876fc553fd44c9038409e98b6904979d81ae",
+    "source_tree": "c160b8090ab5a3cb26b3c25df99e5245a07c4df5",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -614,7 +614,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
+      "commit": "627b876fc553fd44c9038409e98b6904979d81ae",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -625,13 +625,7 @@
       "tested_head": "b4c75c640dc703698129bac5b65f12512ab5fd76",
       "run_id": 48084791217
     },
-    "scope": "Verify stable journey option node identity across 1x/10x/60x committed pacing, cached per-snapshot journey projection, exact movement/selection/filter and access clearing, retained lazy replay, map parity, all existing browser regression and matched ten memory samples. No dependency, provider, data/schema or physical acceptance change.",
-    "result": "PASS",
-    "tested_head": "b4c75c640dc703698129bac5b65f12512ab5fd76",
-    "run_id": 48084791217,
-    "job_id": 147542250931,
-    "receipt": "docs/continuation/BROWSER_CI_77_RESULT.json",
-    "disposition": "PASS_CONSUMED_STABLE_SIMULATION"
+    "scope": "Verify bounded inventory summary and movement-page read API: exact full legacy/core and aggregate parity, reconstruct complete ledger across 100-row keyset pages, exact lot/physical facility scoped parity, stale watermark 409, invalid cursor 400, denied requests, no mutation, retained existing UI and complete browser regression. No dependency, provider, schema or physical acceptance change."
   },
   "milestone_ci": {
     "authority": "D-220",
