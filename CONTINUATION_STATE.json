@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-CI76-CONSUMED-STABLE-SIMULATION-READY",
-    "parent_sha": "8d75f3326d056eaf28f355e1a363e4bb0173855b",
+    "id": "MX06-MX07-STABLE-SIMULATION-CI77",
+    "parent_sha": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
     "date": "2026-12-08",
-    "scope": "Consume exact deferred replay evidence; previously prepared snapshot projections and stable options separately awaiting runtime verification.",
+    "scope": "Request exact R0 browser verification of independent stable simulation source; CI76 evidence consumed.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Request one R0 browser lane for prepared stable simulation options and snapshot projection. Require stable option node identity through 1x/10x/60x, exact selection/movement/clear and existing replay regressions; compare matched samples. Then design/implement bounded inventory history without weakening full-ledger reconciliation.",
+    "next_action": "Consume exact BROWSER-CI-77. Require stable journey option identity marker and full prior regression, compare samples with GC caveat. On failure isolate predicate; on PASS pursue bounded inventory ledger retrieval preserving full inbound/custody totals, snapshot consistency and exports. Physical E8-03/P5-D and D245 admission held. No owner build or provider.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -596,12 +596,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-76",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-77",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "75ccb154e08d5949d5d6be62b2f9fbbcce0a1851",
-    "source_tree": "239be5068edc53ee563a6dc06c569fddcde68d20",
+    "source_basis": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
+    "source_tree": "61818cce8a919eb072a61a4564ccdc2ab0c9523f",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -611,7 +611,7 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "75ccb154e08d5949d5d6be62b2f9fbbcce0a1851",
+      "commit": "cc3a9fe57f05a8570e8bbd8db2a428f7033ee519",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
@@ -622,13 +622,7 @@
       "tested_head": "6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3",
       "run_id": 48083249353
     },
-    "scope": "Verify closed-history pacing skips replay query and row construction, default and optional live API parity, exact existing replay page and automatic visible refresh, older/latest cursor where present, no clock mutation, 401 and logout, full regression and memory samples. Added history navigation after analytics sample; no provider, new dependency or physical acceptance.",
-    "result": "PASS",
-    "tested_head": "6be6ef58cda6b72d2893ba43b0f5f6348bf3b2e3",
-    "run_id": 48083249353,
-    "job_id": 147536681750,
-    "receipt": "docs/continuation/BROWSER_CI_76_RESULT.json",
-    "disposition": "PASS_CONSUMED_DEFERRED_REPLAY"
+    "scope": "Verify stable journey option node identity across 1x/10x/60x committed pacing, cached per-snapshot journey projection, exact movement/selection/filter and access clearing, retained lazy replay, map parity, all existing browser regression and matched ten memory samples. No dependency, provider, data/schema or physical acceptance change."
   },
   "milestone_ci": {
     "authority": "D-220",
