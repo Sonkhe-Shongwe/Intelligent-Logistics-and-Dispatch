@@ -149,7 +149,7 @@ Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at
 | E7-05 Integrated intelligence acceptance | Independent reconciliation normal, empty, stale, multi-stop and scale fixtures; accessible actual renders. | PASS | 2.00 / 0.80 | [CI67](continuation/BROWSER_CI_67_RESULT.json) independent API/DOM normal/empty/stale/reauth/multi/100-journey reconciliation; CI66 actual render review retained. |
 | E8-01 Simplicity and usability | Full matched operator tasks demonstrate agreed interaction and entry targets, errors, approvals retained. | OPEN | 2.00 / 0.80 | Evidence pending |
 | E8-02 Integrated accessibility | Representative keyboard-only workflow, contrast/reflow and reduced motion across five areas. | SOURCE_READY | 2.00 / 0.80 | [MX-07](engineering/MX_07_INTEGRATED_EXCELLENCE_PREPARATION.md) keyboard return and filter focus, sampled control-border contrast and trusted sequential keyboard probes source ready; CI71 bounded five-area keyboard return, resource export focus and analytics reset/reconciliation PASS; representative full keyboard workflows and integrated owner evidence held. |
-| E8-03 Target-device performance | Physical scale, resource use, responsiveness and recovery measured on target environment. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-03 Target-device performance | Physical scale, resource use, responsiveness and recovery measured on target environment. | OPEN | 2.00 / 0.80 | [Low-memory source review](engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md), baseline and proposed optimisation sequence prepared; current app RAM and physical joint workload NOT_RUN. |
 | E8-04 Integrated owner review | Latest-source actual walkthrough, preserved data, offline/reconnect, backup/restore and material visual acceptance. | OPEN | 2.00 / 0.80 | Consolidated handoff prepared; [Integration CI23](continuation/INTEGRATION_CI_23_RESULT.json) current core publish and independent restart/restore PASS; owner/physical evidence not run. |
 | E8-05 Final rehearsals and closure | Two rehearsals, rights/security/packaging checks and separate explicit release decision; no certification by score alone. | OPEN | 2.00 / 0.80 | Evidence pending |
 
@@ -161,7 +161,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | --- | --- |
 | Completed since prior checkpoint | D245 bounded feasibility approved; current release, dependency/rights and regional fixture scope reconciled; no new acceptance |
 | Active package | MX-06 bounded routing feasibility; +7.20 potential, production admission held; MX-07 +6.56 and residual E2-04 +0.96 awaiting consolidated review |
-| Current steps | D245 feasibility active; native distribution hold, cleared executable candidate or separate hosted alternative decision required; consolidated owner entry remains prepared |
+| Current steps | D245 distribution hold; whole-app low-memory research complete at source/documentary scope, baseline/efficiency package proposed; consolidated owner entry remains prepared |
 | Movement | Original 69.5652%, Pinnacle 63.20%, E4/E8 0%, overall 67.0191% unchanged; no rebaseline |
 | Source and verification | CI71/IC23 exact application evidence retained; current upstream metadata and historical actual archive receipts reconciled; no new source/CI, runtime, graph or physical proof |
 | R0 and blockers | R0 additional recorded expenditure; matched human, physical, material routing and final release held |

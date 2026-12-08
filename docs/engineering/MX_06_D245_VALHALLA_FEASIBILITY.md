@@ -28,3 +28,7 @@ Do not repeatedly re-inspect unchanged archive or add more invented route tests.
 ## Owner memory observation | 8 December 2026
 
 Owner reports: "if all aps are closed i can get 1.5gb". Approximately 1.5 GB available RAM is an optimised owner-reported starting condition, not directly measured or sustained. Earlier 0.69–0.89 GiB observations retained as ordinary-session evidence; units differ as reported. Do not treat 1.5 GB as a router-only allocation: Windows, local backend, browser and routing share memory. Consider one-worker regional graph creation with app/browser closed, then separately measure combined workload and 64/128/256 MiB cache configurations after distribution clearance. Cache capacity is not process RSS. Preserve stop-on-memory-pressure and no heavy local build/national graph assumption. No new runtime, approval, spending or acceptance.
+
+## Whole-app memory efficiency review
+
+[Source and technical research](MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_REVIEW.md) identifies current lean architecture, existing bounded mechanisms and high-value eager snapshot/history/rendering allocations. Proposed system-wide baseline and measured optimisation before routing admission. No current app RAM measured or source change; existing native distribution hold unchanged. R0.
