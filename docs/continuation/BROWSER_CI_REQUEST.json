@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-40",
-  "source_basis": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
-  "source_tree": "75882dc62b12f395ec6250d761c9edd334d142ab",
-  "scope": "D243 Pinnacle slice 51 map-first layout, shared clock and contextual inbox; exact prior synthetic benchmark, viewport/clock parity and retained tests; logs only, no live provider or physical acceptance.",
+  "request_id": "BROWSER-CI-41",
+  "source_basis": "a306aa20650364fa28c3cd7e551229af7c9136e0",
+  "source_tree": "f3e5b4c6356441a26b6b639c3a3386b5cd118532",
+  "scope": "Verify compact clock correction after CI40 viewport failure; unchanged CI39 viewport thresholds and retained regression suite including seven E1 segments. Synthetic logs only, no live provider, physical acceptance or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

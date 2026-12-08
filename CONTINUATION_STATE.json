@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-51-CI40-DIAGNOSED",
-    "parent_sha": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
+    "id": "PINNACLE-SLICE-51-CI41-REQUEST",
+    "parent_sha": "a306aa20650364fa28c3cd7e551229af7c9136e0",
     "date": "2026-12-08",
-    "scope": "Consume CI40 failed viewport evidence; compact clock presentation only; unchanged acceptance assertions; runtime pending.",
-    "state": "COMPLETE"
+    "scope": "Single R0 browser verification requested for compact clock correction; original viewport assertions retained; terminal evidence pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Request single existing R0 Browser CI41 for compact clock correction, reconcile exact viewport baselines, seven E1 segments, all regression groups and actual captures; no owner build or material admission.",
+    "next_action": "Reconcile BROWSER-CI-41 terminal result, original viewport baselines, seven E1 metrics, regression groups, server oracles and actual captures before any further retry or source change. Continue map-first refinement under D243 only after reconciliation. No owner-local build or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -207,7 +207,7 @@
       "CI40 FAIL consumed at exact HEAD; 28 retained pass, two actual captures reviewed, initial visible map regression 16/27 px. Compact four-column clock feedback and controls, responsive fallback; assertions untouched, no acceptance credit."
     ],
     "history": {
-      "commit": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
+      "commit": "a306aa20650364fa28c3cd7e551229af7c9136e0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -574,12 +574,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-40",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-41",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
-    "source_tree": "75882dc62b12f395ec6250d761c9edd334d142ab",
+    "source_basis": "a306aa20650364fa28c3cd7e551229af7c9136e0",
+    "source_tree": "f3e5b4c6356441a26b6b639c3a3386b5cd118532",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -589,16 +589,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "130391606a35a1fb5e28375ea772ba97a3f3cfe5",
+      "commit": "a306aa20650364fa28c3cd7e551229af7c9136e0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "FAIL",
-    "tested_head": "8c1eda865c0f086bb02c451bd38151f4266b5c71",
-    "run_id": 47990479088,
-    "job_id": 147221258157,
-    "receipt": "docs/continuation/BROWSER_CI_40_RESULT.json",
-    "disposition": "FAIL_CONSUMED_VIEWPORT_REGRESSION"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
