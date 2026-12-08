@@ -128,6 +128,8 @@ internal static class CiShellBrowser
                 _=await stderr;
                 var groups=new[]{"P5_BROWSER_SCALE_PASS S01_BOARD_FILTER_PAGE","P5_BROWSER_SCALE_PASS S02_PACING_SELECTION_PARITY","P5_BROWSER_SCALE_PASS S04_LINKED_SIMULATION_SCHEMATIC","P5_BROWSER_SCALE_PASS S05_GEOGRAPHIC_JOURNEY_OVERLAY","P5_BROWSER_SCALE_PASS S03_DRAFT_AND_LOGOUT_CLEAR"};
                 if(child.ExitCode!=0||!lines.Where(x=>x.StartsWith("P5_BROWSER_SCALE_PASS ",StringComparison.Ordinal)).SequenceEqual(groups))throw new InvalidOperationException("SCALE_BROWSER_ASSERTIONS");
+                if(lines.Count(x=>x=="MX05_SCALE_ORACLE_PASS")!=1)throw new InvalidOperationException("MX05_SCALE_ORACLE_COUNT");
+                Console.WriteLine("MX05_SCALE_ORACLE_PASS");
                 return;
             }
             if(operational){
@@ -191,6 +193,8 @@ internal static class CiShellBrowser
                 if(inventoryMarkers!=1)throw new InvalidOperationException("MX04_INVENTORY_MARKER_COUNT");
                 if(identityMarkers!=1||adminMarkers!=1)throw new InvalidOperationException("MX04_IDENTITY_ADMIN_MARKER_COUNT");
                 if(resourceScopeMarkers!=1)throw new InvalidOperationException("MX04_RESOURCE_SCOPE_MARKER_COUNT");
+                if(lines.Count(x=>x=="MX05_NORMAL_STALE_ORACLE_PASS")!=1)throw new InvalidOperationException("MX05_NORMAL_STALE_ORACLE_COUNT");
+                Console.WriteLine("MX05_NORMAL_STALE_ORACLE_PASS");
                 const string mxPrefix="MX01_ACCESSIBILITY ";
                 var mxRecords=lines.Where(x=>x.StartsWith(mxPrefix,StringComparison.Ordinal)).ToArray();
                 if(mxRecords.Length!=1||mxRecords[0].Length>300)throw new InvalidOperationException("MX01_ACCESSIBILITY_COUNT");

@@ -45,6 +45,38 @@ async function visualEvidence(tag){
     }catch{console.log("D243_VISUAL_HELD "+tag+" CAPTURE_UNAVAILABLE");}
 }
 
+
+async function checkIntelligenceOracle(tag,minimumTrips=0){
+    const result=await evaluate(`(async()=>{
+        const d=await fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json());
+        const el=id=>document.getElementById(id),f=el("bi-facility").value,l=el("bi-lot").value;
+        const match=x=>(!f||x.facility===f)&&(!l||x.lot===l);
+        const orders=d.orders.filter(match),active=orders.filter(x=>x.status!=="Cancelled");
+        const singles=d.trips.filter(match),multis=(d.multiRoutes||[]).filter(match);
+        const journeys=[...singles.map(x=>({id:x.id,closed:x.closed,planned:x.plannedFuelCents,accrued:x.fuelCents,metres:x.distanceMetres,status:x.status})),...multis.map(x=>({id:x.id,closed:x.stage==="Closed",planned:x.fuelCostCents,accrued:["Published","Cancelled"].includes(x.stage)?null:x.accruedFuelCents,metres:["Published","Cancelled"].includes(x.stage)?null:x.distanceMetres,status:x.stage}))];
+        const closed=journeys.filter(x=>x.closed&&x.status!=="Cancelled"),paired=closed.filter(x=>[x.planned,x.accrued,x.metres].every(n=>typeof n==="number"&&Number.isFinite(n)&&n>=0));
+        const sum=(rows,key)=>rows.reduce((n,x)=>n+x[key],0);
+        const counts=active.reduce((a,x)=>[a[0]+x.requested,a[1]+x.delivered], [0,0]);
+        const stock=d.stock.filter(x=>(!l||x.lot===l)&&(!f||x.facility===f||x.custody!=="Site"));
+        const site=stock.filter(x=>x.custody==="Site"),reserved=sum(site,"reserved"),custody=[sum(site,"cases")-reserved,reserved,sum(stock.filter(x=>x.custody==="Transit"),"cases"),sum(stock.filter(x=>x.custody==="Customer"),"cases")];
+        const recovery=d.recovery.filter(match),resolved=recovery.filter(x=>x.resolvedTick!==null).length;
+        const progress=id=>[...el(id).querySelectorAll("progress")].map(p=>p.value),rows=id=>[...el(id).rows].filter(r=>r.cells.length>1).map(r=>r.cells[0].textContent);
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),sorted=a=>[...a].sort(),fmt=n=>Number(n).toLocaleString("en-ZA");
+        const expectedFuel=paired.length?[sum(paired,"planned"),sum(paired,"accrued")]:[];
+        const expectedCustody=custody.reduce((a,b)=>a+b,0)?custody:[];
+        const expectedRecovery=recovery.length?[resolved,recovery.length-resolved]:[];
+        const expectedIds=paired.map(x=>x.id);
+        const labels=[...document.querySelectorAll("#bi-paired-fuel progress,#bi-custody-outcome progress,#bi-recovery-outcome progress")].every(p=>!!p.getAttribute("aria-label")&&p.max>0);
+        const demand=el("bi-demand").textContent===fmt(counts[0])&&el("bi-delivered").textContent===fmt(counts[1])&&el("bi-outstanding").textContent===fmt(counts[0]-counts[1]);
+        const scope=el("bi-scope-count").textContent===orders.length+" order records · "+journeys.length+" trip records";
+        const pairs=same(sorted(rows("bi-paired-rows")),sorted(expectedIds))&&same(progress("bi-paired-fuel"),expectedFuel)&&el("bi-paired-basis").textContent.startsWith(paired.length+" / "+closed.length+" closed journeys");
+        const conserved=same(progress("bi-custody-outcome"),expectedCustody)&&same(progress("bi-recovery-outcome"),expectedRecovery);
+        return {ok:demand&&scope&&pairs&&conserved&&labels,trips:journeys.length,paired:paired.length,orders:orders.length,tick:d.tick};
+    })()`);
+    need(result.ok&&result.trips>=minimumTrips,tag);
+    return result;
+}
+
 const visible=id=>'!document.getElementById('+JSON.stringify(id)+').hidden';
 const text=(id,value)=>'document.getElementById('+JSON.stringify(id)+').textContent==='+JSON.stringify(value);
 const overviewReady=text("overview-facilities","2")+" && "+text("overview-facility-detail","1 active · 1 inactive")+" && "+text("overview-employees","3")+" && "+text("overview-employee-detail","2 active · 1 inactive")+" && "+text("overview-vehicles","4")+" && "+text("overview-category-detail","Truck: 2 · Trailer: 1 · Commercial van: 1")+" && "+text("overview-availability-detail","Available: 1 · Unavailable: 1 · Maintenance: 1 · Inactive: 1");
@@ -261,6 +293,7 @@ try {
         need(await reviewSnapshot()===reviewBefore,"PINNACLE_REVIEW_NO_MUTATION");
         await evaluate('document.getElementById("bi-recovery-detail").open=false;document.getElementById("bi-recovery-outcome").parentElement.scrollIntoView({block:"start"})');await visualEvidence("mx05-recovery-1366x768");
         await evaluate('document.getElementById("bi-custody-outcome").parentElement.scrollIntoView({block:"start"})');await visualEvidence("mx05-custody-1366x768");
+        await checkIntelligenceOracle("MX05_MULTI_ORACLE",1);
         console.log("MX05_PAIRED_WORKFLOW_PASS");
         await click("bi-view-service");
         console.log("P5_BROWSER_MULTI_PASS M07_UNIFIED_JOURNEY_BI");
@@ -378,6 +411,14 @@ try {
         await change("sim-journey",another);
         need(await evaluate('!document.getElementById("sim-confirm").checked && document.getElementById("sim-reason").value==="" && document.getElementById("sim-cases").value==="0"'),"SCALE_DRAFT_CLEAR");
         await change("sim-filter","SCL-TRK","input");
+        await screen("analytics");await click("bi-refresh");await waitExpr(idle+' && document.getElementById("bi-demand").textContent!=="—"',"MX05_SCALE_READY");
+        const scaleAll=await checkIntelligenceOracle("MX05_SCALE_ALL",100);
+        need(scaleAll.paired===0,"MX05_SCALE_INCOMPLETE_JOURNEYS");
+        const scaleFacility=await evaluate('fetch("/api/analytics/W1").then(r=>r.json()).then(d=>d.trips[0].facility)');
+        await change("bi-facility",scaleFacility);await checkIntelligenceOracle("MX05_SCALE_FACILITY",1);
+        await click("bi-reset");await checkIntelligenceOracle("MX05_SCALE_RESET",100);
+        await screen("simulation");
+        console.log("MX05_SCALE_ORACLE_PASS");
         await click("logout");
         await waitExpr(visible("signin")+' && document.getElementById("sim-journeys").children.length===0 && document.getElementById("sim-telemetry").children.length===0 && document.getElementById("sim-journey").options.length===0 && document.getElementById("sim-filter").value==="" && document.getElementById("sim-filter").disabled && !document.getElementById("sim-confirm").checked',"SCALE_LOGOUT");
         need(await evaluate('document.getElementById("sim-map").children.length===0 && document.getElementById("sim-map-select").options.length===0 && document.getElementById("sim-map-inspect").disabled'),"SCALE_MAP_LOGOUT");
@@ -638,6 +679,7 @@ try {
         need(await evaluate('["service","cost","recovery"].every(k=>document.getElementById("bi-"+k+"-review").disabled)'),"PINNACLE_ANALYTICS_EMPTY_REVIEW");
         need(await evaluate('document.getElementById("bi-paired-review").disabled&&!document.getElementById("bi-paired-export").disabled&&!document.getElementById("bi-paired-detail").open'),"MX05_EMPTY_COMPARISON_CONTROLS");
         const emptyPair=await csv("bi-paired-export");need(typeof emptyPair==="string"&&emptyPair.trim().split(/\r?\n/).length===1,"MX05_EMPTY_COMPARISON_CSV");
+        await checkIntelligenceOracle("MX05_EMPTY_ORACLE");
         const emptyOrders=await csv("bi-export-orders");
         need(typeof emptyOrders==="string"&&emptyOrders.trim()===orders.trim().split(/\r?\n/)[0],"OP_EMPTY_CSV_HEADER_ONLY");
         await click("bi-reset");await waitExpr(text("bi-demand","360"),"OP_FILTER_RESET");
@@ -655,6 +697,7 @@ try {
         need(await evaluate('["service","cost","recovery"].every(k=>document.getElementById("bi-"+k+"-review").disabled)'),"PINNACLE_ANALYTICS_UNAVAILABLE_REVIEW");
         await command("Network.setBlockedURLs",{urls:[]});
         await click("bi-refresh");await waitExpr(idle+' && '+text("bi-demand","360")+' && !document.getElementById("bi-export-orders").disabled',"OP_ANALYTICS_RECOVERY");
+        await checkIntelligenceOracle("MX05_NORMAL_ORACLE");
         console.log("P5_BROWSER_PASS O02_FILTERED_KPI_EXPORT");
         stage="O06_COORDINATE_NETWORK";
         await screen("intelligence");
@@ -963,10 +1006,14 @@ try {
             await waitExpr(visible("forbidden")+' && document.getElementById("protected").hidden',"MX02_MAP_DENIAL");
             await evaluate('window.__mxRelease()');
             await waitExpr(idle+' && '+visible("forbidden")+' && document.getElementById("bi-orders").children.length===0 && document.getElementById("bi-facility").options.length===0 && document.getElementById("status").textContent.includes("permission denied")',"MX02_STALE_SNAPSHOT_DISCARDED");
+            need(await evaluate('["bi-paired-fuel","bi-recovery-outcome","bi-custody-outcome","bi-paired-rows"].every(id=>document.getElementById(id).children.length===0)&&document.getElementById("bi-paired-export").disabled&&document.getElementById("bi-paired-review").disabled'),"MX05_STALE_OUTCOMES_CLEARED");
         }finally{await evaluate('window.fetch=window.__mxOriginalFetch;delete window.__mxOriginalFetch;delete window.__mxRelease')}
         await click("check-access");
         await waitExpr(visible("protected")+' && '+idle,"MX02_REAUTHORISE");
         need(await evaluate('fetch("/api/analytics/W1",{cache:"no-store"}).then(r=>r.json()).then(d=>JSON.stringify([d.tick,d.orders,d.trips,d.stock,d.costVersions]))')===requestFacts,"MX02_SERVER_FACTS_UNCHANGED");
+        await screen("analytics");await waitExpr(idle+' && document.getElementById("bi-demand").textContent!=="—"',"MX05_REAUTH_READY");
+        await checkIntelligenceOracle("MX05_REAUTH_ORACLE",1);
+        console.log("MX05_NORMAL_STALE_ORACLE_PASS");
         console.log("MX02_REQUEST_ISOLATION_PASS");
         // Non-destructive UI-only rollback rehearsal on the existing disposable server.
         // The older proven script is read from the immutable CI54 Git object, not a remote download.
