@@ -2,11 +2,13 @@
 
 Repository: `Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch`, branch `main`.
 
-1. Resolve live HEAD. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [protocol](docs/continuation/PROTOCOL.md) and task-relevant references.
-2. Follow D238 macro-first development, D239 ordinary Windows privilege compatibility, D240 consolidated owner testing, D241 reviewed map integration, D242 authentic company identity and D243 map-first refinement in the [decision register](docs/DECISIONS.md). Read the [pinnacle blueprint](docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md) and [as-built map-first specification](docs/specification/MAP_FIRST_EXPERIENCE.md). Follow live task: product rationalisation and design discovery before specific material scope or technology changes; no operation replay or inferred authority.
-3. Use one canonical checkout and conventional tools; preserve original requirements, data, history, unpublished owner work, essential integrity/security and strict R0. Do not replay old proof commands. Test proportionately where available; distinguish source from demonstrated acceptance.
-4. Publish meaningful non-force checkpoints, verify remote HEAD, update the live task and actual acceptance, and report limitations and next action. Consolidate owner build/test at the integrated handoff.
+1. Resolve live HEAD; read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json) and [protocol](docs/continuation/PROTOCOL.md).
+2. Reconcile authority, pending operations and evidence. Follow the live task's references and retrieve further context only as needed.
+3. Execute the highest-value authorised package; deliver product excellence under the current vision, approved specifications, decisions and acceptance framework.
+4. Verify and publish a meaningful non-force checkpoint against expected HEAD; synchronise affected authoritative documents and report earned acceptance, implementation, limitations, R0 and next action.
 
-[Pathway](docs/specification/PHASE_WORKFLOW.md) | [Scorecard](docs/PROJECT_STATUS_CURRENT.md) | [Document index](docs/INDEX.md) | [Local workflow](docs/continuation/LOCAL_DEVELOPMENT.md).
+[Document index](docs/INDEX.md) | [Product vision](docs/company/PRODUCT_VISION.md) | [Specifications](docs/specification/README.md) | [Decisions](docs/DECISIONS.md) | [Scorecard](docs/PROJECT_STATUS_CURRENT.md).
 
-No independent live task is duplicated here. Historical instructions remain in Git.
+This is a permanent context router, not a task or milestone ledger. An external continuation prompt only needs to identify the repository/branch and invoke this entry point. Changes in product direction belong in the repository, not an ever-growing prompt. No historical instruction becomes live solely because it is retrieved.
+
+[Previous entry point](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/a8bc62afc9dbd21fd61188a311c1d498c817664a/START_HERE.md).

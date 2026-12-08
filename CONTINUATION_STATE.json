@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-AUDIT-DOCUMENT-HEALTH-CI-06-RECONCILED",
-    "parent_sha": "be62b1ffa06fba23f6974aa1e9ead336e0428b70",
+    "id": "PERMANENT-CONTINUATION-GOVERNANCE-2026-12-08",
+    "parent_sha": "a8bc62afc9dbd21fd61188a311c1d498c817664a",
     "date": "2026-12-08",
-    "scope": "Consume terminal document-health CI06 PASS; audit complete, preserve original acceptance, proceed to E1.",
+    "scope": "Permanent compact prompt routing, single document ownership, synchronisation and acceptance rebaseline policy; E1 remains active, no source or scope expansion.",
     "state": "COMPLETE"
   },
   "phase": {
@@ -197,10 +197,11 @@
     ],
     "after": [
       "CI37 consumed; owner screenshots show preserved tick 15 and populated basemap/attribution, exact local build and physical/visual acceptance unverified. R4 paused for pinnacle discovery. No original requirements, scores, runtime or dependencies changed.",
-      "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit."
+      "DOCUMENT-HEALTH-CI-06 terminal PASS consumed at exact tested HEAD: 889 files, 2630 internal links, 106 requirements, P0 18/20=90%, seven task references, both negative fixtures rejected. No new macro credit.",
+      "Owner approved targeted permanent continuation governance refinement; START_HERE, AGENTS and protocol aligned, proposal/authority/score boundaries explicit. E1 task and original acceptance unchanged."
     ],
     "history": {
-      "commit": "4ebb3ddda91e4149a2354a8a25aa96ef357aa127",
+      "commit": "a8bc62afc9dbd21fd61188a311c1d498c817664a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

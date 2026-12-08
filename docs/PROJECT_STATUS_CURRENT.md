@@ -1,18 +1,18 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238–D243, 7 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation and D243 map-first refinement; earliest unaccepted phase remains P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
+D238–D243, updated 8 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation and D243 map-first refinement; earliest unaccepted phase remains P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
 
 | Phase | Macro functional acceptance | Current source / evidence |
 | --- | --- | --- |
 | P0 / M0 | Historical 18/20 (90%) | CLOSED_FOR_SEQUENCING_D238; original P0.19 NOT_RUN, P0.20 OPEN |
 | P1 / M1 | 4/4 (100%) | Bounded foundation accepted |
 | P2 / M2 | 4/4 (100%) | A owner PASS; B/C/D bounded macro PASS on Integration CI07 |
-| P3 / M3 | 2/4 (50%) | C/D bounded optimiser comparison and validated publication PASS; A coordinate network verified; D241 local renderer, filter/selection and rapid convergence verified; live basemap pending; B routing held |
+| P3 / M3 | 2/4 (50%) | C/D bounded optimiser comparison and validated publication PASS; A coordinate network verified; D241 local renderer, filter/selection and rapid convergence verified; populated owner basemap observed at screenshot scope, repeated reliability/exact local revision pending; B routing held |
 | P4 / M4 | 3/4 (75%) | A/B/C bounded hosted macro PASS; D hosted independent recovery passed; physical offline pending |
 | P5 / M5 | 3/4 (75%) | A/B/C bounded browser macro PASS on CI05; D national hosted service and browser scale passed; physical integrated gaps remain |
 | P6 / M6 | 0/3 (0%) | [Staged local packaging source](engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md), [integrated acceptance walkthrough](continuation/INTEGRATED_OWNER_ACCEPTANCE.md); [Integration CI18 FAIL](continuation/INTEGRATION_CI_18_RESULT.json) after valid publish at negative-test exit handling; [Integration CI19 FAIL](continuation/INTEGRATION_CI_19_RESULT.json) confirmed child exit 0 on rejection; [Fast CI05 PASS](continuation/FAST_CI_05_RESULT.json) verifies [native PowerShell simplification](engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md) five isolated cases; [Integration CI20 PASS](continuation/INTEGRATION_CI_20_RESULT.json) real publish and regression; [owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md), physical and rights closure pending |
 
-P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. No overall percentage. R0 additional recorded expenditure, not a billing audit.
+P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. No approved overall percentage. Derived milestone-count and proposed expanded measures are labelled separately below. R0 additional recorded expenditure, not a billing audit.
 
 ## Functional evidence and implementation gaps
 
@@ -86,3 +86,7 @@ The original 20 rows are retained exactly for traceability and existing document
 ## Current evidence and pinnacle proposal | 8 December 2026
 
 [CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) exact application through slice 50, 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, ten actual images. [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md): preserved tick 15 and populated basemap at screenshot scope; exact build, repeated reliability, physical and aesthetic acceptance remain open. R4 paused for design discovery, not passed. [Prior slice chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/PROJECT_STATUS_CURRENT.md) retained. Original earned cells unchanged. P1–P6 16/23 = 69.6% derived aggregate; P0 separate. [Blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes 60/40 original/incremental excellence and 41.7% illustrative expanded acceptance at zero accepted E exits. Not official or an effort estimate. No new P7 approved or release certified.
+
+## Completion governance
+
+The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) controls rebaselining. Maintain original accepted exit counts and archived score versions. For any proposed new scope, publish criteria, evidence mapping, weights and baseline bridge before adoption; record explicit owner decision before treating a weighted aggregate as official. Report original acceptance, approved excellence acceptance if adopted, weighted consolidated acceptance, source progress and verification separately; until adoption show proposed figures only. No double credit or invented partial points. Current proposed framework remains E1–E8 at 0 accepted, 60/40 weighting and illustrative 41.7%; original P1–P6 16/23 and P0 18/20 unchanged. No official expansion adopted by this governance change.

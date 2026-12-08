@@ -32,4 +32,4 @@ Reuse current ASP.NET Core/.NET 10, EF Core/SQLite, framework Identity, existing
 
 ## Pinnacle planning overlay
 
-E1–E8 in [blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) are proposed incremental excellence packages, not official P7 or altered original exits. 60/40 weighting proposed only. R4 paused for discovery; live state routes E1. No earned macro/historical P0 change.
+E1–E8 in [blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) are proposed incremental excellence packages, not official P7 or altered original exits. 60/40 weighting proposed only. Live state determines current work/handoff; scorecard owns earned acceptance. Apply the [permanent rebaselining rules](../continuation/PROTOCOL.md#acceptance-and-scope-evolution) for any approved expanded framework. No earned macro/historical P0 change.
