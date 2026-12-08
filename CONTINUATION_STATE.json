@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-55-SOURCE",
-    "parent_sha": "c358b346d47cc2694e0963c36cb1ae38e7b5c626",
+    "id": "PINNACLE-SLICE-55-CI45-REQUEST",
+    "parent_sha": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
     "date": "2026-12-08",
-    "scope": "Consume CI44 PASS; implement explicit custody quantity assistance and projected balance review; runtime pending.",
-    "state": "COMPLETE"
+    "scope": "One existing R0 browser lane requested for custody reconciliation; terminal evidence pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Request one existing R0 Browser CI45 for slice 55; reconcile custody fill, no mutation, confirmation, closure guidance, retained suite and actual captures.",
+    "next_action": "Reconcile BROWSER-CI-45 terminal result, exact quantity assistance, confirmation clearing, no mutation and closure guidance, prior viewport thresholds, seven E1 metrics, regression groups, server oracles and actual captures before further source change or retry. Continue integrated existing-shell refinement under D243. No owner rebuild or material admission.",
     "read": [
       "docs/specification/PINNACLE_E1_DEFINITION.md",
       "docs/specification/PINNACLE_PRODUCT_BLUEPRINT.md",
@@ -211,7 +211,7 @@
       "CI44 PASS consumed; 48 checks, seven metrics, three oracles, two actual captures. Slice 55 explicit custody quantity helper and projected balance review source published; no acceptance credit."
     ],
     "history": {
-      "commit": "c358b346d47cc2694e0963c36cb1ae38e7b5c626",
+      "commit": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -578,12 +578,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-44",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-45",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "519a092a5a4f4370c36bd6e9ec8c9199f4f0bb1b",
-    "source_tree": "5841a1b183cdc33f5617c319df81ee7fc64f7c39",
+    "source_basis": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
+    "source_tree": "074d031deed3fe172b87cf6e6d6f2d3a146ab7e6",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -593,16 +593,10 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "519a092a5a4f4370c36bd6e9ec8c9199f4f0bb1b",
+      "commit": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "c358b346d47cc2694e0963c36cb1ae38e7b5c626",
-    "run_id": 48019885778,
-    "job_id": 147318074169,
-    "receipt": "docs/continuation/BROWSER_CI_44_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",

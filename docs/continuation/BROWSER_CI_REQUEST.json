@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-44",
-  "source_basis": "519a092a5a4f4370c36bd6e9ec8c9199f4f0bb1b",
-  "source_tree": "5841a1b183cdc33f5617c319df81ee7fc64f7c39",
-  "scope": "Pinnacle slice 54 exact paused assignment review, read-only snapshot parity and stage-specific recovery guidance; unchanged viewport thresholds, seven E1 segments, regression checks and synthetic captures. No live provider or owner data.",
+  "request_id": "BROWSER-CI-45",
+  "source_basis": "93e68f9fbd4a9233a3120edb03cd071e69f2fe84",
+  "source_tree": "074d031deed3fe172b87cf6e6d6f2d3a146ab7e6",
+  "scope": "Pinnacle slice 55 explicit outstanding quantity assistance, confirmation clearing, no-mutation parity and projected custody/closure guidance; unchanged viewport thresholds, seven E1 segments and regression checks. Synthetic logs only, no live provider or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
