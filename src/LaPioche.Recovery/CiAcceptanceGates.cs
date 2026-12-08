@@ -129,4 +129,69 @@ internal static partial class CiSynthetic
         Console.WriteLine("P3_GATE_PASS D01_ATOMIC_BATCH_PUBLICATION");
         Console.WriteLine("P5_GATE_TOTAL groups=6 physical=NOT_RUN browser=NOT_RUN");
     }
+
+    // Separate fixture copy: these checks cannot change the original gate's expected totals.
+    static void AuditDispatchChecks(string scratch,string root,string fixturePath)
+    {
+        var bytes=File.ReadAllBytes(fixturePath);
+        var fixture=JsonSerializer.Deserialize<Scenario>(bytes)??throw new InvalidOperationException("AUDIT_FIXTURE");
+        var hash=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        var dir=Path.Combine(scratch,"audit-dispatch");Directory.CreateDirectory(dir);
+        var path=Path.Combine(dir,"operational.db");File.Copy(Path.Combine(root,"isolated-backup.db"),path);
+        var connection=new SqliteConnectionStringBuilder{DataSource=path,Mode=SqliteOpenMode.ReadWrite,Pooling=false,ForeignKeys=true,DefaultTimeout=5}.ToString();
+        var store=new RecoveryStore(connection,fixture,hash);
+        store.Initialise(false);
+        store.InitialiseInventory();store.InitialiseResources();store.InitialisePlanning();store.InitialiseShipments();store.InitialiseSimulation();store.InitialiseCosts();store.InitialiseNational();
+        string Id()=>Guid.NewGuid().ToString("D");
+        var seed=store.ReadPlanning().orders.Single(x=>x.source=="NAT-LOC-001"&&x.lot=="LOT-001");
+        var start=seed.windowStart;
+        var end=DateTimeOffset.Parse(start,CultureInfo.InvariantCulture).UtcDateTime.AddMinutes(160).ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'",CultureInfo.InvariantCulture);
+        PlanningAction Order(string id)=>new("create_order",id,seed.customer,seed.lot,seed.source,10,null,null,null,null,seed.windowStart,seed.windowEnd,0,0,0);
+        PlanningAction Plan(string id,string order,int cases,string truck="NAT-TRK-001",string driver="NAT-DRV-001",int price=2200)
+            =>new("publish",id,null,null,null,cases,order,truck,driver,null,start,end,560,32,price);
+        void P(PlanningAction a,int status,string outcome)
+        {
+            var r=store.ChangePlanning(a);Need(r.status==status&&r.outcome==outcome,"AUDIT_DISPATCH "+a.kind+" "+r.outcome);
+        }
+        InventoryBalance Balance()=>store.ReadInventory().balances.Single(x=>x.location==seed.source&&x.lot==seed.lot);
+        var orderA=Id();var orderB=Id();
+        P(Order(orderA),200,"committed");P(Order(orderB),200,"committed");
+        var reserved=Balance();
+        var first=Plan(Id(),orderA,5);var rival=Plan(Id(),orderB,5);
+        // Two independent connections contend for one truck/driver over the same interval.
+        var a=Task.Run(()=>store.ChangePlanning(first));var b=Task.Run(()=>store.ChangePlanning(rival));Task.WaitAll(a,b);
+        Need(new[]{a.Result.status,b.Result.status}.OrderBy(x=>x).SequenceEqual(new[]{200,409}),"AUDIT_RESOURCE_RACE");
+        Need((a.Result.status==409?a.Result.outcome:b.Result.outcome)=="resource_overlap","AUDIT_RESOURCE_CONFLICT_REASON");
+        var winner=a.Result.status==200?first:rival;var loser=a.Result.status==200?rival:first;
+        var snapshot=store.ReadPlanning();
+        Need(snapshot.plans.Count(x=>x.id==winner.id)==1&&snapshot.plans.All(x=>x.id!=loser.id),"AUDIT_RESOURCE_RACE_ATOMIC");
+        Need(snapshot.orders.Single(x=>x.id==winner.order).allocated==5&&snapshot.orders.Single(x=>x.id==loser.order).allocated==0&&Balance()==reserved,"AUDIT_RESOURCE_RACE_CUSTODY");
+        Console.WriteLine("PACKAGE02_DISPATCH_PASS RESOURCE_PUBLICATION_RACE");
+        // Original FR-11-02 numeric oracle, and a different later price on the other eligible assignment.
+        var original=snapshot.plans.Single(x=>x.id==winner.id);
+        Need(original.distanceKm==560&&original.litresPer100==32&&original.priceCents==2200&&original.fuelMillilitres==179200&&original.fuelCostCents==394240,"AUDIT_FUEL_560_ORACLE");
+        var later=Plan(Id(),loser.order!,5,"NAT-TRK-002","NAT-DRV-002",2300);
+        P(later,200,"committed");
+        snapshot=store.ReadPlanning();
+        var laterRow=snapshot.plans.Single(x=>x.id==later.id);
+        Need(snapshot.plans.Single(x=>x.id==winner.id)==original&&laterRow.fuelMillilitres==179200&&laterRow.fuelCostCents==412160,"AUDIT_PRICE_HISTORY");
+        var bi=store.ReadAnalytics();
+        Need(bi.trips.Single(x=>x.id==winner.id).plannedFuelCents==394240&&bi.trips.Single(x=>x.id==later.id).plannedFuelCents==412160&&bi.trips.Where(x=>x.id==winner.id||x.id==later.id).All(x=>x.fuelCents is null),"AUDIT_FUEL_BI_UNKNOWN_ACTUAL");
+        var beforeInvalid=store.ReadPlanning().plans.Length;
+        P(Plan(Id(),loser.order!,1,price:0),400,"invalid_input");
+        Need(store.ReadPlanning().plans.Length==beforeInvalid&&Balance()==reserved,"AUDIT_MISSING_PRICE_REJECT");
+        Console.WriteLine("PACKAGE02_DISPATCH_PASS EXACT_FUEL_AND_PRICE_HISTORY");
+        // Release only the two unstarted bookings; preserve their history and all order reservations.
+        P(winner with{kind="cancel_plan"},200,"committed");P(later with{kind="cancel_plan"},200,"committed");
+        snapshot=store.ReadPlanning();
+        Need(snapshot.plans.Single(x=>x.id==winner.id).status=="Cancelled"&&snapshot.plans.Single(x=>x.id==later.id).status=="Cancelled"&&snapshot.orders.Where(x=>x.id==orderA||x.id==orderB).All(x=>x.allocated==0&&x.reserved==10)&&Balance()==reserved,"AUDIT_CANCELLATION_HISTORY");
+        var x1=Plan(Id(),orderA,6);var x2=Plan(Id(),orderA,6,"NAT-TRK-002","NAT-DRV-002");
+        var c=Task.Run(()=>store.ChangePlanning(x1));var d=Task.Run(()=>store.ChangePlanning(x2));Task.WaitAll(c,d);
+        Need(new[]{c.Result.status,d.Result.status}.OrderBy(x=>x).SequenceEqual(new[]{200,409}),"AUDIT_ORDER_RACE");
+        Need((c.Result.status==409?c.Result.outcome:d.Result.outcome)=="exceeds_order","AUDIT_ORDER_CONFLICT_REASON");
+        snapshot=store.ReadPlanning();
+        Need(snapshot.plans.Count(x=>x.id==x1.id||x.id==x2.id)==1&&snapshot.orders.Single(x=>x.id==orderA).allocated==6&&snapshot.orders.Single(x=>x.id==orderB).allocated==0&&Balance()==reserved,"AUDIT_ORDER_RACE_ATOMIC");
+        Console.WriteLine("PACKAGE02_DISPATCH_PASS ORDER_PUBLICATION_RACE");
+        Console.WriteLine("PACKAGE02_DISPATCH_TOTAL groups=3 physical=NOT_RUN browser=NOT_RUN");
+    }
 }

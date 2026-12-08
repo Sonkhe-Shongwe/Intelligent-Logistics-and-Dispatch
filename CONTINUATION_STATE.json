@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-CI82",
-    "parent_sha": "ff4efbb24d0f48bec83130822430c029ef575a7e",
+    "id": "PACKAGE-02-DISPATCH-ORACLES-SOURCE",
+    "parent_sha": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
     "date": "2026-12-08",
-    "scope": "CI82 exact-source runtime verification requested; no earned acceptance.",
+    "scope": "Independent dispatch race, exact fuel and historical price regression prepared while CI82 runs on its immutable earlier revision.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "PACKAGE-02-DEMO-PRIMARY-ACTION-VERIFY",
     "status": "READY",
     "scope": "First-view planning action and context-led hierarchy, retained read-only location/analytics workflow. Package 02 remains active.",
-    "next_action": "Reconcile first-attempt CI82 exact source and all retained/new markers; inspect actual tower captures and diagnose any failures. Continue highest-value accessibility/domain gaps, no routine owner tests.",
+    "next_action": "Reconcile actual CI82 first-attempt result against its marker/head, inspect actual captures if passed and fix if failed. Independent Package02 dispatch oracles source ready; combine in next eligible existing integration or milestone lane after active CI82 terminal reconciliation. Do not award unverified credit.",
     "read": [
       "docs/engineering/PACKAGE_02_TECHNICAL_AUDIT_2026-12-08.md",
       "docs/engineering/PACKAGE_02_REQUIREMENT_SOURCE_INDEX_2026-12-08.md",
@@ -197,10 +197,11 @@
     "after": [
       "CI81 exact PASS at 86c210392403b803dffe8e91644c92af29c31fad; 64 focused contracts, 48 groups, 21 captures/4 inspected; icons and trusted journey transition verified. No acceptance credit.",
       "Moved planning action before exception inbox; contextual location becomes primary and general planning demoted when selection exists; retained route, permission and material command contracts. Added first-view, read-only planning and trusted location analytics tests. Adapted JS syntax PASS only; exact Node/C# runtime pending.",
-      "CI82 requested using existing standard public Windows runner, zero conflicting active runs. No paid fallback."
+      "CI82 requested using existing standard public Windows runner, zero conflicting active runs. No paid fallback.",
+      "Independent isolated dispatch tests prepared for concurrent same-resource/same-order publication, 560 km/32 L per 100 km/R22 fuel, later R23 estimate history, BI planned/unknown actual and zero price rejection. Original six gate groups untouched; new three groups not run. No product/runtime change."
     ],
     "history": {
-      "commit": "86c210392403b803dffe8e91644c92af29c31fad",
+      "commit": "9dca1a29d2647ff1e0f718643a9a3d30abc9d096",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

@@ -542,6 +542,7 @@ internal static partial class CiSynthetic
                 NationalOperationalChecks(scratch,root,fixture);
                 await OperationalHttpChecks(scratch,fixture,web,cert,password);
                 AcceptanceGateChecks(scratch,root,fixture);
+                AuditDispatchChecks(scratch,root,fixture);
                 NationalScaleChecks(scratch,root,fixture);
                 await OperationalProcessChecks(scratch,generated,password);
             }
