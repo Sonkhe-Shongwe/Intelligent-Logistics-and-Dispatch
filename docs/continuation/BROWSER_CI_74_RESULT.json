@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "authority": "D-219",
+  "request_id": "BROWSER-CI-74",
+  "result": "PASS",
+  "tested_head": "73e26b26c89925102529ee19418d685c553ce5b6",
+  "tested_tree": "448c744a13d8700342aabce9d81424ca18eeeae6",
+  "source_basis": "39ac736da659a4d9d22fa57c9930903d176937d9",
+  "source_tree": "50eddf321119aba9959e7904180f79e2242184b9",
+  "run_id": 48079467892,
+  "job_id": 147523237568,
+  "attempt": 1,
+  "runner": "windows-2025",
+  "image": "20261129.326.1",
+  "sdk": "10.0.404",
+  "runtime": "10.0.15",
+  "chrome": "158.0.8127.89",
+  "node": "v22.23.5",
+  "compile": "PASS",
+  "focused_contract_cases": 64,
+  "browser_groups": 48,
+  "visual": {
+    "captured": 21,
+    "expected": 21,
+    "reviewed": []
+  },
+  "lazy_reference": "PASS",
+  "lazy_detail": "PASS",
+  "renderer_columns": [
+    "stage",
+    "used_heap_bytes",
+    "total_heap_bytes",
+    "documents",
+    "nodes",
+    "listeners"
+  ],
+  "renderer_samples": [
+    [
+      "anonymous",
+      1279532,
+      2621440,
+      4,
+      4855,
+      180
+    ],
+    [
+      "authenticated",
+      6477028,
+      10747904,
+      8,
+      26620,
+      713
+    ],
+    [
+      "directory",
+      6203956,
+      11272192,
+      8,
+      32568,
+      897
+    ],
+    [
+      "fleet",
+      5379464,
+      11796480,
+      3,
+      31975,
+      858
+    ],
+    [
+      "map",
+      7432820,
+      16515072,
+      3,
+      45793,
+      1410
+    ],
+    [
+      "pace-1",
+      6879760,
+      8912896,
+      3,
+      26866,
+      640
+    ],
+    [
+      "pace-10",
+      7106736,
+      8650752,
+      3,
+      29827,
+      693
+    ],
+    [
+      "pace-60",
+      7141364,
+      11796480,
+      3,
+      25325,
+      589
+    ],
+    [
+      "analytics",
+      6803632,
+      12058624,
+      3,
+      31336,
+      557
+    ],
+    [
+      "logout",
+      6994080,
+      11534336,
+      4,
+      30919,
+      556
+    ]
+  ],
+  "host_columns": [
+    "stage",
+    "private_bytes",
+    "working_set_bytes",
+    "managed_live_bytes",
+    "cumulative_allocated_bytes"
+  ],
+  "host_samples": [
+    [
+      "before-scale-browser",
+      73957376,
+      179785728,
+      20789456,
+      215980768
+    ],
+    [
+      "after-scale-browser",
+      73445376,
+      161271808,
+      22623256,
+      250131680
+    ]
+  ],
+  "host_allocation_delta_bytes": 34150912,
+  "pace": [
+    {
+      "speed": 1,
+      "steps": 1,
+      "committed": 1,
+      "elapsed_ms": 60139
+    },
+    {
+      "speed": 10,
+      "steps": 2,
+      "committed": 2,
+      "elapsed_ms": 12120
+    },
+    {
+      "speed": 60,
+      "steps": 5,
+      "committed": 5,
+      "elapsed_ms": 5064
+    }
+  ],
+  "physical": "NOT_RUN",
+  "independent_process": "NOT_RUN",
+  "acceptance": {
+    "overall": 67.01913043478261,
+    "delta_overall_pp": 0
+  },
+  "limitations": "CI72/73/74 login nodes 68657/43685/26620. Map 56236/76563/45793. Same runner/runtime; extra navigation after fleet (CI73) and analytics (CI74) and unforced GC limit comparisons. Host allocation 34,150,912 bytes versus 29,713,320 at CI72; no whole-browser, peak or physical memory conclusion. Captures generated, not newly reviewed. CI74 does not test subsequent map commit.",
+  "additional_expenditure_zar": 0,
+  "disposition": "PASS_CONSUMED_LAZY_OPERATIONAL_DETAIL"
+}

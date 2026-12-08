@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MX07-MAP-SOURCE-PREP-CI74-PENDING",
-    "parent_sha": "73e26b26c89925102529ee19418d685c553ce5b6",
+    "id": "MX06-MX07-CI74-CONSUMED-MAP-READY",
+    "parent_sha": "07d7142e9a90a5142291368b5de76087cc81ff89",
     "date": "2026-12-08",
-    "scope": "Independent map overlay deduplication prepared while exact CI74 is running; no new CI request or acceptance. Existing CI74 source and request preserved.",
+    "scope": "Consume exact CI74 lazy detail evidence; prepared map overlay slice separately pending runtime verification.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX-06-ROAD-ROUTING-AND-MOVEMENT",
     "status": "READY",
     "scope": "D245 bounded routing feasibility plus independent memory-efficiency preparation under existing D238/D243 authority. Production routing and physical acceptance held.",
-    "next_action": "Consume exact BROWSER-CI-74 at 73e26b26c89925102529ee19418d685c553ce5b6, not newer HEAD. If failure isolate the lazy detail predicate before including separate map slice; if PASS compare CI73/74 then request one R0 browser verification of prepared map deduplication. Seven adapted mock lifecycle checks and syntax pass only; no actual MapLibre or memory result. Physical E8-03/P5-D and D245 admission held.",
+    "next_action": "Request one existing R0 browser lane for prepared map overlay deduplication. Compare CI74/75, require unchanged snapshot and stable-line write assertions, preserve exact movement and full regressions; then pursue bounded history and redundant simulation allocations. No physical or road admission credit.",
     "read": [
       "docs/continuation/MACRO_EXECUTION_V2.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -201,7 +201,8 @@
       "docs/continuation/DOCUMENT_HEALTH_CI_09_RESULT.json",
       "docs/engineering/MX_06_MX_07_MEMORY_BASELINE.md",
       "docs/continuation/BROWSER_CI_72_RESULT.json",
-      "docs/continuation/BROWSER_CI_73_RESULT.json"
+      "docs/continuation/BROWSER_CI_73_RESULT.json",
+      "docs/continuation/BROWSER_CI_74_RESULT.json"
     ],
     "after": [
       "MX-01 residual E2-04 held; MX-02–05 complete at accepted scope. CI67 E7 complete; CI68/69 synthetic routing contracts verified, no actual road acceptance. CI70 failed keyboard probe; CI71 correction PASS. CI71 and Integration CI23 verified identical application subtree; latest hosted publication, 64 focused cases, 21 captures, independent recovery; no owner physical acceptance.",
@@ -210,7 +211,8 @@
       "CI09 exact structural PASS consumed: 956 tracked files, 2766 links, 106 requirements; duplicate and P0 negative fixtures pass. Test-only scale baseline instrumentation added; adapted JavaScript syntax pass, Windows C# compile and actual counters pending. No product change, new acceptance or routing admission.",
       "CI72 exact PASS: 64 contract cases, 48 browser groups, 21 captures generated, 10 renderer samples, host 29,713,320 bytes cumulative allocation delta; 68,657 nodes authenticated, 69,121 fleet, 49,633 logout. Hosted only. Lazy mount/unmount reference details implemented; retained shared snapshots, legacy path and exact links. Adapted JS syntax passes; new browser/compile pending. No score movement.",
       "CI73 exact PASS: 64 contracts, 48 groups, 21 captures, lazy reference marker. Login nodes -36.4%, fleet -23.3%; map sample +36.1%, host sampled memory higher, allocation essentially unchanged. No physical claim. Lazy route-local planning/inventory/analytics tables prepared from current snapshots, without API/history/export changes. Adapted JS syntax pass; CI74 pending; score unchanged.",
-      "While CI74 running, independent map overlay source prepared: exact structural no-op detection, independent point/line writes, style-reset/destroy release, counters, scale stable-line and normal unchanged-snapshot probes. Seven adapted mock lifecycle checks PASS and syntax PASS; actual browser and memory effects NOT_RUN. Existing CI74 request untouched; no score change or additional expense."
+      "While CI74 running, independent map overlay source prepared: exact structural no-op detection, independent point/line writes, style-reset/destroy release, counters, scale stable-line and normal unchanged-snapshot probes. Seven adapted mock lifecycle checks PASS and syntax PASS; actual browser and memory effects NOT_RUN. Existing CI74 request untouched; no score change or additional expense.",
+      "CI74 exact PASS consumed at 73e26b26, not subsequent map commit. 64 contracts, 48 browser groups, 21 generated captures, lazy-reference/detail markers. Login nodes 26,620 (-61.2% vs CI72), map 45,793 (-18.6% vs CI72), backend cumulative allocation 34,150,912 bytes (+14.9% vs CI72; extra navigation). No total RAM or physical claim. Prepared map slice still needs browser verification. No score change."
     ],
     "history": {
       "commit": "5caf2c48c7783503b198088b11b497b4d2bed1ed",
@@ -589,7 +591,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-74",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -609,13 +611,19 @@
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-73",
-      "receipt": "docs/continuation/BROWSER_CI_73_RESULT.json",
+      "request_id": "BROWSER-CI-74",
+      "receipt": "docs/continuation/BROWSER_CI_74_RESULT.json",
       "result": "PASS",
-      "tested_head": "628d93f26b059b43b0d15912123482a2c92bd2c7",
-      "run_id": 48077978432
+      "tested_head": "73e26b26c89925102529ee19418d685c553ce5b6",
+      "run_id": 48079467892
     },
-    "scope": "Comparative national-scale lazy detail lifecycle for 19 planning, inventory and analytics table bodies; current authorised snapshots, counts, history, CSV exports, route filters, access clear and no mutation. Same ten memory probes and retained regression/captures. Added detail navigation after analytics sample; subsequent logout and host allocations not strictly matched. No new dependencies or physical acceptance."
+    "scope": "Comparative national-scale lazy detail lifecycle for 19 planning, inventory and analytics table bodies; current authorised snapshots, counts, history, CSV exports, route filters, access clear and no mutation. Same ten memory probes and retained regression/captures. Added detail navigation after analytics sample; subsequent logout and host allocations not strictly matched. No new dependencies or physical acceptance.",
+    "result": "PASS",
+    "tested_head": "73e26b26c89925102529ee19418d685c553ce5b6",
+    "run_id": 48079467892,
+    "job_id": 147523237568,
+    "receipt": "docs/continuation/BROWSER_CI_74_RESULT.json",
+    "disposition": "PASS_CONSUMED_LAZY_OPERATIONAL_DETAIL"
   },
   "milestone_ci": {
     "authority": "D-220",
