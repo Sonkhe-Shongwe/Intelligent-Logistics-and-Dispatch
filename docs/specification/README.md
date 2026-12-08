@@ -17,4 +17,4 @@ Use selected development stack and existing evidence; no more speculative feasib
 
 ## Proposed pinnacle direction
 
-[Blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) and [research](../research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) are the design/discovery entry points. Existing requirements, architecture, trace and geospatial rights remain authoritative until specific revisions approved. No official P7, framework or router adopted.
+[Blueprint](PINNACLE_PRODUCT_BLUEPRINT.md) and [research](../research/20_PINNACLE_PRODUCT_AND_ROUTING_RESEARCH_2026-12-08.md) are the design/discovery entry points. Existing requirements, architecture, trace and geospatial rights remain authoritative until specific revisions approved. D244 adopts granular accountability in the [scorecard](../PROJECT_STATUS_CURRENT.md); no material P7 scope, new frontend framework or router adopted.

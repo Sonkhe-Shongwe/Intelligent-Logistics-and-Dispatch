@@ -39,3 +39,7 @@ When a material scope change is proposed, map existing obligations and acceptanc
 Report original P-series, any proposed or approved excellence framework separately, consolidated acceptance only under its labelled basis, implementation/source and verification scope, limitations, R0 and next action. Never award progress merely for updating documentation.
 
 [Earlier full protocol](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/a8bc62afc9dbd21fd61188a311c1d498c817664a/docs/continuation/PROTOCOL.md) | [Pre-D238 protocol](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/6c582cccf13504d64a7e0c6bd738f3c76b0e4a78/docs/continuation/PROTOCOL.md).
+
+## Uniform activity reporting (D244)
+
+Owner adopted v1.0 granular 60/40 scoring. [Scorecard](../PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) owns fixed step IDs, criteria, evidence, weights, status and bridge. Every activity reports previous/current/delta overall, original, Pinnacle and active phase; completed IDs and actual values; current and ordered next IDs and potential values; source/verification distinction, commit/receipt, limitations and R0. Zero movement is explicit with reason. Preserve previous checkpoints; rebaseline separately, regressions remove invalidated credit. Batch meaningful macro work, not CI or commit count. Never alter criteria or weights silently. Original requirements and material approval boundaries unchanged.

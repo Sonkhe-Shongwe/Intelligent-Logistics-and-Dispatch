@@ -1,6 +1,6 @@
 # LaPioché Logistique | Current acceptance scorecard
 
-D238–D243, updated 8 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation and D243 map-first refinement; earliest unaccepted phase remains P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
+D238–D244, updated 8 December 2026. [Phase pathway](specification/PHASE_WORKFLOW.md) defines functional exits. **Development source has reached P6 local packaging preparation and D243 map-first refinement; earliest unaccepted phase remains P3.** Owner tests are consolidated under D240. Research 19/19 closed at bounded scope. No release certified.
 
 | Phase | Macro functional acceptance | Current source / evidence |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ D238–D243, updated 8 December 2026. [Phase pathway](specification/PHASE_WORKFL
 | P5 / M5 | 3/4 (75%) | A/B/C bounded browser macro PASS on CI05; D national hosted service and browser scale passed; physical integrated gaps remain |
 | P6 / M6 | 0/3 (0%) | [Staged local packaging source](engineering/P6_INTEGRATED_PACKAGING_SLICE_29.md), [integrated acceptance walkthrough](continuation/INTEGRATED_OWNER_ACCEPTANCE.md); [Integration CI18 FAIL](continuation/INTEGRATION_CI_18_RESULT.json) after valid publish at negative-test exit handling; [Integration CI19 FAIL](continuation/INTEGRATION_CI_19_RESULT.json) confirmed child exit 0 on rejection; [Fast CI05 PASS](continuation/FAST_CI_05_RESULT.json) verifies [native PowerShell simplification](engineering/P6_PUBLISH_VALIDATOR_SIMPLIFICATION.md) five isolated cases; [Integration CI20 PASS](continuation/INTEGRATION_CI_20_RESULT.json) real publish and regression; [owner handoff and release readiness](continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md), physical and rights closure pending |
 
-P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. No approved overall percentage. Derived milestone-count and proposed expanded measures are labelled separately below. R0 additional recorded expenditure, not a billing audit.
+P1–P5 four equal exits, P6 three. Source implementation, compile-only or old unrelated CI never earns new functional credit. D244 official weighted acceptance and activity ledger below; original derived milestone count preserved. R0 additional recorded expenditure, not a billing audit.
 
 ## Functional evidence and implementation gaps
 
@@ -85,14 +85,93 @@ The original 20 rows are retained exactly for traceability and existing document
 
 ## Current evidence and pinnacle proposal | 8 December 2026
 
-[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) exact application through slice 50, 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, ten actual images. [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md): preserved tick 15 and populated basemap at screenshot scope; exact build, repeated reliability, physical and aesthetic acceptance remain open. R4 paused for design discovery, not passed. [Prior slice chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/PROJECT_STATUS_CURRENT.md) retained. Original earned cells unchanged. P1–P6 16/23 = 69.6% derived aggregate; P0 separate. [Blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes 60/40 original/incremental excellence and 41.7% illustrative expanded acceptance at zero accepted E exits. Not official or an effort estimate. No new P7 approved or release certified.
+[CI37 PASS](continuation/BROWSER_CI_37_RESULT.json) exact application through slice 50, 28 retained, 7 operational, 5 scale, 8 multi groups, three server oracles, ten actual images. [Owner observations](continuation/P6_R4_OWNER_OBSERVATIONS_2026-12-07.md): preserved tick 15 and populated basemap at screenshot scope; exact build, repeated reliability, physical and aesthetic acceptance remain open. R4 paused for design discovery, not passed. [Prior slice chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/4ebb3ddda91e4149a2354a8a25aa96ef357aa127/docs/PROJECT_STATUS_CURRENT.md) retained. Original earned cells unchanged. P1–P6 16/23 = 69.6% derived aggregate; P0 separate. [Blueprint](specification/PINNACLE_PRODUCT_BLUEPRINT.md) proposes 60/40 original/incremental excellence and 41.7% illustrative expanded acceptance at zero accepted E exits. Historical proposal before D244 adoption; current ledger below. No material P7 scope or release certified.
 
 ## Completion governance
 
-The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) controls rebaselining. Maintain original accepted exit counts and archived score versions. For any proposed new scope, publish criteria, evidence mapping, weights and baseline bridge before adoption; record explicit owner decision before treating a weighted aggregate as official. Report original acceptance, approved excellence acceptance if adopted, weighted consolidated acceptance, source progress and verification separately; until adoption show proposed figures only. No double credit or invented partial points. Current proposed framework remains E1–E8 at 0 accepted, 60/40 weighting and illustrative 41.7%; original P1–P6 16/23 and P0 18/20 unchanged. No official expansion adopted by this governance change.
+The [permanent protocol](continuation/PROTOCOL.md#acceptance-and-scope-evolution) controls rebaselining. Maintain original accepted exit counts and archived score versions. For any proposed new scope, publish criteria, evidence mapping, weights and baseline bridge before adoption; record explicit owner decision before treating a weighted aggregate as official. Report original acceptance, approved excellence acceptance if adopted, weighted consolidated acceptance, source progress and verification separately; until adoption show proposed figures only. No double credit or invented partial points. Historical pre-D244 framework had zero whole E exits and illustrative 41.7%; D244 adopts the granular 60/40 measurement below. Original P1–P6 16/23 and P0 18/20 unchanged.
 
 ## Current Pinnacle implementation checkpoint
 
 [Migration checkpoint](continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) consolidates slices 51–56, verified through CI46. CI38 benchmark relay gap and CI40 viewport failure consumed and corrected in CI39/CI41 respectively. CI46: 48 retained/operational groups, seven synthetic benchmark segments, three server oracles; 341 px visible map at both tested viewports; two actual analytics captures reviewed. Positive cost/recovery paths, human interaction, physical offline/integrated acceptance, live routing and release remain open. No new original or excellence credit. [Prior chronology](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/0e05e1ff77a332d4c5f4b19dcea84dbccbdf3d1f/docs/PROJECT_STATUS_CURRENT.md) retained in Git.
 
 Slice 57 source consolidation: [analytics review](engineering/PINNACLE_ANALYTICS_REVIEW_SLICE_56.md#slice-57--positive-review-consolidation) adds targeted evidence navigation and positive-path assertions in the existing multi-stop fixture. Runtime pending; scores unchanged.
+
+## D244 uniform accountability v1.0
+
+Adopted 8 December 2026. This section is the sole live Pinnacle acceptance ledger. D244 adopts measurement, not new material scope or changed original criteria. Original 23 P1–P6 exits equally weighted within original track; P0 historical 18/20 outside aggregate. Five activities per E phase, each worth 20% of phase. Only PASS earns fixed full credit; ACTIVE, OPEN, BLOCKED, FAIL, SOURCE_READY earn zero. Invalidated evidence removes affected credit with explicit negative delta. No points for effort, test count, overlapping outcomes or routine documentation. Substantive definition/audit exit requires evidence. Earlier tests only earn incremental credit for distinct D243 outcomes, not original functionality alone. Score is not effort/time estimate or release certification.
+
+**Official combined acceptance: 50.22%.** Original 16/23 = 69.5652%; Pinnacle 8/40 activities, weighted 21.20%. Formula: 60 × original passed/23 + 0.40 × Pinnacle weighted percentage. Each original exit earns 60/23 = 2.60869565 overall pp. Retain full precision; round display only. Original obligations and separate release gate unchanged.
+
+Baseline bridge (original 16/23 throughout): historical illustrative 41.7391% at zero whole E exits; retrospective pre-CI47 49.4191% (Pinnacle 19.2%, seven steps) is +7.68 pp rebaseline, not new delivery. CI47 E7-02 earns +2.00 Pinnacle pp and +0.80 overall pp; current 50.2191%. No new original exit. Full E phases accepted 0/8. Granular progress is not whole-phase signoff.
+
+| Phase | Pinnacle weight | Completed | Phase acceptance | Earned Pinnacle pp | Next step |
+| --- | ---: | ---: | ---: | ---: | --- |
+| E1 Product rationalisation | 10% | 2/5 | 40% | 4.0 | E1-03 |
+| E2 Visual system | 12% | 1/5 | 20% | 2.4 | E2-02 |
+| E3 Frontend foundation | 12% | 0/5 | 0% | 0.0 | E3-01 |
+| E4 Road routing and simulation | 18% | 0/5 | 0% | 0.0 | E4-01 |
+| E5 Dispatch and automation | 18% | 3/5 | 60% | 10.8 | E5-04 |
+| E6 Network and assets | 10% | 0/5 | 0% | 0.0 | E6-01 |
+| E7 Business intelligence | 10% | 2/5 | 40% | 4.0 | E7-03 |
+| E8 Integrated excellence | 10% | 0/5 | 0% | 0.0 | E8-01 |
+
+### Activity ledger
+
+| Activity | Acceptance condition | State | Pinnacle pp / overall pp | Evidence or next action |
+| --- | --- | --- | ---: | --- |
+| E1-01 Requirements mapping | All 106 IDs and clauses mapped, allocation preserved, no unapproved retirement. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md) |
+| E1-02 Interface audit | Inventory controls and 12 routes in five areas, record viewport baseline and overlapping resource navigation. | PASS | 2.00 / 0.80 | [E1 definition](specification/PINNACLE_E1_DEFINITION.md); source at CI47 |
+| E1-03 Workflow rationalisation | Verify integrated navigation/resource simplification retaining links, keys, permissions and custody. | ACTIVE | 2.00 / 0.80 | Next package |
+| E1-04 Matched interaction evidence | Compare representative full tasks, deliberate actions, manual entries, errors and elapsed time; distinguish human vs scripted; meet targets or approved exceptions. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E1-05 Material decisions | Resolve applicable A1–A5 boundaries with owner decisions, mapping and documented holds. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E2-01 Compact map hierarchy | Review actual tower renders at compact widths and active state; 341 px visible at 600 px height, no horizontal page overflow. | PASS | 2.40 / 0.96 | [CI41](continuation/BROWSER_CI_41_RESULT.json) |
+| E2-02 Design primitives | Unify type, spacing, colour, status, focus and reusable controls across five areas; verify representative renders. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-03 Workspace coherence | Inspect actual planning, journey, resource, analytics and settings renders at target widths; resolve hierarchy and overflow issues. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-04 Accessible visual states | Verify contrast, focus, keyboard, zoom and reduced motion against WCAG AA target; document exceptions. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E2-05 Design acceptance | Consolidated owner review of polished screens and explicit resolution of material visual objections. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-01 Shared shell | Prove one shared shell, clock and selection model across changed workspaces without duplicate instances or stale state. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-02 Component boundaries | Separate workspace responsibilities in reviewed stack or approved alternative; no duplicate runtime, route parity. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-03 State continuity | Verify cross-workspace selection, back/forward, deep links, refresh and scoped context. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-04 Failure contracts | Verify stale, cancelled, loading, denied and unavailable responses cannot overwrite or leak current authorised state. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E3-05 Migration and regression | Locked build, changed-workflow regression and non-destructive rollback preserving existing records. | OPEN | 2.40 / 0.96 | Evidence pending |
+| E4-01 Routing admission | Exact approved R0 engine/provider, rights, restrictions, retention and typed directed geometry contract. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E4-02 Geometry and matrix parity | Verify direction, distance, duration, endpoints, profile/version and matrix parity on SA fixture. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E4-03 Path-following movement | Verify cumulative-distance position and completed/remaining path against committed progress; no animation writes. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E4-04 Multi-stop and reroute | Verify versioned road paths through pauses, handover and reroute, conserving leg order and cargo. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E4-05 Degraded and physical routing | Actual bounded provider/device evidence, unknown restrictions fail closed, attribution, no paid fallback. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E5-01 Assisted draft | Read-only draft, input invalidation, explicit publication and unchanged preapproval facts. | PASS | 3.60 / 1.44 | [CI42](continuation/BROWSER_CI_42_RESULT.json) |
+| E5-02 Departure and custody assistance | Exact departure facts, explicit quantity helper, projected custody, stale confirmation clearing, no preapproval mutation. | PASS | 3.60 / 1.44 | [CI43](continuation/BROWSER_CI_43_RESULT.json), [CI45](continuation/BROWSER_CI_45_RESULT.json) |
+| E5-03 Contextual exception recovery | Exact paused assignment, stage-specific repair/delay guidance and no review mutation. | PASS | 3.60 / 1.44 | [CI44](continuation/BROWSER_CI_44_RESULT.json) |
+| E5-04 Automatic preparation | Coalesce authorised read-only refresh/draft triggers, discard stale responses, stop on access loss or unknown result; no unattended material writes. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E5-05 Integrated assisted workflow | Verify restart, idempotency, failure, unserved demand, explicit approval and end-to-end assisted flow with independent oracle. | OPEN | 3.60 / 1.44 | Evidence pending |
+| E6-01 Connected profiles | Unify fleet/workforce/reference entry and exact entity links, reduce duplicate navigation. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-02 Inventory context | Link lot, order, site, reservation and movement facts with conserved quantity and correct cohort. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-03 Identity quality | Consistent invented company, asset and product labels, stable keys and truthful disclosure; no unapproved population change. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-04 Scoped administration | Progressively disclose permitted administration/history; verify role isolation and retained validation. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E6-05 Integrated resource acceptance | Verify filtered counts, selection, export, restart and unchanged legacy data/keys. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E7-01 Service review | Correct outstanding/overdue records, unchanged KPI cohort, empty/unavailable controls fail closed. | PASS | 2.00 / 0.80 | [CI46](continuation/BROWSER_CI_46_RESULT.json) |
+| E7-02 Cost and recovery review | Enabled positive paths open exact evidence and focus, clear confirmation, preserve scope/server facts. | PASS | 2.00 / 0.80 | [CI47](continuation/BROWSER_CI_47_RESULT.json) |
+| E7-03 Outcome-oriented visuals | Verify service/cost/custody/recovery charts, visible grain, denominator, provenance and unknown states. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E7-04 Comparable analysis | Verify aligned scope/time/units, comparison, drill-through and exports; no invented actuals or savings. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E7-05 Integrated intelligence acceptance | Independent reconciliation normal, empty, stale, multi-stop and scale fixtures; accessible actual renders. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-01 Simplicity and usability | Full matched operator tasks demonstrate agreed interaction and entry targets, errors, approvals retained. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-02 Integrated accessibility | Representative keyboard-only workflow, contrast/reflow and reduced motion across five areas. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-03 Target-device performance | Physical scale, resource use, responsiveness and recovery measured on target environment. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-04 Integrated owner review | Latest-source actual walkthrough, preserved data, offline/reconnect, backup/restore and material visual acceptance. | OPEN | 2.00 / 0.80 | Evidence pending |
+| E8-05 Final rehearsals and closure | Two rehearsals, rights/security/packaging checks and separate explicit release decision; no certification by score alone. | OPEN | 2.00 / 0.80 | Evidence pending |
+
+E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 buttons, 68 selects, 47 inputs vs original 36/22/33/88/68/47; 12 retained routes, five areas. Counts are tags, not visible controls or human clicks. Existing E1 viewport evidence and source review identify overlapping fleet/workforce/reference navigation. E1-03 is workflow-wide rationalisation; E6-01 is distinct exact entity-profile acceptance, not double credit. E8 verifies integrated outcomes, not a second award for component tests.
+
+### Current activity and movement
+
+| Field | Current checkpoint |
+| --- | --- |
+| Completed since retrospective baseline | E7-02 positive cost/recovery review, CI47 verified |
+| Current | E1-03 workflow rationalisation |
+| Next | E1-04 interaction evidence; E1-05 decisions; E2-02 design primitives; coordinate distinct E6-01 profile outcomes without blocking independent work |
+| Movement | Original unchanged 69.5652%; Pinnacle 19.20% to 21.20%; overall 49.4191% to 50.2191% (+0.80 pp); separately +7.68 pp rebaseline |
+| Source and verification | Slice 57 hosted verified; no physical test or new JPEG inspection; next package not implemented |
+| R0 and blockers | R0 additional recorded expenditure; human, physical, material routing admission and final release held |
+
+Every continuation or activity reports version, previous/current/delta project, original, Pinnacle and active phase; completed step IDs and earned values; current and ordered next IDs and potential values; failed/open/blocked evidence; commit/receipt; scope changes or rebaseline separately; source vs runtime, R0 and genuine next boundary. If zero movement, show +0.00 pp and why. Keep ledger current at meaningful checkpoints, never invent movement. No routine owner rebuild.

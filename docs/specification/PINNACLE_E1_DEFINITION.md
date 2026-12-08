@@ -171,3 +171,5 @@ The existing browser controller now emits seven bounded E1_BASELINE segments cov
 [Migration checkpoint](../continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) and [CI46 receipt](../continuation/BROWSER_CI_46_RESULT.json) consolidate slices 51–56 and matched technical measurements. Earlier instrumentation status is historical; hosted segments verified, human interaction and material admissions open. E1 not accepted; original obligations and scores unchanged.
 
 Slice 57 source extends the bounded analytics review paths and exact-scope/no-mutation assertions; see [review evidence](../engineering/PINNACLE_ANALYTICS_REVIEW_SLICE_56.md#slice-57--positive-review-consolidation). Fresh runtime and human evidence pending; no admission or score change.
+
+D244 adopts granular measurement only; E1-01/02 passed, E1-03 active, E1-04/05 open at adoption. The [scorecard](../PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) owns current status and weights. A5 illustrative-only wording above is historical; A1–A4 material boundaries remain. CI47 verifies positive analytics review, not human task completion.

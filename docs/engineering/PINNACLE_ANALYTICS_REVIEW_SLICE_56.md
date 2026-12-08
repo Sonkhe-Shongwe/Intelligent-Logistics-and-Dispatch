@@ -14,3 +14,7 @@ Added browser assertions for exact filtered service review, empty/unavailable di
 ## Slice 57 | Positive review consolidation
 
 Cost review now opens and focuses the filtered trip records, clears any prior cost confirmation and scrolls to evidence, rather than merely focusing the mode button. Recovery retains its exact evidence focus. Existing closed two-stop synthetic journey is reused to assert enabled controls, exclusive panes, selected route IDs, two recovery rows, unchanged facility/lot and KPI cohort, unchanged server snapshot facts (tick, orders, trips, multi-routes, recovery, cost versions, stock). Existing cost-save and recovery operations remain unchanged; no new material commands. Source review only; fresh browser execution required. FR-14-01–03 and FR-16-02 remain unchanged; no new original or E1 acceptance credit.
+
+## CI47 verification
+
+[CI47 receipt](../continuation/BROWSER_CI_47_RESULT.json): terminal PASS; M07 positive cost/recovery assertions, exact route evidence, focus, unchanged cohort/server facts. 48 groups, seven E1 segments, three oracles and cleanup verified. Ten capture markers, no fresh visual inspection or physical tests. D244 E7-02 earns 0.80 overall pp; original exits unchanged.

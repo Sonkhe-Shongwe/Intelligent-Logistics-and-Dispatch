@@ -63,3 +63,5 @@ Owner follow-up on 7 December 2026: the functioning application still feels over
 ## As-built refinement checkpoint
 
 [Migration checkpoint](../continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md) records the verified D243 vertical slice: map and clock, contextual inbox, assisted draft, departure/recovery review, explicit quantity assistance and scoped analytics. CI46 preserves prior thresholds; positive cost/recovery paths, human/physical and live-routing acceptance remain held. Five primary areas and original obligations retained.
+
+CI47 subsequently verifies positive cost/recovery paths with unchanged cohort/server facts; [receipt](../continuation/BROWSER_CI_47_RESULT.json). No fresh visual inspection, physical or live-routing claim. D244 accountability is governed by the [scorecard](../PROJECT_STATUS_CURRENT.md).

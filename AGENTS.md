@@ -25,3 +25,5 @@ Exercise autonomy within actual authority. Continue coherent packages without in
 Use the protocol's synchronisation and acceptance rules. Update governing documents when direction changes, not the portable prompt. Report actual implementation and separately earned acceptance, evidence scope, limitations, additional expenditure and next action. No invented evidence, approval, local outcome or acceptance. No historical operation replay.
 
 [Prior full standing instructions](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/a8bc62afc9dbd21fd61188a311c1d498c817664a/AGENTS.md) preserve earlier wording and decision-specific evidence. No new execution authority is granted by reorganising these instructions.
+
+D244: use the [uniform accountability ledger](docs/PROJECT_STATUS_CURRENT.md#d244-uniform-accountability-v10) for every activity. Report previous/current/delta project and active phase, original and Pinnacle scores, completed step IDs and earned values, current and ordered next IDs and potential values, evidence/limitations, source progress, R0 and genuine blocker. No hidden rebaseline or unverified credit.
