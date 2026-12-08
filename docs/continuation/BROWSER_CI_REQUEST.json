@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-46",
-  "source_basis": "54774ca871898d47753050a03d39dfadc7d4ca4f",
-  "source_tree": "b5047a7f0eddff157feb29331bec0c24d3cc463f",
-  "scope": "Pinnacle slice 56 actionable scoped analytics briefing, exact review scope, KPI cohort preservation and empty/unavailable controls; unchanged viewport and first-view thresholds, seven E1 segments, regression checks and synthetic captures. No live provider or owner data.",
+  "request_id": "BROWSER-CI-47",
+  "source_basis": "6a436b31dc94e28174059f88532a7d67eed99e09",
+  "source_tree": "7b31bbeecb0cbf4a3f265986c3c79c4737ca192d",
+  "scope": "Pinnacle slice 57 positive cost/recovery review, exact evidence rows and focus, unchanged cohort and server facts; existing retained viewport, baseline and synthetic regression groups. No live provider or owner data.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

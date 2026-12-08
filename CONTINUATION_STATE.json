@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PINNACLE-SLICE-57-SOURCE",
-    "parent_sha": "e2cd0b29d230ff19fea2d662bf7f89f57e67f147",
+    "id": "PINNACLE-SLICE-57-CI47-REQUEST",
+    "parent_sha": "6a436b31dc94e28174059f88532a7d67eed99e09",
     "date": "2026-12-08",
-    "scope": "Cost/recovery positive review path and read-only exact-scope assertions; runtime pending.",
-    "state": "COMPLETE"
+    "scope": "One existing R0 browser lane requested for positive review consolidation; terminal evidence pending.",
+    "state": "PENDING_VERIFICATION"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -185,7 +185,7 @@
     "id": "PINNACLE-E1-PRODUCT-RATIONALISATION",
     "status": "READY",
     "scope": "Owner direction prioritises high aesthetics, automation, simplicity, road geometry; E1 discovery within D238–D243, no specific material scope, acquisition, automatic material writes or official P7 authority inferred.",
-    "next_action": "Verify slice 57 in one eligible existing browser lane: positive cost/recovery review, exact evidence, focus, scope and no mutation; retain existing checks and assess actual evidence. Then review E1 interface complexity and decision-ready admissions; no CI38–46 or D237/R4 replay.",
+    "next_action": "Reconcile BROWSER-CI-47 exact terminal outcome and review positive cost/recovery evidence, existing regression groups, seven E1 segments and server oracles. Do not replay or issue another lane until consumed. Then review interface complexity and decision-ready admission boundaries.",
     "read": [
       "docs/continuation/PINNACLE_MIGRATION_CHECKPOINT_2026-12-08.md",
       "docs/specification/PINNACLE_E1_DEFINITION.md",
@@ -581,31 +581,25 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-46",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-47",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "54774ca871898d47753050a03d39dfadc7d4ca4f",
-    "source_tree": "b5047a7f0eddff157feb29331bec0c24d3cc463f",
+    "source_basis": "6a436b31dc94e28174059f88532a7d67eed99e09",
+    "source_tree": "7b31bbeecb0cbf4a3f265986c3c79c4737ca192d",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
       "standard_runner": "windows-2025",
       "active_runs_before_request": 0,
-      "official_terms": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
       "logs_only": true
     },
     "prior": {
-      "commit": "54774ca871898d47753050a03d39dfadc7d4ca4f",
+      "commit": "6a436b31dc94e28174059f88532a7d67eed99e09",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
-    },
-    "result": "PASS",
-    "tested_head": "0e05e1ff77a332d4c5f4b19dcea84dbccbdf3d1f",
-    "run_id": 48022560809,
-    "job_id": 147327033328,
-    "receipt": "docs/continuation/BROWSER_CI_46_RESULT.json",
-    "disposition": "PASS_CONSUMED"
+    }
   },
   "milestone_ci": {
     "authority": "D-220",
