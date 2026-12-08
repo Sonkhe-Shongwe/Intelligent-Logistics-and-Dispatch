@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-73",
-  "source_basis": "d68eb48c5ce0c22606b7f5211c47070cf6697eeb",
-  "source_tree": "a3a31f43fac1d35bf463bde8013e75b551c704a8",
-  "scope": "Comparative national-scale lazy reference mount/unmount: retain exact existing full row counts, filters, cross-links, authorisation and exports; verify inactive DOM empty and filter restoration, same ten memory samples, retained full regression and captures. Extra filter roundtrip after fleet sample; later timing/allocations not identical. No new dependencies or physical acceptance.",
+  "request_id": "BROWSER-CI-74",
+  "source_basis": "39ac736da659a4d9d22fa57c9930903d176937d9",
+  "source_tree": "50eddf321119aba9959e7904180f79e2242184b9",
+  "scope": "Comparative national-scale lazy detail lifecycle for 19 planning, inventory and analytics table bodies; current authorised snapshots, counts, history, CSV exports, route filters, access clear and no mutation. Same ten memory probes and retained regression/captures. Added detail navigation after analytics sample; subsequent logout and host allocations not strictly matched. No new dependencies or physical acceptance.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
