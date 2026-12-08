@@ -39,10 +39,10 @@ Use [live state](../../CONTINUATION_STATE.json) for the active task and [scoreca
 | MX-01 | E2-04 actual zoom/control audit held | 0.96 |
 | MX-02–05 | Complete at fixed D244 activity scope | 0 |
 | MX-06 | D245 feasibility approved; native distribution held, CI68/69 synthetic only | 7.20 |
-| MX-07 | Current core publish and partial keyboard/visual evidence; owner/physical/decision gates held | 6.56 |
+| MX-07 | E8-02 accepted CI88; human/owner/physical/decision gates held | 5.76 |
 | Original P3 A/B, P4 D, P5 D, P6 A/B/C | Seven fixed exits outstanding | 18.260869565 |
 
-Combined accepted 67.019130435%; remaining 32.980869565 pp. The memory-efficiency work coordinates existing E8-03/P5-D and routing dependencies, not a new weighted package or changed criterion.
+Combined accepted 67.819130435%; remaining 32.180869565 pp. The memory-efficiency work coordinates existing E8-03/P5-D and routing dependencies, not a new weighted package or changed criterion.
 
 ## Next authorised work
 
@@ -56,7 +56,7 @@ Historical optimisation and verification context follows; this is not the live q
 Historical paired runtime receipts: [CI79](BROWSER_CI_79_RESULT.json), [Integration CI24](INTEGRATION_CI_24_RESULT.json). Both consumed, same application tree; [CI71](BROWSER_CI_71_RESULT.json) and [Integration CI23](INTEGRATION_CI_23_RESULT.json) retained historically. Earlier chronological CI55–71 and D245 transitions are retained at the [immutable pre-audit macro plan](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/5caf2c48c7783503b198088b11b497b4d2bed1ed/docs/continuation/MACRO_EXECUTION_V2.md), with all individual receipts unchanged. No operation replay or score movement.
 
 
-Current presentation priority: demonstration-first D243 follow-up in [experience specification](../specification/MAP_FIRST_EXPERIENCE.md#demonstration-first-refinement-direction). Continue meaningful map-led contextual workflow refinement, no default table overload, keep full audit/operational functionality. CI81 consumed PASS at exact tested revision, including icons and trusted journey context; four actual captures reviewed. First-view planning and location drill hierarchy CI82 consumed PASS, four tower captures reviewed. Independent original dispatch concurrency/fuel acceptance oracles IC25 consumed PASS. Actual browser page zoom CI84 PASS, two screenshots reviewed; CI86 compact navigation and 30/30 focus diagnostics PASS, actual captures reviewed. Continuous read-only five-area keyboard tour at native zoom source ready. No routine owner testing.
+Current presentation priority: demonstration-first D243 follow-up in [experience specification](../specification/MAP_FIRST_EXPERIENCE.md#demonstration-first-refinement-direction). Continue meaningful map-led contextual workflow refinement, no default table overload, keep full audit/operational functionality. CI81 consumed PASS at exact tested revision, including icons and trusted journey context; four actual captures reviewed. First-view planning and location drill hierarchy CI82 consumed PASS, four tower captures reviewed. Independent original dispatch concurrency/fuel acceptance oracles IC25 consumed PASS. Actual browser page zoom CI84 PASS, two screenshots reviewed; CI86 compact navigation and 30/30 focus diagnostics PASS, actual captures reviewed. CI88 continuous read-only five-area keyboard tour at native zoom PASS; E8-02 accepted (+0.80 overall pp). Wider computed control contrast audit source ready for E2-04. No routine owner testing.
 
 
 ## Sequential consolidation exercise

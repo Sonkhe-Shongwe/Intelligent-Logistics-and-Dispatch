@@ -149,7 +149,26 @@ internal static class CiShellBrowser
                     if(parts.Length!=7||parts[0]!=closeRoutes[i]||parts.Skip(1).Any(x=>x is not ("0" or "1")))throw new InvalidOperationException("ZOOM_CLOSE_DIAGNOSTIC_SCHEMA");
                     Console.WriteLine(closePrefix+string.Join(" ",parts));
                 }
+                const string auditPrefix="MX_VISUAL_AUDIT ";
+                var auditExpected=new[]{"intelligence","nav-intelligence","planning","nav-planning","resources","nav-resources","analytics","nav-analytics","recovery","nav-recovery","preview","drivers","demand","diagnostics"};
+                var auditLines=lines.Where(x=>x.StartsWith(auditPrefix,StringComparison.Ordinal)).ToArray();
+                if(auditLines.Length>auditExpected.Length)throw new InvalidOperationException("VISUAL_AUDIT_COUNT");
+                for(var i=0;i<auditLines.Length;i++){
+                    var parts=auditLines[i][auditPrefix.Length..].Split(' ');
+                    if(parts.Length!=20||parts[0]!=auditExpected[i])throw new InvalidOperationException("VISUAL_AUDIT_STAGE");
+                    var values=new int[19];
+                    for(var k=0;k<values.Length;k++)
+                        if(!int.TryParse(parts[k+1],System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out values[k])||values[k]<0||values[k]>10000)
+                            throw new InvalidOperationException("VISUAL_AUDIT_NUMBER");
+                    for(var k=0;k<16;k+=4)
+                        if(values[k+1]>values[k]||(values[k]==0?values[k+3]!=0:values[k+3]<100||values[k+3]>2100))
+                            throw new InvalidOperationException("VISUAL_AUDIT_RANGE");
+                    if(values[0]==0||(parts[0].StartsWith("nav-",StringComparison.Ordinal)&&values[12]+values[14]!=1))
+                        throw new InvalidOperationException("VISUAL_AUDIT_COVERAGE");
+                    Console.WriteLine(auditPrefix+string.Join(" ",parts));
+                }
                 if(child.ExitCode!=0||lines.Count(x=>x=="MX_PAGE_ZOOM_PASS")!=1)throw new InvalidOperationException("NATIVE_ZOOM_ASSERTIONS");
+                if(auditLines.Length!=auditExpected.Length)throw new InvalidOperationException("VISUAL_AUDIT_EVIDENCE");
                 if(closeRecords.Length!=5||closeRecords.Any(x=>!x.EndsWith(" 1 1 1 1 1 1",StringComparison.Ordinal)))throw new InvalidOperationException("ZOOM_CLOSE_EVIDENCE");
                 var tourExpected=new[]{"MX_ZOOM_TOUR_PASS TOWER_PLANNING_PREVIEW","MX_ZOOM_TOUR_PASS RESOURCE_INSPECTION","MX_ZOOM_TOUR_PASS ANALYTICS_DEMAND","MX_ZOOM_TOUR_PASS SETTINGS_READ_ONLY"};
                 var tourActual=lines.Where(x=>x.StartsWith("MX_ZOOM_TOUR_PASS ",StringComparison.Ordinal)).ToArray();

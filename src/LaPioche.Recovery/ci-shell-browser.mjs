@@ -137,6 +137,71 @@ try {
             await command("Input.dispatchKeyEvent",key==="Enter"?{...e,type:"keyDown",text:"\r",unmodifiedText:"\r"}:{...e,type:"rawKeyDown"});
             await command("Input.dispatchKeyEvent",{...e,type:"keyUp"});
         }
+        // Computed contrast census; do not export labels, input values or record identities.
+        // Complex paint/native widgets remain explicit unresolved samples, never silent passes.
+        const auditStages=[];
+        async function visualAudit(tag,focusRequired=false){
+            const counts=await evaluate("("+function(){
+                const color=v=>{const m=v.match(/^rgba?\(([^)]+)\)$/);if(!m)return null;const a=m[1].split(",").map(Number);return a.length===3?[...a,1]:a.length===4?a:null};
+                const lum=v=>v.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+                const ratio=(a,b)=>a&&b&&a[3]===1&&b[3]===1?(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05):null;
+                function paint(e){
+                    const layers=[];
+                    for(let p=e;p;p=p.parentElement){
+                        const s=getComputedStyle(p),a=color(s.backgroundColor);
+                        if(s.backgroundImage!=="none"||Number(s.opacity)!==1||!a)return null;
+                        layers.push(a);if(a[3]===1)break;
+                    }
+                    let bg=[255,255,255,1];
+                    for(const a of layers.reverse())bg=[...a.slice(0,3).map((v,i)=>v*a[3]+bg[i]*(1-a[3])),1];
+                    return bg;
+                }
+                function shown(e){
+                    const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                    return r.width>0&&r.height>0&&r.right>0&&r.left<innerWidth&&s.visibility==="visible"&&!e.closest("[hidden],[inert]")&&e.checkVisibility({opacityProperty:true,visibilityProperty:true});
+                }
+                const groups=Object.fromEntries(["text","field","selected","focus"].map(k=>[k,{n:0,low:0,unknown:0,min:2100}]));
+                const add=(key,v,target)=>{const g=groups[key];if(v===null||!Number.isFinite(v)){g.unknown++;return}g.n++;if(v<target)g.low++;g.min=Math.min(g.min,Math.floor(v*100))};
+                let disabled=0,native=0,unlabelled=0;
+                for(const e of document.querySelectorAll("button,a[href],summary,input:not([type=hidden]),select,textarea")){
+                    if(!shown(e))continue;
+                    if(e.matches(":disabled")||e.closest('[aria-disabled="true"]')){disabled++;continue}
+                    const s=getComputedStyle(e),bg=paint(e),outside=paint(e.parentElement);
+                    if(e.matches('input[type=checkbox],input[type=radio],input[type=range],input[type=color],input[type=file]')){native++;continue}
+                    if(e.matches("input,select,textarea")){
+                        add("text",ratio(color(s.color),bg),4.5);
+                        const border=s.borderTopStyle!=="none"&&parseFloat(s.borderTopWidth)>0?ratio(color(s.borderTopColor),outside):null;
+                        const fill=ratio(bg,outside);
+                        add("field",border===null?fill:fill===null?border:Math.max(border,fill),3);
+                    }else{
+                        const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let node,found=false;
+                        while((node=walker.nextNode())){
+                            if(!node.textContent.trim()||!shown(node.parentElement))continue;
+                            found=true;const t=node.parentElement,ts=getComputedStyle(t);
+                            add("text",ratio(color(ts.color),paint(t)),4.5);
+                        }
+                        if(!found)unlabelled++;
+                    }
+                    if(e.matches('[aria-current="page"],[aria-pressed="true"]')){
+                        const side=e.matches('[aria-current="page"]')?"Left":"Top";
+                        const v=s["border"+side+"Style"]!=="none"&&parseFloat(s["border"+side+"Width"])>0?ratio(color(s["border"+side+"Color"]),bg):null;
+                        add("selected",v,3);
+                    }
+                }
+                const f=document.activeElement;
+                if(f&&shown(f)&&f.matches(":focus-visible")){
+                    const fs=getComputedStyle(f),outer=paint(f.parentElement);
+                    add("focus",fs.outlineStyle!=="none"&&parseFloat(fs.outlineWidth)>0?ratio(color(fs.outlineColor),outer):null,3);
+                }
+                const result=[];
+                for(const k of ["text","field","selected","focus"]){const g=groups[k];result.push(g.n,g.low,g.unknown,g.n?g.min:0)}
+                return [...result,disabled,native,unlabelled];
+            }.toString()+")()");
+            need(Array.isArray(counts)&&counts.length===19&&counts.every(n=>Number.isInteger(n)&&n>=0&&n<=10000),"VISUAL_AUDIT_SCHEMA");
+            console.log("MX_VISUAL_AUDIT "+tag+" "+counts.join(" "));
+            need(counts[0]>0&&(!focusRequired||counts[12]+counts[14]===1),"VISUAL_AUDIT_COVERAGE_"+tag.toUpperCase());
+            auditStages.push(tag);
+        }
         const checks=[["intelligence",["geo-node","tower-plan"]],["planning",["planning-refresh","opt-prepare"]],["resources",["resource-refresh","resource-filter"]],["analytics",["bi-refresh","bi-reset"]],["recovery",["observe"]]];
         await screen("recovery");
         let reflow=0,keyboard=0,controls=0,minText=21;
@@ -158,10 +223,12 @@ try {
             need(sample.reflow,"ZOOM_REFLOW_"+route.toUpperCase());reflow++;
             need(sample.ratios.length>=1&&sample.ratios.every(n=>Number.isFinite(n)&&n>=4.5&&n<=21),"ZOOM_CONTROL_TEXT_"+route.toUpperCase());
             controls+=sample.ratios.length;minText=Math.min(minText,...sample.ratios);
+            await visualAudit(route);
             await key("Tab");
             need(await evaluate('document.activeElement.id==="workspace-nav-return"&&document.activeElement.getBoundingClientRect().width>0&&getComputedStyle(document.activeElement).outlineStyle==="solid"'),"ZOOM_VISIBLE_RETURN_"+route.toUpperCase());
             await key("Enter");
             need(await evaluate('document.activeElement===document.querySelector("#workspace-nav a[aria-current=page]")&&document.getElementById("workspace-menu").getAttribute("aria-expanded")==="true"'),"ZOOM_KEYBOARD_RETURN_"+route.toUpperCase());keyboard++;
+            await visualAudit("nav-"+route,true);
             // Observe the actual trusted link activation after the delegated handler.
             await evaluate('(()=>{window.__zoomActivation={trusted:false,prevented:false};document.addEventListener("click",e=>{window.__zoomActivation={trusted:e.isTrusted,prevented:e.defaultPrevented}},{once:true});})()');
             await key("Enter");
@@ -228,6 +295,7 @@ try {
         await activate("#opt-prepare","PREVIEW");
         await waitExpr(idle+' && !document.getElementById("opt-results").hidden && document.getElementById("opt-strategy-cards").children.length>0',"ZOOM_TOUR_PREVIEW");
         need(await evaluate('!document.getElementById("opt-confirm").checked&&document.getElementById("opt-publish").disabled'),"ZOOM_TOUR_NO_APPROVAL");
+        await visualAudit("preview");
         console.log("MX_ZOOM_TOUR_PASS TOWER_PLANNING_PREVIEW");
         await nextArea("resources","RESOURCES");
         await walk("#resource-mode-driver","DRIVERS");
@@ -237,12 +305,14 @@ try {
         await walk(driverLink,"DRIVER_INSPECT");
         await activate(driverLink,"DRIVER_INSPECT");
         need(await evaluate('document.activeElement.id==="resource-inspect"&&document.getElementById("resource-inspect").value==="driver:"+document.querySelector("#resource-drivers tr:first-child td").textContent'),"ZOOM_TOUR_EXACT_DRIVER");
+        await visualAudit("drivers");
         console.log("MX_ZOOM_TOUR_PASS RESOURCE_INSPECTION");
         await nextArea("analytics","ANALYTICS");
         await walk("#bi-service-review","SERVICE_REVIEW");
         await activate("#bi-service-review","SERVICE_REVIEW");
         need(await evaluate('document.activeElement.id==="bi-order-scope"&&document.getElementById("bi-order-detail").open&&["outstanding","overdue"].includes(document.getElementById("bi-order-scope").value)'),"ZOOM_TOUR_SERVICE_SCOPE");
         await checkIntelligenceOracle("ZOOM_TOUR_ANALYTICS_ORACLE");
+        await visualAudit("demand");
         console.log("MX_ZOOM_TOUR_PASS ANALYTICS_DEMAND");
         await nextArea("recovery","SETTINGS");
         await walk("#recovery details > summary","DIAGNOSTICS");
@@ -251,7 +321,9 @@ try {
         await activate("#recovery details > summary","DIAGNOSTICS_CLOSE");
         need(await evaluate('!document.querySelector("#recovery details").open'),"ZOOM_TOUR_DIAGNOSTICS_CLOSE");
         need(await facts()===tourBefore,"ZOOM_TOUR_SERVER_PARITY");
+        await visualAudit("diagnostics");
         console.log("MX_ZOOM_TOUR_PASS SETTINGS_READ_ONLY");
+        need(auditStages.length===14,"VISUAL_AUDIT_STAGE_COUNT");
         await command("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
         need(await evaluate('(()=>{const s=getComputedStyle(document.getElementById("screen-title"));return matchMedia("(prefers-reduced-motion: reduce)").matches&&s.animationName==="none"&&s.transitionProperty==="none"&&s.scrollBehavior==="auto"})()'),"ZOOM_REDUCED_MOTION");
         await command("Emulation.setEmulatedMedia",{features:[]});
