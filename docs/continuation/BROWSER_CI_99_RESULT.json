@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "request_id": "BROWSER-CI-99",
+  "tested_head": "5b09c526c2168046631e4be03a781c52c5fb43c9",
+  "source_tree": "d591eefdcd28fbfe42cae7246c31f354d63ac78d",
+  "run_id": 48290951954,
+  "job_id": 148257972822,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "job_conclusion": "success",
+  "result": "HOLD",
+  "disposition": "TERMINAL_SUCCESS_DIRECT_REVERSAL_MARKER_NOT_RELAYED",
+  "required_markers": [
+    "FAST_CI_SOURCE 5b09c526c2168046631e4be03a781c52c5fb43c9 tree=d591eefdcd28fbfe42cae7246c31f354d63ac78d request=BROWSER-CI-99",
+    "MX06_STOP_JOIN_JS_PASS assertions=13",
+    "MX06_MANAGED_STOP_JOIN_PASS groups=4",
+    "MX06_PRIVATE_PREVIEW_STOP_JOIN_PASS cases=1 response=synthetic",
+    "MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic",
+    "BROWSER_CI_PASS physical=NOT_RUN independent_process=NOT_RUN"
+  ],
+  "observed_markers": [
+    "FAST_CI_SOURCE 5b09c526c2168046631e4be03a781c52c5fb43c9 tree=d591eefdcd28fbfe42cae7246c31f354d63ac78d request=BROWSER-CI-99",
+    "MX06_STOP_JOIN_JS_PASS assertions=13",
+    "MX06_MANAGED_STOP_JOIN_PASS groups=4",
+    "MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic",
+    "BROWSER_CI_PASS physical=NOT_RUN independent_process=NOT_RUN"
+  ],
+  "missing_markers": [
+    "MX06_PRIVATE_PREVIEW_STOP_JOIN_PASS cases=1 response=synthetic"
+  ],
+  "diagnostic": "Exact CiShellBrowser.cs relays the existing nine-group marker, not the new reversal-specific marker. Exact browser source places the new reversal assertion before the required existing marker, so successful overall browser run is indirect evidence of that case; direct marker gate not satisfied. No replay; correct targeted marker relay in next meaningful source batch.",
+  "scope": "Native JS and managed stop-join markers verified; overall synthetic browser PASS, direct reversal marker evidence held. No actual private records, physical verification or operational routing admission.",
+  "additional_expenditure_zar": 0
+}

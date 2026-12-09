@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-STOP-JOIN-GUARD-CI99-REQUESTED",
-    "parent_sha": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
+    "id": "DOC-AUDIT-2026-12-09-ROUTING-CONSOLIDATION",
+    "parent_sha": "5b09c526c2168046631e4be03a781c52c5fb43c9",
     "date": "2026-12-09",
-    "scope": "Source guard published; V8 assertions pass; CI99 requested on exact source, terminal result pending.",
+    "scope": "Consolidated live documentation and CI99 terminal evidence; criteria/source and existing boundaries preserved.",
     "state": "HELD"
   },
   "phase": {
@@ -182,31 +182,23 @@
     ]
   },
   "task": {
-    "id": "MX06-STOP-JOIN-GUARD-CI",
+    "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
     "status": "HELD",
-    "scope": "Source implementation of conservative retrace/gap guard, arithmetic sums retained, geometry-only read-only private preview. Managed compilation and native browser verification pending.",
-    "next_action": "Reconcile exact BROWSER-CI-99 push run and terminal logs before source changes. Require native Node stop-join assertions=13, managed stop-join groups=4, private preview stop-join cases=1 and retained browser PASS. No repeat or owner test, no actual road admission, no private records or traffic.",
+    "scope": "Application source stop-join guard, CI99 native JS/managed and overall browser success; direct reversal marker not relayed; actual road admission held.",
+    "next_action": "Continue compatible synthetic/application movement and versioned reroute source work; correct direct reversal marker relay in same meaningful package and verify once at exact source. Preserve committed progress, leg order, cargo and all E4 criteria; no replay of CI99. Full-profile admission/duration/external parity, provider/device proof and manual/release held. No new acquisition, Overpass, native Valhalla, provider traffic, D249 refresh or raw publication.",
     "read": [
+      "docs/engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md",
       "docs/engineering/MX_06_STOP_JOIN_APPLICATION_GUARD_2026-12-09.md",
-      "src/LaPioche.Recovery/web/workspace-projections.js",
-      "src/LaPioche.Recovery/workspace-projections.test.mjs",
-      "src/LaPioche.Recovery/DirectedRoutingPreparation.cs",
-      "src/LaPioche.Recovery/web/ui.js",
-      "src/LaPioche.Recovery/ci-shell-browser.mjs",
-      "docs/engineering/MX_06_D256_STOP_CONTINUITY_2026-12-09.md",
-      "docs/PROJECT_STATUS_CURRENT.md"
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/continuation/DOCUMENT_AUDIT_2026-12-09.md"
     ],
     "after": [
-      "D256 owner approval recorded, official BBBike form/help/listing reviewed, exact coordinate fields and XML gzip supported. DNS preflight both hosts failed before HTTP. Native Linux Python 14/14 synthetic/mocked tests PASS 0.153s, actual temporary IO, no live supplier. One job/download unstarted; source app/CI and all criteria unchanged, no spending.",
-      "Owner confirmed BBBike submission and supplied actual gzip. Local bounded XML inspection 281759/2679072 bytes; 12192 elements, 17576 refs; 782 highway ways, 4 complete referenced turn restrictions, 4168 other missing members. Rounded bounds, metadata present, no raw identity publication. Common extent proximity/geometry counts reviewed, no route or parity. One acquisition consumed, CLI retired statically. No new traffic, app changes, CI, acceptance or spending.",
-      "Exact supplied file re-opened and hash matched. Native Python topology diagnostic exit 0: 260 selected ways pre-height/node checks; 2.2m 255 ways/1809 directed edges, 3.5m 247 ways/1782 edges; all 12 endpoint reachability true, eight restricted ways excluded high, 3 of 4 explicit prohibited turns represented, fourth via outside. Incomplete bridge relation no present highway members, unresolved missing relevance. No actual costs, path crossing or parity; no app source, new CI, spending or acceptance.",
-      "Native exact supplied gzip distance diagnostic exit 0, Dijkstra and separate synchronous Bellman-Ford 12/12 exact agreement, path-sum max residual 2.274e-13m, 3/3 projections within 10m, 12/12 planar boundary lower bounds, low four H02 crossings and high six avoidances. Arithmetic choice sums calculated; no route geometry, duration or external parity, omitted roads/profile/stop continuity remain. No app source, CI, new acquisition, spending or acceptance.",
-      "Exact file native ordered-stop diagnostic: initial finiteness assertion revealed unreachable cases; corrected explicit no-path outcomes. Final 8/8 two-search agreement, 5 finite, 3 high C-return unreachable in model, 7 invalid joins, 4/4 synthetic assertions, legacy distance output byte-identical. Missing speed tags 181/255 and 173/247 active ways; no duration. No new acquisition/traffic, app source/CI, spending or acceptance. Next independent application guard review.",
-      "Synthetic movement join guard implemented in managed/JS, private read-only preview holds reversal marker. 142 V8 strict structural assertions passed including 13 new; managed 4 groups and browser reversal case not executed yet. No app operational writes/road admission, CI yet, spending or acceptance.",
-      "CI99 requested once under existing public standard windows-2025 free lane, no active runs before request, logs only. Not yet verified."
+      "D256 actual supplied extract consumed; topology/distance/ordered-stop results indexed, no full road admission or duration/parity.",
+      "CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held).",
+      "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change."
     ],
     "history": {
-      "commit": "5eb7460ab5b5dfc3069407739e572a7de5b67ac7",
+      "commit": "5b09c526c2168046631e4be03a781c52c5fb43c9",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -600,7 +592,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-99",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -626,7 +618,14 @@
       "tested_head": "baf48dd0729e410f6cbc7f02e39aa100a7c6a350",
       "run_id": 48255470514
     },
-    "scope": "D256 stop-join guard: existing native Node projection checks plus 13 join assertions, managed four join groups, private preview reversal hold and retained browser/HTTP regression. No actual private records or provider requests."
+    "scope": "D256 stop-join guard: existing native Node projection checks plus 13 join assertions, managed four join groups, private preview reversal hold and retained browser/HTTP regression. No actual private records or provider requests.",
+    "result": "HOLD",
+    "tested_head": "5b09c526c2168046631e4be03a781c52c5fb43c9",
+    "run_id": 48290951954,
+    "job_id": 148257972822,
+    "receipt": "docs/continuation/BROWSER_CI_99_RESULT.json",
+    "disposition": "TERMINAL_SUCCESS_DIRECT_REVERSAL_MARKER_NOT_RELAYED",
+    "artifacts": 0
   },
   "milestone_ci": {
     "authority": "D-220",
