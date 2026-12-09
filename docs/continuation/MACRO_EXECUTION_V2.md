@@ -74,3 +74,6 @@ Routing-first control follow-up: H02 Muizenberg prioritised on recent independen
 
 
 Public HeiGIT plan/terms text supplied by owner and [reconciled](../engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md); no need to repeat public text request. Confirm current existing account no-billing and quota; exact H02 geometry and proof authority remain held. No manual testing, new CI, source or credit.
+
+
+Owner confirms active free Basic and >=4 Directions; [H02 contract](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md) records geographic reference and exact source request shape. Independent approach geometry and scoped proof held. No repeat account request unless stale, no manual application testing or traffic.

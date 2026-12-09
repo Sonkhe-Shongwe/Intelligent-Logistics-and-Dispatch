@@ -47,3 +47,6 @@ Genuine owner-only prerequisite: from existing account confirm whether Basic rem
 ## Owner-supplied public plan and terms received
 
 [Reconciliation](MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md) supersedes the public-text retrieval blocker only. Current account no-billing/remaining quota, exact H02 endpoints and scoped live proof/retention remain held. Do not request the same public plan or terms again. No manual application test or new traffic.
+
+
+[H02 account and geometry contract](MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md): owner account confirmation received, bridge reference and source request reviewed. Exact approaches, precision and scoped proof remain held. No repeated account request unless stale at actual invocation.

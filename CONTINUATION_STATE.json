@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-HEIGIT-PUBLIC-TERMS-RECONCILED",
-    "parent_sha": "99ffae9f3326883208674c7eb9cc1f63a6a9fe87",
+    "id": "MX06-H02-ACCOUNT-CONFIRMED-GEOMETRY-ANCHOR-CONTRACT",
+    "parent_sha": "e50e5a4ef517d1d3cc542f7c76fe133f27392154",
     "date": "2026-12-09",
-    "scope": "Owner-supplied current public Plans and ToS reconciled; public documentary price/licence evidence resolved, current account and exact geometry/live proof held.",
+    "scope": "Owner confirms existing free entitlement and >=4 directions; published heritage bridge reference point, municipal centreline source metadata and exact source request contract reviewed; approach geometry, dataset terms and live proof held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-CURRENT-ACCOUNT-AND-H02-PROOF-FREEZE",
+    "id": "MX06-H02-INDEPENDENT-APPROACH-GEOMETRY",
     "status": "HELD",
-    "scope": "Public plan/terms evidence received; confirm active Basic/Standard no-billing and remaining quota, independently freeze H02 exact road segment/approaches and scoped rights before distinct proof activation. Manual app testing paused.",
-    "next_action": "Obtain only current account confirmation (active Basic/Standard, no billing/payment method/paid trial/upgrade, sufficient current Directions quota; no key/personal data). Independently freeze H02 geometry and exact request/positive-negative oracle; retain separate explicit activation/credential and retention boundaries. No repeated public terms request or unchanged CI.",
+    "scope": "Owner account prerequisite met at stated time. Obtain narrow independently licensed road-level geometry/approach evidence, freeze exact endpoints/radii/oracle and scoped transient inspection before distinct live proof approval. Preserve all requirements and paused manual testing.",
+    "next_action": "Resolve exact approach geometry via lawful bounded public map-way or municipal centreline inspection with applicable dataset terms; no bulk acquisition. Freeze coordinates, direction, radii and independent crossing oracle, then adapt existing proof transport without replay and request separate live approval. Do not re-request public plan/terms or account confirmation unless stale at actual invocation. No live provider traffic or owner application testing.",
     "read": [
+      "docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md",
       "docs/engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md",
       "docs/engineering/MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md",
@@ -205,10 +206,13 @@
       "Fresh City 2023 indexed warning system evidence, 9 November 2026 incident report directly read, 2 December Elgin project indexed; prioritise H02 first four proposed attempts. No current survey, exact geometry or clearance verification.",
       "Public account plans/terms returned zero readable lines; historical account no-billing only. Genuine owner-only redacted entitlement/terms input required. No live provider request, installation, source or score change.",
       "Owner supplied public Standard/Collaborative/On-premise plan text and ToS 9 December. Standard 0 EUR, 2000/day 40/min Directions; quota excess errors/blocks; ORS CC BY-SA 4.0 and exact attribution, no personal data, one account, terms may change. Public text gap resolved at owner-supplied scope; current authenticated entitlement and remaining quota not supplied.",
-      "Conditional limited versioned reuse appears compatible under licence, no explicit cache expiry in text; no blanket retention/redistribution rights or activation. H02 exact independent geometry remains held. No application source, live traffic, CI or acceptance change."
+      "Conditional limited versioned reuse appears compatible under licence, no explicit cache expiry in text; no blanket retention/redistribution rights or activation. H02 exact independent geometry remains held. No application source, live traffic, CI or acceptance change.",
+      "Owner confirms Basic active, no billing/payment/trial/upgrade, at least four Directions remaining. Entitlement documented at stated time, not independent account audit.",
+      "Heritage indexed bridge coordinate -34.1066583333,18.4687972222 (reference only); City 2.5 m notice and centreline metadata corroborate location/topology source. City dataset-specific terms unreadable; actual approaches not frozen and no layer queries/download.",
+      "Exact ORS v10.1.2 source request keys/units/GeoJSON endpoint reviewed; proposed null-coordinate/radii body deliberately non-executable, ordered crossing oracle and stop rules retained. OSM way-ID hosted availability uncertain; not sole oracle. No code, CI, live calls or score movement."
     ],
     "history": {
-      "commit": "99ffae9f3326883208674c7eb9cc1f63a6a9fe87",
+      "commit": "e50e5a4ef517d1d3cc542f7c76fe133f27392154",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
