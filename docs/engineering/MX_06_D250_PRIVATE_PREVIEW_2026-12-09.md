@@ -33,3 +33,7 @@ CI96 run 48252283970/job 148125367064 at exact source tree: observed restore, ze
 ## Successful-response browser verification preparation
 
 Added successful-response test confined to disposable authenticated Chrome: substitutes invented response only at preview fetch, never activates actual private journal or network. Checks rights, rendering/costs, slider, gap, identity mismatch, unavailable, delayed closure, expiry, navigation clearing and no operational planning mutation. Production UI now captures request selection before token refresh and checks generation, rights, disclosure, visibility and route before sending; rejects response identity mismatch. Exact revised UI, fixture and browser test syntax parsed in V8 (test imports removed in parse wrapper); no actual new browser execution yet. No real private visual claim or acceptance movement.
+
+## Browser lifecycle verification request
+
+BROWSER-CI-97 requested once against exact application tree 6c2ae52400460ef71643b05b88657b36dc27e3a9, source basis 5a527456aaf1cef9617e1be37e65b2acc5fb9dfe. Public repository, active existing workflow and idle lane independently checked; same-day prior official free standard-runner terms retained. Synthetic successful-response substitution stays inside test Chrome. No private data or new provider traffic. Native/browser evidence pending; no additional acceptance credit.

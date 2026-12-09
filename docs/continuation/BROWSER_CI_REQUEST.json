@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-96",
-  "source_basis": "073a4d899808a1c907bf79966f5dd952b2fdc710",
-  "source_tree": "68d972820754d7bbe944293e623778fda3eddf83",
-  "scope": "D250 private routing preview managed 11 grouped synthetic tests, 6 HTTP scope/security tests, native retained browser/server regressions. No actual private records, network routing or broader persistence.",
+  "request_id": "BROWSER-CI-97",
+  "source_basis": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
+  "source_tree": "6c2ae52400460ef71643b05b88657b36dc27e3a9",
+  "scope": "D250 synthetic successful-response browser preview and lifecycle regression groups=9; retained managed 11, HTTP 6 and all server/browser regressions. No actual private records or provider requests.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

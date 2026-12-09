@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D250-BROWSER-PREVIEW-PREPARED",
-    "parent_sha": "5ab5d999b4ab7f3f5fe1f9973c6b6ad31299a970",
+    "id": "MX06-D250-BROWSER-PREVIEW-CI97-REQUESTED",
+    "parent_sha": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
     "date": "2026-12-09",
-    "scope": "Successful synthetic browser response and lifecycle test prepared; stale request guards strengthened; syntax verified, native execution pending.",
-    "state": "READY"
+    "scope": "CI97 exact browser preview lifecycle source frozen and requested once; CI96 consumed.",
+    "state": "CI_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX06-D250-BROWSER-PREVIEW-VERIFY",
-    "status": "READY",
+    "id": "MX06-D250-CI97-RECONCILE",
+    "status": "CI_PENDING",
     "scope": "D250 read-only application-facing pilot preview only. No new traffic, broader storage, operational publication or manual testing.",
-    "next_action": "Verify exact new browser/UI source under one existing public/free idle CI lane; require new synthetic browser marker, retained managed/HTTP and server checks. Actual private record rendering not claimed, no new provider requests, retention expansion or owner application testing. Independent matrix and engine admission remain held.",
+    "next_action": "Resolve actual CI97 run and terminal logs against exact source tree; require MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic, retained managed 11/HTTP 6 and server/browser regression. Correct any actual failure before further CI. Successful real private-data rendering, independent matrix parity and production admission remain unverified. No manual application testing, refresh, network traffic or broader persistence.",
     "read": [
       "src/LaPioche.Recovery/ci-shell-browser.mjs",
       "src/LaPioche.Recovery/web/ui.js",
@@ -273,10 +273,11 @@
       "Public repository and existing active workflow confirmed; queued/in_progress/waiting/pending/requested counts zero. GitHub official runner documentation confirms free standard Windows 2025 public runners. CI96 exact source requested once; terminal result pending.",
       "CI96 run 48252283970, job 148125367064 exact source observed restore/compile 0 warnings/errors, private preview managed 11 groups and HTTP 6 groups PASS, normal operational browser server oracle verified. At observation status completed/success; terminal result not consumed in this checkpoint. Exact Valhalla 3.9.3 matrix/cost factory/truck restriction source review establishes request-costing propagation, second-pass relaxation warning 400, axle-count default mismatch and independent model comparison boundaries. No binary/graph acquisition, provider traffic, owner test or acceptance credit.",
       "CI96 exact terminal PASS attempt 1 with all retained server oracles/cleanup, 11 managed and 6 HTTP groups; consumed. Successful browser rendering remains untested.",
-      "Added disposable authenticated Chrome test-only successful response substitution for rights, costs/geometry, movement, gap, mismatched response, unavailable, delayed close, expiry, navigation and operational nonmutation; no actual private dataset or production bypass. Strengthened pre-send rights/currentness and response identity gates. Exact updated JS syntax parsed in V8; browser test not executed yet."
+      "Added disposable authenticated Chrome test-only successful response substitution for rights, costs/geometry, movement, gap, mismatched response, unavailable, delayed close, expiry, navigation and operational nonmutation; no actual private dataset or production bypass. Strengthened pre-send rights/currentness and response identity gates. Exact updated JS syntax parsed in V8; browser test not executed yet.",
+      "Public repository, active existing workflow and zero queued/in_progress/waiting/pending/requested runs independently checked. Same-day previously verified free public Windows standard-runner terms retained. CI97 exact source requested once; terminal evidence pending."
     ],
     "history": {
-      "commit": "5ab5d999b4ab7f3f5fe1f9973c6b6ad31299a970",
+      "commit": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -670,12 +671,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-96",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-97",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "073a4d899808a1c907bf79966f5dd952b2fdc710",
-    "source_tree": "68d972820754d7bbe944293e623778fda3eddf83",
+    "source_basis": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
+    "source_tree": "6c2ae52400460ef71643b05b88657b36dc27e3a9",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -685,25 +686,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "073a4d899808a1c907bf79966f5dd952b2fdc710",
+      "commit": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-95",
-      "receipt": "docs/continuation/BROWSER_CI_95_RESULT.json",
+      "request_id": "BROWSER-CI-96",
+      "receipt": "docs/continuation/BROWSER_CI_96_RESULT.json",
       "result": "PASS",
-      "tested_head": "6dee5cd92dc95bce9621a7a0a83fdbad53bf998b",
-      "run_id": 48247424715
+      "tested_head": "b233da9796379072b77e7770f1561cd0da98cb2e",
+      "run_id": 48252283970
     },
-    "scope": "D250 private routing preview managed 11 grouped synthetic tests, 6 HTTP scope/security tests, native retained browser/server regressions. No actual private records, network routing or broader persistence.",
-    "result": "PASS",
-    "tested_head": "b233da9796379072b77e7770f1561cd0da98cb2e",
-    "run_id": 48252283970,
-    "job_id": 148125367064,
-    "receipt": "docs/continuation/BROWSER_CI_96_RESULT.json",
-    "disposition": "PASS_CONSUMED_PRIVATE_PREVIEW_SYNTHETIC_MANAGED_HTTP",
-    "artifacts": 0
+    "scope": "D250 synthetic successful-response browser preview and lifecycle regression groups=9; retained managed 11, HTTP 6 and all server/browser regressions. No actual private records or provider requests."
   },
   "milestone_ci": {
     "authority": "D-220",
