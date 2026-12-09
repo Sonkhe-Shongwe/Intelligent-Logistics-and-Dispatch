@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-REROUTE-HISTORY-BROWSER-CI102",
-    "parent_sha": "72096cd85fee25a2e980426ab2b39fb1d1212116",
+    "id": "MX06-ACCEPTANCE-CLOSURE-DECISION-HELD",
+    "parent_sha": "a3f67559049a804174ea48beec54e68ce33a30ba",
     "date": "2026-12-09",
-    "scope": "Bounded revision history and committed next-leg boundary source published; 177 adapted JS assertions PASS, seven managed groups pending; exact-source CI102 requested. No acceptance change.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "CI102 PASS consumed; synthetic history bounded package complete. Acceptance closure reviewed; new ordered-tour hosted feasibility and conditional integration direction proposed, material authority held. No source or score change.",
+    "state": "HELD"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,12 @@
   },
   "task": {
     "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
-    "status": "VERIFICATION_PENDING",
-    "scope": "Bounded synthetic reroute history and committed next-leg start; no operational writes.",
-    "next_action": "Resolve BROWSER-CI-102 exact checkout and terminal logs; require native MX06_REROUTE_HISTORY_JS_PASS assertions=16, MX06_MANAGED_REROUTE_HISTORY_PASS groups=7, retained reroute/stop-join and HTTP/browser regression. Consume once. Actual road admission, duration/parity, provider/device, material writes and manual/release remain held.",
+    "status": "HELD",
+    "scope": "Acceptance-driven MX06 closure; conditional hosted directions-first and bounded whole-tour feasibility proposal, not activated.",
+    "next_action": "Obtain explicit owner decision on A/B in acceptance closure proposal, or owner election to resume consolidated independent physical/visual acceptance. Do not initiate new provider traffic, retention, schema/architecture change, graph acquisition, native execution, CI replay or manual tests without applicable authority. If approved, freeze exact request/validation contract, prepare integrated source design and execute only within separately verified entitlement/transport; preserve E4-02 independent parity and all original criteria.",
     "read": [
+      "docs/engineering/MX_06_ACCEPTANCE_CLOSURE_DECISION_2026-12-09.md",
+      "docs/continuation/BROWSER_CI_102_RESULT.json",
       "docs/engineering/MX_06_REROUTE_HISTORY_2026-12-09.md",
       "docs/engineering/MX_06_MANAGED_REROUTE_2026-12-09.md",
       "docs/engineering/MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md",
@@ -202,10 +204,12 @@
       "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending.",
       "CI100 PASS exact native reroute and direct reversal marker; consumed. Managed counterpart source prepared, pending compile.",
       "CI101 PASS consumed: managed reroute 8 groups and native JS 19; direct reversal and retained HTTP/browser markers verified.",
-      "Bounded revision history and committed next-leg start source prepared; adapted V8 177 PASS, native pending."
+      "Bounded revision history and committed next-leg start source prepared; adapted V8 177 PASS, native pending.",
+      "CI102 exact PASS consumed; bounded synthetic history complete.",
+      "Acceptance closure review: no currently awardable independent exit under material/physical holds; ORS exact continue_straight source reviewed, conditional A/B decision proposed. No further isolated synthetic cycle."
     ],
     "history": {
-      "commit": "b5d9d00c37ecdca8d010d7c07a49990a0c84f61f",
+      "commit": "a3f67559049a804174ea48beec54e68ce33a30ba",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -599,7 +603,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-102",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -625,7 +629,14 @@
       "tested_head": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
       "run_id": 48295341252
     },
-    "scope": "Bounded synthetic revision history and committed next-leg start, 16 native JS assertions and seven managed groups, compact cumulative revision events, retained CI101 compile, reroute and browser/HTTP regression. No actual private records or provider traffic."
+    "scope": "Bounded synthetic revision history and committed next-leg start, 16 native JS assertions and seven managed groups, compact cumulative revision events, retained CI101 compile, reroute and browser/HTTP regression. No actual private records or provider traffic.",
+    "result": "PASS",
+    "tested_head": "a3f67559049a804174ea48beec54e68ce33a30ba",
+    "run_id": 48296975104,
+    "job_id": 148278898084,
+    "receipt": "docs/continuation/BROWSER_CI_102_RESULT.json",
+    "disposition": "PASS_CONSUMED_BOUNDED_SYNTHETIC_REVISION_HISTORY",
+    "artifacts": 0
   },
   "milestone_ci": {
     "authority": "D-220",
