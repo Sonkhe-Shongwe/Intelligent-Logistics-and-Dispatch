@@ -21,3 +21,7 @@ Explicit invalid-data failure mapping, fixed-path null guard and responsive SVG 
 ## Native verification request
 
 BROWSER-CI-96 requested once against application tree 68d972820754d7bbe944293e623778fda3eddf83, source basis 073a4d899808a1c907bf79966f5dd952b2fdc710. Verified public visibility, active existing workflow, all active status counts zero and [official free standard runner terms](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Existing Windows 2025 logs-only lane, no actual private records or routing network. Terminal compilation, synthetic managed/HTTP and retained browser results pending. No full acceptance awarded.
+
+## CI96 partial evidence and independent parity follow-up
+
+CI96 run 48252283970/job 148125367064 at exact source tree: observed restore, zero compiler warnings/errors, managed 11 groups, HTTP 6 groups and normal operational browser server oracle. At observation completed/success; terminal verification not consumed here. [Exact Valhalla matrix source review](MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md) identifies request-costing propagation, fallback and axle-count constraints, without engine acquisition or parity claim. No new application source or CI request, no acceptance credit.

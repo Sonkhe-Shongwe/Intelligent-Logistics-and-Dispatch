@@ -47,3 +47,5 @@ D246 follow-up: A1/A2 existing-core memory observations retained; remaining manu
 
 
 9 December: owner elects routing first; latest Valhalla unchanged and PR6577 unmerged. [Exact ORS v10.1.2 source review](MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md) identifies continuing custom matrix conversion gap and conditional directions-derived cost alternative. Live entitlement/rights and proof activation held. No owner application testing, new acquisition or CI.
+
+D250 [exact independent matrix source review](MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md) establishes request-specific truck costing propagation at release 3.9.3 and documents fallback/axle-count mismatch; distribution/graph/rights and actual comparison remain held. No acquisition or execution.

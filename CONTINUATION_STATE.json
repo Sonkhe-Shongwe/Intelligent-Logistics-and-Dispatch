@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D250-PREVIEW-CI96-REQUESTED",
-    "parent_sha": "073a4d899808a1c907bf79966f5dd952b2fdc710",
+    "id": "MX06-D250-INDEPENDENT-MATRIX-SOURCE-REVIEW-CI96-PENDING",
+    "parent_sha": "b233da9796379072b77e7770f1561cd0da98cb2e",
     "date": "2026-12-09",
-    "scope": "D250 isolated preview source frozen for exact native compile, synthetic reader/HTTP and retained browser regression; CI96 requested once.",
+    "scope": "Independent exact Valhalla matrix source review published; CI96 observed scoped compile/managed/HTTP and normal browser server markers, terminal reconciliation outstanding. Application source and CI request unchanged.",
     "state": "CI_PENDING"
   },
   "phase": {
@@ -187,6 +187,7 @@
     "scope": "D250 read-only application-facing pilot preview only. No new traffic, broader storage, operational publication or manual testing.",
     "next_action": "Resolve actual CI96 run and terminal logs against exact source tree; require compile, MX06_PRIVATE_PREVIEW_PASS groups=11 and MX06_PRIVATE_PREVIEW_HTTP_PASS groups=6 plus existing server/browser checks. Correct actual failures before any subsequent run. Successful actual private browser rendering not yet tested; no owner application testing, refresh, network traffic or expanded persistence. Continue independent parity research only within scope.",
     "read": [
+      "docs/engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md",
       "docs/engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md",
       "src/LaPioche.Recovery/PrivateRoutingPreview.cs",
       "src/LaPioche.Recovery/Program.cs",
@@ -266,10 +267,11 @@
       "CI95 exact source tree and first attempt terminal PASS; job 148109252193 logs confirm restore, 0 warnings/errors, Node 11 additional assertions, managed 6 additional groups, retained server/browser and cleanup. Consumed; no visual/physical/independent-process claim. Prepared consolidated post-pilot integration and independent parity decision; no further traffic, application source, CI or credit.",
       "D250 explicit owner approval recorded; isolated conventional runtime authenticated/CSRF private preview endpoint and control tower disclosure prepared, fixed canonical publish-relative journal, bounded revalidation, profile/graph/age, per-itinerary digest, asymmetric costs, separate leg drawing and discontinuity movement hold. JavaScript syntax parsed; managed and runtime tests not executed. Five synthetic managed groups prepared. No private dataset in Git, new network, persistence or score movement.",
       "Hardened invalid-data exception handling and explicit fixed-path guard; responsive SVG; added synthetic full 12-record journal with read-only hash comparison, age/rights rejection, known height controls, invalid record rejection and existing authenticated HTTP lane checks. 11 managed and 6 HTTP groups prepared, not compiled/run. Public GraphHopper docs free package only car/bike/foot; Valhalla official matrix supports costing options, prior exact distribution and graph holds unresolved. No engine acquisition or additional traffic.",
-      "Public repository and existing active workflow confirmed; queued/in_progress/waiting/pending/requested counts zero. GitHub official runner documentation confirms free standard Windows 2025 public runners. CI96 exact source requested once; terminal result pending."
+      "Public repository and existing active workflow confirmed; queued/in_progress/waiting/pending/requested counts zero. GitHub official runner documentation confirms free standard Windows 2025 public runners. CI96 exact source requested once; terminal result pending.",
+      "CI96 run 48252283970, job 148125367064 exact source observed restore/compile 0 warnings/errors, private preview managed 11 groups and HTTP 6 groups PASS, normal operational browser server oracle verified. At observation status completed/success; terminal result not consumed in this checkpoint. Exact Valhalla 3.9.3 matrix/cost factory/truck restriction source review establishes request-costing propagation, second-pass relaxation warning 400, axle-count default mismatch and independent model comparison boundaries. No binary/graph acquisition, provider traffic, owner test or acceptance credit."
     ],
     "history": {
-      "commit": "073a4d899808a1c907bf79966f5dd952b2fdc710",
+      "commit": "b233da9796379072b77e7770f1561cd0da98cb2e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

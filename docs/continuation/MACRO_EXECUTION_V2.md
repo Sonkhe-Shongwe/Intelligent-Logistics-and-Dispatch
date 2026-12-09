@@ -117,3 +117,5 @@ D250 explicitly approved bounded application-facing private pilot preview. [Sour
 D250 strengthened private preview failure handling and synthetic record/journal/HTTP checks; 11 managed and 6 HTTP groups prepared, not run. Existing free CI next. GraphHopper free HGV not supported by published profile list; Valhalla independent matrix candidate remains distribution/graph held. No new traffic, persistence or credit.
 
 D250 exact preview BROWSER-CI-96 requested once under verified free public standard runner authority. Reconcile terminal compile, managed 11/HTTP 6 and retained browser/server evidence before subsequent CI. No actual private dataset, additional provider traffic, broader retention, owner testing or credit.
+
+D250 CI96 partial scoped markers observed, terminal reconciliation pending. [Exact independent Valhalla matrix source review](../engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md) records truck costing propagation, relaxation/axle-count requirements and unresolved acquisition/parity holds. No change to active CI request or application tree, no extra provider traffic, persistence, manual testing or credit.
