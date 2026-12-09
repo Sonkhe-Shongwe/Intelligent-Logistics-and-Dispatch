@@ -13,3 +13,5 @@
 ## Next
 
 Predeclare a distance-only diagnostic objective and conservative boundary lower bound, exact endpoint splits and H02 traversal/exclusion witness. Implement independently checked directed path solver on this provisional subset with explicit assumptions, compare path sum independently; do not claim optimality over unknown/omitted roads, legal suitability, travel-time estimate, full engine parity or production route admission. Resolve relevant relation/coverage uncertainty and full profile/default semantics; no further acquisition or execution of native engines. E4-01 and E4-02 remain OPEN, potential +2.88 overall pp, earned 0. R0, manual pause and all other acceptance and release holds unchanged.
+
+[Actual bounded distance diagnostic](MX_06_D256_DISTANCE_DIAGNOSTIC_2026-12-09.md): 12/12 Dijkstra/Bellman-Ford agreement and path-sum/boundary checks, low four crossings, high six avoidances. Same provisional graph and local planar objective; full profile/duration/parity not established.

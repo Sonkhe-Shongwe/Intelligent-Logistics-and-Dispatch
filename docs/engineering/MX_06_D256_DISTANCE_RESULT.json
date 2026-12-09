@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "authority": "D256 offline diagnostic",
+  "status": "DISTANCE_DIAGNOSTIC_ONLY",
+  "source_basis": "a8cc2d158a878b4dfb2d8c19a4bbb107042a846e",
+  "source_file_sha256": "016c73cd72c576e26fa17fd12296f98cdfae2641cb8d830e24eff2b0572a7cc5",
+  "source_code": {
+    "path": "proofs/m0/muizenberg_distance_diagnostic.py",
+    "git_blob": "5cacb04ab235f7788d99b3444c9614a55c51898c",
+    "sha256": "5fc188430f00bd2845b657b0f31b5cb13bb125be3cf16153125c38a79f68604c",
+    "execution": "native Linux Python actual exact supplied graph; exit 0"
+  },
+  "objective": "sum of fixed local planar segment lengths, metres",
+  "algorithm_tolerance_m": 0.000001,
+  "snap_distances_m": {
+    "A": 0.004603,
+    "B": 0,
+    "C": 0.004593
+  },
+  "profiles": {
+    "2.2": {
+      "edges": 1809,
+      "cases": {
+        "AB": {
+          "distance_m": 310.706,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 20,
+          "restricted_edges": 12,
+          "crossing_directions": [
+            0
+          ],
+          "rail_probe_clearance_m": 0.005,
+          "avoids_25m": false,
+          "boundary_exit_lower_bound_m": 1987.841,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "BA": {
+          "distance_m": 317.274,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 5.684341886080802e-14,
+          "edge_count": 22,
+          "restricted_edges": 14,
+          "crossing_directions": [
+            1
+          ],
+          "rail_probe_clearance_m": 0.001,
+          "avoids_25m": false,
+          "boundary_exit_lower_bound_m": 1987.841,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "AC": {
+          "distance_m": 146.36,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 2.842170943040401e-14,
+          "edge_count": 14,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 72.017,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2010.494,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "CA": {
+          "distance_m": 305.876,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 25,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 72.017,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2010.494,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "BC": {
+          "distance_m": 273.205,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 25,
+          "restricted_edges": 15,
+          "crossing_directions": [
+            1
+          ],
+          "rail_probe_clearance_m": 0.001,
+          "avoids_25m": false,
+          "boundary_exit_lower_bound_m": 2012.259,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "CB": {
+          "distance_m": 202.711,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 14,
+          "restricted_edges": 4,
+          "crossing_directions": [
+            0
+          ],
+          "rail_probe_clearance_m": 0.005,
+          "avoids_25m": false,
+          "boundary_exit_lower_bound_m": 2012.259,
+          "shorter_than_boundary_exit_bound": true
+        }
+      },
+      "distance_choice_sums_m": {
+        "ABC_RETURN": 889.787,
+        "AB_RETURN": 627.98,
+        "ACB_RETURN": 666.345,
+        "AC_RETURN": 452.236,
+        "SEPARATE_RETURN": 1080.216
+      }
+    },
+    "3.5": {
+      "edges": 1782,
+      "cases": {
+        "AB": {
+          "distance_m": 1097.857,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 2.2737367544323206e-13,
+          "edge_count": 53,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 104.45,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 1987.841,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "BA": {
+          "distance_m": 860.08,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 2.2737367544323206e-13,
+          "edge_count": 36,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 58.049,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 1987.841,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "AC": {
+          "distance_m": 146.36,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 2.842170943040401e-14,
+          "edge_count": 14,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 72.017,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2010.494,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "CA": {
+          "distance_m": 305.876,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 25,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 72.017,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2010.494,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "BC": {
+          "distance_m": 957.531,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 1.1368683772161603e-13,
+          "edge_count": 48,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 58.049,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2012.259,
+          "shorter_than_boundary_exit_bound": true
+        },
+        "CB": {
+          "distance_m": 1204.926,
+          "algorithm_delta_m": 0,
+          "path_sum_delta_m": 0,
+          "edge_count": 68,
+          "restricted_edges": 0,
+          "crossing_directions": [],
+          "rail_probe_clearance_m": 72.017,
+          "avoids_25m": true,
+          "boundary_exit_lower_bound_m": 2012.259,
+          "shorter_than_boundary_exit_bound": true
+        }
+      },
+      "distance_choice_sums_m": {
+        "ABC_RETURN": 2361.264,
+        "AB_RETURN": 1957.938,
+        "ACB_RETURN": 2211.366,
+        "AC_RETURN": 452.236,
+        "SEPARATE_RETURN": 2410.174
+      }
+    }
+  },
+  "duration": "NOT_RUN",
+  "actual_parity": "NOT_RUN",
+  "graph_completeness": "NOT_PROVEN",
+  "new_acquisition": 0,
+  "new_provider_requests": 0,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0,
+  "attribution": "OpenStreetMap contributors, ODbL 1.0; BBBike extract"
+}

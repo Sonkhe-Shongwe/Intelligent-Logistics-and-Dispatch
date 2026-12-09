@@ -170,3 +170,6 @@ D256 actual extract delivered, [actual review](../engineering/MX_06_D256_ACTUAL_
 
 
 D256 actual topology diagnostic 12/12 directed endpoint reachability on provisional conservative graph, [receipt and limits](../engineering/MX_06_D256_TOPOLOGY_DIAGNOSTIC_2026-12-09.md). No costs or parity. Next bounded distance-only diagnostic and explicit boundary/objective review; no acceptance movement.
+
+
+D256 actual distance diagnostic: [receipt and contract](../engineering/MX_06_D256_DISTANCE_DIAGNOSTIC_2026-12-09.md), 12/12 same-graph dual-algorithm agreement and boundary checks, high six avoidances. Not external engine parity. Continue objective/profile and stop continuity analysis or independent authorised work; no new acquisition, scores unchanged.

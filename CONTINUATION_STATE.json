@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D256-ACTUAL-TOPOLOGY-DIAGNOSTIC",
-    "parent_sha": "12b0a09f33957c071c2c2e7bde82aaaf338c2762",
+    "id": "MX06-D256-ACTUAL-DISTANCE-DIAGNOSTIC",
+    "parent_sha": "a8cc2d158a878b4dfb2d8c19a4bbb107042a846e",
     "date": "2026-12-09",
-    "scope": "Exact supplied graph topology analysed; 12/12 ordered endpoint reachability on conservative subset. Height exclusions, turn rules and limitations recorded. Costs and full admission held.",
+    "scope": "Exact graph provisional distance-only calculations, 12/12 dual-algorithm and path-sum/boundary checks; low four bridge witnesses/high six avoidances. Full profile/duration/parity held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,15 +182,15 @@
     ]
   },
   "task": {
-    "id": "MX06-D256-BOUNDED-DISTANCE-REFERENCE",
+    "id": "MX06-D256-OBJECTIVE-AND-PROFILE-RECONCILIATION",
     "status": "HELD",
-    "scope": "Actual provisional topology diagnostic complete; 12/12 reachable, height exclusions verified at graph scope; no cost, completeness or parity.",
-    "next_action": "Predeclare distance-only diagnostic objective and conservative boundary lower bound, exact endpoint split and H02 crossing/avoidance checks; implement and independently check provisional directed path solver on supplied common-area graph. Do not claim full profile, legal access, optimality over missing edges or actual duration/engine parity. Resolve relevant relation/coverage and tolerance gates. No new acquisition, Overpass, native Valhalla, live routing, D249 refresh, owner manual test or raw publication.",
+    "scope": "Actual 12 directed planar distances calculated and independently algorithm-checked on same conservative graph, not provider parity or production admission.",
+    "next_action": "Resolve applicable omitted in-area roads/restrictions and relevant incomplete relations, shared endpoint stop/heading continuity and full vehicle profile applicability; reconcile distance-only objective with fastest provider, establish justified duration/reference tolerance or scope decision without waiving E4. Do not re-read private pilot or assume freshness, no new acquisition, native Valhalla, Overpass, provider requests, manual app tests or raw publication. If material parity boundary persists, continue independently authorised application work.",
     "read": [
+      "docs/engineering/MX_06_D256_DISTANCE_DIAGNOSTIC_2026-12-09.md",
+      "docs/engineering/MX_06_D256_DISTANCE_RESULT.json",
+      "proofs/m0/muizenberg_distance_diagnostic.py",
       "docs/engineering/MX_06_D256_TOPOLOGY_DIAGNOSTIC_2026-12-09.md",
-      "docs/engineering/MX_06_D256_TOPOLOGY_RESULT.json",
-      "proofs/m0/muizenberg_topology_diagnostic.py",
-      "docs/engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md",
       "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
       "docs/engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md",
       "docs/PROJECT_STATUS_CURRENT.md"
@@ -198,10 +198,11 @@
     "after": [
       "D256 owner approval recorded, official BBBike form/help/listing reviewed, exact coordinate fields and XML gzip supported. DNS preflight both hosts failed before HTTP. Native Linux Python 14/14 synthetic/mocked tests PASS 0.153s, actual temporary IO, no live supplier. One job/download unstarted; source app/CI and all criteria unchanged, no spending.",
       "Owner confirmed BBBike submission and supplied actual gzip. Local bounded XML inspection 281759/2679072 bytes; 12192 elements, 17576 refs; 782 highway ways, 4 complete referenced turn restrictions, 4168 other missing members. Rounded bounds, metadata present, no raw identity publication. Common extent proximity/geometry counts reviewed, no route or parity. One acquisition consumed, CLI retired statically. No new traffic, app changes, CI, acceptance or spending.",
-      "Exact supplied file re-opened and hash matched. Native Python topology diagnostic exit 0: 260 selected ways pre-height/node checks; 2.2m 255 ways/1809 directed edges, 3.5m 247 ways/1782 edges; all 12 endpoint reachability true, eight restricted ways excluded high, 3 of 4 explicit prohibited turns represented, fourth via outside. Incomplete bridge relation no present highway members, unresolved missing relevance. No actual costs, path crossing or parity; no app source, new CI, spending or acceptance."
+      "Exact supplied file re-opened and hash matched. Native Python topology diagnostic exit 0: 260 selected ways pre-height/node checks; 2.2m 255 ways/1809 directed edges, 3.5m 247 ways/1782 edges; all 12 endpoint reachability true, eight restricted ways excluded high, 3 of 4 explicit prohibited turns represented, fourth via outside. Incomplete bridge relation no present highway members, unresolved missing relevance. No actual costs, path crossing or parity; no app source, new CI, spending or acceptance.",
+      "Native exact supplied gzip distance diagnostic exit 0, Dijkstra and separate synchronous Bellman-Ford 12/12 exact agreement, path-sum max residual 2.274e-13m, 3/3 projections within 10m, 12/12 planar boundary lower bounds, low four H02 crossings and high six avoidances. Arithmetic choice sums calculated; no route geometry, duration or external parity, omitted roads/profile/stop continuity remain. No app source, CI, new acquisition, spending or acceptance."
     ],
     "history": {
-      "commit": "12b0a09f33957c071c2c2e7bde82aaaf338c2762",
+      "commit": "a8cc2d158a878b4dfb2d8c19a4bbb107042a846e",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
