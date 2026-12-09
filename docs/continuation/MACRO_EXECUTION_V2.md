@@ -91,3 +91,5 @@ D247 H02 actual owner receipt OK/4 validated reconciled, consumed/disarmed. [Res
 D248 approved provider-independent preparation; [directed synthetic snapshot/preview](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md) implemented in projection source, V8 adapted regression verified. Managed contract and native verification next; no new traffic, persistence, manual testing or credit.
 
 D248 managed typed in-memory snapshot and fingerprint-bound movement prepared; JS fuel cents parity and sparse input corrected, 118 adapted assertions PASS. [Evidence](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md). Native/managed CI pending; no live traffic, persistence or credit.
+
+D248 exact source BROWSER-CI-94 requested once, verified public/free eligibility and no active run. Consume actual terminal result before next source change or CI request. No provider traffic, persistence, manual testing or acceptance credit.

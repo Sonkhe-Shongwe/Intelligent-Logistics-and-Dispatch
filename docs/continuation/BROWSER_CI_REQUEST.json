@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-93",
-  "source_basis": "67e589289279ba009d14f1db4a1964aaccacebda",
-  "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
-  "scope": "Decision-first dispatch preview spacing, retained exact provenance and accepted basis, stronger desktop first-view headroom target, seven scripted task records and retained regression/accessibility checks.",
+  "request_id": "BROWSER-CI-94",
+  "source_basis": "5126a4a2857052e4eca8f79d547b3392babe94e1",
+  "source_tree": "c9b618e5a2bd4f8ae3479f6f3543f529c8cde0cf",
+  "scope": "D248 native Node retained and 41 new assertions, compiled managed directed routing preparation 10 grouped fixture checks, existing synthetic browser/server regression. No active road provider, new dependency, persistence, owner testing or acceptance claim.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D248-MANAGED-PREPARATION-SOURCE",
-    "parent_sha": "bad6abce2ff2b3072ca25467ae400270eb8a140f",
+    "id": "MX06-D248-BROWSER-CI94-REQUESTED",
+    "parent_sha": "5126a4a2857052e4eca8f79d547b3392babe94e1",
     "date": "2026-12-09",
-    "scope": "Managed synthetic-only immutable directed preparation added, JS rounding aligned and sparse input fixed, 118 adapted assertions pass; managed compilation and native suite pending existing CI.",
-    "state": "READY"
+    "scope": "D248 exact source tree frozen for native JS, managed and existing synthetic browser regression; CI94 requested once under existing free public runner authority.",
+    "state": "CI_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX06-D248-NATIVE-VERIFICATION",
-    "status": "READY",
-    "scope": "Provider-independent source preparation only; managed snapshot, cost and committed movement seam with synthetic CI oracle. No active provider, schema, storage or publication.",
-    "next_action": "Verify exact source via one existing free Browser CI lane, consume terminal receipt; resolve compilation/runtime defects before further routing integration. No new live traffic, persistence or owner application testing.",
+    "id": "MX06-D248-CI94-RECONCILE",
+    "status": "CI_PENDING",
+    "scope": "Consume exact BROWSER-CI-94 terminal result; no concurrent request, owner test, live routing or persistent reuse.",
+    "next_action": "Resolve exact CI94 request commit/run, inspect actual terminal job logs and source tree, verify native JS 41 new assertions and MX06_MANAGED_DIRECTED_PREPARATION_PASS groups=10 plus retained browser/server evidence and cleanup; reconcile any failure before a new run. No credit before full acceptance, no new provider traffic or persistence.",
     "read": [
       "src/LaPioche.Recovery/DirectedRoutingPreparation.cs",
       "src/LaPioche.Recovery/CiSynthetic.cs",
@@ -228,10 +228,11 @@
       "Owner screenshot shows START and exact D247 source SHA, OK / REVIEW_REQUIRED, reserved 4, validated 4, required attribution/licence. Pinned launcher sequence entails low traverse/high avoid in each direction and consistent graph identity; scope bounded owner-reported, no raw payload or billing audit. D247 consumed/disarmed. No E4-01 full admission yet.",
       "Source seam audit: IntelligentDispatch.cs uses fictional round-trip integer km; JourneySimulation.cs derives metres from committed km and equal leg time; workspace-projections.js has synthetic-only typed paths. Proposed provider-independent immutable directed legs, same-response costs/geometry, versioned snapshot and bounded sparse candidate acquisition, independent coverage/parity and retention decision. No app source, CI or additional traffic.",
       "D248 explicit owner approval recorded. Synthetic-only direction/profile/snapshot/graph/age/budget and cost/path contract plus preview movement composed with existing itinerary projection; revised JS executed in V8 adapted regression, 116 checks passed (39 new). Initial missing eligibility metadata defect corrected. Native Node/.NET/browser not run. No active application behavior, records, provider calls, CI or credit.",
-      "Native Node sandbox present but raw GitHub DNS unavailable; no native test result. Managed synthetic-only directed arc/context/snapshot contract added with SHA256 content fingerprint, defensive copies, exact ordered costs and committed progress; 10 grouped managed CI checks prepared, not run. JS sparse-input and nearest-cent rounding fixes; 118 actual adapted V8 assertion calls PASS. No active runtime behavior, provider input, persistence or score change."
+      "Native Node sandbox present but raw GitHub DNS unavailable; no native test result. Managed synthetic-only directed arc/context/snapshot contract added with SHA256 content fingerprint, defensive copies, exact ordered costs and committed progress; 10 grouped managed CI checks prepared, not run. JS sparse-input and nearest-cent rounding fixes; 118 actual adapted V8 assertion calls PASS. No active runtime behavior, provider input, persistence or score change.",
+      "Public repository and active existing workflow independently verified; queried queued/in_progress/waiting/pending/requested counts all zero. Official GitHub standard public hosted runners free; existing logs-only Windows lane, unchanged workflow. BROWSER-CI-94 exact source requested once, terminal result pending."
     ],
     "history": {
-      "commit": "bad6abce2ff2b3072ca25467ae400270eb8a140f",
+      "commit": "5126a4a2857052e4eca8f79d547b3392babe94e1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -621,12 +622,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-93",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-94",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "67e589289279ba009d14f1db4a1964aaccacebda",
-    "source_tree": "be5ae961f159122d7409785be301a1f8eed60046",
+    "source_basis": "5126a4a2857052e4eca8f79d547b3392babe94e1",
+    "source_tree": "c9b618e5a2bd4f8ae3479f6f3543f529c8cde0cf",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -636,24 +637,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "67e589289279ba009d14f1db4a1964aaccacebda",
+      "commit": "5126a4a2857052e4eca8f79d547b3392babe94e1",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-92",
-      "receipt": "docs/continuation/BROWSER_CI_92_RESULT.json",
+      "request_id": "BROWSER-CI-93",
+      "receipt": "docs/continuation/BROWSER_CI_93_RESULT.json",
       "result": "PASS",
-      "tested_head": "2006f1ccd05f7e9e694094ff2038eb07e5354e16",
-      "run_id": 48127502747
+      "tested_head": "96ef7e8a59264262c65554b452c3d64dc33d6137",
+      "run_id": 48129216559
     },
-    "scope": "Decision-first dispatch preview spacing, retained exact provenance and accepted basis, stronger desktop first-view headroom target, seven scripted task records and retained regression/accessibility checks.",
-    "result": "PASS",
-    "tested_head": "96ef7e8a59264262c65554b452c3d64dc33d6137",
-    "run_id": 48129216559,
-    "job_id": 147700519589,
-    "receipt": "docs/continuation/BROWSER_CI_93_RESULT.json",
-    "disposition": "PASS_CONSUMED_DECISION_HEADROOM"
+    "scope": "D248 native Node retained and 41 new assertions, compiled managed directed routing preparation 10 grouped fixture checks, existing synthetic browser/server regression. No active road provider, new dependency, persistence, owner testing or acceptance claim."
   },
   "milestone_ci": {
     "authority": "D-220",
