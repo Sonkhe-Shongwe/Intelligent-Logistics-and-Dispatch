@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D249-PRIVATE-REVIEW-CI95-CONSUMED",
-    "parent_sha": "6dee5cd92dc95bce9621a7a0a83fdbad53bf998b",
+    "id": "MX06-D250-PRIVATE-PREVIEW-SOURCE",
+    "parent_sha": "72490475b1723556e3ec0fbd0f449f99f6837b9b",
     "date": "2026-12-09",
-    "scope": "Private owner review OK/12/8 and exact CI95 PASS reconciled. Both operations consumed; actual pilot read-side and synthetic ordered plan verified within scope. Post-pilot bounded integration/admission and independent parity decision prepared.",
-    "state": "HELD"
+    "scope": "D250 approval recorded; isolated authenticated private preview source prepared, JavaScript syntax checked; native/managed verification and actual owner-local data use pending.",
+    "state": "READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,16 @@
     ]
   },
   "task": {
-    "id": "MX06-POST-PILOT-ADMISSION-AND-PARITY-DECISION",
-    "status": "HELD",
-    "scope": "Verified private pilot and synthetic ordered binding. No further owner verification, traffic or operational retention approved; propose isolated local preview integration using existing records within D249 freshness/rights, without changing operational DB, and independent parity investigation retaining all criteria.",
-    "next_action": "Continue provider-independent preparation and independent oracle design. Obtain specific approval before enabling an application-facing isolated private pilot preview beyond current source-preparation scope or widening data use; no production admission or operational schema. Establish independently verified full directed reference costs (do not rely on unsupported custom matrix options or same-response sums); if material equivalence is proposed obtain explicit criterion decision, never waive. Do not refresh expired records, repeat pilot/review/CI or resume manual application testing. Full E4 and P3 criteria remain.",
+    "id": "MX06-D250-PREVIEW-NATIVE-VERIFICATION",
+    "status": "READY",
+    "scope": "D250 read-only application-facing pilot preview only. No new traffic, broader storage, operational publication or manual testing.",
+    "next_action": "Review exact source, strengthen synthetic record and security/browser tests, then one existing verified-R0 native CI lane; consume terminal result. Continue independent parity investigation without graph acquisition or provider traffic. Actual private dataset may be expired; no refresh or manual application testing. Full acceptance remains held.",
     "read": [
+      "docs/engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md",
+      "src/LaPioche.Recovery/PrivateRoutingPreview.cs",
+      "src/LaPioche.Recovery/Program.cs",
+      "src/LaPioche.Recovery/web/index.html",
+      "src/LaPioche.Recovery/web/ui.js",
       "docs/engineering/MX_06_D249_POST_PILOT_ADMISSION_REVIEW_2026-12-09.md",
       "docs/engineering/MX_06_D249_PRIVATE_REVIEW_RESULT_2026-12-09.json",
       "docs/continuation/BROWSER_CI_95_RESULT.json",
@@ -258,10 +263,11 @@
       "Read-only private reviewer added, exact Python sandbox 9/9 unittest methods PASS in 0.067s; SHA256 ae251763f691e6430481ace7a854bd4a6eefe40bbcec9452d0e1c378e4f45f16, blob 07abb6d12b52e9eb5cec921fe37427612ca73cdd. Actual temporary filesystem tests use injected fixture revalidator, not full pinned normaliser integration or actual private dataset. Checks exact journal, claims/receipt, canonical bytes, size/link, graph, time, eight in-memory itinerary totals and read-only behaviour. Actual CLI reconstructs retained fields for pinned normaliser/H02 structural revalidation; original live record digest ledger absent, no historical authenticity or independent matrix parity claim. No traffic or new records.",
       "Verified public repo, active existing browser workflow, queued/in_progress/waiting/pending/requested all zero; same-day verified free standard Windows runner terms retained. Requested BROWSER-CI-95 exact source once, no private records or network. Terminal evidence pending.",
       "Owner screenshot shows read-only reviewer command and OK, 12 records checked, age eligible true, 8 private choice sums, independent_matrix_parity false, 0 requests/writes. Receipt source SHA denotes original pilot not reviewer HEAD; bounded owner-reported PASS, not remote inspection, original authenticity or independent cost comparison. No repeat needed.",
-      "CI95 exact source tree and first attempt terminal PASS; job 148109252193 logs confirm restore, 0 warnings/errors, Node 11 additional assertions, managed 6 additional groups, retained server/browser and cleanup. Consumed; no visual/physical/independent-process claim. Prepared consolidated post-pilot integration and independent parity decision; no further traffic, application source, CI or credit."
+      "CI95 exact source tree and first attempt terminal PASS; job 148109252193 logs confirm restore, 0 warnings/errors, Node 11 additional assertions, managed 6 additional groups, retained server/browser and cleanup. Consumed; no visual/physical/independent-process claim. Prepared consolidated post-pilot integration and independent parity decision; no further traffic, application source, CI or credit.",
+      "D250 explicit owner approval recorded; isolated conventional runtime authenticated/CSRF private preview endpoint and control tower disclosure prepared, fixed canonical publish-relative journal, bounded revalidation, profile/graph/age, per-itinerary digest, asymmetric costs, separate leg drawing and discontinuity movement hold. JavaScript syntax parsed; managed and runtime tests not executed. Five synthetic managed groups prepared. No private dataset in Git, new network, persistence or score movement."
     ],
     "history": {
-      "commit": "6dee5cd92dc95bce9621a7a0a83fdbad53bf998b",
+      "commit": "72490475b1723556e3ec0fbd0f449f99f6837b9b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -291,7 +297,7 @@
     "private_review_status": "PASS_BOUNDED_OWNER_REPORTED_READ_SIDE"
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {

@@ -1791,6 +1791,7 @@ function downloadCsv(headers,rows,name){
     const a=document.createElement("a");a.href=url;a.download=name+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function clear(){
+    clearPilot();$("pilot-rights").checked=false;
     clearAnalytics();clearDirectory();clearFleet();clearCustomers();clearInventory();clearResources();clearPlanning();clearGeography();clearSimulation();
     for(const id of ["stock","cursor","tick",...ids.map(x=>"event-"+x)])$(id).textContent="—";
     $("state").textContent="No local state read yet";$("fixture-progress").value=0;$("fixture-progress-label").textContent="No authorised state";
@@ -2103,4 +2104,67 @@ if(inventoryEnabled){
         submitMovement("/api/inventory/W1/operation",{id:crypto.randomUUID(),kind:$("settle-kind").value,consignment:$("settle-consignment").value,cases:Number($("settle-cases").value)},"settle-cases");
     });
 }
+
+let pilotPreview=null,pilotTimer=null,pilotGeneration=0;
+function clearPilot(message="Not loaded. Existing records expire for preview after 24 hours."){
+    pilotGeneration++;clearTimeout(pilotTimer);pilotTimer=null;pilotPreview=null;
+    $("pilot-result").hidden=true;$("pilot-comparisons").replaceChildren();$("pilot-geometry").replaceChildren();
+    $("pilot-position").value="0";$("pilot-position").disabled=true;$("pilot-movement").textContent="";
+    $("pilot-profile-detail").textContent="";$("pilot-expiry").textContent="";$("pilot-status").textContent=message;
+}
+function renderPilotPosition(){
+    const p=pilotPreview;if(!p)return;
+    if(Date.now()>=p.expiry){clearPilot("Private records expired. No refresh or fallback.");return;}
+    const svg=$("pilot-geometry");svg.querySelector("[data-pilot-marker]")?.remove();
+    if(!p.data.continuous){$("pilot-movement").textContent="Snapped leg endpoints differ. Movement held; no connector invented.";return;}
+    const legs=p.data.legs,total=legs.reduce((sum,l)=>sum+l.cumulativeMm.at(-1),0);
+    const target=Math.round(total*Number($("pilot-position").value)/1000);
+    let remainder=target,leg=legs[0];
+    for(const candidate of legs){leg=candidate;if(remainder<=leg.cumulativeMm.at(-1))break;remainder-=leg.cumulativeMm.at(-1);}
+    const m=leg.cumulativeMm,g=leg.geometry;let i=m.findIndex(n=>n>=remainder);if(i<0)i=m.length-1;
+    let point=g[i];
+    if(i>0&&m[i]!==remainder){const f=(remainder-m[i-1])/(m[i]-m[i-1]);point=g[i-1].map((n,k)=>n+(g[i][k]-n)*f);}
+    const [x,y]=p.project(point),marker=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    marker.setAttribute("cx",x);marker.setAttribute("cy",y);marker.setAttribute("r","6");marker.setAttribute("fill","#d97706");marker.setAttribute("stroke","currentColor");marker.setAttribute("data-pilot-marker","");svg.append(marker);
+    $("pilot-movement").textContent="Preview position: "+(target/1000000).toFixed(3)+" / "+(total/1000000).toFixed(3)+" km. Not committed journey progress.";
+}
+function showPilot(data){
+    const expiry=Date.parse(data.expiresUtc);
+    if(!Number.isFinite(expiry)||expiry<=Date.now()||!Array.isArray(data.legs)||!data.legs.length||!Array.isArray(data.comparisons)||data.comparisons.length!==5||typeof data.planBinding!=="string")throw Error("Pilot unavailable");
+    const points=data.legs.flatMap(l=>l.geometry);let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    for(const [x,y] of points){if(!Number.isFinite(x)||!Number.isFinite(y))throw Error("Pilot geometry");minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+    const k=Math.cos((minY+maxY)/2*Math.PI/180),scale=Math.min(590/Math.max((maxX-minX)*k,1e-9),250/Math.max(maxY-minY,1e-9));
+    const project=([x,y])=>[320+(x-(minX+maxX)/2)*k*scale,150-(y-(minY+maxY)/2)*scale];
+    const svg=$("pilot-geometry");svg.replaceChildren();
+    for(const leg of data.legs){
+        const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");line.setAttribute("points",leg.geometry.map(p=>project(p).join(",")).join(" "));line.setAttribute("fill","none");line.setAttribute("stroke","currentColor");line.setAttribute("stroke-width","3");svg.append(line);
+    }
+    $("pilot-comparisons").replaceChildren();
+    for(const comparison of data.comparisons){
+        const row=document.createElement("tr");for(const value of [comparison.label,(comparison.metres/1000).toFixed(3),(comparison.seconds/60).toFixed(2)]){const cell=document.createElement("td");cell.textContent=value;row.append(cell);}$("pilot-comparisons").append(row);
+    }
+    pilotPreview={data,expiry,project};
+    $("pilot-profile-detail").textContent=(data.profile===0?"2.2":"3.5")+" m height · 6 m length · 2 m width · 3.5 t gross · 2 t axle · no hazmat. Fictional test signature.";
+    $("pilot-expiry").textContent="Preview eligibility ends "+new Date(expiry).toLocaleString()+". No automatic renewal.";
+    $("pilot-status").textContent="Private pilot estimates loaded. No operational publication.";
+    $("pilot-result").hidden=false;$("pilot-position").disabled=!data.continuous;renderPilotPosition();
+    pilotTimer=setTimeout(()=>clearPilot("Private records expired. No refresh or fallback."),Math.max(0,expiry-Date.now()));
+}
+if(inventoryEnabled){
+    $("pilot-load").addEventListener("click",()=>action(async()=>{
+        clearPilot("Checking retained records…");const generation=pilotGeneration;
+        if(!$("pilot-rights").checked){clearPilot("Confirm current private-use terms before loading.");return;}
+        await refreshToken();const r=await request("/api/routing-preview/W1","POST",{rightsConfirmed:true,profile:Number($("pilot-profile").value),choice:Number($("pilot-choice").value)});
+        if(denied(r)||generation!==pilotGeneration||current!=="ready"||location.hash!=="#intelligence"||document.hidden)return;
+        if(r.status!==200){clearPilot("Private records unavailable, invalid or expired. No new requests.");return;}
+        try{showPilot(r.data);}catch{clearPilot("Private preview unavailable. No new requests.");}
+    }));
+    for(const id of ["pilot-profile","pilot-choice","pilot-rights"])$(id).addEventListener("change",()=>clearPilot());
+    $("pilot-position").addEventListener("input",renderPilotPosition);
+    $("private-road-preview").addEventListener("toggle",()=>{if(!$("private-road-preview").open)clearPilot();});
+    window.addEventListener("hashchange",()=>{if(location.hash!=="#intelligence"){clearPilot();$("pilot-rights").checked=false;}});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){clearPilot();$("pilot-rights").checked=false;}});
+    window.addEventListener("pagehide",()=>clearPilot());
+}
+
 action(()=>show());

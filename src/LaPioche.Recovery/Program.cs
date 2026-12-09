@@ -195,6 +195,17 @@ static class Program
         if(operational){
             app.MapGet("/map-vendor/{name}",(string name)=>mapAssets&&OperationalBasemap.Assets.TryGetValue(name,out var asset)?Results.File(Path.Combine(webRoot,"map-vendor",name),asset.mime):Results.NotFound());
             app.MapGet("/operational-map.mjs",()=>Results.File(Path.Combine(webRoot,"operational-map.mjs"),"application/javascript"));
+            app.MapPost("/api/routing-preview/W1",async (HttpContext ctx,IAntiforgery anti,PrivateRouteRequest body)=>{
+                if(!await Csrf(ctx,anti))return Results.StatusCode(403);
+                await gate.WaitAsync();try{
+                    if(stopping)return Results.StatusCode(503);
+                    var access=await CurrentWriter(ctx);
+                    if(access!=200)return Results.StatusCode(access);
+                    // Conventional owner-local runtime only. CI and other proof modes never read this dataset.
+                    var preview=conventionalStage is null?null:PrivateRoutingPreview.Load(AppContext.BaseDirectory,body,DateTimeOffset.UtcNow);
+                    return preview is null?Results.Json(new{status="Unavailable or expired"},statusCode:409):Results.Json(preview);
+                }finally{gate.Release();}
+            }).RequireAuthorization();
             app.MapGet("/api/map/status",async (HttpContext ctx)=>{
                 var access=await CurrentWriter(ctx);return access==200?Results.Json(new{renderer=mapAssets,provider=mapAssets&&conventionalStage is not null}):Results.StatusCode(access);
             }).RequireAuthorization();

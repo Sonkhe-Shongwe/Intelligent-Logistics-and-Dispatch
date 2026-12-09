@@ -877,3 +877,7 @@ Owner: "Continue routing-first development. Keep manual testing paused, preserve
 ### D249 result | 9 December 2026
 
 [Owner receipt](engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json) exact source OK/12 reserved/12 validated retained; bounded owner-reported PASS, all attempts consumed. Disarm activation. Private record scope and age retained, no replay or additional authority. All full acceptance criteria remain.
+
+## D-250 | Bounded application-facing private routing preview (APPROVED)
+
+9 December 2026. Owner: "Approve bounded application-facing private routing preview integration using the existing authorised pilot dataset, subject to freshness and licensing safeguards. Continue independent routing parity investigation. Preserve all requirements, strict R0, historical records and manual testing pause. No additional live traffic or broader persistence. Proceed autonomously." Approves isolated local development-only read-only preview in existing application, subject to D249 scope and age. No acquisition, production provider admission, broader retention, schema or fleet changes, operational publication, manual testing or criterion waiver. [Implementation evidence](engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md).
