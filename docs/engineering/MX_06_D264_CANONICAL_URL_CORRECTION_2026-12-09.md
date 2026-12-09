@@ -7,3 +7,6 @@ Exact [run 48327701639](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-
 D264 permits the second run for this specific documented defect after consuming ordinal 1. No approval needed within this mandate. No more executions after ordinal 2 under D264. R0; overall 68.779130435%, original 16/23, Pinnacle 67.60%, P3 2/4, E4 0/5 unchanged. No routing evidence or acceptance credit.
 
 Second and final qualifying D264 execution requested following verified terminal reconciliation and public/zero-active-run preflight. Runtime pending. No new consent required; no further run authority under D264.
+
+
+[D264 ordinal 2 result](../continuation/VALHALLA_RESILIENT_02_RESULT.json) confirms canonical path HTTP 200 and actual partial transfer; timeout and fallback selection blocked. Both D264 runs consumed. No new activation. [Measured budget review](MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md).

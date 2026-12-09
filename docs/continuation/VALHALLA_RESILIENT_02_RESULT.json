@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-RESILIENT-01",
+  "authority": "D-264",
+  "ordinal": 2,
+  "tested_head": "8d920993b0d8d70a0ee4467383ba119a011628f8",
+  "run_id": 48328440874,
+  "job_id": 148389892418,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_DOWNLOAD_TIMEOUT_FALLBACK_SELECTION",
+  "observed_markers": [
+    "Ran 7 tests in 0.000s",
+    "OK",
+    "Ran 11 tests in 0.005s",
+    "OK",
+    "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS resilient=true",
+    "VALHALLA_SA_SOURCE 8d920993b0d8d70a0ee4467383ba119a011628f8",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "SUPPLIER_DNS",
+      "host": "download.geofabrik.de",
+      "ipv4": 4,
+      "ipv6": 4
+    },
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "curl_exit": 0,
+      "http_status": 200,
+      "bytes": 392,
+      "connect_seconds": "0.128008",
+      "tls_seconds": "0.271882"
+    },
+    {
+      "stage": "GEOFABRIK_GET",
+      "curl_exit": 28,
+      "http_status": 200,
+      "bytes": 205816730,
+      "connect_seconds": "0.123572",
+      "tls_seconds": "0.253174"
+    },
+    {
+      "stage": "SUPPLIER_UNAVAILABLE",
+      "supplier": "geofabrik"
+    },
+    {
+      "stage": "SUPPLIER_DNS",
+      "host": "data.bbbike.org",
+      "ipv4": 1,
+      "ipv6": 0
+    },
+    {
+      "stage": "BBBIKE_LISTING",
+      "curl_exit": 0,
+      "http_status": 200,
+      "bytes": 5470,
+      "connect_seconds": "0.105376",
+      "tls_seconds": "0.214061"
+    },
+    {
+      "stage": "STOP",
+      "reason": "BBBIKE_PBF_LINK_NOT_UNIQUE"
+    }
+  ],
+  "graph_download_completed": false,
+  "partial_graph_bytes": 205816730,
+  "partial_graph_retained": false,
+  "actual_bbbike_pbf_candidates": "NOT_CAPTURED",
+  "bbbike_pbf_get_started": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 2,
+  "remaining_qualifying_runs": 0,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

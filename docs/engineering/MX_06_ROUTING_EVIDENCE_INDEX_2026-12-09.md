@@ -83,3 +83,6 @@ D264 exact resilient mandate approved; first job requested. Local curl HEAD size
 
 
 [D264 ordinal 1 receipt](../continuation/VALHALLA_RESILIENT_01_RESULT.json): live IPv4/TLS success, HTTP 301 old dated path; no actual graph. [Canonical correction](MX_06_D264_CANONICAL_URL_CORRECTION_2026-12-09.md) qualifies for second execution. No credit.
+
+
+[D264 ordinal 2 terminal receipt](../continuation/VALHALLA_RESILIENT_02_RESULT.json): canonical primary HTTP 200, 205816730 partial bytes, timeout; secondary directory HTTP 200, PBF link selection held. No complete graph or native evidence. Both runs consumed; [budget review](MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md), no credit.

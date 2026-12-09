@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-RESILIENT-01",
   "basis": "f2574116782de452cdae8f80f5989bf8c0352b63",
   "authority_required": "One consolidated mandate: max two public Ubuntu jobs total, second only for a demonstrably correctable implementation failure, no repeat after both suppliers unavailable or material integrity/rights hold. No automatic replay. Per job bounded conditional Geofabrik then BBBike acquisition; unchanged native cases and caps.",
@@ -1026,8 +1026,9 @@
   "tests": {
     "source": "proofs/m0/test_valhalla_curl_acquisition.py",
     "groups": 11,
-    "status": "PENDING_CI",
+    "status": "PASS_CI",
     "scope": "4 link + 6 mocked acquisition/HEAD + 1 canonical dated URL group; 7 retained transport tests"
   },
-  "previous_execution": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json"
+  "previous_execution": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
+  "result": "docs/continuation/VALHALLA_RESILIENT_02_RESULT.json"
 }
