@@ -44,7 +44,8 @@ internal sealed record DirectedMovement(DirectedPoint Position,long Metres,long 
 internal sealed record DirectedCargo(string Order,string Lot,long Dispatched,long Delivered,long Returned,long Onboard);
 internal sealed record DirectedPause(string Fingerprint,string Vehicle,long AssignmentVersion,long Tick,string Stage,int Leg,long LegMetres,long Metres,DirectedCargo[] Cargo);
 internal sealed record DirectedRevision(string PreviousVersion,string Version,DirectedPoint Position,DirectedPoint[] Completed,DirectedPoint[] Remaining,long CommittedMetres,long RemainingMetres,long TotalMetres,string[] OutstandingStops);
-internal sealed record DirectedRevisionHistory(DirectedRevision Current,DirectedRevision[] Transitions);
+internal sealed record DirectedRevisionEvent(string PreviousVersion,string Version,long Tick,long CommittedMetres,DirectedPoint Position);
+internal sealed record DirectedRevisionHistory(DirectedRevision Current,DirectedRevisionEvent[] Transitions);
 
 // No API or persistence path accepts this class. It cannot admit actual provider data.
 // A snapshot owns copied fixture arrays; callers never receive references to those arrays.
@@ -175,7 +176,8 @@ internal sealed class DirectedRoutingPreparation
             var initial=snapshot.Select(stops);
             if(initial is null)return null;
             var versions=new HashSet<string>(StringComparer.Ordinal){initial[0].Version};
-            var transitions=new List<DirectedRevision>();var completed=new List<DirectedPoint>();
+            var transitions=new List<DirectedRevisionEvent>();var completed=new List<DirectedPoint>();
+            DirectedRevision? last=null;
             BoundPlan current=this;DirectedPause? prior=null;long committed=0;
             foreach(var step in steps){
                 if(step.Next is null||step.Before is null||step.After is null)return null;
@@ -188,11 +190,12 @@ internal sealed class DirectedRoutingPreparation
                 completed.AddRange(revision.Completed.Skip(completed.Count>0?1:0));
                 try{
                     committed=checked(committed+revision.CommittedMetres);
-                    transitions.Add(revision with{CommittedMetres=committed,TotalMetres=checked(committed+revision.RemainingMetres)});
+                    last=revision with{CommittedMetres=committed,TotalMetres=checked(committed+revision.RemainingMetres)};
+                    transitions.Add(new(revision.PreviousVersion,revision.Version,step.After.Tick,committed,revision.Position));
                 }catch(OverflowException){return null;}
                 current=step.Next;prior=step.After;
             }
-            return new(transitions[^1] with{Completed=completed.ToArray()},transitions.ToArray());
+            return last is null?null:new(last with{Completed=completed.ToArray()},transitions.ToArray());
         }
         static bool SameCargo(DirectedCargo[]? a,DirectedCargo[]? b)
         {
