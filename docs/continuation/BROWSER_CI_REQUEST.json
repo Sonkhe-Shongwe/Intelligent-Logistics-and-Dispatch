@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-103",
-  "source_basis": "84b871536b481e08bffe632bfb80903d67b044b0",
-  "source_tree": "3e48a360ae50fb2f80daed6096792bf1088cbe7d",
-  "scope": "D259 isolated adopted fleet/site catalogue, exact-unit whole-tour cost and synthetic plan binding, cross-mode conflict screening; 11 native grouped checks, retained browser and managed regression. No operational migration, provider traffic or private records.",
+  "request_id": "BROWSER-CI-104",
+  "source_basis": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
+  "source_tree": "7ed7e307c4556ae5f2210843ecf9f9011739c0cc",
+  "scope": "D259 isolated shared SQLite transaction proof, exact synthetic plan/cost binding, cross-mode overlap, replay, stock and rollback/reopen; eight native groups plus retained managed, JS, HTTP and browser regression. No operational migration, provider traffic or private records.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

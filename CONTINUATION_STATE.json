@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-REFERENCE-TRANSACTION-SOURCE",
-    "parent_sha": "22425b2b648e0290d188a311d8edb918ec815233",
+    "id": "MX06-D259-BROWSER-CI104-REQUESTED",
+    "parent_sha": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
     "date": "2026-12-09",
-    "scope": "Independent frozen synthetic reference 20 dispositions/40 objective checks/12 mutations PASS in V8; disposable shared SQLite seam source prepared, native pending. No acceptance movement.",
-    "state": "SOURCE_READY"
+    "scope": "V8 reference PASS retained; changed disposable managed transaction source pinned for native verification. No acceptance movement.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D259-REFERENCE-TRANSACTION",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
-    "next_action": "Verify exact changed managed source in one eligible Browser CI, including D259_DISPOSABLE_TRANSACTION_PASS groups=8 operational_admission=false and retained regression; independently compare managed catalogue/rank against frozen reference outcomes. No CI103 replay, new provider traffic, operational migration, production admission or manual testing.",
+    "next_action": "Reconcile exact BROWSER-CI-104 source/terminal job, D259_DISPOSABLE_TRANSACTION_PASS groups=8 operational_admission=false and retained regression; consume once. Then independently compare managed catalogue/rank against frozen reference outcomes. No unchanged replay, new provider traffic, operational migration, production admission or manual testing.",
     "read": [
       "docs/engineering/MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md",
       "proofs/m0/d259_frozen_road_reference.mjs",
@@ -642,12 +642,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-103",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-104",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "84b871536b481e08bffe632bfb80903d67b044b0",
-    "source_tree": "3e48a360ae50fb2f80daed6096792bf1088cbe7d",
+    "source_basis": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
+    "source_tree": "7ed7e307c4556ae5f2210843ecf9f9011739c0cc",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -657,24 +657,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "84b871536b481e08bffe632bfb80903d67b044b0",
+      "commit": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-102",
-      "receipt": "docs/continuation/BROWSER_CI_102_RESULT.json",
+      "request_id": "BROWSER-CI-103",
+      "receipt": "docs/continuation/BROWSER_CI_103_RESULT.json",
       "result": "PASS",
-      "tested_head": "a3f67559049a804174ea48beec54e68ce33a30ba",
-      "run_id": 48296975104
+      "tested_head": "a2ce13f2f3af292ca189e4c18792f7577f4a4c30",
+      "run_id": 48310713671
     },
-    "scope": "D259 isolated adopted fleet/site catalogue, exact-unit whole-tour cost and synthetic plan binding, cross-mode conflict screening; 11 native grouped checks, retained browser and managed regression. No operational migration, provider traffic or private records.",
-    "result": "PASS",
-    "tested_head": "a2ce13f2f3af292ca189e4c18792f7577f4a4c30",
-    "run_id": 48310713671,
-    "job_id": 148326808123,
-    "receipt": "docs/continuation/BROWSER_CI_103_RESULT.json",
-    "disposition": "PASS_CONSUMED_D259_ISOLATED_ROAD_PLAN"
+    "scope": "D259 isolated shared SQLite transaction proof, exact synthetic plan/cost binding, cross-mode overlap, replay, stock and rollback/reopen; eight native groups plus retained managed, JS, HTTP and browser regression. No operational migration, provider traffic or private records."
   },
   "milestone_ci": {
     "authority": "D-220",
