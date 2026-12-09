@@ -632,3 +632,7 @@ body[data-inventory-enabled="true"] .sidebar summary .workspace-icon{margin:0 .4
   body[data-inventory-enabled="true"] .workspace-menu:not([hidden]){justify-self:start;max-width:100%}
   body[data-inventory-enabled="true"] .sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+#private-road-preview{min-width:0;margin-block:.75rem}
+#pilot-geometry{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line,#8a9baa);border-radius:.5rem}
+#pilot-position{width:100%;max-width:640px}
+#private-road-preview .inventory-form{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}

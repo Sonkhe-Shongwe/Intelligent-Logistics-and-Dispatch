@@ -276,7 +276,7 @@ internal static partial class CiSynthetic
         Scope(shell);
         DirectedPreparationChecks();
         PrivateRoutingPreview.Checks(Need);
-        Console.WriteLine("MX06_PRIVATE_PREVIEW_PASS groups=5");
+        Console.WriteLine("MX06_PRIVATE_PREVIEW_PASS groups=11");
         if(Env("LAP_D236_TOKEN_QUERY")=="INTEGRATION-CI-04"){
             Need(!shell&&Env("GITHUB_REF")=="refs/heads/main"&&Env("GITHUB_WORKFLOW_REF")=="Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/.github/workflows/integration-ci.yml@refs/heads/main"&&Env("LAP_D203_SYNTHETIC")=="LAP-D218-INTEGRATION","D236_CI_SCOPE");
             LocalRecoveryProcess.VerifyTokenQueries();
@@ -324,6 +324,18 @@ internal static partial class CiSynthetic
                     Environment.SetEnvironmentVariable("LAP_P019_EPHEMERAL_PASSWORD",password);
                     Need(await Program.RunHost(operationalRoot,fixture,web,Port,cert,async(store,keys)=>{
                         var spki=Convert.ToBase64String(SHA256.HashData(rsa.ExportSubjectPublicKeyInfo()));
+                        using(var previewClient=Client(cert)){
+                            var requestBody=new PrivateRouteRequest(true,0,0);
+                            await Status(previewClient,HttpMethod.Post,"/api/routing-preview/W1",401,requestBody);
+                            var previewToken=await Login(previewClient,password);
+                            await Status(previewClient,HttpMethod.Post,"/api/routing-preview/W1",403,requestBody);
+                            await Status(previewClient,HttpMethod.Post,"/api/routing-preview/W1",403,requestBody,previewToken,false);
+                            using var unavailable=await Send(previewClient,HttpMethod.Post,"/api/routing-preview/W1",409,requestBody,previewToken);
+                            Need(unavailable.Headers.CacheControl?.NoStore==true&&(await unavailable.Content.ReadAsStringAsync()).Contains("Unavailable or expired"),"PILOT_PREVIEW_HTTP_NO_STORE");
+                            await Status(previewClient,HttpMethod.Post,"/api/routing-preview/W2",404,requestBody,previewToken);
+                            Need(store.ReadPlanning().plans.Length==0&&store.ReadSimulation().tick==0,"PILOT_PREVIEW_HTTP_NO_MUTATION");
+                            Console.WriteLine("MX06_PRIVATE_PREVIEW_HTTP_PASS groups=6");
+                        }
                         await CiShellBrowser.Run(source,scratch,password,spki,true);
                         var finalClock=store.ReadSimulation();
                         Need(keys()&&finalClock.tick>=3&&finalClock.journeys.Length==1&&finalClock.journeys[0].telemetry?.movingMinutes==finalClock.tick&&finalClock.journeys[0].telemetry?.distanceMetres>0&&store.ReadPlanning().plans.Length==16&&store.ReadAnalytics().costVersions.Length==1,"OPERATIONAL_BROWSER_SERVER_ORACLE");

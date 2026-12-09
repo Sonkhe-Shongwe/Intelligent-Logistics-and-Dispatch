@@ -166,11 +166,30 @@ internal static class PrivateRoutingPreview
         try{
             var dir=new DirectoryInfo(Path.GetFullPath(publish));
             var development=dir.Parent;var runtime=development?.Parent;
-            if(dir.Name!="publish"||development?.Name!="development"||runtime?.Name!=".runtime")return null;
+            if(dir.Name!="publish"||development is null||development.Name!="development"||runtime is null||runtime.Name!=".runtime")return null;
             return ReadJournal(Path.Combine(runtime.FullName,"routing",TaskId),input.Profile,input.Choice,now);
-        }catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or ArgumentException or FormatException or OverflowException or KeyNotFoundException){return null;}
+        }catch(Exception e) when(e is IOException or InvalidDataException or UnauthorizedAccessException or JsonException or InvalidOperationException or ArgumentException or FormatException or OverflowException or KeyNotFoundException){return null;}
+    }
+
+    // Invented route shapes solely for managed validation tests; never returned
+    // by the actual application and never represented as provider evidence.
+    static JsonElement Fixture(int i,DateTimeOffset captured,double[][]? geometry=null)
+    {
+        var pair=Pairs[i/2];var origin=Nodes[pair[0]];var destination=Nodes[pair[1]];
+        double[][] points=geometry??(i==0||i==2?[origin,..Probes[i/2],destination]:[origin,[18.4683,-34.1055],destination]);
+        var path=points.Select(XY).ToArray();var steps=path.Zip(path.Skip(1),Dist).ToArray();
+        var length=steps.Sum();var distance=(decimal)length;
+        var total=(long)Math.Floor((double)distance*1000+.5);var mm=new long[points.Length];
+        double walked=0;for(int k=1;k<mm.Length;k++){walked+=steps[k-1];mm[k]=(long)Math.Floor(walked/length*total+.5);}
+        mm[^1]=total;
+        return JsonSerializer.SerializeToElement(new{schema=1,index=i,request_sha256=Hashes[i],endpoints=new[]{origin,destination},
+            profile=new{height=i%2==0?2.2:3.5,width=2,length=6,weight=3.5,axleload=2,hazmat=false},engine="10.1.2",graph="2026-12-01T00:00:00Z",
+            captured=captured.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'",CultureInfo.InvariantCulture),distance_m=distance,duration_s=distance/10,
+            geometry=points,cumulative_mm=mm,snap_m=new[]{Dist(path[0],XY(origin)),Dist(path[^1],XY(destination))},status="Validated bounded pilot only",
+            attribution=Attribution,licence=Licence,underlying=Underlying,modification=Modification,disclaimer=Disclaimer});
     }
     // Synthetic data only. Actual private records are never supplied to CI.
+
     internal static void Checks(Action<bool,string> need)
     {
         var now=Stamp("2026-12-09T07:00:00Z");
@@ -185,5 +204,30 @@ internal static class PrivateRoutingPreview
         bool expired=false;try{Compose(legs,0,2,now.AddHours(23));}catch(InvalidDataException){expired=true;}
         need(expired,"PILOT_PREVIEW_EXPIRY");
         need(Load("not-a-publish",new(false,0,0),now) is null&&Load("not-a-publish",new(true,0,0),now) is null,"PILOT_PREVIEW_SCOPE");
+        var captured=now.AddHours(-1);
+        var validated=Enumerable.Range(0,12).Select(i=>Validate(i,Fixture(i,captured),Hashes[i],now)).ToArray();
+        need(Compose(validated,1,3,now).Continuous&&validated.Length==12,"PILOT_PREVIEW_RECORD_VALIDATION");
+        bool rejected=false;try{Validate(1,Fixture(1,captured,[Nodes[0],..Probes[0],Nodes[1]]),Hashes[1],now);}catch(InvalidDataException){rejected=true;}
+        need(rejected,"PILOT_PREVIEW_HEIGHT_HOLD");
+        rejected=false;try{Validate(0,Fixture(0,captured,[Nodes[0],[18.4683,-34.1055],Nodes[1]]),Hashes[0],now);}catch(InvalidDataException){rejected=true;}
+        need(rejected,"PILOT_PREVIEW_LOW_CONTROL_HOLD");
+        var scratch=Directory.CreateTempSubdirectory("lap-d250-synthetic-");
+        try{
+            var publish=Path.Combine(scratch.FullName,".runtime","development","publish");Directory.CreateDirectory(publish);
+            var root=Path.Combine(scratch.FullName,".runtime","routing",TaskId);Directory.CreateDirectory(root);
+            void Put(string name,object data)=>File.WriteAllBytes(Path.Combine(root,name),JsonSerializer.SerializeToUtf8Bytes(data));
+            Put("started.json",new{task=TaskId,head=Source});
+            Put("receipt.json",new{task=TaskId,source_sha=Source,code="OK",disposition="REVIEW_REQUIRED",attempts_reserved_upper_bound=12,validated_retained=12,attribution=Attribution,licence=Licence});
+            for(int i=0;i<12;i++){
+                foreach(var prefix in new[]{"grant","claim"})Put($"{prefix}-{i:00}.json",new{task=TaskId,head=Source,index=i});
+                Put($"record-{i:00}.json",Fixture(i,captured));
+            }
+            string[] Digests()=>Directory.GetFiles(root).OrderBy(x=>x,StringComparer.Ordinal).Select(x=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(x)))).ToArray();
+            var before=Digests();var loaded=Load(publish,new(true,1,3),now);
+            need(loaded is not null&&loaded.Continuous&&loaded.Comparisons.Length==5&&before.SequenceEqual(Digests()),"PILOT_PREVIEW_JOURNAL_READ_ONLY");
+            need(Load(publish,new(false,1,3),now) is null&&Load(publish,new(true,1,3),now.AddHours(23)) is null,"PILOT_PREVIEW_RIGHTS_AND_AGE");
+            Put("record-00.json",new{schema=1});
+            need(Load(publish,new(true,1,3),now) is null,"PILOT_PREVIEW_BAD_RECORD");
+        }finally{scratch.Delete(true);}
     }
 }
