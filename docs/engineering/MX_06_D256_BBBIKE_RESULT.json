@@ -2,7 +2,7 @@
   "schema": 1,
   "authority": "D-256",
   "operation_id": "OSM-D256-MUIZENBERG-01",
-  "status": "APPROVED_PREPARED_OWNER_FORM_BOUNDARY",
+  "status": "ACQUIRED_OWNER_SUPPLIED_STRUCTURE_REVIEWED_ADMISSION_HELD",
   "source_basis": "67c29528006a2e7b1452be8c8c55d313810c4c62",
   "source": "https://extract.bbbike.org/",
   "format": "OSM XML gzip",
@@ -14,10 +14,10 @@
   ],
   "max_job_submissions": 1,
   "max_file_downloads": 1,
-  "actual_job_submissions": 0,
-  "actual_file_downloads": 0,
+  "actual_job_submissions": 1,
+  "actual_file_downloads": 1,
   "overpass_requests": 0,
-  "acquired_assets": 0,
+  "acquired_assets": 1,
   "limits": {
     "compressed_bytes": 8388608,
     "decoded_bytes": 8388608,
@@ -43,8 +43,82 @@
     "test_sha256": "9fa9cdb65f3c10f4097ac006c1ca580ddf15a46f5fd89a7563be1f2ace9f2a16"
   },
   "native_execution": "NOT_AUTHORISED",
-  "actual_graph": "NOT_ACQUIRED",
+  "actual_graph": "OWNER_SUPPLIED_GZIP_INSPECTED",
   "actual_parity": "NOT_RUN",
   "additional_expenditure_zar": 0,
-  "acceptance_delta_pp": 0
+  "acceptance_delta_pp": 0,
+  "session_consumed": true,
+  "remaining_job_submissions": 0,
+  "remaining_file_downloads": 0,
+  "actual_file": {
+    "provenance": "Owner submission confirmation screenshot and uploaded file; supplier HTTPS transfer and dataset snapshot not independently authenticated",
+    "sha256": "016c73cd72c576e26fa17fd12296f98cdfae2641cb8d830e24eff2b0572a7cc5",
+    "compressed_bytes": 281759,
+    "decoded_bytes": 2679072,
+    "delivered_extent_wsen": [
+      18.457,
+      -34.116,
+      18.481,
+      -34.097
+    ],
+    "common_extent_wsen": [
+      18.457,
+      -34.11578,
+      18.481,
+      -34.097
+    ],
+    "snapshot": null,
+    "counts": {
+      "nodes": 10808,
+      "ways": 1316,
+      "relations": 68,
+      "total_elements": 12192,
+      "refs": 17576,
+      "duplicate_elements": 0,
+      "invalid_coordinates": 0,
+      "highway_ways": 782,
+      "railway_ways": 23,
+      "restriction_relations": 4,
+      "missing_way_nodes": 0,
+      "missing_restriction_members": 0,
+      "missing_all_relation_members": 4168,
+      "incomplete_relations": 31,
+      "metadata_elements": 12192,
+      "outside_requested_nodes": 2097,
+      "height_tagged_highway_ways": 8,
+      "height_tag_value": "2.5",
+      "all_height_tagged_ways_wholly_common_extent": 8,
+      "wholly_common_extent_highway_ways": 729,
+      "common_extent_highway_segments": 4724,
+      "common_extent_boundary_crossing_highway_ways": 51
+    },
+    "missing_relation_members_by_type": {
+      "route": 1942,
+      "land_area": 1194,
+      "multipolygon": 696,
+      "boundary": 310,
+      "road": 16,
+      "bridge": 10
+    },
+    "turn_restrictions": {
+      "no_u_turn": 2,
+      "no_right_turn": 2,
+      "all_members_present": 4,
+      "wholly_common_extent": 3
+    },
+    "maxaxles_keys": 0,
+    "approximate_candidate_proximity_m": {
+      "A": 0.005,
+      "B": 0,
+      "C": 0.005
+    },
+    "candidate_highway_ways_within_10m": {
+      "A": 3,
+      "B": 3,
+      "C": 1
+    },
+    "audit_scope": "Actual bounded read-only gzip/XML inspection in developer environment; aggregate and intersection geometry checks, no route calculation; excludes contributor attributes from analysis; not exact original intake pass",
+    "attribution": "OpenStreetMap contributors, ODbL 1.0; BBBike extract"
+  },
+  "reconciliation": "docs/engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md"
 }

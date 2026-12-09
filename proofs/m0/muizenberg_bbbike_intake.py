@@ -178,7 +178,7 @@ def private_root():
 
 def main():
     if len(sys.argv)==3 and sys.argv[1]=='--download':
-        receipt=fetch_file(sys.argv[2],private_root())
+        raise SystemExit('D256 acquisition consumed; use existing local file only, no redownload.')
     else:
         require(len(sys.argv)==2, 'SUPPLY_LOCAL_GZIP_PATH')
         path = Path(sys.argv[1])

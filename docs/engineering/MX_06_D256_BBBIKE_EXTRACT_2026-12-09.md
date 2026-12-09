@@ -17,3 +17,5 @@ Open free form; create rectangle in Muizenberg and enable show lng/lat; SW longi
 ## Acceptance
 
 All 106 requirements and D244 scores preserved. E4-01/E4-02 open, combined potential +2.88 overall pp, earned 0. P3 50%, E4 0%, original 69.5652%, Pinnacle 67.60%, overall 68.7791%. R0 additional recorded expenditure. No Overpass, native engine, route provider traffic, new CI, manual application tests or release approval. Next obtain actual bounded receipt, then offline semantic analysis or reconcile actual hold; no automatic repeated requests.
+
+**Actual delivery:** [actual file review](MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md) supersedes acquisition command. Owner job and one supplied file reconciled, no additional download. Original strict intake not passed due rounded bounds and metadata; independent actual structural inspection completed. No data publication or new geographic authority.

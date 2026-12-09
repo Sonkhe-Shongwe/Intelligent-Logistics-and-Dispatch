@@ -164,3 +164,6 @@ D255 terminal count HTTP 502; [alternative assessment](../engineering/MX_06_D255
 
 
 D256 approves bounded free BBBike custom XML gzip alternative; [tested intake](../engineering/MX_06_D256_BBBIKE_EXTRACT_2026-12-09.md) 14/14 native synthetic/mocked methods PASS. Developer DNS blocked, owner form/download boundary; no job or graph, no further Overpass or native Valhalla. Acceptance unchanged.
+
+
+D256 actual extract delivered, [actual review](../engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md). Size/structure evidence, rounded bounds and contributor metadata deviation, incomplete other relations. No new acquisition; independent offline analysis within common area only, acceptance unchanged.
