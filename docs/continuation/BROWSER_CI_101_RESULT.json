@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "request_id": "BROWSER-CI-101",
+  "tested_head": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
+  "source_tree": "df28d04e8f2ff7e660eed48be7e0ea71a9be44e1",
+  "run_id": 48295341252,
+  "job_id": 148273142223,
+  "conclusion": "success",
+  "job_conclusion": "success",
+  "result": "PASS",
+  "observed_markers": [
+    "FAST_CI_SOURCE f4010cf935dcbee956fc10dcf3b956f5ffd386fc tree=df28d04e8f2ff7e660eed48be7e0ea71a9be44e1 request=BROWSER-CI-101",
+    "D203_RESTORE_PASS packages=13 documents=9 imports=2 native=verified",
+    "D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN",
+    "MX06_REROUTE_JS_PASS assertions=19",
+    "MX06_MANAGED_REROUTE_PASS groups=8",
+    "MX06_STOP_JOIN_JS_PASS assertions=13",
+    "MX06_MANAGED_STOP_JOIN_PASS groups=4",
+    "MX06_PRIVATE_PREVIEW_PASS groups=11",
+    "MX06_PRIVATE_PREVIEW_HTTP_PASS groups=6",
+    "MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic",
+    "MX06_PRIVATE_PREVIEW_STOP_JOIN_PASS cases=1 response=synthetic",
+    "D203_SHELL_CLEANUP verified",
+    "BROWSER_CI_PASS physical=NOT_RUN independent_process=NOT_RUN"
+  ],
+  "disposition": "PASS_CONSUMED_MANAGED_SYNTHETIC_REROUTE",
+  "scope": "Exact locked compilation, native JS 19 reroute assertions, managed 8 reroute groups, retained direct reversal marker and HTTP/browser regression. No actual operational rerouting, road admission or physical acceptance.",
+  "additional_expenditure_zar": 0
+}

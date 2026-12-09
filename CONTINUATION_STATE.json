@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MANAGED-REROUTE-BROWSER-CI101",
-    "parent_sha": "099e47189d4d087f434e979932e96dc3682549aa",
+    "id": "MX06-MANAGED-REROUTE-CI101-CONSUMED",
+    "parent_sha": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
     "date": "2026-12-09",
-    "scope": "CI100 PASS consumed; managed bound-plan reroute prepared and exact source CI101 requested. No acceptance change.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "Exact CI101 PASS consumed; native JS and managed synthetic reroute verified with retained direct reversal and browser regression. No source or acceptance change.",
+    "state": "VERIFIED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
-    "status": "VERIFICATION_PENDING",
-    "scope": "Managed bound-plan synthetic reroute continuity; CI100 native JS and direct reversal PASS consumed.",
-    "next_action": "Resolve BROWSER-CI-101 exact checkout and terminal logs; require MX06_MANAGED_REROUTE_PASS groups=8 plus native JS 19, direct reversal marker and retained browser/HTTP regression. Consume once before further CI. Then continue compatible movement integration; actual road admission, duration/parity, provider/device and manual/release remain held.",
+    "status": "SOURCE_READY",
+    "scope": "Managed and native JS synthetic paused interior reroute verified; operational integration and actual admission remain held.",
+    "next_action": "Continue compatible E4-03/04 movement and versioned reroute integration; review repeated revision history and stop-boundary continuity against existing application contracts, preserve committed progress and cargo. No CI101 replay. Actual road admission, duration/parity, provider/device, material writes and manual/release remain held.",
     "read": [
       "docs/engineering/MX_06_MANAGED_REROUTE_2026-12-09.md",
       "docs/engineering/MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md",
@@ -199,10 +199,11 @@
       "CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held).",
       "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change.",
       "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending.",
-      "CI100 PASS exact native reroute and direct reversal marker; consumed. Managed counterpart source prepared, pending compile."
+      "CI100 PASS exact native reroute and direct reversal marker; consumed. Managed counterpart source prepared, pending compile.",
+      "CI101 PASS consumed: managed reroute 8 groups and native JS 19; direct reversal and retained HTTP/browser markers verified."
     ],
     "history": {
-      "commit": "e667202fcd95890ed942384ca25bb07908abeaf2",
+      "commit": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -596,7 +597,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-101",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -622,7 +623,13 @@
       "tested_head": "e667202fcd95890ed942384ca25bb07908abeaf2",
       "run_id": 48293996424
     },
-    "scope": "Managed synthetic immutable bound-plan reroute, eight managed groups and 3100-metre JS parity oracle; retained locked compile, native JS, exact private reversal marker and browser/HTTP regression. No actual private records or provider traffic."
+    "scope": "Managed synthetic immutable bound-plan reroute, eight managed groups and 3100-metre JS parity oracle; retained locked compile, native JS, exact private reversal marker and browser/HTTP regression. No actual private records or provider traffic.",
+    "result": "PASS",
+    "tested_head": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
+    "run_id": 48295341252,
+    "job_id": 148273142223,
+    "receipt": "docs/continuation/BROWSER_CI_101_RESULT.json",
+    "disposition": "PASS_CONSUMED_MANAGED_SYNTHETIC_REROUTE"
   },
   "milestone_ci": {
     "authority": "D-220",

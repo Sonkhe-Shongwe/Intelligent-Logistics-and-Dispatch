@@ -22,3 +22,5 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [Paused interior reroute and marker relay](MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md): source and adapted V8 regression PASS; native verification pending. All actual road admission and material boundaries unchanged.
 
 [CI100 PASS](../continuation/BROWSER_CI_100_RESULT.json) exact native reroute 19 and direct reversal marker; [managed reroute counterpart](MX_06_MANAGED_REROUTE_2026-12-09.md) source with eight managed groups pending native verification.
+
+[CI101 PASS](../continuation/BROWSER_CI_101_RESULT.json) verified eight managed reroute groups and retained native JS 19/direct reversal/browser/HTTP checks; operational integration and actual road evidence held.
