@@ -41,3 +41,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [D259 independent frozen reference and disposable transaction source](MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md): 20/20 dispositions, 40/40 objective/path checks, 12/12 mutations PASS in isolated V8; managed disposable seam native pending. No actual road evidence or acceptance credit.
+
+
+[D259 managed reference ranking](MX_06_D259_REFERENCE_RANK_2026-12-09.md): V8 exhaustive 40/40, 28 paths, two held reversal candidates and two guarded objective differences; native source pending. CI104 unchanged pinned source; no credit.

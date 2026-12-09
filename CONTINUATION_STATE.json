@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-BROWSER-CI104-REQUESTED",
-    "parent_sha": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
+    "id": "MX06-D259-REFERENCE-RANK-SOURCE-CI104-PENDING",
+    "parent_sha": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
     "date": "2026-12-09",
-    "scope": "V8 reference PASS retained; changed disposable managed transaction source pinned for native verification. No acceptance movement.",
+    "scope": "Independent exhaustive V8 enumeration 40/40, 28 paths, 2 held reversal candidates and expected objective differences; isolated managed rank source prepared. CI104 earlier pinned source remains pending. No acceptance movement.",
     "state": "VERIFICATION_PENDING"
   },
   "phase": {
@@ -185,8 +185,10 @@
     "id": "MX06-D259-REFERENCE-TRANSACTION",
     "status": "VERIFICATION_PENDING",
     "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
-    "next_action": "Reconcile exact BROWSER-CI-104 source/terminal job, D259_DISPOSABLE_TRANSACTION_PASS groups=8 operational_admission=false and retained regression; consume once. Then independently compare managed catalogue/rank against frozen reference outcomes. No unchanged replay, new provider traffic, operational migration, production admission or manual testing.",
+    "next_action": "Reconcile exact BROWSER-CI-104 terminal job and eight disposable transaction groups once; then verify changed managed reference ranking and retained regression in one eligible existing lane. No unchanged replay, provider traffic, operational migration, production admission or manual testing.",
     "read": [
+      "docs/engineering/MX_06_D259_REFERENCE_RANK_2026-12-09.md",
+      "src/LaPioche.Recovery/RoadCandidateRanking.cs",
       "docs/engineering/MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md",
       "proofs/m0/d259_frozen_road_reference.mjs",
       "src/LaPioche.Recovery/RoadPlanDisposableTransaction.cs",
@@ -235,7 +237,8 @@
       "D258 explicit design-preparation authority recorded. Exact 152 expanded source fleet rows and 24 site IDs mapped; fictional dimensions proposed, all service access held; additive binding and E4-02 exact equivalent wording/protocol prepared. Static arithmetic/key checks PASS; no operational source, traffic or scored credit.",
       "D259 adoption recorded; E4-02 wording revised only, same weight and score; isolated road-plan catalogue, exact metric and binding source and 10 grouped checks prepared. Native pending. Full approved envelope and hazmat intent encoded; 11 check groups including tour construction.",
       "CI103 exact native PASS, 11 D259 groups and retained managed/JS/HTTP/browser regression consumed. No acceptance movement.",
-      "D259 independent complete synthetic reference: 20 dispositions, 40 objective/path comparisons and 12 mutations PASS in isolated V8. Shared disposable SQLite candidate transaction source prepared and hooked into existing synthetic runner; native pending, no acceptance movement."
+      "D259 independent complete synthetic reference: 20 dispositions, 40 objective/path comparisons and 12 mutations PASS in isolated V8. Shared disposable SQLite candidate transaction source prepared and hooked into existing synthetic runner; native pending, no acceptance movement.",
+      "D259 second independent exhaustive V8 enumeration 40/40 literal outcomes, 28 paths, two explicitly held reversal candidates and two guarded objective differences. Managed catalogue ranking source and native checks prepared, not part of CI104 pinned tree. Existing guard preserved."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

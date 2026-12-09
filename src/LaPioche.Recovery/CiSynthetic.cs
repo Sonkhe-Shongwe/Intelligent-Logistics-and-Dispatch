@@ -276,6 +276,7 @@ internal static partial class CiSynthetic
         Scope(shell);
         DirectedPreparationChecks();
         RoadPlanPreparationChecks();
+        RoadReferenceRankingChecks();
         PrivateRoutingPreview.Checks(Need);
         Console.WriteLine("MX06_PRIVATE_PREVIEW_PASS groups=11");
         if(Env("LAP_D236_TOKEN_QUERY")=="INTEGRATION-CI-04"){
