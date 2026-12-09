@@ -173,3 +173,6 @@ D256 actual topology diagnostic 12/12 directed endpoint reachability on provisio
 
 
 D256 actual distance diagnostic: [receipt and contract](../engineering/MX_06_D256_DISTANCE_DIAGNOSTIC_2026-12-09.md), 12/12 same-graph dual-algorithm agreement and boundary checks, high six avoidances. Not external engine parity. Continue objective/profile and stop continuity analysis or independent authorised work; no new acquisition, scores unchanged.
+
+
+D256 [ordered-stop continuity](../engineering/MX_06_D256_STOP_CONTINUITY_2026-12-09.md): eight same-model search outcomes agree, seven independent leg joins invalid, three high C-return sequences unreachable under conservative model; missing speed tags preclude duration. Next meaningful independent source lane is ordered-leg continuity/publication guard review, preserving E4-01/02 and all criteria. No new traffic or acceptance.

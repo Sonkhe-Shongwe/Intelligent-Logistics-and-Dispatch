@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "status": "STOP_CONTINUITY_DIAGNOSTIC_ONLY",
+  "source_basis": "82b52ab62d029df79baa8899248b86ad7ef66996",
+  "source_file_sha256": "016c73cd72c576e26fa17fd12296f98cdfae2641cb8d830e24eff2b0572a7cc5",
+  "sources": {
+    "proofs/m0/muizenberg_stop_continuity.py": {
+      "git_blob": "82819bddfc16f142327e4b4d52ce832dddf58f52",
+      "sha256": "9006ce9dfee8dfeda5c97942436fc65af13abf7c68a8a45e7e09ecfc2ddf064d"
+    },
+    "proofs/m0/muizenberg_distance_diagnostic.py": {
+      "git_blob": "111367a884f4e2fa055ad289610db34a84bc50d4",
+      "sha256": "6cb43f3297cd50230a3604080df32e9ace85ad155db5a108739222807062fb02"
+    }
+  },
+  "verification": {
+    "native_synthetic_assertions_passed": 4,
+    "actual_ordered_journeys_agreement": 8,
+    "actual_finite_journeys": 5,
+    "actual_unreachable_in_model": 3,
+    "invalid_independent_join_journeys": 7,
+    "prior_distance_output": "BYTE_IDENTICAL",
+    "execution": "native Linux Python; final exit 0"
+  },
+  "profiles": {
+    "2.2": {
+      "active_ways": 255,
+      "active_ways_without_speed_tag": 181,
+      "sequences": {
+        "AB_RETURN": {
+          "status": "REACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": 0,
+          "independent_leg_sum_m": 627.98,
+          "continuous_distance_m": 854.092,
+          "continuity_penalty_m": 226.112,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": 854.092,
+          "duration": "NOT_RUN"
+        },
+        "AC_RETURN": {
+          "status": "REACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": 0,
+          "independent_leg_sum_m": 452.236,
+          "continuous_distance_m": 547.481,
+          "continuity_penalty_m": 95.245,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": 547.481,
+          "duration": "NOT_RUN"
+        },
+        "ABC_RETURN": {
+          "status": "REACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": 0,
+          "independent_leg_sum_m": 889.787,
+          "continuous_distance_m": 1115.899,
+          "continuity_penalty_m": 226.112,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": 1064.875,
+          "duration": "NOT_RUN"
+        },
+        "ACB_RETURN": {
+          "status": "REACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": 0,
+          "independent_leg_sum_m": 666.345,
+          "continuous_distance_m": 892.457,
+          "continuity_penalty_m": 226.112,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": 892.457,
+          "duration": "NOT_RUN"
+        }
+      }
+    },
+    "3.5": {
+      "active_ways": 247,
+      "active_ways_without_speed_tag": 173,
+      "sequences": {
+        "AB_RETURN": {
+          "status": "REACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": 0,
+          "independent_leg_sum_m": 1957.938,
+          "continuous_distance_m": 1957.938,
+          "continuity_penalty_m": 0,
+          "invalid_independent_joins": 0,
+          "distance_without_speed_tag_m": 1889.655,
+          "duration": "NOT_RUN"
+        },
+        "AC_RETURN": {
+          "status": "UNREACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": null,
+          "independent_leg_sum_m": 452.236,
+          "continuous_distance_m": null,
+          "continuity_penalty_m": null,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": null,
+          "duration": "NOT_RUN"
+        },
+        "ABC_RETURN": {
+          "status": "UNREACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": null,
+          "independent_leg_sum_m": 2361.264,
+          "continuous_distance_m": null,
+          "continuity_penalty_m": null,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": null,
+          "duration": "NOT_RUN"
+        },
+        "ACB_RETURN": {
+          "status": "UNREACHABLE_IN_MODEL",
+          "algorithm_agreement": true,
+          "algorithm_delta_m": null,
+          "independent_leg_sum_m": 2211.366,
+          "continuous_distance_m": null,
+          "continuity_penalty_m": null,
+          "invalid_independent_joins": 1,
+          "distance_without_speed_tag_m": null,
+          "duration": "NOT_RUN"
+        }
+      }
+    }
+  },
+  "objective": "same fixed planar distance; ordered stops with incoming-state preservation",
+  "duration": "NOT_RUN",
+  "actual_parity": "NOT_RUN",
+  "graph_completeness": "NOT_PROVEN",
+  "new_acquisition": 0,
+  "new_provider_requests": 0,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0,
+  "attribution": "OpenStreetMap contributors, ODbL 1.0; BBBike extract"
+}

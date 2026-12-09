@@ -82,7 +82,7 @@ def relaxation(edges,banned,source):
         d=nxt
     raise ValueError('relaxation did not converge')
 
-def review(raw):
+def review(raw, graph_review=None):
     require(len(raw)<=CAP and hashlib.sha256(raw).hexdigest()==DIGEST)
     with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f: xml=f.read(CAP+1)
     require(len(xml)<=CAP and b'<!DOCTYPE' not in xml and b'<!ENTITY' not in xml)
@@ -131,6 +131,9 @@ def review(raw):
                     if not one: edge_set.add((v,u,k))
         edges=[(u,v,k,math.dist(coords[u],coords[v])) for u,v,k in sorted(edge_set)]
         require(all(w>=0 and math.isfinite(w) for u,v,k,w in edges))
+        if graph_review is not None:
+            out[str(height)]=graph_review(edges,banned,coords,roads,height)
+            continue
         comparisons={a:relaxation(edges,banned,a) for a in ENDPOINTS}
         rows={}; distances={}
         for pair in PAIRS:
@@ -148,6 +151,7 @@ def review(raw):
             if height==3.5: require(chain_count==0)
         choices={'AB_RETURN':('AB','BA'),'AC_RETURN':('AC','CA'),'ABC_RETURN':('AB','BC','CA'),'ACB_RETURN':('AC','CB','BA'),'SEPARATE_RETURN':('AB','BA','AC','CA')}
         out[str(height)]={'edges':len(edges),'cases':rows,'distance_choice_sums_m':{k:round(math.fsum(distances[a] for a in v),3) for k,v in choices.items()}}
+    if graph_review is not None: return out
     return {'status':'DISTANCE_DIAGNOSTIC_ONLY','objective':'sum of fixed local planar segment lengths, metres','algorithm_tolerance_m':TOL,'snap_distances_m':{k:round(v,6) for k,v in snaps.items()},'profiles':out,'duration':'NOT_RUN','actual_parity':'NOT_RUN','graph_completeness':'NOT_PROVEN','attribution':'OpenStreetMap contributors, ODbL 1.0; BBBike extract'}
 
 if __name__=='__main__':
