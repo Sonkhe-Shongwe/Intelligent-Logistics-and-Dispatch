@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_OPERATIONAL",
-  "authority": "D-258 preparation only",
+  "status": "ADOPTED_FOR_ISOLATED_IMPLEMENTATION_ONLY",
+  "authority": "D-259 isolated implementation; no operational admission",
   "source_basis": "65ff04de06bec91fa023b68320c3a171d57c9f9c",
   "units": "kg/mm; display lat/lon distinct from routing lon/lat",
   "scope": "expanded full source seed, not owner runtime DB; all identities preserved",

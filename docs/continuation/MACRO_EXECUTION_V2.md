@@ -61,3 +61,5 @@ D257 terminal [JOIN reconciliation](../engineering/MX_06_D257_JOIN_RECONCILIATIO
 [Continuity-aware integration design](../engineering/MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md) identifies exact fleet/site and independent parity blockers; pursue acceptance-driven decisions rather than repeated pilots, no criterion waiver or operational activation.
 
 D258 approved preparation complete: [integrated design](../engineering/MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md) and [E4-02 proposal](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md). Exact adoption decisions held; independent actual time/coverage and operational rights remain required. No D257 replay.
+
+D259 adopts D258 isolated design and [E4-02 v1.0](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) without changing weight or earning credit; [first road-plan source](../engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md). No operational migration or traffic.

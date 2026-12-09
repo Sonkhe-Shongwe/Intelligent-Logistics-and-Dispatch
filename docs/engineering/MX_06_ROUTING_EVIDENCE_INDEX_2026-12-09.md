@@ -34,3 +34,5 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [Continuity-aware dispatch integration design](MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md): exact existing fleet/solver gaps, ordered eligibility, immutable plan binding, bounded coverage and independent E4-02 decision path; no admission or new traffic.
 
 [D258 integrated design](MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md): full expanded source seed mapping, proposed profile/site and additive binding; [E4-02 equivalent acceptance](MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) proposed, unchanged criterion and weight pending explicit adoption. No actual new evidence/traffic or score.
+
+[D259 isolated implementation](MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md): adopted E4-02 v1.0, zero baseline delta, native source verification pending; no actual route evidence.
