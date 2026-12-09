@@ -24,3 +24,6 @@ No additional expenditure, new CI or acquisition executed. E4 0/5; original 16/2
 
 
 D261 owner approval received. Official release page SHA256 and publisher provenance pinned in manifest; content-addressed URL must match official release JSON. Native script and workflow prepared; no execution or accepted route yet. Geometry-only finite output explicitly holds restriction verification, actual timing and operational admission.
+
+
+D261 terminal [failure receipt](../continuation/VALHALLA_SA_01_RESULT.json) consumed: preflight/pin/wheel PASS; graph URLError; no native execution. [Recovery proposal](MX_06_D261_TRANSPORT_FAILURE_RECOVERY_2026-12-09.md) now routes next decision. No replay or additional run authorised.

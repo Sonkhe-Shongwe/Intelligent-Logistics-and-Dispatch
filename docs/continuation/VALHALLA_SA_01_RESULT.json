@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-01",
+  "authority": "D-261",
+  "tested_head": "562935a5172e730589d39b0fc9f1a9862dac024d",
+  "run_id": 48322566231,
+  "job_id": 148368802325,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_GRAPH_TRANSPORT",
+  "markers": [
+    "VALHALLA_SA_SOURCE 562935a5172e730589d39b0fc9f1a9862dac024d",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "OFFICIAL_PIN_PASS"
+    },
+    {
+      "stage": "WHEEL_START"
+    },
+    {
+      "stage": "WHEEL_DONE",
+      "bytes": 37703043,
+      "sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873"
+    },
+    {
+      "stage": "GRAPH_START"
+    },
+    {
+      "stage": "STOP",
+      "reason": "URLError"
+    }
+  ],
+  "wheel_verified": true,
+  "graph_request_started": true,
+  "graph_download_completed": false,
+  "graph_bytes": "not recorded",
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "transport_failure_detail": "underlying reason not captured",
+  "approved_runs_consumed": 1,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

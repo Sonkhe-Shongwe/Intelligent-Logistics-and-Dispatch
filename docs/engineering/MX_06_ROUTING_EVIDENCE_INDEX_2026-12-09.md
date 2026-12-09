@@ -59,3 +59,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 D261 approved single Valhalla experiment; official wheel pin and native execution source prepared, no actual route evidence yet. No score movement.
+
+
+[D261 exact terminal result](../continuation/VALHALLA_SA_01_RESULT.json): isolation preflight, official pin and 37.7 MB wheel verified; graph transport failed. No native tile or route execution. [Inactive recovery](MX_06_D261_TRANSPORT_FAILURE_RECOVERY_2026-12-09.md): safe exception classifier tested locally; no further traffic or credit.

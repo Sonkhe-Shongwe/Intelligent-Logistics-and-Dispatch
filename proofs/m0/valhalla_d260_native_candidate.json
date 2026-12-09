@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-FEASIBILITY-01",
   "basis": "77e8c59eeae6142af4ffaa3f0f4b09caeea21358",
   "authority_required": "specific single combined acquisition, standard Linux CI lane, and contained native execution approval; no production use",
@@ -983,5 +983,6 @@
     "no_retry": true
   },
   "additional_expenditure_zar": 0,
-  "authority": "D-261"
+  "authority": "D-261",
+  "result": "docs/continuation/VALHALLA_SA_01_RESULT.json"
 }
