@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED",
+  "status": "APPROVED_PREPARED",
   "id": "VALHALLA-SA-FEASIBILITY-01",
   "basis": "77e8c59eeae6142af4ffaa3f0f4b09caeea21358",
   "authority_required": "specific single combined acquisition, standard Linux CI lane, and contained native execution approval; no production use",
@@ -10,10 +10,13 @@
     "release_commit": "5c7f918e61306521d79cc4496d40c19c5305fa4b",
     "metadata": "https://pypi.org/pypi/pyvalhalla/3.9.3/json",
     "wheel": "pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl",
-    "wheel_sha256": null,
+    "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
     "hash_gate": "retrieve exact official release file metadata and pin SHA256/URL in activation revision before downloading wheel; verify local bytes before execution",
     "wheel_max_bytes": 67108864,
-    "dependency_policy": "no additional Python package resolution or installation; hold if wheel not self-contained"
+    "dependency_policy": "no additional Python package resolution or installation; hold if wheel not self-contained",
+    "wheel_blake2b256": "33041ac26dad7a2933684b03a7569ad519777eeb1742c1942eba76144504d5a8",
+    "wheel_url": "https://files.pythonhosted.org/packages/33/04/1ac26dad7a2933684b03a7569ad519777eeb1742c1942eba76144504d5a8/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl",
+    "pin_basis": "Official PyPI release page checksum, BLAKE2b-256 and trusted publishing provenance, 9 December 2026; URL constructed from official content-addressed path, must exactly match release JSON before any download."
   },
   "graph": {
     "source": "https://download.geofabrik.de/africa/south-africa-latest.osm.pbf",
@@ -979,5 +982,6 @@
     "acceptance": "bounded engine/graph capability only; E4-01/02/03/04/05 and P3 still open; independent actual time, exact graph/edge restriction and turn verification, profile-sensitive control and national coverage not certified",
     "no_retry": true
   },
-  "additional_expenditure_zar": 0
+  "additional_expenditure_zar": 0,
+  "authority": "D-261"
 }

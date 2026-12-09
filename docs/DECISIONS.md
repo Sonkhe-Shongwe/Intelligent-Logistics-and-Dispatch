@@ -947,3 +947,8 @@ D257 terminal outcome: [actual ordered-tour JOIN reconciliation](engineering/MX_
 ## D-260 | Mandatory routing-first delivery (APPROVED)
 
 9 December 2026. Owner: "this is one of the most improtant thins on the app so deffering or passing them by is not an option". Genuine road routing and movement remain mandatory central product outcomes; do not defer or bypass them. Rejects post-CI105 proposed sequencing deferral. Continue autonomous technical diagnosis and authorised source/design work, challenge routing architecture and investigate viable R0 alternatives. [Recovery diagnostic](engineering/MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md) records new research and proposed offline preparation route, not adopted architecture. All D259 criteria, weights, original requirements, existing material approval boundaries, R0 and manual pause preserved. No new acquisition, provider traffic, operational migration, native engine execution, retention extension or release authority inferred.
+
+
+## D-261 | VALHALLA-SA-FEASIBILITY-01 (APPROVED)
+
+Owner expressly approves the exact documented experiment: one standard Linux CI run, pinned Valhalla wheel, one bounded South African Geofabrik dataset download and isolated native execution, preserving R0 and all acceptance requirements. [Approved proposal](engineering/MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md). No production migration, distribution, extra requests/runs or manual testing. Official PyPI Linux SHA-256 3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873, trusted publishing at exact release commit. URL content-addressed derivation must match live release JSON before download. Source prepared; native execution not yet observed.

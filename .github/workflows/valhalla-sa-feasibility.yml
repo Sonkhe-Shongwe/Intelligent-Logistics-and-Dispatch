@@ -1,0 +1,46 @@
+name: Valhalla SA feasibility
+on:
+  push:
+    branches: [main]
+    paths: ['docs/continuation/VALHALLA_SA_REQUEST.json']
+permissions:
+  contents: read
+concurrency:
+  group: valhalla-sa-feasibility-01
+  cancel-in-progress: false
+jobs:
+  feasibility:
+    if: ${{ github.repository == 'Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch' && github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: One approved isolated experiment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -m py_compile proofs/m0/valhalla_sa_feasibility.py
+          python3.12 -c 'import json; m=json.load(open("proofs/m0/valhalla_d260_native_candidate.json")); r=json.load(open("docs/continuation/VALHALLA_SA_REQUEST.json")); assert m["status"]=="APPROVED_PREPARED" and r["id"]==m["id"] and r["authority"]=="D-261" and r["status"]=="REQUESTED"'
+          echo "VALHALLA_SA_SOURCE $GITHUB_SHA"
+          work="$(mktemp -d /tmp/lapio-valhalla.XXXXXX)"
+          trap 'rm -rf -- "$work"' EXIT
+          mkdir -p "$work/input"
+          cp proofs/m0/valhalla_sa_feasibility.py proofs/m0/valhalla_d260_native_candidate.json "$work/input/"
+          runner="$(id -un)"
+          py="$(command -v python3.12)"
+          run_isolated() {
+            sudo systemd-run --wait --pipe --collect --quiet --unit="lapio-valhalla-$1" \
+              --property=User="$runner" --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+              --property=MemoryMax=10737418240 --property=MemorySwapMax=0 --property=RuntimeMaxSec=2220 \
+              --property=ProtectSystem=strict --property=ProtectHome=read-only --property=ReadWritePaths="$work" \
+              --property=PrivateDevices=yes --property=RestrictAddressFamilies="AF_UNIX AF_INET AF_INET6" \
+              /usr/bin/env -i PATH=/usr/bin:/bin HOME="$work" TMPDIR="$work" "$py" -I "$work/input/valhalla_sa_feasibility.py" "$1" "$work"
+          }
+          run_isolated preflight
+          /usr/bin/env -i PATH=/usr/bin:/bin HOME="$work" "$py" -I "$work/input/valhalla_sa_feasibility.py" acquire "$work"
+          run_isolated native

@@ -56,3 +56,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [Single Valhalla execution proposal](MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md): exact manifest static checks PASS, no new graph, wheel, CI or native evidence; approval held.
+
+
+D261 approved single Valhalla experiment; official wheel pin and native execution source prepared, no actual route evidence yet. No score movement.
