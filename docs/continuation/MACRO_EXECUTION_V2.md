@@ -167,3 +167,6 @@ D256 approves bounded free BBBike custom XML gzip alternative; [tested intake](.
 
 
 D256 actual extract delivered, [actual review](../engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md). Size/structure evidence, rounded bounds and contributor metadata deviation, incomplete other relations. No new acquisition; independent offline analysis within common area only, acceptance unchanged.
+
+
+D256 actual topology diagnostic 12/12 directed endpoint reachability on provisional conservative graph, [receipt and limits](../engineering/MX_06_D256_TOPOLOGY_DIAGNOSTIC_2026-12-09.md). No costs or parity. Next bounded distance-only diagnostic and explicit boundary/objective review; no acceptance movement.

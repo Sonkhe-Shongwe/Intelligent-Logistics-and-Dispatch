@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "authority": "D256 offline analysis",
+  "status": "TOPOLOGY_DIAGNOSTIC_ONLY",
+  "source_basis": "12b0a09f33957c071c2c2e7bde82aaaf338c2762",
+  "source_file_sha256": "016c73cd72c576e26fa17fd12296f98cdfae2641cb8d830e24eff2b0572a7cc5",
+  "source_code": {
+    "path": "proofs/m0/muizenberg_topology_diagnostic.py",
+    "git_blob": "aba0a2698950606a8a4505fe2f2c28c446c52e0d",
+    "sha256": "3c254349fabcac2d0e8d0e6cea8bd66c732ae647f0a805873131e08e59f9bde2",
+    "execution": "actual native Python with exact supplied extract, exit 0"
+  },
+  "common_extent_wsen": [
+    18.457,
+    -34.11578,
+    18.481,
+    -34.097
+  ],
+  "selected_ways_before_node_height_checks": 260,
+  "explicit_turn_rules": 4,
+  "height_restrictor_nodes": 2,
+  "incomplete_bridge_relations": [
+    {
+      "missing_ways": 10,
+      "present_highway_members": 0
+    }
+  ],
+  "profiles": {
+    "2.2": {
+      "active_ways": 255,
+      "blocked_turns_represented": 3,
+      "directed_edges": 1809,
+      "reachable": {
+        "AB": true,
+        "AC": true,
+        "BA": true,
+        "BC": true,
+        "CA": true,
+        "CB": true
+      },
+      "restricted_ways_present": 8
+    },
+    "3.5": {
+      "active_ways": 247,
+      "blocked_turns_represented": 3,
+      "directed_edges": 1782,
+      "reachable": {
+        "AB": true,
+        "AC": true,
+        "BA": true,
+        "BC": true,
+        "CA": true,
+        "CB": true
+      },
+      "restricted_ways_present": 0
+    }
+  },
+  "costs": "NOT_RUN",
+  "actual_parity": "NOT_RUN",
+  "graph_completeness": "NOT_PROVEN",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0,
+  "new_acquisition": 0,
+  "attribution": "OpenStreetMap contributors, ODbL 1.0; BBBike extract"
+}

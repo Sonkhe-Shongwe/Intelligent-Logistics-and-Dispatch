@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D256-ACTUAL-EXTRACT-REVIEWED",
-    "parent_sha": "149f8f6d4a9bef3d885c01d1351e4cc9134e440f",
+    "id": "MX06-D256-ACTUAL-TOPOLOGY-DIAGNOSTIC",
+    "parent_sha": "12b0a09f33957c071c2c2e7bde82aaaf338c2762",
     "date": "2026-12-09",
-    "scope": "Owner supplied actual bounded BBBike extract, 281759 compressed bytes, 782 highway ways, no missing way nodes or referenced turn members. Rounded bounds, contributor metadata and incomplete other relations; admission held.",
+    "scope": "Exact supplied graph topology analysed; 12/12 ordered endpoint reachability on conservative subset. Height exclusions, turn rules and limitations recorded. Costs and full admission held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,23 +182,26 @@
     ]
   },
   "task": {
-    "id": "MX06-D256-ACTUAL-GRAPH-SEMANTICS",
+    "id": "MX06-D256-BOUNDED-DISTANCE-REFERENCE",
     "status": "HELD",
-    "scope": "Actual supplied gzip structure reviewed; original intake strict bounds/metadata not passed; 4 turn relations complete, other relations incomplete. No routing or parity yet.",
-    "next_action": "Continue dependency-free offline graph semantic and coverage review on supplied file, only common requested/delivered extent for spatial analysis. Resolve H02, directed edge/turn/access semantics, incomplete relevant relations, axle applicability and boundary/objective adequacy before actual reference calculations. No raw publication, new acquisition, geographic expansion, native Valhalla, live routing, D249 refresh or owner manual app tests. If file unavailable on next turn retrieve existing attachment, not new download.",
+    "scope": "Actual provisional topology diagnostic complete; 12/12 reachable, height exclusions verified at graph scope; no cost, completeness or parity.",
+    "next_action": "Predeclare distance-only diagnostic objective and conservative boundary lower bound, exact endpoint split and H02 crossing/avoidance checks; implement and independently check provisional directed path solver on supplied common-area graph. Do not claim full profile, legal access, optimality over missing edges or actual duration/engine parity. Resolve relevant relation/coverage and tolerance gates. No new acquisition, Overpass, native Valhalla, live routing, D249 refresh, owner manual test or raw publication.",
     "read": [
+      "docs/engineering/MX_06_D256_TOPOLOGY_DIAGNOSTIC_2026-12-09.md",
+      "docs/engineering/MX_06_D256_TOPOLOGY_RESULT.json",
+      "proofs/m0/muizenberg_topology_diagnostic.py",
       "docs/engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md",
-      "docs/engineering/MX_06_D256_BBBIKE_RESULT.json",
       "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
       "docs/engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
       "D256 owner approval recorded, official BBBike form/help/listing reviewed, exact coordinate fields and XML gzip supported. DNS preflight both hosts failed before HTTP. Native Linux Python 14/14 synthetic/mocked tests PASS 0.153s, actual temporary IO, no live supplier. One job/download unstarted; source app/CI and all criteria unchanged, no spending.",
-      "Owner confirmed BBBike submission and supplied actual gzip. Local bounded XML inspection 281759/2679072 bytes; 12192 elements, 17576 refs; 782 highway ways, 4 complete referenced turn restrictions, 4168 other missing members. Rounded bounds, metadata present, no raw identity publication. Common extent proximity/geometry counts reviewed, no route or parity. One acquisition consumed, CLI retired statically. No new traffic, app changes, CI, acceptance or spending."
+      "Owner confirmed BBBike submission and supplied actual gzip. Local bounded XML inspection 281759/2679072 bytes; 12192 elements, 17576 refs; 782 highway ways, 4 complete referenced turn restrictions, 4168 other missing members. Rounded bounds, metadata present, no raw identity publication. Common extent proximity/geometry counts reviewed, no route or parity. One acquisition consumed, CLI retired statically. No new traffic, app changes, CI, acceptance or spending.",
+      "Exact supplied file re-opened and hash matched. Native Python topology diagnostic exit 0: 260 selected ways pre-height/node checks; 2.2m 255 ways/1809 directed edges, 3.5m 247 ways/1782 edges; all 12 endpoint reachability true, eight restricted ways excluded high, 3 of 4 explicit prohibited turns represented, fourth via outside. Incomplete bridge relation no present highway members, unresolved missing relevance. No actual costs, path crossing or parity; no app source, new CI, spending or acceptance."
     ],
     "history": {
-      "commit": "149f8f6d4a9bef3d885c01d1351e4cc9134e440f",
+      "commit": "12b0a09f33957c071c2c2e7bde82aaaf338c2762",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
