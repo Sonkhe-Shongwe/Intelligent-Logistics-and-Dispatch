@@ -64,3 +64,7 @@ This is a grouped, risk-based content review, not line-by-line semantic certific
 | Immediate task references | 25 | 6 |
 
 Net documentation bytes increased by 181217 (inventory and receipt overhead included); live state shrank 10184 bytes (24.7%) and references by 19 (76%). D4 closes this bounded consolidation, not exhaustive per-file semantic or security review. Retain unique evidence rather than arbitrary pruning; no external URL/anchor certification. Final closure-only receipt and routing update add one further file; CI11 covers the substantive changes at its exact tested revision, not the later evidence-only commit. No new CI solely for receipt. No owner-local commands, dependency or provider work, no application/runtime acceptance; R0 additional expenditure, no account billing audit. Package 02 technical audit may now begin, subject to all existing authority and evidence gates.
+
+## Subsequent maintenance audit (9 December)
+
+[Document audit](DOCUMENT_AUDIT_2026-12-09.md) is a bounded maintenance pass after Package 01 closure and intervening engineering. It does not reopen D1–D4 or change prior receipts. Live state owns active work and CI; no product acceptance inferred.

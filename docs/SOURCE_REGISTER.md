@@ -690,3 +690,7 @@ D-141/D-142 exact dependency provenance, official advisory/rights review, Window
 | S-613 | [Geofabrik data](https://www.geofabrik.de/en/data/download.html) | 2026-12-08 | OSM-derived data ODbL 1.0. |
 | S-614 | [OSM licence](https://www.openstreetmap.org/copyright) | 2026-12-08 | Attribution and data rights distinct from engine licence. |
 | S-615 | [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage) | 2026-12-08 | Standard public hosted runner free; no expanded CI authority. |
+
+## 9 December | Routing provenance navigation
+
+[Routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md) routes exact public-source reviews, bounded owner evidence, BBBike terms and ODbL attribution, consumed operations and test receipts. Original source IDs and access dates retained. No new external research or acquisition in this audit; extract snapshot date remains unknown. Historical access is not proof of current terms, graph completeness or matching graph version.

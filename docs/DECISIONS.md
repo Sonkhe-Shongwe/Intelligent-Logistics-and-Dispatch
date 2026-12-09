@@ -1,6 +1,6 @@
 # Decision register
 
-**Current controlling decisions:** D238 macro-first development, D239 ordinary Windows privilege compatibility, D240 consolidated owner testing (entries below). Earlier approved decisions remain binding within their unaffected scope; conflicting routine execution and phase holds are superseded. Live routing: [state](../CONTINUATION_STATE.json), [AGENTS](../AGENTS.md), [pathway](specification/PHASE_WORKFLOW.md). Dated evidence and approval wording are preserved.
+**Current controlling decisions:** D238–D243 govern development, ordinary privilege compatibility, consolidated testing, renderer, identity and demonstration-first workflow; D244 fixes the acceptance framework; D246 follow-up pauses manual testing; D247–D250 are bounded routing proofs/preparation/private preview; D251 reference preparation and D252 proportionate security apply. D253–D255 retired acquisitions and D256 consumed BBBike job/file permit no further Overpass or native Valhalla. Earlier approved decisions remain binding within unaffected scope; see [routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md) for current dispositions, not new authority. Live routing: [state](../CONTINUATION_STATE.json), [AGENTS](../AGENTS.md), [pathway](specification/PHASE_WORKFLOW.md). Dated evidence and approval wording are preserved.
 
 Status meanings: APPROVED = explicit owner decision; PROPOSED = candidate for review; OPEN = unresolved; SUPERSEDED = historical, linked to successor. Dates identify when recorded, not when external facts were verified.
 

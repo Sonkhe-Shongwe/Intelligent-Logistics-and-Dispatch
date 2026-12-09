@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-AUDIT-2026-12-09-ROUTING-CONSOLIDATION",
-    "parent_sha": "5b09c526c2168046631e4be03a781c52c5fb43c9",
+    "id": "DOC-AUDIT-2026-12-09-HEALTH-CI12",
+    "parent_sha": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
     "date": "2026-12-09",
-    "scope": "Consolidated live documentation and CI99 terminal evidence; criteria/source and existing boundaries preserved.",
+    "scope": "Core documentation consolidation, registers/directive alignment and all 106 requirement mappings verified; exact document health CI12 requested; application task unchanged.",
     "state": "HELD"
   },
   "phase": {
@@ -494,34 +494,27 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "VERIFIED",
-    "request_id": "DOCUMENT-HEALTH-CI-11",
+    "status": "REQUESTED",
+    "request_id": "DOCUMENT-HEALTH-CI-12",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "80cdf4b01885bee156df04a32da3b1374ba82297",
-    "scope": "D4 final substantive documentation changes; exact structural and narrow semantic validation, no product code, unchanged original 106 criteria and P0, logs only.",
+    "basis": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
+    "scope": "9 December live-document consolidation: full-tree structural/semantic health, 106 original requirements and historical P0; no application source changes, logs only.",
     "previous": {
-      "commit": "80cdf4b01885bee156df04a32da3b1374ba82297",
+      "commit": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
     },
-    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json",
+    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_11_RESULT.json",
     "eligibility": {
       "repository_visibility": "public",
       "standard_runner": "ubuntu-24.04",
       "active_runs_before_request": 0,
       "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
       "logs_only": true
-    },
-    "result": "PASS",
-    "tested_head": "a60e21e9cf1c9cf4e3e72920220f7598ed692512",
-    "run_id": 48100277475,
-    "job_id": 147597432939,
-    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_11_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED_D4_CLOSURE"
+    }
   },
   "fast_ci": {
     "authority": "D-217",

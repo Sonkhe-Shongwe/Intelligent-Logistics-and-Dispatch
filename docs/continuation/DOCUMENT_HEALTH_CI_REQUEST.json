@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-11",
+  "request_id": "DOCUMENT-HEALTH-CI-12",
   "authority": "D-216",
-  "basis": "80cdf4b01885bee156df04a32da3b1374ba82297",
-  "scope": "D4 final substantive documentation changes; exact structural and narrow semantic validation, no product code, unchanged original 106 criteria and P0, logs only.",
+  "basis": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
+  "scope": "9 December live-document consolidation: full-tree structural/semantic health, 106 original requirements and historical P0; no application source changes, logs only.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_10_RESULT.json"
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_11_RESULT.json"
 }
