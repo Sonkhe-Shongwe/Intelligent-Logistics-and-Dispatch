@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "authority": "D-253",
+  "operation_id": "OSM-D253-MUIZENBERG-01",
+  "status": "APPROVED_UNSTARTED_TRANSPORT_HELD",
+  "source_basis": "388ae38b84d82eadc3e8f7f7d920aca49eb062fe",
+  "proposal": "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
+  "source": "https://overpass-api.de/api/interpreter",
+  "extent_wsen": [
+    18.457,
+    -34.11578,
+    18.48119,
+    -34.09683
+  ],
+  "requests_max": 1,
+  "actual_http_requests": 0,
+  "remaining_attempts": 1,
+  "acquired_assets": 0,
+  "preflight": {
+    "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
+    "result": "gaierror [Errno -3] Temporary failure in name resolution",
+    "scope": "assistant development container only"
+  },
+  "native_python": {
+    "script": "proofs/m0/muizenberg_graph_intake.py",
+    "sha256": "906a0d19db3efc612d1616518232f731caa82b6d4784f49d9d28365e2cafae",
+    "git_blob": "432941ad16bbee04015d692683fdf2fd636ac431",
+    "bytes": 13507,
+    "methods_passed": 8,
+    "methods_total": 8,
+    "elapsed_seconds": 0.035,
+    "scope": "native Linux Python; synthetic data and mocked transport; no actual HTTP, owner Windows or private dataset"
+  },
+  "actual_graph": "NOT_ACQUIRED",
+  "actual_parity": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

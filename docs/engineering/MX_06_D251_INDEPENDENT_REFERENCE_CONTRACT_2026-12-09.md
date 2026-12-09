@@ -41,3 +41,6 @@ Next action: seek material new distribution clearance evidence and a specificall
 
 
 [D252 practical reference readiness](MX_06_D252_REFERENCE_READINESS_2026-12-09.md): developer isolation unavailable/unverified, exact bounded graph input proposed, offline structure audit 17/17 synthetic V8 assertions PASS. One specific material graph approval outstanding; native execution deferred, no live routing or acceptance change.
+
+
+D253 approval resolves one bounded graph acquisition authority, not wider scope. [Intake and actual transport result](MX_06_D253_GRAPH_INTAKE_2026-12-09.md): Python 8/8 synthetic/mocked tests PASS; developer DNS preflight failed, no HTTP sent, one request remains; actual graph and parity NOT_RUN. No native Valhalla or new live routing.

@@ -140,3 +140,6 @@ D252 approves project-wide proportionate security. [Review](../engineering/D252_
 
 
 [D252 practical reference readiness](../engineering/MX_06_D252_REFERENCE_READINESS_2026-12-09.md): developer isolation unavailable/unverified, exact bounded graph input proposed, offline structure audit 17/17 synthetic V8 assertions PASS. One specific material graph approval outstanding; native execution deferred, no live routing or acceptance change.
+
+
+D253 approves exact single bounded inner-extent graph acquisition/private analysis; [intake](../engineering/MX_06_D253_GRAPH_INTAKE_2026-12-09.md) Python 8/8 native synthetic/mocked methods passed. Developer DNS preflight blocked before HTTP; 0 consumed, 1 available. No further approval for exact scope, native Valhalla and additional live routing/broader acquisition prohibited. No score movement.
