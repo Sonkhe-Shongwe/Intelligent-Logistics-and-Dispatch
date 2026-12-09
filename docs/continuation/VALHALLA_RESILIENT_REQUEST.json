@@ -3,7 +3,8 @@
   "id": "VALHALLA-SA-RESILIENT-01",
   "authority": "D-264",
   "status": "REQUESTED",
-  "ordinal": 1,
-  "source_basis": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
-  "scope": "First bounded resilient run. Second permitted only after reconciled actual correctable implementation failure; no automatic replay."
+  "ordinal": 2,
+  "source_basis": "a54c8946fc6894addac55813f292e65939740661",
+  "scope": "Second and final qualifying D264 run: same dated dataset canonical path correction only. No further executions under D264.",
+  "first_result": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json"
 }
