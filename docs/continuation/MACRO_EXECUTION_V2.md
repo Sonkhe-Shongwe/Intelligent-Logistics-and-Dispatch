@@ -65,3 +65,6 @@ D258 approved preparation complete: [integrated design](../engineering/MX_06_D25
 D259 adopts D258 isolated design and [E4-02 v1.0](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) without changing weight or earning credit; [first road-plan source](../engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md). No operational migration or traffic.
 
 D259 [CI103 PASS](BROWSER_CI_103_RESULT.json) consumed; continue independent frozen reference oracle and shared disposable transaction integration, not another unchanged run. Actual routing/admission, independent actual timing and physical gates remain held.
+
+
+D259 [CI104](BROWSER_CI_104_RESULT.json) and [CI105](BROWSER_CI_105_RESULT.json) native isolated transaction/rank PASS consumed. [Post-CI105 closure](../engineering/MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) recommends explicit sequencing decision; no further isolated cycles solely for PASS, actual admission/time/rights and owner gates held. No owner activation or acceptance change.

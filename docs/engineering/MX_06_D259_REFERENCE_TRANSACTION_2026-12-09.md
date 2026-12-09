@@ -14,3 +14,5 @@ CI104 observed D259_DISPOSABLE_TRANSACTION_PASS groups=8 operational_admission=f
 
 
 [Managed ranking follow-up](MX_06_D259_REFERENCE_RANK_2026-12-09.md): independent exhaustive enumeration passed; managed source prepared while CI104 was pending. CI104 now consumed; ranking native verification remains separate.
+
+[CI105](../continuation/BROWSER_CI_105_RESULT.json) native rank and retained disposable transaction PASS consumed. [Material closure review](MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) governs next decision.

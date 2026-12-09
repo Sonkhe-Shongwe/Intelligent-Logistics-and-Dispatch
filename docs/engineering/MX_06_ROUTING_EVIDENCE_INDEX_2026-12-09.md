@@ -47,3 +47,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [CI104 terminal PASS](../continuation/BROWSER_CI_104_RESULT.json): exact native eight disposable transaction groups and retained regression; consumed. Managed rank source not included. No actual road evidence or score.
+
+
+[CI105 terminal PASS](../continuation/BROWSER_CI_105_RESULT.json): native frozen reference rank, 40 objectives/28 candidates/two held reversals and guarded differences; retained transaction/preparation/browser regression. [Post-CI105 closure](MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) routes genuine material decision, no new traffic or acceptance credit.

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-BROWSER-CI105-REQUESTED",
-    "parent_sha": "b91f58bd8cd4ef504ea8383116b51bf4e00b0781",
+    "id": "MX06-D259-CI105-CONSUMED-MATERIAL-GATE",
+    "parent_sha": "0bfa0a738bad82812287f2d0021c7b6b67447979",
     "date": "2026-12-09",
-    "scope": "CI104 consumed, exact managed reference ranking source pinned for native verification. No acceptance movement.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "Exact native CI105 PASS consumed; isolated D259 foundations verified. Acceptance-driven closure review identifies material data/rights/operational and owner-only boundaries; no further unchanged synthetic cycles or score.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,12 @@
   },
   "task": {
     "id": "MX06-D259-REFERENCE-TRANSACTION",
-    "status": "VERIFICATION_PENDING",
+    "status": "SOURCE_READY",
     "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
-    "next_action": "Reconcile exact CI105 terminal job and D259_REFERENCE_RANK_PASS objectives=40 candidates=28 reversal_held=2 guard_differences=2 operational_admission=false plus retained regression; consume once. Then evaluate remaining integrated planning and actual independent road metric/rights boundaries before further synthetic expansion. No operational migration or actual provider traffic.",
+    "next_action": "Read post-CI105 closure review. Genuine owner sequencing decision: recommended defer road-mode admission without waiving requirements and explicitly resume one consolidated existing-core end-stage acceptance package under D246, or retain routing-first and authorise a separately bounded decision-ready actual-reference/rights evidence operation only after viable independent timing/source basis identified. No CI105 replay, new acquisition/traffic, operational migration, owner-local execution or acceptance waiver inferred from next.",
     "read": [
+      "docs/continuation/BROWSER_CI_105_RESULT.json",
+      "docs/engineering/MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md",
       "docs/continuation/BROWSER_CI_104_RESULT.json",
       "docs/engineering/MX_06_D259_REFERENCE_RANK_2026-12-09.md",
       "src/LaPioche.Recovery/RoadCandidateRanking.cs",
@@ -240,7 +242,8 @@
       "CI103 exact native PASS, 11 D259 groups and retained managed/JS/HTTP/browser regression consumed. No acceptance movement.",
       "D259 independent complete synthetic reference: 20 dispositions, 40 objective/path comparisons and 12 mutations PASS in isolated V8. Shared disposable SQLite candidate transaction source prepared and hooked into existing synthetic runner; native pending, no acceptance movement.",
       "D259 second independent exhaustive V8 enumeration 40/40 literal outcomes, 28 paths, two explicitly held reversal candidates and two guarded objective differences. Managed catalogue ranking source and native checks prepared, not part of CI104 pinned tree. Existing guard preserved.",
-      "CI104 exact native PASS, eight disposable transaction groups and retained regression, consumed once. Later reference ranking source not in tested tree."
+      "CI104 exact native PASS, eight disposable transaction groups and retained regression, consumed once. Later reference ranking source not in tested tree.",
+      "CI105 exact native PASS consumed: 40 objective comparisons, 28 paths, two reversal holds and two guarded differences, retained 11 preparation/eight transaction groups and regression. Post-CI105 source and acceptance review: operational allocator unchanged; actual matched graph/time/access/rights and production binding unresolved. No new traffic or manual activation."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -647,7 +650,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-105",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -673,7 +676,13 @@
       "tested_head": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
       "run_id": 48313558453
     },
-    "scope": "D259 frozen reference managed exact-unit ranking: 40 objectives, 28 candidates, two held synthetic reversal paths, two guarded objective differences, stale/missing/context and duplicate controls; retained eight disposable transaction groups, 11 preparation groups and browser regression. No operational admission or actual routing."
+    "scope": "D259 frozen reference managed exact-unit ranking: 40 objectives, 28 candidates, two held synthetic reversal paths, two guarded objective differences, stale/missing/context and duplicate controls; retained eight disposable transaction groups, 11 preparation groups and browser regression. No operational admission or actual routing.",
+    "result": "PASS",
+    "tested_head": "0bfa0a738bad82812287f2d0021c7b6b67447979",
+    "run_id": 48314796596,
+    "job_id": 148341223211,
+    "receipt": "docs/continuation/BROWSER_CI_105_RESULT.json",
+    "disposition": "PASS_CONSUMED_D259_REFERENCE_RANK"
   },
   "milestone_ci": {
     "authority": "D-220",
