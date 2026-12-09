@@ -156,3 +156,5 @@ D266 approved exact bounded custody recovery; 14 offline tests PASS, prepared so
 D266 custody run requested once; no additional acceptance or recorded spend. Await exact terminal evidence; no replay.
 
 D266 terminal [receipt](continuation/VALHALLA_CUSTODY_01_RESULT.json): 37 preliminary tests/compile/isolation PASS; 3 live HEAD curl 7 HTTP 0 zero bytes; TRANSIENT_EXHAUSTED. No GET/wheel/native, authority consumed, no replay/score change.
+
+MX-06 [conditional private Codespace candidate](engineering/MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md): owner memory constraint retained, account allowance and containment held; no score change.

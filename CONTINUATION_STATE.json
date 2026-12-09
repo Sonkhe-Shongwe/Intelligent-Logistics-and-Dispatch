@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D266-CUSTODY-CONSUMED",
-    "parent_sha": "7142e23afd0171e614d2d1496b62b1bad983cc87",
+    "id": "MX06-PRIVATE-CODESPACE-CANDIDATE-REVIEWED",
+    "parent_sha": "de2243dd857b217ed2f4e57f4d31f3cc40fae6c1",
     "date": "2026-12-09",
-    "scope": "37 hosted preliminary tests/isolation PASS; 3 live HEAD curl 7 HTTP 0 zero bytes, TRANSIENT_EXHAUSTED. No GET/wheel/native; single D266 consumed. Different custody/compute architecture required.",
+    "scope": "Owner hardware observation retained as fixed constraint; documented personal Codespaces allowance, private transfer, isolation and lifetime review; account-specific quota and machine availability held, no activation or score change.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-PRIVATE-CUSTODY-COMPUTE-ARCHITECTURE",
+    "id": "MX06-CODESPACE-ELIGIBILITY-BOUNDARY",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing: determine a materially different R0 acquisition and compatible computation path; repeated same-runner recovery exhausted.",
-    "next_action": "Assess owner-assisted private graph custody and compatible isolated compute using a minimal read-only capacity/entitlement review before any new download, transfer, storage, installation or execution; compare existing entitled private compute only if independently verified. No more same-runner retries, no new material action without specific owner authority; preserve original criteria and R0.",
+    "scope": "Mandatory routing: conditional owner-private Codespace preparation candidate; no more laptop diagnostics or identical CI retries.",
+    "next_action": "Obtain owner-only read-only Codespaces remaining compute/storage, no-overage status and 4-core/16 GiB option without creation; if viable seek specific bounded Codespace/transfer/retention authority and verify equivalent native isolation before graph acquisition. No new account, payment, activation, installation, download or transfer yet.",
     "read": [
+      "docs/engineering/MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md",
       "docs/continuation/VALHALLA_CUSTODY_01_RESULT.json",
       "docs/engineering/MX_06_D266_CONNECTION_RECOVERY_TERMINAL_2026-12-09.md",
       "docs/continuation/VALHALLA_CUSTODY_REQUEST.json",
@@ -315,7 +316,8 @@
       "D265 exact live run independently confirmed terminal. Public artifact/cache read-access review and local execution environment resource check rule out current private cross-job custody/equivalent compute. Bounded same-job retry proposal inactive; material authority required, no tests/traffic/native/score change.",
       "D266 approval recorded; 14 local offline unittest tests passed, helper/test Git blob identities matched exact local files. Runner/workflow prepared, no network/native test or activation yet.",
       "D266 public repo and zero queued/in-progress verified; exact helper/test blobs and unchanged cases/pin/limits checked; single distinct activation requested. No further qualifying runs authorised.",
-      "D266 exact run 48335821760/job 148416464052 terminal failure: 37 preliminary tests, compile and isolation PASS; 3 distinct live HEAD curl exit 7 HTTP 0 zero bytes, TRANSIENT_EXHAUSTED. No GET, wheel, graph, native or routes. Consumed once. No additional CI/acquisition authority; materially different custody/compute architecture required."
+      "D266 exact run 48335821760/job 148416464052 terminal failure: 37 preliminary tests, compile and isolation PASS; 3 distinct live HEAD curl exit 7 HTTP 0 zero bytes, TRANSIENT_EXHAUSTED. No GET, wheel, graph, native or routes. Consumed once. No additional CI/acquisition authority; materially different custody/compute architecture required.",
+      "Owner hardware screenshot 7.8 GiB total, 0.82 GiB free at observation, owner-reported usual 1.5–2 GiB available, 166.55 GiB C: free, WSL2 Ubuntu/Ubuntu-24.04 stopped. Treat as fixed constraint; no further routine hardware diagnostics. Official Codespaces personal allowance, authenticated transfer and lifetime/security reviewed; no devcontainer in repo, connector machine endpoint rejected, actual quota/machine/isolation unresolved. Conditional proposal, no activation."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
