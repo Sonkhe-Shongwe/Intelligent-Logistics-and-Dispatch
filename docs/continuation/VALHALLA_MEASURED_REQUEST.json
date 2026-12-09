@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-MEASURED-01",
+  "authority": "D-265",
+  "status": "REQUESTED",
+  "ordinal": 1,
+  "source_basis": "8ed3f27453ef12ec8e4e0fc13d97e1c37afdee89",
+  "scope": "One approved standard public Ubuntu job; exact canonical Geofabrik endpoint; one HEAD (30s), one GET (600s, 512 MiB cap), 60-minute job, unchanged pinned wheel and native isolation/cases; no fallback or replay."
+}

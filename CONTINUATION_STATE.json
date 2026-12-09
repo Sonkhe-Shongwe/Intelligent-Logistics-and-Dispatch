@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D264-MEASURED-ACQUISITION-PREPARED",
-    "parent_sha": "027e13753b6613c8a4f79ec35deb6aa205b855b2",
+    "id": "MX06-D265-MEASURED-01-REQUESTED",
+    "parent_sha": "8ed3f27453ef12ec8e4e0fc13d97e1c37afdee89",
     "date": "2026-12-09",
-    "scope": "Single verified endpoint, measured 600s download and separate 60min job budget proposed. Five local mocked control tests PASS. No activation or new acquisition.",
-    "state": "SOURCE_READY"
+    "scope": "Exact owner-approved measured recovery requested once. Source and tested blob identities, same cases/pin/native caps, public/free standard runner and zero queued/in-progress verified. Runtime pending.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,13 @@
     ]
   },
   "task": {
-    "id": "MX06-MEASURED-ACQUISITION",
-    "status": "SOURCE_READY",
-    "scope": "Mandatory routing: prepared measured acquisition and inactive exact native workflow; new material authority held.",
-    "next_action": "Obtain specific approval for VALHALLA-SA-MEASURED-01, one standard public Ubuntu run with 60min job, 30s HEAD and 600s GET exact Geofabrik endpoint and same native safeguards/cases. Activate distinct marker only once after verifying public/free entitlement and zero conflicting runs. No new acquisition before approval.",
+    "id": "MX06-D265-MEASURED-ACQUISITION",
+    "status": "VERIFICATION_PENDING",
+    "scope": "One authorised measured graph acquisition and isolated native proof; reconcile actual run.",
+    "next_action": "Reconcile exact D265 run/job terminal markers: 23 preliminary tests, isolation preflight, HEAD expected bytes, GET and graph framing/hash, pinned wheel, install/build/resources and 20 actual cases. Consume once; no further acquisition/run under D265. Report exact limits and no E4 credit absent actual criterion evidence.",
     "read": [
+      "docs/continuation/VALHALLA_MEASURED_REQUEST.json",
+      ".github/workflows/valhalla-sa-measured.yml",
       "docs/engineering/MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md",
       "proofs/m0/valhalla_measured_candidate.json",
       "proofs/m0/valhalla_measured_acquisition.py",
@@ -296,7 +298,8 @@
       "D264 ordinal 1 exact run 48327701639/job 148387244874 terminal consumed; 17 tests and isolation PASS, 4 A/4 AAAA, IPv4/TLS connected, HTTP 301. Official 19 Nov 2026 directory migration and 20 Nov 301 update identified; correct same snapshot path /africa/south-africa/south-africa-261101.osm.pbf, no redirect relaxation. Actual redirect Location not captured. Second run qualifies as documented correctable implementation defect, no expanded authority.",
       "D264 ordinal 2 requested once after ordinal 1 consumed, same supplier/date and no redirect policy, official directory migration documented. Public repository and zero queued/in-progress confirmed. No further CI authority under D264 after this request.",
       "D264 ordinal 2 exact run 48328440874/job 148389892418 consumed. 18 preliminary tests and isolation PASS, canonical Geofabrik HEAD HTTP 200 and GET 205816730 bytes in ~179s then curl 28 timeout. BBBike listing HTTP 200 (5470 bytes) but link selector not unique, no candidate count/names captured. No complete graph, wheel or native run; both D264 executions consumed.",
-      "D264 measured recovery prepared: exact live HTTP 200 canonical Geofabrik endpoint, no BBBike fallback, 30s HEAD/600s GET, expected size log and unchanged cap, 60min standard public runner, native caps unchanged. Five local mocked control flow tests PASS using stub transport; full CI/native unverified."
+      "D264 measured recovery prepared: exact live HTTP 200 canonical Geofabrik endpoint, no BBBike fallback, 30s HEAD/600s GET, expected size log and unchanged cap, 60min standard public runner, native caps unchanged. Five local mocked control flow tests PASS using stub transport; full CI/native unverified.",
+      "D265 explicit approval recorded. D264 exhausted. Verified identical 20 cases, engine and native caps, exact canonical source, 30s HEAD/600s GET, 512 MiB graph cap, 60min standard job and matching prepared test/helper blob identities; public repository and zero queued/in-progress checked. Distinct request published once. No live results yet."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -330,7 +333,7 @@
     "retired_unattempted_cases": 4
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence. D251 approves bounded independent Muizenberg reference preparation. D252 approves proportionate security and development-first assurance across the project; exposure-specific conditional development is not blanket clearance. See D252 review, actual material authority and all acceptance gates preserved. D253 approves exact D252 single inner-extent Overpass graph acquisition, private bounded retention and dependency-free offline analysis. No native Valhalla, additional live routing or wider graph acquisition. No further approval needed for unstarted exact request; no replay. D253 consumed by owner-reported non-200, no further graph request authority. Preserve private claim; no replay. Diagnostic corrections only. D254 approves separate bounded Muizenberg recovery session with maximum two further requests, second conditional only for documented transient HTTP failure; exact D252 query/limits, no native engine or live routing, D253 stays consumed. D254 recovery session terminal, one claim, conditional second not triggered/retired. No additional graph acquisition authority, preserve evidence. Diagnostic preparation only. D255 explicitly approves one count-only probe then conditional one full inner-extent graph under revised bounded time/resource contract. No automatic retries, native engine, further routing traffic or broader acquisition. Prior D253 and D254 sessions retired. D255 terminal, one count consumed, graph not triggered. No replay or remaining acquisition authority. D256 approves one bounded free BBBike custom raw OSM XML gzip extract job and one file download, same inner rectangle and 8MiB compressed/decoded, private offline analysis. No further Overpass, native engine, extra live routing, broader acquisition or replay. D256 owner job and delivered file consumed; no further download. Offline review of supplied data only; no expansion beyond intersection with approved bounds, no contributor disclosure. D257 explicitly approves conditional HeiGIT integration design and a distinct eight-request whole-tour feasibility proof with max eight private normalized retained records and 24h preview eligibility under exact R0 conditions. No broader admission, graph acquisition, schema or material writes, native execution, manual testing, or criterion change. D249 remains consumed. D258 explicitly approves preparation of fictional fleet-profile/service-location mapping, operational road-plan binding design and precise E4-02 equivalent acceptance proposal only; all current criteria, R0 and manual pause preserved. No operational catalogue adoption, migration, production admission, new traffic, acquisition, retention or criterion change inferred. D259 explicitly adopts D258 catalogue/service design and additive road-plan architecture for isolated implementation, E4-02 equivalent v1.0 exact wording and fixed pass protocol at unchanged weight; all original requirements and other criteria preserved. No new provider traffic, operational migration, production admission, broadened retention or manual application testing without applicable authority. D260 explicitly rejects deferral or bypass of genuine road routing; retain routing-first delivery and autonomous diagnosis/authorised source work. Does not expand material acquisition, execution, retention, migration, release or criterion authority. D261 approves exact VALHALLA-SA-FEASIBILITY-01 one standard Linux CI execution, pinned wheel, one bounded national PBF download and contained native execution under existing safeguards. No replay, extra acquisition, migration, criteria change or production admission. D261 single CI run and graph attempt consumed by terminal transport failure. No rerun/acquisition remains authorised. Recovery proposal inactive. D262 explicitly approves one distinct VALHALLA-SA-FEASIBILITY-02 graph-first recovery, one HEAD then conditional one GET, exact pinned wheel only after graph intake, same offline build and routing cases. No repeat, fallback host, operational change or waiver. D262 consumed by terminal HEAD redirect rejection, no further run or acquisition authority; D263 redirect proposal inactive until approved. D263 approves one distinct VALHALLA-SA-FEASIBILITY-03 same-origin dated redirect correction, one initial HEAD and at most one dated HEAD, conditional one capped GET, unchanged wheel/native/20-case limits. No replay, broader acquisition, migration or waiver. D263 single run consumed by ENETUNREACH 101 before graph GET; no further traffic/run authority. No automatic retry or alternative acquisition inferred. D264 expressly approves exact resilient mandate, up to two qualifying public Ubuntu jobs, bounded primary and conditional BBBike fallback, autonomous within-scope implementation correction only. No second on both-supplier unavailability or integrity/rights hold, no replay or widened authority. D264 both qualifying runs consumed. No further CI or graph acquisition authority remains; no replay or implicit widened time/retention/supplier limits.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence. D251 approves bounded independent Muizenberg reference preparation. D252 approves proportionate security and development-first assurance across the project; exposure-specific conditional development is not blanket clearance. See D252 review, actual material authority and all acceptance gates preserved. D253 approves exact D252 single inner-extent Overpass graph acquisition, private bounded retention and dependency-free offline analysis. No native Valhalla, additional live routing or wider graph acquisition. No further approval needed for unstarted exact request; no replay. D253 consumed by owner-reported non-200, no further graph request authority. Preserve private claim; no replay. Diagnostic corrections only. D254 approves separate bounded Muizenberg recovery session with maximum two further requests, second conditional only for documented transient HTTP failure; exact D252 query/limits, no native engine or live routing, D253 stays consumed. D254 recovery session terminal, one claim, conditional second not triggered/retired. No additional graph acquisition authority, preserve evidence. Diagnostic preparation only. D255 explicitly approves one count-only probe then conditional one full inner-extent graph under revised bounded time/resource contract. No automatic retries, native engine, further routing traffic or broader acquisition. Prior D253 and D254 sessions retired. D255 terminal, one count consumed, graph not triggered. No replay or remaining acquisition authority. D256 approves one bounded free BBBike custom raw OSM XML gzip extract job and one file download, same inner rectangle and 8MiB compressed/decoded, private offline analysis. No further Overpass, native engine, extra live routing, broader acquisition or replay. D256 owner job and delivered file consumed; no further download. Offline review of supplied data only; no expansion beyond intersection with approved bounds, no contributor disclosure. D257 explicitly approves conditional HeiGIT integration design and a distinct eight-request whole-tour feasibility proof with max eight private normalized retained records and 24h preview eligibility under exact R0 conditions. No broader admission, graph acquisition, schema or material writes, native execution, manual testing, or criterion change. D249 remains consumed. D258 explicitly approves preparation of fictional fleet-profile/service-location mapping, operational road-plan binding design and precise E4-02 equivalent acceptance proposal only; all current criteria, R0 and manual pause preserved. No operational catalogue adoption, migration, production admission, new traffic, acquisition, retention or criterion change inferred. D259 explicitly adopts D258 catalogue/service design and additive road-plan architecture for isolated implementation, E4-02 equivalent v1.0 exact wording and fixed pass protocol at unchanged weight; all original requirements and other criteria preserved. No new provider traffic, operational migration, production admission, broadened retention or manual application testing without applicable authority. D260 explicitly rejects deferral or bypass of genuine road routing; retain routing-first delivery and autonomous diagnosis/authorised source work. Does not expand material acquisition, execution, retention, migration, release or criterion authority. D261 approves exact VALHALLA-SA-FEASIBILITY-01 one standard Linux CI execution, pinned wheel, one bounded national PBF download and contained native execution under existing safeguards. No replay, extra acquisition, migration, criteria change or production admission. D261 single CI run and graph attempt consumed by terminal transport failure. No rerun/acquisition remains authorised. Recovery proposal inactive. D262 explicitly approves one distinct VALHALLA-SA-FEASIBILITY-02 graph-first recovery, one HEAD then conditional one GET, exact pinned wheel only after graph intake, same offline build and routing cases. No repeat, fallback host, operational change or waiver. D262 consumed by terminal HEAD redirect rejection, no further run or acquisition authority; D263 redirect proposal inactive until approved. D263 approves one distinct VALHALLA-SA-FEASIBILITY-03 same-origin dated redirect correction, one initial HEAD and at most one dated HEAD, conditional one capped GET, unchanged wheel/native/20-case limits. No replay, broader acquisition, migration or waiver. D263 single run consumed by ENETUNREACH 101 before graph GET; no further traffic/run authority. No automatic retry or alternative acquisition inferred. D264 expressly approves exact resilient mandate, up to two qualifying public Ubuntu jobs, bounded primary and conditional BBBike fallback, autonomous within-scope implementation correction only. No second on both-supplier unavailability or integrity/rights hold, no replay or widened authority. D264 both qualifying runs consumed. No further CI or graph acquisition authority remains; no replay or implicit widened time/retention/supplier limits. D265 explicitly approves exactly one VALHALLA-SA-MEASURED-01 public Ubuntu job, one canonical Geofabrik HEAD/GET, 600s GET and 60min overall cap, original pin/cases/native safeguards and R0. No replay, fallback, retention, migration, manual testing or acceptance change.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority. D252 removes blanket exhaustive assurance for routine development, not D245/D251 specific material acquisition/execution gates, actual rights, material uncontained risk, provider traffic/retention or release boundaries.",
     "history": {
@@ -754,106 +757,31 @@
     "additional_expenditure_zar": 0
   },
   "valhalla_sa": {
-    "id": "VALHALLA-SA-RESILIENT-01",
-    "authority": "D-264",
-    "status": "CONSUMED",
-    "ordinal": 2,
-    "workflow": ".github/workflows/valhalla-sa-resilient.yml",
-    "marker": "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
-    "source_basis": "a54c8946fc6894addac55813f292e65939740661",
+    "id": "VALHALLA-SA-MEASURED-01",
+    "authority": "D-265",
+    "status": "REQUESTED",
+    "ordinal": 1,
+    "workflow": ".github/workflows/valhalla-sa-measured.yml",
+    "marker": "docs/continuation/VALHALLA_MEASURED_REQUEST.json",
+    "source_basis": "8ed3f27453ef12ec8e4e0fc13d97e1c37afdee89",
     "runner": "ubuntu-24.04",
-    "max_runs": 2,
+    "max_runs": 1,
     "additional_expenditure_zar": 0,
     "eligibility": {
       "visibility": "public",
       "queued": 0,
       "in_progress": 0,
-      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      "official_terms": "https://docs.github.com/en/actions/concepts/billing-and-usage"
     },
     "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
     "prior_consumed": {
-      "id": "VALHALLA-SA-FEASIBILITY-03",
-      "authority": "D-263",
-      "status": "CONSUMED",
-      "workflow": ".github/workflows/valhalla-sa-redirect-recovery.yml",
-      "marker": "docs/continuation/VALHALLA_SA_03_REQUEST.json",
-      "source_basis": "33f2d572f8b26c6c1bf178e8e1c3dfb087335b99",
-      "runner": "ubuntu-24.04",
-      "max_runs": 1,
-      "additional_expenditure_zar": 0,
-      "eligibility": {
-        "visibility": "public",
-        "queued": 0,
-        "in_progress": 0,
-        "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
-      },
-      "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
-      "prior_consumed": {
-        "id": "VALHALLA-SA-FEASIBILITY-02",
-        "authority": "D-262",
-        "status": "CONSUMED",
-        "workflow": ".github/workflows/valhalla-sa-recovery.yml",
-        "marker": "docs/continuation/VALHALLA_SA_02_REQUEST.json",
-        "source_basis": "ff76259a10efb5d78c06ce451ec7b5dda4371980",
-        "runner": "ubuntu-24.04",
-        "max_runs": 1,
-        "additional_expenditure_zar": 0,
-        "eligibility": {
-          "visibility": "public",
-          "queued": 0,
-          "in_progress": 0,
-          "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
-        },
-        "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
-        "prior_consumed": {
-          "id": "VALHALLA-SA-FEASIBILITY-01",
-          "authority": "D-261",
-          "status": "CONSUMED",
-          "workflow": ".github/workflows/valhalla-sa-feasibility.yml",
-          "marker": "docs/continuation/VALHALLA_SA_REQUEST.json",
-          "source_basis": "c90f05dd792b41a96d0bb7c38735058675747fd5",
-          "runner": "ubuntu-24.04",
-          "max_runs": 1,
-          "additional_expenditure_zar": 0,
-          "eligibility": {
-            "visibility": "public",
-            "queued": 0,
-            "in_progress": 0,
-            "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
-          },
-          "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
-          "result": "FAIL_CONSUMED_GRAPH_TRANSPORT",
-          "receipt": "docs/continuation/VALHALLA_SA_01_RESULT.json",
-          "run_id": 48322566231,
-          "job_id": 148368802325,
-          "tested_head": "562935a5172e730589d39b0fc9f1a9862dac024d",
-          "graph_download_completed": false,
-          "native_execution": "NOT_REACHED"
-        },
-        "result": "FAIL_CONSUMED_EXPECTED_SUPPLIER_REDIRECT",
-        "receipt": "docs/continuation/VALHALLA_SA_02_RESULT.json",
-        "run_id": 48323737539,
-        "job_id": 148373018251,
-        "tested_head": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
-        "graph_download_completed": false,
-        "native_execution": "NOT_REACHED"
-      },
-      "result": "FAIL_CONSUMED_NETWORK_UNREACHABLE",
-      "receipt": "docs/continuation/VALHALLA_SA_03_RESULT.json",
-      "run_id": 48325134163,
-      "job_id": 148378039832,
-      "tested_head": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
-      "graph_download_completed": false,
-      "native_execution": "NOT_REACHED"
-    },
-    "first_consumed": {
       "id": "VALHALLA-SA-RESILIENT-01",
       "authority": "D-264",
       "status": "CONSUMED",
-      "ordinal": 1,
+      "ordinal": 2,
       "workflow": ".github/workflows/valhalla-sa-resilient.yml",
       "marker": "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
-      "source_basis": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
+      "source_basis": "a54c8946fc6894addac55813f292e65939740661",
       "runner": "ubuntu-24.04",
       "max_runs": 2,
       "additional_expenditure_zar": 0,
@@ -939,22 +867,116 @@
         "graph_download_completed": false,
         "native_execution": "NOT_REACHED"
       },
-      "result": "FAIL_CONSUMED_LEGACY_URL_REDIRECT",
-      "receipt": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
-      "run_id": 48327701639,
-      "job_id": 148387244874,
-      "tested_head": "dee635925ba3e59b49fd72dd8f7be55a778a0684",
+      "first_consumed": {
+        "id": "VALHALLA-SA-RESILIENT-01",
+        "authority": "D-264",
+        "status": "CONSUMED",
+        "ordinal": 1,
+        "workflow": ".github/workflows/valhalla-sa-resilient.yml",
+        "marker": "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
+        "source_basis": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
+        "runner": "ubuntu-24.04",
+        "max_runs": 2,
+        "additional_expenditure_zar": 0,
+        "eligibility": {
+          "visibility": "public",
+          "queued": 0,
+          "in_progress": 0,
+          "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+        },
+        "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+        "prior_consumed": {
+          "id": "VALHALLA-SA-FEASIBILITY-03",
+          "authority": "D-263",
+          "status": "CONSUMED",
+          "workflow": ".github/workflows/valhalla-sa-redirect-recovery.yml",
+          "marker": "docs/continuation/VALHALLA_SA_03_REQUEST.json",
+          "source_basis": "33f2d572f8b26c6c1bf178e8e1c3dfb087335b99",
+          "runner": "ubuntu-24.04",
+          "max_runs": 1,
+          "additional_expenditure_zar": 0,
+          "eligibility": {
+            "visibility": "public",
+            "queued": 0,
+            "in_progress": 0,
+            "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+          },
+          "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+          "prior_consumed": {
+            "id": "VALHALLA-SA-FEASIBILITY-02",
+            "authority": "D-262",
+            "status": "CONSUMED",
+            "workflow": ".github/workflows/valhalla-sa-recovery.yml",
+            "marker": "docs/continuation/VALHALLA_SA_02_REQUEST.json",
+            "source_basis": "ff76259a10efb5d78c06ce451ec7b5dda4371980",
+            "runner": "ubuntu-24.04",
+            "max_runs": 1,
+            "additional_expenditure_zar": 0,
+            "eligibility": {
+              "visibility": "public",
+              "queued": 0,
+              "in_progress": 0,
+              "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+            },
+            "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+            "prior_consumed": {
+              "id": "VALHALLA-SA-FEASIBILITY-01",
+              "authority": "D-261",
+              "status": "CONSUMED",
+              "workflow": ".github/workflows/valhalla-sa-feasibility.yml",
+              "marker": "docs/continuation/VALHALLA_SA_REQUEST.json",
+              "source_basis": "c90f05dd792b41a96d0bb7c38735058675747fd5",
+              "runner": "ubuntu-24.04",
+              "max_runs": 1,
+              "additional_expenditure_zar": 0,
+              "eligibility": {
+                "visibility": "public",
+                "queued": 0,
+                "in_progress": 0,
+                "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+              },
+              "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+              "result": "FAIL_CONSUMED_GRAPH_TRANSPORT",
+              "receipt": "docs/continuation/VALHALLA_SA_01_RESULT.json",
+              "run_id": 48322566231,
+              "job_id": 148368802325,
+              "tested_head": "562935a5172e730589d39b0fc9f1a9862dac024d",
+              "graph_download_completed": false,
+              "native_execution": "NOT_REACHED"
+            },
+            "result": "FAIL_CONSUMED_EXPECTED_SUPPLIER_REDIRECT",
+            "receipt": "docs/continuation/VALHALLA_SA_02_RESULT.json",
+            "run_id": 48323737539,
+            "job_id": 148373018251,
+            "tested_head": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
+            "graph_download_completed": false,
+            "native_execution": "NOT_REACHED"
+          },
+          "result": "FAIL_CONSUMED_NETWORK_UNREACHABLE",
+          "receipt": "docs/continuation/VALHALLA_SA_03_RESULT.json",
+          "run_id": 48325134163,
+          "job_id": 148378039832,
+          "tested_head": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
+          "graph_download_completed": false,
+          "native_execution": "NOT_REACHED"
+        },
+        "result": "FAIL_CONSUMED_LEGACY_URL_REDIRECT",
+        "receipt": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
+        "run_id": 48327701639,
+        "job_id": 148387244874,
+        "tested_head": "dee635925ba3e59b49fd72dd8f7be55a778a0684",
+        "graph_download_completed": false,
+        "native_execution": "NOT_REACHED"
+      },
+      "remaining_qualifying_runs": 0,
+      "qualification": "correctable obsolete supplier path; supplier's 2026-11-19/20 migration notice matches observed 301; exact same host, dataset, date and no redirects policy; not an integrity or rights hold",
+      "result": "FAIL_CONSUMED_DOWNLOAD_TIMEOUT_FALLBACK_SELECTION",
+      "receipt": "docs/continuation/VALHALLA_RESILIENT_02_RESULT.json",
+      "run_id": 48328440874,
+      "job_id": 148389892418,
+      "tested_head": "8d920993b0d8d70a0ee4467383ba119a011628f8",
       "graph_download_completed": false,
       "native_execution": "NOT_REACHED"
-    },
-    "remaining_qualifying_runs": 0,
-    "qualification": "correctable obsolete supplier path; supplier's 2026-11-19/20 migration notice matches observed 301; exact same host, dataset, date and no redirects policy; not an integrity or rights hold",
-    "result": "FAIL_CONSUMED_DOWNLOAD_TIMEOUT_FALLBACK_SELECTION",
-    "receipt": "docs/continuation/VALHALLA_RESILIENT_02_RESULT.json",
-    "run_id": 48328440874,
-    "job_id": 148389892418,
-    "tested_head": "8d920993b0d8d70a0ee4467383ba119a011628f8",
-    "graph_download_completed": false,
-    "native_execution": "NOT_REACHED"
+    }
   }
 }

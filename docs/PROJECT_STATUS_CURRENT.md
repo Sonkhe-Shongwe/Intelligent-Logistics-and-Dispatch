@@ -139,7 +139,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed technical work | [Routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md): D247–256 bounded proofs and diagnostics, application stop-join guard. |
-| Active package | D260 mandatory routing; [D264 final receipt](continuation/VALHALLA_RESILIENT_02_RESULT.json) consumed, acquisition budget/selection failure. [Measured recovery review](engineering/MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md) active; [measured acquisition proposal](engineering/MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md) inactive. All E4 open. |
+| Active package | D260 mandatory routing; [D264 final receipt](continuation/VALHALLA_RESILIENT_02_RESULT.json) consumed, acquisition budget/selection failure. [Measured recovery review](engineering/MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md) active; [measured acquisition proposal](engineering/MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md) D265 approved and requested once. All E4 open. |
 | Latest verification | [D264 ordinal 2](continuation/VALHALLA_RESILIENT_02_RESULT.json): 18 tests/isolation PASS, primary partial transfer timeout; fallback selection held; native not reached. CI105 application regression PASS retained. |
 | Other work | MX-01–05 complete at fixed activity scope; MX-07 remaining +5.76 pp, seven original exits +18.260869565 pp. |
 | Movement | Original 69.5652%, Pinnacle 67.60%, E2 80%, E8 20%, E4 0%, overall 68.779130435% unchanged. |

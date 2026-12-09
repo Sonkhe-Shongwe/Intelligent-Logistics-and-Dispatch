@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED",
+  "status": "APPROVED_PREPARED",
   "id": "VALHALLA-SA-MEASURED-01",
   "basis": "027e13753b6613c8a4f79ec35deb6aa205b855b2",
   "authority_required": "One new standard public Ubuntu job; exact previously reachable Geofabrik dated endpoint, one HEAD plus one GET, 600-second GET budget, 60-minute job cap; unchanged native safeguards. No fallback or replay.",
@@ -990,7 +990,7 @@
     "no_retry": true
   },
   "additional_expenditure_zar": 0,
-  "authority": null,
+  "authority": "D-265",
   "previous_result": "docs/continuation/VALHALLA_RESILIENT_02_RESULT.json",
   "diagnostic_source": "proofs/m0/valhalla_transport_diagnostics.py",
   "source": "proofs/m0/valhalla_sa_measured.py",

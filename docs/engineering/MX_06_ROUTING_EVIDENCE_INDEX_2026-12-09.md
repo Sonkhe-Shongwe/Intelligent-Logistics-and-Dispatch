@@ -89,3 +89,6 @@ D264 exact resilient mandate approved; first job requested. Local curl HEAD size
 
 
 [Measured acquisition proposal](MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md): five mocked local control tests PASS, no new data/native or acceptance credit.
+
+
+D265 owner-approved measured single-supplier job requested, with separate 600s download and 60min overall budgets. No runtime or acceptance evidence yet.
