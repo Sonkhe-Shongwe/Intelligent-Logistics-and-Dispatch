@@ -36,3 +36,5 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [D258 integrated design](MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md): full expanded source seed mapping, proposed profile/site and additive binding; [E4-02 equivalent acceptance](MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) proposed, unchanged criterion and weight pending explicit adoption. No actual new evidence/traffic or score.
 
 [D259 isolated implementation](MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md): adopted E4-02 v1.0, zero baseline delta, native source verification pending; no actual route evidence.
+
+[CI103 terminal PASS](../continuation/BROWSER_CI_103_RESULT.json): D259 native 11 grouped checks and retained regression, operational admission false. No new road evidence or credit.

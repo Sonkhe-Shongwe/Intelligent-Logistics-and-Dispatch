@@ -63,3 +63,5 @@ D257 terminal [JOIN reconciliation](../engineering/MX_06_D257_JOIN_RECONCILIATIO
 D258 approved preparation complete: [integrated design](../engineering/MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md) and [E4-02 proposal](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md). Exact adoption decisions held; independent actual time/coverage and operational rights remain required. No D257 replay.
 
 D259 adopts D258 isolated design and [E4-02 v1.0](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) without changing weight or earning credit; [first road-plan source](../engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md). No operational migration or traffic.
+
+D259 [CI103 PASS](BROWSER_CI_103_RESULT.json) consumed; continue independent frozen reference oracle and shared disposable transaction integration, not another unchanged run. Actual routing/admission, independent actual timing and physical gates remain held.
