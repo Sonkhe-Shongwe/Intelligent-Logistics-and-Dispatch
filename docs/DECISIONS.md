@@ -906,3 +906,6 @@ D253 outcome (9 December 2026): [owner-reported non-200 reconciliation](engineer
 
 
 D254 terminal outcome (9 December 2026): [timeout diagnostic and reconciliation](engineering/MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md). Owner-reported one claim, TimeoutError without recorded HTTP status, conditional second not triggered, session terminal. Exact delivery and remote cause unknown; no graph. Retire live CLI, preserve prior files. Local loopback 3/3 mechanism scenarios passed, documented timeout/maxsize mismatch; no new graph authority or changed acceptance. Future acquisition requires revised bounded scope; status-only metadata diagnostic distinguished from acquisition.
+
+
+D254 status-only diagnostic result (9 December 2026): owner reports HTTP 200 in 1.118605s; [status receipt and count-first recovery proposal](engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md). Basic connection passed at current reported scope, interpreter not tested. Proposed one count and conditional one full graph acquisition under revised bounded resources not authorised. D253/D254 sessions remain retired; no replay, new traffic or acceptance change.

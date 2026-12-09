@@ -152,3 +152,6 @@ D254 exact recovery approved, [tested recovery](../engineering/MX_06_D254_GRAPH_
 
 
 D254 terminal timeout reconciled; [diagnostic](../engineering/MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md) 3/3 actual local loopback scenarios, timing/resource review and recovery alternatives. One claim, no HTTP status, second not triggered, no graph; no replay. No acceptance movement. Revised acquisition scope requires fresh authority; independent authorised work continues.
+
+
+D254 status diagnostic PASS at owner-reported scope; [count-first proposal](../engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md) separates lightweight interpreter probe from conditional full acquisition with corrected time/resource allowances. Not authorised. No graph requests, no repeat status check, no acceptance change.

@@ -19,3 +19,5 @@ Actual isolated developer loopback HTTP test, three real socket scenarios passed
 ## Disposition
 
 D254 terminal, CLI retired (static source review, no new full integration test); preserve D253 and D254 private evidence, D249 consumed and 24h preview restriction. No acquisition, no native Valhalla, no extra routing traffic, no manual application testing, no spending or acceptance movement. E4-01/02 held; potential +2.88 overall pp remains unearned. Diagnostic source is test-only. Next select recovery method based on actual diagnostic evidence, not another blind repeat. If compliant acquisition unavailable, continue meaningful independent authorised application work without waiving criteria.
+
+Status-only check completed by owner, HTTP 200 in 1.118605s. [Actual receipt and proposed count-first recovery](MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md). Connection path passed; no interpreter request or graph acquired. No need to repeat status check. New bounded interpreter work not yet authorised.

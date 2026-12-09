@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D254-TIMEOUT-DIAGNOSED-TERMINAL",
-    "parent_sha": "1a4ce3f5a45fd85d5b067a18eaf25b8ef4d829cd",
+    "id": "MX06-D254-STATUS-PASS-RECOVERY-PROPOSED",
+    "parent_sha": "1a0d2a52f7729a49a53398ab6dda3d3c93da98c0",
     "date": "2026-12-09",
-    "scope": "D254 owner-reported one claim, TimeoutError no HTTP status, second not triggered; session retired. Three local loopback mechanism checks and resource/timing diagnostic complete.",
+    "scope": "Owner status-only HTTP200 in 1.118605s, count-first recovery proposal; interpreter not run and no new acquisition authority.",
     "state": "HELD"
   },
   "phase": {
@@ -182,24 +182,25 @@
     ]
   },
   "task": {
-    "id": "MX06-D254-DIAGNOSTIC-RECOVERY-SELECTION",
+    "id": "MX06-D254-COUNT-FIRST-RECOVERY-DECISION",
     "status": "HELD",
-    "scope": "D254 terminal timeout reconciled. Actual remote cause unknown; local mechanism diagnostics 3/3 passed; source and provider policy review completed. Revised acquisition proposal not authorised.",
-    "next_action": "Use D254 diagnostic to select recovery: optional one owner-side status-only metadata check (no graph or routing) to distinguish current connection path; prepare revised bounded acquisition decision only if justified. Consider smaller compliant pre-generated/custom source without scope expansion or acquisition. No replay/old command, no native Valhalla, new interpreter requests, manual app tests or D249 refresh. Continue meaningful independent authorised work if graph unavailable.",
+    "scope": "Current owner connection path passed status-only check. D253/D254 retired, interpreter and graph not verified. Count-first revised bounded session proposed, not authorised.",
+    "next_action": "If explicitly approved, implement/test and execute at most one count-only probe and conditional one full graph request under the exact proposal, no retries or broader scope. Preserve prior evidence, R0, manual pause, no native Valhalla or additional live routing. No repeat status check. If unavailable/fails continue independent authorised work or assess pre-generated source.",
     "read": [
+      "docs/engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md",
+      "docs/engineering/MX_06_D254_STATUS_RESULT.json",
       "docs/engineering/MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md",
-      "docs/engineering/MX_06_D254_GRAPH_RECOVERY_RESULT.json",
-      "proofs/m0/muizenberg_transport_loopback_diagnostic.py",
       "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
       "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
       "D254 owner approval recorded. Actual developer DNS preflight failed before HTTP. Exact prior intake/diagnostic blobs reconstructed and verified locally. Native Python recovery regression 17/17 PASS (9 new plus 8 retained), 0.206s, synthetic/mocked transport, real temp files; subprocess launcher and wait mocked. D253 CLI refusal observed. Exact query retained, no acquisition/HTTP, application source, CI, physical testing, spending or acceptance. D253 consumed; D254 unstarted conditional max2.",
-      "Owner screenshot D254 HELD, TimeoutError, http_claims=1, no HTTP status, conditional second absent; session terminal. Actual server receipt unknown. Actual Linux loopback 3/3 scenarios: delayed headers without status, delayed body with 200, HTTP504; scaled timeout diagnostic only. Overpass documentation queue/defaults reviewed, cached status not current; BBBike listing metadata only. CLI retired static, no new full integration tests, graph acquisition, CI, app source, spending or credit."
+      "Owner screenshot D254 HELD, TimeoutError, http_claims=1, no HTTP status, conditional second absent; session terminal. Actual server receipt unknown. Actual Linux loopback 3/3 scenarios: delayed headers without status, delayed body with 200, HTTP504; scaled timeout diagnostic only. Overpass documentation queue/defaults reviewed, cached status not current; BBBike listing metadata only. CLI retired static, no new full integration tests, graph acquisition, CI, app source, spending or credit.",
+      "Owner status-only curl screenshot HTTP200, DNS .024051s TCP .294111s TLS .839663s TTFB 1.118491s TOTAL 1.118605s. Cumulative, body discarded. No interpreter/graph. Count-first proposal documented, no approval inferred. D254 terminal unchanged, no code/CI/new traffic or credit."
     ],
     "history": {
-      "commit": "1a4ce3f5a45fd85d5b067a18eaf25b8ef4d829cd",
+      "commit": "1a0d2a52f7729a49a53398ab6dda3d3c93da98c0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
