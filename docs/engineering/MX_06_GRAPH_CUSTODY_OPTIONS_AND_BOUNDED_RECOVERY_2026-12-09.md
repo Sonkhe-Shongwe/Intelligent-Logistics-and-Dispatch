@@ -34,3 +34,5 @@ This is the least-change viable candidate, not proof it will connect. Keep one n
 Request one explicit approval for the above exact experiment. Source preparation and ordinary checks may then proceed within that envelope without repeated intermediate approvals. No material action in this checkpoint. Private durable acquisition remains unresolved; the proposal does not establish native feasibility, actual timing, restriction suitability, road admission or release. Original 16/23, Pinnacle 28/40 weighted 67.60%, P3 2/4, E4 0/5, overall 68.779130435%; delta zero; R0.
 
 D266 exact approval received. 14 offline unit tests PASS (mock transport/clock, real synthetic PBF framing/hash/atomic promotion). Prepared exact new runner and workflow, existing D265 consumed. No activation yet; full CI and real routing unverified.
+
+D266 sole request activated. Public visibility and zero conflicting queued/in-progress checked, standard free runner documentation verified. Existing historical operations untouched; runtime pending.

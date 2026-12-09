@@ -152,3 +152,5 @@ D259 E4-02 v1.0 adoption baseline bridge: previous 68.779130435%, current 68.779
 MX-06 [custody options and inactive exact recovery proposal](engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md): D265 independently reconciled; no graph/native, private cross-job custody unresolved, new specific approval required. All E4 criteria open; no score change.
 
 D266 approved exact bounded custody recovery; 14 offline tests PASS, prepared source, no execution or score change.
+
+D266 custody run requested once; no additional acceptance or recorded spend. Await exact terminal evidence; no replay.

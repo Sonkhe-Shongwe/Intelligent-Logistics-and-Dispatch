@@ -988,3 +988,5 @@ D265 terminal [receipt](continuation/VALHALLA_MEASURED_01_RESULT.json): 23 tests
 ## D-266 | VALHALLA-SA-CUSTODY-01 (APPROVED)
 
 Owner: "Approve VALHALLA-SA-CUSTODY-01 exactly as documented at commit 679df7e. Preserve R0, isolation, all acceptance criteria and bounded retry limits. Proceed autonomously." D266 explicit owner approval at 679df7e: exactly VALHALLA-SA-CUSTODY-01, one standard public Ubuntu run, 3 HEAD/2 conditional GET within 100s/600s, 512 MiB, original wheel and cases, 60min total, existing native safeguards and R0; no cross-job retention, fallback, transfer, migration, release, replay or criteria change. [Exact proposal](engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md). 14 local offline unit tests PASS, identical helper/test Git blobs; no actual curl integration or native execution. Prepared, activation absent.
+
+D266 sole activation requested after verified exact helper/test blob identities, 20-case and engine equality, original isolation/resource caps, public/free standard runner and zero queued/in-progress. No further qualifying run; runtime pending.

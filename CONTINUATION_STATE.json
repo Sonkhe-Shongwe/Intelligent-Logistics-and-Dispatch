@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D266-CUSTODY-PREPARED",
-    "parent_sha": "679df7e6141b8f93e6b8bb3fc4e7560e1d9a62a1",
+    "id": "MX06-D266-CUSTODY-REQUESTED",
+    "parent_sha": "1eb0a984997b05b265181b6889b70b247e343900",
     "date": "2026-12-09",
-    "scope": "D266 approved, 14 offline tests passed exact helper/test blobs; new workflow/runner prepared, activation absent; no runtime or acceptance delta.",
-    "state": "SOURCE_READY"
+    "scope": "Exact approved single custody run requested; offline 14/14; source identities and public standard runner eligibility verified; no runtime results yet.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-D266-CUSTODY-PREPARED",
-    "status": "SOURCE_READY",
-    "scope": "One approved custody execution, no marker yet.",
-    "next_action": "Verify exact prepared tree and R0/public zero queued/in-progress; publish one distinct request marker once; reconcile exact terminal run, never replay.",
+    "id": "MX06-D266-CUSTODY-RECONCILE",
+    "status": "VERIFICATION_PENDING",
+    "scope": "Reconcile sole D266 workflow exact activation; no further jobs or graph acquisition.",
+    "next_action": "Find exact workflow run pinned to activation commit, inspect terminal job logs and all actual stage/ordinal markers, record immutable receipt and consume once. Do not replay or dispatch any other job. If graph/native blocked, report exact boundary. No acceptance without evidence.",
     "read": [
+      "docs/continuation/VALHALLA_CUSTODY_REQUEST.json",
       "docs/engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md",
       "proofs/m0/valhalla_custody_candidate.json",
       "proofs/m0/valhalla_sa_custody.py",
@@ -310,7 +311,8 @@
       "D265 explicit approval recorded. D264 exhausted. Verified identical 20 cases, engine and native caps, exact canonical source, 30s HEAD/600s GET, 512 MiB graph cap, 60min standard job and matching prepared test/helper blob identities; public repository and zero queued/in-progress checked. Distinct request published once. No live results yet.",
       "D265 run 48331714058/job 148401719083 consumed: 23 preliminary tests and isolation PASS, DNS 4 A/4 AAAA; live canonical HEAD curl exit 7, HTTP 0, no TCP/TLS completion. No GET/wheel/native. Ten-minute allowance never exercised. Exact underlying connection failure not captured; no claim supplier-wide outage or intentional restriction.",
       "D265 exact live run independently confirmed terminal. Public artifact/cache read-access review and local execution environment resource check rule out current private cross-job custody/equivalent compute. Bounded same-job retry proposal inactive; material authority required, no tests/traffic/native/score change.",
-      "D266 approval recorded; 14 local offline unittest tests passed, helper/test Git blob identities matched exact local files. Runner/workflow prepared, no network/native test or activation yet."
+      "D266 approval recorded; 14 local offline unittest tests passed, helper/test Git blob identities matched exact local files. Runner/workflow prepared, no network/native test or activation yet.",
+      "D266 public repo and zero queued/in-progress verified; exact helper/test blobs and unchanged cases/pin/limits checked; single distinct activation requested. No further qualifying runs authorised."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -770,16 +772,16 @@
   "valhalla_sa": {
     "id": "VALHALLA-SA-CUSTODY-01",
     "authority": "D-266",
-    "status": "APPROVED_PREPARED",
+    "status": "REQUESTED",
     "ordinal": 1,
     "workflow": ".github/workflows/valhalla-sa-custody.yml",
     "marker": "docs/continuation/VALHALLA_CUSTODY_REQUEST.json",
-    "source_basis": "679df7e6141b8f93e6b8bb3fc4e7560e1d9a62a1",
+    "source_basis": "1eb0a984997b05b265181b6889b70b247e343900",
     "runner": "ubuntu-24.04",
     "max_runs": 1,
     "additional_expenditure_zar": 0,
     "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
-    "remaining_qualifying_runs": 1,
+    "remaining_qualifying_runs": 0,
     "prior_consumed": {
       "id": "VALHALLA-SA-MEASURED-01",
       "authority": "D-265",
@@ -1010,6 +1012,14 @@
       "graph_download_completed": false,
       "native_execution": "NOT_REACHED",
       "remaining_qualifying_runs": 0
+    },
+    "eligibility": {
+      "visibility": "public",
+      "queued": 0,
+      "in_progress": 0,
+      "official_terms": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "runner": "ubuntu-24.04",
+      "artifact_cache": "none"
     }
   }
 }

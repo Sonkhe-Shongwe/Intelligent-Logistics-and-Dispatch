@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-CUSTODY-01",
+  "authority": "D-266",
+  "status": "REQUESTED",
+  "ordinal": 1,
+  "source_basis": "1eb0a984997b05b265181b6889b70b247e343900",
+  "scope": "One standard public Ubuntu job; 3 HEAD max within 100s, 2 conditional GET max within 600s, zero-response transient only, 512 MiB; exact wheel/20 cases/native caps, no replay or retention."
+}
