@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D248-DIRECTED-PREPARATION-SOURCE",
-    "parent_sha": "60797beeb11327e5b08961736a99f108514beed6",
+    "id": "MX06-D248-MANAGED-PREPARATION-SOURCE",
+    "parent_sha": "bad6abce2ff2b3072ca25467ae400270eb8a140f",
     "date": "2026-12-09",
-    "scope": "D248 approval recorded; synthetic-only in-memory directed snapshot, budget, cost and movement preparation integrated into existing projection module; V8 adapted regression passed; native and managed integration verification pending.",
+    "scope": "Managed synthetic-only immutable directed preparation added, JS rounding aligned and sparse input fixed, 118 adapted assertions pass; managed compilation and native suite pending existing CI.",
     "state": "READY"
   },
   "phase": {
@@ -182,11 +182,13 @@
     ]
   },
   "task": {
-    "id": "MX06-D248-MANAGED-DIRECTED-INTEGRATION",
+    "id": "MX06-D248-NATIVE-VERIFICATION",
     "status": "READY",
-    "scope": "D248 authorises bounded provider-independent preparation only; continue source and synthetic verification, live traffic and persistent reuse held. Historical scenario unchanged.",
-    "next_action": "Review exact managed optimiser/simulation seams and implement provider-independent typed directed candidate contract, independent synthetic coverage/cost comparison and committed progression boundaries; run native Node and proportionate existing verified-R0 CI after entitlement/active-lane checks. No provider input, storage/schema migration, live traffic, manual tests or replay. Full E4 acceptance remains held.",
+    "scope": "Provider-independent source preparation only; managed snapshot, cost and committed movement seam with synthetic CI oracle. No active provider, schema, storage or publication.",
+    "next_action": "Verify exact source via one existing free Browser CI lane, consume terminal receipt; resolve compilation/runtime defects before further routing integration. No new live traffic, persistence or owner application testing.",
     "read": [
+      "src/LaPioche.Recovery/DirectedRoutingPreparation.cs",
+      "src/LaPioche.Recovery/CiSynthetic.cs",
       "docs/engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md",
       "src/LaPioche.Recovery/web/workspace-projections.js",
       "src/LaPioche.Recovery/workspace-projections.test.mjs",
@@ -225,10 +227,11 @@
       "Owner explicitly approved bounded H02 four-request live proof under documented R0, security, privacy and execution conditions. D247 records exact scope. Launcher 10/10 actual Linux offline methods PASS, SHA256 738a40be0ce3a2079e93893dc2c9645aa0aee9d60bde1e8c57467babbf2c9caf; separate disposable real Git preflight and single mocked worker verified, duplicate claim and dirty checkout denied. No owner execution or live provider traffic yet; old operations preserved by immutable reference.",
       "Owner screenshot shows START and exact D247 source SHA, OK / REVIEW_REQUIRED, reserved 4, validated 4, required attribution/licence. Pinned launcher sequence entails low traverse/high avoid in each direction and consistent graph identity; scope bounded owner-reported, no raw payload or billing audit. D247 consumed/disarmed. No E4-01 full admission yet.",
       "Source seam audit: IntelligentDispatch.cs uses fictional round-trip integer km; JourneySimulation.cs derives metres from committed km and equal leg time; workspace-projections.js has synthetic-only typed paths. Proposed provider-independent immutable directed legs, same-response costs/geometry, versioned snapshot and bounded sparse candidate acquisition, independent coverage/parity and retention decision. No app source, CI or additional traffic.",
-      "D248 explicit owner approval recorded. Synthetic-only direction/profile/snapshot/graph/age/budget and cost/path contract plus preview movement composed with existing itinerary projection; revised JS executed in V8 adapted regression, 116 checks passed (39 new). Initial missing eligibility metadata defect corrected. Native Node/.NET/browser not run. No active application behavior, records, provider calls, CI or credit."
+      "D248 explicit owner approval recorded. Synthetic-only direction/profile/snapshot/graph/age/budget and cost/path contract plus preview movement composed with existing itinerary projection; revised JS executed in V8 adapted regression, 116 checks passed (39 new). Initial missing eligibility metadata defect corrected. Native Node/.NET/browser not run. No active application behavior, records, provider calls, CI or credit.",
+      "Native Node sandbox present but raw GitHub DNS unavailable; no native test result. Managed synthetic-only directed arc/context/snapshot contract added with SHA256 content fingerprint, defensive copies, exact ordered costs and committed progress; 10 grouped managed CI checks prepared, not run. JS sparse-input and nearest-cent rounding fixes; 118 actual adapted V8 assertion calls PASS. No active runtime behavior, provider input, persistence or score change."
     ],
     "history": {
-      "commit": "60797beeb11327e5b08961736a99f108514beed6",
+      "commit": "bad6abce2ff2b3072ca25467ae400270eb8a140f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

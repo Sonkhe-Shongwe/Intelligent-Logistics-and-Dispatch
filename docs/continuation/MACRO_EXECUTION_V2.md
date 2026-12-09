@@ -89,3 +89,5 @@ D247 explicit approval received; [one-use H02 activation](../engineering/MX_06_H
 D247 H02 actual owner receipt OK/4 validated reconciled, consumed/disarmed. [Result](../engineering/MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) and [admission/integration proposal](../engineering/MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md). No replay, broader traffic or persistence, manual testing remains paused. No full E4 credit.
 
 D248 approved provider-independent preparation; [directed synthetic snapshot/preview](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md) implemented in projection source, V8 adapted regression verified. Managed contract and native verification next; no new traffic, persistence, manual testing or credit.
+
+D248 managed typed in-memory snapshot and fingerprint-bound movement prepared; JS fuel cents parity and sparse input corrected, 118 adapted assertions PASS. [Evidence](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md). Native/managed CI pending; no live traffic, persistence or credit.

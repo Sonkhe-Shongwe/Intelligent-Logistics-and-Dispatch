@@ -131,5 +131,7 @@ for(const change of [{graph:"G2"},{snapshotKey:"S2"},{profileKey:"bad"},{totalMe
 planned.itinerary.legs[0].path.points[0][0]=0;
 assert.equal(preview().itinerary.legs[0].path.points[0][0],28);
 assert.equal(JSON.stringify([context,req,res,stops]),d248Before);
-console.log("MX06_DIRECTIONS_PREPARATION_PASS assertions=39");
+assert.equal(p.routingCandidateBudget(Array(1),10,3,2),null);
+assert.equal(p.routingPlanPreview(context,req,res,stops,"R1",200,2201).fuelCostCents,1189);
+console.log("MX06_DIRECTIONS_PREPARATION_PASS assertions=41");
 

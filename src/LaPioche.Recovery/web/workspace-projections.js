@@ -222,7 +222,7 @@ function routingArcKey(a){
 // Supplied allowance is a calculation input, not provider entitlement evidence.
 function routingCandidateBudget(arcs,allowance,reserve,sessionCap){
     if(!Array.isArray(arcs)||arcs.length>3000||![allowance,reserve,sessionCap].every(routingInt)||reserve>allowance||sessionCap>2000)return null;
-    const keys=arcs.map(routingArcKey);
+    const keys=Array.from(arcs,routingArcKey);
     if(keys.includes(null))return null;
     const unique=[...new Set(keys)].sort(),budget=Math.min(allowance-reserve,sessionCap);
     return {required:unique.length,budget,withinBudget:unique.length<=budget,keys:unique};
@@ -278,8 +278,8 @@ function routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceC
     const fuelProduct=metres*fuelMlPerKm;
     if(!routingInt(metres)||!routingInt(seconds)||!routingInt(fuelProduct))return null;
     const fuelMl=Math.floor(fuelProduct/1000),costProduct=fuelMl*priceCentsPerLitre;
-    if(!routingInt(costProduct))return null;
-    return {mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor(costProduct/1000),
+    if(!routingInt(costProduct)||!routingInt(costProduct+500))return null;
+    return {mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor((costProduct+500)/1000),
         itinerary:{id,version:snapshot.version,profileKey:snapshot.profileKey,snapshotKey:snapshot.snapshotKey,
             provenance:"Synthetic fixture",stops:[...stops],legs}};
 }
