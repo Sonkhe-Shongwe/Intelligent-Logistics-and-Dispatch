@@ -17,3 +17,5 @@ Reuse verified CI102 versioned movement and history principles, not synthetic pr
 ## Genuine decision
 
 Approve A/B specifically in closure proposal: conditional hosted integration design and up to eight distinct ordered-tour attempts with limited private retention. Current free entitlement, no billing, remaining quota, exact transport and owner-local secret entry still need verification. Alternatively elect consolidated independent physical acceptance. No manual application tests while D246 pause stands. All original criteria and weights unchanged. E4-01/02 potential 2.88 pp, E4-03/04 2.88 pp, E4-05 1.44 pp. Official combined 68.779130435%, earned this checkpoint zero. Additional expenditure R0.
+
+**D257 approval:** [execution preparation](MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md) implements bounded source pending verification. No owner application testing or admission.

@@ -925,3 +925,8 @@ D255 terminal outcome: [count 502 reconciliation and alternative](engineering/MX
 
 
 D256 owner extract delivered: [actual file review](engineering/MX_06_D256_ACTUAL_EXTRACT_REVIEW_2026-12-09.md). One job and file consumed, actual gzip/XML inspected, bounds rounded, metadata unexpectedly present, 782 highway ways and four complete referenced turn relations, incomplete other relations. No raw graph or contributor identities published. No redownload, no geographic expansion or intake/parity acceptance. Continue offline bounded common-area semantics and coverage review.
+
+
+## D-257 | Conditional HeiGIT integration and eight ordered-tour requests (APPROVED)
+
+9 December 2026. Owner: "I approve conditional HeiGIT integration development, the eight bounded routing requests and limited private retention under the documented R0 safeguards. Keep manual application testing paused and preserve all acceptance criteria." Approves A/B in [closure decision](engineering/MX_06_ACCEPTANCE_CLOSURE_DECISION_2026-12-09.md), exact eight proposed ordered tours, one separate bounded local operation, max eight private normalized records, 24h preview age, no raw payload, no automatic retries, strict existing free entitlement and no billing. D249/D256 and all prior claims remain consumed. No broader provider activation, production admission, schema change, operational writes, native Valhalla, additional graph acquisition, criterion equivalence or owner application testing. [Execution preparation](engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md) routes exact source verification and activation only after checks. No score credit for approval.

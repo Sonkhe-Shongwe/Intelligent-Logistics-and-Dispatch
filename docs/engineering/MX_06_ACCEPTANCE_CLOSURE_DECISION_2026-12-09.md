@@ -34,3 +34,5 @@ Alternative: owner explicitly resumes consolidated physical/visual acceptance on
 Recommendation: A and B together, with C held as stated, because owner currently prioritises routing and paused manual tests. No material acquisition/execution/retention/schema/provider admission authorised by this proposal. No new app source, CI, provider traffic, graph read, owner test, cost or acceptance change in this checkpoint.
 
 [Non-executable case and response design](MX_06_ORDERED_TOUR_RESPONSE_CONTRACT_2026-12-09.md) now available for decision. No A/B approval inferred, no activation.
+
+**D257 approval:** owner explicitly approved A/B. [Execution preparation](MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md) controls the distinct operation. C and all original gates remain held.

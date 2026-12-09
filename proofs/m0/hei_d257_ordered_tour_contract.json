@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "authority": "D-257",
+  "task": "HEIGIT-ORDERED-TOUR-01",
+  "mode": "APPROVED_PREPARATION_NOT_ACTIVATED",
+  "max_attempts": 8,
+  "timeout_seconds": 20,
+  "response_cap": 1048576,
+  "min_spacing_seconds": 3,
+  "session_seconds": 240,
+  "retention": {
+    "max_records": 8,
+    "preview_age_hours": 24,
+    "private_only": true,
+    "raw_payload": false
+  },
+  "cases": [
+    {
+      "id": "ABA-2.2",
+      "sequence": "ABA",
+      "height": 2.2,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.470195,-34.1066855],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":2.2,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ABA-3.5",
+      "sequence": "ABA",
+      "height": 3.5,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.470195,-34.1066855],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":3.5,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ACA-2.2",
+      "sequence": "ACA",
+      "height": 2.2,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.4689818,-34.1061502],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":2.2,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ACA-3.5",
+      "sequence": "ACA",
+      "height": 3.5,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.4689818,-34.1061502],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":3.5,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ABCA-2.2",
+      "sequence": "ABCA",
+      "height": 2.2,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.470195,-34.1066855],[18.4689818,-34.1061502],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":2.2,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ABCA-3.5",
+      "sequence": "ABCA",
+      "height": 3.5,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.470195,-34.1066855],[18.4689818,-34.1061502],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":3.5,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ACBA-2.2",
+      "sequence": "ACBA",
+      "height": 2.2,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.4689818,-34.1061502],[18.470195,-34.1066855],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":2.2,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10,10],\"units\":\"m\"}"
+    },
+    {
+      "id": "ACBA-3.5",
+      "sequence": "ACBA",
+      "height": 3.5,
+      "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.4689818,-34.1061502],[18.470195,-34.1066855],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":3.5,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10,10],\"units\":\"m\"}"
+    }
+  ]
+}
