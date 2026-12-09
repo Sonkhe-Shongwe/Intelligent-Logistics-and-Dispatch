@@ -32,3 +32,5 @@ C. Precondition for E4-02: same-model independent reference for both distance an
 Alternative: owner explicitly resumes consolidated physical/visual acceptance on the existing core to address independent P3 A, E2-05, P4 D, P5 D and relevant MX-07/P6 gates; no intermediate tests or consumed operation replay. This may produce earlier scored exits but does not waive any routing obligation. Existing D246 pause and routing-first preference preserved until owner changes them.
 
 Recommendation: A and B together, with C held as stated, because owner currently prioritises routing and paused manual tests. No material acquisition/execution/retention/schema/provider admission authorised by this proposal. No new app source, CI, provider traffic, graph read, owner test, cost or acceptance change in this checkpoint.
+
+[Non-executable case and response design](MX_06_ORDERED_TOUR_RESPONSE_CONTRACT_2026-12-09.md) now available for decision. No A/B approval inferred, no activation.
