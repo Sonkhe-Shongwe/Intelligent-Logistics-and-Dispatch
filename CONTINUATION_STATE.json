@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-ROUTING-FIRST-ORS-10-1-2-RESTRICTION-REVIEW",
-    "parent_sha": "bfeee9a141e40a609e095783e753182e8831ebcd",
+    "id": "MX06-SA-RESTRICTION-PAIRED-PROOF-DESIGN",
+    "parent_sha": "2dc7537e14f1643c7009852f44c6da8dc9f11290",
     "date": "2026-12-09",
-    "scope": "Owner explicitly elects routing first, manual testing remains paused; exact new ORS v10.1.2 source review and conditional directions-derived cost feasibility documented.",
+    "scope": "Two independently documented stable-height candidates and paired eight-attempt proof design prepared; exact endpoints, current applicability, entitlement and retention held. Changing weight control excluded.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-DIRECTIONS-FIRST-ADMISSION-GATES",
+    "id": "MX06-SA-RESTRICTION-CONTROL-AND-ENTITLEMENT",
     "status": "HELD",
-    "scope": "Routing-first research and preparation under D245/D155; new exact upstream restriction evidence, no current cleared engine/provider activation. Keep owner application tests paused.",
-    "next_action": "Obtain current no-billing Basic entitlement and binding terms/retention disposition without credentials; freeze independently evidenced SA HGV restriction controls and exact bounded directions proof proposal before separate activation. No default-profile replay, no public key/CI service traffic, no native wheel acquisition. If unresolved, hold live proof and pursue only material new candidate evidence.",
+    "scope": "Freeze current road segment and independently located directed endpoints for H01/H02 and exact restriction request semantics; verify account/terms/retention before proposing separate bounded live proof activation.",
+    "next_action": "Resolve exact current road-segment coordinates and restrictions without inventing geometry; review current Basic/no-billing and binding terms from redacted account evidence if public text unavailable. Freeze request body and positive/negative oracle before separate proof approval. No owner app testing or live API traffic.",
     "read": [
+      "docs/engineering/MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md",
       "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
       "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
@@ -197,7 +198,9 @@
     "after": [
       "Owner explicitly chose routing-first development with manual testing paused, all requirements and strict R0 preserved.",
       "Valhalla 3.9.3 latest unchanged and PR6577 open. ORS v10.1.2 exact source inspected; matrix common conversion does not apply directions-specific profile/vehicle parameters. Direction-derived costs conditional recommendation, no hosted deployment inference.",
-      "Public plan/ToS reader remains unavailable; historical Basic entitlement not current. No service execution, acquisition, code change or CI; no score movement."
+      "Public plan/ToS reader remains unavailable; historical Basic entitlement not current. No service execution, acquisition, code change or CI; no score movement.",
+      "Independent municipal evidence identifies Elgin Road 3 m and Atlantic Road 2.5 m height controls. Mzimkhulu 16 t reported July excluded because ongoing rehabilitation and current restriction uncertain. Exact current endpoint coordinates and geometry NOT_VERIFIED.",
+      "Eight-attempt paired directional HGV height-only test design prepared (2 bridges x 2 directions x 2 profiles); low/high 2.2/3.5 m, other fictional attributes fixed; four remaining attempts unallocated. Positive control must traverse identified segment, high path must avoid; no route or inconclusive distinguished. No live requests, CI or credit."
     ],
     "history": {
       "commit": "bfeee9a141e40a609e095783e753182e8831ebcd",

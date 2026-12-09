@@ -65,3 +65,6 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 
 
 9 December routing-first owner election: [MX-06 source review](../engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md) now routes conditional directions-derived cost feasibility; no live provider, native acquisition or owner test activation. All original/Pinnacle gates retained. No routine CI.
+
+
+[SA restriction-sensitive proof design](../engineering/MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md) prepares paired height controls and eight attempts; no stable weight control, exact endpoint freeze or entitlement clearance yet. No routine CI or manual app testing.
