@@ -13,3 +13,5 @@ Proposed VALHALLA-SA-FEASIBILITY-02: [manifest](../../proofs/m0/valhalla_d261_re
 R0, E4 0/5, overall 68.779130435% unchanged; routing mandatory. No actual engine execution yet.
 
 D262 owner approval received. The distinct recovery workflow and marker are activated once, retaining the same 20 cases, wheel, caps and isolation. Transport tests included in the job before network. Original D261 consumed; no replay. Runtime outcome pending.
+
+D262 [terminal result](../continuation/VALHALLA_SA_02_RESULT.json) consumed. [Narrow redirect recovery](MX_06_D262_GEOFABRIK_REDIRECT_RECOVERY_2026-12-09.md) supersedes inactive recovery routing. No replay.

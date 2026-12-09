@@ -1,0 +1,1006 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_AUTHORISED",
+  "id": "VALHALLA-SA-FEASIBILITY-03",
+  "basis": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
+  "authority_required": "One new standard Linux CI run, one initial HEAD and at most one conditional dated same-host HEAD, one conditional GET, same pinned wheel and native limits; no retry",
+  "engine": {
+    "name": "pyvalhalla",
+    "version": "3.9.3",
+    "release_commit": "5c7f918e61306521d79cc4496d40c19c5305fa4b",
+    "metadata": "https://pypi.org/pypi/pyvalhalla/3.9.3/json",
+    "wheel": "pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl",
+    "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+    "hash_gate": "retrieve exact official release file metadata and pin SHA256/URL in activation revision before downloading wheel; verify local bytes before execution",
+    "wheel_max_bytes": 67108864,
+    "dependency_policy": "no additional Python package resolution or installation; hold if wheel not self-contained",
+    "wheel_blake2b256": "33041ac26dad7a2933684b03a7569ad519777eeb1742c1942eba76144504d5a8",
+    "wheel_url": "https://files.pythonhosted.org/packages/33/04/1ac26dad7a2933684b03a7569ad519777eeb1742c1942eba76144504d5a8/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl",
+    "pin_basis": "Official PyPI release page checksum, BLAKE2b-256 and trusted publishing provenance, 9 December 2026; URL constructed from official content-addressed path, must exactly match release JSON before any download."
+  },
+  "graph": {
+    "source": "https://download.geofabrik.de/africa/south-africa-latest.osm.pbf",
+    "licence": "ODbL 1.0; © OpenStreetMap contributors; Geofabrik extract",
+    "download_limit_bytes": 536870912,
+    "download_attempts": 1,
+    "sha256": "record actual downloaded bytes, supplier snapshot/replication timestamp and exact URL before native build; no claim of pre-pinned content",
+    "scope": "one national extract only to avoid additional clipping tool and incomplete small-rectangle detours; test Muizenberg public control points only",
+    "retention": "ephemeral runner scratch only, no artifacts, public geometry, raw graph or native binary output",
+    "metadata_head_attempts": 2,
+    "acquisition_order": "HEAD latest; conditional validated dated HEAD; one GET exact selected URL; graph framing before wheel",
+    "redirect_policy": "one initial latest HEAD may yield 301/302/303/307/308; resolve same HTTPS host exact South Africa dated path only, validate date; no automatic or subsequent redirect, no mirror, other region, downgrade, credentials, queries, fragment"
+  },
+  "runner": {
+    "label": "ubuntu-24.04",
+    "visibility": "public",
+    "max_runs": 1,
+    "timeout_minutes": 45,
+    "graph_build_timeout_seconds": 1800,
+    "max_memory_bytes": 10737418240,
+    "min_free_disk_bytes": 10737418240,
+    "max_scratch_bytes": 9663676416,
+    "workers": 1,
+    "checkout_credentials": false,
+    "permissions": "contents: read",
+    "containment": "disposable VM, unprivileged fresh process; verified separate network namespace without external interfaces/routes, no inherited secrets, no public listener, no owner data or DB; fail before native execution if containment not verified; resource caps and monitored scratch; no dependency or paid fallback"
+  },
+  "cases": [
+    {
+      "id": "FIC-RIGID-16-V1:AB",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "AB",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:AC",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "AC",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:BA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "BA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:BC",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "BC",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:CA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "CA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:CB",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "CB",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:ABA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "ABA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:ACA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "ACA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:ABCA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "ABCA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-16-V1:ACBA",
+      "profile": "FIC-RIGID-16-V1",
+      "sequence": "ACBA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 4,
+            "width": 2.5,
+            "length": 9,
+            "weight": 26,
+            "axle_load": 9,
+            "axle_count": 3,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:AB",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "AB",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:AC",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "AC",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:BA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "BA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:BC",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "BC",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:CA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "CA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:CB",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "CB",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:ABA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "ABA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:ACA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "ACA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:ABCA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "ABCA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    },
+    {
+      "id": "FIC-RIGID-08-V1:ACBA",
+      "profile": "FIC-RIGID-08-V1",
+      "sequence": "ACBA",
+      "request": {
+        "locations": [
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.4689818,
+            "lat": -34.1061502,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.470195,
+            "lat": -34.1066855,
+            "type": "break_through",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          },
+          {
+            "lon": 18.467992,
+            "lat": -34.1059306,
+            "type": "break",
+            "radius": 10,
+            "search_filter": {
+              "exclude_restricted": true
+            }
+          }
+        ],
+        "costing": "truck",
+        "costing_options": {
+          "truck": {
+            "height": 3.5,
+            "width": 2.3,
+            "length": 6.5,
+            "weight": 14,
+            "axle_load": 8,
+            "axle_count": 2,
+            "hazmat": false
+          }
+        },
+        "units": "kilometers",
+        "shape_format": "polyline6"
+      }
+    }
+  ],
+  "expected": {
+    "attempts": 20,
+    "finite_min_per_profile": {
+      "arc": 1,
+      "tour": 1
+    },
+    "geometry": "each ordered waypoint within 10m; every leg present with positive distance/time; joined shape no gaps or immediate same-ray retrace; all warnings and missing/unknown restrictions held; finite candidate not operationally admitted",
+    "output": "aggregate statuses/counts and hashes only; per-case disposition and resource evidence, no raw geometry, native logs with sensitive/unreviewed fields, or graph data",
+    "acceptance": "bounded engine/graph capability only; E4-01/02/03/04/05 and P3 still open; independent actual time, exact graph/edge restriction and turn verification, profile-sensitive control and national coverage not certified",
+    "no_retry": true
+  },
+  "additional_expenditure_zar": 0,
+  "authority": null,
+  "previous_result": "docs/continuation/VALHALLA_SA_02_RESULT.json",
+  "diagnostic_source": "proofs/m0/valhalla_transport_diagnostics.py",
+  "source": "proofs/m0/valhalla_sa_redirect_recovery.py",
+  "transport_diagnostics": {
+    "tests": 7,
+    "result": "PASS",
+    "test_scope": "local Python exception classifier, no network",
+    "helper_sha256": "d1dff33cf55286fb49ba60c62d6d3ef4f34cc3561ceeb1d08bd5d5f62ce40dc5",
+    "tests_sha256": "49db666157eb1aef2e81675459330d454e334dbeb46b6509f586a4c9517b6334"
+  },
+  "redirect_tests": {
+    "groups": 6,
+    "result": "PASS_LOCAL_HELPER_ONLY",
+    "helper_sha256": "c70c12099bbe4c0828726c00e1d2760676fd9b8b6fb3933b26a446f044fc7cdc",
+    "tests_sha256": "90a74e6212ae731de23fd1787eac6618a507c823a684a31d862254984587e5e6"
+  }
+}

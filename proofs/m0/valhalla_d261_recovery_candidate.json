@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-FEASIBILITY-02",
   "basis": "562935a5172e730589d39b0fc9f1a9862dac024d",
   "authority_required": "new specific one-run approval, one HEAD metadata request then conditional one GET graph acquisition, one exact wheel acquisition after graph succeeds; no automatic retry",
@@ -995,5 +995,6 @@
     "test_scope": "local Python exception classifier, no network",
     "helper_sha256": "d1dff33cf55286fb49ba60c62d6d3ef4f34cc3561ceeb1d08bd5d5f62ce40dc5",
     "tests_sha256": "49db666157eb1aef2e81675459330d454e334dbeb46b6509f586a4c9517b6334"
-  }
+  },
+  "result": "docs/continuation/VALHALLA_SA_02_RESULT.json"
 }

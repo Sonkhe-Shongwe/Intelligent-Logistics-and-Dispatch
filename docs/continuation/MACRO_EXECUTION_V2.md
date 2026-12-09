@@ -74,3 +74,5 @@ D260 explicitly rejects deferral or bypass of routing. [Recovery diagnostic](../
 
 
 D260 [single actual-road Valhalla experiment](../engineering/MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md) proposed with one exact Linux lane, bounded national graph and 20 fixed D259 truck-profile cases. Material authority and exact executable pin before activation. No score change.
+
+D261/D262 consumed: exact wheel and isolation preflight passed; graph acquisition blocked by documented supplier latest-file redirect. [Narrow correction](../engineering/MX_06_D262_GEOFABRIK_REDIRECT_RECOVERY_2026-12-09.md) inactive, no score or routing deferral.

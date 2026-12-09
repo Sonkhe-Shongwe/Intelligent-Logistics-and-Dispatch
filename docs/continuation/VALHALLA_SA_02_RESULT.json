@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-02",
+  "authority": "D-262",
+  "tested_head": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
+  "run_id": 48323737539,
+  "job_id": 148373018251,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_EXPECTED_SUPPLIER_REDIRECT",
+  "observed_markers": [
+    "Ran 7 tests in 0.001s",
+    "OK",
+    "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS",
+    "VALHALLA_SA_SOURCE aae323c9a0925ba92be8525c253ee2b82ce3dfad",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "GRAPH_HEAD_START"
+    },
+    {
+      "stage": "STOP",
+      "reason": "UNEXPECTED_REDIRECT"
+    }
+  ],
+  "graph_head_started": true,
+  "graph_redirect_rejected": true,
+  "redirect_status_and_target": "not captured",
+  "graph_get_started": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 1,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}
