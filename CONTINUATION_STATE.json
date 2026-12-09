@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D250-BROWSER-PREVIEW-CI97-REQUESTED",
-    "parent_sha": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
+    "id": "MX06-D250-CI97-FAILURE-CONSUMED-READINESS-HARDENED",
+    "parent_sha": "fbc382126d53e4c2aed14459a9a9ba4bd2f3f2df",
     "date": "2026-12-09",
-    "scope": "CI97 exact browser preview lifecycle source frozen and requested once; CI96 consumed.",
-    "state": "CI_PENDING"
+    "scope": "CI97 terminal startup failure consumed; same-process bounded target readiness, classified startup stages and required preview marker relay prepared; adapted V8 readiness tests pass.",
+    "state": "READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "MX06-D250-CI97-RECONCILE",
-    "status": "CI_PENDING",
+    "id": "MX06-D250-BROWSER-READINESS-VERIFY",
+    "status": "READY",
     "scope": "D250 read-only application-facing pilot preview only. No new traffic, broader storage, operational publication or manual testing.",
-    "next_action": "Resolve actual CI97 run and terminal logs against exact source tree; require MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic, retained managed 11/HTTP 6 and server/browser regression. Correct any actual failure before further CI. Successful real private-data rendering, independent matrix parity and production admission remain unverified. No manual application testing, refresh, network traffic or broader persistence.",
+    "next_action": "Verify exact corrected test harness via one existing public/free idle CI lane. Require retained shell/browser/server, managed 11, HTTP 6 and new preview marker; investigate any exact failure. No provider traffic, private data, operational storage or manual testing; independent parity and admission held.",
     "read": [
+      "docs/continuation/BROWSER_CI_97_RESULT.json",
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/CiShellBrowser.cs",
       "src/LaPioche.Recovery/ci-shell-browser.mjs",
       "src/LaPioche.Recovery/web/ui.js",
       "docs/continuation/BROWSER_CI_96_RESULT.json",
@@ -274,10 +277,11 @@
       "CI96 run 48252283970, job 148125367064 exact source observed restore/compile 0 warnings/errors, private preview managed 11 groups and HTTP 6 groups PASS, normal operational browser server oracle verified. At observation status completed/success; terminal result not consumed in this checkpoint. Exact Valhalla 3.9.3 matrix/cost factory/truck restriction source review establishes request-costing propagation, second-pass relaxation warning 400, axle-count default mismatch and independent model comparison boundaries. No binary/graph acquisition, provider traffic, owner test or acceptance credit.",
       "CI96 exact terminal PASS attempt 1 with all retained server oracles/cleanup, 11 managed and 6 HTTP groups; consumed. Successful browser rendering remains untested.",
       "Added disposable authenticated Chrome test-only successful response substitution for rights, costs/geometry, movement, gap, mismatched response, unavailable, delayed close, expiry, navigation and operational nonmutation; no actual private dataset or production bypass. Strengthened pre-send rights/currentness and response identity gates. Exact updated JS syntax parsed in V8; browser test not executed yet.",
-      "Public repository, active existing workflow and zero queued/in_progress/waiting/pending/requested runs independently checked. Same-day previously verified free public Windows standard-runner terms retained. CI97 exact source requested once; terminal evidence pending."
+      "Public repository, active existing workflow and zero queued/in_progress/waiting/pending/requested runs independently checked. Same-day previously verified free public Windows standard-runner terms retained. CI97 exact source requested once; terminal evidence pending.",
+      "CI97 exact first attempt FAIL consumed: restore/compile 0 warnings/errors, retained JS and managed preview 11 pass; initial Chrome process alive and port file read, CHROME_START UNCLASSIFIED before shell tests, cleanup verified. HTTP/new preview not reached. Exact exception unavailable, readiness race only hypothesis. Added bounded same-process target polling, fixed error stages, diagnostic relay and mandatory exact successful preview marker in operational C# harness. JS syntax and 4 adapted V8 tests (transient/no page then ready, HTTP timeout, foreign endpoint rejection, process exit) passed using injected fake fetch/URL/until; real Chrome not run. No acceptance change."
     ],
     "history": {
-      "commit": "5a527456aaf1cef9617e1be37e65b2acc5fb9dfe",
+      "commit": "fbc382126d53e4c2aed14459a9a9ba4bd2f3f2df",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -671,7 +675,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-97",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -697,7 +701,14 @@
       "tested_head": "b233da9796379072b77e7770f1561cd0da98cb2e",
       "run_id": 48252283970
     },
-    "scope": "D250 synthetic successful-response browser preview and lifecycle regression groups=9; retained managed 11, HTTP 6 and all server/browser regressions. No actual private records or provider requests."
+    "scope": "D250 synthetic successful-response browser preview and lifecycle regression groups=9; retained managed 11, HTTP 6 and all server/browser regressions. No actual private records or provider requests.",
+    "result": "FAIL",
+    "tested_head": "fbc382126d53e4c2aed14459a9a9ba4bd2f3f2df",
+    "run_id": 48254278977,
+    "job_id": 148132021242,
+    "receipt": "docs/continuation/BROWSER_CI_97_RESULT.json",
+    "disposition": "FAIL_CONSUMED_CHROME_START_UNCLASSIFIED",
+    "artifacts": 0
   },
   "milestone_ci": {
     "authority": "D-220",

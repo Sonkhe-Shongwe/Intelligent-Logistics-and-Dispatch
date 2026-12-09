@@ -155,7 +155,7 @@ internal static class CiShellBrowser
             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(operational?180:120));
             await child.WaitForExitAsync(deadline.Token);
             var lines=(await stdout).Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
-            foreach(var line in lines.Where(x=>x.StartsWith("D203_CHROME_START_DIAGNOSTIC ",StringComparison.Ordinal)))Console.WriteLine(line);
+            foreach(var line in lines.Where(x=>x.StartsWith("D203_CHROME_START_DIAGNOSTIC ",StringComparison.Ordinal)||x.StartsWith("D203_CHROME_TARGET_DIAGNOSTIC ",StringComparison.Ordinal)))Console.WriteLine(line);
             if(nativePageZoom){
                 foreach(var line in lines.Where(x=>x.StartsWith("D203_SHELL_HELD MX_PAGE_ZOOM ",StringComparison.Ordinal)))Console.WriteLine(line);
                 _=await stderr;
@@ -357,6 +357,9 @@ internal static class CiShellBrowser
                 Console.WriteLine("MX05_NORMAL_STALE_ORACLE_PASS");
                 if(lines.Count(x=>x=="MX_MEMORY_MAP_NOOP_PASS")!=1)throw new InvalidOperationException("NORMAL_MAP_NOOP_MARKER");
                 Console.WriteLine("MX_MEMORY_MAP_NOOP_PASS");
+                const string privatePreviewMarker="MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic";
+                if(lines.Count(x=>x==privatePreviewMarker)!=1)throw new InvalidOperationException("PRIVATE_PREVIEW_BROWSER_MARKER_COUNT");
+                Console.WriteLine(privatePreviewMarker);
                 if(lines.Count(x=>x=="MX07_KEYBOARD_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX07_KEYBOARD_WORKFLOW_COUNT");
                 Console.WriteLine("MX07_KEYBOARD_WORKFLOW_PASS");
                 foreach(var marker in new[]{"MX_DEMO_NAV_ICON_PASS","MX_DEMO_CONTEXT_KEYBOARD_PASS","MX_DEMO_PLAN_FIRST_VIEW_PASS","MX_DEMO_LOCATION_KEYBOARD_PASS"}){

@@ -120,11 +120,32 @@ try {
         },"DEVTOOLS_READY",40000);
     }catch(e){console.log("D203_CHROME_START_DIAGNOSTIC "+JSON.stringify({elapsedMs:Date.now()-startup,spawnFailed,closed,exitCode,portFile}));throw e}
     console.log("D203_CHROME_START_DIAGNOSTIC "+JSON.stringify({elapsedMs:Date.now()-startup,spawnFailed,closed,exitCode,portFile}));
-    const list=await (await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(5000)})).json();
-    const target=list.find(x=>x.type==="page");need(target,"PAGE_TARGET");
-    const endpoint=new URL(target.webSocketDebuggerUrl);need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port,"DEBUG_ENDPOINT");
+    stage="CHROME_TARGET_READY";
+    // DevToolsActivePort alone does not prove the HTTP target list is ready.
+    // Bounded polling of the same owned loopback process, never relaunch.
+    let endpoint=null,targetState="pending",targetAttempts=0;
+    try{
+        await until(async()=>{
+            if(closed)throw Error("CHROME_EXIT");
+            targetAttempts++;
+            let list;
+            try{
+                const response=await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(1500),redirect:"error"});
+                if(!response.ok){targetState="http";return false;}
+                list=await response.json();
+            }catch{targetState="transport_or_json";return false;}
+            if(!Array.isArray(list)){targetState="shape";return false;}
+            const target=list.find(x=>x&&x.type==="page");
+            if(!target){targetState="no_page";return false;}
+            try{endpoint=new URL(target.webSocketDebuggerUrl);}catch{throw Error("DEBUG_ENDPOINT");}
+            need(endpoint.protocol==="ws:"&&["127.0.0.1","localhost"].includes(endpoint.hostname)&&Number(endpoint.port)===port&&!endpoint.username&&!endpoint.password,"DEBUG_ENDPOINT");
+            targetState="ready";return true;
+        },"DEVTOOLS_TARGET_READY",12000);
+    }finally{console.log("D203_CHROME_TARGET_DIAGNOSTIC "+JSON.stringify({state:targetState,attempts:targetAttempts,closed}));}
+    stage="CHROME_WEBSOCKET";
     ws=new WebSocket(endpoint);
-    await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))}});
+    await new Promise((r,j)=>{const timer=setTimeout(()=>j(Error("WS_TIMEOUT")),8000);ws.onopen=()=>{clearTimeout(timer);r()};ws.onerror=()=>{clearTimeout(timer);j(Error("WS_ERROR"))};ws.onclose=()=>{clearTimeout(timer);j(Error("WS_CLOSED"))}});
+    stage="CHROME_CDP_SETUP";
     ws.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject():p.resolve(m.result)}else if(m.method==="Network.requestWillBeSent"){const u=m.params.request.url;if(!u.startsWith(origin+"/")&&!u.startsWith("data:")&&u!=="about:blank"&&!((mode==="operational"||mode==="multi"||mode==="zoom")&&u.startsWith("blob:"+origin+"/")))external++}else if(m.method==="Runtime.exceptionThrown")exceptions++;else if(m.method==="Page.loadEventFired")loads++};
     await command("Page.enable");await command("Runtime.enable");await command("Network.enable");
     if(mode!=="zoom")await command("Emulation.setDeviceMetricsOverride",{width:1366,height:768,deviceScaleFactor:1,mobile:false});

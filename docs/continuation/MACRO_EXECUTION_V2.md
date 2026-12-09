@@ -125,3 +125,5 @@ D250 CI96 exact terminal PASS consumed. [Receipt](BROWSER_CI_96_RESULT.json). Su
 D250 successful synthetic browser response/lifecycle checks and stale request identity guards prepared. [Evidence](../engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md). Native new CI pending; no real private data, traffic, operational mutation, broader retention or credit.
 
 D250 exact synthetic browser lifecycle BROWSER-CI-97 requested once, verified public existing idle lane; consume actual terminal logs before subsequent CI. No live traffic, private records in CI, broader retention, manual testing or acceptance credit.
+
+D250 CI97 [terminal failure](BROWSER_CI_97_RESULT.json) consumed: Chrome startup unclassified before browser assertions, compile/native JS/managed 11 passed. Corrected same-process bounded DevTools readiness and explicit nine-group marker relay; adapted V8 4 tests pass. New exact CI required; no replay, provider traffic, private data, manual testing or credit.
