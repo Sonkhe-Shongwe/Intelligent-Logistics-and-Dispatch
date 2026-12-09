@@ -1,6 +1,6 @@
 # MX-06 | Bounded directions pilot and retention decision
 
-9 December 2026. Proposed, not approved. [D248 preparation](MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md) and [CI94 result](../continuation/BROWSER_CI_94_RESULT.json) establish verified synthetic application source; [D247](MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) establishes a consumed four-case height restriction proof only. This is the next material gate, not full provider admission.
+9 December 2026. Both pilot parts approved by D249; exact activation and rights/entitlement preflight pending. [D248 preparation](MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md) and [CI94 result](../continuation/BROWSER_CI_94_RESULT.json) establish verified synthetic application source; [D247](MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) establishes a consumed four-case height restriction proof only. This is the next material gate, not full provider admission.
 
 ## Concrete source review
 
@@ -17,3 +17,6 @@ Permit at most 12 validated, normalised route records from pilot A in a private 
 ## Acceptance and next implementation
 
 Full declared six-arc set per profile, independent directed-cost oracle for the pilot (separate control, not same-response identity), compare all four itinerary choices at same constraints; unknown or infeasible is explicit. The inspected upstream custom HGV matrix propagation gap remains; do not waive E4-02 or original P3 matrix criterion. Any proposed equivalent independent parity contract must be expressly approved, never infer acceptance. Preserve separate single/multi-stop transaction constraints, read-only synthetic plan preparation and no animation writes. Fleet profile population and operational persistent binding are separate material design decisions. Pilot source can prepare exact validation and binding while provider data access held; stop before live or persistent operations. Current overall 68.7791304347826%, original 16/23, Pinnacle weighted 67.60%, E4 0/5; no credit from this proposal. R0 additional cost, no manual application testing, no H02/CI94 replay, no release.
+
+
+[D249 exact contract and offline evidence](MX_06_D249_PILOT_CONTRACT_2026-12-09.md) records both approvals; previous proposal limits remain. Not a production or operational storage decision.

@@ -95,3 +95,5 @@ D248 managed typed in-memory snapshot and fingerprint-bound movement prepared; J
 D248 exact source BROWSER-CI-94 requested once, verified public/free eligibility and no active run. Consume actual terminal result before next source change or CI request. No provider traffic, persistence, manual testing or acceptance credit.
 
 D248 CI94 exact native/managed synthetic source PASS and consumed; [receipt](BROWSER_CI_94_RESULT.json). [Concrete bounded pilot and separate retention decisions](../engineering/MX_06_D248_BOUNDED_ADMISSION_PILOT_PROPOSAL_2026-12-09.md) now required before actual provider integration evidence. Preserve fleet/coordinate unknowns, immutable itinerary binding, independent parity, all criteria and manual testing pause. No replay or credit.
+
+D249 approves both bounded pilot parts; [exact contract](../engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md) reuses owner OSM reference, freezes twelve request hashes and verifies offline normalization 5/5. Distinct private launcher, current rights/entitlement, itinerary binding and independent parity next. No activation, additional traffic, data retention, manual testing or credit.

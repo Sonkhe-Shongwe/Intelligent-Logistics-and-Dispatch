@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D248-CI94-CONSUMED-BOUNDED-ADMISSION-PILOT",
-    "parent_sha": "c0ebef7861b02d17f81dfc0656f3d6aa6ee589b6",
+    "id": "MX06-D249-PILOT-CONTRACT-OFFLINE",
+    "parent_sha": "c422a2e941bc187e343d07c9180f98bb28baa468",
     "date": "2026-12-09",
-    "scope": "CI94 exact native and managed synthetic source verified and consumed. Concrete bounded directions pilot and retention proposal prepared after fleet, candidate coverage and committed binding review. No broader provider authority inferred.",
-    "state": "HELD"
+    "scope": "Both pilot approvals recorded; existing owner OSM export reanalysed, third mapped control selected, twelve exact request hashes and offline private-record normaliser tested. Live launcher and plan-specific binding remain pending.",
+    "state": "READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "MX06-BOUNDED-ROUTING-PILOT-DECISION",
-    "status": "HELD",
-    "scope": "D248 verified at synthetic preparation scope. D247 consumed. Specific limited real-provider traffic and local result retention require separate owner authority before actual pilot. Production admission, full coverage, parity and historical storage remain held.",
-    "next_action": "Obtain explicit separate pilot traffic and retention decisions against the bounded proposal. If approved, freeze independently verified public road endpoints, exact request signatures and rights disposition; correct ordered itinerary binding before operational use, implement bounded isolated provider adapter and actual comparison with independent cost oracle. No new account, live traffic before exact activation, persistent data before scoped approval, app manual testing or D247/CI94 replay. Preserve all acceptance criteria.",
+    "id": "MX06-D249-PILOT-PRIVATE-LAUNCHER",
+    "status": "READY",
+    "scope": "D249 bounded live 12-request and limited private retention scope approved; contract offline only. No new traffic, retention, production admission, historical writes or app tests.",
+    "next_action": "Complete distinct private pilot launcher using exact D249 manifest/body pins and prior reviewed transport/H02 oracle including opposite-direction checks. Verify fresh terms/no-billing/quota and private journal ignored/no reparse/overwrite, record integrity, graph consistency, 12 attempts/20s child/300s total, no replay and 24h preview expiry. Test synthetic actual subprocess and filesystem without secrets; prepare plan-specific immutable ordered itinerary fingerprint and separate independent directed-cost control. On verified activation issue one owner-local command, no repeat approval within D249. If terms changed or rights unclear, hold retention. No D247 replay, production admission or historical mutation.",
     "read": [
+      "docs/engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md",
+      "proofs/m0/hei_d249_pilot_contract.json",
+      "proofs/m0/hei_d249_pilot_offline.py",
       "docs/engineering/MX_06_D248_BOUNDED_ADMISSION_PILOT_PROPOSAL_2026-12-09.md",
       "docs/continuation/BROWSER_CI_94_RESULT.json",
       "src/LaPioche.Recovery/FleetReference.cs",
@@ -236,10 +239,11 @@
       "Native Node sandbox present but raw GitHub DNS unavailable; no native test result. Managed synthetic-only directed arc/context/snapshot contract added with SHA256 content fingerprint, defensive copies, exact ordered costs and committed progress; 10 grouped managed CI checks prepared, not run. JS sparse-input and nearest-cent rounding fixes; 118 actual adapted V8 assertion calls PASS. No active runtime behavior, provider input, persistence or score change.",
       "Public repository and active existing workflow independently verified; queried queued/in_progress/waiting/pending/requested counts all zero. Official GitHub standard public hosted runners free; existing logs-only Windows lane, unchanged workflow. BROWSER-CI-94 exact source requested once, terminal result pending.",
       "CI94 exact source and run attempt 1 terminal PASS; job 148063515626 logs confirm restore, compilation 0 warnings/errors, native Node 41 new assertions, managed groups=10, existing browser/server oracles and cleanup. Captures generated but not visually reviewed. CI94 consumed; zero acceptance movement.",
-      "Fleet source contains payloadKg not actual gross weight/axle/height/width/length/hazmat envelope; authored fictional coordinates are not verified road snaps. Three-node full directed pilot needs 6 arcs per signature, 12 for two; no provider traffic/persistence approval yet. Snapshot content hash alone does not bind itinerary order; JS label binding similarly insufficient for immutable plan history. Concrete bounded pilot/retention proposal prepared, no new app source or CI."
+      "Fleet source contains payloadKg not actual gross weight/axle/height/width/length/hazmat envelope; authored fictional coordinates are not verified road snaps. Three-node full directed pilot needs 6 arcs per signature, 12 for two; no provider traffic/persistence approval yet. Snapshot content hash alone does not bind itinerary order; JS label binding similarly insufficient for immutable plan history. Concrete bounded pilot/retention proposal prepared, no new app source or CI.",
+      "Owner explicitly approves pilot A and B under documented conditions; D249 records both. Retrieved prior exact 70-way export from original user attachment (base 2026-12-09T04:32:16Z), checked Church Road way 228767698 segment nodes 745254347/13893652135: length 38.94m, midpoint (18.4689818,-34.1061502), nearest other mapped motor-road 19.47m, nearest existing point 94.34m, no explicit access/oneway/maxheight tag; north connection beyond export unknown. No extra Overpass query. Re-read OSM copyright, ODbL, OSMF terms and CC BY-SA; current provider page unreadable, same-day owner terms basis conditional, recheck at invocation. Twelve exact canonical body hashes computed in actual Python. Offline normalisation/age checks 5/5 actual methods PASS; source SHA256 4850b6a51fa689032559e5ffb18b86f75b6773c7cf7307ab4ff16e3de1759c61. No live or retention path, independent parity and itinerary binding still open."
     ],
     "history": {
-      "commit": "c0ebef7861b02d17f81dfc0656f3d6aa6ee589b6",
+      "commit": "c422a2e941bc187e343d07c9180f98bb28baa468",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -265,7 +269,7 @@
     "source_sha": "d7ea285c6bf3ba6bc753f811158847bac9c4e070"
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {

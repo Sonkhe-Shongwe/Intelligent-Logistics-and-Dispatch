@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "authority": "D-249",
+  "task": "HEIGIT-PILOT-01",
+  "mode": "OFFLINE_PREPARATION_NOT_ACTIVATED",
+  "max_attempts": 12,
+  "request_hashes": [
+    "fced6adf5c2ec07c900e52a42bb70afead25fdf7830bbf3eb82210485be2d9d1",
+    "26d3f35396f92d582fe864e20e6f3ab658c649c6cabb32ab061500797cbc900e",
+    "69f2b4e202f8cf5cdeb4bf44f76d8852c05d8db5f20371800fa8eea3b0048349",
+    "8e8c1a7cb3d33d69c5a313c662096e72e4e15efdaad132b21ba83022094a2fef",
+    "1caad0def79ad151d57e5af85abfcaadcb5abc4ad5b33e4008361cd451f3a3b0",
+    "02410709181ba23c0f468ba0015c4ceb823588e4da8676dc7f9da28a8f27d708",
+    "af57830f9108ab2b2bfc92ab1d8ac9d27bf12c0ca4835444c1fa03498ba13f2e",
+    "803ebfaaf2e7cd034b302a108aac19bc6b80129212649f2b7d65aa59c2a87f8c",
+    "c7d52767dd6caae15e78dd5d7ee83d398169a8b792042b73ccfa8306c6f3f63c",
+    "1dfae2d96267e9cf80fc34182c77103ef3fcade6901af41697c3d8b96969da86",
+    "3fdb77682e71d22473be42557be024b29f644a5d539d10de164bd22ac621d494",
+    "24982cd248ac9e740d7f064c32fba736dbdedae88dacd57ab5b62facc46a216c"
+  ],
+  "offline_sha256": "4850b6a51fa689032559e5ffb18b86f75b6773c7cf7307ab4ff16e3de1759c61",
+  "endpoint_ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "points": [
+    [
+      18.467992,
+      -34.1059306
+    ],
+    [
+      18.470195,
+      -34.1066855
+    ],
+    [
+      18.4689818,
+      -34.1061502
+    ]
+  ],
+  "ordered_pairs": [
+    "AB",
+    "BA",
+    "AC",
+    "CA",
+    "BC",
+    "CB"
+  ],
+  "profiles_m": [
+    2.2,
+    3.5
+  ],
+  "retention": {
+    "max_records": 12,
+    "preview_age_hours": 24,
+    "private_only": true,
+    "raw_payload": false
+  },
+  "source_attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "reference_base": "2026-12-09T04:32:16Z"
+}
