@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-H02-CONTROL-PRIORITY-OWNER-ENTITLEMENT-BOUNDARY",
-    "parent_sha": "540bcca69c8c40f5d77be1e0aeaf15f3d05080a0",
+    "id": "MX06-HEIGIT-PUBLIC-TERMS-RECONCILED",
+    "parent_sha": "99ffae9f3326883208674c7eb9cc1f63a6a9fe87",
     "date": "2026-12-09",
-    "scope": "Fresh documentary evidence prioritises H02 over changing H01; exact geometry and live account/terms gates unresolved. Consolidate genuine owner-only input, no application testing.",
+    "scope": "Owner-supplied current public Plans and ToS reconciled; public documentary price/licence evidence resolved, current account and exact geometry/live proof held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-OWNER-ENTITLEMENT-AND-EXACT-CONTROL-GATE",
+    "id": "MX06-CURRENT-ACCOUNT-AND-H02-PROOF-FREEZE",
     "status": "HELD",
-    "scope": "Prioritise H02 four-attempt paired height proof proposal, preserve H01 and broader gates. Obtain current redacted account entitlement/terms, exact independent geometry before separate execution approval. No manual app testing.",
-    "next_action": "Owner supplies current Basic/no billing and quota confirmation plus readable applicable plan/terms (no keys or personal data). Independently freeze H02 segment/approaches and precision-based oracle before any activation. If rights unresolved, hold reuse and actual traffic; do not repeat unchanged searches/CI or owner-local application tasks.",
+    "scope": "Public plan/terms evidence received; confirm active Basic/Standard no-billing and remaining quota, independently freeze H02 exact road segment/approaches and scoped rights before distinct proof activation. Manual app testing paused.",
+    "next_action": "Obtain only current account confirmation (active Basic/Standard, no billing/payment method/paid trial/upgrade, sufficient current Directions quota; no key/personal data). Independently freeze H02 geometry and exact request/positive-negative oracle; retain separate explicit activation/credential and retention boundaries. No repeated public terms request or unchanged CI.",
     "read": [
+      "docs/engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md",
       "docs/engineering/MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md",
       "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
@@ -202,10 +203,12 @@
       "Independent municipal evidence identifies Elgin Road 3 m and Atlantic Road 2.5 m height controls. Mzimkhulu 16 t reported July excluded because ongoing rehabilitation and current restriction uncertain. Exact current endpoint coordinates and geometry NOT_VERIFIED.",
       "Eight-attempt paired directional HGV height-only test design prepared (2 bridges x 2 directions x 2 profiles); low/high 2.2/3.5 m, other fictional attributes fixed; four remaining attempts unallocated. Positive control must traverse identified segment, high path must avoid; no route or inconclusive distinguished. No live requests, CI or credit.",
       "Fresh City 2023 indexed warning system evidence, 9 November 2026 incident report directly read, 2 December Elgin project indexed; prioritise H02 first four proposed attempts. No current survey, exact geometry or clearance verification.",
-      "Public account plans/terms returned zero readable lines; historical account no-billing only. Genuine owner-only redacted entitlement/terms input required. No live provider request, installation, source or score change."
+      "Public account plans/terms returned zero readable lines; historical account no-billing only. Genuine owner-only redacted entitlement/terms input required. No live provider request, installation, source or score change.",
+      "Owner supplied public Standard/Collaborative/On-premise plan text and ToS 9 December. Standard 0 EUR, 2000/day 40/min Directions; quota excess errors/blocks; ORS CC BY-SA 4.0 and exact attribution, no personal data, one account, terms may change. Public text gap resolved at owner-supplied scope; current authenticated entitlement and remaining quota not supplied.",
+      "Conditional limited versioned reuse appears compatible under licence, no explicit cache expiry in text; no blanket retention/redistribution rights or activation. H02 exact independent geometry remains held. No application source, live traffic, CI or acceptance change."
     ],
     "history": {
-      "commit": "540bcca69c8c40f5d77be1e0aeaf15f3d05080a0",
+      "commit": "99ffae9f3326883208674c7eb9cc1f63a6a9fe87",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

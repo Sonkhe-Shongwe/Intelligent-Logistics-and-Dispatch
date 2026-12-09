@@ -27,3 +27,6 @@ Hold live proof until current owner account entitlement/no billing and applicabl
 
 
 [Control priority follow-up](MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md#9-december-follow-up--control-priority-and-genuine-admission-boundary): current independent evidence favours H02 first (four proposed attempts); exact endpoints not established and existing account entitlement/terms require owner-side redacted confirmation. No activation.
+
+
+[Owner-supplied public plan/terms reconciliation](MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md) establishes documentary Standard free pricing, licence/attribution and usage constraints. Current account entitlement, exact road control and live proof remain held.

@@ -71,3 +71,6 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 
 
 Routing-first control follow-up: H02 Muizenberg prioritised on recent independent corroboration, H01 changing project held for initial proof. Current account plan/terms reader unavailable; genuine owner-only redacted entitlement/terms input needed. Preserve all eight paired cases as proposed wider proof and full criteria; no app testing or live traffic.
+
+
+Public HeiGIT plan/terms text supplied by owner and [reconciled](../engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md); no need to repeat public text request. Confirm current existing account no-billing and quota; exact H02 geometry and proof authority remain held. No manual testing, new CI, source or credit.
