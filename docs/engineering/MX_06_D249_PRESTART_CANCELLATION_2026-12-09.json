@@ -1,0 +1,14 @@
+{
+  "task": "HEIGIT-PILOT-01",
+  "source_sha": "aedfce4847e5faa04652fdd22f5efb5fb3f256de",
+  "code": "CANCELLED",
+  "disposition": "HELD",
+  "attempts_reserved_upper_bound": 0,
+  "validated_retained": 0,
+  "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "evidence": "Owner-supplied console screenshot; no independent local filesystem or account audit.",
+  "review": "PRESTART_CANCELLED_NO_CLAIM",
+  "consumed": false,
+  "limitations": "Reason for cancellation unknown. Current entitlement and terms not confirmed. Pinned owner() returns CANCELLED before task directory creation, key prompt, sequence or exchange; parent directories may exist. No evidence of any attempt in this invocation."
+}
