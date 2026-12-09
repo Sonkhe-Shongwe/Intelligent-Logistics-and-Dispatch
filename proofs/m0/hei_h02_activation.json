@@ -1,0 +1,14 @@
+{
+  "task": "HEIGIT-H02-01",
+  "authority": "D-247",
+  "mode": "OWNER_LOCAL_ONCE",
+  "launcher_sha256": "738a40be0ce3a2079e93893dc2c9645aa0aee9d60bde1e8c57467babbf2c9caf",
+  "proof_sha256": "aca079d91e962679fc1574f82c15c27f3784a97809995acbbd4a71db394055f9",
+  "request_hashes": [
+    "fced6adf5c2ec07c900e52a42bb70afead25fdf7830bbf3eb82210485be2d9d1",
+    "26d3f35396f92d582fe864e20e6f3ab658c649c6cabb32ab061500797cbc900e",
+    "69f2b4e202f8cf5cdeb4bf44f76d8852c05d8db5f20371800fa8eea3b0048349",
+    "8e8c1a7cb3d33d69c5a313c662096e72e4e15efdaad132b21ba83022094a2fef"
+  ],
+  "max_attempts": 4
+}

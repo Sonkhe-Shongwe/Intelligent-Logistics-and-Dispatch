@@ -83,3 +83,5 @@ H02 read-only reference access review: ODbL and Overpass policy verified; bounde
 H02 owner public Overpass geometry receipt consumed; [contract](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md) and offline fixture establish directional reference and exact candidate requests. Integrate existing transport/response/watchdog before distinct live proof approval. No repeated geometry query, no application testing, CI or credit.
 
 H02 offline response/transport/watchdog integration verified 11/11 synthetic methods; exact pinned fixture/transport reconciled. [Specific live proof decision](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md#specific-owner-decision-required) now required; no live CLI/activation until approval, no repeat public data query, manual app testing, CI or credit.
+
+D247 explicit approval received; [one-use H02 activation](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md#d247-owner-local-activation) verified offline and routed to genuine owner-local non-echo key execution. No application testing, provider adoption, persistence, CI or credit. Review actual receipt, no replay.
