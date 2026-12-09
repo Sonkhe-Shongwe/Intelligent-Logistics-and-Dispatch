@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "D267-SIMPLIFIED-ARCHITECTURE-ADOPTED",
-    "parent_sha": "afa5837ff8d9a8aa9c79a8e55304e1ebd75ab664",
+    "id": "MX06-A-REGIONAL-INTAKE-DECISION",
+    "parent_sha": "d8d9b272a981edc0105ca74396c8148b2aec1f29",
     "date": "2026-12-09",
-    "scope": "Exact A/B/C and E4-02 v1.1 adopted; smaller regional candidate and independent timing sources reviewed; seven offline arithmetic tests pass, actual model/graph metadata held; no material execution or credit.",
+    "scope": "Supplier cached checksum and exact file candidate identified; polygon/live bytes and independent timing still held; single bounded private regional intake proposal inactive, no runtime or credit.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-A-REGIONAL-REFERENCE-INTAKE",
+    "id": "MX06-A-REGIONAL-INTAKE-APPROVAL",
     "status": "SOURCE_READY",
-    "scope": "Package A genuine road-to-dispatch vertical slice; exact regional source metadata and applicable independent reference evidence before material intake/activation.",
-    "next_action": "Consolidate one regional graph/reference intake proposal once actual source URL/polygon/checksum, contributor privacy, relevant restriction coverage and independent model applicability are established. No more national acquisition retries, owner hardware diagnostics or Codespaces request unless demonstrated necessary. No material acquisition, provider traffic, compute activation, retention or migration without specific authority. Reuse prepared arithmetic module; no score for synthetic-only tests.",
+    "scope": "Package A one regional reference graph input and private local custody decision; no national build or repeated acquisition.",
+    "next_action": "Obtain specific approval of the exact REGIONAL-CAPETOWN-01 bounded owner-local intake, then implement/test launcher before one owner-only execution. Gate live polygon/checksum/size/privacy before promotion; no native computation, cloud transfer, application testing, new provider traffic beyond exact intake, migration or acceptance award. If not approved, hold material intake.",
     "read": [
+      "docs/engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md",
       "docs/engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md",
       "docs/engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md",
       "proofs/m0/road_time_reference.py",
@@ -322,7 +323,8 @@
       "D266 exact run 48335821760/job 148416464052 terminal failure: 37 preliminary tests, compile and isolation PASS; 3 distinct live HEAD curl exit 7 HTTP 0 zero bytes, TRANSIENT_EXHAUSTED. No GET, wheel, graph, native or routes. Consumed once. No additional CI/acquisition authority; materially different custody/compute architecture required.",
       "Owner hardware screenshot 7.8 GiB total, 0.82 GiB free at observation, owner-reported usual 1.5–2 GiB available, 166.55 GiB C: free, WSL2 Ubuntu/Ubuntu-24.04 stopped. Treat as fixed constraint; no further routine hardware diagnostics. Official Codespaces personal allowance, authenticated transfer and lifetime/security reviewed; no devcontainer in repo, connector machine endpoint rejected, actual quota/machine/isolation unresolved. Conditional proposal, no activation.",
       "Owner requested fundamental simplification review. Exact tree 1159 blobs, docs 818, proofs 219, workflows 11 incl 6 Valhalla; inspected actual dispatch/road preparation/rank source and original trace/phase/acceptance. Proposed three integrated packages, catalogue-first runtime and explicit E4-02 step-4 amendment (not adopted). No runtime, material activation or score change.",
-      "D267 owner exact A/B/C and E4-02 v1.1 adopted; criterion step 4 replaced exactly, all other protocol/weights preserved. BBBike cached CapeTown 28M listing, actual URL/polygon/hash held; municipal centreline and published speed model leads not yet independently applicable. 7 Python local arithmetic tests PASS; exact Git blobs verified. No actual graph/native/CI or score change."
+      "D267 owner exact A/B/C and E4-02 v1.1 adopted; criterion step 4 replaced exactly, all other protocol/weights preserved. BBBike cached CapeTown 28M listing, actual URL/polygon/hash held; municipal centreline and published speed model leads not yet independently applicable. 7 Python local arithmetic tests PASS; exact Git blobs verified. No actual graph/native/CI or score change.",
+      "Supplier cached checksum manifest retrieved, exact PBF candidate filename and cached MD5 known; polygon and live metadata unavailable. Freight model explicitly incorporates intersection delays and uses older aggregate assumptions, not accepted same-edge truck bounds. One conditional regional private intake proposed, no execution or score change."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

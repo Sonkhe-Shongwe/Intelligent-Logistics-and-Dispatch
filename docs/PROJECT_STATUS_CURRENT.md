@@ -162,3 +162,5 @@ MX-06 [conditional private Codespace candidate](engineering/MX_06_PRIVATE_CODESP
 [Simplification review](engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md): staged catalogue-first architecture and exact E4-02 step-4 amendment proposed only. Existing v1.0, criteria, scores and D260 remain controlling until explicit adoption.
 
 D267 adopts E4-02 v1.1 at unchanged 3.60 Pinnacle / 1.44 overall pp; v1.0 exact prior text immutable. Independent timing width ceiling replaced with documented uncertainty and planning sensitivity; no credit transfer. Seven offline arithmetic tests PASS, no actual matched road/time model or integrated operational evidence. Official combined 68.779130435%, zero implementation-earned and zero rebaseline delta.
+
+Package A supplier metadata investigation and [bounded regional input proposal](engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md); no actual graph or scored road evidence.
