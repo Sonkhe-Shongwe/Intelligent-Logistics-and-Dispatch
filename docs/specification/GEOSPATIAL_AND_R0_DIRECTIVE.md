@@ -74,3 +74,5 @@ Owner requests road-following paths. [Research](../research/20_PINNACLE_PRODUCT_
 D247 consumed: [owner result](../engineering/MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) supports bounded bilateral height-sensitive proof only. [Proposed integration](../engineering/MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md) does not grant provider admission or persistence. No replay or additional traffic.
 
 [D248](../DECISIONS.md#d-248--provider-independent-directions-first-integration-preparation-approved) permits synthetic-only provider-independent integration preparation. [Source evidence](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md); actual provider admission, traffic and persistent reuse separately gated. D247 remains consumed; no scope, release or criteria change.
+
+D248 native/managed synthetic verification consumed [CI94](../continuation/BROWSER_CI_94_RESULT.json). [Pilot traffic and limited local retention proposal](../engineering/MX_06_D248_BOUNDED_ADMISSION_PILOT_PROPOSAL_2026-12-09.md) is not authority; separate approvals and exact controls required. No traffic, retention, production admission or acceptance.

@@ -93,3 +93,5 @@ D248 approved provider-independent preparation; [directed synthetic snapshot/pre
 D248 managed typed in-memory snapshot and fingerprint-bound movement prepared; JS fuel cents parity and sparse input corrected, 118 adapted assertions PASS. [Evidence](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md). Native/managed CI pending; no live traffic, persistence or credit.
 
 D248 exact source BROWSER-CI-94 requested once, verified public/free eligibility and no active run. Consume actual terminal result before next source change or CI request. No provider traffic, persistence, manual testing or acceptance credit.
+
+D248 CI94 exact native/managed synthetic source PASS and consumed; [receipt](BROWSER_CI_94_RESULT.json). [Concrete bounded pilot and separate retention decisions](../engineering/MX_06_D248_BOUNDED_ADMISSION_PILOT_PROPOSAL_2026-12-09.md) now required before actual provider integration evidence. Preserve fleet/coordinate unknowns, immutable itinerary binding, independent parity, all criteria and manual testing pause. No replay or credit.
