@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-FEASIBILITY-03",
   "basis": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
   "authority_required": "One new standard Linux CI run, one initial HEAD and at most one conditional dated same-host HEAD, one conditional GET, same pinned wheel and native limits; no retry",
@@ -1007,5 +1007,6 @@
     "source": "proofs/m0/test_valhalla_redirect_preflight.py",
     "groups": 5,
     "status": "PENDING_CI"
-  }
+  },
+  "result": "docs/continuation/VALHALLA_SA_03_RESULT.json"
 }

@@ -9,3 +9,6 @@
 Propose one additional standard public Ubuntu CI run under exact manifest: one latest HEAD and at most one conditional validated dated HEAD, conditional one capped GET, same wheel only after valid graph and original native sequence. Both diagnostic suites before external requests. No alternate host, retry, dependency, operational migration, owner testing, or acceptance change. D261/D262 remain consumed. Routing mandatory, R0, overall 68.779130435%, E4 0/5. New explicit authority required before triggering.
 
 D263 owner approval received. Distinct workflow and marker activated once. Added five mocked full HEAD-flow tests before acquisition, alongside both helper suites. All runtime results pending. No score movement.
+
+
+D263 [terminal outcome](../continuation/VALHALLA_SA_03_RESULT.json) consumed: mocked tests pass, live initial HEAD network unreachable before any redirect observed. [Acquisition diagnostic](MX_06_D263_NETWORK_UNREACHABLE_2026-12-09.md) supersedes activation routing. No replay.

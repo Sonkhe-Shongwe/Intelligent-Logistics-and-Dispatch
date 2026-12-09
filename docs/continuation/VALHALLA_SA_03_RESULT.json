@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-03",
+  "authority": "D-263",
+  "tested_head": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
+  "run_id": 48325134163,
+  "job_id": 148378039832,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_NETWORK_UNREACHABLE",
+  "observed_markers": [
+    "Ran 7 tests in 0.000s",
+    "OK",
+    "Ran 6 tests in 0.003s",
+    "OK",
+    "Ran 5 tests in 0.004s",
+    "OK",
+    "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS redirect_and_mocked_preflight=true",
+    "VALHALLA_SA_SOURCE f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "GRAPH_HEAD_START"
+    },
+    {
+      "stage": "TRANSPORT_ERROR",
+      "category": "NETWORK_UNREACHABLE",
+      "errno": 101,
+      "operation": "GRAPH_HEAD"
+    },
+    {
+      "stage": "STOP",
+      "reason": "URLError"
+    }
+  ],
+  "graph_head_started": true,
+  "graph_redirect_observed": false,
+  "graph_get_started": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 1,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}
