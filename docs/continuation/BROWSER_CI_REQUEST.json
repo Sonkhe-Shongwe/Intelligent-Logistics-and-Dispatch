@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-100",
-  "source_basis": "b5466d37948a08bfde72457d30094d0ce8429597",
-  "source_tree": "ff4ca278f439d8415702eabdeec24124276c5aaa",
-  "scope": "Synthetic paused interior reroute 19 additional projection assertions, exact direct private reversal marker relay, native Node and existing locked compile/managed/browser/HTTP regression; no actual private records or provider traffic.",
+  "request_id": "BROWSER-CI-101",
+  "source_basis": "099e47189d4d087f434e979932e96dc3682549aa",
+  "source_tree": "df28d04e8f2ff7e660eed48be7e0ea71a9be44e1",
+  "scope": "Managed synthetic immutable bound-plan reroute, eight managed groups and 3100-metre JS parity oracle; retained locked compile, native JS, exact private reversal marker and browser/HTTP regression. No actual private records or provider traffic.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
