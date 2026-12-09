@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-CUSTODY-01",
+  "authority": "D-266",
+  "tested_head": "7142e23afd0171e614d2d1496b62b1bad983cc87",
+  "run_id": 48335821760,
+  "job_id": 148416464052,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_TRANSIENT_EXHAUSTED",
+  "preliminary_tests": {
+    "transport": 7,
+    "curl": 11,
+    "measured": 5,
+    "custody": 14,
+    "total": 37,
+    "passed": 37,
+    "marker": "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS custody=true"
+  },
+  "isolation_preflight": "PASS",
+  "head_attempts": [
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "ordinal": 1,
+      "curl_exit": 7,
+      "http_status": 0,
+      "received": 0,
+      "written": 0,
+      "ssl_verify": 0,
+      "category": "TRANSIENT_ZERO_RESPONSE",
+      "utc": "2026-12-09T15:24:20.7925014Z"
+    },
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "ordinal": 2,
+      "curl_exit": 7,
+      "http_status": 0,
+      "received": 0,
+      "written": 0,
+      "ssl_verify": 0,
+      "category": "TRANSIENT_ZERO_RESPONSE",
+      "utc": "2026-12-09T15:24:23.1960695Z"
+    },
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "ordinal": 3,
+      "curl_exit": 7,
+      "http_status": 0,
+      "received": 0,
+      "written": 0,
+      "ssl_verify": 0,
+      "category": "TRANSIENT_ZERO_RESPONSE",
+      "utc": "2026-12-09T15:24:28.6001524Z"
+    }
+  ],
+  "terminal_marker": {
+    "stage": "STOP",
+    "reason": "TRANSIENT_EXHAUSTED"
+  },
+  "graph_get_started": false,
+  "graph_download_completed": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 1,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

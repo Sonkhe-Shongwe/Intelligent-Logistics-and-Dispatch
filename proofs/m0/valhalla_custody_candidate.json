@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-CUSTODY-01",
   "basis": "679df7e6141b8f93e6b8bb3fc4e7560e1d9a62a1",
   "authority_required": "D266 exact one-run authority; bounded zero-response recovery, ephemeral same-job custody, unchanged native limits; no replay.",
@@ -1018,9 +1018,10 @@
   "tests": {
     "source": "proofs/m0/test_valhalla_custody_acquisition.py",
     "groups": 14,
-    "status": "PASS_LOCAL_OFFLINE",
+    "status": "PASS_CI",
     "helper_git_blob": "02189f5bf737956451436817c6d8b7445f9a696c",
     "test_git_blob": "3fed76d0da2b670af892f6c2b36256ef1efc1fe2",
     "scope": "14 local unittest cases: mocked transport/clock and actual synthetic PBF framing, snapshot, hash, promotion; no supplier/native."
-  }
+  },
+  "result": "docs/continuation/VALHALLA_CUSTODY_01_RESULT.json"
 }

@@ -99,3 +99,5 @@ D265 owner-approved measured single-supplier job requested, with separate 600s d
 [Custody review and inactive recovery proposal](MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md): no new actual road evidence or acceptance; exact D265 terminal run reconciled.
 
 D266 approved, 14 offline tests and source prepared; no live graph/native or scored evidence.
+
+[D266 terminal](../continuation/VALHALLA_CUSTODY_01_RESULT.json): 37 tests, isolation PASS, 3 live HEAD zero-response failures; no actual road evidence. [Terminal review](MX_06_D266_CONNECTION_RECOVERY_TERMINAL_2026-12-09.md).

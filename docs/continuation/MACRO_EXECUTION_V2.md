@@ -80,3 +80,5 @@ D261/D262 consumed: exact wheel and isolation preflight passed; graph acquisitio
 D265 terminal; [custody options and bounded recovery](../engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md) routes the next specific material approval. No cross-job private storage established; no replay or routing deferral.
 
 D266 exact bounded recovery approved; source prepared, 14 offline tests PASS. Verify prepared tree and one qualifying activation; no acceptance change.
+
+D266 [terminal receipt](VALHALLA_CUSTODY_01_RESULT.json): 37 tests/isolation PASS; three zero-response HEAD failures, no graph/native. Distinct private custody/compute assessment required, no replay.

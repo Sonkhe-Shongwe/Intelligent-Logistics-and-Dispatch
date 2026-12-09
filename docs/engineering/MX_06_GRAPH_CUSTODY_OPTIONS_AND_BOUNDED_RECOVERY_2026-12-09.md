@@ -36,3 +36,5 @@ Request one explicit approval for the above exact experiment. Source preparation
 D266 exact approval received. 14 offline unit tests PASS (mock transport/clock, real synthetic PBF framing/hash/atomic promotion). Prepared exact new runner and workflow, existing D265 consumed. No activation yet; full CI and real routing unverified.
 
 D266 sole request activated. Public visibility and zero conflicting queued/in-progress checked, standard free runner documentation verified. Existing historical operations untouched; runtime pending.
+
+D266 terminal consumed: [receipt](../continuation/VALHALLA_CUSTODY_01_RESULT.json), 37 tests/isolation PASS, all three HEAD attempts curl 7/HTTP 0, no GET/native. [Terminal review](MX_06_D266_CONNECTION_RECOVERY_TERMINAL_2026-12-09.md) requires distinct custody/compute architecture, no repeat.
