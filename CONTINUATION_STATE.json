@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D249-PRESTART-CANCELLATION-RECONCILED",
-    "parent_sha": "aedfce4847e5faa04652fdd22f5efb5fb3f256de",
+    "id": "MX06-D249-PILOT-CONSUMED-OWNER-PASS",
+    "parent_sha": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
     "date": "2026-12-09",
-    "scope": "Owner screenshot CANCELLED/0/0 matches exact pre-START return before operation claim. Existing D249 authorisation remains unconsumed; no automatic resume, only first actual execution if cancellation accidental and all current conditions hold.",
-    "state": "AUTHORISED_AWAITING_OWNER"
+    "scope": "Owner receipt OK/12/12 reconciled to pinned source; pilot consumed/disarmed. Private records remain local; read-side verification and immutable itinerary binding next.",
+    "state": "RECONCILED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-D249-OWNER-LIVE-ONCE",
-    "status": "AUTHORISED_AWAITING_OWNER",
-    "scope": "D249 sole bounded private pilot, max 12 attempts and max 12 validated normalised records; current terms/rights/account confirmed at invocation; no production admission or operational history. Owner-only key execution boundary.",
-    "next_action": "If owner cancelled deliberately or cannot confirm current conditions, remain held. If accidental blank input, fetch/fast-forward clean main to new exact verified checkpoint and run launcher once with that SHA; type exact START only if all D249 current conditions hold, then private non-echo key. Original 12-request maximum and private retention scope unchanged. Preserve any existing journal; launcher refuses replay. Return sanitised receipt only.",
+    "id": "MX06-D249-PRIVATE-READ-SIDE-AND-ITINERARY",
+    "status": "READY",
+    "scope": "Bounded owner-reported live pilot success reconciled. Authorised provider-independent preparation and local pilot read-side validation only; no additional traffic, storage scope expansion, operational publication or manual application testing.",
+    "next_action": "Implement read-only private retained-record integrity/age validation and plan-specific ordered itinerary binding, synthetic verification and independent directed-cost control; use no network or credentials, no actual private data in Git/CI. Actual dataset owner-local, no raw record sharing; 24h expiry holds preview. Preserve matrix criterion and all wider gates.",
     "read": [
+      "docs/engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json",
       "docs/engineering/MX_06_D249_PRESTART_CANCELLATION_2026-12-09.json",
       "proofs/m0/hei_d249_pilot_live.py",
       "docs/engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md",
@@ -244,10 +245,11 @@
       "Fleet source contains payloadKg not actual gross weight/axle/height/width/length/hazmat envelope; authored fictional coordinates are not verified road snaps. Three-node full directed pilot needs 6 arcs per signature, 12 for two; no provider traffic/persistence approval yet. Snapshot content hash alone does not bind itinerary order; JS label binding similarly insufficient for immutable plan history. Concrete bounded pilot/retention proposal prepared, no new app source or CI.",
       "Owner explicitly approves pilot A and B under documented conditions; D249 records both. Retrieved prior exact 70-way export from original user attachment (base 2026-12-09T04:32:16Z), checked Church Road way 228767698 segment nodes 745254347/13893652135: length 38.94m, midpoint (18.4689818,-34.1061502), nearest other mapped motor-road 19.47m, nearest existing point 94.34m, no explicit access/oneway/maxheight tag; north connection beyond export unknown. No extra Overpass query. Re-read OSM copyright, ODbL, OSMF terms and CC BY-SA; current provider page unreadable, same-day owner terms basis conditional, recheck at invocation. Twelve exact canonical body hashes computed in actual Python. Offline normalisation/age checks 5/5 actual methods PASS; source SHA256 4850b6a51fa689032559e5ffb18b86f75b6773c7cf7307ab4ff16e3de1759c61. No live or retention path, independent parity and itinerary binding still open.",
       "Distinct D249 launcher actual Linux offline 11/11 methods PASS, exact SHA256 da85d780d225532c50e8df2bf243c40fd80e9ae27a07f66901b50869c7de3900; pinned H02 proof/transport/offline files verified. Disposable real Git preflight PASS, first actual worker mocked exchange and duplicate claim denial, actual subprocess rejects wrong revision, dirty checkout denied, journal replay denied without key prompt. Synthetic 12 retained exclusive records, graph/quota/invalid record stop, symlink reject and key pipe checks. Watchdog timeout mocked for new wrapper; prior actual H02 timeout retained. No Windows pilot runtime, new network, live records, managed binding or independent cost parity. Owner-local current conditions and receipt pending.",
-      "Owner screenshot at aedfce4 CANCELLED/HELD, reserved 0, retained 0; source owner() returns at non-START confirmation before task root creation, credential or sequence. No reason for cancellation or current entitlement confirmation inferred. Reconciled as prestart only; first actual execution remains authorised conditional on owner confirmation, not replay of claimed operation. No live requests, records, source or score changes."
+      "Owner screenshot at aedfce4 CANCELLED/HELD, reserved 0, retained 0; source owner() returns at non-START confirmation before task root creation, credential or sequence. No reason for cancellation or current entitlement confirmation inferred. Reconciled as prestart only; first actual execution remains authorised conditional on owner confirmation, not replay of claimed operation. No live requests, records, source or score changes.",
+      "Owner Windows console screenshot at exact 3cd7214 shows START, OK/REVIEW_REQUIRED, reserved 12 and retained 12. Pinned sequence requires all six ordered arcs at each profile, matching graph, validation, exclusive write/readback, age completeness. Bounded owner-reported PASS; D249 consumed/disarmed. No remote private file/billing audit, independent cost parity, admission or score change."
     ],
     "history": {
-      "commit": "aedfce4847e5faa04652fdd22f5efb5fb3f256de",
+      "commit": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -255,22 +257,24 @@
   "operation": {
     "id": "HEIGIT-PILOT-01",
     "authority": "D-249",
-    "state": "AUTHORISED_AWAITING_OWNER",
-    "consumed": false,
+    "state": "RECONCILED",
+    "consumed": true,
     "max_attempts": 12,
     "max_retained_records": 12,
     "activation": "proofs/m0/hei_d249_pilot_contract.json",
     "launcher": "proofs/m0/hei_d249_pilot_live.py",
     "launcher_sha256": "da85d780d225532c50e8df2bf243c40fd80e9ae27a07f66901b50869c7de3900",
     "local_journal": ".runtime/routing/HEIGIT-PILOT-01",
-    "receipt": "ignored receipt.json; return sanitised final JSON only",
-    "recovery": "Reconciled pre-START cancellation at aedfce4: zero reserved/retained, no actual operation begun by this invocation. If accidental and all current conditions hold, permit first actual execution at new exact checkpoint, with original exclusive journal guard intact. If intentional or conditions uncertain, hold; any failure/interruption after START or unknown outcome must be reconciled; never replay a claimed operation, delete journal or reset it.",
+    "receipt": "docs/engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json",
+    "recovery": "All 12 attempts consumed; preserve private journal and records, no replay/reset/delete, sharing or refresh. 24h preview eligibility from capture; expiry holds use, not deletion. Separate read-side checks and parity required.",
     "archive": {
-      "commit": "aef367e86d2ac7753123241e6d7d85f6aead375f",
+      "commit": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
     },
-    "prestart_receipt": "docs/engineering/MX_06_D249_PRESTART_CANCELLATION_2026-12-09.json"
+    "prestart_receipt": "docs/engineering/MX_06_D249_PRESTART_CANCELLATION_2026-12-09.json",
+    "result": "PASS_BOUNDED_OWNER_REPORTED_NO_REPLAY",
+    "source_sha": "3cd72141b07e8bb4de096d70a45fe943f6d72617"
   },
   "authority": {
     "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage.",

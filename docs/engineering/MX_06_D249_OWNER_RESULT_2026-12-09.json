@@ -1,0 +1,31 @@
+{
+  "task": "HEIGIT-PILOT-01",
+  "source_sha": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
+  "code": "OK",
+  "disposition": "REVIEW_REQUIRED",
+  "attempts_reserved_upper_bound": 12,
+  "validated_retained": 12,
+  "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "evidence": "Owner-supplied Windows console screenshot, exact source SHA, START confirmation and non-echo key prompt; no private path, credential or record data retained in Git.",
+  "review": {
+    "status": "PASS_BOUNDED_OWNER_REPORTED",
+    "consumed": true,
+    "declared_pairs": [
+      "AB",
+      "BA",
+      "AC",
+      "CA",
+      "BC",
+      "CB"
+    ],
+    "profiles_m": [
+      2.2,
+      3.5
+    ],
+    "case_basis": "Pinned worker and sequence require all twelve ordered request identities, metadata, metric, snap and bridge checks, common engine/graph identity, exclusive private record write and readback, complete age predicate. Inferred from OK/12/12; not independent payload or filesystem audit.",
+    "additional_expenditure_zar_owner_confirmation_basis": 0,
+    "acceptance_delta_pp": 0,
+    "limitations": "No actual retained record contents, independent cost parity, graph identity or billing audit available remotely. Read-side validation required; 24h eligibility is based on actual capture timestamp, no refresh or deletion."
+  }
+}

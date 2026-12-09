@@ -101,3 +101,5 @@ D249 approves both bounded pilot parts; [exact contract](../engineering/MX_06_D2
 D249 distinct private pilot launcher 11/11 offline and disposable Git preflight verified. [Activation](../engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md#distinct-one-use-local-pilot-activation) routes genuine owner-local non-echo key execution; no replay, public records, operational use, manual application testing or credit. Current terms/account conditions at invocation; reconcile receipt.
 
 D249 [pre-start cancellation](../engineering/MX_06_D249_PRESTART_CANCELLATION_2026-12-09.json) reconciled at exact source: zero attempts reserved/records retained; no actual operation begun. First execution remains conditional on owner intent and current conditions; no automatic restart or claimed-operation replay. No acceptance credit.
+
+D249 [actual owner result](../engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json) OK/12/12 reconciled, consumed/disarmed. Private read-side verification, ordered itinerary binding and independent parity next; no additional traffic, sharing, operational storage, manual application test or credit.

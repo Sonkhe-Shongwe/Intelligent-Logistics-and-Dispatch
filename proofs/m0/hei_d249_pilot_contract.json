@@ -2,7 +2,7 @@
   "schema": 1,
   "authority": "D-249",
   "task": "HEIGIT-PILOT-01",
-  "mode": "OWNER_LOCAL_ONCE",
+  "mode": "CONSUMED",
   "max_attempts": 12,
   "request_hashes": [
     "fced6adf5c2ec07c900e52a42bb70afead25fdf7830bbf3eb82210485be2d9d1",
@@ -58,5 +58,6 @@
   },
   "source_attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "reference_base": "2026-12-09T04:32:16Z",
-  "launcher_sha256": "da85d780d225532c50e8df2bf243c40fd80e9ae27a07f66901b50869c7de3900"
+  "launcher_sha256": "da85d780d225532c50e8df2bf243c40fd80e9ae27a07f66901b50869c7de3900",
+  "result_receipt": "docs/engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json"
 }

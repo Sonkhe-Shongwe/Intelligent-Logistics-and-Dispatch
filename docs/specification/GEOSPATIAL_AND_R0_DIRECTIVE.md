@@ -78,3 +78,5 @@ D247 consumed: [owner result](../engineering/MX_06_H02_D247_OWNER_RESULT_2026-12
 D248 native/managed synthetic verification consumed [CI94](../continuation/BROWSER_CI_94_RESULT.json). [Pilot traffic and limited local retention proposal](../engineering/MX_06_D248_BOUNDED_ADMISSION_PILOT_PROPOSAL_2026-12-09.md) is not authority; separate approvals and exact controls required. No traffic, retention, production admission or acceptance.
 
 [D249](../DECISIONS.md#d-249--bounded-live-routing-pilot-and-limited-private-retention-approved) permits maximum 12 new pilot requests and 12 isolated private validated records, conditional rights and account preflight, 24h preview eligibility, no operational storage or redistribution. [Offline contract](../engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md); not activated. All other gates unchanged.
+
+D249 [actual owner receipt](../engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json) OK/12/12, consumed. Records remain private; read-side verification and 24h eligibility required. No further traffic, operational retention or production admission.
