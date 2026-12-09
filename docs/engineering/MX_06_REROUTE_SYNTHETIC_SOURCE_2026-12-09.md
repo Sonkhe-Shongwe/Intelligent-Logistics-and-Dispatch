@@ -9,3 +9,5 @@ Direct CI99 private preview reversal marker now requires exactly one fixed match
 Developer V8 executed exact projection source with adapted test imports and equality adapter, 161 assertions including 19 new reroute cases; all passed. Native Node, C# compilation, full browser and HTTP regression pending on exact changed revision. E4-03/04 potential +2.88 overall pp; earned zero. Actual road admission, external parity/duration, device/provider and release held. Strict R0.
 
 Next: use existing eligible browser CI once for exact changed source; reconcile terminal evidence. No owner build or acquisition.
+
+**CI100 reconciliation:** [terminal PASS](../continuation/BROWSER_CI_100_RESULT.json), native JS 19, direct reversal marker and retained regression observed. Consumed. [Managed counterpart](MX_06_MANAGED_REROUTE_2026-12-09.md) follows; no actual road admission or credit.

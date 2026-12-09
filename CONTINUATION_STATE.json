@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-REROUTE-BROWSER-CI100",
-    "parent_sha": "b5466d37948a08bfde72457d30094d0ce8429597",
+    "id": "MX06-MANAGED-REROUTE-SOURCE",
+    "parent_sha": "e667202fcd95890ed942384ca25bb07908abeaf2",
     "date": "2026-12-09",
-    "scope": "Published changed source and requested one existing R0 browser CI against exact source tree. Adapted V8 161 assertions passed; native result pending. No score change.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "CI100 exact PASS consumed, direct reversal marker verified; managed immutable bound-plan reroute and eight test groups prepared, compilation pending. No acceptance change.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,11 @@
   },
   "task": {
     "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
-    "status": "VERIFICATION_PENDING",
-    "scope": "Synthetic paused interior reroute continuity, direct reversal marker relay; no operational road admission.",
-    "next_action": "Resolve BROWSER-CI-100 exact checkout and terminal logs, consume once; no unchanged replay. Require native reroute and direct reversal markers plus retained regressions. Then continue compatible source work; actual road admission, duration/parity, provider/device, manual/release remain held.",
+    "status": "SOURCE_READY",
+    "scope": "Managed bound-plan synthetic reroute continuity; CI100 native JS and direct reversal PASS consumed.",
+    "next_action": "Verify new managed source once using existing R0 browser CI after exact source binding and eligibility check. Require managed reroute marker plus retained native JS/direct reversal and browser/HTTP regression. No actual road admission, provider/device, duration/parity or manual/release execution.",
     "read": [
+      "docs/engineering/MX_06_MANAGED_REROUTE_2026-12-09.md",
       "docs/engineering/MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md",
       "docs/engineering/MX_06_STOP_JOIN_APPLICATION_GUARD_2026-12-09.md",
@@ -197,10 +198,11 @@
       "D256 actual supplied extract consumed; topology/distance/ordered-stop results indexed, no full road admission or duration/parity.",
       "CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held).",
       "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change.",
-      "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending."
+      "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending.",
+      "CI100 PASS exact native reroute and direct reversal marker; consumed. Managed counterpart source prepared, pending compile."
     ],
     "history": {
-      "commit": "daa6632808851fd6c5eadef6ce2f4d5cb00e082a",
+      "commit": "e667202fcd95890ed942384ca25bb07908abeaf2",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -594,7 +596,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-100",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -620,7 +622,14 @@
       "tested_head": "5b09c526c2168046631e4be03a781c52c5fb43c9",
       "run_id": 48290951954
     },
-    "scope": "Synthetic paused interior reroute 19 additional projection assertions, exact direct private reversal marker relay, native Node and existing locked compile/managed/browser/HTTP regression; no actual private records or provider traffic."
+    "scope": "Synthetic paused interior reroute 19 additional projection assertions, exact direct private reversal marker relay, native Node and existing locked compile/managed/browser/HTTP regression; no actual private records or provider traffic.",
+    "result": "PASS",
+    "tested_head": "e667202fcd95890ed942384ca25bb07908abeaf2",
+    "run_id": 48293996424,
+    "job_id": 148268480995,
+    "receipt": "docs/continuation/BROWSER_CI_100_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED_SYNTHETIC_REROUTE_AND_DIRECT_REVERSAL"
   },
   "milestone_ci": {
     "authority": "D-220",

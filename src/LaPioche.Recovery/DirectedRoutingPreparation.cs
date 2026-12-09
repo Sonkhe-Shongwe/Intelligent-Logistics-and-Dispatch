@@ -41,6 +41,9 @@ internal sealed record DirectedFixture(DirectedArc Arc,string Snapshot,string Ve
 internal sealed record DirectedContext(string Snapshot,string Version,string Graph,DirectedProfile Profile,long EvaluatedMs,long MaxAgeMs);
 internal readonly record struct DirectedEstimate(long Metres,long Seconds,long FuelMl,long FuelCostCents);
 internal sealed record DirectedMovement(DirectedPoint Position,long Metres,long TotalMetres,string Fingerprint);
+internal sealed record DirectedCargo(string Order,string Lot,long Dispatched,long Delivered,long Returned,long Onboard);
+internal sealed record DirectedPause(string Fingerprint,string Vehicle,long AssignmentVersion,long Tick,string Stage,int Leg,long LegMetres,long Metres,DirectedCargo[] Cargo);
+internal sealed record DirectedRevision(string PreviousVersion,string Version,DirectedPoint Position,DirectedPoint[] Completed,DirectedPoint[] Remaining,long CommittedMetres,long RemainingMetres,long TotalMetres,string[] OutstandingStops);
 
 // No API or persistence path accepts this class. It cannot admit actual provider data.
 // A snapshot owns copied fixture arrays; callers never receive references to those arrays.
@@ -116,17 +119,69 @@ internal sealed class DirectedRoutingPreparation
         if(estimate is null)return null;
         var fingerprint=Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
             new {contract="directed-plan-v1",id,snapshot=Fingerprint,stops=copy,litresPer100,priceCents,estimate=estimate.Value}))).ToLowerInvariant();
-        return new BoundPlan(this,copy,estimate.Value,fingerprint);
+        return new BoundPlan(this,id,copy,estimate.Value,fingerprint);
     }
     internal sealed class BoundPlan
     {
         readonly DirectedRoutingPreparation snapshot;
         readonly string[] stops;
+        readonly string id;
         internal DirectedEstimate Estimate {get;}
         internal string Fingerprint {get;}
-        internal BoundPlan(DirectedRoutingPreparation snapshot,string[] stops,DirectedEstimate estimate,string fingerprint)
+        internal BoundPlan(DirectedRoutingPreparation snapshot,string id,string[] stops,DirectedEstimate estimate,string fingerprint)
         {
-            this.snapshot=snapshot;this.stops=(string[])stops.Clone();Estimate=estimate;Fingerprint=fingerprint;
+            this.snapshot=snapshot;this.id=id;this.stops=(string[])stops.Clone();Estimate=estimate;Fingerprint=fingerprint;
+        }
+        // Read-only synthetic contract. No command, durable history or actual road admission.
+        internal DirectedRevision? Reroute(DirectedPause before,BoundPlan next,string previousVersion,DirectedPause after)
+        {
+            if(before is null||after is null||next is null||before.Stage!="Paused"||after.Stage!="Paused"||
+                before.Fingerprint!=Fingerprint||after.Fingerprint!=next.Fingerprint||id!=next.id||
+                !Token(before.Vehicle)||before.Vehicle!=after.Vehicle||before.AssignmentVersion<0||
+                before.AssignmentVersion!=after.AssignmentVersion||before.Tick<0||after.Tick<=before.Tick||
+                after.Leg!=0||after.LegMetres!=0||after.Metres!=0)return null;
+            var oldLegs=snapshot.Select(stops);var newLegs=next.snapshot.Select(next.stops);
+            if(oldLegs is null||newLegs is null||before.Leg<0||before.Leg>=oldLegs.Length||
+                before.LegMetres<=0||before.LegMetres>=oldLegs[before.Leg].Metres||
+                previousVersion!=oldLegs[0].Version||newLegs[0].Version==previousVersion||
+                newLegs[0].Arc.Profile!=oldLegs[0].Arc.Profile||
+                stops.Contains(next.stops[0],StringComparer.Ordinal)||
+                !next.stops.Skip(1).SequenceEqual(stops.Skip(before.Leg+1),StringComparer.Ordinal)||
+                !SameCargo(before.Cargo,after.Cargo))return null;
+            var a=Position(before.Fingerprint,before.Leg,before.LegMetres,before.Metres);
+            var b=next.Position(after.Fingerprint,after.Leg,after.LegMetres,after.Metres);
+            if(a is null||b is null||a.Position!=b.Position)return null;
+            var completed=new List<DirectedPoint>();
+            void Append(IEnumerable<DirectedPoint> points)
+            {
+                foreach(var point in points)if(completed.Count==0||completed[^1]!=point)completed.Add(point);
+            }
+            for(int i=0;i<before.Leg;i++)Append(oldLegs[i].Points);
+            var current=oldLegs[before.Leg];
+            Append(current.Points.TakeWhile((_,i)=>current.CumulativeMetres[i]<before.LegMetres));
+            Append(new[]{a.Position});
+            var remaining=newLegs.SelectMany((r,i)=>i==0?r.Points:r.Points.Skip(1)).ToArray();
+            if(DirectedStopJoin.Status(new[]{completed.ToArray(),remaining})!="GeometryOnly")return null;
+            try{
+                return new(previousVersion,newLegs[0].Version,a.Position,completed.ToArray(),remaining,a.Metres,b.TotalMetres,
+                    checked(a.Metres+b.TotalMetres),next.stops.Skip(1).ToArray());
+            }catch(OverflowException){return null;}
+        }
+        static bool SameCargo(DirectedCargo[]? a,DirectedCargo[]? b)
+        {
+            if(a is null||b is null||a.Length!=b.Length)return false;
+            static Dictionary<(string,string),DirectedCargo>? Facts(DirectedCargo[] rows)
+            {
+                var result=new Dictionary<(string,string),DirectedCargo>();
+                foreach(var row in rows){
+                    if(row is null||!Token(row.Order)||!Token(row.Lot)||row.Dispatched<0||row.Delivered<0||row.Returned<0||row.Onboard<0)return null;
+                    try{if(row.Dispatched!=checked(row.Delivered+row.Returned+row.Onboard))return null;}catch(OverflowException){return null;}
+                    if(!result.TryAdd((row.Order,row.Lot),row))return null;
+                }
+                return result;
+            }
+            var x=Facts(a);var y=Facts(b);
+            return x is not null&&y is not null&&x.All(kv=>y.TryGetValue(kv.Key,out var value)&&value==kv.Value);
         }
         internal DirectedMovement? Position(string fingerprint,int leg,long legMetres,long committedMetres)
         {
@@ -201,5 +256,37 @@ internal static partial class CiSynthetic
         Need(DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[b,a]})=="Reversal"&&DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[b,bendB]})=="GeometryOnly","DIRECTED_JOIN_CLASSIFICATION");
         Need(DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[bendA,a]})=="Gap"&&DirectedStopJoin.Status(new DirectedPoint[][]{[a,a]})=="Invalid","DIRECTED_JOIN_GAP_INVALID");
         Console.WriteLine("MX06_MANAGED_STOP_JOIN_PASS groups=4");
+        // Independent managed fixture mirrors the native JS 1300 + 1800 = 3100 oracle.
+        var start=new DirectedPoint(28,-26);var corner=new DirectedPoint(28,-25.99);
+        var stopB=new DirectedPoint(28.02,-25.99);var anchor=new DirectedPoint(28.03,-25.99);
+        var stopC=new DirectedPoint(28.03,-26.01);var lower=new DirectedPoint(28,-26.01);
+        DirectedFixture Leg(DirectedContext c,string from,string to,long metres,long seconds,DirectedPoint[] points,long[] distances)
+            =>new(new(from,to,points[0],points[^1],profile),c.Snapshot,c.Version,c.Graph,1500,"Synthetic fixture","Available","Fixture compatible",metres,seconds,points,distances);
+        DirectedRoutingPreparation.BoundPlan Make(DirectedContext c,string[] stops,params DirectedFixture[] records)
+            =>DirectedRoutingPreparation.Create(c,records.Select(r=>r.Arc).ToArray(),records)?.Bind("I",stops,20,2201)??throw new InvalidOperationException("DIRECTED_REROUTE_FIXTURE");
+        var first=Leg(ctx,"F-A","C-B",1000,120,[start,corner,stopB],[0,200,1000]);
+        var second=Leg(ctx,"C-B","C-C",700,90,[stopB,anchor,stopC],[0,300,700]);
+        var third=Leg(ctx,"C-C","F-A",1300,180,[stopC,lower,start],[0,1000,1300]);
+        var oldPlan=Make(ctx,["F-A","C-B","C-C","F-A"],first,second,third);
+        var ctx2=ctx with{Snapshot="S2",Version="2"};
+        var detour=Leg(ctx2,"ANCHOR","C-C",500,60,[anchor,new(28.04,-25.99),stopC],[0,100,500]);
+        var last=third with{Snapshot="S2",Version="2"};
+        var nextPlan=Make(ctx2,["ANCHOR","C-C","F-A"],detour,last);
+        var cargo=new DirectedCargo[]{new("O1","L",4,4,0,0),new("O2","L",6,0,0,6)};
+        var pause=new DirectedPause(oldPlan.Fingerprint,"V1",1,15,"Paused",1,300,1300,cargo);
+        var nextPause=new DirectedPause(nextPlan.Fingerprint,"V1",1,16,"Paused",0,0,0,cargo.Reverse().ToArray());
+        var revision=oldPlan.Reroute(pause,nextPlan,"1",nextPause);
+        Need(revision is not null&&revision.Position==anchor&&revision.CommittedMetres==1300&&revision.RemainingMetres==1800&&revision.TotalMetres==3100,"DIRECTED_REROUTE_DISTANCE");
+        Need(revision is not null&&revision.Completed.SequenceEqual(new[]{start,corner,stopB,anchor})&&revision.Remaining.SequenceEqual(new[]{anchor,new DirectedPoint(28.04,-25.99),stopC,lower,start})&&revision.OutstandingStops.SequenceEqual(new[]{"C-C","F-A"}),"DIRECTED_REROUTE_SHAPE");
+        Need(oldPlan.Reroute(pause,nextPlan,"0",nextPause) is null&&oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Fingerprint="wrong"}) is null&&oldPlan.Reroute(pause with{Metres=1299},nextPlan,"1",nextPause) is null,"DIRECTED_REROUTE_BINDING");
+        Need(oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Tick=15}) is null&&oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Vehicle="V2",AssignmentVersion=2}) is null&&oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Stage="Moving"}) is null,"DIRECTED_REROUTE_STATE");
+        Need(oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Cargo=[]}) is null&&oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Cargo=[cargo[0],cargo[1] with{Delivered=1,Onboard=5}]}) is null&&oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Cargo=[cargo[0],cargo[0]]}) is null,"DIRECTED_REROUTE_CARGO");
+        var reversePlan=Make(ctx2,["ANCHOR","C-C","F-A"],detour with{Points=[anchor,stopB,stopC]},last);
+        var gapPoint=new DirectedPoint(28.031,-25.99);
+        var gapPlan=Make(ctx2,["ANCHOR","C-C","F-A"],detour with{Arc=detour.Arc with{Origin=gapPoint},Points=[gapPoint,new(28.04,-25.99),stopC]},last);
+        Need(oldPlan.Reroute(pause,reversePlan,"1",nextPause with{Fingerprint=reversePlan.Fingerprint}) is null&&oldPlan.Reroute(pause,gapPlan,"1",nextPause with{Fingerprint=gapPlan.Fingerprint}) is null,"DIRECTED_REROUTE_JOIN");
+        Need(oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Metres=1,LegMetres=1}) is null&&oldPlan.Reroute(pause with{LegMetres=700,Metres=1700},nextPlan,"1",nextPause) is null,"DIRECTED_REROUTE_BOUNDARY");
+        Need(oldPlan.Position(pause.Fingerprint,1,300,1300)?.Position==anchor&&nextPlan.Position(nextPause.Fingerprint,0,0,0)?.Position==anchor&&revision is {PreviousVersion:"1",Version:"2"},"DIRECTED_REROUTE_HISTORY");
+        Console.WriteLine("MX06_MANAGED_REROUTE_PASS groups=8");
     }
 }

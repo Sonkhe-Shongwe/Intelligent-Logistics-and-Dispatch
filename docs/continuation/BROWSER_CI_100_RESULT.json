@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "request_id": "BROWSER-CI-100",
+  "tested_head": "e667202fcd95890ed942384ca25bb07908abeaf2",
+  "source_tree": "ff4ca278f439d8415702eabdeec24124276c5aaa",
+  "run_id": 48293996424,
+  "job_id": 148268480995,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "job_conclusion": "success",
+  "result": "PASS",
+  "observed_markers": [
+    "FAST_CI_SOURCE e667202fcd95890ed942384ca25bb07908abeaf2 tree=ff4ca278f439d8415702eabdeec24124276c5aaa request=BROWSER-CI-100",
+    "D203_RESTORE_PASS packages=13 documents=9 imports=2 native=verified",
+    "D203_COMPILE_PASS host_started=false physical_acceptance=NOT_RUN",
+    "MX06_REROUTE_JS_PASS assertions=19",
+    "MX06_STOP_JOIN_JS_PASS assertions=13",
+    "MX06_MANAGED_STOP_JOIN_PASS groups=4",
+    "MX06_PRIVATE_PREVIEW_HTTP_PASS groups=6",
+    "MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic",
+    "MX06_PRIVATE_PREVIEW_STOP_JOIN_PASS cases=1 response=synthetic",
+    "D203_SHELL_CLEANUP verified",
+    "BROWSER_CI_PASS physical=NOT_RUN independent_process=NOT_RUN"
+  ],
+  "disposition": "PASS_CONSUMED_SYNTHETIC_REROUTE_AND_DIRECT_REVERSAL",
+  "scope": "Native Node 19 reroute assertions, managed stop-join, direct reversal marker, retained browser/HTTP regression. No actual road admission or physical test.",
+  "additional_expenditure_zar": 0
+}

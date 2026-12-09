@@ -9,3 +9,5 @@ Exact changed JS projection source and test body executed in developer V8 with e
 Next: run one existing verified-free browser CI against exact changed source (managed compilation, native Node and synthetic browser checks), reconcile actual outcome before further edits. No separate owner test. Keep actual admission and road-following operational evidence distinct.
 
 **CI99 terminal reconciliation:** [receipt](../continuation/BROWSER_CI_99_RESULT.json). CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held). The new assertion precedes the existing browser marker, giving indirect evidence, but the exact direct-marker gate remains held because the controller relay lacks it. No repeat request. Historical source-stage instructions above superseded by [live state](../../CONTINUATION_STATE.json).
+
+**Later evidence:** [CI100 PASS](../continuation/BROWSER_CI_100_RESULT.json) relayed the direct reversal marker exactly. CI99 historical HOLD retained; direct-marker gap resolved on changed source.
