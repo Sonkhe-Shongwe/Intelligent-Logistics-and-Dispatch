@@ -2154,10 +2154,13 @@ if(inventoryEnabled){
     $("pilot-load").addEventListener("click",()=>action(async()=>{
         clearPilot("Checking retained records…");const generation=pilotGeneration;
         if(!$("pilot-rights").checked){clearPilot("Confirm current private-use terms before loading.");return;}
-        await refreshToken();const r=await request("/api/routing-preview/W1","POST",{rightsConfirmed:true,profile:Number($("pilot-profile").value),choice:Number($("pilot-choice").value)});
-        if(denied(r)||generation!==pilotGeneration||current!=="ready"||location.hash!=="#intelligence"||document.hidden)return;
+        const profile=Number($("pilot-profile").value),choice=Number($("pilot-choice").value);
+        const stillCurrent=()=>generation===pilotGeneration&&current==="ready"&&location.hash==="#intelligence"&&!document.hidden&&$("private-road-preview").open&&$("pilot-rights").checked;
+        await refreshToken();if(!stillCurrent())return;
+        const r=await request("/api/routing-preview/W1","POST",{rightsConfirmed:true,profile,choice});
+        if(denied(r)||!stillCurrent())return;
         if(r.status!==200){clearPilot("Private records unavailable, invalid or expired. No new requests.");return;}
-        try{showPilot(r.data);}catch{clearPilot("Private preview unavailable. No new requests.");}
+        try{if(r.data?.profile!==profile||r.data?.choice!==choice||!(/^[a-f0-9]{64}$/.test(r.data?.planBinding??"")))throw Error("Pilot identity");showPilot(r.data);}catch{clearPilot("Private preview unavailable. No new requests.");}
     }));
     for(const id of ["pilot-profile","pilot-choice","pilot-rights"])$(id).addEventListener("change",()=>clearPilot());
     $("pilot-position").addEventListener("input",renderPilotPosition);

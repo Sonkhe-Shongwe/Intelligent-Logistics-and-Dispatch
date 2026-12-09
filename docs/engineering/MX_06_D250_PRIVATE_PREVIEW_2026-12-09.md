@@ -29,3 +29,7 @@ CI96 run 48252283970/job 148125367064 at exact source tree: observed restore, ze
 ## CI96 terminal result
 
 [CI96](../continuation/BROWSER_CI_96_RESULT.json) exact source PASS, attempt 1, zero warnings/errors, 11 managed and 6 HTTP groups, all retained server oracles and cleanup. Consumed. Successful private preview response lifecycle in Chrome remains unverified; prepare test-only synthetic response substitution and stale identity guards. No real private visual claim or acceptance movement.
+
+## Successful-response browser verification preparation
+
+Added successful-response test confined to disposable authenticated Chrome: substitutes invented response only at preview fetch, never activates actual private journal or network. Checks rights, rendering/costs, slider, gap, identity mismatch, unavailable, delayed closure, expiry, navigation clearing and no operational planning mutation. Production UI now captures request selection before token refresh and checks generation, rights, disclosure, visibility and route before sending; rejects response identity mismatch. Exact revised UI, fixture and browser test syntax parsed in V8 (test imports removed in parse wrapper); no actual new browser execution yet. No real private visual claim or acceptance movement.

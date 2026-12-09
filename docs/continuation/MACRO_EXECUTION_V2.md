@@ -121,3 +121,5 @@ D250 exact preview BROWSER-CI-96 requested once under verified free public stand
 D250 CI96 partial scoped markers observed, terminal reconciliation pending. [Exact independent Valhalla matrix source review](../engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md) records truck costing propagation, relaxation/axle-count requirements and unresolved acquisition/parity holds. No change to active CI request or application tree, no extra provider traffic, persistence, manual testing or credit.
 
 D250 CI96 exact terminal PASS consumed. [Receipt](BROWSER_CI_96_RESULT.json). Successful synthetic browser response/lifecycle verification next; no real private data, traffic, operational mutation, broader retention or credit.
+
+D250 successful synthetic browser response/lifecycle checks and stale request identity guards prepared. [Evidence](../engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md). Native new CI pending; no real private data, traffic, operational mutation, broader retention or credit.

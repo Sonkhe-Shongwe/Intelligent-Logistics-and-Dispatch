@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D250-CI96-CONSUMED",
-    "parent_sha": "d9a5cf11667e30387047e5ce74be0df7185ffa78",
+    "id": "MX06-D250-BROWSER-PREVIEW-PREPARED",
+    "parent_sha": "5ab5d999b4ab7f3f5fe1f9973c6b6ad31299a970",
     "date": "2026-12-09",
-    "scope": "CI96 exact terminal success consumed; successful synthetic browser response and lifecycle verification next.",
+    "scope": "Successful synthetic browser response and lifecycle test prepared; stale request guards strengthened; syntax verified, native execution pending.",
     "state": "READY"
   },
   "phase": {
@@ -185,8 +185,10 @@
     "id": "MX06-D250-BROWSER-PREVIEW-VERIFY",
     "status": "READY",
     "scope": "D250 read-only application-facing pilot preview only. No new traffic, broader storage, operational publication or manual testing.",
-    "next_action": "Prepare successful synthetic browser preview lifecycle verification and strengthen stale request identity guards, then verify exact source under existing public/free idle CI lane. Actual private record rendering not claimed, no new provider requests, retention expansion or owner application testing. Independent matrix and engine admission remain held.",
+    "next_action": "Verify exact new browser/UI source under one existing public/free idle CI lane; require new synthetic browser marker, retained managed/HTTP and server checks. Actual private record rendering not claimed, no new provider requests, retention expansion or owner application testing. Independent matrix and engine admission remain held.",
     "read": [
+      "src/LaPioche.Recovery/ci-shell-browser.mjs",
+      "src/LaPioche.Recovery/web/ui.js",
       "docs/continuation/BROWSER_CI_96_RESULT.json",
       "docs/engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md",
       "docs/engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md",
@@ -270,10 +272,11 @@
       "Hardened invalid-data exception handling and explicit fixed-path guard; responsive SVG; added synthetic full 12-record journal with read-only hash comparison, age/rights rejection, known height controls, invalid record rejection and existing authenticated HTTP lane checks. 11 managed and 6 HTTP groups prepared, not compiled/run. Public GraphHopper docs free package only car/bike/foot; Valhalla official matrix supports costing options, prior exact distribution and graph holds unresolved. No engine acquisition or additional traffic.",
       "Public repository and existing active workflow confirmed; queued/in_progress/waiting/pending/requested counts zero. GitHub official runner documentation confirms free standard Windows 2025 public runners. CI96 exact source requested once; terminal result pending.",
       "CI96 run 48252283970, job 148125367064 exact source observed restore/compile 0 warnings/errors, private preview managed 11 groups and HTTP 6 groups PASS, normal operational browser server oracle verified. At observation status completed/success; terminal result not consumed in this checkpoint. Exact Valhalla 3.9.3 matrix/cost factory/truck restriction source review establishes request-costing propagation, second-pass relaxation warning 400, axle-count default mismatch and independent model comparison boundaries. No binary/graph acquisition, provider traffic, owner test or acceptance credit.",
-      "CI96 exact terminal PASS attempt 1 with all retained server oracles/cleanup, 11 managed and 6 HTTP groups; consumed. Successful browser rendering remains untested."
+      "CI96 exact terminal PASS attempt 1 with all retained server oracles/cleanup, 11 managed and 6 HTTP groups; consumed. Successful browser rendering remains untested.",
+      "Added disposable authenticated Chrome test-only successful response substitution for rights, costs/geometry, movement, gap, mismatched response, unavailable, delayed close, expiry, navigation and operational nonmutation; no actual private dataset or production bypass. Strengthened pre-send rights/currentness and response identity gates. Exact updated JS syntax parsed in V8; browser test not executed yet."
     ],
     "history": {
-      "commit": "d9a5cf11667e30387047e5ce74be0df7185ffa78",
+      "commit": "5ab5d999b4ab7f3f5fe1f9973c6b6ad31299a970",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

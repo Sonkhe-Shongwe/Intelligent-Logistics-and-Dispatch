@@ -1215,6 +1215,39 @@ try {
         await click("geo-close-map");
         need(await evaluate('document.getElementById("geo-online-panel").hidden && !document.querySelector("#geo-basemap canvas") && !document.getElementById("geo-basemap").dataset.renderedKeys && document.querySelectorAll("#geo-map [data-location]").length===20'),"MAP_FALLBACK");
         console.log("P5_BROWSER_PASS O07_MAP_RENDERER");
+        stage="MX06_PRIVATE_PREVIEW_BROWSER";
+        // Test-only response substitution in disposable authenticated Chrome.
+        // Real synthetic server returns 409; no private file or production bypass.
+        const pilotBefore=await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))');
+        await evaluate('document.getElementById("private-road-preview").open=true');
+        await evaluate("(()=>{\n    window.__pilotFetch=window.fetch;window.__pilotMode=\"ok\";window.__pilotCalls=0;window.__pilotRelease=null;\n    window.fetch=(path,options)=>{\n        if(path!==\"/api/routing-preview/W1\")return window.__pilotFetch(path,options);\n        const q=JSON.parse(options.body);window.__pilotCalls++;\n        if(window.__pilotMode===\"unavailable\")return Promise.resolve(new Response(null,{status:409}));\n        const second=window.__pilotMode===\"gap\"?[28.0101,-26]:[28.01,-26];\n        const data={profile:q.profile,choice:q.choice,planBinding:\"a\".repeat(64),expiresUtc:new Date(Date.now()+(window.__pilotMode===\"expiry\"?4000:60000)).toISOString(),continuous:window.__pilotMode!==\"gap\",\n            comparisons:[{label:\"A → B → A\",metres:2700,seconds:300},{label:\"A → C → A\",metres:4500,seconds:450},{label:\"A → B → C → A\",metres:3900,seconds:390},{label:\"A → C → B → A\",metres:4700,seconds:500},{label:\"Separate returns (combined)\",metres:7200,seconds:750}],\n            legs:[{geometry:[[28,-26],[28.01,-26]],cumulativeMm:[0,1200000]},{geometry:[second,[28.01,-26.01],[28,-26]],cumulativeMm:[0,500000,1500000]}]};\n        if(window.__pilotMode===\"mismatch\")data.profile=1-q.profile;\n        const response=new Response(JSON.stringify(data),{status:200,headers:{\"content-type\":\"application/json\",\"cache-control\":\"no-store\"}});\n        return window.__pilotMode===\"hold\"?new Promise(resolve=>{window.__pilotRelease=()=>resolve(response)}):Promise.resolve(response);\n    };\n})()");
+        const pilotEmpty='document.getElementById("pilot-result").hidden&&document.getElementById("pilot-comparisons").children.length===0&&document.getElementById("pilot-geometry").children.length===0&&document.getElementById("pilot-position").disabled';
+        const pilotVisible='!document.getElementById("pilot-result").hidden&&document.querySelectorAll("#pilot-comparisons tr").length===5&&document.querySelectorAll("#pilot-geometry polyline").length===2';
+        const pilotRights=()=>evaluate('(()=>{const e=document.getElementById("pilot-rights");e.checked=true;e.dispatchEvent(new Event("change"))})()');
+        try{
+            await click("pilot-load");await waitExpr(idle+" && "+pilotEmpty,"PILOT_RIGHTS_EMPTY");
+            need(await evaluate('window.__pilotCalls===0&&document.getElementById("pilot-status").textContent.includes("Confirm")'),"PILOT_RIGHTS_NO_REQUEST");
+            await pilotRights();await click("pilot-load");await waitExpr(idle+" && "+pilotVisible,"PILOT_RENDER");
+            need(await evaluate('document.querySelector("#pilot-comparisons tr td:nth-child(2)").textContent==="2.700"&&document.querySelector("#pilot-comparisons tr:last-child td:nth-child(3)").textContent==="12.50"&&document.querySelector("#pilot-geometry [data-pilot-marker]")&&document.getElementById("pilot-result").textContent.includes("CC BY-SA 4.0")'),"PILOT_RENDER_FACTS");
+            await evaluate('(()=>{const e=document.getElementById("pilot-position");e.value="500";e.dispatchEvent(new Event("input"))})()');
+            need(await evaluate('document.getElementById("pilot-movement").textContent.includes("1.350 / 2.700 km")&&document.querySelectorAll("#pilot-geometry [data-pilot-marker]").length===1'),"PILOT_MOVEMENT");
+            await evaluate('window.__pilotMode="gap"');await click("pilot-load");await waitExpr(idle+" && "+pilotVisible,"PILOT_GAP_RENDER");
+            need(await evaluate('document.getElementById("pilot-position").disabled&&!document.querySelector("#pilot-geometry [data-pilot-marker]")&&document.getElementById("pilot-movement").textContent.includes("no connector invented")'),"PILOT_GAP_HOLD");
+            await evaluate('window.__pilotMode="mismatch"');await click("pilot-load");await waitExpr(idle+" && "+pilotEmpty,"PILOT_MISMATCH_CLEAR");
+            await evaluate('window.__pilotMode="unavailable"');await click("pilot-load");await waitExpr(idle+" && "+pilotEmpty,"PILOT_UNAVAILABLE_CLEAR");
+            await evaluate('window.__pilotMode="hold"');await click("pilot-load");await waitExpr('typeof window.__pilotRelease==="function"',"PILOT_DELAYED_REQUEST");
+            await evaluate('document.getElementById("private-road-preview").open=false');await waitExpr(pilotEmpty,"PILOT_DISCLOSURE_CLEAR");
+            await evaluate('window.__pilotRelease()');await waitExpr(idle+" && "+pilotEmpty,"PILOT_DELAYED_NO_REPOPULATION");
+            await evaluate('document.getElementById("private-road-preview").open=true;window.__pilotMode="expiry"');await pilotRights();await click("pilot-load");
+            await waitExpr(idle+" && "+pilotVisible,"PILOT_EXPIRY_RENDER");await waitExpr(pilotEmpty+' && document.getElementById("pilot-status").textContent.includes("expired")',"PILOT_EXPIRY_CLEAR");
+            await evaluate('window.__pilotMode="ok"');await click("pilot-load");await waitExpr(idle+" && "+pilotVisible,"PILOT_NAV_RENDER");
+            await screen("overview");await waitExpr(pilotEmpty+' && !document.getElementById("pilot-rights").checked',"PILOT_NAV_CLEAR");await screen("intelligence");
+            need(await evaluate('fetch("/api/planning/W1").then(r=>r.json()).then(d=>JSON.stringify({plans:d.plans,orders:d.orders}))')===pilotBefore,"PILOT_NO_OPERATIONAL_MUTATION");
+            console.log("MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic");
+        }finally{
+            await evaluate('(()=>{window.fetch=window.__pilotFetch;delete window.__pilotFetch;delete window.__pilotMode;delete window.__pilotCalls;delete window.__pilotRelease;document.getElementById("private-road-preview").open=false;const e=document.getElementById("pilot-rights");e.checked=false;e.dispatchEvent(new Event("change"))})()');
+        }
+
         stage="O03_OPTIMISATION_COMPARISON_EXPORT";
         // Assisted path is an additional read-only check; keep the original E1 segment unchanged.
         need(await evaluate('!document.getElementById("opt-prepare").disabled && document.getElementById("opt-results").hidden'),"PINNACLE_PREPARE_READY");
