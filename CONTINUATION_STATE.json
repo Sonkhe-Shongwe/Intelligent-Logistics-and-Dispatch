@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-CI104-CONSUMED-RANK-SOURCE",
-    "parent_sha": "ee9023bebac35957d713460fb67209dd3488df74",
+    "id": "MX06-D259-BROWSER-CI105-REQUESTED",
+    "parent_sha": "b91f58bd8cd4ef504ea8383116b51bf4e00b0781",
     "date": "2026-12-09",
-    "scope": "CI104 native disposable transaction eight groups PASS, consumed. Managed reference rank source ready, not in tested tree; no acceptance movement.",
-    "state": "SOURCE_READY"
+    "scope": "CI104 consumed, exact managed reference ranking source pinned for native verification. No acceptance movement.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D259-REFERENCE-TRANSACTION",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
-    "next_action": "Verify exact changed managed reference ranking and retained regression in one eligible Browser CI; require D259_REFERENCE_RANK_PASS objectives=40 candidates=28 reversal_held=2 guard_differences=2 operational_admission=false. No CI104 replay or actual-provider/operational activity.",
+    "next_action": "Reconcile exact CI105 terminal job and D259_REFERENCE_RANK_PASS objectives=40 candidates=28 reversal_held=2 guard_differences=2 operational_admission=false plus retained regression; consume once. Then evaluate remaining integrated planning and actual independent road metric/rights boundaries before further synthetic expansion. No operational migration or actual provider traffic.",
     "read": [
       "docs/continuation/BROWSER_CI_104_RESULT.json",
       "docs/engineering/MX_06_D259_REFERENCE_RANK_2026-12-09.md",
@@ -647,12 +647,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-104",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-105",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
-    "source_tree": "7ed7e307c4556ae5f2210843ecf9f9011739c0cc",
+    "source_basis": "b91f58bd8cd4ef504ea8383116b51bf4e00b0781",
+    "source_tree": "80005d4acc2336afecde7ce7d8dc653905255bb2",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -662,24 +662,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "eb9dd69363e57ddbdcda2794f89234b7d263ac12",
+      "commit": "b91f58bd8cd4ef504ea8383116b51bf4e00b0781",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-103",
-      "receipt": "docs/continuation/BROWSER_CI_103_RESULT.json",
+      "request_id": "BROWSER-CI-104",
+      "receipt": "docs/continuation/BROWSER_CI_104_RESULT.json",
       "result": "PASS",
-      "tested_head": "a2ce13f2f3af292ca189e4c18792f7577f4a4c30",
-      "run_id": 48310713671
+      "tested_head": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
+      "run_id": 48313558453
     },
-    "scope": "D259 isolated shared SQLite transaction proof, exact synthetic plan/cost binding, cross-mode overlap, replay, stock and rollback/reopen; eight native groups plus retained managed, JS, HTTP and browser regression. No operational migration, provider traffic or private records.",
-    "result": "PASS",
-    "tested_head": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
-    "run_id": 48313558453,
-    "job_id": 148336813305,
-    "receipt": "docs/continuation/BROWSER_CI_104_RESULT.json",
-    "disposition": "PASS_CONSUMED_D259_DISPOSABLE_TRANSACTION"
+    "scope": "D259 frozen reference managed exact-unit ranking: 40 objectives, 28 candidates, two held synthetic reversal paths, two guarded objective differences, stale/missing/context and duplicate controls; retained eight disposable transaction groups, 11 preparation groups and browser regression. No operational admission or actual routing."
   },
   "milestone_ci": {
     "authority": "D-220",
