@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-REFERENCE-RANK-SOURCE-CI104-PENDING",
-    "parent_sha": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
+    "id": "MX06-D259-CI104-CONSUMED-RANK-SOURCE",
+    "parent_sha": "ee9023bebac35957d713460fb67209dd3488df74",
     "date": "2026-12-09",
-    "scope": "Independent exhaustive V8 enumeration 40/40, 28 paths, 2 held reversal candidates and expected objective differences; isolated managed rank source prepared. CI104 earlier pinned source remains pending. No acceptance movement.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "CI104 native disposable transaction eight groups PASS, consumed. Managed reference rank source ready, not in tested tree; no acceptance movement.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,11 @@
   },
   "task": {
     "id": "MX06-D259-REFERENCE-TRANSACTION",
-    "status": "VERIFICATION_PENDING",
+    "status": "SOURCE_READY",
     "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
-    "next_action": "Reconcile exact BROWSER-CI-104 terminal job and eight disposable transaction groups once; then verify changed managed reference ranking and retained regression in one eligible existing lane. No unchanged replay, provider traffic, operational migration, production admission or manual testing.",
+    "next_action": "Verify exact changed managed reference ranking and retained regression in one eligible Browser CI; require D259_REFERENCE_RANK_PASS objectives=40 candidates=28 reversal_held=2 guard_differences=2 operational_admission=false. No CI104 replay or actual-provider/operational activity.",
     "read": [
+      "docs/continuation/BROWSER_CI_104_RESULT.json",
       "docs/engineering/MX_06_D259_REFERENCE_RANK_2026-12-09.md",
       "src/LaPioche.Recovery/RoadCandidateRanking.cs",
       "docs/engineering/MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md",
@@ -238,7 +239,8 @@
       "D259 adoption recorded; E4-02 wording revised only, same weight and score; isolated road-plan catalogue, exact metric and binding source and 10 grouped checks prepared. Native pending. Full approved envelope and hazmat intent encoded; 11 check groups including tour construction.",
       "CI103 exact native PASS, 11 D259 groups and retained managed/JS/HTTP/browser regression consumed. No acceptance movement.",
       "D259 independent complete synthetic reference: 20 dispositions, 40 objective/path comparisons and 12 mutations PASS in isolated V8. Shared disposable SQLite candidate transaction source prepared and hooked into existing synthetic runner; native pending, no acceptance movement.",
-      "D259 second independent exhaustive V8 enumeration 40/40 literal outcomes, 28 paths, two explicitly held reversal candidates and two guarded objective differences. Managed catalogue ranking source and native checks prepared, not part of CI104 pinned tree. Existing guard preserved."
+      "D259 second independent exhaustive V8 enumeration 40/40 literal outcomes, 28 paths, two explicitly held reversal candidates and two guarded objective differences. Managed catalogue ranking source and native checks prepared, not part of CI104 pinned tree. Existing guard preserved.",
+      "CI104 exact native PASS, eight disposable transaction groups and retained regression, consumed once. Later reference ranking source not in tested tree."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -645,7 +647,7 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "BROWSER-CI-104",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
@@ -671,7 +673,13 @@
       "tested_head": "a2ce13f2f3af292ca189e4c18792f7577f4a4c30",
       "run_id": 48310713671
     },
-    "scope": "D259 isolated shared SQLite transaction proof, exact synthetic plan/cost binding, cross-mode overlap, replay, stock and rollback/reopen; eight native groups plus retained managed, JS, HTTP and browser regression. No operational migration, provider traffic or private records."
+    "scope": "D259 isolated shared SQLite transaction proof, exact synthetic plan/cost binding, cross-mode overlap, replay, stock and rollback/reopen; eight native groups plus retained managed, JS, HTTP and browser regression. No operational migration, provider traffic or private records.",
+    "result": "PASS",
+    "tested_head": "4e25d4f95dcdddde9ebf85fd0b2b39b7d6be0b8f",
+    "run_id": 48313558453,
+    "job_id": 148336813305,
+    "receipt": "docs/continuation/BROWSER_CI_104_RESULT.json",
+    "disposition": "PASS_CONSUMED_D259_DISPOSABLE_TRANSACTION"
   },
   "milestone_ci": {
     "authority": "D-220",

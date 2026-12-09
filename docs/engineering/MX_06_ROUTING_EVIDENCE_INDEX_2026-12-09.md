@@ -44,3 +44,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [D259 managed reference ranking](MX_06_D259_REFERENCE_RANK_2026-12-09.md): V8 exhaustive 40/40, 28 paths, two held reversal candidates and two guarded objective differences; native source pending. CI104 unchanged pinned source; no credit.
+
+
+[CI104 terminal PASS](../continuation/BROWSER_CI_104_RESULT.json): exact native eight disposable transaction groups and retained regression; consumed. Managed rank source not included. No actual road evidence or score.
