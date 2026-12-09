@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_AUTHORISED",
+  "authority_basis": [
+    "D-251",
+    "D-252"
+  ],
+  "source": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:30][maxsize:33554432];\nway[\"highway\"](-34.11578,18.457,-34.09683,18.48119)->.roads;\nnode(w.roads)->.roadnodes;\nrel(bw.roads)[\"type\"~\"^restriction(:.*)?$\"]->.rw;\nrel(bn.roadnodes)[\"type\"~\"^restriction(:.*)?$\"]->.rn;\nway[\"railway\"](-34.11578,18.457,-34.09683,18.48119)->.rails;\n(.roads;.roadnodes;.rw;.rn;.rails;); >>; out body;",
+  "extent_wsen": [
+    18.457,
+    -34.11578,
+    18.48119,
+    -34.09683
+  ],
+  "requests_max": 1,
+  "retries": 0,
+  "max_decoded_bytes": 8388608,
+  "server_timeout_seconds": 30,
+  "server_maxsize_bytes": 33554432,
+  "client_deadline_seconds": 60,
+  "max_elements": 50000,
+  "max_references": 250000,
+  "retention": "one isolated local development input, ODbL attribution, outside Git/CI; no raw export or contributor metadata; preserve existing D249 separately",
+  "native_execution": "NOT_AUTHORISED",
+  "outer_extent": "NOT_AUTHORISED",
+  "source_date": "capture returned timestamp, no assertion same graph as D249",
+  "network_requests": 0,
+  "acquired_assets": 0,
+  "acceptance_delta_pp": 0
+}

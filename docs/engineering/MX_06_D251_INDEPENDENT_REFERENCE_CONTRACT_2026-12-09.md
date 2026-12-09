@@ -38,3 +38,6 @@ Next action: seek material new distribution clearance evidence and a specificall
 ## D252 superseding assurance disposition
 
 [Approved proportionate security review](D252_PROPORTIONATE_SECURITY_REVIEW_2026-12-09.md) revises only the security-assurance approach: conditional isolated reference candidate rather than blanket exact-distribution veto based solely on incomplete advisory/SBOM details. Applicable containment, legal use, exact integrity and specific acquisition/execution authority still required. Non-executable D251 manifest remains historical design; no activation. Graph completeness, axle count, numeric tolerance, D249 consumed operation, D250 age and all acceptance gates remain. Do not repeatedly investigate unchanged advisory gaps. Next prepare a single practical bounded isolation and graph plan.
+
+
+[D252 practical reference readiness](MX_06_D252_REFERENCE_READINESS_2026-12-09.md): developer isolation unavailable/unverified, exact bounded graph input proposed, offline structure audit 17/17 synthetic V8 assertions PASS. One specific material graph approval outstanding; native execution deferred, no live routing or acceptance change.

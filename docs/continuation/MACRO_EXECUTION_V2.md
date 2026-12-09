@@ -137,3 +137,6 @@ D250 [CI98 terminal PASS](BROWSER_CI_98_RESULT.json) consumed: exact source, man
 D251 owner approves bounded independent reference preparation; [design contract](../engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md) and non-executable manifest prepared. Exact CostMatrix selection/no relaxed pass, endpoint and boundary checks, relation completeness and 12 directed cells. D245 distribution/rights, graph and comparison prerequisites held. No acquisition/execution, live traffic, manual testing or credit.
 
 D252 approves project-wide proportionate security. [Review](../engineering/D252_PROPORTIONATE_SECURITY_REVIEW_2026-12-09.md): conditional bounded Valhalla reference candidate, no exhaustive release assurance as local-development veto; actual safeguards and acquisition/execution authority remain. Prioritise practical isolated reference readiness and meaningful independent work, not further unchanged advisory searches. All criteria, strict R0 and manual pause retained.
+
+
+[D252 practical reference readiness](../engineering/MX_06_D252_REFERENCE_READINESS_2026-12-09.md): developer isolation unavailable/unverified, exact bounded graph input proposed, offline structure audit 17/17 synthetic V8 assertions PASS. One specific material graph approval outstanding; native execution deferred, no live routing or acceptance change.

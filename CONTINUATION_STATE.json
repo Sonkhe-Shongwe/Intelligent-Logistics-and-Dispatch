@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D252-PROPORTIONATE-SECURITY-ADOPTED",
-    "parent_sha": "0fbdba21eeb4501531af6e802b77cbc72a3ba1c8",
+    "id": "MX06-D252-GRAPH-INTAKE-READY-HELD",
+    "parent_sha": "fc4168fcadb32cde96b41da5bfa0cf3326ea23c4",
     "date": "2026-12-09",
-    "scope": "D252 owner-approved project-wide proportionate assurance; material holds reviewed, Valhalla conditional isolated reference candidate, actual acquisition/execution not authorised.",
+    "scope": "Practical isolation assessment, one-request graph proposal, offline structure audit and synthetic checks complete; material graph acquisition held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,26 +182,25 @@
     ]
   },
   "task": {
-    "id": "MX06-D252-BOUNDED-REFERENCE-READINESS",
+    "id": "MX06-D252-BOUNDED-GRAPH-INPUT-DECISION",
     "status": "HELD",
-    "scope": "D252 proportionate assurance adopted and material known holds reviewed. Valhalla conditional isolated offline reference candidate; actual acquisition/execution not authorised. Source/design work continues under D238.",
-    "next_action": "Prepare one practical exact bounded reference isolation and lawful graph input plan under D252/D251, using prior official wheel provenance, no server/credentials/owner data/operational writes, real resource/time bounds and effective isolation. Resolve applicable risks and rights rather than exhaustive advisory clearance; no repeated unchanged research. Combine genuine material acquisition/execution authority in one scoped decision, no routine approvals or manual owner testing. If isolation or inputs infeasible under R0, pursue scoped managed alternative without relaxing parity or other criteria. Preserve D249 consumed journal and D250 freshness; no new live requests.",
+    "scope": "D252 practical reference preparation complete at design/structure-audit scope. Native isolation unavailable/unverified; one graph input proposed, no acquisition or execution authority.",
+    "next_action": "Obtain one explicit approval for exact bounded Overpass JSON graph acquisition and dependency-free offline reference analysis under D252 proposal. No native Valhalla execution, additional routing traffic, outer expansion or private pilot refresh. Preserve full graph/turn/profile/independent parity and acceptance gates. Continue meaningful authorised work without routine approvals; hold if graph/transport inadequate, no replay.",
     "read": [
-      "docs/engineering/D252_PROPORTIONATE_SECURITY_REVIEW_2026-12-09.md",
+      "docs/engineering/MX_06_D252_REFERENCE_READINESS_2026-12-09.md",
+      "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
+      "proofs/m0/muizenberg_graph_audit.mjs",
+      "proofs/m0/muizenberg_graph_audit.test.mjs",
       "docs/engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md",
-      "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
-      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
-      "docs/engineering/m0/P0_C_ROUTING_DISTRIBUTION_RECONCILIATION.md",
-      "docs/engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md",
-      "docs/continuation/BROWSER_CI_98_RESULT.json",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md"
+      "docs/engineering/D252_PROPORTIONATE_SECURITY_REVIEW_2026-12-09.md",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "D252 owner approves proportionate security and development-first review. Prior task and exact D251 evidence archived in history. D156/D238/D239 reinforced; D245/D251 material authority gates remain. Targeted review of Valhalla, SQLite/curl exposure, unknown advisories, native OR-Tools, P0.17 residual register, selected stack and provider/privilege/manual boundaries. Valhalla conditional isolated reference candidate, no automatic execution or full clearance. Direct SQLite/curl source docs reviewed; two full advisory pages inaccessible. No acquisition, execution, traffic, private reads, application changes, new CI or acceptance. R0 recorded."
+      "D252 owner approves proportionate security and development-first review. Prior task and exact D251 evidence archived in history. D156/D238/D239 reinforced; D245/D251 material authority gates remain. Targeted review of Valhalla, SQLite/curl exposure, unknown advisories, native OR-Tools, P0.17 residual register, selected stack and provider/privilege/manual boundaries. Valhalla conditional isolated reference candidate, no automatic execution or full clearance. Direct SQLite/curl source docs reviewed; two full advisory pages inaccessible. No acquisition, execution, traffic, private reads, application changes, new CI or acceptance. R0 recorded.",
+      "D252 practical readiness: actual developer container 4 GiB, no network namespace permission, no available listed isolation tools; owner Windows Sandbox not verified and 2 GiB minimum conflicts with historical available RAM. Exact Actor/parser/CLI source review confirms direct API and conditional XML support, not runtime. One inner-box Overpass JSON request proposed; no acquisition. 17/17 actual synthetic V8 structure checks passed, no Node execution, no real graph or route results. No CI, private data, app source, expenditure or acceptance change."
     ],
     "history": {
-      "commit": "0fbdba21eeb4501531af6e802b77cbc72a3ba1c8",
+      "commit": "fc4168fcadb32cde96b41da5bfa0cf3326ea23c4",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
