@@ -103,3 +103,5 @@ D266 approved, 14 offline tests and source prepared; no live graph/native or sco
 [D266 terminal](../continuation/VALHALLA_CUSTODY_01_RESULT.json): 37 tests, isolation PASS, 3 live HEAD zero-response failures; no actual road evidence. [Terminal review](MX_06_D266_CONNECTION_RECOVERY_TERMINAL_2026-12-09.md).
 
 [Private Codespace review](MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md): owner hardware and cloud custody/entitlement research only, no actual road evidence or acceptance.
+
+[Product completion simplification proposal](PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md) reviews existing integrated source/evidence and proposes staged delivery and precise timing criterion amendment. No new road evidence, activation or credit.

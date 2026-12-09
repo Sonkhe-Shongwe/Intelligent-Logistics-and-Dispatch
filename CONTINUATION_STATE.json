@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-PRIVATE-CODESPACE-CANDIDATE-REVIEWED",
-    "parent_sha": "de2243dd857b217ed2f4e57f4d31f3cc40fae6c1",
+    "id": "PRODUCT-COMPLETION-SIMPLIFICATION-REVIEWED",
+    "parent_sha": "694f8705d18b01462118abe7374a1f36f64cab9b",
     "date": "2026-12-09",
-    "scope": "Owner hardware observation retained as fixed constraint; documented personal Codespaces allowance, private transfer, isolation and lifetime review; account-specific quota and machine availability held, no activation or score change.",
+    "scope": "Exact live source, requirements, scorecard and repository inventory reviewed; staged routing-first catalogue integration and precise E4-02 time-model amendment proposed; no material change/score delta.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-CODESPACE-ELIGIBILITY-BOUNDARY",
+    "id": "MX06-SIMPLIFICATION-DECISION",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing: conditional owner-private Codespace preparation candidate; no more laptop diagnostics or identical CI retries.",
-    "next_action": "Obtain owner-only read-only Codespaces remaining compute/storage, no-overage status and 4-core/16 GiB option without creation; if viable seek specific bounded Codespace/transfer/retention authority and verify equivalent native isolation before graph acquisition. No new account, payment, activation, installation, download or transfer yet.",
+    "scope": "Owner decision on integrated routing-first completion architecture and proposed E4-02 v1.1 step 4; preserve all other obligations.",
+    "next_action": "Resolve consolidated owner decision on staged catalogue-first A/B/C architecture and exact E4-02 v1.1 time uncertainty amendment. Keep D259 v1.0 unless explicitly adopted. Codespace eligibility check held as conditional option, not abandoned. No new material execution/acquisition/transfer/migration or routine laptop diagnostics; D266 consumed.",
     "read": [
+      "docs/engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md",
       "docs/engineering/MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md",
       "docs/continuation/VALHALLA_CUSTODY_01_RESULT.json",
       "docs/engineering/MX_06_D266_CONNECTION_RECOVERY_TERMINAL_2026-12-09.md",
@@ -317,7 +318,8 @@
       "D266 approval recorded; 14 local offline unittest tests passed, helper/test Git blob identities matched exact local files. Runner/workflow prepared, no network/native test or activation yet.",
       "D266 public repo and zero queued/in-progress verified; exact helper/test blobs and unchanged cases/pin/limits checked; single distinct activation requested. No further qualifying runs authorised.",
       "D266 exact run 48335821760/job 148416464052 terminal failure: 37 preliminary tests, compile and isolation PASS; 3 distinct live HEAD curl exit 7 HTTP 0 zero bytes, TRANSIENT_EXHAUSTED. No GET, wheel, graph, native or routes. Consumed once. No additional CI/acquisition authority; materially different custody/compute architecture required.",
-      "Owner hardware screenshot 7.8 GiB total, 0.82 GiB free at observation, owner-reported usual 1.5–2 GiB available, 166.55 GiB C: free, WSL2 Ubuntu/Ubuntu-24.04 stopped. Treat as fixed constraint; no further routine hardware diagnostics. Official Codespaces personal allowance, authenticated transfer and lifetime/security reviewed; no devcontainer in repo, connector machine endpoint rejected, actual quota/machine/isolation unresolved. Conditional proposal, no activation."
+      "Owner hardware screenshot 7.8 GiB total, 0.82 GiB free at observation, owner-reported usual 1.5–2 GiB available, 166.55 GiB C: free, WSL2 Ubuntu/Ubuntu-24.04 stopped. Treat as fixed constraint; no further routine hardware diagnostics. Official Codespaces personal allowance, authenticated transfer and lifetime/security reviewed; no devcontainer in repo, connector machine endpoint rejected, actual quota/machine/isolation unresolved. Conditional proposal, no activation.",
+      "Owner requested fundamental simplification review. Exact tree 1159 blobs, docs 818, proofs 219, workflows 11 incl 6 Valhalla; inspected actual dispatch/road preparation/rank source and original trace/phase/acceptance. Proposed three integrated packages, catalogue-first runtime and explicit E4-02 step-4 amendment (not adopted). No runtime, material activation or score change."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

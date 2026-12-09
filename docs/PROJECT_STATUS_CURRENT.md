@@ -158,3 +158,5 @@ D266 custody run requested once; no additional acceptance or recorded spend. Awa
 D266 terminal [receipt](continuation/VALHALLA_CUSTODY_01_RESULT.json): 37 preliminary tests/compile/isolation PASS; 3 live HEAD curl 7 HTTP 0 zero bytes; TRANSIENT_EXHAUSTED. No GET/wheel/native, authority consumed, no replay/score change.
 
 MX-06 [conditional private Codespace candidate](engineering/MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md): owner memory constraint retained, account allowance and containment held; no score change.
+
+[Simplification review](engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md): staged catalogue-first architecture and exact E4-02 step-4 amendment proposed only. Existing v1.0, criteria, scores and D260 remain controlling until explicit adoption.
