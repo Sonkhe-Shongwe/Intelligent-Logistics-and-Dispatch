@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-FAST-CI08-REQUESTED",
-    "parent_sha": "152085c880efaf802388a39599b82d991fc806c7",
+    "id": "MX06-D257-OWNER-LOCAL-ONCE",
+    "parent_sha": "fb2f3f4f1bf99ab21d93ec8d60c5147d032b65ab",
     "date": "2026-12-09",
-    "scope": "CI07 validator shadowing corrected, all-eight mock verification expanded; exact Fast CI08 requested. No live provider traffic or score movement.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "Fast CI08 exact native offline PASS 17/17 and eight request hashes consumed; D257 manifest activated for authorised owner-local once only. No live provider traffic or acceptance credit.",
+    "state": "OWNER_ACTION_REQUIRED"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,11 +183,12 @@
   },
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
-    "status": "VERIFICATION_PENDING",
-    "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Reconcile exact FAST-CI-08 terminal job/logs, require D257_PROOF_SOURCE matching proof tree, native 17 methods PASS, launcher SHA256 and eight unique request SHA256, D257_OFFLINE_PASS provider_requests=0 app_started=false. If pass, consume receipt and activate exact approved one-use manifest, no new approval needed; owner-local key/entitlement invocation required. If fail, fix relevant source, no provider traffic.",
+    "status": "HELD",
+    "scope": "D257 one-use private live ordered-tour feasibility, owner-local key/entitlement boundary. No broader provider admission or manual application testing.",
+    "next_action": "Owner checks clean canonical checkout and fetch/pulls verified main activation HEAD without overwriting local work; run py -3 -B proofs/m0/hei_d257_ordered_tour.py --run <exact activation HEAD> once in ordinary PowerShell only if all free-entitlement/terms conditions hold. Enter START and existing key only in local non-echo prompt. Return aggregate JSON receipt, never key or record contents. Reconcile exact outcome before further operation; no retry/replay or approval repetition. No new application testing.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
+      "docs/continuation/FAST_CI_08_RESULT.json",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
       "proofs/m0/hei_d257_ordered_tour.py",
       "docs/engineering/MX_06_ORDERED_TOUR_RESPONSE_CONTRACT_2026-12-09.md",
@@ -216,7 +217,8 @@
       "Explicit D257 A/B approval recorded; distinct source and manifest prepared inactive.",
       "Focused Fast CI06 offline test branch and additional response/session/transport regressions prepared; no provider calls.",
       "CI06 consumed failure before Python; corrected literal insertion into original PowerShell script, round-trip verified. No traffic.",
-      "CI07 consumed: 11/15 PASS, two errors and two downstream failures due to shadowed response dictionary. Renamed properties/probe, expanded all eight mock paths and full-session/summary checks. Native pending."
+      "CI07 consumed: 11/15 PASS, two errors and two downstream failures due to shadowed response dictionary. Renamed properties/probe, expanded all eight mock paths and full-session/summary checks. Native pending.",
+      "Fast CI08 exact PASS 17/17; launcher/request pins captured; D257 manifest activated for single owner-local invocation. No actual request or admission."
     ],
     "history": {
       "commit": "ddbcafd51578941ce40acb8a1c6ac4662676efa2",
@@ -227,7 +229,7 @@
   "operation": {
     "id": "HEIGIT-ORDERED-TOUR-01",
     "authority": "D-257",
-    "state": "APPROVED_PREPARATION",
+    "state": "AUTHORISED_AWAITING_OWNER",
     "consumed": false,
     "max_attempts": 8,
     "max_retained_records": 8,
@@ -239,7 +241,9 @@
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/operation"
     },
-    "recovery": "No live request started. Freeze source and request pins, native offline verification before activation. Distinct from consumed D249, no replay/reset/delete or refresh."
+    "recovery": "Approved one-use local invocation only at exact activation HEAD; no live requests started as of checkpoint. Check unchanged applicable terms, existing free entitlement/no billing and >=8 directions remaining; no concurrent use. Preserve exclusive private journal; return aggregate receipt only. Never replay or reset a started/unknown/terminal operation.",
+    "launcher_sha256": "a11747d358e2996b386d62dcf60044865c3c5cec814e6a1c843de1395efe28a3",
+    "verification_receipt": "docs/continuation/FAST_CI_08_RESULT.json"
   },
   "authority": {
     "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence. D251 approves bounded independent Muizenberg reference preparation. D252 approves proportionate security and development-first assurance across the project; exposure-specific conditional development is not blanket clearance. See D252 review, actual material authority and all acceptance gates preserved. D253 approves exact D252 single inner-extent Overpass graph acquisition, private bounded retention and dependency-free offline analysis. No native Valhalla, additional live routing or wider graph acquisition. No further approval needed for unstarted exact request; no replay. D253 consumed by owner-reported non-200, no further graph request authority. Preserve private claim; no replay. Diagnostic corrections only. D254 approves separate bounded Muizenberg recovery session with maximum two further requests, second conditional only for documented transient HTTP failure; exact D252 query/limits, no native engine or live routing, D253 stays consumed. D254 recovery session terminal, one claim, conditional second not triggered/retired. No additional graph acquisition authority, preserve evidence. Diagnostic preparation only. D255 explicitly approves one count-only probe then conditional one full inner-extent graph under revised bounded time/resource contract. No automatic retries, native engine, further routing traffic or broader acquisition. Prior D253 and D254 sessions retired. D255 terminal, one count consumed, graph not triggered. No replay or remaining acquisition authority. D256 approves one bounded free BBBike custom raw OSM XML gzip extract job and one file download, same inner rectangle and 8MiB compressed/decoded, private offline analysis. No further Overpass, native engine, extra live routing, broader acquisition or replay. D256 owner job and delivered file consumed; no further download. Offline review of supplied data only; no expansion beyond intersection with approved bounds, no contributor disclosure. D257 explicitly approves conditional HeiGIT integration design and a distinct eight-request whole-tour feasibility proof with max eight private normalized retained records and 24h preview eligibility under exact R0 conditions. No broader admission, graph acquisition, schema or material writes, native execution, manual testing, or criterion change. D249 remains consumed.",
@@ -539,7 +543,7 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "FAST-CI-08",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
@@ -566,7 +570,14 @@
       "tested_head": "042d0528caba896c342d9947d7ee108a9552b187",
       "run_id": 48301712427
     },
-    "scope": "D257 validator shadowing corrected; all eight mocked positive tours, complete private mock session, summary mismatch and retained 17 offline methods; exact proof tree and launcher/request hashes; no provider traffic, app startup, restore or compile."
+    "scope": "D257 validator shadowing corrected; all eight mocked positive tours, complete private mock session, summary mismatch and retained 17 offline methods; exact proof tree and launcher/request hashes; no provider traffic, app startup, restore or compile.",
+    "result": "PASS",
+    "tested_head": "fb2f3f4f1bf99ab21d93ec8d60c5147d032b65ab",
+    "run_id": 48302244386,
+    "job_id": 148297325987,
+    "receipt": "docs/continuation/FAST_CI_08_RESULT.json",
+    "disposition": "PASS_CONSUMED_D257_OFFLINE_VALIDATION",
+    "artifacts": 0
   },
   "integration_ci": {
     "authority": "D-218",

@@ -2,7 +2,7 @@
   "schema": 1,
   "authority": "D-257",
   "task": "HEIGIT-ORDERED-TOUR-01",
-  "mode": "APPROVED_PREPARATION_NOT_ACTIVATED",
+  "mode": "OWNER_LOCAL_ONCE",
   "max_attempts": 8,
   "timeout_seconds": 20,
   "response_cap": 1048576,
@@ -63,5 +63,16 @@
       "height": 3.5,
       "body_ascii": "{\"continue_straight\":true,\"coordinates\":[[18.467992,-34.1059306],[18.4689818,-34.1061502],[18.470195,-34.1066855],[18.467992,-34.1059306]],\"geometry\":true,\"instructions\":true,\"options\":{\"profile_params\":{\"restrictions\":{\"axleload\":2,\"hazmat\":false,\"height\":3.5,\"length\":6,\"weight\":3.5,\"width\":2}},\"vehicle_type\":\"hgv\"},\"preference\":\"fastest\",\"radiuses\":[10,10,10,10],\"units\":\"m\"}"
     }
+  ],
+  "launcher_sha256": "a11747d358e2996b386d62dcf60044865c3c5cec814e6a1c843de1395efe28a3",
+  "request_hashes": [
+    "e8f26e0e53e215e3992d795c0d13fb098e9a70bc00a23fba5a61ee0a605b5d97",
+    "5c2d115f9dc5bf39bfdea0b62656b6372d6d75ccd69aabf8e7e1bffaae48d73c",
+    "7b11f6fd42a8f9278288082c8f721be597980e5881f6a090ec07a6dda3a1e5fb",
+    "cea9aeb2e6f400b771b444c987af9810fdd387fa0c59e57c53b0b84acb9e66e5",
+    "81d990e24b1d47997db99ed25dabf0e87f5858d6eacf1ac74deef73ad25c59e5",
+    "6b6fecca8eaaff5a72c2266c6ea218664021273fafe4ca03a164ab07182ff712",
+    "3cd7765435da9a91395c669e23a02d5753f920d98eb5653293fce4e33d24ccb1",
+    "fcea242b23a5b1e306aeb74aa6aeda8fa4cc34b925fb7d417cf9c4b71090d848"
   ]
 }
