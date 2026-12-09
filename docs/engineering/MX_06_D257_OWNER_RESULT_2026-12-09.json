@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "authority": "D-257",
+  "evidence": "OWNER_REPORTED_TERMINAL_SCREENSHOT",
+  "observed_date": "2026-12-09",
+  "reported": {
+    "task": "HEIGIT-ORDERED-TOUR-01",
+    "source_sha": "c749c0b7f78fe5524d2fba2856d6580305870693",
+    "code": "JOIN",
+    "disposition": "HELD",
+    "attempts_reserved_upper_bound": 4,
+    "validated_retained": 3,
+    "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "interpretation": {
+    "case_order_inferred_from_pinned_launcher": [
+      "ABA-2.2",
+      "ABA-3.5",
+      "ACA-2.2",
+      "ACA-3.5"
+    ],
+    "first_three": "OWNER_REPORTED_VALIDATED_AND_RETAINED",
+    "fourth": "JOIN_REJECTED_AT_C",
+    "last_four": "NOT_ATTEMPTED_BY_PINNED_SEQUENCE",
+    "actual_exact_request_count": "NOT_INDEPENDENTLY_MEASURED; four reserved upper bound",
+    "raw_rejected_response_retained": false,
+    "full_session": "HELD_TERMINAL_NO_REPLAY",
+    "independent_parity": "NOT_ESTABLISHED",
+    "production_admission": "HELD"
+  },
+  "additional_expenditure_zar": 0
+}
