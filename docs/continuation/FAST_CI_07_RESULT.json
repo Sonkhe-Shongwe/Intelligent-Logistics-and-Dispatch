@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "request_id": "FAST-CI-07",
+  "tested_head": "042d0528caba896c342d9947d7ee108a9552b187",
+  "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
+  "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
+  "run_id": 48301712427,
+  "job_id": 148295440745,
+  "conclusion": "failure",
+  "result": "FAIL",
+  "disposition": "FAIL_CONSUMED_VALIDATOR_SHADOWING",
+  "observed_markers": [
+    "FAST_CI_SOURCE 042d0528caba896c342d9947d7ee108a9552b187 tree=81b611be68e22b54c15ccd833af4906cc904f6f7 request=FAST-CI-07",
+    "D257_PROOF_SOURCE 042d0528caba896c342d9947d7ee108a9552b187 tree=b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
+    "Ran 15 tests in 0.335s",
+    "FAILED (failures=2, errors=2)"
+  ],
+  "diagnostic": "normalise assigned p to feature properties then reused p as a bridge probe tuple; summary lookup raised TypeError. Two direct errors and two downstream session failures. 11 tests passed; no live invocation or provider traffic, pins not emitted.",
+  "additional_expenditure_zar": 0
+}

@@ -36,7 +36,7 @@ foreach($name in $protected.Keys){
 Write-Output "FAST_CI_SOURCE $head tree=$actualTree request=$($request.request_id)"
 # D238/D240 focused validation: no restore, compile or application execution.
 # D257 focused offline Python proof validation, no provider or application invocation.
-if($Lane -ceq 'Fast' -and $request.request_id -ceq 'FAST-CI-07'){
+if($Lane -ceq 'Fast' -and $request.request_id -ceq 'FAST-CI-08'){
     if($request.proof_tree -cnotmatch '^[0-9a-f]{40}$'){throw 'D257_PROOF_TREE'}
     $actualProof=(& git rev-parse 'HEAD:proofs/m0')
     if($LASTEXITCODE -ne 0 -or $actualProof -cne $request.proof_tree){throw 'D257_PROOF_TREE'}

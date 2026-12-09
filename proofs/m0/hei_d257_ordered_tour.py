@@ -86,10 +86,10 @@ def normalise(i,raw,captured,h,t,m=None):
     opts=q['options'];r=dict(opts['profile_params']['restrictions']);r.setdefault('hazmat',False)
     need(opts.get('vehicle_type')=='hgv' and exact(r,expected['options']['profile_params']['restrictions']),'QUERY')
     need(x['type']=='FeatureCollection' and type(x['features']) is list and len(x['features'])==1,'RESPONSE')
-    f=x['features'][0];g=f['geometry'];p=f['properties'];coords=g['coordinates']
+    f=x['features'][0];g=f['geometry'];properties=f['properties'];coords=g['coordinates']
     need(f['type']=='Feature' and g['type']=='LineString' and type(coords) is list and 2<=len(coords)<=20000,'RESPONSE')
-    need(not p.get('warnings') and not x.get('warnings'),'WARNING')
-    path=list(map(h.xy,coords));indices=p['way_points'];segments=p['segments'];n=len(expected['coordinates'])
+    need(not properties.get('warnings') and not x.get('warnings'),'WARNING')
+    path=list(map(h.xy,coords));indices=properties['way_points'];segments=properties['segments'];n=len(expected['coordinates'])
     need(type(indices) is list and len(indices)==n and all(type(v) is int for v in indices) and indices[0]==0 and indices[-1]==len(path)-1 and all(a<b for a,b in zip(indices,indices[1:])),'SNAP')
     snaps=[math.dist(path[j],h.xy(k)) for j,k in zip(indices,expected['coordinates'])]
     need(max(snaps)<=10 and type(segments) is list and len(segments)==n-1,'SNAP')
@@ -115,8 +115,8 @@ def normalise(i,raw,captured,h,t,m=None):
             if case['height']==3.5:need(verdict=='AVOIDS','BRIDGE')
             elif case['sequence']=='ABA' or j==0:need(verdict=='TRAVERSES','BRIDGE')
             sign=1 if pair=='AB' else -1
-            for p in map(h.xy,h.PROBES[control//2][1:3]):
-                need(not any((b[0]-a[0])*sign<0 and min(a[0],b[0])<=p[0]<=max(a[0],b[0]) and h.point_segment(p,a,b)<=8 for a,b in zip(ps,ps[1:])),'BRIDGE')
+            for probe in map(h.xy,h.PROBES[control//2][1:3]):
+                need(not any((b[0]-a[0])*sign<0 and min(a[0],b[0])<=probe[0]<=max(a[0],b[0]) and h.point_segment(probe,a,b)<=8 for a,b in zip(ps,ps[1:])),'BRIDGE')
         else:verdict='NOT_CONTROL'
         controls.append(verdict);dist.append(dm);duration.append(ds)
         walked=0.;local=[offset]
@@ -125,7 +125,7 @@ def normalise(i,raw,captured,h,t,m=None):
         local[-1]=offset+dm*100
         need(all(a<b for a,b in zip(local,local[1:])),'METRIC')
         indices_mm.extend(local if j==0 else local[1:]);offset=local[-1]
-    need(sum(dist)==tenths(p['summary']['distance'],50000) and sum(duration)==tenths(p['summary']['duration'],86400),'METRIC')
+    need(sum(dist)==tenths(properties['summary']['distance'],50000) and sum(duration)==tenths(properties['summary']['duration'],86400),'METRIC')
     return dict(schema=1,index=i,case_id=case['id'],request_sha256=sha(body(i,m)),profile=expected['options']['profile_params']['restrictions'],
                 engine=engine,graph=graph,captured=captured,geometry=coords,way_points=indices,segment_distance_tenths=dist,
                 segment_duration_tenths=duration,cumulative_mm=indices_mm,snap_m=snaps,bridge_controls=controls,
@@ -263,7 +263,16 @@ class Tests(unittest.TestCase):
         h,t,p=deps();m=manifest();q=parse(body(i,m));q['profile']='driving-hgv';a,b=q['coordinates'][:2]
         if i==0:legs=[[a,*map(list,h.PROBES[0]),b],[b,*map(list,h.PROBES[1]),a]]
         elif i==1:legs=[[a,[18.468,-34.105],[18.470,-34.105],b],[b,[18.471,-34.106],[18.471,-34.104],[18.468,-34.104],a]]
-        else:raise ValueError('fixture')
+        else:
+            # Mock paths only: deliberately different north-side turns at each
+            # waypoint, plus the fixed eastbound low AB bridge control.
+            legs=[]
+            seq=m['cases'][i]['sequence']
+            for j,(start,end) in enumerate(zip(q['coordinates'],q['coordinates'][1:])):
+                if i%2==0 and seq[j:j+2]=='AB':
+                    legs.append([start,*map(list,h.PROBES[0]),end])
+                else:
+                    legs.append([start,[18.4665+j*.002,-34.1045-j*.0002],end])
         coords=[];indices=[0];segments=[]
         for j,leg in enumerate(legs):
             coords.extend(leg if j==0 else leg[1:]);indices.append(len(coords)-1)
@@ -275,10 +284,14 @@ class Tests(unittest.TestCase):
         h,t,_=deps()
         return normalise(i,canonical(self.fixture(i) if x is None else x),'2026-12-09T05:00:00Z',h,t)
     def test_available_geometry(self):
-        for i in (0,1):
-            r=self.record(i);self.assertEqual(r['bridge_controls'],['TRAVERSES']*2 if i==0 else ['AVOIDS']*2)
-            self.assertEqual(r['cumulative_mm'][-1],sum(r['segment_distance_tenths'])*100)
-            self.assertEqual(r['way_points'][-1],len(r['geometry'])-1)
+        for i in range(8):
+            with self.subTest(i=i):
+                r=self.record(i)
+                self.assertEqual(len(r['segment_distance_tenths']),len(manifest()['cases'][i]['sequence'])-1)
+                self.assertEqual(r['cumulative_mm'][-1],sum(r['segment_distance_tenths'])*100)
+                self.assertEqual(r['way_points'][-1],len(r['geometry'])-1)
+                self.assertTrue(all(a<b for a,b in zip(r['cumulative_mm'],r['cumulative_mm'][1:])))
+                if i in (0,1):self.assertEqual(r['bridge_controls'],['TRAVERSES']*2 if i==0 else ['AVOIDS']*2)
     def test_response_reject(self):
         for name,mutate in (
             ('QUERY',lambda x:x['metadata']['query'].pop('continue_straight')),
@@ -312,6 +325,23 @@ class Tests(unittest.TestCase):
                 return dict(code='OK',record=r)
             r=sequence(Path(d),'a'*40,'synthetic',p,m,execute,lambda:0,lambda _:None,lambda:'2026-12-09T05:00:00Z')
             self.assertEqual((r['code'],r['attempts_reserved_upper_bound'],r['validated_retained']),('GRAPH',2,1))
+    def test_complete_session(self):
+        import tempfile
+        _,_,p=deps();m=manifest();clock=[0]
+        with tempfile.TemporaryDirectory() as d:
+            def sleep(n):clock[0]+=n
+            def execute(head,i,key,timeout):return dict(code='OK',record=self.record(i))
+            root=Path(d)
+            r=sequence(root,'a'*40,'synthetic',p,m,execute,lambda:clock[0],sleep,lambda:'2026-12-09T05:00:00Z')
+            self.assertEqual((r['code'],r['attempts_reserved_upper_bound'],r['validated_retained'],clock[0]),('OK',8,8,21))
+            self.assertEqual(len(list(root.glob('record-*.json'))),8)
+            self.assertNotIn('geometry',r)
+    def test_summary_reconciliation(self):
+        for i in range(8):
+            x=self.fixture(i)
+            properties=x['features'][0]['properties']
+            properties['summary']['duration']=round(properties['summary']['duration']+.1,1)
+            with self.assertRaisesRegex(ValueError,'METRIC'):self.record(i,x)
     def test_receipt_redaction(self):
         r=receipt('a'*40,'secret',1,0)
         self.assertEqual(r['code'],'UNKNOWN');self.assertNotIn('secret',str(r))

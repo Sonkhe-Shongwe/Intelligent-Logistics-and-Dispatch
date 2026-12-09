@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-FAST-CI07-REQUESTED",
-    "parent_sha": "8c4340b6251d13aae262c42c30bab40ba76af179",
+    "id": "MX06-D257-FAST-CI07-FAILURE-CORRECTED",
+    "parent_sha": "042d0528caba896c342d9947d7ee108a9552b187",
     "date": "2026-12-09",
-    "scope": "CI06 pre-test parser defect corrected; focused native Fast CI07 requested. No live provider traffic or score movement.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "CI07 failure consumed, validator properties/probe variable collision fixed; expanded all-eight synthetic response/session and exact totals tests, native verification pending. No provider traffic or acceptance change.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
-    "status": "VERIFICATION_PENDING",
+    "status": "SOURCE_READY",
     "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Reconcile exact FAST-CI-07 terminal job/logs, require D257_PROOF_SOURCE matching proof tree, native offline tests PASS, launcher SHA256 and eight unique request SHA256, D257_OFFLINE_PASS provider_requests=0 app_started=false. If pass, consume receipt and activate exact approved one-use manifest, no new approval needed; owner-local key/entitlement invocation required. If fail, fix relevant source, no provider traffic.",
+    "next_action": "Request changed-source focused Fast CI08 once; require native 17 methods PASS, all eight mocked positive paths and session, exact launcher/request pins and offline marker. No live operation before verified activation.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
@@ -215,7 +215,8 @@
       "Eight proposed bodies and upstream waypoint/segment precision checks prepared; no material approval inferred from next.",
       "Explicit D257 A/B approval recorded; distinct source and manifest prepared inactive.",
       "Focused Fast CI06 offline test branch and additional response/session/transport regressions prepared; no provider calls.",
-      "CI06 consumed failure before Python; corrected literal insertion into original PowerShell script, round-trip verified. No traffic."
+      "CI06 consumed failure before Python; corrected literal insertion into original PowerShell script, round-trip verified. No traffic.",
+      "CI07 consumed: 11/15 PASS, two errors and two downstream failures due to shadowed response dictionary. Renamed properties/probe, expanded all eight mock paths and full-session/summary checks. Native pending."
     ],
     "history": {
       "commit": "ddbcafd51578941ce40acb8a1c6ac4662676efa2",
@@ -538,7 +539,7 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "FAST-CI-07",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
@@ -565,7 +566,13 @@
       "tested_head": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
       "run_id": 48301366964
     },
-    "scope": "Corrected literal PowerShell focused branch; D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts."
+    "scope": "Corrected literal PowerShell focused branch; D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
+    "result": "FAIL",
+    "tested_head": "042d0528caba896c342d9947d7ee108a9552b187",
+    "run_id": 48301712427,
+    "job_id": 148295440745,
+    "receipt": "docs/continuation/FAST_CI_07_RESULT.json",
+    "disposition": "FAIL_CONSUMED_VALIDATOR_SHADOWING"
   },
   "integration_ci": {
     "authority": "D-218",
