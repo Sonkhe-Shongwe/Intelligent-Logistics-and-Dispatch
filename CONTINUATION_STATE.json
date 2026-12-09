@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-IC28-CONSUMED-END-STAGE-DECISION-BOUNDARY",
-    "parent_sha": "1ea862b638fb3b9fa3846b4d40efd9b95b8371cb",
+    "id": "MX06-ROUTING-FIRST-ORS-10-1-2-RESTRICTION-REVIEW",
+    "parent_sha": "bfeee9a141e40a609e095783e753182e8831ebcd",
     "date": "2026-12-09",
-    "scope": "IC28 exact notice evidence verified; bounded core developer-side verification consolidated; material routing, matched human, physical and release boundaries preserved.",
+    "scope": "Owner explicitly elects routing first, manual testing remains paused; exact new ORS v10.1.2 source review and conditional directions-derived cost feasibility documented.",
     "state": "HELD"
   },
   "phase": {
@@ -182,25 +182,25 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-CONSOLIDATED-END-STAGE-DECISION",
+    "id": "MX06-DIRECTIONS-FIRST-ADMISSION-GATES",
     "status": "HELD",
-    "scope": "No further unchanged CI. Consolidate remaining 7 original exits and 12 Pinnacle activities. Await explicit owner disposition of whether to resume one existing-core consolidated end-stage walkthrough under D246 temporary routing deferral or keep physical review paused pending materially new routing clearance. Separate baseline exception and release rights decisions remain held.",
-    "next_action": "Present decision-ready remaining-gate matrix; recommend existing-core end-stage read-only entry after owner explicitly elects resumption, or pursue only materially new cleared routing evidence if owner keeps pause. Do not infer consent from 'passed next'; do not replay consumed private operations. Before material commands reconcile actual latest safe state and explicit confirmation. No scope retirement, release, new provider or spending.",
+    "scope": "Routing-first research and preparation under D245/D155; new exact upstream restriction evidence, no current cleared engine/provider activation. Keep owner application tests paused.",
+    "next_action": "Obtain current no-billing Basic entitlement and binding terms/retention disposition without credentials; freeze independently evidenced SA HGV restriction controls and exact bounded directions proof proposal before separate activation. No default-profile replay, no public key/CI service traffic, no native wheel acquisition. If unresolved, hold live proof and pursue only material new candidate evidence.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_28_RESULT.json",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md#consolidated-end-stage-decision-boundary",
-      "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "docs/engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md",
       "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/DECISIONS.md"
+      "docs/engineering/MX_06_ROAD_ROUTING_AND_MOVEMENT_PREPARATION.md",
+      "docs/engineering/m0/P0_10_HEIGIT_ACCOUNT_RECEIPT_AND_PROOF_PROPOSAL.md",
+      "docs/specification/GEOSPATIAL_AND_R0_DIRECTIVE.md",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "IC28 exact first-attempt PASS: 23 files, 13 pinned packages, three archive notices/cache matches; historical DependencyModel exact 78041-byte hash recovered; SQLite declared LICENSE.txt identified; independent process/recovery/cleanup PASS.",
-      "IC27/IC28 comparison: 20 matching file hashes and three different application build outputs; no byte-for-byte reproducibility claim. Notice contents and embedded rights remain held.",
-      "No app source changes or new CI; developer-side current core package, browser, accessibility, recovery, scripted task and inventory evidence consolidated. Explicit remaining decision boundary; no acceptance change."
+      "Owner explicitly chose routing-first development with manual testing paused, all requirements and strict R0 preserved.",
+      "Valhalla 3.9.3 latest unchanged and PR6577 open. ORS v10.1.2 exact source inspected; matrix common conversion does not apply directions-specific profile/vehicle parameters. Direction-derived costs conditional recommendation, no hosted deployment inference.",
+      "Public plan/ToS reader remains unavailable; historical Basic entitlement not current. No service execution, acquisition, code change or CI; no score movement."
     ],
     "history": {
-      "commit": "1ea862b638fb3b9fa3846b4d40efd9b95b8371cb",
+      "commit": "bfeee9a141e40a609e095783e753182e8831ebcd",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

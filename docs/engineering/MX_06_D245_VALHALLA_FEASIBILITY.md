@@ -44,3 +44,6 @@ D246 approved temporary routing deferral to perform existing-core physical testi
 
 
 D246 follow-up: A1/A2 existing-core memory observations retained; remaining manual physical workload paused until end-stage per owner. No revised routing admission, scope or engine decision. Continue independent authorised automated development and material new routing evidence only.
+
+
+9 December: owner elects routing first; latest Valhalla unchanged and PR6577 unmerged. [Exact ORS v10.1.2 source review](MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md) identifies continuing custom matrix conversion gap and conditional directions-derived cost alternative. Live entitlement/rights and proof activation held. No owner application testing, new acquisition or CI.

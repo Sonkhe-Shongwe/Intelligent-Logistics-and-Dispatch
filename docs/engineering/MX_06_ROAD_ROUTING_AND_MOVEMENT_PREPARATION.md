@@ -37,3 +37,6 @@ Recommendation: seek specific authority for one bounded local Valhalla feasibili
 ## D245 approval and revised feasibility disposition
 
 Owner has approved bounded investigation; see [decision](../DECISIONS.md#d-245--bounded-valhalla-routing-feasibility-approved) and [exact current dossier](MX_06_D245_VALHALLA_FEASIBILITY.md). Native release still held, no acquisition/execution or provider traffic. Earlier proposal of Johannesburg city data is only suitable for a bounded regional engine proof, not existing FAC-01 to CUS-01 pair. Preserve national objective and independent source/physical acceptance. No repeated static acquisition or synthetic fixture churn.
+
+
+9 December routing-first sequencing: [exact upstream review](MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md). Conditional directions-derived directed costs proposed, no provider admission or actual route evidence. Preserve all requirements and existing synthetic-only fixtures; no additional fixture churn.

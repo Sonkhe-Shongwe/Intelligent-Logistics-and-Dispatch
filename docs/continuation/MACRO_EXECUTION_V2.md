@@ -62,3 +62,6 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 ## Sequential consolidation exercise
 
 [Package 01 stage register](DOCUMENT_CONSOLIDATION_PLAN.md) governs current work. Package 01 D1–D4 closed at bounded scope; CI10 and CI11 consumed PASS. Package 02 code/architecture/P/E audit now ready, with no source or acceptance change from Package 01. Earlier development queued, physical tests paused until end-stage. Use live state for latest receipts. All gates and score retained.
+
+
+9 December routing-first owner election: [MX-06 source review](../engineering/MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md) now routes conditional directions-derived cost feasibility; no live provider, native acquisition or owner test activation. All original/Pinnacle gates retained. No routine CI.
