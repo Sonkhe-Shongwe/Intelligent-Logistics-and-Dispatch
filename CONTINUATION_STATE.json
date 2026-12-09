@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-AUDIT-2026-12-09-HEALTH-CI12",
-    "parent_sha": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
+    "id": "DOC-AUDIT-2026-12-09-HEALTH-CI13",
+    "parent_sha": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
     "date": "2026-12-09",
-    "scope": "Core documentation consolidation, registers/directive alignment and all 106 requirement mappings verified; exact document health CI12 requested; application task unchanged.",
+    "scope": "CI12 terminal structural failure consumed; four historical proof links and five query-example false positives corrected; CI13 exact verification requested. Application task unchanged.",
     "state": "HELD"
   },
   "phase": {
@@ -495,19 +495,19 @@
   "documentation_ci": {
     "authority": "D-216",
     "status": "REQUESTED",
-    "request_id": "DOCUMENT-HEALTH-CI-12",
+    "request_id": "DOCUMENT-HEALTH-CI-13",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
     "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
     "additional_expenditure_zar": 0,
-    "basis": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
-    "scope": "9 December live-document consolidation: full-tree structural/semantic health, 106 original requirements and historical P0; no application source changes, logs only.",
+    "basis": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
+    "scope": "Correct four historical proof-file links and five query-example link-parser false positives; full structural and narrow semantic audit after CI12 terminal failure; documentation only, no provider or product execution.",
     "previous": {
-      "commit": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
+      "commit": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/documentation_ci"
     },
-    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_11_RESULT.json",
+    "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_12_RESULT.json",
     "eligibility": {
       "repository_visibility": "public",
       "standard_runner": "ubuntu-24.04",

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "request_id": "DOCUMENT-HEALTH-CI-12",
+  "tested_head": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
+  "run_id": 48292783142,
+  "job_id": 148264310017,
+  "run_attempt": 1,
+  "result": "FAIL",
+  "conclusion": "failure",
+  "observed_markers": [
+    "PASS negative fixture: duplicate reference rejected",
+    "PASS negative fixture: invalid P0 points rejected",
+    "PASS semantic: 18/20; 90/100; 4 task references",
+    "Checked 1070 tracked files, 3169 internal file links, 106 requirements."
+  ],
+  "failures": [
+    "FAIL: Broken file link: docs/engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md -> -34.11578,18.457,-34.09683,18.48119",
+    "FAIL: Broken file link: docs/engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md -> -34.11578,18.457,-34.09683,18.48119",
+    "FAIL: Broken file link: docs/engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md -> -34.11578,18.457,-34.09683,18.48119",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> -34.1072,18.4678,-34.1061,18.4698",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> -34.1072,18.4678,-34.1061,18.4698",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> ../../../proofs/m0/hei_h02_offline.py",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> ../../../proofs/m0/hei_h02_proof.py",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> ../../../proofs/m0/hei_h02_live.py",
+    "FAIL: Broken file link: docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md -> ../../../proofs/m0/hei_h02_activation.json"
+  ],
+  "disposition": "TERMINAL_CONSUMED_DOCUMENT_LINK_CORRECTIONS",
+  "tracked_files": 1070,
+  "relative_links": 3169,
+  "requirements": 106,
+  "source_change": false,
+  "additional_expenditure_zar": 0
+}

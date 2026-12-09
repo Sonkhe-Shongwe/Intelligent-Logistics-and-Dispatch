@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "request_id": "DOCUMENT-HEALTH-CI-12",
+  "request_id": "DOCUMENT-HEALTH-CI-13",
   "authority": "D-216",
-  "basis": "36045e1d0acf7a5d82882feb11da20476d8ed2d5",
-  "scope": "9 December live-document consolidation: full-tree structural/semantic health, 106 original requirements and historical P0; no application source changes, logs only.",
+  "basis": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
+  "scope": "Correct four historical proof-file links and five query-example link-parser false positives; full structural and narrow semantic audit after CI12 terminal failure; documentation only, no provider or product execution.",
   "runner": "ubuntu-24.04",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-  "expected": "Actual first-attempt run and negative fixture rejections, logs only",
-  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_11_RESULT.json"
+  "expected": "First attempt full-tree structural and semantic checks, both negative fixtures; logs only",
+  "previous_receipt": "docs/continuation/DOCUMENT_HEALTH_CI_12_RESULT.json"
 }
