@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-ROAD-PLAN-PREPARATION-SOURCE",
-    "parent_sha": "49feceeffda26fda2f391d3b0990bd8583e916b7",
+    "id": "MX06-D259-BROWSER-CI103-REQUESTED",
+    "parent_sha": "84b871536b481e08bffe632bfb80903d67b044b0",
     "date": "2026-12-09",
-    "scope": "D259 adoption and zero-delta baseline; first isolated catalogue, whole-tour exact-unit binding and cross-mode conflict preparation. Native 11 grouped checks pending; no acceptance change.",
-    "state": "SOURCE_READY"
+    "scope": "D259 adopted; isolated source with full fictional profile envelope and exact tour binding, native verification requested. No operational admission or score change.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D259-ISOLATED-ROAD-PLAN",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D259 isolated road-mode implementation; exact adopted criterion OPEN.",
-    "next_action": "Verify exact changed source with one existing eligible Browser CI103, require D259_ROAD_PLAN_PREPARATION_PASS groups=11 operational_admission=false plus retained native checks. Then implement independent complete frozen reference oracle and shared transaction seam in disposable DB; no provider traffic, operational migration, admission or manual tests.",
+    "next_action": "Reconcile exact BROWSER-CI-103 native compilation, D259_ROAD_PLAN_PREPARATION_PASS groups=11 operational_admission=false and retained regression markers. Consume once; then independent complete frozen reference oracle and shared transaction seam on disposable DB. No provider traffic, operational migration, production admission or manual testing.",
     "read": [
       "docs/engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md",
       "docs/engineering/MX_06_D258_FLEET_SITE_PROPOSAL.json",
@@ -636,12 +636,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-102",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-103",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "72096cd85fee25a2e980426ab2b39fb1d1212116",
-    "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
+    "source_basis": "84b871536b481e08bffe632bfb80903d67b044b0",
+    "source_tree": "3e48a360ae50fb2f80daed6096792bf1088cbe7d",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -651,25 +651,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "72096cd85fee25a2e980426ab2b39fb1d1212116",
+      "commit": "84b871536b481e08bffe632bfb80903d67b044b0",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-101",
-      "receipt": "docs/continuation/BROWSER_CI_101_RESULT.json",
+      "request_id": "BROWSER-CI-102",
+      "receipt": "docs/continuation/BROWSER_CI_102_RESULT.json",
       "result": "PASS",
-      "tested_head": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
-      "run_id": 48295341252
+      "tested_head": "a3f67559049a804174ea48beec54e68ce33a30ba",
+      "run_id": 48296975104
     },
-    "scope": "Bounded synthetic revision history and committed next-leg start, 16 native JS assertions and seven managed groups, compact cumulative revision events, retained CI101 compile, reroute and browser/HTTP regression. No actual private records or provider traffic.",
-    "result": "PASS",
-    "tested_head": "a3f67559049a804174ea48beec54e68ce33a30ba",
-    "run_id": 48296975104,
-    "job_id": 148278898084,
-    "receipt": "docs/continuation/BROWSER_CI_102_RESULT.json",
-    "disposition": "PASS_CONSUMED_BOUNDED_SYNTHETIC_REVISION_HISTORY",
-    "artifacts": 0
+    "scope": "D259 isolated adopted fleet/site catalogue, exact-unit whole-tour cost and synthetic plan binding, cross-mode conflict screening; 11 native grouped checks, retained browser and managed regression. No operational migration, provider traffic or private records."
   },
   "milestone_ci": {
     "authority": "D-220",

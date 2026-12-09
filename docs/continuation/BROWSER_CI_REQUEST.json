@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-102",
-  "source_basis": "72096cd85fee25a2e980426ab2b39fb1d1212116",
-  "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
-  "scope": "Bounded synthetic revision history and committed next-leg start, 16 native JS assertions and seven managed groups, compact cumulative revision events, retained CI101 compile, reroute and browser/HTTP regression. No actual private records or provider traffic.",
+  "request_id": "BROWSER-CI-103",
+  "source_basis": "84b871536b481e08bffe632bfb80903d67b044b0",
+  "source_tree": "3e48a360ae50fb2f80daed6096792bf1088cbe7d",
+  "scope": "D259 isolated adopted fleet/site catalogue, exact-unit whole-tour cost and synthetic plan binding, cross-mode conflict screening; 11 native grouped checks, retained browser and managed regression. No operational migration, provider traffic or private records.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
