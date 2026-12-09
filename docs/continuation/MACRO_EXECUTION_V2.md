@@ -77,3 +77,5 @@ Public HeiGIT plan/terms text supplied by owner and [reconciled](../engineering/
 
 
 Owner confirms active free Basic and >=4 Directions; [H02 contract](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md) records geographic reference and exact source request shape. Independent approach geometry and scoped proof held. No repeat account request unless stale, no manual application testing or traffic.
+
+H02 read-only reference access review: ODbL and Overpass policy verified; bounded geometry URL inaccessible to reader, municipal terms unresolved. [H02 contract](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md) records one narrow public-data browser fallback, not application testing or routing activation. No live Directions, CI or credit; no unchanged reader replay.

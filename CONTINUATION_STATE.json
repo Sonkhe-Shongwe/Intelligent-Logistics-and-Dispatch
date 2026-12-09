@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-H02-ACCOUNT-CONFIRMED-GEOMETRY-ANCHOR-CONTRACT",
-    "parent_sha": "e50e5a4ef517d1d3cc542f7c76fe133f27392154",
+    "id": "MX06-H02-READ-ONLY-GEOMETRY-ACCESS-HELD",
+    "parent_sha": "24002d8687183432ba91f2f8c524d34d85384b1c",
     "date": "2026-12-09",
-    "scope": "Owner confirms existing free entitlement and >=4 directions; published heritage bridge reference point, municipal centreline source metadata and exact source request contract reviewed; approach geometry, dataset terms and live proof held.",
+    "scope": "OSM licence and read-only service policy verified; bounded road/rail inspection URL inaccessible to reader, municipal specific terms remain unresolved. Exact approaches and live proof held.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX06-H02-INDEPENDENT-APPROACH-GEOMETRY",
     "status": "HELD",
     "scope": "Owner account prerequisite met at stated time. Obtain narrow independently licensed road-level geometry/approach evidence, freeze exact endpoints/radii/oracle and scoped transient inspection before distinct live proof approval. Preserve all requirements and paused manual testing.",
-    "next_action": "Resolve exact approach geometry via lawful bounded public map-way or municipal centreline inspection with applicable dataset terms; no bulk acquisition. Freeze coordinates, direction, radii and independent crossing oracle, then adapt existing proof transport without replay and request separate live approval. Do not re-request public plan/terms or account confirmation unless stale at actual invocation. No live provider traffic or owner application testing.",
+    "next_action": "Obtain readable narrow road/rail way geometry from public ODbL reference, preferably a single owner-browser read-only Overpass export if automated reader remains inaccessible. No account/key or application testing. Validate way identity, direction, road/rail grade separation, continuity and snap precision; freeze exact endpoints/radii/oracle; review transient rights and adapt transport before separate live approval. Do not repeat unchanged failed reader requests or request public plans/account confirmation unless stale at invocation.",
     "read": [
       "docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md",
       "docs/engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md",
@@ -209,10 +209,11 @@
       "Conditional limited versioned reuse appears compatible under licence, no explicit cache expiry in text; no blanket retention/redistribution rights or activation. H02 exact independent geometry remains held. No application source, live traffic, CI or acceptance change.",
       "Owner confirms Basic active, no billing/payment/trial/upgrade, at least four Directions remaining. Entitlement documented at stated time, not independent account audit.",
       "Heritage indexed bridge coordinate -34.1066583333,18.4687972222 (reference only); City 2.5 m notice and centreline metadata corroborate location/topology source. City dataset-specific terms unreadable; actual approaches not frozen and no layer queries/download.",
-      "Exact ORS v10.1.2 source request keys/units/GeoJSON endpoint reviewed; proposed null-coordinate/radii body deliberately non-executable, ordered crossing oracle and stop rules retained. OSM way-ID hosted availability uncertain; not sole oracle. No code, CI, live calls or score movement."
+      "Exact ORS v10.1.2 source request keys/units/GeoJSON endpoint reviewed; proposed null-coordinate/radii body deliberately non-executable, ordered crossing oracle and stop rules retained. OSM way-ID hosted availability uncertain; not sole oracle. No code, CI, live calls or score movement.",
+      "OSMF copyright and API policy directly read: ODbL attribution/share-alike; editing API is not intended for read-only projects. Overpass public read-only manual directly read, one-off small inspection permitted within fair use, no production dependency. Bounded named-road/rail geometry URL inaccessible to reader; no returned geometry or confirmed server execution. Municipal centreline metadata still references unreadable amended terms. No routing traffic, map/graph acquisition, application change, CI or acceptance. Owner-browser one-off public-data read is fallback only."
     ],
     "history": {
-      "commit": "e50e5a4ef517d1d3cc542f7c76fe133f27392154",
+      "commit": "24002d8687183432ba91f2f8c524d34d85384b1c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
