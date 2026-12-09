@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "request_id": "FAST-CI-06",
+  "tested_head": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
+  "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
+  "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
+  "run_id": 48301366964,
+  "job_id": 148294229425,
+  "conclusion": "failure",
+  "result": "FAIL",
+  "disposition": "FAIL_CONSUMED_POWERSHELL_PARSE_BEFORE_TESTS",
+  "diagnostic": "PowerShell parser error line 41: JS string replacement interpreted dollar-apostrophe regex suffix as replacement macro, duplicating original script tail. No Python, app or provider execution.",
+  "additional_expenditure_zar": 0
+}
