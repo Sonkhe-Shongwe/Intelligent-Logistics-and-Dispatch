@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-94",
-  "source_basis": "5126a4a2857052e4eca8f79d547b3392babe94e1",
-  "source_tree": "c9b618e5a2bd4f8ae3479f6f3543f529c8cde0cf",
-  "scope": "D248 native Node retained and 41 new assertions, compiled managed directed routing preparation 10 grouped fixture checks, existing synthetic browser/server regression. No active road provider, new dependency, persistence, owner testing or acceptance claim.",
+  "request_id": "BROWSER-CI-95",
+  "source_basis": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
+  "source_tree": "ba9fe104fa3dc12e0b09e40d58fd116c8d1a478a",
+  "scope": "D249 ordered synthetic plan content binding, JS 11 additional assertions, managed 6 additional groups, retained native browser/server regression. Private read-side Python filesystem test separately local; no private dataset or live network in CI.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }

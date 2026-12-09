@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D249-PRIVATE-REVIEW-PREPARED",
-    "parent_sha": "33c0d5a9d623d7b82ff5f6aebae8ca38a8708dd2",
+    "id": "MX06-D249-PRIVATE-REVIEW-CI95-REQUESTED",
+    "parent_sha": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
     "date": "2026-12-09",
-    "scope": "Owner pilot consumed, synthetic ordered binding prepared, private read-only journal reviewer 9/9 synthetic filesystem tests PASS; actual local record verification and native managed tests pending.",
-    "state": "READY"
+    "scope": "Private reviewer ready; exact synthetic ordered binding source frozen for existing CI95. Owner-local read-only result and native CI terminal evidence pending.",
+    "state": "CI_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,10 +182,10 @@
     ]
   },
   "task": {
-    "id": "MX06-D249-PRIVATE-REVIEW-AND-NATIVE-VERIFY",
-    "status": "READY",
+    "id": "MX06-D249-PRIVATE-REVIEW-AND-CI95",
+    "status": "CI_PENDING",
     "scope": "Bounded owner-reported live pilot success reconciled. Authorised provider-independent preparation and local pilot read-side validation only; no additional traffic, storage scope expansion, operational publication or manual application testing.",
-    "next_action": "Run read-only private review once against retained local dataset while 24h eligibility remains, return only sanitised count/status. No key, provider traffic, record writes or app testing. Reviewer normaliser integration and actual local files not verified by sandbox stub tests; HOLD/EXPIRED does not permit refresh. Independently verify native JS and managed ordered binding with existing authorised free CI after entitlement/active-lane checks. Maintain all admission and matrix parity gates.",
+    "next_action": "Reconcile CI95 exact source/run logs and consume native JS 11 additional assertions and managed 6 groups plus retained regression. Owner-local read-only review separately permitted once while 24h eligibility remains, using py -3 -B proofs/m0/hei_d249_pilot_review.py --review; return sanitised receipt only. No keys, network, writes, application testing, replay or renewal. If expiry or hold, preserve data and do not refresh. No acceptance credit until full criteria.",
     "read": [
       "proofs/m0/hei_d249_pilot_review.py",
       "src/LaPioche.Recovery/web/workspace-projections.js",
@@ -252,10 +252,11 @@
       "Owner screenshot at aedfce4 CANCELLED/HELD, reserved 0, retained 0; source owner() returns at non-START confirmation before task root creation, credential or sequence. No reason for cancellation or current entitlement confirmation inferred. Reconciled as prestart only; first actual execution remains authorised conditional on owner confirmation, not replay of claimed operation. No live requests, records, source or score changes.",
       "Owner Windows console screenshot at exact 3cd7214 shows START, OK/REVIEW_REQUIRED, reserved 12 and retained 12. Pinned sequence requires all six ordered arcs at each profile, matching graph, validation, exclusive write/readback, age completeness. Bounded owner-reported PASS; D249 consumed/disarmed. No remote private file/billing audit, independent cost parity, admission or score change.",
       "Added exact ordered plan content binding to synthetic JS preview (canonical content equality, not hash/authentication), SHA256 plan binding and immutable copied stop sequence in managed BoundPlan preparation; prior snapshot-only method remains synthetic-only for historic regression. Four independent authored synthetic cost totals for 3-node choices and 11 new JS assertions passed in adapted V8 runner, 129 total. Six managed grouped tests prepared, not compiled/run; no live data read or new CI. Private reader/actual independent matrix parity pending.",
-      "Read-only private reviewer added, exact Python sandbox 9/9 unittest methods PASS in 0.067s; SHA256 ae251763f691e6430481ace7a854bd4a6eefe40bbcec9452d0e1c378e4f45f16, blob 07abb6d12b52e9eb5cec921fe37427612ca73cdd. Actual temporary filesystem tests use injected fixture revalidator, not full pinned normaliser integration or actual private dataset. Checks exact journal, claims/receipt, canonical bytes, size/link, graph, time, eight in-memory itinerary totals and read-only behaviour. Actual CLI reconstructs retained fields for pinned normaliser/H02 structural revalidation; original live record digest ledger absent, no historical authenticity or independent matrix parity claim. No traffic or new records."
+      "Read-only private reviewer added, exact Python sandbox 9/9 unittest methods PASS in 0.067s; SHA256 ae251763f691e6430481ace7a854bd4a6eefe40bbcec9452d0e1c378e4f45f16, blob 07abb6d12b52e9eb5cec921fe37427612ca73cdd. Actual temporary filesystem tests use injected fixture revalidator, not full pinned normaliser integration or actual private dataset. Checks exact journal, claims/receipt, canonical bytes, size/link, graph, time, eight in-memory itinerary totals and read-only behaviour. Actual CLI reconstructs retained fields for pinned normaliser/H02 structural revalidation; original live record digest ledger absent, no historical authenticity or independent matrix parity claim. No traffic or new records.",
+      "Verified public repo, active existing browser workflow, queued/in_progress/waiting/pending/requested all zero; same-day verified free standard Windows runner terms retained. Requested BROWSER-CI-95 exact source once, no private records or network. Terminal evidence pending."
     ],
     "history": {
-      "commit": "33c0d5a9d623d7b82ff5f6aebae8ca38a8708dd2",
+      "commit": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -647,12 +648,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-94",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-95",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "5126a4a2857052e4eca8f79d547b3392babe94e1",
-    "source_tree": "c9b618e5a2bd4f8ae3479f6f3543f529c8cde0cf",
+    "source_basis": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
+    "source_tree": "ba9fe104fa3dc12e0b09e40d58fd116c8d1a478a",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -662,25 +663,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "5126a4a2857052e4eca8f79d547b3392babe94e1",
+      "commit": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-93",
-      "receipt": "docs/continuation/BROWSER_CI_93_RESULT.json",
+      "request_id": "BROWSER-CI-94",
+      "receipt": "docs/continuation/BROWSER_CI_94_RESULT.json",
       "result": "PASS",
-      "tested_head": "96ef7e8a59264262c65554b452c3d64dc33d6137",
-      "run_id": 48129216559
+      "tested_head": "c0ebef7861b02d17f81dfc0656f3d6aa6ee589b6",
+      "run_id": 48233702964
     },
-    "scope": "D248 native Node retained and 41 new assertions, compiled managed directed routing preparation 10 grouped fixture checks, existing synthetic browser/server regression. No active road provider, new dependency, persistence, owner testing or acceptance claim.",
-    "result": "PASS",
-    "tested_head": "c0ebef7861b02d17f81dfc0656f3d6aa6ee589b6",
-    "run_id": 48233702964,
-    "job_id": 148063515626,
-    "receipt": "docs/continuation/BROWSER_CI_94_RESULT.json",
-    "disposition": "PASS_CONSUMED_D248_PREPARATION",
-    "artifacts": 0
+    "scope": "D249 ordered synthetic plan content binding, JS 11 additional assertions, managed 6 additional groups, retained native browser/server regression. Private read-side Python filesystem test separately local; no private dataset or live network in CI."
   },
   "milestone_ci": {
     "authority": "D-220",
