@@ -132,3 +132,6 @@ D250 corrected browser readiness BROWSER-CI-98 requested once, verified public e
 
 
 D250 [CI98 terminal PASS](BROWSER_CI_98_RESULT.json) consumed: exact source, managed 11/HTTP 6/browser 9 synthetic preview groups, first-attempt Chrome target readiness and retained operational regression/cleanup. [Independent parity decision gate](../engineering/MX_06_POST_CI98_PARITY_GATE_2026-12-09.md) now routes material distribution/graph clearance and independent matrix evidence. No private dataset render, new traffic, broader retention, acquisition, unchanged CI, manual testing or credit. All E4/P3 exits retained.
+
+
+D251 owner approves bounded independent reference preparation; [design contract](../engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md) and non-executable manifest prepared. Exact CostMatrix selection/no relaxed pass, endpoint and boundary checks, relation completeness and 12 directed cells. D245 distribution/rights, graph and comparison prerequisites held. No acquisition/execution, live traffic, manual testing or credit.

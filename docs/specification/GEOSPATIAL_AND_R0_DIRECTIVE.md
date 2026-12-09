@@ -84,3 +84,6 @@ D249 [actual owner receipt](../engineering/MX_06_D249_OWNER_RESULT_2026-12-09.js
 D249 private read-side PASS at owner-reported scope and CI95 synthetic binding PASS consumed. [Post-pilot review](../engineering/MX_06_D249_POST_PILOT_ADMISSION_REVIEW_2026-12-09.md) is a proposal, no expansion of traffic, retention or production admission. Age eligibility must be checked at use; independent parity remains held.
 
 [D250](../DECISIONS.md#d-250--bounded-application-facing-private-routing-preview-approved) permits isolated application-facing private D249 preview only, subject to current rights and 24h age. [Source](../engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md); no additional traffic, persistence, production admission or acceptance.
+
+
+D251: bounded independent reference preparation approved, not provider/engine admission or graph acquisition. [Muizenberg reference contract](../engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md) preserves R0, attribution, restriction-aware completeness, comparison and all existing scope/retention holds. No new service, live execution or additional acceptance.

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D250-CI98-PASS-PARITY-HELD",
-    "parent_sha": "baf48dd0729e410f6cbc7f02e39aa100a7c6a350",
+    "id": "MX06-D251-REFERENCE-DESIGN-HELD",
+    "parent_sha": "e048b84f36e3fc325ea898309d1397c0e9ea895b",
     "date": "2026-12-09",
-    "scope": "CI98 terminal exact synthetic preview PASS consumed; independent matrix/production admission held, no replay.",
+    "scope": "D251 approved reference preparation, exact source and candidate graph/12-cell contract prepared; acquisition/execution prerequisites held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,16 +182,18 @@
     ]
   },
   "task": {
-    "id": "MX06-INDEPENDENT-PARITY-GATE",
+    "id": "MX06-D251-REFERENCE-CLEARANCE",
     "status": "HELD",
-    "scope": "D250 bounded private read-only preview verification complete at synthetic scope. Independent reference routing proof and production admission not authorised.",
-    "next_action": "Use post-CI98 parity decision gate. Seek only material new evidence for exact independent distribution clearance and a lawful complete bounded graph; no acquisition/execution/refresh/new traffic without specific authority. Preserve all E4/P3 criteria, D249 consumed journal, 24h preview eligibility and manual testing pause. No unchanged CI or repeated synthetic checks. If independently comparable reference unavailable, obtain explicit owner decision on equivalent criterion before any change; no automatic substitution.",
+    "scope": "D251 independent reference preparation authorised; design complete at bounded scope. No acquisition or live execution until safeguards satisfied.",
+    "next_action": "Review only materially new exact distribution/security/notice evidence and lawful bounded graph supplier/extent/size/retention. Resolve axle_count applicability and objective/precision tolerance policy before comparison. No held engine execution, graph acquisition, provider traffic, private-pilot refresh, manual testing or criterion revision. If cleared independent build unavailable, prepare scoped alternative decision without waiver.",
     "read": [
+      "docs/engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md",
+      "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
+      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
+      "docs/engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md",
       "docs/continuation/BROWSER_CI_98_RESULT.json",
       "docs/engineering/MX_06_POST_CI98_PARITY_GATE_2026-12-09.md",
-      "docs/engineering/MX_06_D250_INDEPENDENT_MATRIX_SOURCE_REVIEW_2026-12-09.md",
       "docs/engineering/MX_06_D250_PRIVATE_PREVIEW_2026-12-09.md",
-      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
       "docs/continuation/BROWSER_CI_97_RESULT.json",
       "src/LaPioche.Recovery/ci-shell-browser.mjs",
@@ -283,10 +285,11 @@
       "CI97 exact first attempt FAIL consumed: restore/compile 0 warnings/errors, retained JS and managed preview 11 pass; initial Chrome process alive and port file read, CHROME_START UNCLASSIFIED before shell tests, cleanup verified. HTTP/new preview not reached. Exact exception unavailable, readiness race only hypothesis. Added bounded same-process target polling, fixed error stages, diagnostic relay and mandatory exact successful preview marker in operational C# harness. JS syntax and 4 adapted V8 tests (transient/no page then ready, HTTP timeout, foreign endpoint rejection, process exit) passed using injected fake fetch/URL/until; real Chrome not run. No acceptance change.",
       "Verified public repository, active existing workflow, zero queued/in_progress/waiting/pending/requested runs. Same-day previously verified free standard Windows runner terms retained. CI98 exact corrected source requested once; terminal evidence pending.",
       "CI98 exact terminal run 48255470514 attempt 1 PASS consumed, job 148135983158, exact HEAD/root/application tree verified; restore/compile zero warnings/errors, native JS/managed 11/HTTP 6/browser 9 synthetic groups, five first-attempt target readiness, full retained server/browser regression and cleanup. No actual private preview, visual/physical/independent-process evidence or acceptance credit. CI97 cause remains unproven.",
-      "Prepared decision-ready independent matrix gate: scoped complete graph, distribution/rights clearance, exact profile/axle count, independent directed matrix and predeclared comparison policy; no new graph, traffic, acquisition, runtime changes or CI. Genuine material admission/verification boundary; no repeat. E4 0/5; original and overall unchanged."
+      "Prepared decision-ready independent matrix gate: scoped complete graph, distribution/rights clearance, exact profile/axle count, independent directed matrix and predeclared comparison policy; no new graph, traffic, acquisition, runtime changes or CI. Genuine material admission/verification boundary; no repeat. E4 0/5; original and overall unchanged.",
+      "D251 owner approves bounded reference preparation only. Exact Valhalla 3.9.3 config/algorithm/search filter and serializer source retrieved; explicit CostMatrix, no relaxed pass and profile/snap/warning gates. Osmium manual confirms restriction relations not complete by default. Candidate nested envelopes calculated and 12 directed profile cases checked; no actual graph extent sufficiency or independent matrix. Advisory detail API inaccessible, distribution holds retained. No acquisition, traffic, execution, CI, manual tests or score movement."
     ],
     "history": {
-      "commit": "baf48dd0729e410f6cbc7f02e39aa100a7c6a350",
+      "commit": "e048b84f36e3fc325ea898309d1397c0e9ea895b",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

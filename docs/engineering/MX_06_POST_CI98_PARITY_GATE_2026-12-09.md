@@ -24,3 +24,6 @@ Separate two questions: (1) an independently computed, restriction-aware directe
 ## Actual boundary
 
 All eligible current D250 synthetic browser/HTTP/managed checks are consumed. Further repeats cannot establish missing independent graph/engine evidence. Recommend the bounded independent reference approach above without criterion revision, but authorise neither acquisition nor execution yet; exact independent distribution security/rights and graph scope remain unresolved. Owner may authorise scoped next-stage clearance/graph preparation separately or elect temporary deferral; no intermediate app testing requested. R0 recorded; no billing audit, new CI, live routing, actual private-data rendering, visual review or physical verification. E4-01 through E4-05 remain OPEN, potential +7.20 overall pp, earned 0. Original P3 A/B remain partial, potential +5.217391 pp.
+
+
+D251 owner approval resolves preparation authority only. [Reference contract](MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md) supplies bounded candidate envelopes, source-level configuration and comparison gates. No acquisition or live execution authorised; all actual matrix/production/device gates remain open.

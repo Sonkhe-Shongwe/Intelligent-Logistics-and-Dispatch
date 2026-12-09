@@ -24,3 +24,6 @@ Exact Windows distribution remains held per [D245](MX_06_D245_VALHALLA_FEASIBILI
 
 
 [CI98 terminal receipt](../continuation/BROWSER_CI_98_RESULT.json) closes synthetic preview verification at its scope. [Post-CI98 parity gate](MX_06_POST_CI98_PARITY_GATE_2026-12-09.md) consolidates the next decision without authorising graph acquisition, held distribution execution, new traffic or criterion revision.
+
+
+D251 exact release configuration, search restriction filter and output serializer source review extends this evidence; see [reference contract](MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md). No executed matrix, current distribution clearance or revised criterion.

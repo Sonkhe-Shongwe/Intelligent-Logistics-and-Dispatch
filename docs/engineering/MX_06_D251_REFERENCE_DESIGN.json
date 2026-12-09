@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "authority": "D-251",
+  "status": "DESIGN_ONLY_HELD",
+  "execution_authorised": false,
+  "acquisition_authorised": false,
+  "source_pilot": {
+    "manifest": "proofs/m0/hei_d249_pilot_contract.json",
+    "ref": "e048b84f36e3fc325ea898309d1397c0e9ea895b",
+    "mode": "CONSUMED",
+    "reference_base": "2026-12-09T04:32:16Z"
+  },
+  "endpoint_ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "points_lon_lat": [
+    [
+      18.467992,
+      -34.1059306
+    ],
+    [
+      18.470195,
+      -34.1066855
+    ],
+    [
+      18.4689818,
+      -34.1061502
+    ]
+  ],
+  "proposed_envelopes": {
+    "units": "WGS84 degrees, west south east north",
+    "approximate_padding_km": [
+      1,
+      2
+    ],
+    "inner": [
+      18.457,
+      -34.11578,
+      18.48119,
+      -34.09683
+    ],
+    "outer": [
+      18.44601,
+      -34.12487,
+      18.49218,
+      -34.08774
+    ],
+    "coverage": "NOT_VERIFIED",
+    "automatic_expansion": false
+  },
+  "profile": {
+    "costing": "truck",
+    "height_m": [
+      2.2,
+      3.5
+    ],
+    "width_m": 2,
+    "length_m": 6,
+    "gross_t": 3.5,
+    "axle_load_t": 2,
+    "hazmat": false,
+    "axle_count": null,
+    "snap_cap_m": 10,
+    "high_control_exclusion_m": 25
+  },
+  "matrix": {
+    "algorithm": "costmatrix",
+    "allow_second_pass": false,
+    "time_dependent": false,
+    "diagonals": "SHAPE_ONLY",
+    "cases": [
+      {
+        "height_m": 2.2,
+        "arc": "AB"
+      },
+      {
+        "height_m": 2.2,
+        "arc": "BA"
+      },
+      {
+        "height_m": 2.2,
+        "arc": "AC"
+      },
+      {
+        "height_m": 2.2,
+        "arc": "CA"
+      },
+      {
+        "height_m": 2.2,
+        "arc": "BC"
+      },
+      {
+        "height_m": 2.2,
+        "arc": "CB"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "AB"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "BA"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "AC"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "CA"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "BC"
+      },
+      {
+        "height_m": 3.5,
+        "arc": "CB"
+      }
+    ],
+    "comparison_tolerances": null,
+    "unknown_or_relaxed": "HOLD"
+  },
+  "choices": {
+    "AB_RETURN": [
+      "AB",
+      "BA"
+    ],
+    "AC_RETURN": [
+      "AC",
+      "CA"
+    ],
+    "ABC_RETURN": [
+      "AB",
+      "BC",
+      "CA"
+    ],
+    "ACB_RETURN": [
+      "AC",
+      "CB",
+      "BA"
+    ],
+    "separate_return": "AB_RETURN + AC_RETURN"
+  },
+  "gates": {
+    "distribution": "HELD",
+    "graph_rights": "HELD",
+    "graph_completeness": "NOT_VERIFIED",
+    "axle_count": "UNRESOLVED",
+    "numeric_tolerances": "UNRESOLVED",
+    "private_pilot_currentness": "NOT_RECHECKED",
+    "actual_execution": "NOT_RUN"
+  },
+  "provider_requests": 0,
+  "acquired_assets": 0,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}
