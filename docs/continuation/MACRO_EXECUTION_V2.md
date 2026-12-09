@@ -59,3 +59,5 @@ D257 owner approves A/B; [ordered-tour execution preparation](../engineering/MX_
 D257 terminal [JOIN reconciliation](../engineering/MX_06_D257_JOIN_RECONCILIATION_2026-12-09.md): three actual validated owner-reported private records, four reserved upper bound, four cases not reached. Session consumed, no replay. Continue continuity-aware closure design, no new provider traffic or admission inferred.
 
 [Continuity-aware integration design](../engineering/MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md) identifies exact fleet/site and independent parity blockers; pursue acceptance-driven decisions rather than repeated pilots, no criterion waiver or operational activation.
+
+D258 approved preparation complete: [integrated design](../engineering/MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md) and [E4-02 proposal](../engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md). Exact adoption decisions held; independent actual time/coverage and operational rights remain required. No D257 replay.

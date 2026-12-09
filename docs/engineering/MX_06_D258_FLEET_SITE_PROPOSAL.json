@@ -1,0 +1,1738 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_OPERATIONAL",
+  "authority": "D-258 preparation only",
+  "source_basis": "65ff04de06bec91fa023b68320c3a171d57c9f9c",
+  "units": "kg/mm; display lat/lon distinct from routing lon/lat",
+  "scope": "expanded full source seed, not owner runtime DB; all identities preserved",
+  "profiles": [
+    {
+      "id": "FIC-RIGID-16-V1",
+      "payloadKg": 16000,
+      "tareKg": 10000,
+      "grossKg": 26000,
+      "heightMm": 4000,
+      "widthMm": 2500,
+      "lengthMm": 9000,
+      "axleCount": 3,
+      "axleUpperKg": [
+        8000,
+        9000,
+        9000
+      ],
+      "maxAxleKg": 9000,
+      "internalBoxMm": [
+        6000,
+        2400,
+        2400
+      ],
+      "configuration": "Solo powered vehicle",
+      "hazmat": "UNKNOWN_PER_LOAD",
+      "roadAdmission": "HELD",
+      "basis": "Authored fictional design values; not manufacturer, surveyed, measured or legal specifications"
+    },
+    {
+      "id": "FIC-RIGID-08-V1",
+      "payloadKg": 8000,
+      "tareKg": 6000,
+      "grossKg": 14000,
+      "heightMm": 3500,
+      "widthMm": 2300,
+      "lengthMm": 6500,
+      "axleCount": 2,
+      "axleUpperKg": [
+        6000,
+        8000
+      ],
+      "maxAxleKg": 8000,
+      "internalBoxMm": [
+        4200,
+        2100,
+        2100
+      ],
+      "configuration": "Solo powered vehicle",
+      "hazmat": "UNKNOWN_PER_LOAD",
+      "roadAdmission": "HELD",
+      "basis": "Authored fictional design values; not manufacturer, surveyed, measured or legal specifications"
+    },
+    {
+      "id": "FIC-VAN-12-V1",
+      "payloadKg": 1200,
+      "tareKg": 2300,
+      "grossKg": 3500,
+      "heightMm": 2600,
+      "widthMm": 2100,
+      "lengthMm": 5500,
+      "axleCount": 2,
+      "axleUpperKg": [
+        1500,
+        2000
+      ],
+      "maxAxleKg": 2000,
+      "internalBoxMm": null,
+      "configuration": "Solo powered vehicle",
+      "hazmat": "UNKNOWN_PER_LOAD",
+      "roadAdmission": "HELD",
+      "basis": "Authored fictional design values; not manufacturer, surveyed, measured or legal specifications"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "VEH-01",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "VEH-02",
+      "workspace": "W1",
+      "category": "Trailer",
+      "payloadKg": 28000,
+      "profile": null,
+      "seedAvailability": "Unavailable",
+      "hold": "Combination/towing/axle/load configuration unverified"
+    },
+    {
+      "id": "VEH-03",
+      "workspace": "W1",
+      "category": "Commercial van",
+      "payloadKg": 1200,
+      "profile": "FIC-VAN-12-V1",
+      "seedAvailability": "Inactive",
+      "hold": "Inactive; no existing truck cargo-box or eligibility contract"
+    },
+    {
+      "id": "VEH-04",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 8000,
+      "profile": "FIC-RIGID-08-V1",
+      "seedAvailability": "Maintenance"
+    },
+    {
+      "id": "VEH-05",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-001",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-002",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-003",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-004",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-005",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-006",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-007",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-008",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-009",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-010",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-011",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-012",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-013",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-014",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-015",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "NAT-TRK-016",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-001",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-002",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-003",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-004",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-005",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-006",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-007",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-008",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-009",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-010",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-011",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-012",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-013",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-014",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-015",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-016",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-017",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-018",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-019",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-020",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-021",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-022",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-023",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-024",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-025",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-026",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-027",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-028",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-029",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-030",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-031",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-032",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-033",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-034",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-035",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-036",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-037",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-038",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-039",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-040",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-041",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-042",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-043",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-044",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-045",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-046",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-047",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-048",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-049",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-050",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-051",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-052",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-053",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-054",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-055",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-056",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-057",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-058",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-059",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-060",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-061",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-062",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-063",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-064",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-065",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-066",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-067",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-068",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-069",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-070",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-071",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-072",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-073",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-074",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-075",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-076",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-077",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-078",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-079",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-080",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-081",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-082",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-083",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-084",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-085",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-086",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-087",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-088",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-089",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-090",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-091",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-092",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-093",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-094",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-095",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-096",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-097",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-098",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-099",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-100",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-101",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-102",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-103",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-104",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-105",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-106",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-107",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-108",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-109",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-110",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-111",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-112",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-113",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-114",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-115",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-116",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-117",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-118",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-119",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-120",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-121",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-122",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-123",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-124",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-125",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-126",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-127",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-128",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-129",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "SCL-TRK-130",
+      "workspace": "W1",
+      "category": "Truck",
+      "payloadKg": 16000,
+      "profile": "FIC-RIGID-16-V1",
+      "seedAvailability": "Available"
+    },
+    {
+      "id": "VEH-01",
+      "workspace": "W2",
+      "category": "Truck",
+      "payloadKg": 9000,
+      "profile": null,
+      "seedAvailability": "Available",
+      "hold": "Restricted workspace; no W1 mapping or provider exposure"
+    }
+  ],
+  "sites": [
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "FAC-01",
+      "province": "Gauteng",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -26.1,
+        28
+      ],
+      "displaySource": "Directory seed",
+      "proposedServiceId": "W1:Facility:FAC-01:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "FAC-02",
+      "province": "Mpumalanga",
+      "seedActive": false,
+      "displayCoordinateLatLon": null,
+      "displaySource": "Unknown",
+      "proposedServiceId": "W1:Facility:FAC-02:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "INACTIVE"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "FAC-03",
+      "province": "KwaZulu-Natal",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -29.87,
+        30.94
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:FAC-03:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "CUS-01",
+      "province": "Gauteng",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.78,
+        28.12
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:CUS-01:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "CUS-02",
+      "province": "Mpumalanga",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.48,
+        30.91
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:CUS-02:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "CUS-03",
+      "province": "KwaZulu-Natal",
+      "seedActive": false,
+      "displayCoordinateLatLon": null,
+      "displaySource": "Unknown",
+      "proposedServiceId": "W1:Customer:CUS-03:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "INACTIVE"
+    },
+    {
+      "workspace": "W2",
+      "kind": "Facility",
+      "id": "FAC-01",
+      "province": "Limpopo",
+      "seedActive": true,
+      "displayCoordinateLatLon": null,
+      "displaySource": "Unknown",
+      "proposedServiceId": "W2:Facility:FAC-01:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "RESTRICTED_WORKSPACE"
+    },
+    {
+      "workspace": "W2",
+      "kind": "Customer",
+      "id": "CUS-01",
+      "province": "Limpopo",
+      "seedActive": true,
+      "displayCoordinateLatLon": null,
+      "displaySource": "Unknown",
+      "proposedServiceId": "W2:Customer:CUS-01:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "RESTRICTED_WORKSPACE"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-001",
+      "province": "Eastern Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -33.85,
+        25.55
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-001:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-001",
+      "province": "Eastern Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -33.93,
+        25.66
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-001:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-002",
+      "province": "Free State",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -29.09,
+        26.18
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-002:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-002",
+      "province": "Free State",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -29.2,
+        26.27
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-002:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-003",
+      "province": "KwaZulu-Natal",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -29.58,
+        30.34
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-003:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-003",
+      "province": "KwaZulu-Natal",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -29.72,
+        30.51
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-003:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-004",
+      "province": "Limpopo",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -23.89,
+        29.42
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-004:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-004",
+      "province": "Limpopo",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -24.01,
+        29.52
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-004:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-005",
+      "province": "Mpumalanga",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.41,
+        30.95
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-005:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-005",
+      "province": "Mpumalanga",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.53,
+        31.05
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-005:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-006",
+      "province": "North West",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.66,
+        27.18
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-006:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-006",
+      "province": "North West",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -25.79,
+        27.32
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-006:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-007",
+      "province": "Northern Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -28.69,
+        24.7
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-007:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-007",
+      "province": "Northern Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -28.83,
+        24.83
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-007:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Facility",
+      "id": "NAT-FAC-008",
+      "province": "Western Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -33.87,
+        18.55
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Facility:NAT-FAC-008:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    },
+    {
+      "workspace": "W1",
+      "kind": "Customer",
+      "id": "NAT-CUS-008",
+      "province": "Western Cape",
+      "seedActive": true,
+      "displayCoordinateLatLon": [
+        -33.99,
+        18.69
+      ],
+      "displaySource": "Authored display coordinate",
+      "proposedServiceId": "W1:Customer:NAT-CUS-008:SERVICE-01",
+      "serviceCoordinateLonLat": null,
+      "arrivalApproach": null,
+      "departureApproach": null,
+      "turnEvidence": null,
+      "status": "UNVERIFIED_SERVICE_POINT"
+    }
+  ],
+  "checks": {
+    "sourceExpandedRows": 152,
+    "W1Powered": 150,
+    "W1Trailer": 1,
+    "W2Restricted": 1,
+    "profileCounts": [
+      148,
+      1,
+      1
+    ],
+    "siteRows": 24,
+    "W1ActiveSites": 20,
+    "verifiedRoadServicePoints": 0,
+    "staticDesignConsistency": "PASS; V8 arithmetic and key checks only"
+  },
+  "noAutomaticActivation": true
+}

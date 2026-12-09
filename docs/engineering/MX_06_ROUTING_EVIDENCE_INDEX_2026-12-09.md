@@ -32,3 +32,5 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [D257 actual ordered-tour receipt and JOIN reconciliation](MX_06_D257_JOIN_RECONCILIATION_2026-12-09.md): three validated owner-reported, fourth held, four not reached; consistent with bounded D256 pattern, not independent parity. Consumed, no replay. CI08 offline PASS retained.
 
 [Continuity-aware dispatch integration design](MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md): exact existing fleet/solver gaps, ordered eligibility, immutable plan binding, bounded coverage and independent E4-02 decision path; no admission or new traffic.
+
+[D258 integrated design](MX_06_D258_INTEGRATED_DESIGN_2026-12-09.md): full expanded source seed mapping, proposed profile/site and additive binding; [E4-02 equivalent acceptance](MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md) proposed, unchanged criterion and weight pending explicit adoption. No actual new evidence/traffic or score.
