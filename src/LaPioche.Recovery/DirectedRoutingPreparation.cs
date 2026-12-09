@@ -82,6 +82,35 @@ internal sealed class DirectedRoutingPreparation
             }
         }catch(OverflowException){return null;}
     }
+    // Immutable ordered preview binding. The original synthetic snapshot cannot
+    // authorise movement on another itinerary, even at the same committed distance.
+    internal BoundPlan? Bind(string id,string[] stops,int litresPer100,int priceCents)
+    {
+        if(!Token(id)||stops is null)return null;
+        var copy=(string[])stops.Clone();
+        var estimate=Estimate(copy,litresPer100,priceCents);
+        if(estimate is null)return null;
+        var fingerprint=Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
+            new {contract="directed-plan-v1",id,snapshot=Fingerprint,stops=copy,litresPer100,priceCents,estimate=estimate.Value}))).ToLowerInvariant();
+        return new BoundPlan(this,copy,estimate.Value,fingerprint);
+    }
+    internal sealed class BoundPlan
+    {
+        readonly DirectedRoutingPreparation snapshot;
+        readonly string[] stops;
+        internal DirectedEstimate Estimate {get;}
+        internal string Fingerprint {get;}
+        internal BoundPlan(DirectedRoutingPreparation snapshot,string[] stops,DirectedEstimate estimate,string fingerprint)
+        {
+            this.snapshot=snapshot;this.stops=(string[])stops.Clone();Estimate=estimate;Fingerprint=fingerprint;
+        }
+        internal DirectedMovement? Position(string fingerprint,int leg,long legMetres,long committedMetres)
+        {
+            if(fingerprint!=Fingerprint)return null;
+            var movement=snapshot.Position(stops,snapshot.Fingerprint,leg,legMetres,committedMetres);
+            return movement is null?null:movement with{Fingerprint=Fingerprint};
+        }
+    }
     internal DirectedMovement? Position(string[] stops,string fingerprint,int leg,long legMetres,long committedMetres)
     {
         if(fingerprint!=Fingerprint)return null;
@@ -130,5 +159,16 @@ internal static partial class CiSynthetic
         f.Points[1]=a;
         Need(snapshot.Position(["A","B"],snapshot.Fingerprint,0,300,300)?.Position==bendA,"DIRECTED_COPY_ISOLATION");
         Console.WriteLine("MX06_MANAGED_DIRECTED_PREPARATION_PASS groups=10");
+        var planStops=new[]{"A","B","A"};
+        var plan=snapshot.Bind("P",planStops,20,2201)??throw new InvalidOperationException("DIRECTED_PLAN");
+        var other=snapshot.Bind("P",["B","A","B"],20,2201)??throw new InvalidOperationException("DIRECTED_OTHER_PLAN");
+        Need(plan.Fingerprint!=other.Fingerprint&&plan.Fingerprint!=snapshot.Fingerprint,"DIRECTED_PLAN_ORDER");
+        Need(plan.Position(other.Fingerprint,0,100,100) is null&&other.Position(plan.Fingerprint,0,100,100) is null,"DIRECTED_WRONG_PLAN");
+        Need(plan.Position(plan.Fingerprint,1,700,1900)?.Position==bendB,"DIRECTED_BOUND_PROGRESS");
+        Need(snapshot.Bind("Q",planStops,20,2201)?.Fingerprint!=plan.Fingerprint&&snapshot.Bind("P",planStops,21,2201)?.Fingerprint!=plan.Fingerprint&&snapshot.Bind("P",planStops,20,2202)?.Fingerprint!=plan.Fingerprint,"DIRECTED_PLAN_INPUT");
+        Need(reordered?.Bind("P",planStops,20,2201)?.Fingerprint==plan.Fingerprint&&replacement?.Bind("P",planStops,20,2201)?.Fingerprint!=plan.Fingerprint,"DIRECTED_PLAN_SNAPSHOT");
+        planStops[0]="B";
+        Need(plan.Position(plan.Fingerprint,0,300,300)?.Position==bendA,"DIRECTED_PLAN_COPY");
+        Console.WriteLine("MX06_MANAGED_ORDERED_PLAN_BINDING_PASS groups=6");
     }
 }

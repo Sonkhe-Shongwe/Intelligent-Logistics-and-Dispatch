@@ -122,7 +122,7 @@ for(const change of [{graph:"G2"},{version:"2"},{capturedMs:999},{capturedMs:200
 assert.equal(p.routingSnapshot({...context,mode:"Live"},req,res),null);
 assert.equal(p.routingSnapshot(context,[ab,{...ba,origin:[29,-26]}],res),null);
 assert.equal(p.routingPlanPreview(context,req,res,stops,"R1",Number.MAX_SAFE_INTEGER,2200),null);
-const commit={id:"R1",version:"1",snapshotKey:"S1",graph:"G1",profileKey:p.routingProfileKey(profile),vehicle:"V1",assignmentVersion:1,tick:10,stage:"Paused",leg:1,legMetres:700,totalMetres:1900};
+const commit={planBinding:planned.planBinding,id:"R1",version:"1",snapshotKey:"S1",graph:"G1",profileKey:p.routingProfileKey(profile),vehicle:"V1",assignmentVersion:1,tick:10,stage:"Paused",leg:1,legMetres:700,totalMetres:1900};
 const progress=p.routingPreviewProgress(context,req,res,stops,"R1",200,2200,commit);
 assert.deepEqual(progress.position,[28.02,-26]);assert.equal(progress.metres,1900);assert.deepEqual(progress.completed.at(-1),progress.remaining[0]);
 for(const change of [{graph:"G2"},{snapshotKey:"S2"},{profileKey:"bad"},{totalMetres:1901},{legMetres:1501}]){
@@ -134,4 +134,27 @@ assert.equal(JSON.stringify([context,req,res,stops]),d248Before);
 assert.equal(p.routingCandidateBudget(Array(1),10,3,2),null);
 assert.equal(p.routingPlanPreview(context,req,res,stops,"R1",200,2201).fuelCostCents,1189);
 console.log("MX06_DIRECTIONS_PREPARATION_PASS assertions=41");
+
+// D249: exact ordered plan binding and independently authored synthetic cost oracle.
+const cc=[28.03,-26.01],ac=arc("A","C",ab.origin,cc),ca=arc("C","A",cc,ab.origin),bc=arc("B","C",ab.destination,cc),cb=arc("C","B",cc,ab.destination);
+const allReq=[ab,ba,ac,ca,bc,cb];
+const allRes=[resultAB,resultBA,response(ac,2400,240,[ac.origin,ac.destination],[0,2400]),response(ca,2100,210,[ca.origin,ca.destination],[0,2100]),response(bc,600,60,[bc.origin,bc.destination],[0,600]),response(cb,800,80,[cb.origin,cb.destination],[0,800])];
+const choices=[["A","B","A"],["A","C","A"],["A","B","C","A"],["A","C","B","A"]];
+const expectedCosts=[[2700,300,540,1188],[4500,450,900,1980],[3900,390,780,1716],[4700,500,940,2068]];
+const previews=choices.map(s=>p.routingPlanPreview(context,allReq,allRes,s,"P",200,2200));
+assert.deepEqual(previews.map(x=>[x.metres,x.seconds,x.fuelMl,x.fuelCostCents]),expectedCosts);
+assert.equal(new Set(previews.map(x=>x.planBinding)).size,4);
+const base=previews[2],bound={id:"P",version:"1",snapshotKey:"S1",graph:"G1",profileKey:p.routingProfileKey(profile),planBinding:base.planBinding,vehicle:"V1",assignmentVersion:1,tick:10,stage:"Paused",leg:0,legMetres:100,totalMetres:100};
+const move=(s=choices[2],records=allRes,c=bound,rate=200,price=2200,id="P")=>p.routingPreviewProgress(context,allReq,records,s,id,rate,price,c);
+assert.equal(move().metres,100);
+assert.equal(move(choices[3]),null);
+assert.equal(move(choices[2],allRes,{...bound,planBinding:undefined}),null);
+assert.equal(move(choices[2],allRes,bound,201),null);
+assert.equal(move(choices[2],allRes,bound,200,2201),null);
+assert.equal(move(choices[2],allRes,bound,200,2200,"Q"),null);
+const altered=allRes.map((x,i)=>i===0?{...x,points:[x.origin,[28.001,-25.99],x.destination]}:x);
+assert.equal(move(choices[2],altered),null);
+assert.equal(p.routingPlanPreview(context,[...allReq].reverse(),[...allRes].reverse(),choices[2],"P",200,2200).planBinding,base.planBinding);
+assert.equal(p.routingPlanPreview(context,allReq,allRes.slice(0,5),choices[2],"P",200,2200),null);
+console.log("MX06_ORDERED_PLAN_BINDING_PASS assertions=11");
 

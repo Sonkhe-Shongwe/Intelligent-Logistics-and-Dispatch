@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D249-PILOT-CONSUMED-OWNER-PASS",
-    "parent_sha": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
+    "id": "MX06-D249-ORDERED-PLAN-BINDING-PREPARED",
+    "parent_sha": "888a1b82e5f4536523b1a37db8b2a112179229db",
     "date": "2026-12-09",
-    "scope": "Owner receipt OK/12/12 reconciled to pinned source; pilot consumed/disarmed. Private records remain local; read-side verification and immutable itinerary binding next.",
-    "state": "RECONCILED"
+    "scope": "D249 consumed; synthetic ordered plan content binding and independently authored four-choice synthetic cost oracle prepared; adapted JS regression PASS, managed verification and private read-side pending.",
+    "state": "READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "MX06-D249-PRIVATE-READ-SIDE-AND-ITINERARY",
+    "id": "MX06-D249-PRIVATE-READ-SIDE-VERIFY",
     "status": "READY",
     "scope": "Bounded owner-reported live pilot success reconciled. Authorised provider-independent preparation and local pilot read-side validation only; no additional traffic, storage scope expansion, operational publication or manual application testing.",
-    "next_action": "Implement read-only private retained-record integrity/age validation and plan-specific ordered itinerary binding, synthetic verification and independent directed-cost control; use no network or credentials, no actual private data in Git/CI. Actual dataset owner-local, no raw record sharing; 24h expiry holds preview. Preserve matrix criterion and all wider gates.",
+    "next_action": "Implement read-only structural consistency, canonical record and journal checks, bridge/metrics revalidation and 24h eligibility for exact local D249 dataset; no network, raw data sharing or writes. Verify ordered binding and reader synthetic regressions using appropriate existing free CI after eligibility check. Managed binding currently source only; no new operational publication or admission. Local dataset validation separate from synthetic, independent matrix parity retained.",
     "read": [
+      "src/LaPioche.Recovery/web/workspace-projections.js",
+      "src/LaPioche.Recovery/workspace-projections.test.mjs",
+      "src/LaPioche.Recovery/DirectedRoutingPreparation.cs",
       "docs/engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json",
       "docs/engineering/MX_06_D249_PRESTART_CANCELLATION_2026-12-09.json",
       "proofs/m0/hei_d249_pilot_live.py",
@@ -246,10 +249,11 @@
       "Owner explicitly approves pilot A and B under documented conditions; D249 records both. Retrieved prior exact 70-way export from original user attachment (base 2026-12-09T04:32:16Z), checked Church Road way 228767698 segment nodes 745254347/13893652135: length 38.94m, midpoint (18.4689818,-34.1061502), nearest other mapped motor-road 19.47m, nearest existing point 94.34m, no explicit access/oneway/maxheight tag; north connection beyond export unknown. No extra Overpass query. Re-read OSM copyright, ODbL, OSMF terms and CC BY-SA; current provider page unreadable, same-day owner terms basis conditional, recheck at invocation. Twelve exact canonical body hashes computed in actual Python. Offline normalisation/age checks 5/5 actual methods PASS; source SHA256 4850b6a51fa689032559e5ffb18b86f75b6773c7cf7307ab4ff16e3de1759c61. No live or retention path, independent parity and itinerary binding still open.",
       "Distinct D249 launcher actual Linux offline 11/11 methods PASS, exact SHA256 da85d780d225532c50e8df2bf243c40fd80e9ae27a07f66901b50869c7de3900; pinned H02 proof/transport/offline files verified. Disposable real Git preflight PASS, first actual worker mocked exchange and duplicate claim denial, actual subprocess rejects wrong revision, dirty checkout denied, journal replay denied without key prompt. Synthetic 12 retained exclusive records, graph/quota/invalid record stop, symlink reject and key pipe checks. Watchdog timeout mocked for new wrapper; prior actual H02 timeout retained. No Windows pilot runtime, new network, live records, managed binding or independent cost parity. Owner-local current conditions and receipt pending.",
       "Owner screenshot at aedfce4 CANCELLED/HELD, reserved 0, retained 0; source owner() returns at non-START confirmation before task root creation, credential or sequence. No reason for cancellation or current entitlement confirmation inferred. Reconciled as prestart only; first actual execution remains authorised conditional on owner confirmation, not replay of claimed operation. No live requests, records, source or score changes.",
-      "Owner Windows console screenshot at exact 3cd7214 shows START, OK/REVIEW_REQUIRED, reserved 12 and retained 12. Pinned sequence requires all six ordered arcs at each profile, matching graph, validation, exclusive write/readback, age completeness. Bounded owner-reported PASS; D249 consumed/disarmed. No remote private file/billing audit, independent cost parity, admission or score change."
+      "Owner Windows console screenshot at exact 3cd7214 shows START, OK/REVIEW_REQUIRED, reserved 12 and retained 12. Pinned sequence requires all six ordered arcs at each profile, matching graph, validation, exclusive write/readback, age completeness. Bounded owner-reported PASS; D249 consumed/disarmed. No remote private file/billing audit, independent cost parity, admission or score change.",
+      "Added exact ordered plan content binding to synthetic JS preview (canonical content equality, not hash/authentication), SHA256 plan binding and immutable copied stop sequence in managed BoundPlan preparation; prior snapshot-only method remains synthetic-only for historic regression. Four independent authored synthetic cost totals for 3-node choices and 11 new JS assertions passed in adapted V8 runner, 129 total. Six managed grouped tests prepared, not compiled/run; no live data read or new CI. Private reader/actual independent matrix parity pending."
     ],
     "history": {
-      "commit": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
+      "commit": "888a1b82e5f4536523b1a37db8b2a112179229db",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

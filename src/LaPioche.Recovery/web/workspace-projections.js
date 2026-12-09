@@ -279,13 +279,17 @@ function routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceC
     if(!routingInt(metres)||!routingInt(seconds)||!routingInt(fuelProduct))return null;
     const fuelMl=Math.floor(fuelProduct/1000),costProduct=fuelMl*priceCentsPerLitre;
     if(!routingInt(costProduct)||!routingInt(costProduct+500))return null;
-    return {mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor((costProduct+500)/1000),
+    // Exact canonical content binding for the synthetic preview. This is not a cryptographic signature.
+    const planBinding=JSON.stringify(["directed-plan-v1",id,snapshot.profileKey,snapshot.snapshotKey,snapshot.version,snapshot.graph,
+        snapshot.legs.map(x=>[x.key,x.capturedMs,x.path.metres,x.path.seconds,x.path.points,x.path.cumulativeMetres]),
+        stops,fuelMlPerKm,priceCentsPerLitre,metres,seconds,fuelMl]);
+    return {planBinding,mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor((costProduct+500)/1000),
         itinerary:{id,version:snapshot.version,profileKey:snapshot.profileKey,snapshotKey:snapshot.snapshotKey,
             provenance:"Synthetic fixture",stops:[...stops],legs}};
 }
 function routingPreviewProgress(context,required,results,stops,id,fuelMlPerKm,priceCentsPerLitre,commit){
     const p=routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceCentsPerLitre);
-    if(!p||commit?.snapshotKey!==p.itinerary.snapshotKey||commit?.profileKey!==p.itinerary.profileKey||commit?.graph!==p.graph)return null;
+    if(!p||commit?.planBinding!==p.planBinding||commit?.snapshotKey!==p.itinerary.snapshotKey||commit?.profileKey!==p.itinerary.profileKey||commit?.graph!==p.graph)return null;
     const progress=fixtureItineraryProgress(p.itinerary,commit);
     return progress?{...progress,mode:p.mode,graph:p.graph,coverage:p.coverage}:null;
 }
