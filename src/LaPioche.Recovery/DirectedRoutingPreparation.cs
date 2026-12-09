@@ -44,6 +44,7 @@ internal sealed record DirectedMovement(DirectedPoint Position,long Metres,long 
 internal sealed record DirectedCargo(string Order,string Lot,long Dispatched,long Delivered,long Returned,long Onboard);
 internal sealed record DirectedPause(string Fingerprint,string Vehicle,long AssignmentVersion,long Tick,string Stage,int Leg,long LegMetres,long Metres,DirectedCargo[] Cargo);
 internal sealed record DirectedRevision(string PreviousVersion,string Version,DirectedPoint Position,DirectedPoint[] Completed,DirectedPoint[] Remaining,long CommittedMetres,long RemainingMetres,long TotalMetres,string[] OutstandingStops);
+internal sealed record DirectedRevisionHistory(DirectedRevision Current,DirectedRevision[] Transitions);
 
 // No API or persistence path accepts this class. It cannot admit actual provider data.
 // A snapshot owns copied fixture arrays; callers never receive references to those arrays.
@@ -142,10 +143,10 @@ internal sealed class DirectedRoutingPreparation
                 after.Leg!=0||after.LegMetres!=0||after.Metres!=0)return null;
             var oldLegs=snapshot.Select(stops);var newLegs=next.snapshot.Select(next.stops);
             if(oldLegs is null||newLegs is null||before.Leg<0||before.Leg>=oldLegs.Length||
-                before.LegMetres<=0||before.LegMetres>=oldLegs[before.Leg].Metres||
+                (before.LegMetres==0&&before.Leg==0)||before.LegMetres>=oldLegs[before.Leg].Metres||
                 previousVersion!=oldLegs[0].Version||newLegs[0].Version==previousVersion||
                 newLegs[0].Arc.Profile!=oldLegs[0].Arc.Profile||
-                stops.Contains(next.stops[0],StringComparer.Ordinal)||
+                (before.LegMetres==0?next.stops[0]!=stops[before.Leg]:stops.Contains(next.stops[0],StringComparer.Ordinal))||
                 !next.stops.Skip(1).SequenceEqual(stops.Skip(before.Leg+1),StringComparer.Ordinal)||
                 !SameCargo(before.Cargo,after.Cargo))return null;
             var a=Position(before.Fingerprint,before.Leg,before.LegMetres,before.Metres);
@@ -166,6 +167,32 @@ internal sealed class DirectedRoutingPreparation
                 return new(previousVersion,newLegs[0].Version,a.Position,completed.ToArray(),remaining,a.Metres,b.TotalMetres,
                     checked(a.Metres+b.TotalMetres),next.stops.Skip(1).ToArray());
             }catch(OverflowException){return null;}
+        }
+        // Bounded reconstruction; no trust in caller-provided accumulated distance.
+        internal DirectedRevisionHistory? RerouteHistory((DirectedPause Before,BoundPlan Next,string PreviousVersion,DirectedPause After)[] steps)
+        {
+            if(steps is null||steps.Length is <1 or >8)return null;
+            var initial=snapshot.Select(stops);
+            if(initial is null)return null;
+            var versions=new HashSet<string>(StringComparer.Ordinal){initial[0].Version};
+            var transitions=new List<DirectedRevision>();var completed=new List<DirectedPoint>();
+            BoundPlan current=this;DirectedPause? prior=null;long committed=0;
+            foreach(var step in steps){
+                if(step.Next is null||step.Before is null||step.After is null)return null;
+                if(prior is not null&&(step.Before.Tick<=prior.Tick||step.Before.Vehicle!=prior.Vehicle||
+                    step.Before.AssignmentVersion!=prior.AssignmentVersion||step.Before.Leg!=0||
+                    !SameCargo(prior.Cargo,step.Before.Cargo)))return null;
+                var revision=current.Reroute(step.Before,step.Next,step.PreviousVersion,step.After);
+                if(revision is null||!versions.Add(revision.Version))return null;
+                if(completed.Count>0&&DirectedStopJoin.Status(new[]{completed.ToArray(),revision.Completed})!="GeometryOnly")return null;
+                completed.AddRange(revision.Completed.Skip(completed.Count>0?1:0));
+                try{
+                    committed=checked(committed+revision.CommittedMetres);
+                    transitions.Add(revision with{CommittedMetres=committed,TotalMetres=checked(committed+revision.RemainingMetres)});
+                }catch(OverflowException){return null;}
+                current=step.Next;prior=step.After;
+            }
+            return new(transitions[^1] with{Completed=completed.ToArray()},transitions.ToArray());
         }
         static bool SameCargo(DirectedCargo[]? a,DirectedCargo[]? b)
         {
@@ -288,5 +315,27 @@ internal static partial class CiSynthetic
         Need(oldPlan.Reroute(pause,nextPlan,"1",nextPause with{Metres=1,LegMetres=1}) is null&&oldPlan.Reroute(pause with{LegMetres=700,Metres=1700},nextPlan,"1",nextPause) is null,"DIRECTED_REROUTE_BOUNDARY");
         Need(oldPlan.Position(pause.Fingerprint,1,300,1300)?.Position==anchor&&nextPlan.Position(nextPause.Fingerprint,0,0,0)?.Position==anchor&&revision is {PreviousVersion:"1",Version:"2"},"DIRECTED_REROUTE_HISTORY");
         Console.WriteLine("MX06_MANAGED_REROUTE_PASS groups=8");
+        // Committed next-leg start retains stop identity; arrival alone is held.
+        var boundaryPlan=Make(ctx2,["C-B","C-C","F-A"],second with{Snapshot="S2",Version="2"},last);
+        var boundaryPause=pause with{LegMetres=0,Metres=1000};
+        var boundaryAfter=nextPause with{Fingerprint=boundaryPlan.Fingerprint};
+        var boundary=oldPlan.Reroute(boundaryPause,boundaryPlan,"1",boundaryAfter);
+        Need(boundary is {CommittedMetres:1000,RemainingMetres:2000,TotalMetres:3000}&&boundary.Position==stopB,"DIRECTED_HISTORY_BOUNDARY");
+        Need(oldPlan.Reroute(boundaryPause,nextPlan,"1",nextPause) is null&&oldPlan.Reroute(boundaryPause with{Stage="At stop",Leg=0,LegMetres=1000},boundaryPlan,"1",boundaryAfter) is null,"DIRECTED_HISTORY_STOP_ID");
+        var ctx3=ctx with{Snapshot="S3",Version="3"};
+        var anchor2=new DirectedPoint(28.04,-25.99);
+        var detour2=Leg(ctx3,"ANCHOR2","C-C",450,60,[anchor2,new(28.05,-25.99),stopC],[0,100,450]);
+        var plan3=Make(ctx3,["ANCHOR2","C-C","F-A"],detour2,third with{Snapshot="S3",Version="3"});
+        var before3=nextPause with{Tick=20,LegMetres=100,Metres=100};
+        var after3=nextPause with{Tick=21,Fingerprint=plan3.Fingerprint};
+        var step1=(pause,nextPlan,"1",nextPause);var step2=(before3,plan3,"2",after3);
+        var history=oldPlan.RerouteHistory([step1,step2]);
+        Need(history is not null&&history.Current is {CommittedMetres:1400,RemainingMetres:1750,TotalMetres:3150}&&history.Current.Position==anchor2,"DIRECTED_HISTORY_DISTANCE");
+        Need(history is not null&&history.Transitions.Select(x=>x.CommittedMetres).SequenceEqual(new long[]{1300,1400})&&history.Current.Completed.SequenceEqual(new[]{start,corner,stopB,anchor,anchor2}),"DIRECTED_HISTORY_SHAPE");
+        Need(oldPlan.RerouteHistory([step1,(before3 with{Tick=16},plan3,"2",after3)]) is null&&oldPlan.RerouteHistory([step1,(before3 with{Leg=1},plan3,"2",after3)]) is null,"DIRECTED_HISTORY_TICK");
+        Need(oldPlan.RerouteHistory([step1,(before3 with{Cargo=[]},plan3,"2",after3 with{Cargo=[]})]) is null&&oldPlan.RerouteHistory([step1,(before3 with{Vehicle="V2"},plan3,"2",after3 with{Vehicle="V2"})]) is null,"DIRECTED_HISTORY_CUSTODY");
+        var cycle=Make(ctx,["ANCHOR2","C-C","F-A"],detour2 with{Snapshot="S1",Version="1"},third);
+        Need(oldPlan.RerouteHistory([step1,(before3,cycle,"2",after3 with{Fingerprint=cycle.Fingerprint})]) is null&&oldPlan.RerouteHistory([]) is null&&oldPlan.RerouteHistory(Enumerable.Repeat(step1,9).ToArray()) is null,"DIRECTED_HISTORY_BOUNDS");
+        Console.WriteLine("MX06_MANAGED_REROUTE_HISTORY_PASS groups=7");
     }
 }

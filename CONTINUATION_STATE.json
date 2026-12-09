@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-MANAGED-REROUTE-CI101-CONSUMED",
-    "parent_sha": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
+    "id": "MX06-REROUTE-HISTORY-SOURCE",
+    "parent_sha": "b5d9d00c37ecdca8d010d7c07a49990a0c84f61f",
     "date": "2026-12-09",
-    "scope": "Exact CI101 PASS consumed; native JS and managed synthetic reroute verified with retained direct reversal and browser regression. No source or acceptance change.",
-    "state": "VERIFIED"
+    "scope": "Bounded synthetic revision history and committed next-leg start; adapted V8 177 assertions PASS; seven managed groups source prepared, native verification pending. No acceptance change.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -184,9 +184,10 @@
   "task": {
     "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
     "status": "SOURCE_READY",
-    "scope": "Managed and native JS synthetic paused interior reroute verified; operational integration and actual admission remain held.",
-    "next_action": "Continue compatible E4-03/04 movement and versioned reroute integration; review repeated revision history and stop-boundary continuity against existing application contracts, preserve committed progress and cargo. No CI101 replay. Actual road admission, duration/parity, provider/device, material writes and manual/release remain held.",
+    "scope": "Bounded synthetic reroute history and committed next-leg start; no operational writes.",
+    "next_action": "Verify changed source via one existing eligible browser CI with exact source tree; require JS history 16, managed history 7 and retained regressions. Actual admission, duration/parity, provider/device, material writes, manual/release held.",
     "read": [
+      "docs/engineering/MX_06_REROUTE_HISTORY_2026-12-09.md",
       "docs/engineering/MX_06_MANAGED_REROUTE_2026-12-09.md",
       "docs/engineering/MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md",
@@ -200,10 +201,11 @@
       "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change.",
       "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending.",
       "CI100 PASS exact native reroute and direct reversal marker; consumed. Managed counterpart source prepared, pending compile.",
-      "CI101 PASS consumed: managed reroute 8 groups and native JS 19; direct reversal and retained HTTP/browser markers verified."
+      "CI101 PASS consumed: managed reroute 8 groups and native JS 19; direct reversal and retained HTTP/browser markers verified.",
+      "Bounded revision history and committed next-leg start source prepared; adapted V8 177 PASS, native pending."
     ],
     "history": {
-      "commit": "f4010cf935dcbee956fc10dcf3b956f5ffd386fc",
+      "commit": "b5d9d00c37ecdca8d010d7c07a49990a0c84f61f",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

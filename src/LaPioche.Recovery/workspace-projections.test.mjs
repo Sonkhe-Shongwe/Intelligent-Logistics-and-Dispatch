@@ -208,3 +208,34 @@ const gapLeg={...rerouteLeg,points:[[28.031,-25.99],[28.04,-25.99],[28.03,-26.01
 assert.equal(revise({...nextRoute,legs:[revisionPair(gapLeg),revisionPair(rerouteThird)]}),null);
 assert.equal(JSON.stringify([itinerary,committed,nextRoute,newCommit]),rerouteInput);
 console.log("MX06_REROUTE_JS_PASS assertions=19");
+
+ // At a committed next-leg start, preserve the actual stop identity. Arrival
+ // on the previous leg alone is not evidence of service completion.
+const boundaryLeg={...second,version:"2",snapshotKey:"S2"};
+const boundaryRoute={...nextRoute,stops:["C-B","C-C","F-A"],legs:[revisionPair(boundaryLeg),revisionPair(rerouteThird)]};
+const boundaryCommit={...committed,leg:1,legMetres:0,totalMetres:1000};
+const atBoundary=revise(boundaryRoute,newCommit,boundaryCommit);
+assert.deepEqual([atBoundary.committedMetres,atBoundary.remainingMetres,atBoundary.totalMetres],[1000,2000,3000]);
+assert.deepEqual(atBoundary.position,[28.02,-25.99]);
+assert.equal(revise(nextRoute,newCommit,boundaryCommit),null);
+assert.equal(revise(boundaryRoute,newCommit,{...boundaryCommit,stage:"At stop",leg:0,legMetres:1000}),null);
+const thirdLeg={...rerouteLeg,from:"ANCHOR2",version:"3",snapshotKey:"S3",metres:450,points:[[28.04,-25.99],[28.05,-25.99],[28.03,-26.01]],cumulativeMetres:[0,100,450]};
+const thirdRoute={...nextRoute,version:"3",previousVersion:"2",snapshotKey:"S3",stops:["ANCHOR2","C-C","F-A"],legs:[revisionPair(thirdLeg),revisionPair({...third,version:"3",snapshotKey:"S3"})]};
+const secondBefore={...newCommit,tick:20,legMetres:100,totalMetres:100};
+const secondAfter={...newCommit,version:"3",tick:21};
+const steps=[{before:committed,next:nextRoute,after:newCommit},{before:secondBefore,next:thirdRoute,after:secondAfter}];
+const historyInput=JSON.stringify([itinerary,steps]);
+const timeline=p.fixtureRerouteHistory(itinerary,steps);
+assert.deepEqual([timeline.committedMetres,timeline.remainingMetres,timeline.totalMetres],[1400,1750,3150]);
+assert.deepEqual(timeline.history.map(x=>[x.version,x.committedMetres]),[["2",1300],["3",1400]]);
+assert.deepEqual(timeline.completed,[...pos.completed,[28.04,-25.99]]);
+assert.deepEqual(timeline.completed.at(-1),timeline.remaining[0]);
+assert.equal(p.fixtureRerouteHistory(itinerary,[steps[0],{...steps[1],before:{...secondBefore,tick:16}}]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,[steps[0],{...steps[1],before:{...secondBefore,vehicle:"V2"},after:{...secondAfter,vehicle:"V2"}}]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,[steps[0],{...steps[1],before:{...secondBefore,cargo:[]},after:{...secondAfter,cargo:[]}}]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,[steps[0],{...steps[1],next:{...thirdRoute,version:"1"}}]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,[steps[0],{...steps[1],before:{...secondBefore,leg:1}}]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,[]),null);
+assert.equal(p.fixtureRerouteHistory(itinerary,Array(9).fill(steps[0])),null);
+assert.equal(JSON.stringify([itinerary,steps]),historyInput);
+console.log("MX06_REROUTE_HISTORY_JS_PASS assertions=16");

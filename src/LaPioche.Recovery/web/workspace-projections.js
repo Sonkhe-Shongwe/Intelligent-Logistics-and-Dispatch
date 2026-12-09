@@ -221,21 +221,30 @@ function fixtureRecoveryContinuity(itinerary,before,after){
     return b.assignmentVersion===a.assignmentVersion+(b.vehicle===a.vehicle?0:1);
 }
 
-// Read-only synthetic reroute at an interior paused position. Old committed
+// Read-only synthetic reroute at an interior or committed next-leg start. Old committed
 // progress is immutable; the new version starts at zero local metres. No writes.
 function fixtureRerouteContinuity(previous,before,next,after){
     const a=fixtureItineraryProgress(previous,before),b=fixtureItineraryProgress(next,after);
     if(!a||!b||before.stage!=="Paused"||after.stage!=="Paused"||
-        before.legMetres<=0||before.legMetres>=previous.legs[before.leg].path.metres||
+        (before.legMetres===0&&before.leg===0)||before.legMetres>=previous.legs[before.leg].path.metres||
         next.id!==previous.id||next.version===previous.version||next.previousVersion!==previous.version||
         next.profileKey!==previous.profileKey||b.leg!==0||b.metres!==0||
         b.tick<=a.tick||b.vehicle!==a.vehicle||b.assignmentVersion!==a.assignmentVersion)return null;
     const anchor=next.stops[0];
-    if(previous.stops.includes(anchor)||
+    if((before.legMetres===0?anchor!==previous.stops[before.leg]:previous.stops.includes(anchor))||
         JSON.stringify(next.stops.slice(1))!==JSON.stringify(previous.stops.slice(before.leg+1)))return null;
     // Require exact location and a non-retracing geometric join with executed path.
     if(routeJoinStatus([a.completed,b.remaining])!=="GeometryOnly")return null;
-    const cargoFacts=x=>{
+    const oldCargo=fixtureCargoFacts(before.cargo),newCargo=fixtureCargoFacts(after.cargo);
+    if(!oldCargo||!newCargo||JSON.stringify(oldCargo)!==JSON.stringify(newCargo)||
+        !Number.isSafeInteger(a.metres+b.totalMetres))return null;
+    return {id:a.id,previousVersion:a.version,version:b.version,tick:b.tick,
+        position:[...a.position],completed:a.completed,remaining:b.remaining,
+        committedMetres:a.metres,remainingMetres:b.totalMetres,totalMetres:a.metres+b.totalMetres,
+        outstandingStops:next.stops.slice(1),provenance:"Synthetic fixture"};
+}
+
+const fixtureCargoFacts=x=>{
         if(!Array.isArray(x)||Array.from(x).some(c=>!c||typeof c.order!=="string"||!c.order.trim()||
             typeof c.lot!=="string"||!c.lot.trim()||![c.dispatched,c.delivered,c.returned,c.onboard].every(n=>Number.isSafeInteger(n)&&n>=0)||
             c.dispatched!==c.delivered+c.returned+c.onboard))return null;
@@ -243,13 +252,33 @@ function fixtureRerouteContinuity(previous,before,next,after){
         if(new Set(keys).size!==keys.length)return null;
         return x.map(c=>JSON.stringify([c.order,c.lot,c.dispatched,c.delivered,c.returned,c.onboard])).sort();
     };
-    const oldCargo=cargoFacts(before.cargo),newCargo=cargoFacts(after.cargo);
-    if(!oldCargo||!newCargo||JSON.stringify(oldCargo)!==JSON.stringify(newCargo)||
-        !Number.isSafeInteger(a.metres+b.totalMetres))return null;
-    return {id:a.id,previousVersion:a.version,version:b.version,tick:b.tick,
-        position:[...a.position],completed:a.completed,remaining:b.remaining,
-        committedMetres:a.metres,remainingMetres:b.totalMetres,totalMetres:a.metres+b.totalMetres,
-        outstandingStops:next.stops.slice(1),provenance:"Synthetic fixture"};
+
+// Reconstruct a bounded revision history from validated transitions, never from
+// caller-supplied accumulated metres. Between revisions only first-leg progress
+// without custody/assignment changes is covered; stop service is not inferred.
+function fixtureRerouteHistory(initial,steps){
+    if(!initial||!Array.isArray(steps)||steps.length<1||steps.length>8)return null;
+    const versions=new Set([initial.version]),history=[],completed=[];
+    let current=initial,prior=null,committedMetres=0,last=null;
+    for(const step of steps){
+        if(!step||!step.next||!step.before||!step.after||versions.has(step.next.version))return null;
+        if(prior){
+            const a=fixtureCargoFacts(prior.cargo),b=fixtureCargoFacts(step.before.cargo);
+            if(!a||!b||JSON.stringify(a)!==JSON.stringify(b)||step.before.tick<=prior.tick||
+                step.before.vehicle!==prior.vehicle||step.before.assignmentVersion!==prior.assignmentVersion||
+                step.before.leg!==0)return null;
+        }
+        const revision=fixtureRerouteContinuity(current,step.before,step.next,step.after);
+        if(!revision||!Number.isSafeInteger(committedMetres+revision.committedMetres))return null;
+        if(completed.length&&routeJoinStatus([completed,revision.completed])!=="GeometryOnly")return null;
+        completed.push(...revision.completed.slice(completed.length?1:0));
+        committedMetres+=revision.committedMetres;
+        if(!Number.isSafeInteger(committedMetres+revision.remainingMetres))return null;
+        history.push({previousVersion:revision.previousVersion,version:revision.version,tick:revision.tick,
+            committedMetres,position:[...revision.position]});
+        versions.add(revision.version);current=step.next;prior=step.after;last=revision;
+    }
+    return {...last,completed,history,committedMetres,totalMetres:committedMetres+last.remainingMetres};
 }
 
 // D248: provider-independent, synthetic-only integration preparation.
@@ -344,5 +373,5 @@ function routingPreviewProgress(context,required,results,stops,id,fuelMlPerKm,pr
     return progress?{...progress,mode:p.mode,graph:p.graph,coverage:p.coverage}:null;
 }
 
-return Object.freeze({routeJoinStatus,fixtureRerouteContinuity,routingProfileKey,routingCandidateBudget,routingSnapshot,routingPlanPreview,routingPreviewProgress,fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+return Object.freeze({routeJoinStatus,fixtureRerouteContinuity,fixtureRerouteHistory,routingProfileKey,routingCandidateBudget,routingSnapshot,routingPlanPreview,routingPreviewProgress,fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();
