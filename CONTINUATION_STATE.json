@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-STOP-JOIN-GUARD-SOURCE",
-    "parent_sha": "5eb7460ab5b5dfc3069407739e572a7de5b67ac7",
+    "id": "MX06-STOP-JOIN-GUARD-CI99-REQUESTED",
+    "parent_sha": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
     "date": "2026-12-09",
-    "scope": "Application synthetic movement stop-join guard and read-only preview status implemented; V8 projection tests passed; managed/native browser pending.",
+    "scope": "Source guard published; V8 assertions pass; CI99 requested on exact source, terminal result pending.",
     "state": "HELD"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX06-STOP-JOIN-GUARD-CI",
     "status": "HELD",
     "scope": "Source implementation of conservative retrace/gap guard, arithmetic sums retained, geometry-only read-only private preview. Managed compilation and native browser verification pending.",
-    "next_action": "Verify changed source through one existing eligible R0 Browser CI, exact source tree, no concurrent run, logs only; reconcile terminal result before further edits. Retain no actual road admission or turn permission; E4-01/02 and E4-03/04 open. No private data, native Valhalla, acquisition, provider calls or owner manual tests.",
+    "next_action": "Reconcile exact BROWSER-CI-99 push run and terminal logs before source changes. Require native Node stop-join assertions=13, managed stop-join groups=4, private preview stop-join cases=1 and retained browser PASS. No repeat or owner test, no actual road admission, no private records or traffic.",
     "read": [
       "docs/engineering/MX_06_STOP_JOIN_APPLICATION_GUARD_2026-12-09.md",
       "src/LaPioche.Recovery/web/workspace-projections.js",
@@ -202,7 +202,8 @@
       "Exact supplied file re-opened and hash matched. Native Python topology diagnostic exit 0: 260 selected ways pre-height/node checks; 2.2m 255 ways/1809 directed edges, 3.5m 247 ways/1782 edges; all 12 endpoint reachability true, eight restricted ways excluded high, 3 of 4 explicit prohibited turns represented, fourth via outside. Incomplete bridge relation no present highway members, unresolved missing relevance. No actual costs, path crossing or parity; no app source, new CI, spending or acceptance.",
       "Native exact supplied gzip distance diagnostic exit 0, Dijkstra and separate synchronous Bellman-Ford 12/12 exact agreement, path-sum max residual 2.274e-13m, 3/3 projections within 10m, 12/12 planar boundary lower bounds, low four H02 crossings and high six avoidances. Arithmetic choice sums calculated; no route geometry, duration or external parity, omitted roads/profile/stop continuity remain. No app source, CI, new acquisition, spending or acceptance.",
       "Exact file native ordered-stop diagnostic: initial finiteness assertion revealed unreachable cases; corrected explicit no-path outcomes. Final 8/8 two-search agreement, 5 finite, 3 high C-return unreachable in model, 7 invalid joins, 4/4 synthetic assertions, legacy distance output byte-identical. Missing speed tags 181/255 and 173/247 active ways; no duration. No new acquisition/traffic, app source/CI, spending or acceptance. Next independent application guard review.",
-      "Synthetic movement join guard implemented in managed/JS, private read-only preview holds reversal marker. 142 V8 strict structural assertions passed including 13 new; managed 4 groups and browser reversal case not executed yet. No app operational writes/road admission, CI yet, spending or acceptance."
+      "Synthetic movement join guard implemented in managed/JS, private read-only preview holds reversal marker. 142 V8 strict structural assertions passed including 13 new; managed 4 groups and browser reversal case not executed yet. No app operational writes/road admission, CI yet, spending or acceptance.",
+      "CI99 requested once under existing public standard windows-2025 free lane, no active runs before request, logs only. Not yet verified."
     ],
     "history": {
       "commit": "5eb7460ab5b5dfc3069407739e572a7de5b67ac7",
@@ -599,12 +600,12 @@
   "browser_ci": {
     "authority": "D-219",
     "extension_authority": "D-241",
-    "status": "VERIFIED",
-    "request_id": "BROWSER-CI-98",
+    "status": "REQUESTED",
+    "request_id": "BROWSER-CI-99",
     "workflow": ".github/workflows/browser-ci.yml",
     "marker": "docs/continuation/BROWSER_CI_REQUEST.json",
-    "source_basis": "ef8cff4f1bfafdb52032a53cb8326e7746aca008",
-    "source_tree": "5e0bd0e3fcb5f5d79147621a0a0e7bffc05e7ea4",
+    "source_basis": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
+    "source_tree": "d591eefdcd28fbfe42cae7246c31f354d63ac78d",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -614,25 +615,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "ef8cff4f1bfafdb52032a53cb8326e7746aca008",
+      "commit": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/browser_ci"
     },
     "last_consumed": {
-      "request_id": "BROWSER-CI-97",
-      "receipt": "docs/continuation/BROWSER_CI_97_RESULT.json",
-      "result": "FAIL",
-      "tested_head": "fbc382126d53e4c2aed14459a9a9ba4bd2f3f2df",
-      "run_id": 48254278977
+      "request_id": "BROWSER-CI-98",
+      "receipt": "docs/continuation/BROWSER_CI_98_RESULT.json",
+      "result": "PASS",
+      "tested_head": "baf48dd0729e410f6cbc7f02e39aa100a7c6a350",
+      "run_id": 48255470514
     },
-    "scope": "D250 corrected DevTools target readiness, required synthetic browser preview marker groups=9, retained managed 11/HTTP 6 and server/browser regression. CI97 terminal failure consumed. No actual private records or provider requests.",
-    "result": "PASS",
-    "tested_head": "baf48dd0729e410f6cbc7f02e39aa100a7c6a350",
-    "run_id": 48255470514,
-    "job_id": 148135983158,
-    "receipt": "docs/continuation/BROWSER_CI_98_RESULT.json",
-    "disposition": "PASS_CONSUMED_BOUNDED_SYNTHETIC_PREVIEW",
-    "artifacts": 0
+    "scope": "D256 stop-join guard: existing native Node projection checks plus 13 join assertions, managed four join groups, private preview reversal hold and retained browser/HTTP regression. No actual private records or provider requests."
   },
   "milestone_ci": {
     "authority": "D-220",

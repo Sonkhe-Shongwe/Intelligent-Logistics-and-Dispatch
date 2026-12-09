@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-98",
-  "source_basis": "ef8cff4f1bfafdb52032a53cb8326e7746aca008",
-  "source_tree": "5e0bd0e3fcb5f5d79147621a0a0e7bffc05e7ea4",
-  "scope": "D250 corrected DevTools target readiness, required synthetic browser preview marker groups=9, retained managed 11/HTTP 6 and server/browser regression. CI97 terminal failure consumed. No actual private records or provider requests.",
+  "request_id": "BROWSER-CI-99",
+  "source_basis": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
+  "source_tree": "d591eefdcd28fbfe42cae7246c31f354d63ac78d",
+  "scope": "D256 stop-join guard: existing native Node projection checks plus 13 join assertions, managed four join groups, private preview reversal hold and retained browser/HTTP regression. No actual private records or provider requests.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
