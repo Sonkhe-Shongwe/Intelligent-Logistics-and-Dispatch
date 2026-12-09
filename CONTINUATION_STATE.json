@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D265-MEASURED-CONSUMED",
-    "parent_sha": "380cb9abac0a9c94583d202094c49e364ae28607",
+    "id": "MX06-GRAPH-CUSTODY-OPTIONS-REVIEWED",
+    "parent_sha": "3177e5cacb57ead78c5490ab3e95f7486a76deed",
     "date": "2026-12-09",
-    "scope": "23 tests/isolation/DNS PASS; live IPv4 HEAD connection failure curl 7, no GET or native. D265 consumed. Acquisition reliability architecture review, not another identical attempt.",
+    "scope": "D265 terminal run independently reconciled; public artifact/cache custody rejected, current assistant environment 4 GiB not equivalent, exact bounded same-job retry proposal inactive; no material execution or acceptance delta.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-D265-GRAPH-CUSTODY-RECOVERY",
+    "id": "MX06-CUSTODY-01-APPROVAL-BOUNDARY",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing: independently establish viable R0 graph custody and computation before new material acquisition.",
-    "next_action": "Review specific R0 reusable acquisition custody options and constraints: owner-assisted browser download to canonical private scratch with hash and legal/size validation, approved bounded transfer or local compute feasibility, versus bounded transient retries with separately authorised durable same-job intake; avoid another identical CI. No new CI/acquisition/transfer/storage or owner execution without specific authority. Preserve routing mandatory, all criteria, isolation and R0.",
+    "scope": "Mandatory routing; exact bounded same-job graph intake recovery proposal awaits distinct material authority; cross-job private custody remains unresolved.",
+    "next_action": "Obtain explicit owner authority for VALHALLA-SA-CUSTODY-01 exact proposal, then implement/test inactive retry state machine and verify unchanged engine/cases/caps before one qualifying activation. No new CI/acquisition/transfer/retention/owner execution before authority; no D265 replay.",
     "read": [
+      "docs/engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md",
       "docs/continuation/VALHALLA_MEASURED_01_RESULT.json",
       "docs/engineering/MX_06_D265_ACQUISITION_RELIABILITY_REVIEW_2026-12-09.md",
       "docs/continuation/VALHALLA_MEASURED_REQUEST.json",
@@ -302,7 +303,8 @@
       "D264 ordinal 2 exact run 48328440874/job 148389892418 consumed. 18 preliminary tests and isolation PASS, canonical Geofabrik HEAD HTTP 200 and GET 205816730 bytes in ~179s then curl 28 timeout. BBBike listing HTTP 200 (5470 bytes) but link selector not unique, no candidate count/names captured. No complete graph, wheel or native run; both D264 executions consumed.",
       "D264 measured recovery prepared: exact live HTTP 200 canonical Geofabrik endpoint, no BBBike fallback, 30s HEAD/600s GET, expected size log and unchanged cap, 60min standard public runner, native caps unchanged. Five local mocked control flow tests PASS using stub transport; full CI/native unverified.",
       "D265 explicit approval recorded. D264 exhausted. Verified identical 20 cases, engine and native caps, exact canonical source, 30s HEAD/600s GET, 512 MiB graph cap, 60min standard job and matching prepared test/helper blob identities; public repository and zero queued/in-progress checked. Distinct request published once. No live results yet.",
-      "D265 run 48331714058/job 148401719083 consumed: 23 preliminary tests and isolation PASS, DNS 4 A/4 AAAA; live canonical HEAD curl exit 7, HTTP 0, no TCP/TLS completion. No GET/wheel/native. Ten-minute allowance never exercised. Exact underlying connection failure not captured; no claim supplier-wide outage or intentional restriction."
+      "D265 run 48331714058/job 148401719083 consumed: 23 preliminary tests and isolation PASS, DNS 4 A/4 AAAA; live canonical HEAD curl exit 7, HTTP 0, no TCP/TLS completion. No GET/wheel/native. Ten-minute allowance never exercised. Exact underlying connection failure not captured; no claim supplier-wide outage or intentional restriction.",
+      "D265 exact live run independently confirmed terminal. Public artifact/cache read-access review and local execution environment resource check rule out current private cross-job custody/equivalent compute. Bounded same-job retry proposal inactive; material authority required, no tests/traffic/native/score change."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

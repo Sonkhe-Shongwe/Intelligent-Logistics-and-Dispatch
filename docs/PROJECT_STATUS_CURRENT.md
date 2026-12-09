@@ -148,3 +148,5 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 [Macro plan](continuation/MACRO_EXECUTION_V2.md) owns grouping; [live state](../CONTINUATION_STATE.json) routes next task. [Audit](continuation/DOCUMENT_AUDIT_2026-12-09.md) and [exact prior scorecard](https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/5b09c526c2168046631e4be03a781c52c5fb43c9/docs/PROJECT_STATUS_CURRENT.md) preserve historical detail. No criteria/status/weight changes.
 
 D259 E4-02 v1.0 adoption baseline bridge: previous 68.779130435%, current 68.779130435%, definition delta 0.00 pp; same weights, all 106 original requirements and original exits unchanged; E4-02 OPEN. Historical scorecard at https://github.com/Sonkhe-Shongwe/Intelligent-Logistics-and-Dispatch/blob/49feceeffda26fda2f391d3b0990bd8583e916b7/docs/PROJECT_STATUS_CURRENT.md.
+
+MX-06 [custody options and inactive exact recovery proposal](engineering/MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md): D265 independently reconciled; no graph/native, private cross-job custody unresolved, new specific approval required. All E4 criteria open; no score change.
