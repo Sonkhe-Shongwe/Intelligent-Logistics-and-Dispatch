@@ -21,3 +21,6 @@ Use exact same A/B/C requested coordinates and verify engine-specific road snap 
 ## Remaining gate
 
 Exact Windows distribution remains held per [D245](MX_06_D245_VALHALLA_FEASIBILITY.md). Existing 70-way export does not establish complete independent detour graph or turn relations; no fabricated edge costs or independent matrix. No current graph rights/admission, graph construction, native execution, device feasibility, actual parity or score movement. No repeated unchanged archive inspection. Reconcile CI96 and then continue authorised synthetic UI integration verification; separate material distribution/graph/profile decisions only if genuinely needed. Strict R0.
+
+
+[CI98 terminal receipt](../continuation/BROWSER_CI_98_RESULT.json) closes synthetic preview verification at its scope. [Post-CI98 parity gate](MX_06_POST_CI98_PARITY_GATE_2026-12-09.md) consolidates the next decision without authorising graph acquisition, held distribution execution, new traffic or criterion revision.

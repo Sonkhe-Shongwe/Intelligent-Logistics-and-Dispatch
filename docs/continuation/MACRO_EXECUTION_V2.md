@@ -129,3 +129,6 @@ D250 exact synthetic browser lifecycle BROWSER-CI-97 requested once, verified pu
 D250 CI97 [terminal failure](BROWSER_CI_97_RESULT.json) consumed: Chrome startup unclassified before browser assertions, compile/native JS/managed 11 passed. Corrected same-process bounded DevTools readiness and explicit nine-group marker relay; adapted V8 4 tests pass. New exact CI required; no replay, provider traffic, private data, manual testing or credit.
 
 D250 corrected browser readiness BROWSER-CI-98 requested once, verified public existing idle lane. CI97 failure remains preserved and consumed. Reconcile exact terminal logs before another run. No live routing, broader retention, manual testing or credit.
+
+
+D250 [CI98 terminal PASS](BROWSER_CI_98_RESULT.json) consumed: exact source, managed 11/HTTP 6/browser 9 synthetic preview groups, first-attempt Chrome target readiness and retained operational regression/cleanup. [Independent parity decision gate](../engineering/MX_06_POST_CI98_PARITY_GATE_2026-12-09.md) now routes material distribution/graph clearance and independent matrix evidence. No private dataset render, new traffic, broader retention, acquisition, unchanged CI, manual testing or credit. All E4/P3 exits retained.
