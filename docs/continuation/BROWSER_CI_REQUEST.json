@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-219",
-  "request_id": "BROWSER-CI-99",
-  "source_basis": "c978f1063ae035eb10dcbc4aca3b918c3b6c8196",
-  "source_tree": "d591eefdcd28fbfe42cae7246c31f354d63ac78d",
-  "scope": "D256 stop-join guard: existing native Node projection checks plus 13 join assertions, managed four join groups, private preview reversal hold and retained browser/HTTP regression. No actual private records or provider requests.",
+  "request_id": "BROWSER-CI-100",
+  "source_basis": "b5466d37948a08bfde72457d30094d0ce8429597",
+  "source_tree": "ff4ca278f439d8415702eabdeec24124276c5aaa",
+  "scope": "Synthetic paused interior reroute 19 additional projection assertions, exact direct private reversal marker relay, native Node and existing locked compile/managed/browser/HTTP regression; no actual private records or provider traffic.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
 }
