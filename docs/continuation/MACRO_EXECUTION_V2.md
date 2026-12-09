@@ -68,3 +68,6 @@ D259 [CI103 PASS](BROWSER_CI_103_RESULT.json) consumed; continue independent fro
 
 
 D259 [CI104](BROWSER_CI_104_RESULT.json) and [CI105](BROWSER_CI_105_RESULT.json) native isolated transaction/rank PASS consumed. [Post-CI105 closure](../engineering/MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) recommends explicit sequencing decision; no further isolated cycles solely for PASS, actual admission/time/rights and owner gates held. No owner activation or acceptance change.
+
+
+D260 explicitly rejects deferral or bypass of routing. [Recovery diagnostic](../engineering/MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md) supersedes the proposed sequencing choice, not material approval boundaries or acceptance criteria. Keep MX-06 active; pursue viable actual road evidence and integrated planning, not more isolated checks solely for PASS.

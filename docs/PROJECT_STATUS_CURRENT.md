@@ -139,7 +139,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed technical work | [Routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md): D247–256 bounded proofs and diagnostics, application stop-join guard. |
-| Active package | [D259 isolated foundations native PASS](continuation/BROWSER_CI_105_RESULT.json); [post-CI105 material decision](engineering/MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) prepared, not approved. All E4 open. |
+| Active package | [D259 isolated foundations native PASS](continuation/BROWSER_CI_105_RESULT.json); [D260 mandatory routing recovery](engineering/MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md) active; deferral rejected. All E4 open. |
 | Latest verification | [CI105](continuation/BROWSER_CI_105_RESULT.json): exact native rank 40 objectives/28 paths, two held reversal candidates, retained 11 preparation/eight disposable transaction groups and browser regression. |
 | Other work | MX-01–05 complete at fixed activity scope; MX-07 remaining +5.76 pp, seven original exits +18.260869565 pp. |
 | Movement | Original 69.5652%, Pinnacle 67.60%, E2 80%, E8 20%, E4 0%, overall 68.779130435% unchanged. |

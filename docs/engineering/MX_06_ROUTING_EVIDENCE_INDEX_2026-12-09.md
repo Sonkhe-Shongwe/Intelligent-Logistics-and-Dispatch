@@ -50,3 +50,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [CI105 terminal PASS](../continuation/BROWSER_CI_105_RESULT.json): native frozen reference rank, 40 objectives/28 candidates/two held reversals and guarded differences; retained transaction/preparation/browser regression. [Post-CI105 closure](MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md) routes genuine material decision, no new traffic or acceptance credit.
+
+
+[D260 mandatory routing recovery](MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md): owner rejects deferral; public documentation leads on independent engine preparation, graph supply and speed evidence. No acquisition/operational authority or score change.
