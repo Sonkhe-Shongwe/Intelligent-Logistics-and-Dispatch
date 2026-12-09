@@ -992,3 +992,7 @@ Owner: "Approve VALHALLA-SA-CUSTODY-01 exactly as documented at commit 679df7e. 
 D266 sole activation requested after verified exact helper/test blob identities, 20-case and engine equality, original isolation/resource caps, public/free standard runner and zero queued/in-progress. No further qualifying run; runtime pending.
 
 D266 terminal [receipt](continuation/VALHALLA_CUSTODY_01_RESULT.json): 37 preliminary tests/compile/isolation PASS; 3 live HEAD curl 7 HTTP 0 zero bytes; TRANSIENT_EXHAUSTED. No GET/wheel/native, authority consumed, no replay/score change.
+
+## D-267 | Product completion simplification (APPROVED)
+
+Owner: "Approve the product completion simplification proposal at commit afa5837, including the staged A/B/C architecture and exact E4-02 v1.1 amendment. Preserve R0, genuine road routing and all other obligations. Proceed autonomously within established authority." D267 owner explicitly adopts staged catalogue-first A/B/C architecture and exact E4-02 v1.1 step 4 amendment at afa5837. Only the universal timing-interval width ceiling is removed and planning sensitivity added; all other criteria, weights, original scope and safeguards retained. No implied material provider, acquisition, compute, retention, migration or release authority. [Adopted plan](engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md); [exact v1.1](engineering/MX_06_D258_E4_02_EQUIVALENCE_PROPOSAL.md). No score or weight change. Prior v1.0 preserved at immutable pre-adoption HEAD. No material execution authority inferred.

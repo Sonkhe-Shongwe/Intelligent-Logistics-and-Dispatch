@@ -105,3 +105,5 @@ D266 approved, 14 offline tests and source prepared; no live graph/native or sco
 [Private Codespace review](MX_06_PRIVATE_CODESPACE_COMPUTE_PROPOSAL_2026-12-09.md): owner hardware and cloud custody/entitlement research only, no actual road evidence or acceptance.
 
 [Product completion simplification proposal](PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md) reviews existing integrated source/evidence and proposes staged delivery and precise timing criterion amendment. No new road evidence, activation or credit.
+
+D267 adopted staged simplification and v1.1; [regional source/model review and seven offline independent arithmetic tests](PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md). No actual graph/route or admission evidence.

@@ -37,3 +37,5 @@ D238–D240 govern selected development stack and consolidated owner testing. D2
 ## Pinnacle evolution | 8 December 2026
 
 Owner prioritises simplicity, automation and high aesthetics over feature quantity, with road-following paths. Evolve toward a premium local-first distribution command centre with exception-driven work, connected object profiles and assisted dispatch. [Blueprint](../specification/PINNACLE_PRODUCT_BLUEPRINT.md) defines proposed structure, design, rationalisation and measures. Existing D243 experience is as-built; feature proposals are not blanket authority to delete original obligations. Preserve historical data and R0. Scorecard/live state own current status.
+
+D267 adopted: keep existing local application, prepare genuine road catalogue off-runtime, regional vertical slice then national expansion then consolidated end-stage acceptance. No permanent national routing server unless coverage requires an approved redesign. See [approved simplification and delivery record](../engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md). D260 genuine routing and all national scope remain.
