@@ -2,16 +2,16 @@
   "schema": 1,
   "authority": "D-254",
   "operation_id": "OSM-D254-MUIZENBERG-01",
-  "status": "APPROVED_TESTED_UNSTARTED_DNS_HELD",
+  "status": "TERMINAL_FAILED_OWNER_REPORTED_TIMEOUT_NO_RETRY",
   "prior_operation": "OSM-D253-MUIZENBERG-01",
   "prior_consumed": true,
   "source_basis": "a63bd5734a82c2089510fd8ec62c698c60bea48e",
   "source": "https://overpass-api.de/api/interpreter",
   "proposal": "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
   "max_attempts": 2,
-  "actual_http_requests": 0,
-  "remaining_attempts_upper_bound": 2,
-  "second_attempt": "CONDITIONAL_ONLY",
+  "actual_http_requests": null,
+  "remaining_attempts_upper_bound": 0,
+  "second_attempt": "NOT_TRIGGERED_RETIRED",
   "acquired_assets": 0,
   "preflight": {
     "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
@@ -37,5 +37,59 @@
   "actual_graph": "NOT_ACQUIRED",
   "actual_parity": "NOT_RUN",
   "additional_expenditure_zar": 0,
-  "acceptance_delta_pp": 0
+  "acceptance_delta_pp": 0,
+  "http_claims": 1,
+  "owner_result": {
+    "scope": "owner screenshot, git pull up to date; local HEAD and private files not independently inspected",
+    "observed_terminal": {
+      "authority": "D-254",
+      "status": "HELD",
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "UNKNOWN_OR_FAILED_NO_RETRY",
+          "error": "TimeoutError"
+        }
+      ],
+      "http_claims": 1,
+      "actual_parity": "NOT_RUN"
+    },
+    "http_status": null,
+    "request_delivery": "UNKNOWN_AFTER_CONNECT_AND_CLAIM",
+    "session_consumed": true,
+    "attempt_1": "CLAIMED",
+    "attempt_2": "NOT_TRIGGERED_RETIRED",
+    "graph": "NOT_ACQUIRED_AT_REPORTED_SCOPE"
+  },
+  "diagnostic": {
+    "source": "proofs/m0/muizenberg_transport_loopback_diagnostic.py",
+    "scope": "actual developer Linux local HTTP loopback, scaled 0.2 second blocking timeout and 0.6 second stall; not HTTPS, Overpass, Windows or exact recovery integration",
+    "methods_passed": 3,
+    "methods_total": 3,
+    "results": [
+      {
+        "case": "headers_stall",
+        "claim": true,
+        "http_status": null,
+        "stage": "headers",
+        "outcome": "TimeoutError"
+      },
+      {
+        "case": "body_stall",
+        "claim": true,
+        "http_status": 200,
+        "stage": "body",
+        "outcome": "TimeoutError"
+      },
+      {
+        "case": "http_504",
+        "claim": true,
+        "http_status": 504,
+        "stage": "body",
+        "outcome": "response"
+      }
+    ],
+    "external_graph_requests": 0,
+    "source_review": "docs/engineering/MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md"
+  }
 }

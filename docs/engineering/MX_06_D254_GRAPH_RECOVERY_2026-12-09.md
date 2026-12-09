@@ -13,3 +13,5 @@ Current assistant environment DNS preflight socket.getaddrinfo for exact host fa
 ## Acceptance
 
 E4-01 and E4-02 remain OPEN; combined potential +2.88 overall pp, zero earned. Original and Pinnacle scores, all 106 requirements, D249 consumed operation and D250 preview age rules unchanged. No application source change, paid service, acquisition or new routing traffic. R0 additional recorded expenditure. Next use valid graph to perform dependency-free semantics/boundary analysis and justify independent objective/cost comparison, or reconcile failure; no inflated credit.
+
+**Terminal disposition:** [D254 timeout diagnostic](MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md). Owner reports one claim and TimeoutError without HTTP status, conditional retry not triggered. Session retired; do not rerun. No graph at reported scope. Prior approved recovery command superseded.

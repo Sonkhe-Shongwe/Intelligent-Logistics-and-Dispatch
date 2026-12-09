@@ -149,3 +149,6 @@ D253 terminal owner-reported non-200: one attempt consumed; [reconciliation and 
 
 
 D254 exact recovery approved, [tested recovery](../engineering/MX_06_D254_GRAPH_RECOVERY_2026-12-09.md) 17/17 native synthetic/mocked methods PASS. D253 consumed, developer DNS still blocked before HTTP, 0 new requests; second attempt conditional only. Actual graph and parity pending; no new app/CI or acceptance.
+
+
+D254 terminal timeout reconciled; [diagnostic](../engineering/MX_06_D254_TIMEOUT_DIAGNOSTIC_2026-12-09.md) 3/3 actual local loopback scenarios, timing/resource review and recovery alternatives. One claim, no HTTP status, second not triggered, no graph; no replay. No acceptance movement. Revised acquisition scope requires fresh authority; independent authorised work continues.

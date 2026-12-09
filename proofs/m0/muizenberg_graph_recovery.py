@@ -135,13 +135,4 @@ def run(root):
 
 
 if __name__ == '__main__':
-    try:
-        if sys.argv[1:] == ['--acquire']:
-            raise SystemExit(run(root_path()))
-        if len(sys.argv)==3 and sys.argv[1]=='--attempt' and sys.argv[2] in ('1','2'):
-            attempt(root_path(),int(sys.argv[2]))
-            raise SystemExit(0)
-        raise SystemExit('Use --acquire only for the approved D254 session.')
-    except Exception as exc:
-        print('HELD:',type(exc).__name__,'; preserve local attempt evidence; no replay.')
-        raise SystemExit(1)
+    raise SystemExit('D254 terminal recovery session retired; no replay or unused conditional attempt activation.')
