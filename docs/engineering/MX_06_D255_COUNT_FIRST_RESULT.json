@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "authority": "D-255",
+  "operation_id": "OSM-D255-MUIZENBERG-01",
+  "status": "APPROVED_TESTED_UNSTARTED_DNS_HELD",
+  "source_basis": "8b728f68777130f604dbf0e9b9c07161d18e88ca",
+  "prior_sessions": "D253 consumed; D254 terminal retired",
+  "source": "https://overpass-api.de/api/interpreter",
+  "extent_wsen": [
+    18.457,
+    -34.11578,
+    18.48119,
+    -34.09683
+  ],
+  "max_requests": 2,
+  "count_max": 1,
+  "graph_max": 1,
+  "graph_gate": "valid positive highway way count <=50000 and eligible delay",
+  "retries": 0,
+  "actual_http_requests": 0,
+  "acquired_assets": 0,
+  "preflight": {
+    "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
+    "result": "gaierror [Errno -3] Temporary failure in name resolution",
+    "scope": "assistant development container"
+  },
+  "limits": {
+    "count": {
+      "server_seconds": 30,
+      "server_maxsize": 33554432,
+      "body_cap": 16384,
+      "header_inactivity_seconds": 60,
+      "body_inactivity_seconds": 15,
+      "overall_seconds": 90
+    },
+    "graph": {
+      "server_seconds": 90,
+      "server_maxsize": 134217728,
+      "body_cap": 8388608,
+      "header_inactivity_seconds": 120,
+      "body_inactivity_seconds": 30,
+      "overall_seconds": 180
+    },
+    "connection_budget_seconds": 15,
+    "send_inactivity_seconds": 15,
+    "delay_seconds": [
+      60,
+      120
+    ]
+  },
+  "tests": {
+    "native_python_methods": 21,
+    "passed": 21,
+    "new_methods": 13,
+    "retained_intake_methods": 8,
+    "elapsed_seconds": 0.162,
+    "scope": "native Linux Python, mocked connection/HTTP/launcher/sleep, real temporary file IO, no live provider",
+    "source_blob": "b8b43b28f2e94fa76fba8fa55ca91a67aaad25dd",
+    "source_sha256": "9f09c2ce97f35833021f48c48ec01ba8b4f0975ba59e74d4e50e2b3c259201c6",
+    "test_blob": "7c1b24f3e43313f8560eae377910998f6bcc33c1",
+    "test_sha256": "b5a142c4883a54935b4213516d60eb12adca7ce733440d35a4daab35db262846",
+    "intake_blob": "8847470c771c7c886e04b7d42e98b7598ed2153e",
+    "diagnostic_blob": "de94b20c21930689f870249a555953e7c0bde600"
+  },
+  "native_execution": "NOT_AUTHORISED",
+  "actual_count": "NOT_RUN",
+  "actual_graph": "NOT_ACQUIRED",
+  "actual_parity": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

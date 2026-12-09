@@ -155,3 +155,6 @@ D254 terminal timeout reconciled; [diagnostic](../engineering/MX_06_D254_TIMEOUT
 
 
 D254 status diagnostic PASS at owner-reported scope; [count-first proposal](../engineering/MX_06_D254_STATUS_RESULT_AND_RECOVERY_PROPOSAL_2026-12-09.md) separates lightweight interpreter probe from conditional full acquisition with corrected time/resource allowances. Not authorised. No graph requests, no repeat status check, no acceptance change.
+
+
+D255 approved count-first session implemented, [21/21 native synthetic/mocked regression methods PASS](../engineering/MX_06_D255_COUNT_FIRST_RECOVERY_2026-12-09.md). No new HTTP due developer DNS; count and conditional graph remain unstarted; D253/D254 retired. No score movement, no native engine or extra routing traffic.
