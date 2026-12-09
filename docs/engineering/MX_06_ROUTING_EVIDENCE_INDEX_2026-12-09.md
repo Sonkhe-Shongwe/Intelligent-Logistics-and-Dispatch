@@ -74,3 +74,6 @@ D263 approved exact narrow redirect correction, distinct standard Linux job requ
 
 
 [D263 terminal receipt](../continuation/VALHALLA_SA_03_RESULT.json): 18 diagnostics/isolation PASS, live HEAD errno 101, no GET/wheel/native. [Acquisition architecture review](MX_06_D263_NETWORK_UNREACHABLE_2026-12-09.md), no repeat or acceptance credit.
+
+
+[Resilient acquisition proposal](MX_06_D263_RESILIENT_ACQUISITION_PROPOSAL_2026-12-09.md): exact bounded primary/conditional fallback source prepared, no native or actual acquisition evidence. D261–263 consumed.

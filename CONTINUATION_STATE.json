@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D263-NETWORK-FAILURE-CONSUMED",
-    "parent_sha": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
+    "id": "MX06-D263-RESILIENT-ACQUISITION-PREPARED",
+    "parent_sha": "f2574116782de452cdae8f80f5989bf8c0352b63",
     "date": "2026-12-09",
-    "scope": "D263 all 18 diagnostic tests and isolation preflight PASS; first live HEAD failed ENETUNREACH 101, no HTTP redirect marker, GET, wheel or native. No replay or new traffic. Identify acquisition architecture, not another blind retry.",
+    "scope": "Documented second supplier and dated primary, source for standard curl bounded conditional acquisition prepared; exact combined mandate proposed, not activated.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,16 @@
     ]
   },
   "task": {
-    "id": "MX06-D263-ACQUISITION-ARCHITECTURE",
+    "id": "MX06-RESILIENT-ACQUISITION",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing: distinguish runner network failure from engine capability; resolve reliable graph supply before further native run.",
-    "next_action": "Stop repeated full CI acquisition attempts. Review lawful R0 data acquisition separation (official dated graph or approved owner-assisted transfer to private/ephemeral developer computation), exact runner DNS/address-family/route diagnostics before any further graph request. No new traffic, alternative provider, storage, transfer or CI without applicable authority. Retain D263 redirect correction, 20 cases, native isolation and all criteria. Routing remains mandatory.",
+    "scope": "Mandatory routing: resilient R0 acquisition and native proof mandate; source prepared, specific approval and execution pending.",
+    "next_action": "Obtain consolidated exact VALHALLA-SA-RESILIENT-01 mandate: max two standard public Ubuntu jobs, second only after reconciled demonstrably correctable implementation failure; per job primary and conditional BBBike fallback, explicit caps, same isolated native build and 20 cases. Verify actual curl capability, BBBike input metadata/privacy and source/flow before activation. No automatic replay or further execution after both sources unavailable/rights/integrity hold.",
     "read": [
+      "docs/engineering/MX_06_D263_RESILIENT_ACQUISITION_PROPOSAL_2026-12-09.md",
+      "proofs/m0/valhalla_resilient_candidate.json",
+      "proofs/m0/valhalla_curl_acquisition.py",
+      "proofs/m0/valhalla_sa_resilient.py",
+      "proofs/m0/test_valhalla_curl_acquisition.py",
       "docs/continuation/VALHALLA_SA_03_RESULT.json",
       "docs/engineering/MX_06_D263_NETWORK_UNREACHABLE_2026-12-09.md",
       "proofs/m0/test_valhalla_redirect_preflight.py",
@@ -273,7 +278,8 @@
       "D262 owner approved graph-first one-shot recovery. Exact engine, original 20 cases and resource limits compared unchanged; public/free runner and zero active/queued jobs verified. Distinct workflow marker requested; diagnostic suite runs before network. No actual new runtime results yet.",
       "D262 run 48323737539/job 148373018251 terminal failure: 7 diagnostics and isolation PASS, initial HEAD rejected redirect, zero GET/wheel/native. Geofabrik 24 July 2025 announcement explicitly documents latest-file redirects from 1 September 2025. Narrow same-origin dated-target helper six local groups PASS, initial empty-query edge case fixed. Full script not executed.",
       "D263 exact owner approval, prior attempts consumed. Same pin/cases/caps compared; repository public with zero active/queued runs. Distinct workflow requested with 7 transport, 6 redirect-policy and 5 mocked HEAD-flow tests before external requests. No runtime evidence yet.",
-      "D263 exact run 48325134163/job 148378039832 consumed. Transport 7, redirect 6, mocked HEAD 5 PASS; isolation PASS. First HEAD failed NETWORK_UNREACHABLE errno 101 in 0.530s; no live redirect, GET, wheel or native. Address family and individual connection attempts absent; no root cause beyond final network error claimed."
+      "D263 exact run 48325134163/job 148378039832 consumed. Transport 7, redirect 6, mocked HEAD 5 PASS; isolation PASS. First HEAD failed NETWORK_UNREACHABLE errno 101 in 0.530s; no live redirect, GET, wheel or native. Address family and individual connection attempts absent; no root cause beyond final network error claimed.",
+      "Resilient source prepared: dated Geofabrik, standard IPv4 curl, conditional BBBike official same-region listing; strict no redirect/TLS bypass, bounded caps, separate intake validation before wheel. No new CI/traffic. Source and link tests prepared, not run."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

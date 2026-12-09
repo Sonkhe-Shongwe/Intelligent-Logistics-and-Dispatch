@@ -139,7 +139,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed technical work | [Routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md): D247–256 bounded proofs and diagnostics, application stop-join guard. |
-| Active package | [D259 isolated foundations](continuation/BROWSER_CI_105_RESULT.json) PASS; D260 mandatory routing. [D263 network failure](continuation/VALHALLA_SA_03_RESULT.json) consumed; acquisition architecture review active, all E4 open. |
+| Active package | [D259 isolated foundations](continuation/BROWSER_CI_105_RESULT.json) PASS; D260 mandatory routing. [D263 network failure](continuation/VALHALLA_SA_03_RESULT.json) consumed; [Resilient acquisition mandate](engineering/MX_06_D263_RESILIENT_ACQUISITION_PROPOSAL_2026-12-09.md) proposed, not activated; all E4 open. |
 | Latest verification | [D263](continuation/VALHALLA_SA_03_RESULT.json): 18 diagnostic tests and isolation PASS; first graph HEAD network unreachable, native not reached. CI105 application regression PASS retained. |
 | Other work | MX-01–05 complete at fixed activity scope; MX-07 remaining +5.76 pp, seven original exits +18.260869565 pp. |
 | Movement | Original 69.5652%, Pinnacle 67.60%, E2 80%, E8 20%, E4 0%, overall 68.779130435% unchanged. |
