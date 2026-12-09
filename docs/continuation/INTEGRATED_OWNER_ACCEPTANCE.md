@@ -163,3 +163,24 @@ Developer-side full current-variant scripted T1–T5 instrumentation is now sour
 
 
 [IC27](INTEGRATION_CI_27_RESULT.json) exact core candidate inventory PASS. Corrected notice metadata audit IC28 requested; no owner activation or distribution permission. Remaining matched human, physical, routing and release gates unchanged.
+
+
+## IC28 notice-evidence closure
+
+[IC28](INTEGRATION_CI_28_RESULT.json) first-attempt PASS on exact 1ea862b638fb3b9fa3846b4d40efd9b95b8371cb, same application subtree as CI93/IC26/27. Three archive entries matched extracted cache: Identity THIRD-PARTY-NOTICES.TXT 56748 bytes; DependencyModel THIRD-PARTY-NOTICES.TXT 78041 bytes and exact historical SHA256 6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21; SQLite LICENSE.txt 61 bytes. Full fingerprints in receipt. Retained 23-file classification, 13 pinned identities, dispatch and independent process recovery/cleanup PASS. Corrected filename diagnostic verified. Across IC27/28, 20 file hashes identical; RecoveryProof.dll, .exe and .pdb differ. Cause not established; no byte-reproducible build claim, no retained distribution artifact. Notice content/embedded composition, exact optional MapLibre and framework distribution obligations remain held. Bounded current core developer-side package verification complete; no new CI or acceptance. See consolidated end-stage decision boundary in INTEGRATED_OWNER_ACCEPTANCE.md. No owner activation or distribution permission.
+
+## Consolidated end-stage decision boundary
+
+9 December 2026. This is a prepared decision, not activation of local commands. D246 temporary routing deferral remains approved; the follow-up pauses manual testing until end-stage. Latest existing-core source `be5ae961f159122d7409785be301a1f8eed60046` has exact CI93 browser and IC26–28 hosted package/recovery/inventory/notice fingerprint evidence. The earlier D246 physical tree differs; reconcile latest build and actual state rather than reuse old acceptance. The remaining gates are grouped without overlap below; exact values come from D244, not a new score. Each original exit is 60/23 overall pp.
+
+| Work boundary | Remaining IDs | Potential overall pp | Required next evidence or decision |
+| --- | --- | ---: | --- |
+| Map and road routing | P3-A/B, E4-01–05 | 12.417391 | Actual current map/provider evidence distinct from road engine admission; cleared R0 engine/service, actual geometry/matrix/restriction and movement evidence, physical degraded behaviour. D245 hold remains; no unapproved acquisition. |
+| Human task comparison | E1-04, E8-01 | 1.60 | Same safe starting state and goals for current and historical human tasks, or separately approved criterion exception. Scripted paths do not suffice. |
+| Material decisions | E1-05 | 0.80 | Resolve A1–A5, including A3 routing admission/disposition. D246 sequencing deferral is not resolution. |
+| Visual owner review | E2-05 | 0.96 | Actual latest-source owner review and explicit resolution of material objections. |
+| Physical/recovery | P4-D, P5-D, P6-A, E8-03/04 | 9.426087 | Canonical latest build/READY, private data parity, representative national physical workload, measured responsiveness and memory, actual offline/reconnect and isolated restore. Partial A1/A2 observations retained; no forced writes. |
+| Final rights and release | P6-B/C, E8-05 | 6.017391 | Exact selected distribution notice/rights and security review, actual portfolio visuals, two coherent rehearsals, separate explicit release decision. |
+| Total | 7 original exits, 12 E activities | 31.220870 | No automatic acceptance. |
+
+Recommended next decision: explicitly elect one consolidated existing-core end-stage walkthrough under D246 temporary routing deferral, or keep physical review paused until a materially new cleared routing candidate or separately authorised bounded service proof becomes available. Existing-core walkthrough is not complete app release. Do not infer election from a routine CI continuation. If elected, use canonical single checkout, preserve private modifications and data, verify exact latest application tree, one safe build/READY and read-only reconciliation first. Historical 16-plan publication, first departure and tick advance are consumed and must not be replayed. Record current facts and device measurements before selecting unconsumed material tasks. No forced national-scale private workload, reset, real data, screenshots of credentials or policy bypass. Matched baseline exception, routing admission and distribution/release each remain separate decisions. No new CI justified on unchanged source; remaining rights content and any materially new routing evidence may be researched within actual scope, not treated as cleared. No score change.

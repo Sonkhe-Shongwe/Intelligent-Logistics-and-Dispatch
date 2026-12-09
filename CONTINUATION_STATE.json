@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "PACKAGE-02-IC27-CONSUMED-NOTICE-INVENTORY-IC28",
-    "parent_sha": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
-    "date": "2026-12-08",
-    "scope": "IC27 core inventory passed; correct notice matching gap using same pinned package cache; request IC28.",
+    "id": "PACKAGE-02-IC28-CONSUMED-END-STAGE-DECISION-BOUNDARY",
+    "parent_sha": "1ea862b638fb3b9fa3846b4d40efd9b95b8371cb",
+    "date": "2026-12-09",
+    "scope": "IC28 exact notice evidence verified; bounded core developer-side verification consolidated; material routing, matched human, physical and release boundaries preserved.",
     "state": "HELD"
   },
   "phase": {
@@ -182,25 +182,25 @@
     ]
   },
   "task": {
-    "id": "PACKAGE-02-EXACT-ARCHIVE-NOTICE-EVIDENCE",
-    "status": "READY",
-    "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance.",
-    "next_action": "Reconcile IC28 exact first attempt and notice records against historical P0.17-B and DependencyModel 78041-byte notice hash, exact SQLite declared LICENSE.txt and pinned archive identity. Preserve unknown notice-content/embedded rights as held; no repeated unchanged package runs. Consolidate remaining routing, human, physical and release decision boundaries after verification.",
+    "id": "PACKAGE-02-CONSOLIDATED-END-STAGE-DECISION",
+    "status": "HELD",
+    "scope": "No further unchanged CI. Consolidate remaining 7 original exits and 12 Pinnacle activities. Await explicit owner disposition of whether to resume one existing-core consolidated end-stage walkthrough under D246 temporary routing deferral or keep physical review paused pending materially new routing clearance. Separate baseline exception and release rights decisions remain held.",
+    "next_action": "Present decision-ready remaining-gate matrix; recommend existing-core end-stage read-only entry after owner explicitly elects resumption, or pursue only materially new cleared routing evidence if owner keeps pause. Do not infer consent from 'passed next'; do not replay consumed private operations. Before material commands reconcile actual latest safe state and explicit confirmation. No scope retirement, release, new provider or spending.",
     "read": [
-      "docs/continuation/INTEGRATION_CI_27_RESULT.json",
-      "docs/engineering/m0/P0_17_B_TARGETED_RECONCILIATION_2026-12-03.md",
-      "docs/engineering/m0/P0_B_PROVIDER_RESTORE_RECONCILIATION.md",
+      "docs/continuation/INTEGRATION_CI_28_RESULT.json",
+      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md#consolidated-end-stage-decision-boundary",
       "docs/continuation/P6_LOCAL_HANDOFF_AND_RELEASE_READINESS.md",
+      "docs/engineering/MX_06_D245_VALHALLA_FEASIBILITY.md",
       "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/continuation/MACRO_EXECUTION_V2.md",
-      "docs/continuation/INTEGRATED_OWNER_ACCEPTANCE.md"
+      "docs/DECISIONS.md"
     ],
     "after": [
-      "IC27 exact first attempt PASS: 23 candidate files, 13 pinned identities, 11 runtime assets and zero unclassified files; 13 licence declarations, retained dispatch and independent recovery, cleanup. Full file hashes recorded; no score change.",
-      "Historical DependencyModel THIRD-PARTY-NOTICES.TXT excluded by prior regex. Correct archive entry matching including exact declared file and hash/length evidence without publishing contents. PowerShell runtime NOT_RUN. No app tree change."
+      "IC28 exact first-attempt PASS: 23 files, 13 pinned packages, three archive notices/cache matches; historical DependencyModel exact 78041-byte hash recovered; SQLite declared LICENSE.txt identified; independent process/recovery/cleanup PASS.",
+      "IC27/IC28 comparison: 20 matching file hashes and three different application build outputs; no byte-for-byte reproducibility claim. Notice contents and embedded rights remain held.",
+      "No app source changes or new CI; developer-side current core package, browser, accessibility, recovery, scripted task and inventory evidence consolidated. Explicit remaining decision boundary; no acceptance change."
     ],
     "history": {
-      "commit": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
+      "commit": "1ea862b638fb3b9fa3846b4d40efd9b95b8371cb",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -548,7 +548,7 @@
   },
   "integration_ci": {
     "authority": "D-218",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "INTEGRATION-CI-28",
     "workflow": ".github/workflows/integration-ci.yml",
     "marker": "docs/continuation/INTEGRATION_CI_REQUEST.json",
@@ -574,7 +574,14 @@
       "tested_head": "b1cef2660566ea54c3fb34ec2658ad1e206022d6",
       "run_id": 48132469924
     },
-    "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance."
+    "scope": "Correct notice inventory using actual verified pinned archive entries, including hyphenated notice names and exact declared licence file. Relay bounded relative names, bytes and SHA-256; compare extracted cache if present. Retain complete candidate inventory and integration/recovery gates. No redistribution or legal clearance.",
+    "result": "PASS",
+    "tested_head": "1ea862b638fb3b9fa3846b4d40efd9b95b8371cb",
+    "run_id": 48136783045,
+    "job_id": 147727341321,
+    "receipt": "docs/continuation/INTEGRATION_CI_28_RESULT.json",
+    "disposition": "PASS_CONSUMED_CORE_ARCHIVE_NOTICE_EVIDENCE",
+    "artifacts": 0
   },
   "browser_ci": {
     "authority": "D-219",
