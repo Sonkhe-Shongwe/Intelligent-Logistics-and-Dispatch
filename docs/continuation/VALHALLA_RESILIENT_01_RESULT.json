@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-RESILIENT-01",
+  "authority": "D-264",
+  "ordinal": 1,
+  "tested_head": "dee635925ba3e59b49fd72dd8f7be55a778a0684",
+  "run_id": 48327701639,
+  "job_id": 148387244874,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_LEGACY_URL_REDIRECT",
+  "observed_markers": [
+    "Ran 7 tests in 0.000s",
+    "OK",
+    "Ran 10 tests in 0.005s",
+    "OK",
+    "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS resilient=true",
+    "VALHALLA_SA_SOURCE dee635925ba3e59b49fd72dd8f7be55a778a0684",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "SUPPLIER_DNS",
+      "host": "download.geofabrik.de",
+      "ipv4": 4,
+      "ipv6": 4
+    },
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "curl_exit": 0,
+      "http_status": 301,
+      "bytes": 369,
+      "connect_seconds": "0.146992",
+      "tls_seconds": "0.298479"
+    },
+    {
+      "stage": "STOP",
+      "reason": "CURL_OR_HTTP_POLICY"
+    }
+  ],
+  "redirect_location": "NOT_CAPTURED",
+  "graph_get_started": false,
+  "bbbike_live_attempted": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 1,
+  "second_run_qualification": "correctable obsolete supplier path; supplier's 2026-11-19/20 migration notice matches observed 301; exact same host, dataset, date and no redirects policy; not an integrity or rights hold",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

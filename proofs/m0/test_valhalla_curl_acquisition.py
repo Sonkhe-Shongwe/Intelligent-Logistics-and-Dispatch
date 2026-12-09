@@ -80,3 +80,9 @@ class AcquisitionFlowTests(unittest.TestCase):
                 return subprocess.CompletedProcess(args,0,"200 0 0.1 0.2 0","")
             with patch.object(acq.subprocess,"run",side_effect=fake):
                 acq.curl(acq.PRIMARY,p,65536,"HEAD",acq.time.monotonic()+20,head=True)
+
+
+class CanonicalSupplierTests(unittest.TestCase):
+    def test_canonical_dated_path(self):
+        self.assertEqual(acq.PRIMARY, "https://download.geofabrik.de/africa/south-africa/south-africa-261101.osm.pbf")
+        self.assertNotIn("latest", acq.PRIMARY)

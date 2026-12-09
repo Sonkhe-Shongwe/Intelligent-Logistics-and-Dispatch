@@ -19,7 +19,7 @@
     "pin_basis": "Official PyPI release page checksum, BLAKE2b-256 and trusted publishing provenance, 9 December 2026; URL constructed from official content-addressed path, must exactly match release JSON before any download."
   },
   "graph": {
-    "source": "https://download.geofabrik.de/africa/south-africa-261101.osm.pbf",
+    "source": "https://download.geofabrik.de/africa/south-africa/south-africa-261101.osm.pbf",
     "licence": "ODbL 1.0, attribution to OpenStreetMap contributors and supplier; BBBike general noncommercial free extract candidate, verify actual snapshot and input metadata before native use",
     "download_limit_bytes": 536870912,
     "download_attempts": 2,
@@ -34,7 +34,13 @@
     "listing_attempts": 1,
     "aggregate_graph_bytes_per_job_cap": 1073741824,
     "primary_budget_seconds": 180,
-    "privacy_gate": "Geofabrik documented public metadata stripping; BBBike free extract FAQ plus mandatory structural scan of known contributor Info/DenseInfo fields, snapshot and framing before native; no raw data or identities output"
+    "privacy_gate": "Geofabrik documented public metadata stripping; BBBike free extract FAQ plus mandatory structural scan of known contributor Info/DenseInfo fields, snapshot and framing before native; no raw data or identities output",
+    "canonical_correction": {
+      "previous": "https://download.geofabrik.de/africa/south-africa-261101.osm.pbf",
+      "source": "https://blog.geofabrik.de/index.php/2026/11/19/download-server-housekeeping/",
+      "basis": "official directory migration 2026-11-19 and 301 switch 2026-11-20; listed exact dated filename, path derived using official convention; actual Location not captured, live canonical URL not verified",
+      "receipt": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json"
+    }
   },
   "runner": {
     "label": "ubuntu-24.04",
@@ -1019,8 +1025,9 @@
   "acquisition_source": "proofs/m0/valhalla_curl_acquisition.py",
   "tests": {
     "source": "proofs/m0/test_valhalla_curl_acquisition.py",
-    "groups": 10,
+    "groups": 11,
     "status": "PENDING_CI",
-    "scope": "4 supplier link groups + 6 mocked acquisition/HEAD groups, plus 7 retained transport tests"
-  }
+    "scope": "4 link + 6 mocked acquisition/HEAD + 1 canonical dated URL group; 7 retained transport tests"
+  },
+  "previous_execution": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json"
 }

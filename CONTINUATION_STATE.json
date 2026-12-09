@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D264-RESILIENT-01-REQUESTED",
-    "parent_sha": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
+    "id": "MX06-D264-RESILIENT-01-CONSUMED-CANONICAL-CORRECTION",
+    "parent_sha": "dee635925ba3e59b49fd72dd8f7be55a778a0684",
     "date": "2026-12-09",
-    "scope": "Consolidated approval recorded; source HEAD size bug reproduced locally and corrected; bounded primary/fallback, contributor metadata hold and mocked tests prepared. First run requested; runtime pending.",
-    "state": "VERIFICATION_PENDING"
+    "scope": "Ordinal 1 terminal receipt consumed: 17 tests/isolation PASS, live IPv4/TLS PASS, HTTP 301 old path. Official 19/20 Nov 2026 server migration establishes same-dataset canonical path correction; second qualifies within D264. No second run requested yet.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,12 @@
   },
   "task": {
     "id": "MX06-D264-RESILIENT-ACQUISITION",
-    "status": "VERIFICATION_PENDING",
-    "scope": "First of at most two qualifying D264 executions, reconcile actual result.",
-    "next_action": "Reconcile D264 run ordinal 1 terminal evidence. Only if actual correctable implementation defect within unchanged bounds, prepare correction and request ordinal 2 autonomously after reconciliation; no second if both suppliers unavailable or rights/integrity hold. Preserve all criteria; no native/route acceptance from acquisition alone.",
+    "status": "SOURCE_READY",
+    "scope": "D264 second qualifying execution after exact canonical URL correction; verify before trigger.",
+    "next_action": "Verify ordinal 1 consumed checkpoint, unchanged supplier/cases/caps/no-redirect policy and public/zero active runs. Activate D264 ordinal 2 once using corrected dated path; reconcile terminal result. No further runs under D264.",
     "read": [
+      "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
+      "docs/engineering/MX_06_D264_CANONICAL_URL_CORRECTION_2026-12-09.md",
       ".github/workflows/valhalla-sa-resilient.yml",
       "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
       "docs/engineering/MX_06_D263_RESILIENT_ACQUISITION_PROPOSAL_2026-12-09.md",
@@ -282,7 +284,8 @@
       "D263 exact owner approval, prior attempts consumed. Same pin/cases/caps compared; repository public with zero active/queued runs. Distinct workflow requested with 7 transport, 6 redirect-policy and 5 mocked HEAD-flow tests before external requests. No runtime evidence yet.",
       "D263 exact run 48325134163/job 148378039832 consumed. Transport 7, redirect 6, mocked HEAD 5 PASS; isolation PASS. First HEAD failed NETWORK_UNREACHABLE errno 101 in 0.530s; no live redirect, GET, wheel or native. Address family and individual connection attempts absent; no root cause beyond final network error claimed.",
       "Resilient source prepared: dated Geofabrik, standard IPv4 curl, conditional BBBike official same-region listing; strict no redirect/TLS bypass, bounded caps, separate intake validation before wheel. No new CI/traffic. Source and link tests prepared, not run.",
-      "D264 explicit consolidated approval. Local loopback curl 8.10.1 reproduction: HEAD with 64KiB max-filesize returned exit 63 despite HTTP 200; fixed HEAD size cap via RLIMIT_FSIZE, no body cap relaxation. Primary 180s within shared 360s budget, no fallback on partial-file integrity, added 6 mocked flow/HEAD tests and conditional BBBike contributor field scan. Public repository/zero active queued verified; first request published. Runtime pending."
+      "D264 explicit consolidated approval. Local loopback curl 8.10.1 reproduction: HEAD with 64KiB max-filesize returned exit 63 despite HTTP 200; fixed HEAD size cap via RLIMIT_FSIZE, no body cap relaxation. Primary 180s within shared 360s budget, no fallback on partial-file integrity, added 6 mocked flow/HEAD tests and conditional BBBike contributor field scan. Public repository/zero active queued verified; first request published. Runtime pending.",
+      "D264 ordinal 1 exact run 48327701639/job 148387244874 terminal consumed; 17 tests and isolation PASS, 4 A/4 AAAA, IPv4/TLS connected, HTTP 301. Official 19 Nov 2026 directory migration and 20 Nov 301 update identified; correct same snapshot path /africa/south-africa/south-africa-261101.osm.pbf, no redirect relaxation. Actual redirect Location not captured. Second run qualifies as documented correctable implementation defect, no expanded authority."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -742,7 +745,7 @@
   "valhalla_sa": {
     "id": "VALHALLA-SA-RESILIENT-01",
     "authority": "D-264",
-    "status": "REQUESTED",
+    "status": "ORDINAL_1_CONSUMED_CORRECTION_READY",
     "ordinal": 1,
     "workflow": ".github/workflows/valhalla-sa-resilient.yml",
     "marker": "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
@@ -831,6 +834,109 @@
       "tested_head": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
       "graph_download_completed": false,
       "native_execution": "NOT_REACHED"
-    }
+    },
+    "first_consumed": {
+      "id": "VALHALLA-SA-RESILIENT-01",
+      "authority": "D-264",
+      "status": "CONSUMED",
+      "ordinal": 1,
+      "workflow": ".github/workflows/valhalla-sa-resilient.yml",
+      "marker": "docs/continuation/VALHALLA_RESILIENT_REQUEST.json",
+      "source_basis": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
+      "runner": "ubuntu-24.04",
+      "max_runs": 2,
+      "additional_expenditure_zar": 0,
+      "eligibility": {
+        "visibility": "public",
+        "queued": 0,
+        "in_progress": 0,
+        "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      },
+      "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+      "prior_consumed": {
+        "id": "VALHALLA-SA-FEASIBILITY-03",
+        "authority": "D-263",
+        "status": "CONSUMED",
+        "workflow": ".github/workflows/valhalla-sa-redirect-recovery.yml",
+        "marker": "docs/continuation/VALHALLA_SA_03_REQUEST.json",
+        "source_basis": "33f2d572f8b26c6c1bf178e8e1c3dfb087335b99",
+        "runner": "ubuntu-24.04",
+        "max_runs": 1,
+        "additional_expenditure_zar": 0,
+        "eligibility": {
+          "visibility": "public",
+          "queued": 0,
+          "in_progress": 0,
+          "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+        },
+        "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+        "prior_consumed": {
+          "id": "VALHALLA-SA-FEASIBILITY-02",
+          "authority": "D-262",
+          "status": "CONSUMED",
+          "workflow": ".github/workflows/valhalla-sa-recovery.yml",
+          "marker": "docs/continuation/VALHALLA_SA_02_REQUEST.json",
+          "source_basis": "ff76259a10efb5d78c06ce451ec7b5dda4371980",
+          "runner": "ubuntu-24.04",
+          "max_runs": 1,
+          "additional_expenditure_zar": 0,
+          "eligibility": {
+            "visibility": "public",
+            "queued": 0,
+            "in_progress": 0,
+            "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+          },
+          "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+          "prior_consumed": {
+            "id": "VALHALLA-SA-FEASIBILITY-01",
+            "authority": "D-261",
+            "status": "CONSUMED",
+            "workflow": ".github/workflows/valhalla-sa-feasibility.yml",
+            "marker": "docs/continuation/VALHALLA_SA_REQUEST.json",
+            "source_basis": "c90f05dd792b41a96d0bb7c38735058675747fd5",
+            "runner": "ubuntu-24.04",
+            "max_runs": 1,
+            "additional_expenditure_zar": 0,
+            "eligibility": {
+              "visibility": "public",
+              "queued": 0,
+              "in_progress": 0,
+              "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+            },
+            "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873",
+            "result": "FAIL_CONSUMED_GRAPH_TRANSPORT",
+            "receipt": "docs/continuation/VALHALLA_SA_01_RESULT.json",
+            "run_id": 48322566231,
+            "job_id": 148368802325,
+            "tested_head": "562935a5172e730589d39b0fc9f1a9862dac024d",
+            "graph_download_completed": false,
+            "native_execution": "NOT_REACHED"
+          },
+          "result": "FAIL_CONSUMED_EXPECTED_SUPPLIER_REDIRECT",
+          "receipt": "docs/continuation/VALHALLA_SA_02_RESULT.json",
+          "run_id": 48323737539,
+          "job_id": 148373018251,
+          "tested_head": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
+          "graph_download_completed": false,
+          "native_execution": "NOT_REACHED"
+        },
+        "result": "FAIL_CONSUMED_NETWORK_UNREACHABLE",
+        "receipt": "docs/continuation/VALHALLA_SA_03_RESULT.json",
+        "run_id": 48325134163,
+        "job_id": 148378039832,
+        "tested_head": "f8ed93d41178bffe60dfaf54740bdd7c5f291b6a",
+        "graph_download_completed": false,
+        "native_execution": "NOT_REACHED"
+      },
+      "result": "FAIL_CONSUMED_LEGACY_URL_REDIRECT",
+      "receipt": "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
+      "run_id": 48327701639,
+      "job_id": 148387244874,
+      "tested_head": "dee635925ba3e59b49fd72dd8f7be55a778a0684",
+      "graph_download_completed": false,
+      "native_execution": "NOT_REACHED"
+    },
+    "remaining_qualifying_runs": 1,
+    "qualification": "correctable obsolete supplier path; supplier's 2026-11-19/20 migration notice matches observed 301; exact same host, dataset, date and no redirects policy; not an integrity or rights hold"
   }
 }

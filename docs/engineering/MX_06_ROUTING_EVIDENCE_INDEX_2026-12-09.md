@@ -80,3 +80,6 @@ D263 approved exact narrow redirect correction, distinct standard Linux job requ
 
 
 D264 exact resilient mandate approved; first job requested. Local curl HEAD size defect reproduced and corrected before activation. Runtime and all E4 evidence pending.
+
+
+[D264 ordinal 1 receipt](../continuation/VALHALLA_RESILIENT_01_RESULT.json): live IPv4/TLS success, HTTP 301 old dated path; no actual graph. [Canonical correction](MX_06_D264_CANONICAL_URL_CORRECTION_2026-12-09.md) qualifies for second execution. No credit.

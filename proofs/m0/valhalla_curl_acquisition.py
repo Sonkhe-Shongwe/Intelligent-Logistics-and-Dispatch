@@ -10,7 +10,7 @@ import time
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
-PRIMARY = "https://download.geofabrik.de/africa/south-africa-261101.osm.pbf"
+PRIMARY = "https://download.geofabrik.de/africa/south-africa/south-africa-261101.osm.pbf"
 SECONDARY = "https://data.bbbike.org/osm/region/africa/south-africa/"
 CAP = 512 * 1024 * 1024
 TRANSIENT = {5, 6, 7, 28, 52, 55, 56}
