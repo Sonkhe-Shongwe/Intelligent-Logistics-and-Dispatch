@@ -57,3 +57,5 @@ MX-07: [low-memory review](../engineering/MX_06_MX_07_LOW_MEMORY_ARCHITECTURE_RE
 D257 owner approves A/B; [ordered-tour execution preparation](../engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md) now routes exact verification/activation. Preserve no CI replay, no manual application tests, no independent parity waiver.
 
 D257 terminal [JOIN reconciliation](../engineering/MX_06_D257_JOIN_RECONCILIATION_2026-12-09.md): three actual validated owner-reported private records, four reserved upper bound, four cases not reached. Session consumed, no replay. Continue continuity-aware closure design, no new provider traffic or admission inferred.
+
+[Continuity-aware integration design](../engineering/MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md) identifies exact fleet/site and independent parity blockers; pursue acceptance-driven decisions rather than repeated pilots, no criterion waiver or operational activation.

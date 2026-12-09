@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-ORDERED-TOUR-JOIN-CONSUMED",
-    "parent_sha": "c749c0b7f78fe5524d2fba2856d6580305870693",
+    "id": "MX06-CONTINUITY-AWARE-INTEGRATION-DESIGN",
+    "parent_sha": "8688461c0d4d1bc2040f33b772bce0d7de47972c",
     "date": "2026-12-09",
-    "scope": "D257 owner-reported terminal JOIN, three validated private records, four reserved upper bound. Session consumed, manifest retired. D256 pattern consistent, no operational admission or earned acceptance.",
+    "scope": "D257/D256 result mapped to existing optimiser, fleet profile mismatch, ordered eligibility, bounded candidate coverage and independent parity design. Exact fleet/site and persistence decisions, E4-02 evidence held. No operational writes or acceptance change.",
     "state": "HELD"
   },
   "phase": {
@@ -184,9 +184,10 @@
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
     "status": "HELD",
-    "scope": "D257 actual partial routing evidence and acceptance closure design; no additional provider traffic or operational reuse.",
-    "next_action": "Review continuity-aware candidate feasibility and explicit arrival/departure/turn evidence design against original E4/P3 criteria using existing bounded D256/D257 evidence. Distinguish rejected returned path from proven infeasibility; do not weaken JOIN or infer independent parity. No replay of D257, further live traffic/retention/acquisition, operational writes or application manual test. Propose separately scoped approval only if genuinely needed.",
+    "scope": "D257 conditional continuity-aware dispatch design complete at source-review scope; material profile/site and independent parity closure decisions required.",
+    "next_action": "Seek explicit owner decision to prepare exact fictional fleet/site profile mapping and additive road-plan binding for review, and pursue precise independent E4-02 equivalent acceptance proposal (not waiver/adoption). No additional traffic, retention, schema or operational writes, native engine or manual tests without specific authority. No D257 replay. Preserve original criteria and weights.",
     "read": [
+      "docs/engineering/MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md",
       "docs/engineering/MX_06_D257_JOIN_RECONCILIATION_2026-12-09.md",
       "docs/engineering/MX_06_D257_OWNER_RESULT_2026-12-09.json",
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
@@ -221,10 +222,11 @@
       "CI06 consumed failure before Python; corrected literal insertion into original PowerShell script, round-trip verified. No traffic.",
       "CI07 consumed: 11/15 PASS, two errors and two downstream failures due to shadowed response dictionary. Renamed properties/probe, expanded all eight mock paths and full-session/summary checks. Native pending.",
       "Fast CI08 exact PASS 17/17; launcher/request pins captured; D257 manifest activated for single owner-local invocation. No actual request or admission.",
-      "D257 owner receipt JOIN/HELD, four attempts reserved upper bound, three retained; first three cases passed at reported scope, fourth rejected, last four not reached. Consumed and manifest retired."
+      "D257 owner receipt JOIN/HELD, four attempts reserved upper bound, three retained; first three cases passed at reported scope, fourth rejected, last four not reached. Consumed and manifest retired.",
+      "Conditional source design reviewed existing fleet/optimiser/consolidation seams; 3.5t gross pilot incompatible with 16t payload fleet mapping, ordered eligibility and candidate budget proposed, independent parity not waived. Material design decisions held."
     ],
     "history": {
-      "commit": "ddbcafd51578941ce40acb8a1c6ac4662676efa2",
+      "commit": "8688461c0d4d1bc2040f33b772bce0d7de47972c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

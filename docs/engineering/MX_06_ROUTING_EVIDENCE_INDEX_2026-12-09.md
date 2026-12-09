@@ -30,3 +30,5 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [CI102 PASS](../continuation/BROWSER_CI_102_RESULT.json) bounded history native checks verified. [Acceptance closure review](MX_06_ACCEPTANCE_CLOSURE_DECISION_2026-12-09.md) proposes conditional hosted direction and new ordered-tour proof; no acquisition, execution or material authority yet.
 
 [D257 actual ordered-tour receipt and JOIN reconciliation](MX_06_D257_JOIN_RECONCILIATION_2026-12-09.md): three validated owner-reported, fourth held, four not reached; consistent with bounded D256 pattern, not independent parity. Consumed, no replay. CI08 offline PASS retained.
+
+[Continuity-aware dispatch integration design](MX_06_CONTINUITY_AWARE_DISPATCH_DESIGN_2026-12-09.md): exact existing fleet/solver gaps, ordered eligibility, immutable plan binding, bounded coverage and independent E4-02 decision path; no admission or new traffic.
