@@ -1,4 +1,4 @@
-"""Proposed recovery, inactive until separate approval. No provider or app writes."""
+"""D262 approved one-shot recovery. No provider or app writes."""
 import datetime, hashlib, json, math, os, pathlib, re, shutil, struct, subprocess, sys, time, urllib.request, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent

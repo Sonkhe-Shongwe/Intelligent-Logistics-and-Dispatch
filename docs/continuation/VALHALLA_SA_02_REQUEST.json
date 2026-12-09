@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-02",
+  "authority": "D-262",
+  "status": "REQUESTED",
+  "source_basis": "ff76259a10efb5d78c06ce451ec7b5dda4371980",
+  "scope": "One new run, graph HEAD then conditional GET; pinned wheel only after successful graph framing; original offline native experiment and limits unchanged."
+}

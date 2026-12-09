@@ -62,3 +62,6 @@ D261 approved single Valhalla experiment; official wheel pin and native executio
 
 
 [D261 exact terminal result](../continuation/VALHALLA_SA_01_RESULT.json): isolation preflight, official pin and 37.7 MB wheel verified; graph transport failed. No native tile or route execution. [Inactive recovery](MX_06_D261_TRANSPORT_FAILURE_RECOVERY_2026-12-09.md): safe exception classifier tested locally; no further traffic or credit.
+
+
+D262 approved exact graph-first recovery and distinct standard Linux run requested. No new runtime evidence or acceptance credit yet.

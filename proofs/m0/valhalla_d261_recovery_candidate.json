@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED",
+  "status": "APPROVED_PREPARED",
   "id": "VALHALLA-SA-FEASIBILITY-02",
   "basis": "562935a5172e730589d39b0fc9f1a9862dac024d",
   "authority_required": "new specific one-run approval, one HEAD metadata request then conditional one GET graph acquisition, one exact wheel acquisition after graph succeeds; no automatic retry",
@@ -985,7 +985,7 @@
     "no_retry": true
   },
   "additional_expenditure_zar": 0,
-  "authority": null,
+  "authority": "D-262",
   "previous_result": "docs/continuation/VALHALLA_SA_01_RESULT.json",
   "diagnostic_source": "proofs/m0/valhalla_transport_diagnostics.py",
   "source": "proofs/m0/valhalla_sa_recovery.py",
