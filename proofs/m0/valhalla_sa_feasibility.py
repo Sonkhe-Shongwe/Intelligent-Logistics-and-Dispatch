@@ -136,6 +136,7 @@ def validate(result,case):
     t=result.get("trip",{});legs=t.get("legs",[]);loc=case["request"]["locations"]
     require(t.get("status")==0 and t.get("units")=="kilometers","TRIP_STATUS")
     require(not result.get("warnings") and not t.get("warnings"),"WARNING")
+    require(not t.get("summary",{}).get("has_time_restrictions"),"TIME_RESTRICTIONS")
     require(len(legs)==len(loc)-1 and len(t.get("locations",[]))==len(loc),"LEG_COUNT")
     prev=None;dist=0;duration=0
     for i,leg in enumerate(legs):
@@ -157,7 +158,7 @@ def routes():
     for c in M["cases"]:
         try:status=validate(a.route(c["request"]),c)
         except RuntimeError as e:
-            status="HELD_"+str(e) if str(e) in {"TRIP_STATUS","WARNING","LEG_COUNT","SHAPE","SHAPE_SHORT","POLYLINE","COORDINATE","COST","SNAP","GAP","RETRACE","TOTAL"} else "HELD_ENGINE"
+            status="HELD_"+str(e) if str(e) in {"TRIP_STATUS","WARNING","TIME_RESTRICTIONS","LEG_COUNT","SHAPE","SHAPE_SHORT","POLYLINE","COORDINATE","COST","SNAP","GAP","RETRACE","TOTAL"} else "HELD_ENGINE"
         except Exception:status="HELD_ENGINE_OR_RESPONSE"
         mark("CASE",id=c["id"],disposition=status)
         if status=="FINITE_GEOMETRY_RESTRICTIONS_UNVERIFIED":
@@ -176,7 +177,8 @@ def native():
     require(any(pkg.glob("pyvalhalla-*.dist-info/licenses/COPYING")) or any(pkg.glob("pyvalhalla-*.dist-info/COPYING")),"LICENCE_NOTICE")
     sys.path.insert(0,str(pkg))
     from valhalla import get_config
-    cfg=get_config()
+    (W/"tiles").mkdir();(W/"elevation").mkdir()
+    cfg=get_config(tile_extract="",tile_dir=str(W/"tiles"),verbose=False)
     require(isinstance(cfg,dict),"CONFIG")
     mj=cfg["mjolnir"]
     mj.update(tile_dir=str(W/"tiles"),tile_extract="",traffic_extract="",admin="",timezone="",concurrency=1)
@@ -184,12 +186,14 @@ def native():
     mj["data_processing"]["use_admin_db"]=False
     cfg["additional_data"]["elevation"]=str(W/"elevation")
     for k in ("elevation_url","elevation_url_user_pw"):cfg["additional_data"].pop(k,None)
-    (W/"tiles").mkdir();(W/"elevation").mkdir()
     (W/"config.json").write_text(json.dumps(cfg))
     exe=pkg/"valhalla/bin/valhalla_build_tiles"
     require(exe.is_file() and os.access(exe,os.X_OK),"TILE_BUILDER")
-    bounded([str(exe),"-c",str(W/"config.json"),str(W/"sa.osm.pbf")],"GRAPH_BUILD",1800)
-    require(any((W/"tiles").rglob("*.gph")),"NO_TILES")
+    try:
+        bounded([str(exe),"-c",str(W/"config.json"),str(W/"sa.osm.pbf")],"GRAPH_BUILD",1800)
+        require(any((W/"tiles").rglob("*.gph")),"NO_TILES")
+    finally:
+        mark("GRAPH_RESOURCES",memory_peak_bytes=int((cg/"memory.peak").read_text()),scratch_bytes=usage())
     # child output contains only fixed summary markers; do not emit native logs.
     output=W/"route_results.log"
     try:

@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D261-VALHALLA-APPROVED-PREPARED",
-    "parent_sha": "4b7b5d097d205a5e9401ac51feb6da953deee7d1",
+    "id": "MX06-D261-VALHALLA-REQUESTED",
+    "parent_sha": "c90f05dd792b41a96d0bb7c38735058675747fd5",
     "date": "2026-12-09",
-    "scope": "Owner approval, official PyPI Linux pin, one-shot workflow and containment/source prepared; no native run yet.",
-    "state": "SOURCE_READY"
+    "scope": "D261 exact native proof requested once. Source review corrected get_config strict path behavior; runtime isolation, data acquisition and native results pending.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D260-ROUTING-RECOVERY",
-    "status": "SOURCE_READY",
-    "scope": "D261 approved single native feasibility; exact source prepared and verification/activation pending.",
-    "next_action": "Verify exact workflow/source, public/free runner and no active run; activate single D261 marker only once, consume result. No replay or additional download. All E4 remain open.",
+    "status": "VERIFICATION_PENDING",
+    "scope": "Single D261 Valhalla feasibility CI requested; no new execution until reconciled.",
+    "next_action": "Reconcile exact D261 single Valhalla SA run and terminal job markers; identify acquisition/containment/graph build/route disposition and resource outcomes. Do not replay or issue another acquisition/CI without specific authority. No E4 credit absent full criteria.",
     "read": [
       "proofs/m0/valhalla_sa_feasibility.py",
       ".github/workflows/valhalla-sa-feasibility.yml",
@@ -251,7 +251,8 @@
       "CI105 exact native PASS consumed: 40 objective comparisons, 28 paths, two reversal holds and two guarded differences, retained 11 preparation/eight transaction groups and regression. Post-CI105 source and acceptance review: operational allocator unchanged; actual matched graph/time/access/rights and production binding unresolved. No new traffic or manual activation.",
       "D260 owner explicitly rejects routing deferral/bypass. Public documentation reviewed for Valhalla/GraphHopper, Geofabrik graph supply and RNIS independent speed evidence; no actual acquisition. Preferred offline preparation architecture is a proposal, not approved activation.",
       "Prepared one concrete Valhalla Linux native feasibility proposal: exact 3.9.3 wheel name, standard ubuntu-24.04 R0 runner, one <=512MiB Geofabrik South Africa PBF, 20 explicit D259 truck profile requests. Static manifest coverage and prior A/B/C coordinate check PASS. Wheel SHA256 and exact Linux containment pending; no new CI, acquisition or native execution.",
-      "D261 exact material approval; official Linux wheel SHA256 pinned. Native runner source and one-shot workflow prepared with systemd isolation, hard cgroup memory, bounded scratch/download/graph build and explicit geometry-only dispositions. Source not executed."
+      "D261 exact material approval; official Linux wheel SHA256 pinned. Native runner source and one-shot workflow prepared with systemd isolation, hard cgroup memory, bounded scratch/download/graph build and explicit geometry-only dispositions. Source not executed.",
+      "Exact Valhalla upstream config.py/serializer reviewed before activation: get_config requires existing tile_dir, empty tile_extract. Corrected source and added time restriction hold and graph resource receipts. Static manifest and R0/public zero active run preflight passed; runtime pending."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
@@ -707,5 +708,23 @@
     "receipt": "docs/continuation/MILESTONE_CI_04_RESULT.json",
     "artifacts": 0,
     "additional_expenditure_zar": 0
+  },
+  "valhalla_sa": {
+    "id": "VALHALLA-SA-FEASIBILITY-01",
+    "authority": "D-261",
+    "status": "REQUESTED",
+    "workflow": ".github/workflows/valhalla-sa-feasibility.yml",
+    "marker": "docs/continuation/VALHALLA_SA_REQUEST.json",
+    "source_basis": "c90f05dd792b41a96d0bb7c38735058675747fd5",
+    "runner": "ubuntu-24.04",
+    "max_runs": 1,
+    "additional_expenditure_zar": 0,
+    "eligibility": {
+      "visibility": "public",
+      "queued": 0,
+      "in_progress": 0,
+      "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+    },
+    "wheel_sha256": "3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-01",
+  "authority": "D-261",
+  "status": "REQUESTED",
+  "source_basis": "c90f05dd792b41a96d0bb7c38735058675747fd5",
+  "scope": "one bounded Linux runner; one pinned wheel and one bounded South Africa graph, isolated native route feasibility; no operational admission"
+}
