@@ -87,3 +87,5 @@ D249 private read-side PASS at owner-reported scope and CI95 synthetic binding P
 
 
 D251: bounded independent reference preparation approved, not provider/engine admission or graph acquisition. [Muizenberg reference contract](../engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md) preserves R0, attribution, restriction-aware completeness, comparison and all existing scope/retention holds. No new service, live execution or additional acceptance.
+
+D252 applies [proportionate security](../engineering/D252_PROPORTIONATE_SECURITY_REVIEW_2026-12-09.md) to geospatial development: conditional isolated local reference candidate subject to actual containment, lawful graph/engine use and specific acquisition/execution authority, not blanket security clearance or production admission. No new provider traffic, paid fallback, raw map redistribution, operational use or criterion waiver. D251 graph/profile/parity gates and D249/250 retention remain.
