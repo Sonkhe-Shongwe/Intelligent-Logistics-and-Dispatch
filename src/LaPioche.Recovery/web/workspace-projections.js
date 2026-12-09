@@ -201,5 +201,94 @@ function fixtureRecoveryContinuity(itinerary,before,after){
     if(!cargo(before)||!cargo(after)||JSON.stringify(facts(before))!==JSON.stringify(facts(after)))return false;
     return b.assignmentVersion===a.assignmentVersion+(b.vehicle===a.vehicle?0:1);
 }
-return Object.freeze({fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+
+// D248: provider-independent, synthetic-only integration preparation.
+// No network, cache, database, publication or road-mode UI.
+const routingToken=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(x);
+const routingInt=x=>Number.isSafeInteger(x)&&x>=0;
+const routingPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+const routingSame=(a,b)=>routingPoint(a)&&routingPoint(b)&&a[0]===b[0]&&a[1]===b[1];
+function routingProfileKey(p){
+    if(!p||p.profile!=="hgv"||typeof p.hazmat!=="boolean")return null;
+    const values=[p.heightMm,p.widthMm,p.lengthMm,p.weightKg,p.axleKg];
+    if(values.some(x=>!routingInt(x)||x===0)||p.axleKg>p.weightKg)return null;
+    return JSON.stringify([p.profile,...values,p.hazmat]);
+}
+function routingArcKey(a){
+    const profileKey=routingProfileKey(a?.profile);
+    if(!profileKey||!routingToken(a.from)||!routingToken(a.to)||a.from===a.to||!routingPoint(a.origin)||!routingPoint(a.destination)||routingSame(a.origin,a.destination))return null;
+    return JSON.stringify([a.from,a.to,a.origin,a.destination,profileKey]);
+}
+// Supplied allowance is a calculation input, not provider entitlement evidence.
+function routingCandidateBudget(arcs,allowance,reserve,sessionCap){
+    if(!Array.isArray(arcs)||arcs.length>3000||![allowance,reserve,sessionCap].every(routingInt)||reserve>allowance||sessionCap>2000)return null;
+    const keys=arcs.map(routingArcKey);
+    if(keys.includes(null))return null;
+    const unique=[...new Set(keys)].sort(),budget=Math.min(allowance-reserve,sessionCap);
+    return {required:unique.length,budget,withinBudget:unique.length<=budget,keys:unique};
+}
+function routingSnapshot(context,required,results){
+    const profileKey=routingProfileKey(context?.profile);
+    if(!profileKey||context.mode!=="Synthetic preparation"||![context.snapshotKey,context.version,context.graph].every(routingToken)||
+        !routingInt(context.evaluatedMs)||!routingInt(context.maxAgeMs)||context.maxAgeMs===0||
+        !Array.isArray(required)||required.length===0||required.length>650||
+        !Array.isArray(results)||results.length!==required.length)return null;
+    const expected=new Map(),nodes=new Map();
+    for(const a of required){
+        const key=routingArcKey(a);
+        if(!key||routingProfileKey(a.profile)!==profileKey||expected.has(key))return null;
+        for(const [id,point] of [[a.from,a.origin],[a.to,a.destination]]){
+            if(nodes.has(id)&&!routingSame(nodes.get(id),point))return null;
+            nodes.set(id,point);
+        }
+        expected.set(key,a);
+    }
+    const legs=new Map();
+    for(const r of results){
+        const key=routingArcKey(r),a=expected.get(key);
+        if(!a||legs.has(key)||r.provenance!=="Synthetic fixture"||r.status!=="Available"||r.restrictions!=="Fixture compatible"||
+            r.snapshotKey!==context.snapshotKey||r.version!==context.version||r.graph!==context.graph||
+            !routingInt(r.capturedMs)||r.capturedMs>context.evaluatedMs||context.evaluatedMs-r.capturedMs>context.maxAgeMs||
+            !Array.isArray(r.snapMetres)||r.snapMetres.length!==2||r.snapMetres.some(x=>x!==0))return null;
+        // One response owns both metrics and geometry; not independent matrix parity.
+        const cell={from:a.from,to:a.to,origin:a.origin,destination:a.destination,profileKey,snapshotKey:r.snapshotKey,version:r.version,
+            status:r.status,restrictions:r.restrictions,provenance:r.provenance,metres:r.metres,seconds:r.seconds};
+        if(!Array.isArray(r.points)||r.points.length>20000)return null;
+        const validated=fixtureDirectedPath({...r,profileKey},cell);
+        if(!validated)return null;
+        // Preserve eligibility for subsequent validation by the existing itinerary projection.
+        legs.set(key,{path:{...validated,status:cell.status,restrictions:cell.restrictions},
+            cell:{...cell,origin:[...a.origin],destination:[...a.destination]},graph:r.graph,capturedMs:r.capturedMs});
+    }
+    return {mode:context.mode,profileKey,snapshotKey:context.snapshotKey,version:context.version,graph:context.graph,
+        legs:[...legs.entries()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([key,leg])=>({key,...leg})),
+        declaredArcCount:expected.size,coverage:"Declared synthetic arcs only"};
+}
+function routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceCentsPerLitre){
+    const snapshot=routingSnapshot(context,required,results);
+    if(!snapshot||!routingToken(id)||!Array.isArray(stops)||stops.length<2||stops.length>27||!stops.every(routingToken)||
+        !routingInt(fuelMlPerKm)||fuelMlPerKm===0||!routingInt(priceCentsPerLitre)||priceCentsPerLitre===0)return null;
+    const legs=[];
+    for(let i=1;i<stops.length;i++){
+        const leg=snapshot.legs.find(x=>x.path.from===stops[i-1]&&x.path.to===stops[i]);
+        if(!leg)return null;
+        legs.push({path:leg.path,cell:leg.cell});
+    }
+    const metres=legs.reduce((n,l)=>n+l.path.metres,0),seconds=legs.reduce((n,l)=>n+l.path.seconds,0);
+    const fuelProduct=metres*fuelMlPerKm;
+    if(!routingInt(metres)||!routingInt(seconds)||!routingInt(fuelProduct))return null;
+    const fuelMl=Math.floor(fuelProduct/1000),costProduct=fuelMl*priceCentsPerLitre;
+    if(!routingInt(costProduct))return null;
+    return {mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor(costProduct/1000),
+        itinerary:{id,version:snapshot.version,profileKey:snapshot.profileKey,snapshotKey:snapshot.snapshotKey,
+            provenance:"Synthetic fixture",stops:[...stops],legs}};
+}
+function routingPreviewProgress(context,required,results,stops,id,fuelMlPerKm,priceCentsPerLitre,commit){
+    const p=routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceCentsPerLitre);
+    if(!p||commit?.snapshotKey!==p.itinerary.snapshotKey||commit?.profileKey!==p.itinerary.profileKey||commit?.graph!==p.graph)return null;
+    const progress=fixtureItineraryProgress(p.itinerary,commit);
+    return progress?{...progress,mode:p.mode,graph:p.graph,coverage:p.coverage}:null;
+}
+
+return Object.freeze({routingProfileKey,routingCandidateBudget,routingSnapshot,routingPlanPreview,routingPreviewProgress,fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();

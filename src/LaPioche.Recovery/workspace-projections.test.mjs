@@ -88,3 +88,48 @@ assert.equal(p.fixtureRecoveryContinuity(itinerary,committed,{...replacement,car
 assert.equal(p.fixtureRecoveryContinuity(itinerary,committed,{...replacement,cargo:[committed.cargo[0],{...committed.cargo[1],onboard:5}]}),false);
 assert.equal(JSON.stringify([itinerary,committed]),itineraryBefore);
 console.log("MX06_ITINERARY_CONTRACT_PASS cases=16");
+
+// D248: invented geometry only; no provider, persistence or publication.
+const profile={profile:"hgv",heightMm:2200,widthMm:2000,lengthMm:6000,weightKg:3500,axleKg:2000,hazmat:false};
+const context={mode:"Synthetic preparation",profile,snapshotKey:"S1",version:"1",graph:"G1",evaluatedMs:2000,maxAgeMs:1000};
+const arc=(from,to,origin,destination)=>({from,to,origin,destination,profile});
+const ab=arc("A","B",[28,-26],[28.02,-25.99]),ba=arc("B","A",ab.destination,ab.origin);
+const response=(a,metres,seconds,points,cumulativeMetres)=>({...a,metres,seconds,points,cumulativeMetres,snapMetres:[0,0],snapshotKey:"S1",version:"1",graph:"G1",capturedMs:1500,provenance:"Synthetic fixture",status:"Available",restrictions:"Fixture compatible"});
+const resultAB=response(ab,1200,120,[ab.origin,[28,-25.99],ab.destination],[0,300,1200]);
+const resultBA=response(ba,1500,180,[ba.origin,[28.02,-26],ba.destination],[0,700,1500]);
+const req=[ab,ba],res=[resultAB,resultBA],stops=["A","B","A"];
+const preview=()=>p.routingPlanPreview(context,req,res,stops,"R1",200,2200);
+const d248Before=JSON.stringify([context,req,res,stops]);
+assert.equal(p.routingProfileKey({...profile,hazmat:null}),null);
+assert.equal(p.routingProfileKey({...profile,axleKg:4000}),null);
+assert.equal(p.routingProfileKey({...profile,heightMm:2200.5}),null);
+const budget=p.routingCandidateBudget([ab,ab,ba],10,3,2);
+assert.equal(budget.required,2);assert.equal(budget.withinBudget,true);
+assert.equal(p.routingCandidateBudget([ab,ba],2,1,2).withinBudget,false);
+assert.equal(p.routingCandidateBudget([ab,{...ab,profile:{...profile,heightMm:3500}}],10,3,2).required,2);
+assert.equal(p.routingCandidateBudget([ab],1,2,1),null);
+assert.equal(p.routingCandidateBudget([ab],10000,0,2001),null);
+const planned=preview();
+assert.deepEqual([planned.metres,planned.seconds,planned.fuelMl,planned.fuelCostCents],[2700,300,540,1188]);
+assert.equal(planned.itinerary.legs[1].path.metres,1500);
+assert.equal(p.routingPlanPreview(context,[ab],[resultAB],stops,"R1",200,2200),null);
+assert.equal(p.routingSnapshot(context,req,[resultAB]),null);
+assert.equal(p.routingSnapshot(context,req,[resultAB,resultAB]),null);
+assert.equal(p.routingSnapshot(context,[ab,ab],[resultAB,resultAB]),null);
+for(const change of [{graph:"G2"},{version:"2"},{capturedMs:999},{capturedMs:2001},{snapMetres:[0,1]},{provenance:"Provider"},{restrictions:"Unknown"},{status:"Unavailable"},{metres:0},{cumulativeMetres:[0,0,1200]},{profile:{...profile,heightMm:3500}}]){
+    assert.equal(p.routingSnapshot(context,req,[{...resultAB,...change},resultBA]),null);
+}
+assert.equal(p.routingSnapshot({...context,mode:"Live"},req,res),null);
+assert.equal(p.routingSnapshot(context,[ab,{...ba,origin:[29,-26]}],res),null);
+assert.equal(p.routingPlanPreview(context,req,res,stops,"R1",Number.MAX_SAFE_INTEGER,2200),null);
+const commit={id:"R1",version:"1",snapshotKey:"S1",graph:"G1",profileKey:p.routingProfileKey(profile),vehicle:"V1",assignmentVersion:1,tick:10,stage:"Paused",leg:1,legMetres:700,totalMetres:1900};
+const progress=p.routingPreviewProgress(context,req,res,stops,"R1",200,2200,commit);
+assert.deepEqual(progress.position,[28.02,-26]);assert.equal(progress.metres,1900);assert.deepEqual(progress.completed.at(-1),progress.remaining[0]);
+for(const change of [{graph:"G2"},{snapshotKey:"S2"},{profileKey:"bad"},{totalMetres:1901},{legMetres:1501}]){
+    assert.equal(p.routingPreviewProgress(context,req,res,stops,"R1",200,2200,{...commit,...change}),null);
+}
+planned.itinerary.legs[0].path.points[0][0]=0;
+assert.equal(preview().itinerary.legs[0].path.points[0][0],28);
+assert.equal(JSON.stringify([context,req,res,stops]),d248Before);
+console.log("MX06_DIRECTIONS_PREPARATION_PASS assertions=39");
+

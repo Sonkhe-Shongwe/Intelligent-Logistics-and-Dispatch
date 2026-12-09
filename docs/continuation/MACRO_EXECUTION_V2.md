@@ -87,3 +87,5 @@ H02 offline response/transport/watchdog integration verified 11/11 synthetic met
 D247 explicit approval received; [one-use H02 activation](../engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md#d247-owner-local-activation) verified offline and routed to genuine owner-local non-echo key execution. No application testing, provider adoption, persistence, CI or credit. Review actual receipt, no replay.
 
 D247 H02 actual owner receipt OK/4 validated reconciled, consumed/disarmed. [Result](../engineering/MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) and [admission/integration proposal](../engineering/MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md). No replay, broader traffic or persistence, manual testing remains paused. No full E4 credit.
+
+D248 approved provider-independent preparation; [directed synthetic snapshot/preview](../engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md) implemented in projection source, V8 adapted regression verified. Managed contract and native verification next; no new traffic, persistence, manual testing or credit.

@@ -865,3 +865,7 @@ Owner: "Continue routing-first development. Keep manual testing paused, preserve
 ### D247 result | 9 December 2026
 
 [Owner receipt](engineering/MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) exact source, OK/4 validated, review PASS at bounded owner-reported scope. All four attempts consumed; disarm activation and never replay. No added authority, persistent reuse or production admission; E4 and original scores unchanged. [Next proposal](engineering/MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md).
+
+## D-248 | Provider-independent directions-first integration preparation (APPROVED)
+
+9 December 2026. Owner: "Approve bounded provider-independent directions-first application integration preparation. Preserve all existing requirements, strict R0, historical records and manual testing pause. Keep live provider traffic and persistent data reuse separately gated. Proceed autonomously." Approves bounded source preparation, synthetic verification and integration seams only; no production engine selection, live requests, cache/persistence, schema migration, cost/coverage waiver or release. D247 consumed; D245 distribution hold and D246 manual pause retained. [Preparation evidence](engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md). No acceptance credit from approval.

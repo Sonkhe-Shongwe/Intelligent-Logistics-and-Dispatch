@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-H02-D247-CONSUMED-PASS-ADMISSION-DESIGN",
-    "parent_sha": "d7ea285c6bf3ba6bc753f811158847bac9c4e070",
+    "id": "MX06-D248-DIRECTED-PREPARATION-SOURCE",
+    "parent_sha": "60797beeb11327e5b08961736a99f108514beed6",
     "date": "2026-12-09",
-    "scope": "Owner screenshot OK/4 validated reconciled with pinned launcher. D247 consumed and disarmed; bounded bilateral height proof PASS at owner-reported scope. Integration seam and specific admission proposal prepared; broader rights, coverage and deployment held.",
-    "state": "RECONCILED"
+    "scope": "D248 approval recorded; synthetic-only in-memory directed snapshot, budget, cost and movement preparation integrated into existing projection module; V8 adapted regression passed; native and managed integration verification pending.",
+    "state": "READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "MX06-DIRECTIONS-ADMISSION-INTEGRATION-DESIGN",
-    "status": "HELD",
-    "scope": "H02 bounded restriction proof closed. Conditional directions-first integration proposal and source seams reviewed; provider admission, licensed persistence, custom-profile coverage and cost parity require separate specific decision. Manual testing paused.",
-    "next_action": "Review specific directions-derived cost/geometry integration proposal; obtain explicit authority for bounded application integration and scope-specific versioned retention after applicable rights review. Prepare provider-independent typed directed leg contract and non-network integration without changing committed history; maintain exact existing matrix/parity and national coverage obligations, no further live traffic or old proof replay. Keep E4-01 OPEN until all admission criteria verified.",
+    "id": "MX06-D248-MANAGED-DIRECTED-INTEGRATION",
+    "status": "READY",
+    "scope": "D248 authorises bounded provider-independent preparation only; continue source and synthetic verification, live traffic and persistent reuse held. Historical scenario unchanged.",
+    "next_action": "Review exact managed optimiser/simulation seams and implement provider-independent typed directed candidate contract, independent synthetic coverage/cost comparison and committed progression boundaries; run native Node and proportionate existing verified-R0 CI after entitlement/active-lane checks. No provider input, storage/schema migration, live traffic, manual tests or replay. Full E4 acceptance remains held.",
     "read": [
+      "docs/engineering/MX_06_D248_DIRECTIONS_PREPARATION_2026-12-09.md",
+      "src/LaPioche.Recovery/web/workspace-projections.js",
+      "src/LaPioche.Recovery/workspace-projections.test.mjs",
       "docs/engineering/MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md",
       "docs/engineering/MX_06_H02_D247_OWNER_RESULT_2026-12-09.json",
       "proofs/m0/hei_h02_activation.json",
@@ -221,10 +224,11 @@
       "Exact published offline fixture blob 9ecabad9fcffcdd46f9b78892d6b0068a6d61d47 reconciled to local SHA256 7ccb22ced75e9283e0ba98ba828376b9d19d550971b90f195fc1611f86e3b254; 5/5 reconfirmed. Exact historical transport c7db01616c9002f4fc4a6bc2e90bc5f60858ae87 SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf recovered and pinned. ORS v10.1.2 RouteResponseInfo and GeoJSONRouteResponse source reviewed. New offline proof module 11/11 actual sandbox unittest methods PASS, including actual subprocess success and kill-on-timeout; synthetic HTTPS only. Strict echoed restrictions/units, graph identity, distance coherence, four ordered attempts, stop/replay controls; no-route HOLD. Separate live activation/rights scope approval not granted. No requests, CI, app changes or acceptance.",
       "Owner explicitly approved bounded H02 four-request live proof under documented R0, security, privacy and execution conditions. D247 records exact scope. Launcher 10/10 actual Linux offline methods PASS, SHA256 738a40be0ce3a2079e93893dc2c9645aa0aee9d60bde1e8c57467babbf2c9caf; separate disposable real Git preflight and single mocked worker verified, duplicate claim and dirty checkout denied. No owner execution or live provider traffic yet; old operations preserved by immutable reference.",
       "Owner screenshot shows START and exact D247 source SHA, OK / REVIEW_REQUIRED, reserved 4, validated 4, required attribution/licence. Pinned launcher sequence entails low traverse/high avoid in each direction and consistent graph identity; scope bounded owner-reported, no raw payload or billing audit. D247 consumed/disarmed. No E4-01 full admission yet.",
-      "Source seam audit: IntelligentDispatch.cs uses fictional round-trip integer km; JourneySimulation.cs derives metres from committed km and equal leg time; workspace-projections.js has synthetic-only typed paths. Proposed provider-independent immutable directed legs, same-response costs/geometry, versioned snapshot and bounded sparse candidate acquisition, independent coverage/parity and retention decision. No app source, CI or additional traffic."
+      "Source seam audit: IntelligentDispatch.cs uses fictional round-trip integer km; JourneySimulation.cs derives metres from committed km and equal leg time; workspace-projections.js has synthetic-only typed paths. Proposed provider-independent immutable directed legs, same-response costs/geometry, versioned snapshot and bounded sparse candidate acquisition, independent coverage/parity and retention decision. No app source, CI or additional traffic.",
+      "D248 explicit owner approval recorded. Synthetic-only direction/profile/snapshot/graph/age/budget and cost/path contract plus preview movement composed with existing itinerary projection; revised JS executed in V8 adapted regression, 116 checks passed (39 new). Initial missing eligibility metadata defect corrected. Native Node/.NET/browser not run. No active application behavior, records, provider calls, CI or credit."
     ],
     "history": {
-      "commit": "d7ea285c6bf3ba6bc753f811158847bac9c4e070",
+      "commit": "60797beeb11327e5b08961736a99f108514beed6",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -250,7 +254,7 @@
     "source_sha": "d7ea285c6bf3ba6bc753f811158847bac9c4e070"
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority.",
     "history": {
