@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-MEASURED-01",
+  "authority": "D-265",
+  "tested_head": "380cb9abac0a9c94583d202094c49e364ae28607",
+  "run_id": 48331714058,
+  "job_id": 148401719083,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "result": "FAIL_CONSUMED_CONNECTION_UNAVAILABLE",
+  "observed_markers": [
+    "Ran 7 tests in 0.000s",
+    "Ran 11 tests in 0.005s",
+    "Ran 5 tests in 0.004s",
+    "VALHALLA_SA_DIAGNOSTIC_TESTS_PASS measured=true",
+    "VALHALLA_SA_SOURCE 380cb9abac0a9c94583d202094c49e364ae28607",
+    {
+      "stage": "ISOLATION_PREFLIGHT_PASS"
+    },
+    {
+      "stage": "SUPPLIER_DNS",
+      "host": "download.geofabrik.de",
+      "ipv4": 4,
+      "ipv6": 4
+    },
+    {
+      "stage": "GEOFABRIK_HEAD",
+      "bytes": 0,
+      "connect_seconds": "0.000000",
+      "curl_exit": 7,
+      "http_status": 0,
+      "tls_seconds": "0.000000"
+    },
+    {
+      "stage": "STOP",
+      "reason": "SUPPLIER_UNAVAILABLE"
+    }
+  ],
+  "runner_region": "us-west-2",
+  "runner_cloud": "AWS",
+  "graph_get_started": false,
+  "graph_download_completed": false,
+  "wheel_started": false,
+  "native_execution": "NOT_REACHED",
+  "route_cases_attempted": 0,
+  "approved_runs_consumed": 1,
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

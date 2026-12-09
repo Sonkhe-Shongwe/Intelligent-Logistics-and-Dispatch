@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "APPROVED_PREPARED",
+  "status": "CONSUMED_FAILED",
   "id": "VALHALLA-SA-MEASURED-01",
   "basis": "027e13753b6613c8a4f79ec35deb6aa205b855b2",
   "authority_required": "One new standard public Ubuntu job; exact previously reachable Geofabrik dated endpoint, one HEAD plus one GET, 600-second GET budget, 60-minute job cap; unchanged native safeguards. No fallback or replay.",
@@ -1005,9 +1005,10 @@
   "tests": {
     "source": "proofs/m0/test_valhalla_measured_acquisition.py",
     "groups": 5,
-    "status": "PASS_LOCAL_MOCK_TRANSPORT_ONLY",
+    "status": "PASS_CI",
     "helper_git_blob": "3b4f4006959ee0ca479af933a980030362ea0496",
     "test_git_blob": "9e36d3325078f1d924ac9d7ac63ebec3f3a4b0c7",
     "scope": "local transport stub, mocked curl and DNS; no real dataset or actual curl integration; full tests must run in CI"
-  }
+  },
+  "result": "docs/continuation/VALHALLA_MEASURED_01_RESULT.json"
 }

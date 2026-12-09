@@ -7,3 +7,6 @@ One standard public Ubuntu job, 60-minute total cap. [GitHub billing](https://do
 Five local control-flow tests passed with transport interface stub and mock curl/DNS: success, oversized HEAD, timeout, short file, invalid graph; helper blob 3b4f4006959ee0ca479af933a980030362ea0496 and test blob 9e36d3325078f1d924ac9d7ac63ebec3f3a4b0c7. This is not actual curl integration or live graph validation. Full workflow runs retained 18 tests plus five new groups before acquisition. New explicit one-run authority required. R0, original 16/23, Pinnacle 67.60%, P3 2/4, E4 0/5, overall 68.779130435%, unchanged.
 
 D265 exact owner approval recorded. First and only measured request activated with the existing prepared workflow; unchanged helper/test blob identities and original native safeguards verified. Public visibility and zero queued/in-progress confirmed. Runtime pending, no score movement.
+
+
+D265 [terminal result](../continuation/VALHALLA_MEASURED_01_RESULT.json) consumed: connection failed before measured download. No new acquisition or CI under D265.

@@ -92,3 +92,6 @@ D264 exact resilient mandate approved; first job requested. Local curl HEAD size
 
 
 D265 owner-approved measured single-supplier job requested, with separate 600s download and 60min overall budgets. No runtime or acceptance evidence yet.
+
+
+[D265 terminal receipt](../continuation/VALHALLA_MEASURED_01_RESULT.json): 23 preliminary tests, isolation and DNS PASS; live canonical HEAD curl 7, no GET/native. [Reliability review](MX_06_D265_ACQUISITION_RELIABILITY_REVIEW_2026-12-09.md). No credit or replay.
