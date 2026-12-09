@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-FOCUSED-VERIFICATION-SOURCE",
-    "parent_sha": "6ded503af12a900c20545f25520aa409433df1c8",
+    "id": "MX06-D257-FAST-CI06-REQUESTED",
+    "parent_sha": "72e2ed70256516e51e40a963936f4230edc4ae30",
     "date": "2026-12-09",
-    "scope": "D257 source regressions and existing Fast CI focused branch prepared; no restore, app or provider. Native verification pending.",
-    "state": "SOURCE_READY"
+    "scope": "D257 approved, inactive exact eight cases and launcher, native focused Fast CI06 requested. No live provider traffic or score movement.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Request eligible existing Fast CI06 once against exact proof tree and source tree; require D257_OFFLINE_PASS and launcher/request hash output; reconcile before activation. No owner approval repetition or app test.",
+    "next_action": "Reconcile exact FAST-CI-06 terminal job/logs, require D257_PROOF_SOURCE matching proof tree, native offline tests PASS, launcher SHA256 and eight unique request SHA256, D257_OFFLINE_PASS provider_requests=0 app_started=false. If pass, consume receipt and activate exact approved one-use manifest, no new approval needed; owner-local key/entitlement invocation required. If fail, fix relevant source, no provider traffic.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
@@ -537,12 +537,13 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-05",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-06",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "5c48403fed5833bb818af79f77b1518ab393d01d",
-    "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
+    "source_basis": "72e2ed70256516e51e40a963936f4230edc4ae30",
+    "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
+    "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -552,17 +553,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "5c48403fed5833bb818af79f77b1518ab393d01d",
+      "commit": "72e2ed70256516e51e40a963936f4230edc4ae30",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
     },
-    "result": "PASS",
-    "tested_head": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
-    "run_id": 47844822313,
-    "job_id": 146717701328,
-    "receipt": "docs/continuation/FAST_CI_05_RESULT.json",
-    "artifacts": 0,
-    "disposition": "PASS_CONSUMED"
+    "last_consumed": {
+      "request_id": "FAST-CI-05",
+      "receipt": "docs/continuation/FAST_CI_05_RESULT.json",
+      "result": "PASS",
+      "tested_head": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
+      "run_id": 47844822313
+    },
+    "scope": "D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts."
   },
   "integration_ci": {
     "authority": "D-218",

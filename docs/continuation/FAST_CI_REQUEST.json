@@ -1,10 +1,11 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-05",
-  "source_basis": "5c48403fed5833bb818af79f77b1518ab393d01d",
-  "source_tree": "3297d5429ba78059ec302dcdf5f55ad8263a8da8",
-  "scope": "D217/D238/D240 P6 focused native PowerShell validator five isolated disposable-file tests, same installed Windows PowerShell invocation as local build; exact diagnostics and exit 0/1/1/1/0. No restore, compile, host, provider or owner execution. No artifact.",
+  "request_id": "FAST-CI-06",
+  "source_basis": "72e2ed70256516e51e40a963936f4230edc4ae30",
+  "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
+  "scope": "D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
   "runner": "windows-2025",
-  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09"
+  "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+  "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479"
 }
