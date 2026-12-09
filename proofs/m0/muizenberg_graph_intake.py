@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.parse
+from muizenberg_http_diagnostic import http_failure
 
 HOST = 'overpass-api.de'
 CAP = 8 * 1024 * 1024
@@ -133,6 +134,15 @@ def worker():
         body = urllib.parse.urlencode({'data': QUERY}).encode('ascii')
         conn.request('POST','/api/interpreter',body=body,headers={'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json','Accept-Encoding':'identity','User-Agent':'LaPioche-Portfolio-Reference/1.0','Connection':'close'})
         response = conn.getresponse()
+        if response.status != 200:
+            # Persist the numeric status before any optional diagnostic-body read.
+            with (root/'http_status.json').open('x', encoding='utf-8') as f:
+                json.dump({'http_status': response.status}, f)
+            diagnostic = http_failure(response)
+            with (root/'http_failure.json').open('x', encoding='utf-8') as f:
+                json.dump(diagnostic, f)
+            print(json.dumps(diagnostic, ensure_ascii=True))
+            raise ValueError('HTTP_NOT_200_' + str(response.status))
         raw = read_response(response)
         receipt = inspect(raw)
         with (root/'graph.json').open('xb') as f:
@@ -222,13 +232,7 @@ class Tests(unittest.TestCase):
 if __name__ == '__main__':
     if sys.argv[1:] == ['--self-test']:
         unittest.main(argv=[sys.argv[0]])
-    elif sys.argv[1:] == ['--acquire']:
-        raise SystemExit(acquire())
-    elif sys.argv[1:] == ['--worker']:
-        try:
-            worker()
-        except Exception as exc:
-            print('HELD:', type(exc).__name__, str(exc) if isinstance(exc, ValueError) and str(exc).isupper() else 'transport or validation failed; no retry if claimed')
-            raise SystemExit(1)
+    elif sys.argv[1:] in (['--acquire'], ['--worker']):
+        raise SystemExit('D253 consumed; live acquisition retired. No retry authority.')
     else:
-        raise SystemExit('Use --self-test or authorised --acquire only.')
+        raise SystemExit('D253 retired; --self-test only.')

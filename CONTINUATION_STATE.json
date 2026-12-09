@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D253-INTAKE-TESTED-TRANSPORT-HELD",
-    "parent_sha": "388ae38b84d82eadc3e8f7f7d920aca49eb062fe",
+    "id": "MX06-D253-NON200-CONSUMED",
+    "parent_sha": "06fb0fb80870ba3206b444d3d9fddce86dc0ef0c",
     "date": "2026-12-09",
-    "scope": "D253 exact one graph request approved, Python intake 8/8 synthetic/mocked methods verified; DNS preflight prevented HTTP; 0 consumed, 1 remaining.",
+    "scope": "Owner-reported HTTP_NOT_200; exact single request consumed, no graph. Diagnostic helper tested and live CLI retired.",
     "state": "HELD"
   },
   "phase": {
@@ -182,24 +182,25 @@
     ]
   },
   "task": {
-    "id": "MX06-D253-GRAPH-TRANSPORT-BOUNDARY",
+    "id": "MX06-D253-FAILED-GRAPH-RECOVERY",
     "status": "HELD",
-    "scope": "D253 approved; exact request unstarted due developer DNS. Tested standard-library intake available. Actual graph/parity not verified.",
-    "next_action": "Complete exact single D253 request only through compliant private transport, using tested Python intake and reconcile any prior claim/receipt before invocation. No new approval required, no automatic retry/alternate provider/outer expansion/native execution or private pilot refresh. If owner chooses genuine transport-only handoff, one command from canonical checkout and sanitised receipt; preserve graph private. No routine owner application test. If acquired, continue actual dependency-free offline graph semantics and boundary analysis, independent profile/cost proof only if justified.",
+    "scope": "One D253 attempt consumed, exact status unknown; no actual graph. Six synthetic diagnostic helper tests passed; live CLI retired. Fresh recovery proposal not authorised.",
+    "next_action": "No rerun, reset, delete or additional traffic. Seek one combined bounded recovery authority only if owner wishes; otherwise continue independent authorised macro work, preserve all routing criteria. Exact HTTP status/body not recoverable from original screenshot/claim. No manual app testing, native Valhalla, D249 refresh or broader acquisition.",
     "read": [
-      "docs/engineering/MX_06_D253_GRAPH_INTAKE_2026-12-09.md",
+      "docs/engineering/MX_06_D253_NON200_RECONCILIATION_2026-12-09.md",
       "docs/engineering/MX_06_D253_GRAPH_INTAKE_RESULT.json",
+      "proofs/m0/muizenberg_http_diagnostic.py",
+      "proofs/m0/muizenberg_http_diagnostic_test.py",
       "proofs/m0/muizenberg_graph_intake.py",
-      "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
       "docs/engineering/MX_06_D251_REFERENCE_DESIGN.json",
-      "docs/engineering/MX_06_D251_INDEPENDENT_REFERENCE_CONTRACT_2026-12-09.md",
       "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "after": [
-      "D253 exact owner approval recorded. Local socket.getaddrinfo failed temporary name resolution before HTTP; no actual request, raw data or graph. Native Linux Python intake 8/8 methods PASS 0.035s; tested source blob 432941ad16bbee04015d692683fdf2fd636ac431, SHA256 906a0d19db3efc612d1616518232f731caa82b6d4784f49d9d28365e2cafae. Mock request and filesystem only. Exact one approved request remains; source handoff optional for genuine transport limitation. D249 consumed, no native engine, new live routing, broader acquisition, app source/CI, owner testing or acceptance. R0."
+      "D253 exact owner approval recorded. Local socket.getaddrinfo failed temporary name resolution before HTTP; no actual request, raw data or graph. Native Linux Python intake 8/8 methods PASS 0.035s; tested source blob 432941ad16bbee04015d692683fdf2fd636ac431, SHA256 906a0d19db3efc612d1616518232f731caa82b6d4784f49d9d28365e2cafae. Mock request and filesystem only. Exact one approved request remains; source handoff optional for genuine transport limitation. D249 consumed, no native engine, new live routing, broader acquisition, app source/CI, owner testing or acceptance. R0.",
+      "Owner screenshot reports HTTP_NOT_200 after exact D253 command. Exact source ordering entails one consumed attempt at owner-reported scope, no graph; numeric status unknown, no local file inspection. Native helper 6/6 synthetic methods passed; source integration static only. Both live CLI modes retired; no retry authority, no new HTTP/CI/app changes or credit. R0."
     ],
     "history": {
-      "commit": "388ae38b84d82eadc3e8f7f7d920aca49eb062fe",
+      "commit": "06fb0fb80870ba3206b444d3d9fddce86dc0ef0c",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
@@ -229,7 +230,7 @@
     "private_review_status": "PASS_BOUNDED_OWNER_REPORTED_READ_SIDE"
   },
   "authority": {
-    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence. D251 approves bounded independent Muizenberg reference preparation. D252 approves proportionate security and development-first assurance across the project; exposure-specific conditional development is not blanket clearance. See D252 review, actual material authority and all acceptance gates preserved. D253 approves exact D252 single inner-extent Overpass graph acquisition, private bounded retention and dependency-free offline analysis. No native Valhalla, additional live routing or wider graph acquisition. No further approval needed for unstarted exact request; no replay.",
+    "approved": "Routing only: D238 macro-first standing authority amended by D239 ordinary fictional local privilege compatibility. Standard source/build/test/fix/docs, existing verified-R0 CI and ordinary preview in inherited Windows session permitted. No forced elevation; least privilege preferred when available. Historical proof scope retained. D240 permits sequential source implementation before consolidated owner testing; no inferred acceptance. D241 scoped reviewed MapLibre/OpenFreeMap integration; D242 authentic company identity and stable operational keys with truthful simulation disclosure. Refer to decisions for exact limits. D244 adopts weighted accountability only; see decision and scorecard. D245 approves bounded Valhalla feasibility research, not production, unreviewed acquisition, installation or execution of held distributions. D246 explicitly approves temporary routing deferral and activates consolidated existing-core physical entry; no change to routing requirements, scope or weights. D246 follow-up: owner directs remaining manual testing to end-stage; pause current physical handoff, retain all requirements, use automated developer evidence and only genuine owner-only boundaries. D247 explicitly approves one bounded private H02 four-attempt transient-only proof with existing account and local non-echo key; no wider provider adoption, persistence or release. D248 explicitly approves provider-independent directions-first application integration preparation only; live traffic and persistent reuse separately gated. D249 explicitly approves both bounded pilot traffic (maximum 12) and limited private validated record retention (maximum 12, 24h preview eligibility), under the documented conditions; no production admission or operational storage. D250 approves bounded application-facing private routing preview using existing D249 dataset subject to freshness/licensing; independent parity investigation; no additional live traffic or broader persistence. D251 approves bounded independent Muizenberg reference preparation. D252 approves proportionate security and development-first assurance across the project; exposure-specific conditional development is not blanket clearance. See D252 review, actual material authority and all acceptance gates preserved. D253 approves exact D252 single inner-extent Overpass graph acquisition, private bounded retention and dependency-free offline analysis. No native Valhalla, additional live routing or wider graph acquisition. No further approval needed for unstarted exact request; no replay. D253 consumed by owner-reported non-200, no further graph request authority. Preserve private claim; no replay. Diagnostic corrections only.",
     "research": "Task-relevant research within authorised macro packages; avoid speculative research.",
     "restricted": "Strict R0/no billing, no new unreviewed dependency/account/provider activation, real data, secrets, destructive operations, trust/UAC/existing ACL changes, forced elevation or privilege workarounds, material scope/architecture reduction, visibility/publication/deployment or release certification without explicit owner authority. D252 removes blanket exhaustive assurance for routine development, not D245/D251 specific material acquisition/execution gates, actual rights, material uncontained risk, provider traffic/retention or release boundaries.",
     "history": {

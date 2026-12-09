@@ -2,7 +2,7 @@
   "schema": 1,
   "authority": "D-253",
   "operation_id": "OSM-D253-MUIZENBERG-01",
-  "status": "APPROVED_UNSTARTED_TRANSPORT_HELD",
+  "status": "CONSUMED_FAILED_OWNER_REPORTED_NON200",
   "source_basis": "388ae38b84d82eadc3e8f7f7d920aca49eb062fe",
   "proposal": "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
   "source": "https://overpass-api.de/api/interpreter",
@@ -13,8 +13,8 @@
     -34.09683
   ],
   "requests_max": 1,
-  "actual_http_requests": 0,
-  "remaining_attempts": 1,
+  "actual_http_requests": 1,
+  "remaining_attempts": 0,
   "acquired_assets": 0,
   "preflight": {
     "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
@@ -34,5 +34,25 @@
   "actual_graph": "NOT_ACQUIRED",
   "actual_parity": "NOT_RUN",
   "additional_expenditure_zar": 0,
-  "acceptance_delta_pp": 0
+  "acceptance_delta_pp": 0,
+  "owner_result": {
+    "scope": "owner screenshot, command after git pull --ff-only returned Already up to date; exact local HEAD and files not independently inspected",
+    "observed": "HELD: ValueError HTTP_NOT_200",
+    "http_status": null,
+    "body": null,
+    "claim": "inferred from exact published code ordering, not directly inspected",
+    "graph": "NOT_ACQUIRED_AT_REPORTED_SCOPE",
+    "source_ref": "06fb0fb80870ba3206b444d3d9fddce86dc0ef0c",
+    "consumed": true
+  },
+  "reconciliation": "docs/engineering/MX_06_D253_NON200_RECONCILIATION_2026-12-09.md",
+  "diagnostic_helper": {
+    "source": "proofs/m0/muizenberg_http_diagnostic.py",
+    "test": "proofs/m0/muizenberg_http_diagnostic_test.py",
+    "methods_passed": 6,
+    "methods_total": 6,
+    "scope": "native Linux Python synthetic response tests, test import adapted to final module name; no real HTTP or new full intake regression",
+    "sha256": "5ad5771b0ca048b6e131bb8081c3ba6c514a718f37675444fd1a32fb4cf2f1b4",
+    "git_blob": "de94b20c21930689f870249a555953e7c0bde600"
+  }
 }

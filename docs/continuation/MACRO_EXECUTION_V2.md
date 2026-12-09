@@ -143,3 +143,6 @@ D252 approves project-wide proportionate security. [Review](../engineering/D252_
 
 
 D253 approves exact single bounded inner-extent graph acquisition/private analysis; [intake](../engineering/MX_06_D253_GRAPH_INTAKE_2026-12-09.md) Python 8/8 native synthetic/mocked methods passed. Developer DNS preflight blocked before HTTP; 0 consumed, 1 available. No further approval for exact scope, native Valhalla and additional live routing/broader acquisition prohibited. No score movement.
+
+
+D253 terminal owner-reported non-200: one attempt consumed; [reconciliation and diagnostic correction](../engineering/MX_06_D253_NON200_RECONCILIATION_2026-12-09.md). No replay. Fresh bounded recovery only by explicit approval, or continue independent authorised work. No acceptance change.
