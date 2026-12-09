@@ -243,6 +243,59 @@ class Tests(unittest.TestCase):
     def test_preflight_locked(self):
         m=manifest()
         if m['mode']!='OWNER_LOCAL_ONCE':self.assertNotEqual(m['mode'],'OWNER_LOCAL_ONCE')
+    def fixture(self,i):
+        h,t,p=deps();m=manifest();q=parse(body(i,m));q['profile']='driving-hgv';a,b=q['coordinates'][:2]
+        if i==0:legs=[[a,*map(list,h.PROBES[0]),b],[b,*map(list,h.PROBES[1]),a]]
+        elif i==1:legs=[[a,[18.468,-34.105],[18.470,-34.105],b],[b,[18.471,-34.106],[18.471,-34.104],[18.468,-34.104],a]]
+        else:raise ValueError('fixture')
+        coords=[];indices=[0];segments=[]
+        for j,leg in enumerate(legs):
+            coords.extend(leg if j==0 else leg[1:]);indices.append(len(coords)-1)
+            path=list(map(h.xy,leg));distance=round(math.fsum(math.dist(x,y) for x,y in zip(path,path[1:])),1)
+            segments.append(dict(distance=distance,duration=round(distance/10,1)))
+        summary={k:round(sum(s[k] for s in segments),1) for k in ('distance','duration')}
+        return dict(type='FeatureCollection',features=[dict(type='Feature',geometry=dict(type='LineString',coordinates=coords),properties=dict(summary=summary,segments=segments,way_points=indices))],metadata=dict(service='routing',query=q,engine=dict(version='10.1.2',graph_date='2026-12-01T00:00:00Z')))
+    def record(self,i,x=None):
+        h,t,_=deps()
+        return normalise(i,canonical(self.fixture(i) if x is None else x),'2026-12-09T05:00:00Z',h,t)
+    def test_available_geometry(self):
+        for i in (0,1):
+            r=self.record(i);self.assertEqual(r['bridge_controls'],['TRAVERSES']*2 if i==0 else ['AVOIDS']*2)
+            self.assertEqual(r['cumulative_mm'][-1],sum(r['segment_distance_tenths'])*100)
+            self.assertEqual(r['way_points'][-1],len(r['geometry'])-1)
+    def test_response_reject(self):
+        for name,mutate in (
+            ('QUERY',lambda x:x['metadata']['query'].pop('continue_straight')),
+            ('QUERY',lambda x:x['metadata']['query']['options']['profile_params']['restrictions'].update(height=3.5)),
+            ('WARNING',lambda x:x['features'][0]['properties'].update(warnings=[{'code':1}])),
+            ('SNAP',lambda x:x['features'][0]['properties'].update(way_points=[0,0,9])),
+            ('METRIC',lambda x:x['features'][0]['properties']['summary'].update(distance=1)),
+            ('BRIDGE',lambda x:x['features'][0]['geometry']['coordinates'].__setitem__(3,[18.469,-34.105]))):
+            x=self.fixture(0);mutate(x)
+            with self.assertRaises((ValueError,KeyError)):self.record(0,x)
+    def test_high_bridge_rejection(self):
+        x=self.fixture(0);x['metadata']['query']=self.fixture(1)['metadata']['query']
+        with self.assertRaisesRegex(ValueError,'BRIDGE'):self.record(1,x)
+    def test_sequence_stop_and_private(self):
+        import tempfile
+        _,_,p=deps();m=manifest();clock=[0]
+        with tempfile.TemporaryDirectory() as d:
+            def sleep(n):clock[0]+=n
+            def execute(head,i,key,timeout):return dict(code='OK',record=self.record(i)) if i<2 else dict(code='QUOTA')
+            root=Path(d)
+            r=sequence(root,'a'*40,'synthetic',p,m,execute,lambda:clock[0],sleep,lambda:'2026-12-09T05:00:00Z')
+            self.assertEqual((r['code'],r['attempts_reserved_upper_bound'],r['validated_retained'],clock[0]),('QUOTA',3,2,6))
+            self.assertEqual(len(list(root.glob('record-*.json'))),2);self.assertNotIn('geometry',r)
+    def test_graph_stop(self):
+        import tempfile
+        _,_,p=deps();m=manifest()
+        with tempfile.TemporaryDirectory() as d:
+            def execute(head,i,key,timeout):
+                r=self.record(i)
+                if i==1:r['graph']='2026-12-02T00:00:00Z'
+                return dict(code='OK',record=r)
+            r=sequence(Path(d),'a'*40,'synthetic',p,m,execute,lambda:0,lambda _:None,lambda:'2026-12-09T05:00:00Z')
+            self.assertEqual((r['code'],r['attempts_reserved_upper_bound'],r['validated_retained']),('GRAPH',2,1))
     def test_receipt_redaction(self):
         r=receipt('a'*40,'secret',1,0)
         self.assertEqual(r['code'],'UNKNOWN');self.assertNotIn('secret',str(r))
