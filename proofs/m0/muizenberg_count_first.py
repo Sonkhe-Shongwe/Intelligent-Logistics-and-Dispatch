@@ -219,14 +219,5 @@ def run(root):
     return 0 if terminal=='STRUCTURE_ONLY' else 1
 
 
-if __name__=='__main__':
-    try:
-        if sys.argv[1:]==['--acquire']:
-            raise SystemExit(run(root_path()))
-        if len(sys.argv)==3 and sys.argv[1]=='--phase' and sys.argv[2] in LIMITS:
-            attempt(root_path(),sys.argv[2])
-            raise SystemExit(0)
-        raise SystemExit('Use --acquire only for approved D255 session.')
-    except Exception as exc:
-        print('HELD:',type(exc).__name__,'; preserve local evidence; no replay.')
-        raise SystemExit(1)
+if __name__ == '__main__':
+    raise SystemExit('D255 terminal count-first session retired; no replay or graph phase activation.')

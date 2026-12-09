@@ -2,7 +2,7 @@
   "schema": 1,
   "authority": "D-255",
   "operation_id": "OSM-D255-MUIZENBERG-01",
-  "status": "APPROVED_TESTED_UNSTARTED_DNS_HELD",
+  "status": "TERMINAL_FAILED_OWNER_REPORTED_COUNT_502",
   "source_basis": "8b728f68777130f604dbf0e9b9c07161d18e88ca",
   "prior_sessions": "D253 consumed; D254 terminal retired",
   "source": "https://overpass-api.de/api/interpreter",
@@ -17,7 +17,7 @@
   "graph_max": 1,
   "graph_gate": "valid positive highway way count <=50000 and eligible delay",
   "retries": 0,
-  "actual_http_requests": 0,
+  "actual_http_requests": 1,
   "acquired_assets": 0,
   "preflight": {
     "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
@@ -63,9 +63,56 @@
     "diagnostic_blob": "de94b20c21930689f870249a555953e7c0bde600"
   },
   "native_execution": "NOT_AUTHORISED",
-  "actual_count": "NOT_RUN",
+  "actual_count": "FAILED_HTTP_502",
   "actual_graph": "NOT_ACQUIRED",
   "actual_parity": "NOT_RUN",
   "additional_expenditure_zar": 0,
-  "acceptance_delta_pp": 0
+  "acceptance_delta_pp": 0,
+  "http_claims": 1,
+  "remaining_requests": 0,
+  "graph_phase": "NOT_TRIGGERED_RETIRED",
+  "reconciliation": "docs/engineering/MX_06_D255_COUNT_502_AND_ALTERNATIVE_2026-12-09.md",
+  "owner_result": {
+    "scope": "Owner PowerShell screenshot; fast-forward to 3d55698 reported, no independent local file inspection",
+    "http_status": 502,
+    "body_hint": "TIMEOUT",
+    "retry_after_seconds": null,
+    "query_error_line": null,
+    "phase": "count",
+    "outcome": "HTTP_FAILURE",
+    "stages": [
+      [
+        "DNS",
+        0.047
+      ],
+      [
+        "TCP",
+        0.11
+      ],
+      [
+        "TLS",
+        0.391
+      ],
+      [
+        "SEND",
+        0.704
+      ],
+      [
+        "HEADERS",
+        0.704
+      ],
+      [
+        "BODY",
+        1.032
+      ],
+      [
+        "COMPLETE",
+        1.032
+      ]
+    ],
+    "stage_time_basis": "elapsed seconds at stage entry",
+    "session_consumed": true,
+    "raw_response": "NOT_OBSERVED",
+    "actual_graph": "NOT_ACQUIRED_AT_REPORTED_SCOPE"
+  }
 }

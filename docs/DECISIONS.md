@@ -914,3 +914,6 @@ D254 status-only diagnostic result (9 December 2026): owner reports HTTP 200 in 
 ## D-255 | Count-first Muizenberg recovery (APPROVED)
 
 9 December 2026. Owner: "Approve the count-first Muizenberg recovery strategy: one bounded count-only diagnostic followed conditionally by one full graph acquisition using the revised timeouts and resource limits. Preserve strict R0, existing geographic boundaries, licensing, all acceptance criteria and the manual testing pause. No automatic retries or native Valhalla execution. Proceed autonomously." [D255 implementation and evidence](engineering/MX_06_D255_COUNT_FIRST_RECOVERY_2026-12-09.md): exact same extent, endpoint, count then full only if positive valid bounded count and delay, no retries, same graph byte/element/reference limits, revised resource declarations and stage diagnostics. 21/21 native synthetic/mocked Python methods passed. Developer DNS failed, 0 requests, no actual count or graph. D253/D254 retired. No criteria/weights/rights change or new provider.
+
+
+D255 terminal outcome: [count 502 reconciliation and alternative](engineering/MX_06_D255_COUNT_502_AND_ALTERNATIVE_2026-12-09.md). Owner-reported one count HTTP 502, TIMEOUT hint, elapsed 1.032s, graph not triggered. Session retired; no replay. Bounded custom raw OSM extract proposed only, no new authority or acceptance change.
