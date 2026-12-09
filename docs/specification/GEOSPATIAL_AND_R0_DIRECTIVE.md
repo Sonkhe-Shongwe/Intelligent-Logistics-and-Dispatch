@@ -80,3 +80,5 @@ D248 native/managed synthetic verification consumed [CI94](../continuation/BROWS
 [D249](../DECISIONS.md#d-249--bounded-live-routing-pilot-and-limited-private-retention-approved) permits maximum 12 new pilot requests and 12 isolated private validated records, conditional rights and account preflight, 24h preview eligibility, no operational storage or redistribution. [Offline contract](../engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md); not activated. All other gates unchanged.
 
 D249 [actual owner receipt](../engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json) OK/12/12, consumed. Records remain private; read-side verification and 24h eligibility required. No further traffic, operational retention or production admission.
+
+D249 private read-side PASS at owner-reported scope and CI95 synthetic binding PASS consumed. [Post-pilot review](../engineering/MX_06_D249_POST_PILOT_ADMISSION_REVIEW_2026-12-09.md) is a proposal, no expansion of traffic, retention or production admission. Age eligibility must be checked at use; independent parity remains held.

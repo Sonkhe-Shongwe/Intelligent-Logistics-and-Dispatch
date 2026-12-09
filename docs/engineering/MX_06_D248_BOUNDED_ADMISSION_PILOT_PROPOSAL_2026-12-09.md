@@ -20,3 +20,5 @@ Full declared six-arc set per profile, independent directed-cost oracle for the 
 
 
 [D249 exact contract and offline evidence](MX_06_D249_PILOT_CONTRACT_2026-12-09.md) records both approvals; previous proposal limits remain. Not a production or operational storage decision.
+
+[Post-pilot review](MX_06_D249_POST_PILOT_ADMISSION_REVIEW_2026-12-09.md) supersedes pending pilot/ordered binding verification only: D249 and private review passed at owner-reported scope, CI95 synthetic binding passed. Broader admission, independent parity, operational fleet and persistence obligations remain.

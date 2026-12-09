@@ -1,0 +1,24 @@
+{
+  "task": "HEIGIT-PILOT-01",
+  "source_sha": "3cd72141b07e8bb4de096d70a45fe943f6d72617",
+  "code": "OK",
+  "records_checked": 12,
+  "preview_age_eligible": true,
+  "private_choice_totals_checked": 8,
+  "independent_matrix_parity": false,
+  "provider_requests": 0,
+  "record_writes": 0,
+  "evidence": {
+    "kind": "OWNER_SUPPLIED_WINDOWS_CONSOLE_SCREENSHOT_TRANSCRIPTION",
+    "date": "2026-12-09",
+    "reviewer_reference": "87f95b72fb63a789c0332bec1dcf85c43d24e28a",
+    "limitation": "Receipt source_sha identifies original pilot, not actual local reviewer checkout SHA; exact reviewer execution inferred from displayed command and matching output, not independently attested."
+  },
+  "review": {
+    "status": "PASS_BOUNDED_OWNER_REPORTED_READ_SIDE",
+    "age": "Eligible at review only; must check capture age at any future preview, no refresh or deletion.",
+    "limitations": "Structural consistency, reconstructed response validation and positive finite eight cost sums; not original authenticity, independent matrix parity, actual cost comparison against independent expected totals or legal route suitability. No raw or normalised records inspected remotely.",
+    "additional_expenditure_zar": 0,
+    "acceptance_delta_pp": 0
+  }
+}
