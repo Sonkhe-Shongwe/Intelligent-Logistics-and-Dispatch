@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "authority": "D-217",
-  "request_id": "FAST-CI-06",
-  "source_basis": "72e2ed70256516e51e40a963936f4230edc4ae30",
+  "request_id": "FAST-CI-07",
+  "source_basis": "8c4340b6251d13aae262c42c30bab40ba76af179",
   "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
-  "scope": "D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
+  "scope": "Corrected literal PowerShell focused branch; D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
   "runner": "windows-2025",
   "checkout_sha": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
   "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479"

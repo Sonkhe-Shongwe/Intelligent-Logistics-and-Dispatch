@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-FAST-CI06-FAILURE-CORRECTED",
-    "parent_sha": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
+    "id": "MX06-D257-FAST-CI07-REQUESTED",
+    "parent_sha": "8c4340b6251d13aae262c42c30bab40ba76af179",
     "date": "2026-12-09",
-    "scope": "CI06 failed before tests, exact original script restored and corrected branch inserted using literal replacement. Native proof remains unexecuted. No acceptance change.",
-    "state": "SOURCE_READY"
+    "scope": "CI06 pre-test parser defect corrected; focused native Fast CI07 requested. No live provider traffic or score movement.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Request corrected existing focused Fast CI07 once; require native offline PASS and exact pins before activation.",
+    "next_action": "Reconcile exact FAST-CI-07 terminal job/logs, require D257_PROOF_SOURCE matching proof tree, native offline tests PASS, launcher SHA256 and eight unique request SHA256, D257_OFFLINE_PASS provider_requests=0 app_started=false. If pass, consume receipt and activate exact approved one-use manifest, no new approval needed; owner-local key/entitlement invocation required. If fail, fix relevant source, no provider traffic.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
@@ -538,11 +538,11 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-06",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-07",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "72e2ed70256516e51e40a963936f4230edc4ae30",
+    "source_basis": "8c4340b6251d13aae262c42c30bab40ba76af179",
     "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
     "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
     "additional_expenditure_zar": 0,
@@ -554,24 +554,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "72e2ed70256516e51e40a963936f4230edc4ae30",
+      "commit": "8c4340b6251d13aae262c42c30bab40ba76af179",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
     },
     "last_consumed": {
-      "request_id": "FAST-CI-05",
-      "receipt": "docs/continuation/FAST_CI_05_RESULT.json",
-      "result": "PASS",
-      "tested_head": "1ab4d1dd3a81da565ab2f435f70bdb249594f02a",
-      "run_id": 47844822313
+      "request_id": "FAST-CI-06",
+      "receipt": "docs/continuation/FAST_CI_06_RESULT.json",
+      "result": "FAIL",
+      "tested_head": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
+      "run_id": 48301366964
     },
-    "scope": "D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
-    "result": "FAIL",
-    "tested_head": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
-    "run_id": 48301366964,
-    "job_id": 148294229425,
-    "receipt": "docs/continuation/FAST_CI_06_RESULT.json",
-    "disposition": "FAIL_CONSUMED_POWERSHELL_PARSE_BEFORE_TESTS"
+    "scope": "Corrected literal PowerShell focused branch; D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts."
   },
   "integration_ci": {
     "authority": "D-218",
