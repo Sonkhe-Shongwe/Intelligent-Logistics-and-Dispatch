@@ -360,6 +360,9 @@ internal static class CiShellBrowser
                 const string privatePreviewMarker="MX06_PRIVATE_PREVIEW_BROWSER_PASS groups=9 response=synthetic";
                 if(lines.Count(x=>x==privatePreviewMarker)!=1)throw new InvalidOperationException("PRIVATE_PREVIEW_BROWSER_MARKER_COUNT");
                 Console.WriteLine(privatePreviewMarker);
+                const string stopJoinMarker="MX06_PRIVATE_PREVIEW_STOP_JOIN_PASS cases=1 response=synthetic";
+                if(lines.Count(x=>x==stopJoinMarker)!=1)throw new InvalidOperationException("PRIVATE_PREVIEW_STOP_JOIN_MARKER_COUNT");
+                Console.WriteLine(stopJoinMarker);
                 if(lines.Count(x=>x=="MX07_KEYBOARD_WORKFLOW_PASS")!=1)throw new InvalidOperationException("MX07_KEYBOARD_WORKFLOW_COUNT");
                 Console.WriteLine("MX07_KEYBOARD_WORKFLOW_PASS");
                 foreach(var marker in new[]{"MX_DEMO_NAV_ICON_PASS","MX_DEMO_CONTEXT_KEYBOARD_PASS","MX_DEMO_PLAN_FIRST_VIEW_PASS","MX_DEMO_LOCATION_KEYBOARD_PASS"}){

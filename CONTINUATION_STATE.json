@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-AUDIT-2026-12-09-CLOSED",
-    "parent_sha": "8587e6609d1d7ffe9be0eef6bc3dc1de113523a6",
+    "id": "MX06-REROUTE-SYNTHETIC-SOURCE",
+    "parent_sha": "daa6632808851fd6c5eadef6ce2f4d5cb00e082a",
     "date": "2026-12-09",
-    "scope": "Documentation audit closed at bounded scope; CI13 PASS exact revision, 1071 tracked files, 3165 links, 106 requirements. CI12 failure consumed; no source or acceptance change. Application task unchanged.",
-    "state": "HELD"
+    "scope": "Synthetic paused interior reroute continuity and direct reversal marker relay; adapted V8 projection assertions pass; native Node/managed/browser verification pending. No earned acceptance or operational write.",
+    "state": "SOURCE_READY"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,10 +183,11 @@
   },
   "task": {
     "id": "MX06-ROAD-MOVEMENT-REROUTE-SOURCE",
-    "status": "HELD",
-    "scope": "Application source stop-join guard, CI99 native JS/managed and overall browser success; direct reversal marker not relayed; actual road admission held.",
-    "next_action": "Continue compatible synthetic/application movement and versioned reroute source work; correct direct reversal marker relay in same meaningful package and verify once at exact source. Preserve committed progress, leg order, cargo and all E4 criteria; no replay of CI99. Full-profile admission/duration/external parity, provider/device proof and manual/release held. No new acquisition, Overpass, native Valhalla, provider traffic, D249 refresh or raw publication.",
+    "status": "SOURCE_READY",
+    "scope": "Synthetic paused interior reroute continuity, direct reversal marker relay; no operational road admission.",
+    "next_action": "Verify changed source once via existing R0 browser CI after eligibility and exact source binding. Preserve prior CI99 HOLD, no replay. Reconcile terminal result before additional CI; actual road admission, provider/device, duration/parity and manual/release remain held.",
     "read": [
+      "docs/engineering/MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md",
       "docs/engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md",
       "docs/engineering/MX_06_STOP_JOIN_APPLICATION_GUARD_2026-12-09.md",
       "docs/PROJECT_STATUS_CURRENT.md",
@@ -195,10 +196,11 @@
     "after": [
       "D256 actual supplied extract consumed; topology/distance/ordered-stop results indexed, no full road admission or duration/parity.",
       "CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held).",
-      "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change."
+      "Documentation consolidated; preserve prior exact task via history, no application source or scored acceptance change.",
+      "Synthetic paused interior reroute source and adapted V8 tests passed; direct reversal marker relay corrected at source; native verification pending."
     ],
     "history": {
-      "commit": "5b09c526c2168046631e4be03a781c52c5fb43c9",
+      "commit": "daa6632808851fd6c5eadef6ce2f4d5cb00e082a",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }

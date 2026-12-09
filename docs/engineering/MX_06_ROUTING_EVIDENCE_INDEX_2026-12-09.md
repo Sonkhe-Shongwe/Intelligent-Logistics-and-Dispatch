@@ -16,3 +16,7 @@
 ## Current boundaries
 
 D256 job/download consumed; no further acquisition, Overpass, native Valhalla, new provider traffic, D249 read/refresh, geographic expansion or raw publication. Supplied data only within approved/delivered common rectangle; ODbL attribution and privacy preserved. D250 preview remains rights/freshness-gated, non-operational. No invented duration or road-turn permission. D252 proportionate assurance and D246 end-stage manual pause remain. E4-01/02 actual admission and parity, E4-03/04 operational movement/reroute evidence, E4-05 actual provider/device proof open. Continue compatible application source work after terminal CI reconciliation; correct direct marker relay in a meaningful batch rather than replaying unchanged CI. All criteria preserved.
+
+## Synthetic reroute source follow-up
+
+[Paused interior reroute and marker relay](MX_06_REROUTE_SYNTHETIC_SOURCE_2026-12-09.md): source and adapted V8 regression PASS; native verification pending. All actual road admission and material boundaries unchanged.

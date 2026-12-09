@@ -176,3 +176,35 @@ assert.equal(p.fixtureItineraryProgress(reversalPreview.itinerary,reversalCommit
 assert.equal(p.fixtureRecoveryContinuity(reversalPreview.itinerary,reversalCommit,{...reversalCommit,vehicle:"V2",assignmentVersion:2}),false);
 assert.equal(previews[2].joinStatus,"GeometryOnly");
 console.log("MX06_STOP_JOIN_JS_PASS assertions=13");
+
+ // Versioned reroute from the exact synthetic paused interior anchor.
+const rerouteLeg={...second,from:"ANCHOR",version:"2",snapshotKey:"S2",metres:500,seconds:60,points:[[28.03,-25.99],[28.04,-25.99],[28.03,-26.01]],cumulativeMetres:[0,100,500]};
+const rerouteThird={...third,version:"2",snapshotKey:"S2"};
+const revisionPair=x=>({path:x,cell:{...pair(x).cell,version:x.version,snapshotKey:x.snapshotKey}});
+const nextRoute={...itinerary,version:"2",previousVersion:"1",snapshotKey:"S2",stops:["ANCHOR","C-C","F-A"],legs:[revisionPair(rerouteLeg),revisionPair(rerouteThird)]};
+const newCommit={...committed,version:"2",tick:16,leg:0,legMetres:0,totalMetres:0};
+const rerouteInput=JSON.stringify([itinerary,committed,nextRoute,newCommit]);
+const revise=(n=nextRoute,a=newCommit,old=committed)=>p.fixtureRerouteContinuity(itinerary,old,n,a);
+const revised=revise();
+assert.deepEqual(revised.position,[28.03,-25.99]);
+assert.deepEqual(revised.completed,pos.completed);
+assert.deepEqual(revised.outstandingStops,["C-C","F-A"]);
+assert.deepEqual([revised.committedMetres,revised.remainingMetres,revised.totalMetres],[1300,1800,3100]);
+assert.deepEqual(revised.completed.at(-1),revised.remaining[0]);
+assert.equal(revise({...nextRoute,previousVersion:"0"}),null);
+assert.equal(revise({...nextRoute,stops:["ANCHOR","F-A","C-C"]}),null);
+assert.equal(revise({...nextRoute,id:"OTHER"},{...newCommit,id:"OTHER"}),null);
+assert.equal(revise(nextRoute,{...newCommit,tick:15}),null);
+assert.equal(revise(nextRoute,{...newCommit,vehicle:"V2",assignmentVersion:2}),null);
+assert.equal(revise(nextRoute,{...newCommit,legMetres:1,totalMetres:1}),null);
+assert.equal(revise(nextRoute,{...newCommit,stage:"Moving"}),null);
+assert.equal(revise(nextRoute,{...newCommit,cargo:[]}),null);
+assert.equal(revise(nextRoute,{...newCommit,cargo:[...newCommit.cargo,newCommit.cargo[0]]}),null);
+assert.equal(revise(nextRoute,{...newCommit,cargo:[newCommit.cargo[0],{...newCommit.cargo[1],delivered:1,onboard:5}]}),null);
+assert.equal(revise(nextRoute,newCommit,{...committed,stage:"Moving"}),null);
+const reverseLeg={...rerouteLeg,points:[[28.03,-25.99],[28.02,-25.99],[28.03,-26.01]]};
+assert.equal(revise({...nextRoute,legs:[revisionPair(reverseLeg),revisionPair(rerouteThird)]}),null);
+const gapLeg={...rerouteLeg,points:[[28.031,-25.99],[28.04,-25.99],[28.03,-26.01]]};
+assert.equal(revise({...nextRoute,legs:[revisionPair(gapLeg),revisionPair(rerouteThird)]}),null);
+assert.equal(JSON.stringify([itinerary,committed,nextRoute,newCommit]),rerouteInput);
+console.log("MX06_REROUTE_JS_PASS assertions=19");
