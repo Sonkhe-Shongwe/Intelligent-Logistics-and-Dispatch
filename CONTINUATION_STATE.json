@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-H02-GEOMETRY-RECEIVED-OFFLINE-FIXTURE",
-    "parent_sha": "2f2da3b34dd5f33c5cf61f1e03e2d982ae8cf631",
+    "id": "MX06-H02-OFFLINE-PROOF-INTEGRATION-VERIFIED",
+    "parent_sha": "9af801c45258da819ae64f23277a73b32d89e594",
     "date": "2026-12-09",
-    "scope": "Owner bounded public ODbL export parsed; directed bridge topology and external endpoints established; four exact request hashes and offline geometry oracle prepared. Transport integration, scope approval and live evidence held.",
+    "scope": "Exact pinned offline fixture and historical transport reconciled; response inspection, synthetic transport, subprocess watchdog and four-attempt sequence tested. Specific transient live proof approval and distinct private activation remain held.",
     "state": "HELD"
   },
   "phase": {
@@ -182,11 +182,12 @@
     ]
   },
   "task": {
-    "id": "MX06-H02-OFFLINE-TRANSPORT-INTEGRATION",
+    "id": "MX06-H02-SCOPED-LIVE-PROOF-APPROVAL",
     "status": "HELD",
-    "scope": "Geometry evidence received and reconciled; offline H02 body and conservative geometry classifier prepared. No provider traffic or manual application tests.",
-    "next_action": "Verify exact published offline source bytes against tested SHA256; review actual ORS response metadata/metrics contract and integrate existing pinned TLS transport and hard watchdog into a distinct non-replayable four-attempt proof. Review conservative oracle limitations and rights; no-route remains HOLD until specifically validated. Seek explicit scoped transient-only approval before live execution; no old activation replay or further public geometry retrieval.",
+    "scope": "Offline H02 proof integrated and tested. Owner decision needed only for distinct four-request, transient-only private proof; no production provider adoption or retention.",
+    "next_action": "Obtain explicit approval of at most four H02 Directions POSTs using existing free account and local non-echo key, transient response inspection and minimal attributed receipt, stopping first HOLD/FAIL without retry. On approval prepare and verify distinct owner-local activation/child claim and watchdog wrapper pinned to this offline adapter; recheck no-billing entitlement and quota at invocation if stale. No credential in chat, no old proof replay or app testing; do not claim live execution before receipt.",
     "read": [
+      "proofs/m0/hei_h02_proof.py",
       "proofs/m0/hei_h02_offline.py",
       "docs/engineering/MX_06_H02_GEOMETRY_AND_REQUEST_CONTRACT_2026-12-09.md",
       "docs/engineering/MX_06_HEIGIT_PLAN_TERMS_RECONCILIATION_2026-12-09.md",
@@ -212,10 +213,11 @@
       "Heritage indexed bridge coordinate -34.1066583333,18.4687972222 (reference only); City 2.5 m notice and centreline metadata corroborate location/topology source. City dataset-specific terms unreadable; actual approaches not frozen and no layer queries/download.",
       "Exact ORS v10.1.2 source request keys/units/GeoJSON endpoint reviewed; proposed null-coordinate/radii body deliberately non-executable, ordered crossing oracle and stop rules retained. OSM way-ID hosted availability uncertain; not sole oracle. No code, CI, live calls or score movement.",
       "OSMF copyright and API policy directly read: ODbL attribution/share-alike; editing API is not intended for read-only projects. Overpass public read-only manual directly read, one-off small inspection permitted within fair use, no production dependency. Bounded named-road/rail geometry URL inaccessible to reader; no returned geometry or confirmed server execution. Municipal centreline metadata still references unreadable amended terms. No routing traffic, map/graph acquisition, application change, CI or acceptance. Owner-browser one-off public-data read is fallback only.",
-      "Owner supplied successful Overpass Turbo screenshot and 48,726-byte public JSON (SHA256 4237bfeeef7af443ddd5be5cf0dc4c30e11fa7f1a568ee929c205fd9a12aa8f7, base 2026-12-09T04:32:16Z). Parsed 70 ways and 276 unique coordinate-consistent nodes. Both directed maxheight=2.5 road chains intersect two layer=1 rail bridge ways without shared nodes; two-way unrestricted-tag approach candidates derived, 10m snap cap, nearest other motor-road distance 24.45/45.59m. No survey, full alternative route or turn relation evidence. Four hashes frozen, offline geometry-only adapter tested locally 5/5 synthetic methods; live integration/approval held. Raw export not committed. No Directions or CI, no acceptance credit."
+      "Owner supplied successful Overpass Turbo screenshot and 48,726-byte public JSON (SHA256 4237bfeeef7af443ddd5be5cf0dc4c30e11fa7f1a568ee929c205fd9a12aa8f7, base 2026-12-09T04:32:16Z). Parsed 70 ways and 276 unique coordinate-consistent nodes. Both directed maxheight=2.5 road chains intersect two layer=1 rail bridge ways without shared nodes; two-way unrestricted-tag approach candidates derived, 10m snap cap, nearest other motor-road distance 24.45/45.59m. No survey, full alternative route or turn relation evidence. Four hashes frozen, offline geometry-only adapter tested locally 5/5 synthetic methods; live integration/approval held. Raw export not committed. No Directions or CI, no acceptance credit.",
+      "Exact published offline fixture blob 9ecabad9fcffcdd46f9b78892d6b0068a6d61d47 reconciled to local SHA256 7ccb22ced75e9283e0ba98ba828376b9d19d550971b90f195fc1611f86e3b254; 5/5 reconfirmed. Exact historical transport c7db01616c9002f4fc4a6bc2e90bc5f60858ae87 SHA256 599cfaf471dc177bcd4f87c2af97d52731f98617a6f39b5fa7049ec8ad54caaf recovered and pinned. ORS v10.1.2 RouteResponseInfo and GeoJSONRouteResponse source reviewed. New offline proof module 11/11 actual sandbox unittest methods PASS, including actual subprocess success and kill-on-timeout; synthetic HTTPS only. Strict echoed restrictions/units, graph identity, distance coherence, four ordered attempts, stop/replay controls; no-route HOLD. Separate live activation/rights scope approval not granted. No requests, CI, app changes or acceptance."
     ],
     "history": {
-      "commit": "2f2da3b34dd5f33c5cf61f1e03e2d982ae8cf631",
+      "commit": "9af801c45258da819ae64f23277a73b32d89e594",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/task"
     }
