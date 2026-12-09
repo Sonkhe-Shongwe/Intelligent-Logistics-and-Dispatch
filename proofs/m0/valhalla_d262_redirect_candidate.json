@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED",
+  "status": "APPROVED_PREPARED",
   "id": "VALHALLA-SA-FEASIBILITY-03",
   "basis": "aae323c9a0925ba92be8525c253ee2b82ce3dfad",
   "authority_required": "One new standard Linux CI run, one initial HEAD and at most one conditional dated same-host HEAD, one conditional GET, same pinned wheel and native limits; no retry",
@@ -986,7 +986,7 @@
     "no_retry": true
   },
   "additional_expenditure_zar": 0,
-  "authority": null,
+  "authority": "D-263",
   "previous_result": "docs/continuation/VALHALLA_SA_02_RESULT.json",
   "diagnostic_source": "proofs/m0/valhalla_transport_diagnostics.py",
   "source": "proofs/m0/valhalla_sa_redirect_recovery.py",
@@ -1002,5 +1002,10 @@
     "result": "PASS_LOCAL_HELPER_ONLY",
     "helper_sha256": "c70c12099bbe4c0828726c00e1d2760676fd9b8b6fb3933b26a446f044fc7cdc",
     "tests_sha256": "90a74e6212ae731de23fd1787eac6618a507c823a684a31d862254984587e5e6"
+  },
+  "mocked_preflight_tests": {
+    "source": "proofs/m0/test_valhalla_redirect_preflight.py",
+    "groups": 5,
+    "status": "PENDING_CI"
   }
 }

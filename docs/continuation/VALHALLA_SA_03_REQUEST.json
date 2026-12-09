@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-FEASIBILITY-03",
+  "authority": "D-263",
+  "status": "REQUESTED",
+  "source_basis": "33f2d572f8b26c6c1bf178e8e1c3dfb087335b99",
+  "scope": "One new run, latest HEAD and at most one same-origin dated HEAD, conditional one capped GET; original engine, cases and isolation unchanged."
+}

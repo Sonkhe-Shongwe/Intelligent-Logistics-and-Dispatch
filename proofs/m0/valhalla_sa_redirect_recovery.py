@@ -1,4 +1,4 @@
-"""Proposed D262 redirect recovery, inactive without new approval."""
+"""D263 approved bounded same-origin redirect recovery."""
 import datetime, hashlib, json, math, os, pathlib, re, shutil, struct, subprocess, sys, time, urllib.request, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
