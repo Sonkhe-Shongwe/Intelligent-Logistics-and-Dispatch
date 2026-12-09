@@ -97,3 +97,5 @@ D265 owner-approved measured single-supplier job requested, with separate 600s d
 [D265 terminal receipt](../continuation/VALHALLA_MEASURED_01_RESULT.json): 23 preliminary tests, isolation and DNS PASS; live canonical HEAD curl 7, no GET/native. [Reliability review](MX_06_D265_ACQUISITION_RELIABILITY_REVIEW_2026-12-09.md). No credit or replay.
 
 [Custody review and inactive recovery proposal](MX_06_GRAPH_CUSTODY_OPTIONS_AND_BOUNDED_RECOVERY_2026-12-09.md): no new actual road evidence or acceptance; exact D265 terminal run reconciled.
+
+D266 approved, 14 offline tests and source prepared; no live graph/native or scored evidence.
