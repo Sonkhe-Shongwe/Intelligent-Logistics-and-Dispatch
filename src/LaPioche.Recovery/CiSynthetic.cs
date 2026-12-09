@@ -289,6 +289,7 @@ internal static partial class CiSynthetic
         var root=Path.Combine(scratch,"original");Directory.CreateDirectory(root);
         var restored=Path.Combine(scratch,"restored");Directory.CreateDirectory(restored);
         try {
+            RoadPlanDisposableTransactionChecks(scratch);
             var source=Directory.GetCurrentDirectory();
             var fixture=Path.Combine(source,"fixture.json");
             var web=Path.Combine(source,"web");

@@ -139,7 +139,7 @@ E1-02 static source audit at CI47: 36 tables, 22 forms, 33 disclosures, 94 butto
 | Field | Current checkpoint |
 | --- | --- |
 | Completed technical work | [Routing evidence index](engineering/MX_06_ROUTING_EVIDENCE_INDEX_2026-12-09.md): D247–256 bounded proofs and diagnostics, application stop-join guard. |
-| Active package | D259 isolated road-mode design: [first implementation](engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md), [CI103 native PASS](continuation/BROWSER_CI_103_RESULT.json), independent oracle and disposable transaction seam next. All E4 open. |
+| Active package | D259 isolated road-mode design: [first implementation](engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md), [CI103 native PASS](continuation/BROWSER_CI_103_RESULT.json), [independent reference PASS and disposable transaction source](engineering/MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md); native and managed reference integration pending. All E4 open. |
 | Latest verification | [CI99 result](continuation/BROWSER_CI_99_RESULT.json): CI99 terminal GitHub success; native JS 13 and managed 4 stop-join markers and retained browser PASS observed; separate reversal marker not relayed (direct marker evidence held). Earlier core readiness and CI98 retained at exact historical revisions. |
 | Other work | MX-01–05 complete at fixed activity scope; MX-07 remaining +5.76 pp, seven original exits +18.260869565 pp. |
 | Movement | Original 69.5652%, Pinnacle 67.60%, E2 80%, E8 20%, E4 0%, overall 68.779130435% unchanged. |

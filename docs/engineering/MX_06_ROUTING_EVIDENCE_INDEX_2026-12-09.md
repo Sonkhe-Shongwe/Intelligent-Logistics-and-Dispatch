@@ -38,3 +38,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 [D259 isolated implementation](MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md): adopted E4-02 v1.0, zero baseline delta, native source verification pending; no actual route evidence.
 
 [CI103 terminal PASS](../continuation/BROWSER_CI_103_RESULT.json): D259 native 11 grouped checks and retained regression, operational admission false. No new road evidence or credit.
+
+
+[D259 independent frozen reference and disposable transaction source](MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md): 20/20 dispositions, 40/40 objective/path checks, 12/12 mutations PASS in isolated V8; managed disposable seam native pending. No actual road evidence or acceptance credit.

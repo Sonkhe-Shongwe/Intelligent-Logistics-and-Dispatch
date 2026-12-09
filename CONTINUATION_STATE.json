@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D259-BROWSER-CI103-CONSUMED",
-    "parent_sha": "a2ce13f2f3af292ca189e4c18792f7577f4a4c30",
+    "id": "MX06-D259-REFERENCE-TRANSACTION-SOURCE",
+    "parent_sha": "22425b2b648e0290d188a311d8edb918ec815233",
     "date": "2026-12-09",
-    "scope": "Exact native D259 road-plan preparation 11 groups PASS plus retained regression. CI103 consumed; no operational or scored acceptance.",
+    "scope": "Independent frozen synthetic reference 20 dispositions/40 objective checks/12 mutations PASS in V8; disposable shared SQLite seam source prepared, native pending. No acceptance movement.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,14 @@
     ]
   },
   "task": {
-    "id": "MX06-D259-ISOLATED-ROAD-PLAN",
+    "id": "MX06-D259-REFERENCE-TRANSACTION",
     "status": "SOURCE_READY",
-    "scope": "D259 isolated road-mode implementation; exact adopted criterion OPEN.",
-    "next_action": "Implement independent complete frozen reference oracle for adopted E4-02 and shared transaction seam on disposable DB, coherent package with exact profile/intent and cost verification. No CI103 replay, new provider traffic, operational migration, production admission or manual application testing.",
+    "scope": "D259 independent frozen reference and disposable transaction candidate seam; native pending, E4-02 OPEN.",
+    "next_action": "Verify exact changed managed source in one eligible Browser CI, including D259_DISPOSABLE_TRANSACTION_PASS groups=8 operational_admission=false and retained regression; independently compare managed catalogue/rank against frozen reference outcomes. No CI103 replay, new provider traffic, operational migration, production admission or manual testing.",
     "read": [
+      "docs/engineering/MX_06_D259_REFERENCE_TRANSACTION_2026-12-09.md",
+      "proofs/m0/d259_frozen_road_reference.mjs",
+      "src/LaPioche.Recovery/RoadPlanDisposableTransaction.cs",
       "docs/continuation/BROWSER_CI_103_RESULT.json",
       "docs/engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md",
       "docs/engineering/MX_06_D258_FLEET_SITE_PROPOSAL.json",
@@ -231,7 +234,8 @@
       "Conditional source design reviewed existing fleet/optimiser/consolidation seams; 3.5t gross pilot incompatible with 16t payload fleet mapping, ordered eligibility and candidate budget proposed, independent parity not waived. Material design decisions held.",
       "D258 explicit design-preparation authority recorded. Exact 152 expanded source fleet rows and 24 site IDs mapped; fictional dimensions proposed, all service access held; additive binding and E4-02 exact equivalent wording/protocol prepared. Static arithmetic/key checks PASS; no operational source, traffic or scored credit.",
       "D259 adoption recorded; E4-02 wording revised only, same weight and score; isolated road-plan catalogue, exact metric and binding source and 10 grouped checks prepared. Native pending. Full approved envelope and hazmat intent encoded; 11 check groups including tour construction.",
-      "CI103 exact native PASS, 11 D259 groups and retained managed/JS/HTTP/browser regression consumed. No acceptance movement."
+      "CI103 exact native PASS, 11 D259 groups and retained managed/JS/HTTP/browser regression consumed. No acceptance movement.",
+      "D259 independent complete synthetic reference: 20 dispositions, 40 objective/path comparisons and 12 mutations PASS in isolated V8. Shared disposable SQLite candidate transaction source prepared and hooked into existing synthetic runner; native pending, no acceptance movement."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
