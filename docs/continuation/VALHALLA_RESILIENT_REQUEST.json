@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "VALHALLA-SA-RESILIENT-01",
+  "authority": "D-264",
+  "status": "REQUESTED",
+  "ordinal": 1,
+  "source_basis": "0f7db04ad7f8e6d44f2fc26f14baf2d284de1a27",
+  "scope": "First bounded resilient run. Second permitted only after reconciled actual correctable implementation failure; no automatic replay."
+}

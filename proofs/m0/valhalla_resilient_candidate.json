@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_NOT_AUTHORISED",
+  "status": "APPROVED_PREPARED",
   "id": "VALHALLA-SA-RESILIENT-01",
   "basis": "f2574116782de452cdae8f80f5989bf8c0352b63",
   "authority_required": "One consolidated mandate: max two public Ubuntu jobs total, second only for a demonstrably correctable implementation failure, no repeat after both suppliers unavailable or material integrity/rights hold. No automatic replay. Per job bounded conditional Geofabrik then BBBike acquisition; unchanged native cases and caps.",
@@ -30,9 +30,11 @@
     "acquisition_order": "IPv4 HTTPS curl, dated primary HEAD/GET; only if unavailable, official BBBike listing GET and unique validated same-origin PBF HEAD/GET; max one complete validated input used",
     "redirect_policy": "none; exact dated primary and validated same-origin BBBike link; hold any redirect",
     "fallback_listing": "https://data.bbbike.org/osm/region/africa/south-africa/",
-    "fallback_rule": "only classified availability/transport failure; no fallback for TLS/redirect/size/framing/snapshot/integrity/rights failure",
+    "fallback_rule": "only classified availability/transport failure; no fallback for TLS/redirect/size/framing/snapshot/integrity/rights failure; partial-file error 18 held, no fallback",
     "listing_attempts": 1,
-    "aggregate_graph_bytes_per_job_cap": 1073741824
+    "aggregate_graph_bytes_per_job_cap": 1073741824,
+    "primary_budget_seconds": 180,
+    "privacy_gate": "Geofabrik documented public metadata stripping; BBBike free extract FAQ plus mandatory structural scan of known contributor Info/DenseInfo fields, snapshot and framing before native; no raw data or identities output"
   },
   "runner": {
     "label": "ubuntu-24.04",
@@ -992,7 +994,7 @@
     "no_retry": true
   },
   "additional_expenditure_zar": 0,
-  "authority": null,
+  "authority": "D-264",
   "previous_result": "docs/continuation/VALHALLA_SA_03_RESULT.json",
   "diagnostic_source": "proofs/m0/valhalla_transport_diagnostics.py",
   "source": "proofs/m0/valhalla_sa_resilient.py",
@@ -1017,8 +1019,8 @@
   "acquisition_source": "proofs/m0/valhalla_curl_acquisition.py",
   "tests": {
     "source": "proofs/m0/test_valhalla_curl_acquisition.py",
-    "groups": 4,
-    "status": "PREPARED_NOT_RUN",
-    "scope": "BBBike link allowlist only; complete source/runtime unverified"
+    "groups": 10,
+    "status": "PENDING_CI",
+    "scope": "4 supplier link groups + 6 mocked acquisition/HEAD groups, plus 7 retained transport tests"
   }
 }

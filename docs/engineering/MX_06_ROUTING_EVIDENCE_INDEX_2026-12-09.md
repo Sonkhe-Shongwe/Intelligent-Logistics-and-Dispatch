@@ -77,3 +77,6 @@ D263 approved exact narrow redirect correction, distinct standard Linux job requ
 
 
 [Resilient acquisition proposal](MX_06_D263_RESILIENT_ACQUISITION_PROPOSAL_2026-12-09.md): exact bounded primary/conditional fallback source prepared, no native or actual acquisition evidence. D261–263 consumed.
+
+
+D264 exact resilient mandate approved; first job requested. Local curl HEAD size defect reproduced and corrected before activation. Runtime and all E4 evidence pending.

@@ -13,7 +13,7 @@ from urllib.parse import urljoin, urlsplit
 PRIMARY = "https://download.geofabrik.de/africa/south-africa-261101.osm.pbf"
 SECONDARY = "https://data.bbbike.org/osm/region/africa/south-africa/"
 CAP = 512 * 1024 * 1024
-TRANSIENT = {5, 6, 7, 18, 28, 52, 55, 56}
+TRANSIENT = {5, 6, 7, 28, 52, 55, 56}
 HTTP_UNAVAILABLE = {404, 410, 429, 500, 502, 503, 504}
 
 
@@ -47,16 +47,22 @@ def curl(url, path, cap, stage, deadline, head=False):
     require(remaining > 0, "ACQUISITION_TIME")
     args = ["/usr/bin/curl", "--disable", "--ipv4", "--noproxy", "*", "--proto", "=https",
             "--silent", "--show-error", "--connect-timeout", "15", "--max-time", str(remaining),
-            "--max-filesize", str(cap), "--output", str(path),
+            "--output", str(path),
             "--write-out", "%{http_code} %{size_download} %{time_connect} %{time_appconnect} %{ssl_verify_result}",
             "--user-agent", "LaPioche-Logistique-bounded-research/1.0"]
     if head:
-        args.append("--head")
+        args.append("--head")  # Content-Length is resource size, not header bytes.
+    else:
+        args += ["--max-filesize", str(cap)]
     args += ["--url", url]
     require(not path.exists(), "OUTPUT_EXISTS")
     def limit():
         resource.setrlimit(resource.RLIMIT_FSIZE, (cap, cap))
-    p = subprocess.run(args, capture_output=True, text=True, timeout=remaining+5, preexec_fn=limit)
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, timeout=remaining+5, preexec_fn=limit)
+    except subprocess.TimeoutExpired:
+        mark(stage, category="PROCESS_TIMEOUT")
+        raise Unavailable("PROCESS_TIMEOUT") from None
     fields = p.stdout.strip().split()
     status = int(fields[0]) if fields and re.fullmatch(r"\d{3}", fields[0]) else 0
     mark(stage, curl_exit=p.returncode, http_status=status,
@@ -64,7 +70,7 @@ def curl(url, path, cap, stage, deadline, head=False):
          connect_seconds=fields[2] if len(fields)==5 else None,
          tls_seconds=fields[3] if len(fields)==5 else None)
     # Never fall back on a TLS, redirect, size, local-write or integrity failure.
-    if p.returncode in TRANSIENT or (p.returncode == 0 and status in HTTP_UNAVAILABLE):
+    if (p.returncode in TRANSIENT and status in (0, 200)) or (p.returncode == 0 and status in HTTP_UNAVAILABLE):
         raise Unavailable("SUPPLIER_UNAVAILABLE")
     require(p.returncode == 0 and status == 200, "CURL_OR_HTTP_POLICY")
     require(path.is_file() and 0 < path.stat().st_size <= cap, "CURL_SIZE")
@@ -103,6 +109,7 @@ def fetch_graph(work, validate):
     # One shared acquisition budget across both suppliers; conditional fallback only.
     deadline = time.monotonic() + 360
     for supplier in ("geofabrik", "bbbike"):
+        supplier_deadline = min(deadline, time.monotonic() + 180) if supplier == "geofabrik" else deadline
         headfile = work / (supplier + ".headers")
         partial = work / (supplier + ".pbf.part")
         try:
@@ -110,14 +117,14 @@ def fetch_graph(work, validate):
             if supplier == "bbbike":
                 diagnostics(SECONDARY)
                 listing = curl(SECONDARY, work / "bbbike.html", 1024*1024,
-                               "BBBIKE_LISTING", deadline)
+                               "BBBIKE_LISTING", supplier_deadline)
                 url = bbbike_target(listing.read_text(encoding="utf-8"))
             else:
                 diagnostics(url)
-            curl(url, headfile, 64*1024, supplier.upper()+"_HEAD", deadline, head=True)
+            curl(url, headfile, 64*1024, supplier.upper()+"_HEAD", supplier_deadline, head=True)
             lengths = re.findall(rb"(?im)^content-length:\s*(\d+)\s*$", headfile.read_bytes())
             require(len(lengths)==1 and 0<int(lengths[0])<=CAP, "GRAPH_HEAD_SIZE")
-            curl(url, partial, CAP, supplier.upper()+"_GET", deadline)
+            curl(url, partial, CAP, supplier.upper()+"_GET", supplier_deadline)
             require(partial.stat().st_size == int(lengths[0]), "GRAPH_SIZE_CHANGED")
         except Unavailable:
             mark("SUPPLIER_UNAVAILABLE", supplier=supplier)
@@ -128,7 +135,7 @@ def fetch_graph(work, validate):
                 continue
             raise RuntimeError("BOTH_SUPPLIERS_UNAVAILABLE") from None
         # Validation is deliberately outside the fallback handler.
-        validate(partial)
+        validate(partial, supplier)
         partial.rename(work / "sa.osm.pbf")
         mark("GRAPH_SUPPLIER_SELECTED", supplier=supplier, url=url,
              attribution="OpenStreetMap contributors; ODbL 1.0",

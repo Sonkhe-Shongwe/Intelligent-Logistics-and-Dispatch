@@ -1,4 +1,4 @@
-"""Proposed resilient acquisition; inactive until explicit authority."""
+"""D264 approved bounded resilient acquisition."""
 import datetime, hashlib, json, math, os, pathlib, re, shutil, struct, subprocess, sys, time, urllib.request, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -84,6 +84,45 @@ def pbf_check(path):
             blocks+=1
     require(blocks>1,"PBF_EMPTY")
     mark("GRAPH_FRAMING",blocks=blocks,snapshot=datetime.datetime.fromtimestamp(stamp,datetime.timezone.utc).isoformat(),scope="framing_only_not_relation_completeness")
+
+def privacy_check(path):
+    """Inspect metadata field presence only; never print names/identifiers."""
+    with path.open("rb") as f:
+        while True:
+            prefix=f.read(4)
+            if not prefix:break
+            require(len(prefix)==4,"PRIVACY_FRAME")
+            n=struct.unpack(">I",prefix)[0]
+            require(0<n<=65536,"PRIVACY_HEADER")
+            h=dict(fields(f.read(n)));size=h.get(3,0)
+            require(0<size<=32*1024*1024,"PRIVACY_BLOB")
+            b=f.read(size);require(len(b)==size,"PRIVACY_TRUNCATED")
+            if h.get(1)==b"OSMHeader":continue
+            require(h.get(1)==b"OSMData","PRIVACY_TYPE")
+            z=dict(fields(b))
+            if 1 in z: raw=z[1]
+            else:
+                require(3 in z and 0<z.get(2,0)<=32*1024*1024,"PRIVACY_ENCODING")
+                dec=zlib.decompressobj();raw=dec.decompress(z[3],z[2]+1)
+                require(dec.eof and not dec.unused_data and len(raw)==z[2],"PRIVACY_DECOMPRESS")
+            for k,group in fields(raw):
+                if k!=2:continue
+                for typ,obj in fields(group):
+                    require(typ in (1,2,3,4),"PRIVACY_UNKNOWN_OBJECT")
+                    for key,meta in fields(obj):
+                        if typ==2 and key==5:
+                            # DenseInfo: changeset, uid and user_sid.
+                            require(not any(q in (3,4,5) for q,_ in fields(meta)),"CONTRIBUTOR_METADATA")
+                        elif typ!=2 and key==4:
+                            # Info: changeset, uid and user_sid.
+                            require(not any(q in (3,4,5) for q,_ in fields(meta)),"CONTRIBUTOR_METADATA")
+    mark("BBBIKE_CONTRIBUTOR_FIELD_CHECK_PASS",scope="known_OSM_PBF_metadata_fields_only")
+
+def validate_graph(path, supplier):
+    pbf_check(path)
+    if supplier=="bbbike":
+        privacy_check(path)
+
 def isolate():
     require(os.getuid()!=0,"ROOT_NATIVE")
     names={x.split(":")[0].strip() for x in pathlib.Path("/proc/net/dev").read_text().splitlines()[2:]}
@@ -224,7 +263,7 @@ def main():
     if mode=="acquire":
         require(shutil.disk_usage(W).free>=M["runner"]["min_free_disk_bytes"],"DISK_PREFLIGHT")
         e=M["engine"]
-        fetch_graph(W,pbf_check)
+        fetch_graph(W,validate_graph)
         mark("GRAPH_SHA256",sha256=digest(W/"sa.osm.pbf"))
         try:
             with request(e["metadata"]) as r:
