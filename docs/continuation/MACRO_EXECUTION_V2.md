@@ -92,3 +92,5 @@ D267 adopted: keep existing local application, prepare genuine road catalogue of
 [Regional intake decision](../engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md) routes one conditional private acquisition approval, no national replay or score change.
 
 D268 one regional intake prepared for owner-only invocation; [exact scope/command](../engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md). No replay or additional execution; no score change.
+
+D268 owner console reports HELD / POLYGON_RING. Based on exact published source, polygon retrieval and ASCII/coordinate parsing reached the ring predicate, before checksum/HEAD/graph GET. Exact local revision and request receipt not independently inspected. Predicate combines minimum count, explicit closure, uniqueness of nonclosing points; actual failing subcondition unknown. Preserve existing local claim, receipt and polygon. Session consumed on owner report; no replay, new traffic or graph acquisition. Read-only inspection of the existing supplier polygon permitted for diagnosis; no raw graph or private data requested. No score change, R0.

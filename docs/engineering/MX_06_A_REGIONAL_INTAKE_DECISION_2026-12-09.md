@@ -30,3 +30,7 @@ Run once in canonical checkout after safe fast-forward, using installed Python 3
 py -3 -I .\proofs\m0\regional_capetown_intake.py --start
 ```
 If Python launcher or Git unavailable, stop; no installation or alternate run. Only report final JSON/console, not graph, polygon, raw data or private path. Script exclusively creates .runtime/routing/REGIONAL-CAPETOWN-01; holds if tracked, linked or previously claimed. On a failure preserve receipt and do not rerun/delete claim; on interruption reconcile actual local claim/receipt before any action. No owner build, WSL, new infrastructure, transfer or native work. Pending owner-only invocation; no earned score movement, R0.
+
+## D268 owner-reported terminal result
+
+D268 owner console reports HELD / POLYGON_RING. Based on exact published source, polygon retrieval and ASCII/coordinate parsing reached the ring predicate, before checksum/HEAD/graph GET. Exact local revision and request receipt not independently inspected. Predicate combines minimum count, explicit closure, uniqueness of nonclosing points; actual failing subcondition unknown. Preserve existing local claim, receipt and polygon. Session consumed on owner report; no replay, new traffic or graph acquisition. Read-only inspection of the existing supplier polygon permitted for diagnosis; no raw graph or private data requested. No score change, R0.

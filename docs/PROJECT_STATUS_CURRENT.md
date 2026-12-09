@@ -166,3 +166,5 @@ D267 adopts E4-02 v1.1 at unchanged 3.60 Pinnacle / 1.44 overall pp; v1.0 exact 
 Package A supplier metadata investigation and [bounded regional input proposal](engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md); no actual graph or scored road evidence.
 
 D268 single regional private intake approved/prepared; 17 offline tests and actual disposable audit subprocess PASS; owner execution pending, no actual graph or acceptance credit.
+
+D268 owner console reports HELD / POLYGON_RING. Based on exact published source, polygon retrieval and ASCII/coordinate parsing reached the ring predicate, before checksum/HEAD/graph GET. Exact local revision and request receipt not independently inspected. Predicate combines minimum count, explicit closure, uniqueness of nonclosing points; actual failing subcondition unknown. Preserve existing local claim, receipt and polygon. Session consumed on owner report; no replay, new traffic or graph acquisition. Read-only inspection of the existing supplier polygon permitted for diagnosis; no raw graph or private data requested. No score change, R0.
