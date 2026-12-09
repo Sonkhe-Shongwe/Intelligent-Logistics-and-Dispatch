@@ -241,8 +241,24 @@ class Tests(unittest.TestCase):
         with patch('subprocess.run',side_effect=subprocess.TimeoutExpired('mock',20)):
             self.assertEqual(child('a'*40,0,'synthetic',20),dict(code='WATCHDOG'))
     def test_preflight_locked(self):
-        m=manifest()
-        if m['mode']!='OWNER_LOCAL_ONCE':self.assertNotEqual(m['mode'],'OWNER_LOCAL_ONCE')
+        h,t,p=deps();m=manifest()
+        with patch(__name__+'.manifest',return_value={**m,'mode':'APPROVED_PREPARATION_NOT_ACTIVATED'}):
+            values={'rev-parse HEAD':'a'*40,'branch --show-current':'main','rev-parse refs/remotes/origin/main':'a'*40,'status --porcelain':'','remote get-url origin':p.ORIGINS[0]}
+            with patch.object(p,'git',side_effect=lambda *a:values[' '.join(a)]):
+                with self.assertRaises(ValueError):preflight('a'*40)
+    def test_transport_non200(self):
+        from unittest.mock import Mock
+        h,t,p=deps();response=Mock(status=404);connection=Mock();connection.getresponse.return_value=response
+        with patch('http.client.HTTPSConnection',return_value=connection):
+            with self.assertRaisesRegex(t.Held,'HTTP_FAILURE'):t.exchange(h.PATH,body(0),'synthetic-key',time.monotonic()+20)
+        connection.request.assert_called_once();response.read1.assert_not_called()
+    def test_join_reject(self):
+        x=self.fixture(1);p=x['features'][0]['properties'];coords=x['features'][0]['geometry']['coordinates'];idx=p['way_points'][1]
+        coords[idx+1]=coords[idx-1]
+        with self.assertRaises(ValueError):self.record(1,x)
+    def test_source_pins(self):
+        h,t,p=deps();self.assertEqual(h.PATH,'/openrouteservice/v2/directions/driving-hgv/geojson')
+        self.assertEqual(len(manifest()['cases']),8)
     def fixture(self,i):
         h,t,p=deps();m=manifest();q=parse(body(i,m));q['profile']='driving-hgv';a,b=q['coordinates'][:2]
         if i==0:legs=[[a,*map(list,h.PROBES[0]),b],[b,*map(list,h.PROBES[1]),a]]
@@ -302,6 +318,8 @@ class Tests(unittest.TestCase):
 
 if __name__=='__main__':
     if len(sys.argv)==1:unittest.main(verbosity=2)
+    elif len(sys.argv)==2 and sys.argv[1]=='--pins':
+        deps();print(json.dumps(dict(launcher_sha256=pin(Path(__file__)),request_hashes=[sha(body(i)) for i in range(8)]),sort_keys=True))
     elif len(sys.argv)==3 and sys.argv[1]=='--run':
         r=owner(sys.argv[2]);print(json.dumps(r,ensure_ascii=True));sys.exit(0 if r['code']=='OK' else 2)
     elif len(sys.argv)==4 and sys.argv[1]=='--child' and sys.argv[3] in tuple(str(i) for i in range(8)):

@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-APPROVED-ORDERED-TOUR-SOURCE",
-    "parent_sha": "ddbcafd51578941ce40acb8a1c6ac4662676efa2",
+    "id": "MX06-D257-FOCUSED-VERIFICATION-SOURCE",
+    "parent_sha": "6ded503af12a900c20545f25520aa409433df1c8",
     "date": "2026-12-09",
-    "scope": "Explicit D257 approval recorded; distinct inactive ordered-tour launcher and canonical requests prepared; native verification and activation pending. No acceptance movement.",
+    "scope": "D257 source regressions and existing Fast CI focused branch prepared; no restore, app or provider. Native verification pending.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX06-D257-ORDERED-TOUR",
     "status": "SOURCE_READY",
     "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Verify exact new launcher and canonical requests natively offline; validate transport and private-record controls, freeze source/request hashes then activate once only if verified. Owner-local key/entitlement boundary remains. No app manual testing or actual admission.",
+    "next_action": "Request eligible existing Fast CI06 once against exact proof tree and source tree; require D257_OFFLINE_PASS and launcher/request hash output; reconcile before activation. No owner approval repetition or app test.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
@@ -213,7 +213,8 @@
       "CI102 exact PASS consumed; bounded synthetic history complete.",
       "Acceptance closure review: no currently awardable independent exit under material/physical holds; ORS exact continue_straight source reviewed, conditional A/B decision proposed. No further isolated synthetic cycle.",
       "Eight proposed bodies and upstream waypoint/segment precision checks prepared; no material approval inferred from next.",
-      "Explicit D257 A/B approval recorded; distinct source and manifest prepared inactive."
+      "Explicit D257 A/B approval recorded; distinct source and manifest prepared inactive.",
+      "Focused Fast CI06 offline test branch and additional response/session/transport regressions prepared; no provider calls."
     ],
     "history": {
       "commit": "ddbcafd51578941ce40acb8a1c6ac4662676efa2",
