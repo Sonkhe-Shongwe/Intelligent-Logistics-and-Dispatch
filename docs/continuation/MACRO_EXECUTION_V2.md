@@ -127,3 +127,5 @@ D250 successful synthetic browser response/lifecycle checks and stale request id
 D250 exact synthetic browser lifecycle BROWSER-CI-97 requested once, verified public existing idle lane; consume actual terminal logs before subsequent CI. No live traffic, private records in CI, broader retention, manual testing or acceptance credit.
 
 D250 CI97 [terminal failure](BROWSER_CI_97_RESULT.json) consumed: Chrome startup unclassified before browser assertions, compile/native JS/managed 11 passed. Corrected same-process bounded DevTools readiness and explicit nine-group marker relay; adapted V8 4 tests pass. New exact CI required; no replay, provider traffic, private data, manual testing or credit.
+
+D250 corrected browser readiness BROWSER-CI-98 requested once, verified public existing idle lane. CI97 failure remains preserved and consumed. Reconcile exact terminal logs before another run. No live routing, broader retention, manual testing or credit.
