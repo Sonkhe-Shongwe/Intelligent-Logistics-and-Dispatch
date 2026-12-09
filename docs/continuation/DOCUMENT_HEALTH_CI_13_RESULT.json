@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "request_id": "DOCUMENT-HEALTH-CI-13",
+  "tested_head": "8587e6609d1d7ffe9be0eef6bc3dc1de113523a6",
+  "run_id": 48293072789,
+  "job_id": 148265300066,
+  "run_attempt": 1,
+  "result": "PASS",
+  "conclusion": "success",
+  "observed_markers": [
+    "PASS negative fixture: duplicate reference rejected",
+    "PASS negative fixture: invalid P0 points rejected",
+    "PASS semantic: 18/20; 90/100; 4 task references",
+    "State bytes: 34898",
+    "Checked 1071 tracked files, 3165 internal file links, 106 requirements.",
+    "PASS: structural checks only (not security, product tests, external URLs or link anchors).",
+    "DOCUMENT_HEALTH_PASS 8587e6609d1d7ffe9be0eef6bc3dc1de113523a6"
+  ],
+  "tracked_files": 1071,
+  "relative_links": 3165,
+  "requirements": 106,
+  "negative_fixtures_passed": 2,
+  "original_P0": "18/20",
+  "disposition": "PASS_CONSUMED_DOCUMENT_AUDIT_CLOSURE",
+  "source_change": false,
+  "additional_expenditure_zar": 0
+}

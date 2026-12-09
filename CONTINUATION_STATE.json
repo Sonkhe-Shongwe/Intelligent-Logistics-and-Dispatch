@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "DOC-AUDIT-2026-12-09-HEALTH-CI13",
-    "parent_sha": "a7dd4caccc27048f0af6855cb28b812cedcbe737",
+    "id": "DOC-AUDIT-2026-12-09-CLOSED",
+    "parent_sha": "8587e6609d1d7ffe9be0eef6bc3dc1de113523a6",
     "date": "2026-12-09",
-    "scope": "CI12 terminal structural failure consumed; four historical proof links and five query-example false positives corrected; CI13 exact verification requested. Application task unchanged.",
+    "scope": "Documentation audit closed at bounded scope; CI13 PASS exact revision, 1071 tracked files, 3165 links, 106 requirements. CI12 failure consumed; no source or acceptance change. Application task unchanged.",
     "state": "HELD"
   },
   "phase": {
@@ -494,7 +494,7 @@
   },
   "documentation_ci": {
     "authority": "D-216",
-    "status": "REQUESTED",
+    "status": "VERIFIED",
     "request_id": "DOCUMENT-HEALTH-CI-13",
     "workflow": ".github/workflows/document-health.yml",
     "marker": "docs/continuation/DOCUMENT_HEALTH_CI_REQUEST.json",
@@ -514,7 +514,14 @@
       "active_runs_before_request": 0,
       "official_terms": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
       "logs_only": true
-    }
+    },
+    "result": "PASS",
+    "tested_head": "8587e6609d1d7ffe9be0eef6bc3dc1de113523a6",
+    "run_id": 48293072789,
+    "job_id": 148265300066,
+    "receipt": "docs/continuation/DOCUMENT_HEALTH_CI_13_RESULT.json",
+    "artifacts": 0,
+    "disposition": "PASS_CONSUMED_DOCUMENT_AUDIT_CLOSURE"
   },
   "fast_ci": {
     "authority": "D-217",
