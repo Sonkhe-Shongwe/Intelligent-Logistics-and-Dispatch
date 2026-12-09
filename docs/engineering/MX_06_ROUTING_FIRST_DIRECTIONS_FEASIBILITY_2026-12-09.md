@@ -24,3 +24,6 @@ Hold live proof until current owner account entitlement/no billing and applicabl
 
 
 [SA restriction proof design](MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md): two documented height candidates, paired eight-attempt design; exact coordinates/current road facts and entitlement/rights remain held. No activation or acceptance.
+
+
+[Control priority follow-up](MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md#9-december-follow-up--control-priority-and-genuine-admission-boundary): current independent evidence favours H02 first (four proposed attempts); exact endpoints not established and existing account entitlement/terms require owner-side redacted confirmation. No activation.

@@ -68,3 +68,6 @@ Current presentation priority: demonstration-first D243 follow-up in [experience
 
 
 [SA restriction-sensitive proof design](../engineering/MX_06_SA_RESTRICTION_PROOF_DESIGN_2026-12-09.md) prepares paired height controls and eight attempts; no stable weight control, exact endpoint freeze or entitlement clearance yet. No routine CI or manual app testing.
+
+
+Routing-first control follow-up: H02 Muizenberg prioritised on recent independent corroboration, H01 changing project held for initial proof. Current account plan/terms reader unavailable; genuine owner-only redacted entitlement/terms input needed. Preserve all eight paired cases as proposed wider proof and full criteria; no app testing or live traffic.
