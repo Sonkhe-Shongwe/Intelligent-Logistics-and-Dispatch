@@ -90,3 +90,5 @@ D266 [terminal receipt](VALHALLA_CUSTODY_01_RESULT.json): 37 tests/isolation PAS
 D267 adopted: keep existing local application, prepare genuine road catalogue off-runtime, regional vertical slice then national expansion then consolidated end-stage acceptance. No permanent national routing server unless coverage requires an approved redesign. See [approved simplification and delivery record](../engineering/PRODUCT_COMPLETION_SIMPLIFICATION_PROPOSAL_2026-12-09.md). Package A active; exact E4-02 v1.1, score/weights unchanged. No new material authority. Do not replay D266 or start Codespaces unless needed.
 
 [Regional intake decision](../engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md) routes one conditional private acquisition approval, no national replay or score change.
+
+D268 one regional intake prepared for owner-only invocation; [exact scope/command](../engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md). No replay or additional execution; no score change.

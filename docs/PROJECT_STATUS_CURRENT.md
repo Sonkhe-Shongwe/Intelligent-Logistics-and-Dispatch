@@ -164,3 +164,5 @@ MX-06 [conditional private Codespace candidate](engineering/MX_06_PRIVATE_CODESP
 D267 adopts E4-02 v1.1 at unchanged 3.60 Pinnacle / 1.44 overall pp; v1.0 exact prior text immutable. Independent timing width ceiling replaced with documented uncertainty and planning sensitivity; no credit transfer. Seven offline arithmetic tests PASS, no actual matched road/time model or integrated operational evidence. Official combined 68.779130435%, zero implementation-earned and zero rebaseline delta.
 
 Package A supplier metadata investigation and [bounded regional input proposal](engineering/MX_06_A_REGIONAL_INTAKE_DECISION_2026-12-09.md); no actual graph or scored road evidence.
+
+D268 single regional private intake approved/prepared; 17 offline tests and actual disposable audit subprocess PASS; owner execution pending, no actual graph or acceptance credit.
