@@ -5,11 +5,11 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D257-FAST-CI07-FAILURE-CORRECTED",
-    "parent_sha": "042d0528caba896c342d9947d7ee108a9552b187",
+    "id": "MX06-D257-FAST-CI08-REQUESTED",
+    "parent_sha": "152085c880efaf802388a39599b82d991fc806c7",
     "date": "2026-12-09",
-    "scope": "CI07 failure consumed, validator properties/probe variable collision fixed; expanded all-eight synthetic response/session and exact totals tests, native verification pending. No provider traffic or acceptance change.",
-    "state": "SOURCE_READY"
+    "scope": "CI07 validator shadowing corrected, all-eight mock verification expanded; exact Fast CI08 requested. No live provider traffic or score movement.",
+    "state": "VERIFICATION_PENDING"
   },
   "phase": {
     "active": "M3_INTELLIGENT_DISPATCH",
@@ -183,9 +183,9 @@
   },
   "task": {
     "id": "MX06-D257-ORDERED-TOUR",
-    "status": "SOURCE_READY",
+    "status": "VERIFICATION_PENDING",
     "scope": "D257 approved exact ordered-tour proof and conditional design; inactive source.",
-    "next_action": "Request changed-source focused Fast CI08 once; require native 17 methods PASS, all eight mocked positive paths and session, exact launcher/request pins and offline marker. No live operation before verified activation.",
+    "next_action": "Reconcile exact FAST-CI-08 terminal job/logs, require D257_PROOF_SOURCE matching proof tree, native 17 methods PASS, launcher SHA256 and eight unique request SHA256, D257_OFFLINE_PASS provider_requests=0 app_started=false. If pass, consume receipt and activate exact approved one-use manifest, no new approval needed; owner-local key/entitlement invocation required. If fail, fix relevant source, no provider traffic.",
     "read": [
       "docs/engineering/MX_06_D257_ORDERED_TOUR_EXECUTION_2026-12-09.md",
       "proofs/m0/hei_d257_ordered_tour_contract.json",
@@ -539,13 +539,13 @@
   },
   "fast_ci": {
     "authority": "D-217",
-    "status": "VERIFIED",
-    "request_id": "FAST-CI-07",
+    "status": "REQUESTED",
+    "request_id": "FAST-CI-08",
     "workflow": ".github/workflows/fast-ci.yml",
     "marker": "docs/continuation/FAST_CI_REQUEST.json",
-    "source_basis": "8c4340b6251d13aae262c42c30bab40ba76af179",
+    "source_basis": "152085c880efaf802388a39599b82d991fc806c7",
     "source_tree": "81b611be68e22b54c15ccd833af4906cc904f6f7",
-    "proof_tree": "b40c67edd8611a8b0f3fbfa15a573fa4178ee479",
+    "proof_tree": "a9fd084a4e21cf8e4450470e16c711701bc3a08a",
     "additional_expenditure_zar": 0,
     "eligibility": {
       "repository_visibility": "public",
@@ -555,24 +555,18 @@
       "logs_only": true
     },
     "prior": {
-      "commit": "8c4340b6251d13aae262c42c30bab40ba76af179",
+      "commit": "152085c880efaf802388a39599b82d991fc806c7",
       "path": "CONTINUATION_STATE.json",
       "json_pointer": "/fast_ci"
     },
     "last_consumed": {
-      "request_id": "FAST-CI-06",
-      "receipt": "docs/continuation/FAST_CI_06_RESULT.json",
+      "request_id": "FAST-CI-07",
+      "receipt": "docs/continuation/FAST_CI_07_RESULT.json",
       "result": "FAIL",
-      "tested_head": "eb65d9adabb2ed7e6106ea666710fe32f6e3fad6",
-      "run_id": 48301366964
+      "tested_head": "042d0528caba896c342d9947d7ee108a9552b187",
+      "run_id": 48301712427
     },
-    "scope": "Corrected literal PowerShell focused branch; D257 exact inactive ordered-tour offline Python validation, proof tree pinned, launcher and 8 request SHA256 output; no restore, compile, host, provider traffic, private records or artifacts.",
-    "result": "FAIL",
-    "tested_head": "042d0528caba896c342d9947d7ee108a9552b187",
-    "run_id": 48301712427,
-    "job_id": 148295440745,
-    "receipt": "docs/continuation/FAST_CI_07_RESULT.json",
-    "disposition": "FAIL_CONSUMED_VALIDATOR_SHADOWING"
+    "scope": "D257 validator shadowing corrected; all eight mocked positive tours, complete private mock session, summary mismatch and retained 17 offline methods; exact proof tree and launcher/request hashes; no provider traffic, app startup, restore or compile."
   },
   "integration_ci": {
     "authority": "D-218",
