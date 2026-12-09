@@ -53,3 +53,6 @@ D256 job/download consumed; no further acquisition, Overpass, native Valhalla, n
 
 
 [D260 mandatory routing recovery](MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md): owner rejects deferral; public documentation leads on independent engine preparation, graph supply and speed evidence. No acquisition/operational authority or score change.
+
+
+[Single Valhalla execution proposal](MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md): exact manifest static checks PASS, no new graph, wheel, CI or native evidence; approval held.

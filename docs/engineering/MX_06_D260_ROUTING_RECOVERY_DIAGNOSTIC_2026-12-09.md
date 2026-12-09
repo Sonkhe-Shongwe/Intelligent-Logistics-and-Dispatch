@@ -33,3 +33,6 @@ The actual verification contract distinguishes estimated routing duration from m
 4. Within D259 prepare shared existing optimiser eligibility/transaction interfaces and explicit coverage semantics without schema or operational writes. After actual admission and specific migration authority, integrate exact-unit road plans with committed movement, reroute, history, permissions and custody; validate scale and actual degraded operation under original criteria.
 
 No new graph, route call, account, trial, dependency, binary, CI run, owner build or actual road/timing validation in this diagnostic. Prior operations consumed. Strict R0 and D246 manual pause. Routing remains mandatory and current; no deferral, acceptance by omission or release claim. Original 16/23, Pinnacle 28/40 weighted 67.60%, active P3 2/4, E4 0/5, official 68.779130435%, delta zero.
+
+
+[Selected Valhalla native experiment](MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md) with fixed 20-case manifest is the next material boundary. No further broad engine comparison or synthetic cycle; exact combined approval required, no activation.

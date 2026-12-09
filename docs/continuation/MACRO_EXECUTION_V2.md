@@ -71,3 +71,6 @@ D259 [CI104](BROWSER_CI_104_RESULT.json) and [CI105](BROWSER_CI_105_RESULT.json)
 
 
 D260 explicitly rejects deferral or bypass of routing. [Recovery diagnostic](../engineering/MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md) supersedes the proposed sequencing choice, not material approval boundaries or acceptance criteria. Keep MX-06 active; pursue viable actual road evidence and integrated planning, not more isolated checks solely for PASS.
+
+
+D260 [single actual-road Valhalla experiment](../engineering/MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md) proposed with one exact Linux lane, bounded national graph and 20 fixed D259 truck-profile cases. Material authority and exact executable pin before activation. No score change.

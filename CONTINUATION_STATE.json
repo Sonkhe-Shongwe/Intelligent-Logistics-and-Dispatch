@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D260-ROUTING-MANDATORY-RECOVERY",
-    "parent_sha": "e8063283b1e6e592e5e8ed603e8e5d61cd634024",
+    "id": "MX06-D260-VALHALLA-EXECUTION-READY-FOR-AUTHORITY",
+    "parent_sha": "77e8c59eeae6142af4ffaa3f0f4b09caeea21358",
     "date": "2026-12-09",
-    "scope": "Owner rejects routing deferral; D260 direction recorded and public documentation diagnostic completed. Offline graph preparation and independent time evidence candidates identified; no acquisition or acceptance movement.",
+    "scope": "Exact Linux wheel and standard runner documented; 20 fixed truck-route requests and one bounded national graph/contained CI experiment proposed. Material approval and official wheel digest pending; no execution or acceptance movement.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -184,9 +184,11 @@
   "task": {
     "id": "MX06-D260-ROUTING-RECOVERY",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing-first recovery; exact engine/graph/time evidence feasibility and integrated source preparation within D259.",
-    "next_action": "Follow D260 recovery diagnostic: exact engine/profile/turn and independent time-source/rights feasibility; prepare a bounded actual-reference acquisition/computation decision only once justified, and compatible shared optimiser/transaction source preparation within D259. Routing remains mandatory; no deferral, CI105 replay, new provider traffic, acquisition, dependency activation, migration or owner tests without specific authority.",
+    "scope": "D260 mandatory routing: selected Valhalla feasibility experiment; exact manifest prepared, acquisition/native CI approval held.",
+    "next_action": "Obtain explicit combined material approval for VALHALLA-SA-FEASIBILITY-01 exactly as proposed (one standard Linux runner, exact wheel, one bounded national PBF, contained native 20-case experiment). Then resolve official wheel SHA256/URL before activation, implement exact safeguards and run once. No criterion waiver, actual provider traffic, migration or manual test. Routing remains mandatory.",
     "read": [
+      "docs/engineering/MX_06_D260_VALHALLA_EXECUTION_PROPOSAL_2026-12-09.md",
+      "proofs/m0/valhalla_d260_native_candidate.json",
       "docs/engineering/MX_06_D260_ROUTING_RECOVERY_DIAGNOSTIC_2026-12-09.md",
       "docs/continuation/BROWSER_CI_105_RESULT.json",
       "docs/engineering/MX_06_D259_POST_CI105_CLOSURE_2026-12-09.md",
@@ -245,7 +247,8 @@
       "D259 second independent exhaustive V8 enumeration 40/40 literal outcomes, 28 paths, two explicitly held reversal candidates and two guarded objective differences. Managed catalogue ranking source and native checks prepared, not part of CI104 pinned tree. Existing guard preserved.",
       "CI104 exact native PASS, eight disposable transaction groups and retained regression, consumed once. Later reference ranking source not in tested tree.",
       "CI105 exact native PASS consumed: 40 objective comparisons, 28 paths, two reversal holds and two guarded differences, retained 11 preparation/eight transaction groups and regression. Post-CI105 source and acceptance review: operational allocator unchanged; actual matched graph/time/access/rights and production binding unresolved. No new traffic or manual activation.",
-      "D260 owner explicitly rejects routing deferral/bypass. Public documentation reviewed for Valhalla/GraphHopper, Geofabrik graph supply and RNIS independent speed evidence; no actual acquisition. Preferred offline preparation architecture is a proposal, not approved activation."
+      "D260 owner explicitly rejects routing deferral/bypass. Public documentation reviewed for Valhalla/GraphHopper, Geofabrik graph supply and RNIS independent speed evidence; no actual acquisition. Preferred offline preparation architecture is a proposal, not approved activation.",
+      "Prepared one concrete Valhalla Linux native feasibility proposal: exact 3.9.3 wheel name, standard ubuntu-24.04 R0 runner, one <=512MiB Geofabrik South Africa PBF, 20 explicit D259 truck profile requests. Static manifest coverage and prior A/B/C coordinate check PASS. Wheel SHA256 and exact Linux containment pending; no new CI, acquisition or native execution."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",
