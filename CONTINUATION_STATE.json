@@ -8,7 +8,7 @@
     "id": "MX06-D259-ROAD-PLAN-PREPARATION-SOURCE",
     "parent_sha": "49feceeffda26fda2f391d3b0990bd8583e916b7",
     "date": "2026-12-09",
-    "scope": "D259 adoption and zero-delta baseline; first isolated catalogue, whole-tour exact-unit binding and cross-mode conflict preparation. Native 10 grouped checks pending; no acceptance change.",
+    "scope": "D259 adoption and zero-delta baseline; first isolated catalogue, whole-tour exact-unit binding and cross-mode conflict preparation. Native 11 grouped checks pending; no acceptance change.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -185,7 +185,7 @@
     "id": "MX06-D259-ISOLATED-ROAD-PLAN",
     "status": "SOURCE_READY",
     "scope": "D259 isolated road-mode implementation; exact adopted criterion OPEN.",
-    "next_action": "Verify exact changed source with one existing eligible Browser CI103, require D259_ROAD_PLAN_PREPARATION_PASS groups=10 operational_admission=false plus retained native checks. Then implement independent complete frozen reference oracle and shared transaction seam in disposable DB; no provider traffic, operational migration, admission or manual tests.",
+    "next_action": "Verify exact changed source with one existing eligible Browser CI103, require D259_ROAD_PLAN_PREPARATION_PASS groups=11 operational_admission=false plus retained native checks. Then implement independent complete frozen reference oracle and shared transaction seam in disposable DB; no provider traffic, operational migration, admission or manual tests.",
     "read": [
       "docs/engineering/MX_06_D259_ISOLATED_ROAD_PLAN_2026-12-09.md",
       "docs/engineering/MX_06_D258_FLEET_SITE_PROPOSAL.json",
@@ -229,7 +229,7 @@
       "D257 owner receipt JOIN/HELD, four attempts reserved upper bound, three retained; first three cases passed at reported scope, fourth rejected, last four not reached. Consumed and manifest retired.",
       "Conditional source design reviewed existing fleet/optimiser/consolidation seams; 3.5t gross pilot incompatible with 16t payload fleet mapping, ordered eligibility and candidate budget proposed, independent parity not waived. Material design decisions held.",
       "D258 explicit design-preparation authority recorded. Exact 152 expanded source fleet rows and 24 site IDs mapped; fictional dimensions proposed, all service access held; additive binding and E4-02 exact equivalent wording/protocol prepared. Static arithmetic/key checks PASS; no operational source, traffic or scored credit.",
-      "D259 adoption recorded; E4-02 wording revised only, same weight and score; isolated road-plan catalogue, exact metric and binding source and 10 grouped checks prepared. Native pending."
+      "D259 adoption recorded; E4-02 wording revised only, same weight and score; isolated road-plan catalogue, exact metric and binding source and 10 grouped checks prepared. Native pending. Full approved envelope and hazmat intent encoded; 11 check groups including tour construction."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

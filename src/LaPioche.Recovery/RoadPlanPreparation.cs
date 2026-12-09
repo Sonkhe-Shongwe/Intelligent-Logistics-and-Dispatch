@@ -3,15 +3,15 @@
 using System.Security.Cryptography;
 using System.Text;
 
-internal sealed record RoadProfileSpec(string Id,int PayloadKg,int TareKg,int GrossKg,int HeightMm,int WidthMm,int LengthMm,int AxleCount,int MaxAxleKg);
+internal sealed record RoadProfileSpec(string Id,int PayloadKg,int TareKg,int GrossKg,int HeightMm,int WidthMm,int LengthMm,int AxleCount,int MaxAxleKg,int Axle1Kg,int Axle2Kg,int Axle3Kg,int BoxLengthMm,int BoxWidthMm,int BoxHeightMm);
 internal sealed record RoadFleetMapping(string Workspace,string Id,string Category,int PayloadKg,string? Profile);
 internal sealed record RoadServiceMapping(string Workspace,string Kind,string Id,string Province,string ServiceId,DirectedPoint? DisplayPoint);
 internal static class RoadCatalogue
 {
     static readonly RoadProfileSpec[] profiles=[
-        new("FIC-RIGID-16-V1",16000,10000,26000,4000,2500,9000,3,9000),
-        new("FIC-RIGID-08-V1",8000,6000,14000,3500,2300,6500,2,8000),
-        new("FIC-VAN-12-V1",1200,2300,3500,2600,2100,5500,2,2000),
+        new("FIC-RIGID-16-V1",16000,10000,26000,4000,2500,9000,3,9000,8000,9000,9000,6000,2400,2400),
+        new("FIC-RIGID-08-V1",8000,6000,14000,3500,2300,6500,2,8000,6000,8000,0,4200,2100,2100),
+        new("FIC-VAN-12-V1",1200,2300,3500,2600,2100,5500,2,2000,1500,2000,0,0,0,0),
     ];
     static readonly RoadFleetMapping[] fixedFleet=[
         new("W1","VEH-01","Truck",16000,"FIC-RIGID-16-V1"),
@@ -63,7 +63,7 @@ internal static class RoadCatalogue
         =>workspace=="W1"&&active?sites.SingleOrDefault(x=>x.Workspace==workspace&&x.Kind==kind&&x.Id==id&&x.Province==province):null;
 }
 
-internal sealed record RoadIntent(string Id,string Profile,string Graph,string Objective,string[] Stops,string[] Approaches);
+internal sealed record RoadIntent(string Id,string Profile,string Graph,string Objective,bool Hazmat,string[] Stops,string[] Approaches);
 internal sealed record RoadLegInput(long Millimetres,long DurationTenths,DirectedPoint[] Points,long[] CumulativeMm);
 internal sealed record RoadTourInput(RoadIntent Intent,string RequestDigest,long CapturedMs,RoadLegInput[] Legs,string Provenance);
 internal sealed record RoadTourCost(long Millimetres,long DurationTenths,long ScheduledMinutes,long FuelMl,long FuelCents);
@@ -86,12 +86,12 @@ internal sealed class RoadTourPreparation
     }
     static void Put(BinaryWriter w,string s){var bytes=Encoding.UTF8.GetBytes(s);w.Write(bytes.Length);w.Write(bytes);}
     static void PutArray(BinaryWriter w,string[] a){w.Write(a.Length);foreach(var x in a)Put(w,x);}
-    static bool SameIntent(RoadIntent a,RoadIntent b)=>a.Id==b.Id&&a.Profile==b.Profile&&a.Graph==b.Graph&&a.Objective==b.Objective&&a.Stops.SequenceEqual(b.Stops,StringComparer.Ordinal)&&a.Approaches.SequenceEqual(b.Approaches,StringComparer.Ordinal);
+    static bool SameIntent(RoadIntent a,RoadIntent b)=>a.Id==b.Id&&a.Profile==b.Profile&&a.Graph==b.Graph&&a.Objective==b.Objective&&a.Hazmat==b.Hazmat&&a.Stops.SequenceEqual(b.Stops,StringComparer.Ordinal)&&a.Approaches.SequenceEqual(b.Approaches,StringComparer.Ordinal);
     RoadTourPreparation(RoadIntent key,RoadLegInput[] data,long ms,string request)
     {
         intent=key;legs=data;captured=ms;
         Fingerprint=Hash(w=>{
-            Put(w,"synthetic-road-tour-v1");Put(w,key.Id);Put(w,key.Profile);Put(w,key.Graph);Put(w,key.Objective);PutArray(w,key.Stops);PutArray(w,key.Approaches);Put(w,request);w.Write(ms);w.Write(data.Length);
+            Put(w,"synthetic-road-tour-v1");Put(w,key.Id);Put(w,key.Profile);Put(w,key.Graph);Put(w,key.Objective);w.Write(key.Hazmat);PutArray(w,key.Stops);PutArray(w,key.Approaches);Put(w,request);w.Write(ms);w.Write(data.Length);
             foreach(var leg in data){
                 w.Write(leg.Millimetres);w.Write(leg.DurationTenths);w.Write(leg.Points.Length);
                 for(int i=0;i<leg.Points.Length;i++){w.Write(leg.Points[i].Longitude);w.Write(leg.Points[i].Latitude);w.Write(leg.CumulativeMm[i]);}
@@ -170,7 +170,7 @@ internal static partial class CiSynthetic
     {
         var fleet=RoadCatalogue.Fleet();var sites=RoadCatalogue.Sites();var profiles=RoadCatalogue.Profiles();
         Need(fleet.Length==152&&fleet.Select(x=>(x.Workspace,x.Id)).Distinct().Count()==152&&fleet.Count(x=>x.Workspace=="W1"&&x.Category!="Trailer")==150&&
-            fleet.Count(x=>x.Profile=="FIC-RIGID-16-V1")==148&&profiles.All(x=>x.GrossKg==x.TareKg+x.PayloadKg),"D259_CATALOGUE");
+            fleet.Count(x=>x.Profile=="FIC-RIGID-16-V1")==148&&profiles.All(x=>x.GrossKg==x.TareKg+x.PayloadKg&&x.GrossKg==x.Axle1Kg+x.Axle2Kg+x.Axle3Kg&&x.MaxAxleKg==Math.Max(x.Axle1Kg,Math.Max(x.Axle2Kg,x.Axle3Kg))),"D259_CATALOGUE");
         Need(sites.Length==24&&sites.Select(x=>x.ServiceId).Distinct().Count()==24&&sites.Count(x=>x.Workspace=="W1")==22&&
             RoadCatalogue.FindService("W2","Facility","FAC-01","Limpopo",true) is null&&RoadCatalogue.FindService("W1","Facility","FAC-02","Mpumalanga",false) is null,"D259_SITES");
         var profile=RoadCatalogue.ResolveSolo("W1","VEH-01","Truck",16000,true,"Available",null,false);
@@ -178,16 +178,15 @@ internal static partial class CiSynthetic
             RoadCatalogue.ResolveSolo("W1","VEH-01","Truck",16000,true,"Available","VEH-02",false) is null&&
             RoadCatalogue.ResolveSolo("W1","VEH-01","Truck",16000,true,"Available",null,null) is null&&
             RoadCatalogue.ResolveSolo("W1","VEH-04","Truck",8000,true,"Maintenance",null,false) is null,"D259_RESOURCE_SCREEN");
-        var key=new RoadIntent("T-1","FIC-RIGID-16-V1","GRAPH-1","duration",["A","B","A"],["OUT","THROUGH","RETURN"]);
+        var key=new RoadIntent("T-1","FIC-RIGID-16-V1","GRAPH-1","duration",false,["A","B","A"],["OUT","THROUGH","RETURN"]);
         var a=new DirectedPoint(28,-26);var b=new DirectedPoint(28.01,-26);var c=new DirectedPoint(28.01,-26.01);
         var first=new RoadLegInput(1000500,605,[a,b],[0,1000500]);
         var last=new RoadLegInput(1500500,805,[b,c,a],[0,500500,1500500]);
         var hash=new string('a',64);var input=new RoadTourInput(key,hash,1000,[first,last],"Synthetic reference only");
-        var tour=RoadTourPreparation.Create(input);
-        Need(tour is not null,"D259_TOUR");
-        var cost=tour!.Cost(key,2000,1000,190,30,2000);
+        var tour=RoadTourPreparation.Create(input)??throw new InvalidOperationException("D259_TOUR");
+        var cost=tour.Cost(key,2000,1000,190,30,2000);
         Need(cost is {Millimetres:2501000,DurationTenths:1410,ScheduledMinutes:3,FuelMl:750,FuelCents:1500},"D259_EXACT_METRICS");
-        Need(tour.Cost(key with{Graph="OTHER"},2000,1000,190,30,2000) is null&&tour.Cost(key with{Approaches=["OUT","RESET","RETURN"]},2000,1000,190,30,2000) is null&&
+        Need(tour.Cost(key with{Graph="OTHER"},2000,1000,190,30,2000) is null&&tour.Cost(key with{Hazmat=true},2000,1000,190,30,2000) is null&&tour.Cost(key with{Approaches=["OUT","RESET","RETURN"]},2000,1000,190,30,2000) is null&&
             tour.Cost(key,2001,1000,190,30,2000) is null&&tour.Cost(key,999,1000,190,30,2000) is null,"D259_CONTEXT_FRESHNESS");
         Need(RoadTourPreparation.Create(input with{Provenance="Provider"}) is null&&RoadTourPreparation.Create(input with{Legs=[first,last with{Points=[b,a],CumulativeMm=[0,1500500]}]}) is null&&
             RoadTourPreparation.Create(input with{Legs=[first,last with{CumulativeMm=[0,500500,1500501]}]}) is null,"D259_REJECT");
@@ -203,6 +202,6 @@ internal static partial class CiSynthetic
         Need(updated is not null&&preview!.Fingerprint!=updated.Fingerprint&&tour.Bind(key,plan with{Revision=2},profile!,[other],2000,1000) is null,"D259_VERSION_FINGERPRINT");
         var original=tour.Fingerprint;first.Points[0]=c;first.CumulativeMm[1]=1;
         Need(tour.Fingerprint==original&&tour.Cost(key,2000,1000,190,30,2000)==cost,"D259_IMMUTABLE");
-        Console.WriteLine("D259_ROAD_PLAN_PREPARATION_PASS groups=10 operational_admission=false");
+        Console.WriteLine("D259_ROAD_PLAN_PREPARATION_PASS groups=11 operational_admission=false");
     }
 }
