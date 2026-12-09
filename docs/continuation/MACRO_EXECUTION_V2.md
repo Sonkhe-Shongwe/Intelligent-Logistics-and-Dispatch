@@ -105,3 +105,5 @@ D249 [pre-start cancellation](../engineering/MX_06_D249_PRESTART_CANCELLATION_20
 D249 [actual owner result](../engineering/MX_06_D249_OWNER_RESULT_2026-12-09.json) OK/12/12 reconciled, consumed/disarmed. Private read-side verification, ordered itinerary binding and independent parity next; no additional traffic, sharing, operational storage, manual application test or credit.
 
 D249 ordered plan content binding and four-choice synthetic cost oracle prepared; adapted JS 129 assertions PASS, managed six groups source only. Private read-side validation and native verification next; no actual dataset access, operational use, traffic or acceptance credit.
+
+D249 private read-only reviewer prepared and tested 9/9 synthetic filesystem methods (injected fixture revalidation); actual local dataset and full pinned normaliser path unverified. [Reviewer evidence](../engineering/MX_06_D249_PILOT_CONTRACT_2026-12-09.md#private-read-side-review). Read-only owner-local receipt before eligibility expires; no key, network, refresh, app testing or credit.
