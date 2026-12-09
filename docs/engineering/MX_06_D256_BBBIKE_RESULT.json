@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "authority": "D-256",
+  "operation_id": "OSM-D256-MUIZENBERG-01",
+  "status": "APPROVED_PREPARED_OWNER_FORM_BOUNDARY",
+  "source_basis": "67c29528006a2e7b1452be8c8c55d313810c4c62",
+  "source": "https://extract.bbbike.org/",
+  "format": "OSM XML gzip",
+  "extent_wsen": [
+    18.457,
+    -34.11578,
+    18.48119,
+    -34.09683
+  ],
+  "max_job_submissions": 1,
+  "max_file_downloads": 1,
+  "actual_job_submissions": 0,
+  "actual_file_downloads": 0,
+  "overpass_requests": 0,
+  "acquired_assets": 0,
+  "limits": {
+    "compressed_bytes": 8388608,
+    "decoded_bytes": 8388608,
+    "elements": 50000,
+    "refs": 250000
+  },
+  "preflight": {
+    "hosts": [
+      "extract.bbbike.org",
+      "download.bbbike.org"
+    ],
+    "result": "gaierror [Errno -3] Temporary failure in name resolution",
+    "scope": "developer container, before HTTP"
+  },
+  "tests": {
+    "passed": 14,
+    "total": 14,
+    "elapsed_seconds": 0.153,
+    "scope": "native Linux Python, synthetic XML gzip, actual temporary file IO, mocked HTTP; no supplier job or live file",
+    "source_blob": "f98a109e6d1fae79b77d14c8d7d1528057f8dedc",
+    "source_sha256": "88104fc1a758aff0e1f702fa167e537aa28f0b91cf45c8905d60da7e119cb279",
+    "test_blob": "5ee453319eb24f413dcb090324a1b997f0b77cfb",
+    "test_sha256": "9fa9cdb65f3c10f4097ac006c1ca580ddf15a46f5fd89a7563be1f2ace9f2a16"
+  },
+  "native_execution": "NOT_AUTHORISED",
+  "actual_graph": "NOT_ACQUIRED",
+  "actual_parity": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

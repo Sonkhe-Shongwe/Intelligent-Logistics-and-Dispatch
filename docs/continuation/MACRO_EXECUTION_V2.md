@@ -161,3 +161,6 @@ D255 approved count-first session implemented, [21/21 native synthetic/mocked re
 
 
 D255 terminal count HTTP 502; [alternative assessment](../engineering/MX_06_D255_COUNT_502_AND_ALTERNATIVE_2026-12-09.md). One claim, graph absent, retired. No further acquisition authorised. R0 and acceptance unchanged.
+
+
+D256 approves bounded free BBBike custom XML gzip alternative; [tested intake](../engineering/MX_06_D256_BBBIKE_EXTRACT_2026-12-09.md) 14/14 native synthetic/mocked methods PASS. Developer DNS blocked, owner form/download boundary; no job or graph, no further Overpass or native Valhalla. Acceptance unchanged.

@@ -917,3 +917,8 @@ D254 status-only diagnostic result (9 December 2026): owner reports HTTP 200 in 
 
 
 D255 terminal outcome: [count 502 reconciliation and alternative](engineering/MX_06_D255_COUNT_502_AND_ALTERNATIVE_2026-12-09.md). Owner-reported one count HTTP 502, TIMEOUT hint, elapsed 1.032s, graph not triggered. Session retired; no replay. Bounded custom raw OSM extract proposed only, no new authority or acceptance change.
+
+
+## D-256 | Bounded free BBBike custom OSM XML extract (APPROVED)
+
+9 December 2026. Owner: "Approve switching to a bounded free BBBike custom OSM XML extract for the existing Muizenberg pilot. Preserve strict R0, geographic limits, applicable licensing, all acceptance criteria and the manual testing pause. No further Overpass requests or native Valhalla execution. Proceed autonomously." One custom free XML gzip job and one bounded file acquisition under prior proposal; same inner bounds, 8MiB compressed/decoded caps, private retention and ODbL. No email disclosure by assistant, paid use, replay, expansion or live routing. [Supplier review and tested intake](engineering/MX_06_D256_BBBIKE_EXTRACT_2026-12-09.md): 14/14 native synthetic/mocked tests, developer DNS failed, job/download not started. No additional approval needed for exact owner-side acquisition; preserve prior terminal claims and all acceptance gates.
