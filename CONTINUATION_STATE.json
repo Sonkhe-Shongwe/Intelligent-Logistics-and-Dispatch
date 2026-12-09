@@ -5,10 +5,10 @@
     "branch": "main"
   },
   "checkpoint": {
-    "id": "MX06-D264-RESILIENT-MANDATE-CONSUMED",
-    "parent_sha": "8d920993b0d8d70a0ee4467383ba119a011628f8",
+    "id": "MX06-D264-MEASURED-ACQUISITION-PREPARED",
+    "parent_sha": "027e13753b6613c8a4f79ec35deb6aa205b855b2",
     "date": "2026-12-09",
-    "scope": "Final D264 run consumed: 18 tests/isolation PASS, canonical HTTP 200, 205816730 partial bytes then timeout; BBBike listing HTTP 200 then PBF link not unique. No complete graph/wheel/native/route evidence. No remaining run authority.",
+    "scope": "Single verified endpoint, measured 600s download and separate 60min job budget proposed. Five local mocked control tests PASS. No activation or new acquisition.",
     "state": "SOURCE_READY"
   },
   "phase": {
@@ -182,11 +182,17 @@
     ]
   },
   "task": {
-    "id": "MX06-D264-ACQUISITION-BUDGET-REVIEW",
+    "id": "MX06-MEASURED-ACQUISITION",
     "status": "SOURCE_READY",
-    "scope": "Mandatory routing: resolve measured transfer budget and acquisition validation architecture before next material execution.",
-    "next_action": "No new CI or supplier download under consumed D264. Prepare a decision-ready simplified Geofabrik acquisition based on measured throughput and exact confirmed canonical path; separate acquisition and native build budgets, demonstrate offline validation/control flow and preserve memory/rights/isolation/R0. Review BBBike exact listing candidate mismatch from public metadata only if needed; no unverified guessing or blind retries. New material authority required before new acquisition/run. Routing remains mandatory.",
+    "scope": "Mandatory routing: prepared measured acquisition and inactive exact native workflow; new material authority held.",
+    "next_action": "Obtain specific approval for VALHALLA-SA-MEASURED-01, one standard public Ubuntu run with 60min job, 30s HEAD and 600s GET exact Geofabrik endpoint and same native safeguards/cases. Activate distinct marker only once after verifying public/free entitlement and zero conflicting runs. No new acquisition before approval.",
     "read": [
+      "docs/engineering/MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md",
+      "proofs/m0/valhalla_measured_candidate.json",
+      "proofs/m0/valhalla_measured_acquisition.py",
+      "proofs/m0/test_valhalla_measured_acquisition.py",
+      "proofs/m0/valhalla_sa_measured.py",
+      ".github/workflows/valhalla-sa-measured.yml",
       "docs/continuation/VALHALLA_RESILIENT_02_RESULT.json",
       "docs/engineering/MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md",
       "docs/continuation/VALHALLA_RESILIENT_01_RESULT.json",
@@ -289,7 +295,8 @@
       "D264 explicit consolidated approval. Local loopback curl 8.10.1 reproduction: HEAD with 64KiB max-filesize returned exit 63 despite HTTP 200; fixed HEAD size cap via RLIMIT_FSIZE, no body cap relaxation. Primary 180s within shared 360s budget, no fallback on partial-file integrity, added 6 mocked flow/HEAD tests and conditional BBBike contributor field scan. Public repository/zero active queued verified; first request published. Runtime pending.",
       "D264 ordinal 1 exact run 48327701639/job 148387244874 terminal consumed; 17 tests and isolation PASS, 4 A/4 AAAA, IPv4/TLS connected, HTTP 301. Official 19 Nov 2026 directory migration and 20 Nov 301 update identified; correct same snapshot path /africa/south-africa/south-africa-261101.osm.pbf, no redirect relaxation. Actual redirect Location not captured. Second run qualifies as documented correctable implementation defect, no expanded authority.",
       "D264 ordinal 2 requested once after ordinal 1 consumed, same supplier/date and no redirect policy, official directory migration documented. Public repository and zero queued/in-progress confirmed. No further CI authority under D264 after this request.",
-      "D264 ordinal 2 exact run 48328440874/job 148389892418 consumed. 18 preliminary tests and isolation PASS, canonical Geofabrik HEAD HTTP 200 and GET 205816730 bytes in ~179s then curl 28 timeout. BBBike listing HTTP 200 (5470 bytes) but link selector not unique, no candidate count/names captured. No complete graph, wheel or native run; both D264 executions consumed."
+      "D264 ordinal 2 exact run 48328440874/job 148389892418 consumed. 18 preliminary tests and isolation PASS, canonical Geofabrik HEAD HTTP 200 and GET 205816730 bytes in ~179s then curl 28 timeout. BBBike listing HTTP 200 (5470 bytes) but link selector not unique, no candidate count/names captured. No complete graph, wheel or native run; both D264 executions consumed.",
+      "D264 measured recovery prepared: exact live HTTP 200 canonical Geofabrik endpoint, no BBBike fallback, 30s HEAD/600s GET, expected size log and unchanged cap, 60min standard public runner, native caps unchanged. Five local mocked control flow tests PASS using stub transport; full CI/native unverified."
     ],
     "history": {
       "commit": "49feceeffda26fda2f391d3b0990bd8583e916b7",

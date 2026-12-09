@@ -86,3 +86,6 @@ D264 exact resilient mandate approved; first job requested. Local curl HEAD size
 
 
 [D264 ordinal 2 terminal receipt](../continuation/VALHALLA_RESILIENT_02_RESULT.json): canonical primary HTTP 200, 205816730 partial bytes, timeout; secondary directory HTTP 200, PBF link selection held. No complete graph or native evidence. Both runs consumed; [budget review](MX_06_D264_ACQUISITION_BUDGET_FAILURE_2026-12-09.md), no credit.
+
+
+[Measured acquisition proposal](MX_06_D264_MEASURED_ACQUISITION_PROPOSAL_2026-12-09.md): five mocked local control tests PASS, no new data/native or acceptance credit.
