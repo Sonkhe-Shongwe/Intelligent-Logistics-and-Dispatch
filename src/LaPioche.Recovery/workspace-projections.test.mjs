@@ -158,3 +158,21 @@ assert.equal(p.routingPlanPreview(context,[...allReq].reverse(),[...allRes].reve
 assert.equal(p.routingPlanPreview(context,allReq,allRes.slice(0,5),choices[2],"P",200,2200),null);
 console.log("MX06_ORDERED_PLAN_BINDING_PASS assertions=11");
 
+// D256: arithmetic leg totals are not movement eligibility.
+const join=p.routeJoinStatus;
+assert.equal(join([[[28,-26],[28.01,-26]],[[28.01,-26],[28.02,-26]]]),"GeometryOnly");
+assert.equal(join([[[28,-26],[28.01,-26]],[[28.01,-26],[28,-26]]]),"Reversal");
+assert.equal(join([[[28,-26],[28.01,-26]],[[28.01,-26],[28.005,-26]]]),"Reversal");
+assert.equal(join([[[28,-26],[28.01,-26]],[[28.0101,-26],[28,-26]]]),"Gap");
+assert.equal(join([[[28,-26],[28,-26]]]),"Invalid");
+assert.equal(join([[[28,-26],[181,-26]]]),"Invalid");
+assert.equal(join([]),"Invalid");
+const reversalPreview=previews[1];
+assert.equal(reversalPreview.joinStatus,"Reversal");
+assert.equal(reversalPreview.metres,4500);
+const reversalCommit={...bound,planBinding:reversalPreview.planBinding};
+assert.equal(p.routingPreviewProgress(context,allReq,allRes,choices[1],"P",200,2200,reversalCommit),null);
+assert.equal(p.fixtureItineraryProgress(reversalPreview.itinerary,reversalCommit),null);
+assert.equal(p.fixtureRecoveryContinuity(reversalPreview.itinerary,reversalCommit,{...reversalCommit,vehicle:"V2",assignmentVersion:2}),false);
+assert.equal(previews[2].joinStatus,"GeometryOnly");
+console.log("MX06_STOP_JOIN_JS_PASS assertions=13");

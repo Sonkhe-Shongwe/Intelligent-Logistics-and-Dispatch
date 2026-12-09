@@ -160,6 +160,24 @@ function fixturePathProgress(path,cell,committedMetres){
     return {position,completed:[...points.slice(0,end),position],remaining:[position,...points.slice(exact?end+1:end)],metres:committedMetres,totalMetres:route.metres};
 }
 
+// Geometry-only stop join diagnostic, never road-turn permission.
+function routeJoinStatus(paths){
+    const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+    const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+    if(!Array.isArray(paths)||!paths.length||paths.some(p=>!Array.isArray(p)||p.length<2||!p.every(point)||p.some((q,i)=>i>0&&same(q,p[i-1]))))return "Invalid";
+    let reversal=false;
+    for(let i=1;i<paths.length;i++){
+        const a=paths[i-1].at(-2),b=paths[i-1].at(-1),c=paths[i][0],d=paths[i][1];
+        if(!same(b,c))return "Gap";
+        const x=a[0]-b[0],y=a[1]-b[1],u=d[0]-c[0],v=d[1]-c[1];
+        const l=Math.hypot(x,y),m=Math.hypot(u,v);
+        if(!(l>0&&m>0))return "Invalid";
+        const dot=(x/l)*(u/m)+(y/l)*(v/m),cross=(x/l)*(v/m)-(y/l)*(u/m);
+        if(dot>0&&Math.abs(cross)<=1e-12)reversal=true;
+    }
+    return reversal?"Reversal":"GeometryOnly";
+}
+
 // Synthetic immutable itinerary projection. Distance is committed per leg;
 // no time extrapolation, symmetry assumption or material simulation update.
 function fixtureItineraryProgress(itinerary,commit){
@@ -176,6 +194,7 @@ function fixtureItineraryProgress(itinerary,commit){
     if(legs.some((x,i)=>!x||x.from!==itinerary.stops[i]||x.to!==itinerary.stops[i+1]||
         x.profileKey!==itinerary.profileKey||x.snapshotKey!==itinerary.snapshotKey||x.version!==itinerary.version||
         (i>0&&!same(legs[i-1].points.at(-1),x.points[0]))))return null;
+    if(routeJoinStatus(legs.map(x=>x.points))!=="GeometryOnly")return null;
     if(!integer(commit.leg)||commit.leg>=legs.length||!integer(commit.legMetres)||commit.legMetres>legs[commit.leg].metres)return null;
     if((commit.stage==="At stop"||commit.stage==="Closed")&&commit.legMetres!==legs[commit.leg].metres)return null;
     if(commit.stage==="Closed"&&commit.leg!==legs.length-1)return null;
@@ -283,7 +302,7 @@ function routingPlanPreview(context,required,results,stops,id,fuelMlPerKm,priceC
     const planBinding=JSON.stringify(["directed-plan-v1",id,snapshot.profileKey,snapshot.snapshotKey,snapshot.version,snapshot.graph,
         snapshot.legs.map(x=>[x.key,x.capturedMs,x.path.metres,x.path.seconds,x.path.points,x.path.cumulativeMetres]),
         stops,fuelMlPerKm,priceCentsPerLitre,metres,seconds,fuelMl]);
-    return {planBinding,mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor((costProduct+500)/1000),
+    return {planBinding,joinStatus:routeJoinStatus(legs.map(x=>x.path.points)),mode:snapshot.mode,graph:snapshot.graph,coverage:snapshot.coverage,metres,seconds,fuelMl,fuelCostCents:Math.floor((costProduct+500)/1000),
         itinerary:{id,version:snapshot.version,profileKey:snapshot.profileKey,snapshotKey:snapshot.snapshotKey,
             provenance:"Synthetic fixture",stops:[...stops],legs}};
 }
@@ -294,5 +313,5 @@ function routingPreviewProgress(context,required,results,stops,id,fuelMlPerKm,pr
     return progress?{...progress,mode:p.mode,graph:p.graph,coverage:p.coverage}:null;
 }
 
-return Object.freeze({routingProfileKey,routingCandidateBudget,routingSnapshot,routingPlanPreview,routingPreviewProgress,fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
+return Object.freeze({routeJoinStatus,routingProfileKey,routingCandidateBudget,routingSnapshot,routingPlanPreview,routingPreviewProgress,fixtureItineraryProgress,fixtureRecoveryContinuity,fixtureDirectedPath,fixturePathProgress,intelligenceOutcomes,inventoryLotContext,journeyProgress,multiLegPosition,journeyBoardRows,journeyGeographicFeatures,orderMatchesRecordScope,locationDemand,biJourneys});
 })();

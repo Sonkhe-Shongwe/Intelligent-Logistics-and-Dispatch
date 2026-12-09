@@ -6,6 +6,28 @@ internal readonly record struct DirectedPoint(double Longitude,double Latitude)
 {
     internal bool Valid=>double.IsFinite(Longitude)&&double.IsFinite(Latitude)&&Longitude is >= -180 and <= 180&&Latitude is >= -90 and <= 90;
 }
+// Conservative same-ray retrace detection, not road-turn permission.
+internal static class DirectedStopJoin
+{
+    internal static string Status(IEnumerable<DirectedPoint[]> paths)
+    {
+        var legs=paths.ToArray();
+        if(legs.Length==0||legs.Any(p=>p is null||p.Length<2||p.Any(q=>!q.Valid)||p.Zip(p.Skip(1),(a,b)=>a==b).Any(x=>x)))return "Invalid";
+        bool reversal=false;
+        for(int i=1;i<legs.Length;i++){
+            var a=legs[i-1][^2];var b=legs[i-1][^1];var c=legs[i][0];var d=legs[i][1];
+            if(b!=c)return "Gap";
+            var x=a.Longitude-b.Longitude;var y=a.Latitude-b.Latitude;
+            var u=d.Longitude-c.Longitude;var v=d.Latitude-c.Latitude;
+            var l=Math.Sqrt(x*x+y*y);var m=Math.Sqrt(u*u+v*v);
+            if(!(l>0&&m>0))return "Invalid";
+            var dot=(x/l)*(u/m)+(y/l)*(v/m);var cross=(x/l)*(v/m)-(y/l)*(u/m);
+            if(dot>0&&Math.Abs(cross)<=1e-12)reversal=true;
+        }
+        return reversal?"Reversal":"GeometryOnly";
+    }
+}
+
 internal readonly record struct DirectedProfile(int HeightMm,int WidthMm,int LengthMm,int WeightKg,int AxleKg,bool Hazmat)
 {
     internal bool Valid=>HeightMm>0&&WidthMm>0&&LengthMm>0&&WeightKg>0&&AxleKg>0&&AxleKg<=WeightKg;
@@ -88,6 +110,8 @@ internal sealed class DirectedRoutingPreparation
     {
         if(!Token(id)||stops is null)return null;
         var copy=(string[])stops.Clone();
+        var selected=Select(copy);
+        if(selected is null||DirectedStopJoin.Status(selected.Select(x=>x.Points))!="GeometryOnly")return null;
         var estimate=Estimate(copy,litresPer100,priceCents);
         if(estimate is null)return null;
         var fingerprint=Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(
@@ -114,7 +138,7 @@ internal sealed class DirectedRoutingPreparation
     internal DirectedMovement? Position(string[] stops,string fingerprint,int leg,long legMetres,long committedMetres)
     {
         if(fingerprint!=Fingerprint)return null;
-        var selected=Select(stops);if(selected is null||leg<0||leg>=selected.Length||legMetres<0||legMetres>selected[leg].Metres)return null;
+        var selected=Select(stops);if(selected is null||DirectedStopJoin.Status(selected.Select(x=>x.Points))!="GeometryOnly"||leg<0||leg>=selected.Length||legMetres<0||legMetres>selected[leg].Metres)return null;
         try{
             var total=selected.Sum(x=>x.Metres);
             if(checked(selected.Take(leg).Sum(x=>x.Metres)+legMetres)!=committedMetres)return null;
@@ -170,5 +194,12 @@ internal static partial class CiSynthetic
         planStops[0]="B";
         Need(plan.Position(plan.Fingerprint,0,300,300)?.Position==bendA,"DIRECTED_PLAN_COPY");
         Console.WriteLine("MX06_MANAGED_ORDERED_PLAN_BINDING_PASS groups=6");
+        var reverse=g with{Points=[b,bendA,a]};
+        var blocked=DirectedRoutingPreparation.Create(ctx,[ab,ba],[f with{Points=[a,bendA,b]},reverse])??throw new InvalidOperationException("DIRECTED_REVERSE_FIXTURE");
+        Need(blocked.Estimate(["A","B","A"],20,2201)?.Metres==2700&&blocked.Bind("P",["A","B","A"],20,2201) is null,"DIRECTED_REVERSE_BIND_HOLD");
+        Need(blocked.Position(["A","B","A"],blocked.Fingerprint,0,100,100) is null,"DIRECTED_REVERSE_MOVEMENT_HOLD");
+        Need(DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[b,a]})=="Reversal"&&DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[b,bendB]})=="GeometryOnly","DIRECTED_JOIN_CLASSIFICATION");
+        Need(DirectedStopJoin.Status(new DirectedPoint[][]{[a,b],[bendA,a]})=="Gap"&&DirectedStopJoin.Status(new DirectedPoint[][]{[a,a]})=="Invalid","DIRECTED_JOIN_GAP_INVALID");
+        Console.WriteLine("MX06_MANAGED_STOP_JOIN_PASS groups=4");
     }
 }

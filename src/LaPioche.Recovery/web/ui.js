@@ -2116,7 +2116,7 @@ function renderPilotPosition(){
     const p=pilotPreview;if(!p)return;
     if(Date.now()>=p.expiry){clearPilot("Private records expired. No refresh or fallback.");return;}
     const svg=$("pilot-geometry");svg.querySelector("[data-pilot-marker]")?.remove();
-    if(!p.data.continuous){$("pilot-movement").textContent="Snapped leg endpoints differ. Movement held; no connector invented.";return;}
+    if(!p.data.continuous||p.joinStatus!=="GeometryOnly"){$("pilot-movement").textContent=p.joinStatus==="Reversal"?"Immediate retrace detected. Movement held; turn permission unverified.": "Snapped leg endpoints differ or geometry is invalid. Movement held; no connector invented.";return;}
     const legs=p.data.legs,total=legs.reduce((sum,l)=>sum+l.cumulativeMm.at(-1),0);
     const target=Math.round(total*Number($("pilot-position").value)/1000);
     let remainder=target,leg=legs[0];
@@ -2126,7 +2126,7 @@ function renderPilotPosition(){
     if(i>0&&m[i]!==remainder){const f=(remainder-m[i-1])/(m[i]-m[i-1]);point=g[i-1].map((n,k)=>n+(g[i][k]-n)*f);}
     const [x,y]=p.project(point),marker=document.createElementNS("http://www.w3.org/2000/svg","circle");
     marker.setAttribute("cx",x);marker.setAttribute("cy",y);marker.setAttribute("r","6");marker.setAttribute("fill","#d97706");marker.setAttribute("stroke","currentColor");marker.setAttribute("data-pilot-marker","");svg.append(marker);
-    $("pilot-movement").textContent="Preview position: "+(target/1000000).toFixed(3)+" / "+(total/1000000).toFixed(3)+" km. Not committed journey progress.";
+    $("pilot-movement").textContent="Preview position: "+(target/1000000).toFixed(3)+" / "+(total/1000000).toFixed(3)+" km. Geometry only; not committed journey progress or verified turn permission.";
 }
 function showPilot(data){
     const expiry=Date.parse(data.expiresUtc);
@@ -2143,11 +2143,12 @@ function showPilot(data){
     for(const comparison of data.comparisons){
         const row=document.createElement("tr");for(const value of [comparison.label,(comparison.metres/1000).toFixed(3),(comparison.seconds/60).toFixed(2)]){const cell=document.createElement("td");cell.textContent=value;row.append(cell);}$("pilot-comparisons").append(row);
     }
-    pilotPreview={data,expiry,project};
+    const joinStatus=workspaceProjections.routeJoinStatus(data.legs.map(l=>l.geometry));
+    pilotPreview={data,expiry,project,joinStatus};
     $("pilot-profile-detail").textContent=(data.profile===0?"2.2":"3.5")+" m height · 6 m length · 2 m width · 3.5 t gross · 2 t axle · no hazmat. Fictional test signature.";
     $("pilot-expiry").textContent="Preview eligibility ends "+new Date(expiry).toLocaleString()+". No automatic renewal.";
-    $("pilot-status").textContent="Private pilot estimates loaded. No operational publication.";
-    $("pilot-result").hidden=false;$("pilot-position").disabled=!data.continuous;renderPilotPosition();
+    $("pilot-status").textContent="Independent leg estimates only. Road-turn permission unverified. No operational publication.";
+    $("pilot-result").hidden=false;$("pilot-position").disabled=!data.continuous||joinStatus!=="GeometryOnly";renderPilotPosition();
     pilotTimer=setTimeout(()=>clearPilot("Private records expired. No refresh or fallback."),Math.max(0,expiry-Date.now()));
 }
 if(inventoryEnabled){

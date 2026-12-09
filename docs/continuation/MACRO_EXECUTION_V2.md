@@ -176,3 +176,6 @@ D256 actual distance diagnostic: [receipt and contract](../engineering/MX_06_D25
 
 
 D256 [ordered-stop continuity](../engineering/MX_06_D256_STOP_CONTINUITY_2026-12-09.md): eight same-model search outcomes agree, seven independent leg joins invalid, three high C-return sequences unreachable under conservative model; missing speed tags preclude duration. Next meaningful independent source lane is ordered-leg continuity/publication guard review, preserving E4-01/02 and all criteria. No new traffic or acceptance.
+
+
+MX-06 [application stop-join guard](../engineering/MX_06_STOP_JOIN_APPLICATION_GUARD_2026-12-09.md) source implemented; exact JS projection assertions passed in developer V8, managed/browser checks pending. Independent leg estimates preserved, detected retrace movement held, no road-turn permission or admission implied. E4 criteria unchanged.
