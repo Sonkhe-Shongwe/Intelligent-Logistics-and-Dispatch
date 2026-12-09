@@ -40,3 +40,5 @@ Owner has approved bounded investigation; see [decision](../DECISIONS.md#d-245--
 
 
 9 December routing-first sequencing: [exact upstream review](MX_06_ROUTING_FIRST_DIRECTIONS_FEASIBILITY_2026-12-09.md). Conditional directions-derived directed costs proposed, no provider admission or actual route evidence. Preserve all requirements and existing synthetic-only fixtures; no additional fixture churn.
+
+D247 H02 bounded live owner result OK/4 validated, reconciled and consumed. [Receipt](MX_06_H02_D247_OWNER_RESULT_2026-12-09.json) and [next integration/admission proposal](MX_06_H02_ADMISSION_AND_INTEGRATION_PROPOSAL_2026-12-09.md) supersede pending H02 execution only. Full rights, coverage, parity, application integration and physical gates retained.

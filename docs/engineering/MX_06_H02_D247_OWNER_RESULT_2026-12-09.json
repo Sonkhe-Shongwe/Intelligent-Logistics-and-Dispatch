@@ -1,0 +1,49 @@
+{
+  "task": "HEIGIT-H02-01",
+  "source_sha": "d7ea285c6bf3ba6bc753f811158847bac9c4e070",
+  "code": "OK",
+  "disposition": "REVIEW_REQUIRED",
+  "attempts_reserved_upper_bound": 4,
+  "validated": 4,
+  "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "evidence": {
+    "kind": "OWNER_SUPPLIED_WINDOWS_CONSOLE_SCREENSHOT_TRANSCRIPTION",
+    "date": "2026-12-09",
+    "start_confirmed": true,
+    "scope": "Observed printed receipt, not independent host, billing or raw response inspection. Private path, screenshot and credential omitted."
+  },
+  "review": {
+    "status": "PASS_BOUNDED_OWNER_REPORTED",
+    "cases": [
+      {
+        "index": 0,
+        "height_m": 2.2,
+        "direction": "WEST_EAST",
+        "expected": "TRAVERSES"
+      },
+      {
+        "index": 1,
+        "height_m": 3.5,
+        "direction": "WEST_EAST",
+        "expected": "AVOIDS"
+      },
+      {
+        "index": 2,
+        "height_m": 2.2,
+        "direction": "EAST_WEST",
+        "expected": "TRAVERSES"
+      },
+      {
+        "index": 3,
+        "height_m": 3.5,
+        "direction": "EAST_WEST",
+        "expected": "AVOIDS"
+      }
+    ],
+    "case_basis": "Inferred from pinned launcher sequence and OK/4 validated, not separate raw response observations. Same engine/graph identity required across all four; identity itself not retained.",
+    "consumed": true,
+    "additional_cost_rand_owner_confirmation_basis": 0,
+    "acceptance_delta_pp": 0
+  }
+}
