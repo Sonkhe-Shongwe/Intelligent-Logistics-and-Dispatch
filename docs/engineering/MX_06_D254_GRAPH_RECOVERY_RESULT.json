@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "authority": "D-254",
+  "operation_id": "OSM-D254-MUIZENBERG-01",
+  "status": "APPROVED_TESTED_UNSTARTED_DNS_HELD",
+  "prior_operation": "OSM-D253-MUIZENBERG-01",
+  "prior_consumed": true,
+  "source_basis": "a63bd5734a82c2089510fd8ec62c698c60bea48e",
+  "source": "https://overpass-api.de/api/interpreter",
+  "proposal": "docs/engineering/MX_06_D252_GRAPH_INPUT_PROPOSAL.json",
+  "max_attempts": 2,
+  "actual_http_requests": 0,
+  "remaining_attempts_upper_bound": 2,
+  "second_attempt": "CONDITIONAL_ONLY",
+  "acquired_assets": 0,
+  "preflight": {
+    "method": "socket.getaddrinfo('overpass-api.de',443,type=socket.SOCK_STREAM)",
+    "result": "gaierror [Errno -3] Temporary failure in name resolution",
+    "scope": "assistant development container"
+  },
+  "tests": {
+    "native_python_methods": 17,
+    "passed": 17,
+    "new_recovery_methods": 9,
+    "retained_intake_methods": 8,
+    "elapsed_seconds": 0.206,
+    "scope": "native Linux Python, mocked transport and launcher/sleep, synthetic graph and real temporary file IO",
+    "source_blob": "e07e1b1f4a9dd1c9e8dca4e8d5b4531e44656301",
+    "source_sha256": "879e6c049914315239ddcb69a34ae5ea1f83b8b2838686506da40ad82eb7bbab",
+    "test_blob": "6388b22c0d305845cdc46a9d99efadf59c9132df",
+    "test_sha256": "b8616223fc88d82e1571588f0b9370d8a2b9354d57230a951602e9f053b5f774",
+    "intake_blob": "8847470c771c7c886e04b7d42e98b7598ed2153e",
+    "diagnostic_blob": "de94b20c21930689f870249a555953e7c0bde600",
+    "retired_d253_cli": "REFUSED_AS_EXPECTED"
+  },
+  "native_execution": "NOT_AUTHORISED",
+  "actual_graph": "NOT_ACQUIRED",
+  "actual_parity": "NOT_RUN",
+  "additional_expenditure_zar": 0,
+  "acceptance_delta_pp": 0
+}

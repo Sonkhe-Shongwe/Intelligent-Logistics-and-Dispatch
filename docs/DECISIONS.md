@@ -898,3 +898,8 @@ Owner: "Continue routing-first development. Keep manual testing paused, preserve
 
 
 D253 outcome (9 December 2026): [owner-reported non-200 reconciliation](engineering/MX_06_D253_NON200_RECONCILIATION_2026-12-09.md). One request consumed, 0 remaining, no graph at reported scope; exact HTTP status unavailable due original diagnostic defect. Retire D253 live CLI, preserve private claim, no replay. Bounded diagnostic correction and six synthetic helper tests; any further graph traffic requires fresh exact authority. No criterion or release change.
+
+
+## D-254 | Bounded Muizenberg graph recovery (APPROVED)
+
+9 December 2026. Owner: "Approve up to two further bounded Muizenberg graph acquisition attempts with improved diagnostics and conditional retry only for transient server failures. Preserve strict R0, existing geographic limits, licensing, all acceptance criteria and the manual testing pause. Proceed autonomously." Same exact D252 query, source, extent and limits; separate D254 operation, D253 consumed and retired. Conditional second only after eligible transient HTTP outcome and policy-compatible delay; no replay, alternative endpoint, third attempt, native Valhalla or further live routing. [Recovery](engineering/MX_06_D254_GRAPH_RECOVERY_2026-12-09.md) tested native Python 17/17 synthetic/mocked methods; developer DNS preflight failed, 0 new HTTP requests, no graph. No further approval needed for the exact recovery session. No criteria or score change.
